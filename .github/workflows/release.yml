@@ -1,0 +1,64 @@
+name: Release
+
+# Builds the package of a version from its tag, signs the Setup.exe with SignPath and leaves the release as a draft
+# for the maintainer to review and publish. Free code signing provided by SignPath.io, certificate by SignPath Foundation.
+# Until SignPath is configured (repository variables SIGNPATH_ORGANIZATION_ID, SIGNPATH_PROJECT_SLUG and
+# SIGNPATH_SIGNING_POLICY_SLUG, secret SIGNPATH_API_TOKEN), the draft carries the unsigned build.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write # create the draft release
+  actions: read # SignPath reads the workflow artifact
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-2025
+    timeout-minutes: 120
+    env:
+      DOTNET_NOLOGO: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      AVALONIA_TELEMETRY_OPTOUT: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Build the package and its smoke checks
+        run: dotnet run tools/package.cs -- --expect-tag "${{ github.ref_name }}"
+
+      - name: Upload the unsigned Setup.exe
+        id: unsigned
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned-setup
+          path: artifacts/package/*-Setup.exe
+          if-no-files-found: error
+
+      - name: Sign the Setup.exe with SignPath (waits for the maintainer's approval)
+        if: vars.SIGNPATH_ORGANIZATION_ID != ''
+        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3.3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          github-artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 5400
+          output-artifact-directory: artifacts/signed
+
+      - name: Check the signed Setup.exe and update its checksum and the notes
+        if: vars.SIGNPATH_ORGANIZATION_ID != ''
+        run: dotnet run tools/package.cs -- --signed artifacts/signed
+
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: dotnet run tools/package.cs -- --draft-release "${{ github.ref_name }}"

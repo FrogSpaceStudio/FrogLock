@@ -4,7 +4,7 @@
 
 # FrogLock
 
-**A free and open-source mod manager for Deadlock.**
+**A free and open-source mod manager for Deadlock, by FrogSpace Studio.**
 
 ![Status](https://img.shields.io/badge/status-alpha-A2DFAB?style=flat-square&labelColor=111111)
 ![Platform](https://img.shields.io/badge/platform-Windows%2011%20x64-A2DFAB?style=flat-square&labelColor=111111)
@@ -17,6 +17,41 @@
 > [!NOTE]
 > **README in progress.** A proper README is on its way and will be written when there is time.
 > Until then, thanks for your patience.
+
+## Download
+
+Get the latest `FrogLock-<version>-win-x64-Setup.exe` from [Releases](../../releases), open it and choose **Install**.
+FrogLock is only distributed from this repository.
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+Windows shows SignPath Foundation as the publisher of the signed installer. FrogLock is developed by FrogSpace Studio.
+
+Only the releases of this repository are signed, and only installers built by this repository's
+[Release workflow](.github/workflows/release.yml) on GitHub from the tagged source code.
+
+Team roles:
+
+- **Committers and reviewers:** [FrogSpace Studio](https://github.com/ahkagez)
+- **Approvers:** [FrogSpace Studio](https://github.com/ahkagez), who approves each signing request
+
+## Privacy
+
+FrogLock does not collect or send usage or error data, and it has no account.
+
+Your library works without a network connection. FrogLock only connects to GameBanana, for three things you can turn off
+one by one in **Settings › Privacy**:
+
+| What | Where | What is sent |
+| --- | --- | --- |
+| Browse the GameBanana catalog | `gamebanana.com` | What you search for, the filters and the number of each mod page you open |
+| Download mods from GameBanana | `gamebanana.com`, `files.gamebanana.com`, `filecacheNN.gamebanana.com` | The number of the mod and of the file you choose to download |
+| Request catalog images | `images.gamebanana.com` | The address of each image shown in Find mods and on mod pages |
+
+Like any web request, these reach GameBanana with your IP address. FrogLock will not transfer any other information to
+other networked systems unless you specifically request it.
 
 ---
 

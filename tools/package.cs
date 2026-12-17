@@ -29,6 +29,30 @@ if (Option(args, "--smoke") is { } smokeFolder)
     return Smoke.Run(repository, Path.GetFullPath(smokeFolder)).All(check => check.Pass) ? 0 : 1;
 }
 
+if (Option(args, "--signed") is { } signedFolder)
+{
+    return Release.UseSigned(repository, Path.GetFullPath(signedFolder));
+}
+
+if (Option(args, "--draft-release") is { } draftTag)
+{
+    try
+    {
+        return Release.Draft(repository, draftTag);
+    }
+    catch (InvalidOperationException failure)
+    {
+        Console.Error.WriteLine("FALLA: " + failure.Message);
+        return 1;
+    }
+}
+
+if (Option(args, "--expect-tag") is { } expectedTag && $"v{Release.Version(repository)}" != expectedTag)
+{
+    Console.Error.WriteLine($"FALLA: la etiqueta {expectedTag} no es la versión de Directory.Build.props, v{Release.Version(repository)}.");
+    return 1;
+}
+
 var thumbprint = Option(args, "--sign");
 var timestamp = Option(args, "--timestamp");
 if ((thumbprint is null) != (timestamp is null))
@@ -49,7 +73,7 @@ catch (InvalidOperationException failure)
 
 static int Build(string repository, string? thumbprint, string? timestamp)
 {
-    var version = Tool.Capture(repository, "dotnet", "msbuild", "src/FrogLock.Desktop/FrogLock.Desktop.csproj", "-getProperty:Version").Trim();
+    var version = Release.Version(repository);
     var commit = Tool.Capture(repository, "git", "rev-parse", "HEAD").Trim();
     var clean = Tool.Capture(repository, "git", "status", "--porcelain").Trim().Length == 0;
     var name = $"FrogLock-{version}-win-x64";
@@ -126,6 +150,7 @@ static int Build(string repository, string? thumbprint, string? timestamp)
 
     var setupHash = Checksums.Hash(setupExe);
     File.WriteAllText(setupExe + ".sha256", $"{setupHash}  {Path.GetFileName(setupExe)}\n");
+    Release.WriteNotes(output, version, commit, zipHash, setupHash, thumbprint is null ? Release.Signature.None : Release.Signature.Own);
     var runtime = Smoke.RuntimeVersion(Path.Combine(package, "FrogLock.Desktop.runtimeconfig.json"));
     Sbom.Write(Path.Combine(output, name + ".spdx.json"), repository, package, name, version, commit);
     var release = new JsonObject
@@ -183,6 +208,16 @@ internal static class Tool
         if (process.ExitCode != 0)
         {
             throw new InvalidOperationException($"«{name}» terminó con código {process.ExitCode}.");
+        }
+    }
+
+    public static void Run(string workingDirectory, string program, string[] arguments)
+    {
+        using var process = Process.Start(Start(workingDirectory, program, arguments)) ?? throw new InvalidOperationException(program + " did not start");
+        process.WaitForExit();
+        if (process.ExitCode != 0)
+        {
+            throw new InvalidOperationException($"{program} {string.Join(' ', arguments)} terminó con código {process.ExitCode}.");
         }
     }
 
@@ -736,5 +771,131 @@ internal static class Bundle
         return (name, started.Pass, started.Pass
             ? $"{Path.GetFileName(output)} ({size.ToString("0.0", CultureInfo.InvariantCulture)} MiB) lleva el .zip entero con su huella y arranca sin ventana"
             : started.Detail);
+    }
+}
+
+internal static class Release
+{
+    public enum Signature
+    {
+        None,
+        Own,
+        SignPath,
+    }
+
+    public static string Version(string repository) =>
+        Tool.Capture(repository, "dotnet", "msbuild", "src/FrogLock.Desktop/FrogLock.Desktop.csproj", "-getProperty:Version").Trim();
+
+    public static string Name(string version) => $"FrogLock-{version}-win-x64";
+
+    public static void WriteNotes(string output, string version, string commit, string zipHash, string setupHash, Signature signature)
+    {
+        var name = Name(version);
+        var signing = signature switch
+        {
+            Signature.SignPath => "The installer is signed. Free code signing provided by SignPath.io, certificate by SignPath Foundation, so Windows names SignPath Foundation as the publisher; FrogLock is developed by FrogSpace Studio. Windows SmartScreen may still warn about a new release until it gains reputation: choose **More info › Run anyway** if you trust this download.",
+            Signature.Own => "The installer and FrogLock's own files are signed. Windows SmartScreen may still warn about a new release until it gains reputation: choose **More info › Run anyway** if you trust this download.",
+            _ => "The installer is not signed yet, so Windows SmartScreen may warn you. Choose **More info › Run anyway** if you trust this download.",
+        };
+        var notes = new StringBuilder()
+            .AppendLine(CultureInfo.InvariantCulture, $"## FrogLock {version}")
+            .AppendLine()
+            .AppendLine("An early alpha of FrogLock, a free and open-source mod manager for Deadlock, developed by FrogSpace Studio. Expect rough edges.")
+            .AppendLine()
+            .AppendLine("### Install")
+            .AppendLine()
+            .AppendLine(CultureInfo.InvariantCulture, $"1. Download **`{name}-Setup.exe`**.")
+            .AppendLine("2. Open it and choose **Install**. It installs for your Windows user only, without administrator rights.")
+            .AppendLine("3. Open FrogLock from the Start menu.")
+            .AppendLine()
+            .AppendLine(signing)
+            .AppendLine()
+            .AppendLine("To update, run the newer Setup.exe: it keeps your library and settings. To uninstall, use **Settings › Apps** or the same installer.")
+            .AppendLine()
+            .AppendLine(CultureInfo.InvariantCulture, $"Portable: extract **`{name}.zip`** and open `FrogLock.Desktop.exe`, or `FrogLock.Setup.exe` to install from it.")
+            .AppendLine()
+            .AppendLine("### Requirements")
+            .AppendLine()
+            .AppendLine("Windows 11 x64 and Deadlock installed through Steam.")
+            .AppendLine()
+            .AppendLine("### Checksums (SHA-256)")
+            .AppendLine()
+            .AppendLine("| File | SHA-256 |")
+            .AppendLine("| --- | --- |")
+            .AppendLine(CultureInfo.InvariantCulture, $"| `{name}-Setup.exe` | `{setupHash}` |")
+            .AppendLine(CultureInfo.InvariantCulture, $"| `{name}.zip` | `{zipHash}` |")
+            .AppendLine()
+            .AppendLine(CultureInfo.InvariantCulture, $"Built from commit {commit[..Math.Min(7, commit.Length)]}. FrogLock is not affiliated with or endorsed by Valve.");
+        File.WriteAllText(Path.Combine(output, "notes.md"), notes.ToString());
+    }
+
+    public static int UseSigned(string repository, string signedFolder)
+    {
+        var version = Version(repository);
+        var name = Name(version);
+        var output = Path.Combine(repository, "artifacts", "package");
+        var setupExe = Path.Combine(output, name + "-Setup.exe");
+        var zip = Path.Combine(output, name + ".zip");
+        var signed = Directory.Exists(signedFolder)
+            ? Directory.EnumerateFiles(signedFolder, name + "-Setup.exe", SearchOption.AllDirectories).FirstOrDefault()
+            : null;
+        if (signed is null || !File.Exists(zip))
+        {
+            Console.Error.WriteLine($"FALLA: no está {name}-Setup.exe en {signedFolder} o falta {name}.zip en {output}: construye primero el paquete.");
+            return 1;
+        }
+
+        using (var pe = new PEReader(File.OpenRead(signed)))
+        {
+            if (pe.PEHeaders.PEHeader is not { CertificateTableDirectory.Size: > 0 })
+            {
+                Console.Error.WriteLine($"FALLA: {signed} no lleva firma de Authenticode.");
+                return 1;
+            }
+        }
+
+        var zipHash = Checksums.Hash(zip);
+        var check = Bundle.Check(signed, zip, zipHash);
+        Console.WriteLine($"    {(check.Pass ? "Pasa" : "FALLA")} · {check.Name} (firmado): {check.Detail}");
+        if (!check.Pass)
+        {
+            return 1;
+        }
+
+        File.Copy(signed, setupExe, overwrite: true);
+        var setupHash = Checksums.Hash(setupExe);
+        File.WriteAllText(setupExe + ".sha256", $"{setupHash}  {Path.GetFileName(setupExe)}\n");
+        var manifest = Path.Combine(output, name + ".release.json");
+        var release = JsonNode.Parse(File.ReadAllText(manifest))!.AsObject();
+        release["signing"] = "Setup.exe firmado por SignPath (certificado de SignPath Foundation); los binarios del paquete, sin firmar.";
+        release["setup"] = new JsonObject { ["file"] = Path.GetFileName(setupExe), ["sha256"] = setupHash, ["bytes"] = new FileInfo(setupExe).Length };
+        File.WriteAllText(manifest, release.ToJsonString(Files.Json) + "\n");
+        WriteNotes(output, version, (string?)release["commit"] ?? "", zipHash, setupHash, Signature.SignPath);
+        Console.WriteLine($"OK: {Path.GetRelativePath(repository, setupExe)} firmado ({new FileInfo(setupExe).Length / 1_048_576.0:F1} MiB, SHA-256 {setupHash}).");
+        return 0;
+    }
+
+    public static int Draft(string repository, string tag)
+    {
+        var version = Version(repository);
+        if ($"v{version}" != tag)
+        {
+            Console.Error.WriteLine($"FALLA: la etiqueta {tag} no es la versión de Directory.Build.props, v{version}.");
+            return 1;
+        }
+
+        var output = Path.Combine(repository, "artifacts", "package");
+        var name = Name(version);
+        string[] assets = [$"{name}-Setup.exe", $"{name}-Setup.exe.sha256", $"{name}.zip", $"{name}.zip.sha256"];
+        var missing = assets.Append("notes.md").Where(file => !File.Exists(Path.Combine(output, file))).ToList();
+        if (missing.Count > 0)
+        {
+            Console.Error.WriteLine($"FALLA: faltan en {output}: {string.Join(", ", missing)}. Construye primero el paquete.");
+            return 1;
+        }
+
+        Tool.Run(output, "gh", ["release", "create", tag, "--draft", "--verify-tag", "--title", $"FrogLock {version}", "--notes-file", "notes.md", .. assets]);
+        Console.WriteLine($"OK: release {tag} en borrador. Revísala y publícala en GitHub.");
+        return 0;
     }
 }
