@@ -101,7 +101,7 @@
     <value>Siguen en Deadlock mods de FrogLock</value>
   </data>
   <data name="ModsBody" xml:space="preserve">
-    <value>Desinstalar no los quita: seguirán cargando en el juego. Para quitarlos, abre FrogLock, desactívalos en la Biblioteca y ciérralo; después vuelve a desinstalar.</value>
+    <value>Desinstalar no los quita: seguirán cargando en el juego. Para quitarlos, abre FrogLock, desactívalos en Mis mods y ciérralo; después vuelve a desinstalar.</value>
   </data>
   <data name="ModsFile" xml:space="preserve">
     <value>1 archivo en {0}</value>
@@ -113,7 +113,7 @@
     <value>No se pudo comprobar si quedan mods en Deadlock</value>
   </data>
   <data name="ModsUnknownBody" xml:space="preserve">
-    <value>El instalador no pudo leer tu biblioteca. Si FrogLock aplicó mods al juego, desactívalos en su Biblioteca antes de desinstalar: desinstalar no los quita.</value>
+    <value>El instalador no pudo leer tu biblioteca. Si FrogLock aplicó mods al juego, desactívalos en Mis mods antes de desinstalar: desinstalar no los quita.</value>
   </data>
   <data name="ProgressInstall" xml:space="preserve">
     <value>Instalando FrogLock {0}</value>
@@ -222,5 +222,11 @@
   </data>
   <data name="Refusal_FilesNotDeleted" xml:space="preserve">
     <value>No se pudieron borrar {0} archivos de {1}, por ejemplo {2}: puede que estén en uso. FrogLock sigue en Aplicaciones; cierra lo que los use y vuelve a desinstalar.</value>
+  </data>
+  <data name="ProgressUnpacking" xml:space="preserve">
+    <value>Desempaquetando el paquete</value>
+  </data>
+  <data name="Refusal_PackageDamaged" xml:space="preserve">
+    <value>{0} está dañado: el paquete que lleva dentro no coincide con su huella. Vuelve a descargarlo. No se ha cambiado nada.</value>
   </data>
 </root>

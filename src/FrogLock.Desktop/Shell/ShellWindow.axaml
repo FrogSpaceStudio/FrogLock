@@ -75,6 +75,9 @@
     <Style Selector="Border#SidebarSlot, shell|Sidebar#SidebarRegion">
       <Setter Property="Width" Value="{DynamicResource SidebarWidth}" />
     </Style>
+    <Style Selector="Border#SidebarSlot[(shell|WindowLayout.IsRoomy)=True], shell|Sidebar#SidebarRegion[(shell|WindowLayout.IsRoomy)=True]">
+      <Setter Property="Width" Value="{DynamicResource SidebarRoomyWidth}" />
+    </Style>
     <Style Selector="Border#SidebarSlot[(shell|WindowLayout.Mode)=Medium], shell|Sidebar#SidebarRegion[(shell|WindowLayout.Mode)=Medium]">
       <Setter Property="Width" Value="{DynamicResource SidebarMediumWidth}" />
     </Style>

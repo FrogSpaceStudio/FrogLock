@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Установщик FrogLock</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Installed" xml:space="preserve">
+    <value>Установлено</value>
+  </data>
+  <data name="ThisPackage" xml:space="preserve">
+    <value>Этот пакет</value>
+  </data>
+  <data name="Folder" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="NotInstalled" xml:space="preserve">
+    <value>Не установлено</value>
+  </data>
+  <data name="NoPackage" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="HeadingInstall" xml:space="preserve">
+    <value>Установить FrogLock {0}</value>
+  </data>
+  <data name="HeadingRepair" xml:space="preserve">
+    <value>FrogLock {0} уже установлен</value>
+  </data>
+  <data name="HeadingUpdate" xml:space="preserve">
+    <value>Обновить FrogLock до {0}</value>
+  </data>
+  <data name="HeadingDowngrade" xml:space="preserve">
+    <value>Вернуться к FrogLock {0}</value>
+  </data>
+  <data name="HeadingNotInstalled" xml:space="preserve">
+    <value>FrogLock не установлен</value>
+  </data>
+  <data name="HeadingInstalled" xml:space="preserve">
+    <value>FrogLock {0} установлен</value>
+  </data>
+  <data name="NoPackageNote" xml:space="preserve">
+    <value>Чтобы восстановить или обновить FrogLock, откройте FrogLock.Setup.exe из загруженного пакета.</value>
+  </data>
+  <data name="ActionInstall" xml:space="preserve">
+    <value>Установить</value>
+  </data>
+  <data name="ActionRepair" xml:space="preserve">
+    <value>Восстановить</value>
+  </data>
+  <data name="ActionUpdate" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="ActionDowngrade" xml:space="preserve">
+    <value>Установить {0}</value>
+  </data>
+  <data name="ActionUninstall" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="DescribeInstall" xml:space="preserve">
+    <value>Устанавливает приложение только для вас, без прав администратора, с ярлыком в меню «Пуск» и записью в разделе «Приложения». Ваши библиотека и настройки не затрагиваются.</value>
+  </data>
+  <data name="DescribeRepair" xml:space="preserve">
+    <value>Заново копирует и проверяет каждый файл. Ваши библиотека и настройки сохраняются.</value>
+  </data>
+  <data name="DescribeUpdate" xml:space="preserve">
+    <value>С {0} на {1}. Копирует и проверяет каждый файл, поэтому заодно и восстанавливает. Ваши библиотека и настройки сохраняются.</value>
+  </data>
+  <data name="DescribeDowngrade" xml:space="preserve">
+    <value>С {0} обратно на {1}, более раннюю версию. Ваши библиотека и настройки сохраняются; если новая версия их изменила, ранняя может их не открыть.</value>
+  </data>
+  <data name="DescribeUninstall" xml:space="preserve">
+    <value>Удаляет приложение, его ярлык в меню «Пуск» и запись в разделе «Приложения». Ваши библиотека и настройки сохраняются.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="OpenFrogLock" xml:space="preserve">
+    <value>Открыть FrogLock</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="UninstallAnyway" xml:space="preserve">
+    <value>Всё равно удалить</value>
+  </data>
+  <data name="ConfirmHeading" xml:space="preserve">
+    <value>Удалить FrogLock?</value>
+  </data>
+  <data name="ConfirmBody" xml:space="preserve">
+    <value>Приложение, его ярлык в меню «Пуск» и запись в разделе «Приложения» будут удалены. Ваши библиотека и настройки в {0} сохранятся.</value>
+  </data>
+  <data name="ModsHeading" xml:space="preserve">
+    <value>Моды FrogLock всё ещё в Deadlock</value>
+  </data>
+  <data name="ModsBody" xml:space="preserve">
+    <value>Удаление их не убирает: они продолжат загружаться в игре. Чтобы убрать их, откройте FrogLock, выключите их в разделе «Мои моды» и закройте его; затем снова запустите удаление.</value>
+  </data>
+  <data name="ModsFile" xml:space="preserve">
+    <value>1 файл в {0}</value>
+  </data>
+  <data name="ModsFiles" xml:space="preserve">
+    <value>Файлов в {1}: {0}</value>
+  </data>
+  <data name="ModsUnknownHeading" xml:space="preserve">
+    <value>Не удалось проверить, остались ли моды в Deadlock</value>
+  </data>
+  <data name="ModsUnknownBody" xml:space="preserve">
+    <value>Установщику не удалось прочитать вашу библиотеку. Если FrogLock применял моды к игре, выключите их в разделе «Мои моды» перед удалением: удаление их не убирает.</value>
+  </data>
+  <data name="ProgressInstall" xml:space="preserve">
+    <value>Установка FrogLock {0}</value>
+  </data>
+  <data name="ProgressRepair" xml:space="preserve">
+    <value>Восстановление FrogLock</value>
+  </data>
+  <data name="ProgressUpdate" xml:space="preserve">
+    <value>Обновление FrogLock до {0}</value>
+  </data>
+  <data name="ProgressUninstall" xml:space="preserve">
+    <value>Удаление FrogLock</value>
+  </data>
+  <data name="ProgressCopying" xml:space="preserve">
+    <value>Копирование и проверка файлов</value>
+  </data>
+  <data name="ProgressRemoving" xml:space="preserve">
+    <value>Удаление файлов</value>
+  </data>
+  <data name="ProgressCount" xml:space="preserve">
+    <value>{0} из {1}</value>
+  </data>
+  <data name="DoneInstall" xml:space="preserve">
+    <value>FrogLock {0} установлен</value>
+  </data>
+  <data name="DoneInstallBody" xml:space="preserve">
+    <value>Откройте его отсюда или из меню «Пуск»: «FrogLock». Чтобы удалить его, используйте Параметры › Приложения.</value>
+  </data>
+  <data name="DoneRepair" xml:space="preserve">
+    <value>FrogLock восстановлен</value>
+  </data>
+  <data name="DoneRepairBody" xml:space="preserve">
+    <value>Каждый файл совпадает со своим хешем. Ваши библиотека и настройки сохраняются.</value>
+  </data>
+  <data name="DoneUpdate" xml:space="preserve">
+    <value>FrogLock обновлён до {0}</value>
+  </data>
+  <data name="DoneUpdateBody" xml:space="preserve">
+    <value>Ваши библиотека и настройки сохраняются.</value>
+  </data>
+  <data name="DoneUninstall" xml:space="preserve">
+    <value>FrogLock удалён</value>
+  </data>
+  <data name="DoneUninstallBody" xml:space="preserve">
+    <value>Ваши библиотека и настройки по-прежнему в {0}; удалите их вручную, если они вам больше не нужны.</value>
+  </data>
+  <data name="DoneKept" xml:space="preserve">
+    <value>Сохранены файлы, установленные не FrogLock (всего: {0}), например {1}.</value>
+  </data>
+  <data name="DoneCopy" xml:space="preserve">
+    <value>Копия этой программы удаления остаётся в {0}; Windows удалит её при очистке временных файлов.</value>
+  </data>
+  <data name="FailedHeading" xml:space="preserve">
+    <value>Установщик остановлен</value>
+  </data>
+  <data name="Interrupted" xml:space="preserve">
+    <value>Установщик остановлен: {0} Запустите его снова: он завершит то, что осталось незавершённым.</value>
+  </data>
+  <data name="QuietInstalling" xml:space="preserve">
+    <value>Установка FrogLock {0} для этого пользователя в {1}…</value>
+  </data>
+  <data name="QuietInstalled" xml:space="preserve">
+    <value>FrogLock {0} установлен в {1}.</value>
+  </data>
+  <data name="QuietUninstalled" xml:space="preserve">
+    <value>FrogLock удалён. Ваши библиотека и настройки в {0} сохранены.</value>
+  </data>
+  <data name="Refusal_None" xml:space="preserve">
+    <value>Установщик остановлен. Ничего не изменилось.</value>
+  </data>
+  <data name="Refusal_NeedsWindows11" xml:space="preserve">
+    <value>Для FrogLock нужна 64-разрядная Windows 11. Ничего не изменилось.</value>
+  </data>
+  <data name="Refusal_Usage" xml:space="preserve">
+    <value>Использование: FrogLock.Setup.exe [--target &lt;папка&gt;] [--quiet] | --uninstall [--quiet]</value>
+  </data>
+  <data name="Refusal_AlreadyInTarget" xml:space="preserve">
+    <value>Этот установщик уже находится в {0}. Чтобы установить другую версию, запустите FrogLock.Setup.exe из папки, извлечённой из .zip. Ничего не изменилось.</value>
+  </data>
+  <data name="Refusal_MissingChecksums" xml:space="preserve">
+    <value>Рядом с установщиком в {1} нет {0}: пакет неполный. Заново извлеките весь .zip. Ничего не изменилось.</value>
+  </data>
+  <data name="Refusal_UnreadableChecksumLine" xml:space="preserve">
+    <value>В {0} есть строка, которую не удаётся прочитать: «{1}». Пакет повреждён: заново извлеките весь .zip. Ничего не изменилось.</value>
+  </data>
+  <data name="Refusal_ForeignFilesInTarget" xml:space="preserve">
+    <value>В {0} есть файлы, установленные не FrogLock (всего: {1}), например {2}. Переместите их в другую папку или установите в другую папку с помощью --target. Ничего не изменилось.</value>
+  </data>
+  <data name="Refusal_AppOpen" xml:space="preserve">
+    <value>FrogLock открыт, или что-то использует файл в {0}. Закройте FrogLock и повторите попытку. Ничего не изменилось.</value>
+  </data>
+  <data name="Refusal_MissingFile" xml:space="preserve">
+    <value>В {1} нет {0}: пакет неполный. Заново извлеките весь .zip. Ничего не изменилось.</value>
+  </data>
+  <data name="Refusal_ChecksumMismatch" xml:space="preserve">
+    <value>{0} не совпадает со своим хешем в {1}: пакет повреждён. Загрузите и извлеките его заново. Ничего не изменилось.</value>
+  </data>
+  <data name="Refusal_ForeignFilesInLeftover" xml:space="preserve">
+    <value>В {0} есть файлы, не принадлежащие FrogLock, например {1}. Переместите их в другую папку и повторите попытку. Ничего не изменилось.</value>
+  </data>
+  <data name="Refusal_NotAnInstallation" xml:space="preserve">
+    <value>В {0} нет {1}: это не установка FrogLock, и в ней ничего не удаляется. Ничего не изменилось.</value>
+  </data>
+  <data name="Refusal_AppOpenUninstall" xml:space="preserve">
+    <value>FrogLock открыт: {0} используется. Закройте его и снова запустите удаление. Ничего не изменилось.</value>
+  </data>
+  <data name="Refusal_FilesNotDeleted" xml:space="preserve">
+    <value>Не удалось удалить файлы в {1} (всего: {0}), например {2}: возможно, они используются. FrogLock по-прежнему есть в разделе «Приложения»; закройте то, что их использует, и снова запустите удаление.</value>
+  </data>
+  <data name="ProgressUnpacking" xml:space="preserve">
+    <value>Распаковка пакета</value>
+  </data>
+  <data name="Refusal_PackageDamaged" xml:space="preserve">
+    <value>{0} повреждён: пакет внутри не совпадает со своим хешем. Загрузите его заново. Ничего не изменилось.</value>
+  </data>
+</root>

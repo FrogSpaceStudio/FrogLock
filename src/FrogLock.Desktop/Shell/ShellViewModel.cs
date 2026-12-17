@@ -16,8 +16,11 @@ public sealed partial class ShellViewModel : ObservableObject
 {
     public static string RecoveryPendingText => Strings.Shell_AnOperationWasLeftHalffinishedApply;
 
-    private static readonly Route[] _destinations =
-        [new LibraryRoute(), new ExploreRoute(), new ProfilesRoute(), new ActivityRoute(), new ToolsRoute(), new SettingsRoute()];
+    private static readonly Route?[] _destinations =
+    [
+        null, new ExploreRoute(), new LibraryRoute(), null, new ProfilesRoute(), new ActivityRoute(),
+        null, null, null, null, new ToolsRoute(), new SettingsRoute(),
+    ];
 
     private readonly string? _startupFailure;
 
@@ -56,6 +59,9 @@ public sealed partial class ShellViewModel : ObservableObject
                 OnPropertyChanged(nameof(AttentionCount));
                 OnPropertyChanged(nameof(HasAttention));
                 OnPropertyChanged(nameof(ActivityName));
+                OnPropertyChanged(nameof(ToolsAttentionCount));
+                OnPropertyChanged(nameof(HasToolsAttention));
+                OnPropertyChanged(nameof(ToolsName));
             };
         }
     }
@@ -78,6 +84,12 @@ public sealed partial class ShellViewModel : ObservableObject
         ? Strings.Shell_ActivityControl5
         : Localized.Format(Strings.Shell_ActivityNeedAttentionControl5, AttentionCount);
 
+    public int ToolsAttentionCount => Context.State?.Snapshot.GameAttentionCount ?? 0;
+
+    public bool HasToolsAttention => ToolsAttentionCount > 0;
+
+    public string ToolsName => ToolsAttentionCount == 0 ? Strings.Common_Tools : Localized.Format(Strings.Shell_ToolsNeedAttention, ToolsAttentionCount);
+
     public int DestinationIndex
     {
         get => Navigator.CurrentRoute switch
@@ -89,9 +101,9 @@ public sealed partial class ShellViewModel : ObservableObject
         };
         set
         {
-            if (value >= 0 && value < _destinations.Length && CanNavigate)
+            if (value >= 0 && value < _destinations.Length && _destinations[value] is { } route && CanNavigate)
             {
-                Navigator.NavigateTo(_destinations[value]);
+                Navigator.NavigateTo(route);
             }
         }
     }
@@ -118,7 +130,7 @@ public sealed partial class ShellViewModel : ObservableObject
     {
         if (CanNavigate)
         {
-            Navigator.NavigateTo(_destinations[0]);
+            Navigator.NavigateTo(new LibraryRoute());
         }
     }
 

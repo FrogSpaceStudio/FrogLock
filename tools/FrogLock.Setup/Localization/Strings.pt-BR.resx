@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Instalador do FrogLock</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="Installed" xml:space="preserve">
+    <value>Instalado</value>
+  </data>
+  <data name="ThisPackage" xml:space="preserve">
+    <value>Este pacote</value>
+  </data>
+  <data name="Folder" xml:space="preserve">
+    <value>Pasta</value>
+  </data>
+  <data name="NotInstalled" xml:space="preserve">
+    <value>Não instalado</value>
+  </data>
+  <data name="NoPackage" xml:space="preserve">
+    <value>Nenhum</value>
+  </data>
+  <data name="HeadingInstall" xml:space="preserve">
+    <value>Instalar o FrogLock {0}</value>
+  </data>
+  <data name="HeadingRepair" xml:space="preserve">
+    <value>O FrogLock {0} já está instalado</value>
+  </data>
+  <data name="HeadingUpdate" xml:space="preserve">
+    <value>Atualizar o FrogLock para {0}</value>
+  </data>
+  <data name="HeadingDowngrade" xml:space="preserve">
+    <value>Voltar ao FrogLock {0}</value>
+  </data>
+  <data name="HeadingNotInstalled" xml:space="preserve">
+    <value>O FrogLock não está instalado</value>
+  </data>
+  <data name="HeadingInstalled" xml:space="preserve">
+    <value>O FrogLock {0} está instalado</value>
+  </data>
+  <data name="NoPackageNote" xml:space="preserve">
+    <value>Para reparar ou atualizar o FrogLock, abra o FrogLock.Setup.exe de um pacote baixado.</value>
+  </data>
+  <data name="ActionInstall" xml:space="preserve">
+    <value>Instalar</value>
+  </data>
+  <data name="ActionRepair" xml:space="preserve">
+    <value>Reparar</value>
+  </data>
+  <data name="ActionUpdate" xml:space="preserve">
+    <value>Atualizar</value>
+  </data>
+  <data name="ActionDowngrade" xml:space="preserve">
+    <value>Instalar {0}</value>
+  </data>
+  <data name="ActionUninstall" xml:space="preserve">
+    <value>Desinstalar</value>
+  </data>
+  <data name="DescribeInstall" xml:space="preserve">
+    <value>Instala o aplicativo só para você, sem privilégios de administrador, com o atalho no menu Iniciar e a entrada em Aplicativos. Sua biblioteca e suas configurações não são alteradas.</value>
+  </data>
+  <data name="DescribeRepair" xml:space="preserve">
+    <value>Copia e verifica cada arquivo de novo. Sua biblioteca e suas configurações são mantidas.</value>
+  </data>
+  <data name="DescribeUpdate" xml:space="preserve">
+    <value>De {0} para {1}. Copia e verifica cada arquivo, então também repara. Sua biblioteca e suas configurações são mantidas.</value>
+  </data>
+  <data name="DescribeDowngrade" xml:space="preserve">
+    <value>De {0} de volta para {1}, uma versão anterior. Sua biblioteca e suas configurações são mantidas; se a versão mais nova as alterou, a anterior pode não conseguir abri-las.</value>
+  </data>
+  <data name="DescribeUninstall" xml:space="preserve">
+    <value>Remove o aplicativo, o atalho no menu Iniciar e a entrada em Aplicativos. Sua biblioteca e suas configurações são mantidas.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="OpenFrogLock" xml:space="preserve">
+    <value>Abrir o FrogLock</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Tentar de novo</value>
+  </data>
+  <data name="UninstallAnyway" xml:space="preserve">
+    <value>Desinstalar mesmo assim</value>
+  </data>
+  <data name="ConfirmHeading" xml:space="preserve">
+    <value>Desinstalar o FrogLock?</value>
+  </data>
+  <data name="ConfirmBody" xml:space="preserve">
+    <value>O aplicativo, o atalho no menu Iniciar e a entrada em Aplicativos são removidos. Sua biblioteca e suas configurações, em {0}, são mantidas.</value>
+  </data>
+  <data name="ModsHeading" xml:space="preserve">
+    <value>Ainda há mods do FrogLock no Deadlock</value>
+  </data>
+  <data name="ModsBody" xml:space="preserve">
+    <value>Desinstalar não os remove: eles continuam carregando no jogo. Para removê-los, abra o FrogLock, desative-os em Meus mods e feche-o; depois desinstale de novo.</value>
+  </data>
+  <data name="ModsFile" xml:space="preserve">
+    <value>1 arquivo em {0}</value>
+  </data>
+  <data name="ModsFiles" xml:space="preserve">
+    <value>{0} arquivos em {1}</value>
+  </data>
+  <data name="ModsUnknownHeading" xml:space="preserve">
+    <value>Não foi possível verificar se há mods no Deadlock</value>
+  </data>
+  <data name="ModsUnknownBody" xml:space="preserve">
+    <value>O instalador não conseguiu ler sua biblioteca. Se o FrogLock aplicou mods ao jogo, desative-os em Meus mods antes de desinstalar: desinstalar não os remove.</value>
+  </data>
+  <data name="ProgressInstall" xml:space="preserve">
+    <value>Instalando o FrogLock {0}</value>
+  </data>
+  <data name="ProgressRepair" xml:space="preserve">
+    <value>Reparando o FrogLock</value>
+  </data>
+  <data name="ProgressUpdate" xml:space="preserve">
+    <value>Atualizando o FrogLock para {0}</value>
+  </data>
+  <data name="ProgressUninstall" xml:space="preserve">
+    <value>Desinstalando o FrogLock</value>
+  </data>
+  <data name="ProgressCopying" xml:space="preserve">
+    <value>Copiando e verificando arquivos</value>
+  </data>
+  <data name="ProgressRemoving" xml:space="preserve">
+    <value>Removendo arquivos</value>
+  </data>
+  <data name="ProgressCount" xml:space="preserve">
+    <value>{0} de {1}</value>
+  </data>
+  <data name="DoneInstall" xml:space="preserve">
+    <value>O FrogLock {0} está instalado</value>
+  </data>
+  <data name="DoneInstallBody" xml:space="preserve">
+    <value>Abra-o daqui ou pelo menu Iniciar: “FrogLock”. Para desinstalá-lo, use Configurações › Aplicativos.</value>
+  </data>
+  <data name="DoneRepair" xml:space="preserve">
+    <value>O FrogLock foi reparado</value>
+  </data>
+  <data name="DoneRepairBody" xml:space="preserve">
+    <value>Cada arquivo corresponde ao seu hash. Sua biblioteca e suas configurações são mantidas.</value>
+  </data>
+  <data name="DoneUpdate" xml:space="preserve">
+    <value>O FrogLock foi atualizado para {0}</value>
+  </data>
+  <data name="DoneUpdateBody" xml:space="preserve">
+    <value>Sua biblioteca e suas configurações são mantidas.</value>
+  </data>
+  <data name="DoneUninstall" xml:space="preserve">
+    <value>O FrogLock foi desinstalado</value>
+  </data>
+  <data name="DoneUninstallBody" xml:space="preserve">
+    <value>Sua biblioteca e suas configurações continuam em {0}; exclua-as manualmente se não as quiser mais.</value>
+  </data>
+  <data name="DoneKept" xml:space="preserve">
+    <value>{0} arquivos que o FrogLock não instalou são mantidos, por exemplo {1}.</value>
+  </data>
+  <data name="DoneCopy" xml:space="preserve">
+    <value>Uma cópia deste desinstalador fica em {0}; o Windows a exclui quando limpa os arquivos temporários.</value>
+  </data>
+  <data name="FailedHeading" xml:space="preserve">
+    <value>O instalador parou</value>
+  </data>
+  <data name="Interrupted" xml:space="preserve">
+    <value>O instalador parou: {0} Execute-o de novo: ele termina o que ficou pela metade.</value>
+  </data>
+  <data name="QuietInstalling" xml:space="preserve">
+    <value>Instalando o FrogLock {0} para este usuário em {1}…</value>
+  </data>
+  <data name="QuietInstalled" xml:space="preserve">
+    <value>O FrogLock {0} está instalado em {1}.</value>
+  </data>
+  <data name="QuietUninstalled" xml:space="preserve">
+    <value>O FrogLock foi desinstalado. Sua biblioteca e suas configurações, em {0}, são mantidas.</value>
+  </data>
+  <data name="Refusal_None" xml:space="preserve">
+    <value>O instalador parou. Nada mudou.</value>
+  </data>
+  <data name="Refusal_NeedsWindows11" xml:space="preserve">
+    <value>O FrogLock precisa do Windows 11 de 64 bits. Nada mudou.</value>
+  </data>
+  <data name="Refusal_Usage" xml:space="preserve">
+    <value>Uso: FrogLock.Setup.exe [--target &lt;pasta&gt;] [--quiet] | --uninstall [--quiet]</value>
+  </data>
+  <data name="Refusal_AlreadyInTarget" xml:space="preserve">
+    <value>Este instalador já está em {0}. Para instalar outra versão, execute o FrogLock.Setup.exe da pasta extraída do .zip. Nada mudou.</value>
+  </data>
+  <data name="Refusal_MissingChecksums" xml:space="preserve">
+    <value>Falta {0} ao lado do instalador, em {1}: o pacote está incompleto. Extraia o .zip inteiro de novo. Nada mudou.</value>
+  </data>
+  <data name="Refusal_UnreadableChecksumLine" xml:space="preserve">
+    <value>{0} tem uma linha que não pode ser lida: “{1}”. O pacote está danificado: extraia o .zip inteiro de novo. Nada mudou.</value>
+  </data>
+  <data name="Refusal_ForeignFilesInTarget" xml:space="preserve">
+    <value>Em {0} há {1} arquivos que o FrogLock não instalou, por exemplo {2}. Mova-os para outra pasta ou instale em outra com --target. Nada mudou.</value>
+  </data>
+  <data name="Refusal_AppOpen" xml:space="preserve">
+    <value>O FrogLock está aberto ou algo está usando um arquivo em {0}. Feche o FrogLock e tente de novo. Nada mudou.</value>
+  </data>
+  <data name="Refusal_MissingFile" xml:space="preserve">
+    <value>Falta {0} em {1}: o pacote está incompleto. Extraia o .zip inteiro de novo. Nada mudou.</value>
+  </data>
+  <data name="Refusal_ChecksumMismatch" xml:space="preserve">
+    <value>{0} não corresponde ao seu hash em {1}: o pacote está danificado. Baixe-o e extraia-o de novo. Nada mudou.</value>
+  </data>
+  <data name="Refusal_ForeignFilesInLeftover" xml:space="preserve">
+    <value>{0} tem arquivos que não são do FrogLock, por exemplo {1}. Mova-os para outra pasta e tente de novo. Nada mudou.</value>
+  </data>
+  <data name="Refusal_NotAnInstallation" xml:space="preserve">
+    <value>{0} não tem {1}: não é uma instalação do FrogLock e nada nela é excluído. Nada mudou.</value>
+  </data>
+  <data name="Refusal_AppOpenUninstall" xml:space="preserve">
+    <value>O FrogLock está aberto: {0} está em uso. Feche-o e desinstale de novo. Nada mudou.</value>
+  </data>
+  <data name="Refusal_FilesNotDeleted" xml:space="preserve">
+    <value>Não foi possível excluir {0} arquivos de {1}, por exemplo {2}: eles podem estar em uso. O FrogLock continua em Aplicativos; feche o que os estiver usando e desinstale de novo.</value>
+  </data>
+  <data name="ProgressUnpacking" xml:space="preserve">
+    <value>Descompactando o pacote</value>
+  </data>
+  <data name="Refusal_PackageDamaged" xml:space="preserve">
+    <value>{0} está danificado: o pacote dentro dele não corresponde ao seu hash. Baixe-o de novo. Nada mudou.</value>
+  </data>
+</root>

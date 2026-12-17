@@ -107,6 +107,25 @@ static int Build(string repository, string? thumbprint, string? timestamp)
 
     var zipHash = Checksums.Hash(zip);
     File.WriteAllText(zip + ".sha256", $"{zipHash}  {Path.GetFileName(zip)}\n");
+
+    var setupExe = Path.Combine(output, name + "-Setup.exe");
+    Bundle.Write(Path.Combine(package, "FrogLock.Setup.exe"), zip, setupExe);
+    if (thumbprint is not null)
+    {
+        Signing.SignFiles([setupExe], thumbprint, timestamp!);
+    }
+
+    var bundled = Bundle.Check(setupExe, zip, zipHash);
+    Console.WriteLine($"    {(bundled.Pass ? "Pasa" : "FALLA")} · {bundled.Name}: {bundled.Detail}");
+    smoke.Add(bundled);
+    if (!bundled.Pass)
+    {
+        Console.Error.WriteLine("FALLA: el Setup.exe no lleva el paquete o no arranca.");
+        return 1;
+    }
+
+    var setupHash = Checksums.Hash(setupExe);
+    File.WriteAllText(setupExe + ".sha256", $"{setupHash}  {Path.GetFileName(setupExe)}\n");
     var runtime = Smoke.RuntimeVersion(Path.Combine(package, "FrogLock.Desktop.runtimeconfig.json"));
     Sbom.Write(Path.Combine(output, name + ".spdx.json"), repository, package, name, version, commit);
     var release = new JsonObject
@@ -126,10 +145,12 @@ static int Build(string repository, string? thumbprint, string? timestamp)
         ["files"] = files.Count,
         ["bytes"] = files.Sum(file => new FileInfo(Path.Combine(package, file)).Length),
         ["zip"] = new JsonObject { ["file"] = Path.GetFileName(zip), ["sha256"] = zipHash, ["bytes"] = new FileInfo(zip).Length },
+        ["setup"] = new JsonObject { ["file"] = Path.GetFileName(setupExe), ["sha256"] = setupHash, ["bytes"] = new FileInfo(setupExe).Length },
         ["smoke"] = new JsonArray(smoke.Select(check => (JsonNode)new JsonObject { ["check"] = check.Name, ["pass"] = check.Pass, ["detail"] = check.Detail }).ToArray()),
     };
     File.WriteAllText(Path.Combine(output, name + ".release.json"), release.ToJsonString(Files.Json) + "\n");
     Console.WriteLine($"OK: {Path.GetRelativePath(repository, zip)} ({new FileInfo(zip).Length / 1_048_576.0:F1} MiB, SHA-256 {zipHash}).");
+    Console.WriteLine($"OK: {Path.GetRelativePath(repository, setupExe)} ({new FileInfo(setupExe).Length / 1_048_576.0:F1} MiB, SHA-256 {setupHash}).");
     return 0;
 }
 
@@ -307,14 +328,13 @@ internal static class Smoke
         var sqlite = SqliteVersion(Path.Combine(folder, "e_sqlite3.dll"));
         Record("SQLite de la carpeta", AtLeast(sqlite, _minimumSqlite), $"e_sqlite3.dll da {sqlite ?? "?"} (mínimo {_minimumSqlite})");
 
-        RunSetup(folder, Record);
+        RunSetup(Path.Combine(folder, "FrogLock.Setup.exe"), "Instalador", Record);
         RunApp(folder, Record);
         return checks;
     }
 
-    private static void RunSetup(string folder, Action<string, bool, string> record)
+    public static void RunSetup(string setup, string check, Action<string, bool, string> record)
     {
-        var setup = Path.Combine(folder, "FrogLock.Setup.exe");
         var start = new ProcessStartInfo(setup) { UseShellExecute = false, RedirectStandardError = true, RedirectStandardOutput = true, StandardErrorEncoding = Encoding.UTF8 };
         start.ArgumentList.Add("--quiet");
         start.ArgumentList.Add("--sin-esta-opcion");
@@ -324,10 +344,10 @@ internal static class Smoke
         var finished = process.WaitForExit(_windowTimeout);
         var usage = finished ? error.Result.Trim() : "";
         var size = new FileInfo(setup).Length / (1024.0 * 1024.0);
-        record("Instalador", finished && process.ExitCode == 1 && usage.Contains("--uninstall", StringComparison.Ordinal),
+        record(check, finished && process.ExitCode == 1 && usage.Contains("--uninstall", StringComparison.Ordinal),
             finished
-                ? $"FrogLock.Setup.exe ({size.ToString("0.0", CultureInfo.InvariantCulture)} MiB) arranca sin ventana y rechaza un argumento desconocido con código {process.ExitCode}: «{usage}»"
-                : $"FrogLock.Setup.exe no terminó en {_windowTimeout.TotalSeconds} s");
+                ? $"{Path.GetFileName(setup)} ({size.ToString("0.0", CultureInfo.InvariantCulture)} MiB) arranca sin ventana y rechaza un argumento desconocido con código {process.ExitCode}: «{usage}»"
+                : $"{Path.GetFileName(setup)} no terminó en {_windowTimeout.TotalSeconds} s");
         if (!finished)
         {
             process.Kill();
@@ -484,6 +504,21 @@ internal static class Signing
 {
     public static string Sign(string package, string thumbprint, string timestamp)
     {
+        var own = Directory.EnumerateFiles(package, "FrogLock.*", SearchOption.AllDirectories)
+            .Where(file => Path.GetExtension(file) is ".exe" or ".dll").Order(StringComparer.Ordinal).ToList();
+        SignFiles(own, thumbprint, timestamp);
+        return $"Firmados y verificados {own.Count} binarios propios con el certificado {thumbprint}.";
+    }
+
+    public static void SignFiles(IReadOnlyList<string> files, string thumbprint, string timestamp)
+    {
+        var signtool = SignTool();
+        Run(signtool, ["sign", "/sha1", thumbprint, "/fd", "SHA256", "/tr", timestamp, "/td", "SHA256", .. files]);
+        Run(signtool, ["verify", "/pa", .. files]);
+    }
+
+    private static string SignTool()
+    {
         var kits = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Windows Kits", "10", "bin");
         var signtool = Directory.Exists(kits)
             ? Directory.EnumerateFiles(kits, "signtool.exe", SearchOption.AllDirectories).Where(path => path.Contains(@"\x64\", StringComparison.OrdinalIgnoreCase)).Order(StringComparer.Ordinal).LastOrDefault()
@@ -493,11 +528,7 @@ internal static class Signing
             throw new InvalidOperationException("No se encontró signtool.exe del SDK de Windows: no se ha firmado nada.");
         }
 
-        var own = Directory.EnumerateFiles(package, "FrogLock.*", SearchOption.AllDirectories)
-            .Where(file => Path.GetExtension(file) is ".exe" or ".dll").Order(StringComparer.Ordinal).ToList();
-        Run(signtool, ["sign", "/sha1", thumbprint, "/fd", "SHA256", "/tr", timestamp, "/td", "SHA256", .. own]);
-        Run(signtool, ["verify", "/pa", .. own]);
-        return $"Firmados y verificados {own.Count} binarios propios con el certificado {thumbprint}.";
+        return signtool;
     }
 
     private static void Run(string signtool, string[] arguments)
@@ -628,5 +659,82 @@ internal static class Sbom
 
         var license = System.Xml.Linq.XDocument.Load(nuspec).Descendants().FirstOrDefault(element => element.Name.LocalName == "license");
         return license?.Attribute("type")?.Value == "expression" ? license.Value.Trim() : "NOASSERTION";
+    }
+}
+
+internal static class Bundle
+{
+    private const string Marker = "FrogLockPackage1";
+
+    public static void Write(string setup, string zip, string output)
+    {
+        using var target = File.Create(output);
+        using (var source = File.OpenRead(setup))
+        {
+            source.CopyTo(target);
+        }
+
+        long length;
+        byte[] hash;
+        using (var source = File.OpenRead(zip))
+        {
+            length = source.Length;
+            hash = System.Security.Cryptography.SHA256.HashData(source);
+            source.Position = 0;
+            source.CopyTo(target);
+        }
+
+        target.Write(BitConverter.GetBytes(length));
+        target.Write(hash);
+        target.Write(Encoding.ASCII.GetBytes(Marker));
+    }
+
+    public static (string Name, bool Pass, string Detail) Check(string output, string zip, string zipHash)
+    {
+        const string name = "Setup.exe con el paquete";
+        var marker = Encoding.ASCII.GetBytes(Marker);
+        using (var file = File.OpenRead(output))
+        {
+            var window = (int)Math.Min(1024 * 1024, file.Length);
+            var tail = new byte[window];
+            file.Seek(-window, SeekOrigin.End);
+            file.ReadExactly(tail);
+            var at = tail.AsSpan().LastIndexOf(marker);
+            if (at < 40)
+            {
+                return (name, false, $"{Path.GetFileName(output)} no tiene el cierre {Marker}");
+            }
+
+            var length = BitConverter.ToInt64(tail, at - 40);
+            var hash = Convert.ToHexStringLower(tail.AsSpan(at - 32, 32));
+            var start = file.Length - window + at - 40 - length;
+            var zipLength = new FileInfo(zip).Length;
+            if (length != zipLength || hash != zipHash || start < 0)
+            {
+                return (name, false, $"el cierre dice {length} bytes y {hash}; el .zip tiene {zipLength} y {zipHash}");
+            }
+
+            file.Position = start;
+            var buffer = new byte[1024 * 1024];
+            using var sha = System.Security.Cryptography.IncrementalHash.CreateHash(System.Security.Cryptography.HashAlgorithmName.SHA256);
+            for (var left = length; left > 0;)
+            {
+                var read = file.Read(buffer, 0, (int)Math.Min(buffer.Length, left));
+                sha.AppendData(buffer, 0, read);
+                left -= read;
+            }
+
+            if (Convert.ToHexStringLower(sha.GetHashAndReset()) != zipHash)
+            {
+                return (name, false, "los bytes que señala el cierre no son los del .zip");
+            }
+        }
+
+        var started = (Pass: false, Detail: "");
+        Smoke.RunSetup(output, name, (_, pass, detail) => started = (pass, detail));
+        var size = new FileInfo(output).Length / 1_048_576.0;
+        return (name, started.Pass, started.Pass
+            ? $"{Path.GetFileName(output)} ({size.ToString("0.0", CultureInfo.InvariantCulture)} MiB) lleva el .zip entero con su huella y arranca sin ventana"
+            : started.Detail);
     }
 }

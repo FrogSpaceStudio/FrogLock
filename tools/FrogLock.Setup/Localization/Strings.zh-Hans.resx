@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>FrogLock 安装程序</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Installed" xml:space="preserve">
+    <value>已安装</value>
+  </data>
+  <data name="ThisPackage" xml:space="preserve">
+    <value>此安装包</value>
+  </data>
+  <data name="Folder" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="NotInstalled" xml:space="preserve">
+    <value>未安装</value>
+  </data>
+  <data name="NoPackage" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="HeadingInstall" xml:space="preserve">
+    <value>安装 FrogLock {0}</value>
+  </data>
+  <data name="HeadingRepair" xml:space="preserve">
+    <value>FrogLock {0} 已安装</value>
+  </data>
+  <data name="HeadingUpdate" xml:space="preserve">
+    <value>将 FrogLock 更新到 {0}</value>
+  </data>
+  <data name="HeadingDowngrade" xml:space="preserve">
+    <value>回退到 FrogLock {0}</value>
+  </data>
+  <data name="HeadingNotInstalled" xml:space="preserve">
+    <value>未安装 FrogLock</value>
+  </data>
+  <data name="HeadingInstalled" xml:space="preserve">
+    <value>FrogLock {0} 已安装</value>
+  </data>
+  <data name="NoPackageNote" xml:space="preserve">
+    <value>要修复或更新 FrogLock，请从下载的安装包中打开 FrogLock.Setup.exe。</value>
+  </data>
+  <data name="ActionInstall" xml:space="preserve">
+    <value>安装</value>
+  </data>
+  <data name="ActionRepair" xml:space="preserve">
+    <value>修复</value>
+  </data>
+  <data name="ActionUpdate" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="ActionDowngrade" xml:space="preserve">
+    <value>安装 {0}</value>
+  </data>
+  <data name="ActionUninstall" xml:space="preserve">
+    <value>卸载</value>
+  </data>
+  <data name="DescribeInstall" xml:space="preserve">
+    <value>仅为你安装此应用，无需管理员权限，并添加“开始”菜单快捷方式和“应用”中的条目。你的库和设置不会被改动。</value>
+  </data>
+  <data name="DescribeRepair" xml:space="preserve">
+    <value>重新复制并检查每个文件。你的库和设置会保留。</value>
+  </data>
+  <data name="DescribeUpdate" xml:space="preserve">
+    <value>从 {0} 更新到 {1}。会复制并检查每个文件，因此也会进行修复。你的库和设置会保留。</value>
+  </data>
+  <data name="DescribeDowngrade" xml:space="preserve">
+    <value>从 {0} 回退到较早的版本 {1}。你的库和设置会保留；如果较新的版本更改过它们，较早的版本可能无法打开它们。</value>
+  </data>
+  <data name="DescribeUninstall" xml:space="preserve">
+    <value>移除此应用、其“开始”菜单快捷方式和“应用”中的条目。你的库和设置会保留。</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="OpenFrogLock" xml:space="preserve">
+    <value>打开 FrogLock</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="UninstallAnyway" xml:space="preserve">
+    <value>仍然卸载</value>
+  </data>
+  <data name="ConfirmHeading" xml:space="preserve">
+    <value>要卸载 FrogLock 吗？</value>
+  </data>
+  <data name="ConfirmBody" xml:space="preserve">
+    <value>将移除此应用、其“开始”菜单快捷方式和“应用”中的条目。你的库和设置（位于 {0}）会保留。</value>
+  </data>
+  <data name="ModsHeading" xml:space="preserve">
+    <value>Deadlock 中仍有 FrogLock 的模组</value>
+  </data>
+  <data name="ModsBody" xml:space="preserve">
+    <value>卸载不会移除它们：它们会继续在游戏中加载。要移除它们，请打开 FrogLock，在“我的模组”中停用它们并关闭 FrogLock，然后再次卸载。</value>
+  </data>
+  <data name="ModsFile" xml:space="preserve">
+    <value>{0} 中有 1 个文件</value>
+  </data>
+  <data name="ModsFiles" xml:space="preserve">
+    <value>{1} 中有 {0} 个文件</value>
+  </data>
+  <data name="ModsUnknownHeading" xml:space="preserve">
+    <value>无法检查 Deadlock 中是否还有模组</value>
+  </data>
+  <data name="ModsUnknownBody" xml:space="preserve">
+    <value>安装程序无法读取你的库。如果 FrogLock 曾向游戏应用模组，请在卸载前在“我的模组”中停用它们：卸载不会移除它们。</value>
+  </data>
+  <data name="ProgressInstall" xml:space="preserve">
+    <value>正在安装 FrogLock {0}</value>
+  </data>
+  <data name="ProgressRepair" xml:space="preserve">
+    <value>正在修复 FrogLock</value>
+  </data>
+  <data name="ProgressUpdate" xml:space="preserve">
+    <value>正在将 FrogLock 更新到 {0}</value>
+  </data>
+  <data name="ProgressUninstall" xml:space="preserve">
+    <value>正在卸载 FrogLock</value>
+  </data>
+  <data name="ProgressCopying" xml:space="preserve">
+    <value>正在复制并检查文件</value>
+  </data>
+  <data name="ProgressRemoving" xml:space="preserve">
+    <value>正在移除文件</value>
+  </data>
+  <data name="ProgressCount" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="DoneInstall" xml:space="preserve">
+    <value>FrogLock {0} 已安装</value>
+  </data>
+  <data name="DoneInstallBody" xml:space="preserve">
+    <value>你可以从这里或“开始”菜单中的“FrogLock”打开它。要卸载它，请使用“设置 › 应用”。</value>
+  </data>
+  <data name="DoneRepair" xml:space="preserve">
+    <value>FrogLock 已修复</value>
+  </data>
+  <data name="DoneRepairBody" xml:space="preserve">
+    <value>每个文件都与其哈希一致。你的库和设置已保留。</value>
+  </data>
+  <data name="DoneUpdate" xml:space="preserve">
+    <value>FrogLock 已更新到 {0}</value>
+  </data>
+  <data name="DoneUpdateBody" xml:space="preserve">
+    <value>你的库和设置已保留。</value>
+  </data>
+  <data name="DoneUninstall" xml:space="preserve">
+    <value>FrogLock 已卸载</value>
+  </data>
+  <data name="DoneUninstallBody" xml:space="preserve">
+    <value>你的库和设置仍在 {0} 中；如果不再需要，请手动删除。</value>
+  </data>
+  <data name="DoneKept" xml:space="preserve">
+    <value>已保留 {0} 个不是由 FrogLock 安装的文件，例如 {1}。</value>
+  </data>
+  <data name="DoneCopy" xml:space="preserve">
+    <value>此卸载程序的一个副本保留在 {0} 中；Windows 清理临时文件时会将其删除。</value>
+  </data>
+  <data name="FailedHeading" xml:space="preserve">
+    <value>安装程序已停止</value>
+  </data>
+  <data name="Interrupted" xml:space="preserve">
+    <value>安装程序已停止：{0} 请再次运行它，它会完成之前未完成的操作。</value>
+  </data>
+  <data name="QuietInstalling" xml:space="preserve">
+    <value>正在为此用户将 FrogLock {0} 安装到 {1}…</value>
+  </data>
+  <data name="QuietInstalled" xml:space="preserve">
+    <value>FrogLock {0} 已安装到 {1}。</value>
+  </data>
+  <data name="QuietUninstalled" xml:space="preserve">
+    <value>FrogLock 已卸载。你的库和设置（位于 {0}）已保留。</value>
+  </data>
+  <data name="Refusal_None" xml:space="preserve">
+    <value>安装程序已停止。没有任何更改。</value>
+  </data>
+  <data name="Refusal_NeedsWindows11" xml:space="preserve">
+    <value>FrogLock 需要 64 位 Windows 11。没有任何更改。</value>
+  </data>
+  <data name="Refusal_Usage" xml:space="preserve">
+    <value>用法: FrogLock.Setup.exe [--target &lt;文件夹&gt;] [--quiet] | --uninstall [--quiet]</value>
+  </data>
+  <data name="Refusal_AlreadyInTarget" xml:space="preserve">
+    <value>此安装程序已位于 {0} 中。要安装其他版本，请运行从 .zip 解压出的文件夹中的 FrogLock.Setup.exe。没有任何更改。</value>
+  </data>
+  <data name="Refusal_MissingChecksums" xml:space="preserve">
+    <value>安装程序旁边（{1} 中）缺少 {0}：安装包不完整。请重新解压整个 .zip。没有任何更改。</value>
+  </data>
+  <data name="Refusal_UnreadableChecksumLine" xml:space="preserve">
+    <value>{0} 中有一行无法读取：“{1}”。安装包已损坏：请重新解压整个 .zip。没有任何更改。</value>
+  </data>
+  <data name="Refusal_ForeignFilesInTarget" xml:space="preserve">
+    <value>{0} 中有 {1} 个不是由 FrogLock 安装的文件，例如 {2}。请将它们移到其他文件夹，或使用 --target 安装到其他文件夹。没有任何更改。</value>
+  </data>
+  <data name="Refusal_AppOpen" xml:space="preserve">
+    <value>FrogLock 已打开，或有程序正在使用 {0} 中的文件。请关闭 FrogLock 后重试。没有任何更改。</value>
+  </data>
+  <data name="Refusal_MissingFile" xml:space="preserve">
+    <value>{1} 中缺少 {0}：安装包不完整。请重新解压整个 .zip。没有任何更改。</value>
+  </data>
+  <data name="Refusal_ChecksumMismatch" xml:space="preserve">
+    <value>{0} 与 {1} 中记录的哈希不一致：安装包已损坏。请重新下载并解压。没有任何更改。</value>
+  </data>
+  <data name="Refusal_ForeignFilesInLeftover" xml:space="preserve">
+    <value>{0} 中有不属于 FrogLock 的文件，例如 {1}。请将它们移到其他文件夹后重试。没有任何更改。</value>
+  </data>
+  <data name="Refusal_NotAnInstallation" xml:space="preserve">
+    <value>{0} 中没有 {1}：它不是 FrogLock 安装，其中的任何内容都不会被删除。没有任何更改。</value>
+  </data>
+  <data name="Refusal_AppOpenUninstall" xml:space="preserve">
+    <value>FrogLock 已打开：{0} 正在使用中。请关闭它后再次卸载。没有任何更改。</value>
+  </data>
+  <data name="Refusal_FilesNotDeleted" xml:space="preserve">
+    <value>无法删除 {1} 中的 {0} 个文件，例如 {2}：它们可能正在使用中。FrogLock 仍在“应用”中；请关闭正在使用它们的程序，然后再次卸载。</value>
+  </data>
+  <data name="ProgressUnpacking" xml:space="preserve">
+    <value>正在解包安装包</value>
+  </data>
+  <data name="Refusal_PackageDamaged" xml:space="preserve">
+    <value>{0} 已损坏：其中的安装包与记录的哈希不一致。请重新下载。没有任何更改。</value>
+  </data>
+</root>

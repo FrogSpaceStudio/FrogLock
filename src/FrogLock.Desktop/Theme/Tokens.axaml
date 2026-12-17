@@ -8,6 +8,7 @@
       <SolidColorBrush x:Key="SurfaceBrush" Color="#171717" />
       <SolidColorBrush x:Key="RaisedBrush" Color="#1F1F1F" />
       <SolidColorBrush x:Key="HoverBrush" Color="#262626" />
+      <SolidColorBrush x:Key="NavHoverBrush" Color="#171717" />
       <SolidColorBrush x:Key="BorderBrush" Color="#303030" />
       <SolidColorBrush x:Key="BorderStrongBrush" Color="#7C7C7C" />
       <SolidColorBrush x:Key="TextBrush" Color="#EDEDED" />
@@ -60,6 +61,7 @@
       <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF" />
       <SolidColorBrush x:Key="RaisedBrush" Color="#F5F5F5" />
       <SolidColorBrush x:Key="HoverBrush" Color="#EDEDED" />
+      <SolidColorBrush x:Key="NavHoverBrush" Color="#EDEDED" />
       <SolidColorBrush x:Key="BorderBrush" Color="#E0E0E0" />
       <SolidColorBrush x:Key="BorderStrongBrush" Color="#767676" />
       <SolidColorBrush x:Key="TextBrush" Color="#171717" />
@@ -177,16 +179,18 @@
   <Thickness x:Key="FootGap">0,8,0,0</Thickness>
   <Thickness x:Key="GroupIndent">32,0,0,0</Thickness>
   <Thickness x:Key="ScreenMargin">24</Thickness>
-  <Thickness x:Key="RailGroupGap">0,16,0,0</Thickness>
+  <x:Double x:Key="RailRowSpacing">4</x:Double>
+  <Thickness x:Key="RailGroupGap">0,6,0,0</Thickness>
   <Thickness x:Key="TitleGap">0,0,16,0</Thickness>
   <Thickness x:Key="ScreenMarginNarrow">16</Thickness>
 
   <x:Double x:Key="ControlHeight">32</x:Double>
   <x:Double x:Key="ButtonMinWidth">88</x:Double>
   <x:Double x:Key="RowHeight">32</x:Double>
+  <x:Double x:Key="SidebarRoomyWidth">264</x:Double>
   <x:Double x:Key="SidebarWidth">232</x:Double>
   <x:Double x:Key="SidebarMediumWidth">200</x:Double>
-  <Thickness x:Key="SidebarNavPadding">8,12,0,8</Thickness>
+  <Thickness x:Key="SidebarNavPadding">8,0,0,4</Thickness>
   <Thickness x:Key="NavItemTrailing">0,0,8,0</Thickness>
   <Thickness x:Key="NavTabEdge">1,1,0,1</Thickness>
   <CornerRadius x:Key="NavTabRadius">8,0,0,8</CornerRadius>
@@ -195,7 +199,9 @@
   <Thickness x:Key="NavTabFlareTop">0,-8,0,0</Thickness>
   <Thickness x:Key="NavTabFlareBottom">0,0,0,-8</Thickness>
   <x:Double x:Key="NavTabFlareStroke">1</x:Double>
-  <Thickness x:Key="BrandInset">16,16,16,0</Thickness>
+  <Thickness x:Key="BrandInset">16,0</Thickness>
+  <x:Double x:Key="BrandZoneHeight">80</x:Double>
+  <x:Double x:Key="BrandZoneHeightMedium">64</x:Double>
   <x:Double x:Key="WindowButtonWidth">46</x:Double>
   <x:Double x:Key="WindowButtonStrip">56</x:Double>
   <x:Double x:Key="WindowButtonStripMedium">48</x:Double>
@@ -203,8 +209,7 @@
   <x:Double x:Key="IconWindowButton">10</x:Double>
   <Thickness x:Key="WindowButtonsReserve">0,0,130,0</Thickness>
   <Thickness x:Key="RailInset">8,0,8,8</Thickness>
-  <Thickness x:Key="PlayModeInset">2</Thickness>
-  <x:Double x:Key="PlayModeItemHeight">28</x:Double>
+  <x:Double x:Key="PlayButtonHeight">44</x:Double>
   <Thickness x:Key="NarrowStripPadding">16,8,146,8</Thickness>
   <Thickness x:Key="ChevronGap">8,0,0,0</Thickness>
   <Thickness x:Key="IconGap">0,0,8,0</Thickness>

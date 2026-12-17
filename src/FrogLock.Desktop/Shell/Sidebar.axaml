@@ -15,17 +15,11 @@
     </Style>
     <Style Selector="StackPanel.nav-entry">
       <Setter Property="Orientation" Value="Horizontal" />
-      <Setter Property="Spacing" Value="{DynamicResource Space2}" />
+      <Setter Property="Spacing" Value="{DynamicResource Space3}" />
     </Style>
     <Style Selector="StackPanel.nav-entry > TextBlock">
       <Setter Property="VerticalAlignment" Value="Center" />
       <Setter Property="TextTrimming" Value="CharacterEllipsis" />
-    </Style>
-    <Style Selector="ListBox#Rail > ListBoxItem">
-      <Setter Property="DockPanel.Dock" Value="Top" />
-    </Style>
-    <Style Selector="ListBox#Rail > ListBoxItem.foot">
-      <Setter Property="DockPanel.Dock" Value="Bottom" />
     </Style>
     <Style Selector="ListBoxItem.group-start">
       <Setter Property="Margin" Value="{DynamicResource RailGroupGap}" />
@@ -34,6 +28,16 @@
       <Setter Property="DockPanel.Dock" Value="Right" />
       <Setter Property="VerticalAlignment" Value="Center" />
       <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="ListBoxItem.soon Path.nav-icon">
+      <Setter Property="StrokeDashArray" Value="1.6,1.3" />
+    </Style>
+    <Style Selector="TextBlock.nav-soon">
+      <Setter Property="DockPanel.Dock" Value="Right" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+      <Setter Property="FontWeight" Value="Normal" />
+      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
     </Style>
 
     <Style Selector="Path.icon">
@@ -95,9 +99,25 @@
       <Setter Property="Data" Value="{DynamicResource IconArc}" />
       <Setter Property="Stroke" Value="{DynamicResource InfoBrush}" />
     </Style>
-    <Style Selector="TextBlock.play-mode">
+    <Style Selector="Button#PlayWithoutAddonsButton">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+      <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="Button#PlayWithoutAddonsButton:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="Button#PlayButton TextBlock">
       <Setter Property="TextWrapping" Value="Wrap" />
       <Setter Property="TextAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button#ProfileZone TextBlock.label">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+    </Style>
+    <Style Selector="Border#BrandZone">
+      <Setter Property="Height" Value="{DynamicResource BrandZoneHeight}" />
+    </Style>
+    <Style Selector="Border#BrandZone[(shell|WindowLayout.Mode)=Medium], Border#BrandZone[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Height" Value="{DynamicResource BrandZoneHeightMedium}" />
     </Style>
     <Style Selector="StackPanel#Brand > Viewbox">
       <Setter Property="VerticalAlignment" Value="Center" />
@@ -111,20 +131,22 @@
                 IsHitTestVisible="False" />
         <Border Name="BrandZone" Background="Transparent" Padding="{DynamicResource BrandInset}"
                 WindowDecorationProperties.ElementRole="TitleBar" AutomationProperties.AccessibilityView="Raw">
-          <StackPanel Name="Brand" Orientation="Horizontal" Spacing="{DynamicResource Space2}">
-            <Viewbox Name="BrandFrog" Width="{DynamicResource BrandMarkSize}" Height="{DynamicResource BrandMarkSize}">
-              <Canvas Width="{StaticResource BrandFrogExtent}" Height="{StaticResource BrandFrogExtent}">
-                <Path Data="{StaticResource BrandFrogInk}" Fill="{DynamicResource BrandInkBrush}" />
-                <Path Data="{StaticResource BrandFrogPaper}" Fill="{DynamicResource BrandPaperBrush}" />
-              </Canvas>
-            </Viewbox>
-            <Viewbox Name="BrandWordmark" Height="{DynamicResource BrandWordmarkHeight}">
-              <Canvas Width="{StaticResource BrandWordmarkExtentWidth}" Height="{StaticResource BrandWordmarkExtentHeight}">
-                <Path Name="BrandWordFrog" Data="{StaticResource BrandWordmarkFrog}" Fill="{DynamicResource AccentBrush}" />
-                <Path Name="BrandWordLock" Data="{StaticResource BrandWordmarkLock}" Fill="{DynamicResource TextBrush}" />
-              </Canvas>
-            </Viewbox>
-          </StackPanel>
+          <Viewbox Name="BrandFit" StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <StackPanel Name="Brand" Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+              <Viewbox Name="BrandFrog" Width="{DynamicResource BrandMarkSize}" Height="{DynamicResource BrandMarkSize}">
+                <Canvas Width="{StaticResource BrandFrogExtent}" Height="{StaticResource BrandFrogExtent}">
+                  <Path Data="{StaticResource BrandFrogInk}" Fill="{DynamicResource BrandInkBrush}" />
+                  <Path Data="{StaticResource BrandFrogPaper}" Fill="{DynamicResource BrandPaperBrush}" />
+                </Canvas>
+              </Viewbox>
+              <Viewbox Name="BrandWordmark" Height="{DynamicResource BrandWordmarkHeight}">
+                <Canvas Width="{StaticResource BrandWordmarkExtentWidth}" Height="{StaticResource BrandWordmarkExtentHeight}">
+                  <Path Name="BrandWordFrog" Data="{StaticResource BrandWordmarkFrog}" Fill="{DynamicResource AccentBrush}" />
+                  <Path Name="BrandWordLock" Data="{StaticResource BrandWordmarkLock}" Fill="{DynamicResource TextBrush}" />
+                </Canvas>
+              </Viewbox>
+            </StackPanel>
+          </Viewbox>
         </Border>
         <ListBox Name="Rail"
                  Grid.Row="1"
@@ -135,10 +157,30 @@
                  AutomationProperties.Name="{x:Static loc:Strings.Shell_Destinations}">
           <ListBox.ItemsPanel>
             <ItemsPanelTemplate>
-              <DockPanel LastChildFill="False" />
+              <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*,Auto,Auto" RowSpacing="{DynamicResource RailRowSpacing}" />
             </ItemsPanelTemplate>
           </ListBox.ItemsPanel>
-          <ListBoxItem AutomationProperties.Name="{x:Static loc:Strings.Shell_LibraryControl1}">
+          <ListBoxItem Grid.Row="0" Classes="soon" IsEnabled="False"
+                       AutomationProperties.Name="{x:Static loc:Strings.Shell_Home}" AutomationProperties.HelpText="{x:Static loc:Strings.Shell_SoonHelp}">
+            <DockPanel>
+              <TextBlock Classes="nav-soon" Text="{x:Static loc:Strings.Shell_Soon}" />
+              <StackPanel Classes="nav-entry">
+                <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
+                  <Path Classes="nav-icon" Data="{DynamicResource IconHome}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
+                </Viewbox>
+                <TextBlock Text="{x:Static loc:Strings.Shell_Home}" />
+              </StackPanel>
+            </DockPanel>
+          </ListBoxItem>
+          <ListBoxItem Grid.Row="1" Classes="group-start" AutomationProperties.Name="{x:Static loc:Strings.Shell_ExploreControl2}">
+            <StackPanel Classes="nav-entry">
+              <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
+                <Path Classes="nav-icon" Data="{DynamicResource IconFindMods}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
+              </Viewbox>
+              <TextBlock Text="{x:Static loc:Strings.Common_Explore}" />
+            </StackPanel>
+          </ListBoxItem>
+          <ListBoxItem Grid.Row="2" AutomationProperties.Name="{x:Static loc:Strings.Shell_LibraryControl1}">
             <StackPanel Classes="nav-entry">
               <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
                 <Path Classes="nav-icon" Data="{DynamicResource IconLibrary}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
@@ -146,15 +188,19 @@
               <TextBlock Text="{x:Static loc:Strings.Common_Library}" />
             </StackPanel>
           </ListBoxItem>
-          <ListBoxItem AutomationProperties.Name="{x:Static loc:Strings.Shell_ExploreControl2}">
-            <StackPanel Classes="nav-entry">
-              <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
-                <Path Classes="nav-icon" Data="{DynamicResource IconExplore}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
-              </Viewbox>
-              <TextBlock Text="{x:Static loc:Strings.Common_Explore}" />
-            </StackPanel>
+          <ListBoxItem Grid.Row="3" Classes="soon" IsEnabled="False"
+                       AutomationProperties.Name="{x:Static loc:Strings.Shell_Locker}" AutomationProperties.HelpText="{x:Static loc:Strings.Shell_SoonHelp}">
+            <DockPanel>
+              <TextBlock Classes="nav-soon" Text="{x:Static loc:Strings.Shell_Soon}" />
+              <StackPanel Classes="nav-entry">
+                <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
+                  <Path Classes="nav-icon" Data="{DynamicResource IconLocker}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
+                </Viewbox>
+                <TextBlock Text="{x:Static loc:Strings.Shell_Locker}" />
+              </StackPanel>
+            </DockPanel>
           </ListBoxItem>
-          <ListBoxItem AutomationProperties.Name="{x:Static loc:Strings.Shell_ProfilesControl4}">
+          <ListBoxItem Grid.Row="4" AutomationProperties.Name="{x:Static loc:Strings.Shell_ProfilesControl4}">
             <StackPanel Classes="nav-entry">
               <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
                 <Path Classes="nav-icon" Data="{DynamicResource IconProfiles}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
@@ -162,7 +208,7 @@
               <TextBlock Text="{x:Static loc:Strings.Common_Profiles}" />
             </StackPanel>
           </ListBoxItem>
-          <ListBoxItem AutomationProperties.Name="{Binding ActivityName}">
+          <ListBoxItem Grid.Row="5" AutomationProperties.Name="{Binding ActivityName}">
             <DockPanel>
               <TextBlock Classes="mono nav-count" Text="{Binding AttentionCount}" IsVisible="{Binding HasAttention}" />
               <StackPanel Classes="nav-entry">
@@ -173,15 +219,66 @@
               </StackPanel>
             </DockPanel>
           </ListBoxItem>
-          <ListBoxItem Classes="group-start" AutomationProperties.Name="{x:Static loc:Strings.Common_Tools}">
-            <StackPanel Classes="nav-entry">
-              <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
-                <Path Classes="nav-icon" Data="{DynamicResource IconTools}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
-              </Viewbox>
-              <TextBlock Text="{x:Static loc:Strings.Common_Tools}" />
-            </StackPanel>
+          <ListBoxItem Grid.Row="6" Classes="soon group-start" IsEnabled="False"
+                       AutomationProperties.Name="{x:Static loc:Strings.Shell_Stats}" AutomationProperties.HelpText="{x:Static loc:Strings.Shell_SoonHelp}">
+            <DockPanel>
+              <TextBlock Classes="nav-soon" Text="{x:Static loc:Strings.Shell_Soon}" />
+              <StackPanel Classes="nav-entry">
+                <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
+                  <Path Classes="nav-icon" Data="{DynamicResource IconStats}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
+                </Viewbox>
+                <TextBlock Text="{x:Static loc:Strings.Shell_Stats}" />
+              </StackPanel>
+            </DockPanel>
           </ListBoxItem>
-          <ListBoxItem Classes="foot" AutomationProperties.Name="{x:Static loc:Strings.Shell_SettingsControlcomma}">
+          <ListBoxItem Grid.Row="7" Classes="soon" IsEnabled="False"
+                       AutomationProperties.Name="{x:Static loc:Strings.Shell_Crosshairs}" AutomationProperties.HelpText="{x:Static loc:Strings.Shell_SoonHelp}">
+            <DockPanel>
+              <TextBlock Classes="nav-soon" Text="{x:Static loc:Strings.Shell_Soon}" />
+              <StackPanel Classes="nav-entry">
+                <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
+                  <Path Classes="nav-icon" Data="{DynamicResource IconCrosshair}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
+                </Viewbox>
+                <TextBlock Text="{x:Static loc:Strings.Shell_Crosshairs}" />
+              </StackPanel>
+            </DockPanel>
+          </ListBoxItem>
+          <ListBoxItem Grid.Row="8" Classes="soon" IsEnabled="False"
+                       AutomationProperties.Name="{x:Static loc:Strings.Shell_Autoexec}" AutomationProperties.HelpText="{x:Static loc:Strings.Shell_SoonHelp}">
+            <DockPanel>
+              <TextBlock Classes="nav-soon" Text="{x:Static loc:Strings.Shell_Soon}" />
+              <StackPanel Classes="nav-entry">
+                <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
+                  <Path Classes="nav-icon" Data="{DynamicResource IconAutoexec}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
+                </Viewbox>
+                <TextBlock Text="{x:Static loc:Strings.Shell_Autoexec}" />
+              </StackPanel>
+            </DockPanel>
+          </ListBoxItem>
+          <ListBoxItem Grid.Row="9" Classes="soon" IsEnabled="False"
+                       AutomationProperties.Name="{x:Static loc:Strings.Shell_Performance}" AutomationProperties.HelpText="{x:Static loc:Strings.Shell_SoonHelp}">
+            <DockPanel>
+              <TextBlock Classes="nav-soon" Text="{x:Static loc:Strings.Shell_Soon}" />
+              <StackPanel Classes="nav-entry">
+                <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
+                  <Path Classes="nav-icon" Data="{DynamicResource IconPerformance}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
+                </Viewbox>
+                <TextBlock Text="{x:Static loc:Strings.Shell_Performance}" />
+              </StackPanel>
+            </DockPanel>
+          </ListBoxItem>
+          <ListBoxItem Grid.Row="11" AutomationProperties.Name="{Binding ToolsName}">
+            <DockPanel>
+              <TextBlock Classes="mono nav-count" Text="{Binding ToolsAttentionCount}" IsVisible="{Binding HasToolsAttention}" />
+              <StackPanel Classes="nav-entry">
+                <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
+                  <Path Classes="nav-icon" Data="{DynamicResource IconTools}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
+                </Viewbox>
+                <TextBlock Text="{x:Static loc:Strings.Common_Tools}" />
+              </StackPanel>
+            </DockPanel>
+          </ListBoxItem>
+          <ListBoxItem Grid.Row="12" AutomationProperties.Name="{x:Static loc:Strings.Shell_SettingsControlcomma}">
             <StackPanel Classes="nav-entry">
               <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
                 <Path Classes="nav-icon" Data="{DynamicResource IconSettings}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
@@ -270,39 +367,30 @@
             </Grid>
 
             <Grid Name="PlayZone" IsVisible="{Binding ShowsPlayZone}">
-              <StackPanel Spacing="{DynamicResource Space2}" Opacity="0" IsHitTestVisible="False" Focusable="False" IsEnabled="False"
+              <StackPanel Spacing="{DynamicResource Space3}" Opacity="0" IsHitTestVisible="False" Focusable="False" IsEnabled="False"
                           AutomationProperties.AccessibilityView="Raw">
-                <ListBox Theme="{DynamicResource PlayModeList}" Focusable="False" AutomationProperties.AccessibilityView="Raw">
-                  <ListBoxItem Focusable="False"><TextBlock Classes="play-mode" Text="{x:Static loc:Strings.Shell_WithMods}" /></ListBoxItem>
-                  <ListBoxItem Focusable="False"><TextBlock Classes="play-mode" Text="{x:Static loc:Strings.Shell_WithoutMods}" /></ListBoxItem>
-                </ListBox>
+                <Border MinHeight="{DynamicResource PlayButtonHeight}" />
                 <Border MinHeight="{DynamicResource ControlHeight}" />
               </StackPanel>
 
-              <StackPanel Name="PlayGroup" Spacing="{DynamicResource Space2}" IsVisible="{Binding ShowsPlay}">
-                <ListBox Name="PlayMode"
-                         Theme="{DynamicResource PlayModeList}"
-                         SelectedIndex="{Binding PlayModeIndex}"
-                         AutomationProperties.Name="{x:Static loc:Strings.Shell_HowToPlay}">
-                  <ListBoxItem Classes="with-mods" AutomationProperties.Name="{x:Static loc:Strings.Shell_WithMods}">
-                    <TextBlock Classes="play-mode" Text="{x:Static loc:Strings.Shell_WithMods}" />
-                  </ListBoxItem>
-                  <ListBoxItem AutomationProperties.Name="{x:Static loc:Strings.Shell_WithoutMods}">
-                    <TextBlock Classes="play-mode" Text="{x:Static loc:Strings.Shell_WithoutMods}" />
-                  </ListBoxItem>
-                </ListBox>
+              <StackPanel Name="PlayGroup" Spacing="{DynamicResource Space3}" IsVisible="{Binding ShowsPlay}">
                 <Button Name="PlayButton"
                         Theme="{DynamicResource PlayButton}"
                         HorizontalAlignment="Stretch"
                         Command="{Binding PlayCommand}"
                         AutomationProperties.Name="{Binding PlayName}">
-                  <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                  <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource Space2}">
                     <Viewbox Width="{DynamicResource IconRow}" Height="{DynamicResource IconRow}" VerticalAlignment="Center">
-                      <Path Classes="icon" Data="{DynamicResource IconPlay}" Stroke="{DynamicResource TextBrush}" />
+                      <Path Data="{DynamicResource IconPlay}" Fill="{Binding $parent[Button].Foreground}" />
                     </Viewbox>
-                    <TextBlock Text="{x:Static loc:Strings.Shell_Play}" VerticalAlignment="Center" />
-                  </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{x:Static loc:Strings.Shell_PlayWithMods}" VerticalAlignment="Center" />
+                  </Grid>
                 </Button>
+                <Button Name="PlayWithoutAddonsButton"
+                        Theme="{DynamicResource FlatButton}"
+                        Classes="text-button"
+                        Content="{x:Static loc:Strings.Shell_PlayWithoutAddons}"
+                        Command="{Binding PlayWithoutAddonsCommand}" />
               </StackPanel>
 
               <ContentControl Name="Plaque"

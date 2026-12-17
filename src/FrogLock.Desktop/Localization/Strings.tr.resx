@@ -13,7 +13,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Activity_ActivityTabs" xml:space="preserve">
-    <value>Etkinlik sekmeleri</value>
+    <value>İndirilenler sekmeleri</value>
   </data>
   <data name="Activity_ApplyChangesToDeadlock" xml:space="preserve">
     <value>Değişiklikleri Deadlock'a uygula</value>
@@ -211,10 +211,10 @@
     <value>FrogLock'un oyun klasörüne yazıp yazamayacağı denetlenemedi. Değişiklikleriniz taslakta korunur. Yeniden deneyin.</value>
   </data>
   <data name="Catalog_ConsentDenied" xml:space="preserve">
-    <value>GameBanana'yı sorgulamaya izin vermediniz, bu yüzden Keşfet hiçbir şey aramaz. Kütüphaneniz değişmez.</value>
+    <value>GameBanana'yı sorgulamaya izin vermediniz, bu yüzden “Mod bul” hiçbir şey aramaz. Kütüphaneniz değişmez.</value>
   </data>
   <data name="Catalog_ConsentRequired" xml:space="preserve">
-    <value>Keşfet, gamebanana.com adresindeki GameBanana kataloğunu sorgular: aradıklarınız ve açtığınız mod sayfaları bu siteye gider. Kütüphaneniz gönderilmez.</value>
+    <value>“Mod bul”, gamebanana.com adresindeki GameBanana kataloğunu sorgular: aradıklarınız ve açtığınız mod sayfaları bu siteye gider. Kütüphaneniz gönderilmez.</value>
   </data>
   <data name="Catalog_InvalidResponse" xml:space="preserve">
     <value>GameBanana, FrogLock'un tanımadığı bir yanıt verdi. Hiçbir şey kaydedilmedi.</value>
@@ -226,10 +226,10 @@
     <value>GameBanana, yeniden sorgulamadan önce {0} saatine kadar beklemenizi istiyor.</value>
   </data>
   <data name="Catalog_NotFound" xml:space="preserve">
-    <value>GameBanana şu anda bu öğeyi göstermiyor. Geçici olabilir: kaydedilenler ve Kütüphaneniz olduğu gibi kalır.</value>
+    <value>GameBanana şu anda bu öğeyi göstermiyor. Geçici olabilir: kaydedilenler ve Modlarım olduğu gibi kalır.</value>
   </data>
   <data name="Catalog_Retired" xml:space="preserve">
-    <value>Bu öğe GameBanana'dan kaldırıldı. Kaydedilenler ve Kütüphaneniz olduğu gibi kalır.</value>
+    <value>Bu öğe GameBanana'dan kaldırıldı. Kaydedilenler ve Modlarım olduğu gibi kalır.</value>
   </data>
   <data name="Catalog_Offline" xml:space="preserve">
     <value>GameBanana'ya bağlanılamadı.</value>
@@ -250,7 +250,7 @@
     <value>1 dosya</value>
   </data>
   <data name="Common_Activity" xml:space="preserve">
-    <value>Etkinlik</value>
+    <value>İndirilenler</value>
   </data>
   <data name="Common_Adopt" xml:space="preserve">
     <value>Sahiplen</value>
@@ -301,7 +301,7 @@
     <value>Tarih bilgisi yok</value>
   </data>
   <data name="Common_Explore" xml:space="preserve">
-    <value>Keşfet</value>
+    <value>Mod bul</value>
   </data>
   <data name="Common_Failed" xml:space="preserve">
     <value>Başarısız</value>
@@ -346,7 +346,7 @@
     <value>profilde</value>
   </data>
   <data name="Common_Library" xml:space="preserve">
-    <value>Kütüphane</value>
+    <value>Modlarım</value>
   </data>
   <data name="Common_Mod" xml:space="preserve">
     <value>mod</value>
@@ -442,7 +442,7 @@
     <value>profil</value>
   </data>
   <data name="Common_Tools" xml:space="preserve">
-    <value>Araçlar</value>
+    <value>Bakım</value>
   </data>
   <data name="Common_Unmounted" xml:space="preserve">
     <value>Bağlı değil</value>
@@ -838,7 +838,7 @@
     <value>dosya veya klasör bulunamadı ({0})</value>
   </data>
   <data name="Failure_OperationNotFound" xml:space="preserve">
-    <value>Bu işlem artık yok. Hiçbir şey değiştirilmedi; güncel işlemleri Etkinlik'te görün.</value>
+    <value>Bu işlem artık yok. Hiçbir şey değiştirilmedi; güncel işlemleri İndirilenler'de veya Bakım › Oyun işlemleri bölümünde görün.</value>
   </data>
   <data name="Failure_OperationNotRetryable" xml:space="preserve">
     <value>Yalnızca başarısız olan, iptal edilen veya kesilen bir işlem yeniden denenebilir. Hiçbir şey değiştirilmedi.</value>
@@ -898,7 +898,7 @@
     <value>Bu set yeni sürümün parçası değil. Hiçbir şey değiştirilmedi.</value>
   </data>
   <data name="Failure_UpdateStillDownloading" xml:space="preserve">
-    <value>“{0}” yeni sürümünün dosyaları hâlâ iniyor. Etkinlik'te bitmelerini bekleyin; kopyanız olduğu gibi kalır.</value>
+    <value>“{0}” yeni sürümünün dosyaları hâlâ iniyor. İndirilenler'de bitmelerini bekleyin; kopyanız olduğu gibi kalır.</value>
   </data>
   <data name="Failure_WorkerDidNotStart" xml:space="preserve">
     <value>başlamadı ({0})</value>
@@ -1027,7 +1027,7 @@
     <value>Yeni sürüm indirildi</value>
   </data>
   <data name="FilePicker_NoSetMarkedDeactivates" xml:space="preserve">
-    <value>Hiçbir set işaretli değilken kaydetmek, Kütüphane'deki anahtarı gibi “{0}” modunu {1} devre dışı bırakır. Set seçiminiz korunur ve etkinleştirdiğinizde geri gelir.</value>
+    <value>Hiçbir set işaretli değilken kaydetmek, Modlarım'daki anahtarı gibi “{0}” modunu {1} devre dışı bırakır. Set seçiminiz korunur ve etkinleştirdiğinizde geri gelir.</value>
   </data>
   <data name="FilePicker_NoSpace" xml:space="preserve">
     <value>Yer yok: indirme diskinde {0} daha gerekiyor. Yer açın veya bir dosyanın işaretini kaldırın; hiçbir şey sıraya alınmadı.</value>
@@ -1105,7 +1105,7 @@
     <value>dosyanın kendisi</value>
   </data>
   <data name="FilePicker_TheNewFilesAreDownloading" xml:space="preserve">
-    <value>Yeni dosyalar iniyor. İlerlemeleri Etkinlik'te.</value>
+    <value>Yeni dosyalar iniyor. İlerlemeleri İndirilenler'de.</value>
   </data>
   <data name="FilePicker_TheNewVersion" xml:space="preserve">
     <value>Yeni sürüm</value>
@@ -1117,7 +1117,7 @@
     <value>Bu yerel modun özgün dosyası eksik. “Yerel dosya ekle” ile yeniden ekleyin; seçiminiz değişmez.</value>
   </data>
   <data name="FilePicker_TheOriginalFileWasMissing" xml:space="preserve">
-    <value>Özgün dosya eksik veya bozuktu: aynı sürüm GameBanana'dan yeniden istendi. İlerlemesi Etkinlik'te; bittiğinde FrogLock özetin kurduğunuzla aynı olduğunu denetler.</value>
+    <value>Özgün dosya eksik veya bozuktu: aynı sürüm GameBanana'dan yeniden istendi. İlerlemesi İndirilenler'de; bittiğinde FrogLock özetin kurduğunuzla aynı olduğunu denetler.</value>
   </data>
   <data name="FilePicker_TheseAreNewBytesReview" xml:space="preserve">
     <value>Bunlar yeni baytlar: yeni sürümü kullanmak için her yeni dosyanın incelemesini gözden geçirip onaylayın. Kopyanız olduğu gibi kalır.</value>
@@ -1747,10 +1747,10 @@
     <value>Yetişkin içerik (GameBanana'ya göre)</value>
   </data>
   <data name="ModDetail_BackToExplore" xml:space="preserve">
-    <value>Keşfet'e dön</value>
+    <value>Mod aramaya dön</value>
   </data>
   <data name="ModDetail_BackToExploreAltLeft" xml:space="preserve">
-    <value>Keşfet'e dön, Alt+Left</value>
+    <value>Mod aramaya dön, Alt+Left</value>
   </data>
   <data name="ModDetail_CannotCheckLinkOutsideGameBanana" xml:space="preserve">
     <value>Denetlenemez: GameBanana dışında bağlantı</value>
@@ -1846,7 +1846,7 @@
     <value>Kütüphanenizde</value>
   </data>
   <data name="ModDetail_InYourLibrarySinceWhether" xml:space="preserve">
-    <value>{0} tarihinden beri kütüphanenizde. Seçilip seçilmeyeceğine Kütüphane'de karar verilir.</value>
+    <value>{0} tarihinden beri kütüphanenizde. Seçilip seçilmeyeceğine Modlarım'da karar verilir.</value>
   </data>
   <data name="ModDetail_License" xml:space="preserve">
     <value>Lisans</value>
@@ -1870,7 +1870,7 @@
     <value>Bildirilmedi</value>
   </data>
   <data name="ModDetail_NothingWasSavedAndYour" xml:space="preserve">
-    <value>Hiçbir şey kaydedilmedi ve kütüphaneniz değişmez. Yeniden deneyebilir veya Keşfet'e dönebilirsiniz.</value>
+    <value>Hiçbir şey kaydedilmedi ve kütüphaneniz değişmez. Yeniden deneyebilir veya mod aramaya dönebilirsiniz.</value>
   </data>
   <data name="ModDetail_Rating" xml:space="preserve">
     <value>Derece: {0}</value>
@@ -1930,10 +1930,10 @@
     <value>Yüklenme: {0}</value>
   </data>
   <data name="ModDetail_ViewInExplore" xml:space="preserve">
-    <value>Keşfet'te gör</value>
+    <value>“Mod bul” bölümünde gör</value>
   </data>
   <data name="ModDetail_ViewInLibrary" xml:space="preserve">
-    <value>Kütüphane'de gör</value>
+    <value>Modlarım'da gör</value>
   </data>
   <data name="ModDetail_ViewsOnGameBanana" xml:space="preserve">
     <value>GameBanana'daki görüntülenme: {0}</value>
@@ -1975,7 +1975,7 @@
     <value>{0} yabancı dosya</value>
   </data>
   <data name="Onboarding_FrogLockDidNotPlaceThem" xml:space="preserve">
-    <value>Onları FrogLock yerleştirmedi: dokunulmazlar ve siz Araçlar › Yabancı dosyalar bölümünde ne yapacağınıza karar verene kadar uygulama engelli kalır. Kurulum burada devam eder.</value>
+    <value>Onları FrogLock yerleştirmedi: dokunulmazlar ve siz Bakım › Yabancı dosyalar bölümünde ne yapacağınıza karar verene kadar uygulama engelli kalır. Kurulum burada devam eder.</value>
   </data>
   <data name="Onboarding_FrogLockFolders" xml:space="preserve">
     <value>FrogLock klasörleri</value>
@@ -2035,7 +2035,7 @@
     <value>Tanındı, FrogLock bloğu var</value>
   </data>
   <data name="Onboarding_SampleDataExploreShowsSynthetic" xml:space="preserve">
-    <value>Örnek veriler: Keşfet yapay yanıtlar gösterir ve hiçbir yere bağlanmaz. Burada verdiğiniz kararlar FrogLock GameBanana'yı sorguladığında geçerli olur.</value>
+    <value>Örnek veriler: “Mod bul” yapay yanıtlar gösterir ve hiçbir yere bağlanmaz. Burada verdiğiniz kararlar FrogLock GameBanana'yı sorguladığında geçerli olur.</value>
   </data>
   <data name="Onboarding_SkipForNow" xml:space="preserve">
     <value>Şimdilik atla</value>
@@ -2332,7 +2332,7 @@
     <value>Daraltıldı</value>
   </data>
   <data name="PlanReview_ContainsWhichFrogLockDidNot" xml:space="preserve">
-    <value>{0} içinde FrogLock'un yerleştirmediği {1} var. Uygulamak için Araçlar › Yabancı dosyalar bölümündeki “Dışarı taşı…” ile klasörden çıkarın; FrogLock siz istemedikçe ona dokunmaz.</value>
+    <value>{0} içinde FrogLock'un yerleştirmediği {1} var. Uygulamak için Bakım › Yabancı dosyalar bölümündeki “Dışarı taşı…” ile klasörden çıkarın; FrogLock siz istemedikçe ona dokunmaz.</value>
   </data>
   <data name="PlanReview_ContentOfIsMissingFrom" xml:space="preserve">
     <value>{0} içeriği FrogLock deposunda yok. Yeniden içe aktarın veya profilden kaldırın.</value>
@@ -2440,7 +2440,7 @@
     <value>Uygulanmadı: plan başka bir kurulum içindi. Oyun değişmedi ve seçiminiz korunur. Seçili kurulumun planını incelemek için Uygula'yı açın.</value>
   </data>
   <data name="PlanReview_NotAppliedThePlanWould" xml:space="preserve">
-    <value>Uygulanmadı: plan başka bir FrogLock kütüphanesine ait {0} dosyayı kaldırırdı ve bu kütüphane onları geri yükleyemezdi. Oyun değişmedi ve hiçbir şey silinmedi. Onları Araçlar › Yabancı dosyalar bölümünde sahiplenin veya yüklenmemeleri için bloğu kaldırın.</value>
+    <value>Uygulanmadı: plan başka bir FrogLock kütüphanesine ait {0} dosyayı kaldırırdı ve bu kütüphane onları geri yükleyemezdi. Oyun değişmedi ve hiçbir şey silinmedi. Onları Bakım › Yabancı dosyalar bölümünde sahiplenin veya yüklenmemeleri için bloğu kaldırın.</value>
   </data>
   <data name="PlanReview_NotAppliedTheReviewedPlan" xml:space="preserve">
     <value>Uygulanmadı: FrogLock uygulamadan önce kapandığı için incelenen plan artık bellekte değil. Oyun değişmedi ve seçiminiz korunur. Yeniden incelemek için Uygula'yı açın.</value>
@@ -2827,7 +2827,7 @@
     <value>Profil içeriği</value>
   </data>
   <data name="Profiles_ProfileCreatedEmptyActivateIt" xml:space="preserve">
-    <value>Profil boş olarak oluşturuldu. Modlarını Kütüphane'de seçmek için etkinleştirin.</value>
+    <value>Profil boş olarak oluşturuldu. Modlarım'da modlarını seçmek için etkinleştirin.</value>
   </data>
   <data name="Profiles_ProfileListOrder" xml:space="preserve">
     <value>Profil listesi sırası</value>
@@ -2929,7 +2929,7 @@
     <value>Seç: “{0}”</value>
   </data>
   <data name="Profiles_ThisProfileDoesNotChoose" xml:space="preserve">
-    <value>Bu profil henüz hiç mod seçmiyor. Profili seçin ve modlarını Kütüphane'de seçin.</value>
+    <value>Bu profil henüz hiç mod seçmiyor. Profili seçin ve modlarını Modlarım'da seçin.</value>
   </data>
   <data name="Profiles_ThisProfileHasNoUnapplied" xml:space="preserve">
     <value>Bu profilde uygulanmamış değişiklik yok.</value>
@@ -2956,7 +2956,7 @@
     <value> Oyunda olanlar bu profile ait ve planını inceleyip “{0}” profilini uygulayana kadar orada kalır.</value>
   </data>
   <data name="Profiles_WhatThisProfileChoosesNow" xml:space="preserve">
-    <value>Bu profilin şu anda seçtikleri, önceliğe göre: 1. konum kazanır. Bu profil seçiliyken Kütüphane'de düzenleyin.</value>
+    <value>Bu profilin şu anda seçtikleri, önceliğe göre: 1. konum kazanır. Bu profil seçiliyken Modlarım'da düzenleyin.</value>
   </data>
   <data name="Profiles_WillAddToTheGame" xml:space="preserve">
     <value>oyuna {0} ekler</value>
@@ -3193,7 +3193,7 @@
     <value>Hemen uygulanır. Sistemin yüksek karşıtlığı açıkken FrogLock her temada buna uyar.</value>
   </data>
   <data name="Settings_AppliesToWhatGameBananaMarks" xml:space="preserve">
-    <value>Keşfet'te ve mod sayfalarında GameBanana'nın yetişkin olarak işaretlediklerine uygulanır. Hiçbir seçenek zaten kurulu olanları silmez veya devre dışı bırakmaz.</value>
+    <value>“Mod bul” bölümünde ve mod sayfalarında GameBanana'nın yetişkin olarak işaretlediklerine uygulanır. Hiçbir seçenek zaten kurulu olanları silmez veya devre dışı bırakmaz.</value>
   </data>
   <data name="Settings_BrowseTheGameBananaCatalog" xml:space="preserve">
     <value>GameBanana kataloğuna göz at</value>
@@ -3286,7 +3286,7 @@
     <value>keşfet ara ağ internet izin onay explore search network internet permission consent</value>
   </data>
   <data name="Settings_ExploreShowsSyntheticResponsesWritten" xml:space="preserve">
-    <value>Keşfet, FrogLock'u test etmek için yazılmış yapay yanıtlar gösterir. Hiçbir yere bağlanmaz.</value>
+    <value>“Mod bul”, FrogLock'u test etmek için yazılmış yapay yanıtlar gösterir. Hiçbir yere bağlanmaz.</value>
   </data>
   <data name="Settings_FailedTheCheckOnAt" xml:space="preserve">
     <value>{0} {1} tarihinde denetimi geçemedi ({2}): {3}. İçe aktarma kapalı; kütüphaneniz ve oyun değişmez.</value>
@@ -3514,10 +3514,10 @@
     <value>FrogLock'taki tüm metni ölçekler. Hemen uygulanır; satırlar ve denetimler yüksekliklerini korur.</value>
   </data>
   <data name="Settings_TheAddressOfEachImage" xml:space="preserve">
-    <value>Keşfet'te ve mod sayfalarında gösterilen her görselin adresi. Görseller yalıtılmış bir işlemde açılır.</value>
+    <value>“Mod bul” bölümünde ve mod sayfalarında gösterilen her görselin adresi. Görseller yalıtılmış bir işlemde açılır.</value>
   </data>
   <data name="Settings_TheCatalogExploreSearchesAnd" xml:space="preserve">
-    <value>Keşfet'in mod aradığı ve indirdiği katalog. O olmadan kütüphane yerel dosyalarla aynı şekilde çalışır.</value>
+    <value>“Mod bul” bölümünün mod aradığı ve indirdiği katalog. O olmadan kütüphane yerel dosyalarla aynı şekilde çalışır.</value>
   </data>
   <data name="Settings_TheLibraryWorksReadonlyUntil" xml:space="preserve">
     <value>Siz bir kurulum seçene kadar kütüphane salt okunur çalışır.</value>
@@ -3568,7 +3568,7 @@
     <value>Bilgisayarınızdan çıkanlar: bugün yalnızca GameBanana'ya yapılan istekler ve her özellik ayrı ayrı belirlenir. Kütüphaneniz, profilleriniz ve dosyalarınız gönderilmez. Her bağlantıda olduğu gibi site IP adresinizi görür ve her istek FrogLock'un adını ve sürümünü taşır.</value>
   </data>
   <data name="Settings_WhatYouSearchForThe" xml:space="preserve">
-    <value>Aradıklarınız, filtreler ve açtığınız her mod sayfasının numarası. Keşfet ve her modun sayfası için kullanılır.</value>
+    <value>Aradıklarınız, filtreler ve açtığınız her mod sayfasının numarası. “Mod bul” bölümü ve her modun sayfası için kullanılır.</value>
   </data>
   <data name="Settings_WhereFrogLockAppliesYourProfiles" xml:space="preserve">
     <value>FrogLock'un profillerinizi uyguladığı yer. Yalnızca game\citadel içindeki froglock_ klasörlerine ve gameinfo.gi içindeki bloğuna yazar.</value>
@@ -3589,10 +3589,10 @@
     <value>Modlarınızın baytları, her biri bir kez saklanır. Önbellek değildir: buradan temizlenmez.</value>
   </data>
   <data name="Shell_ActivityControl5" xml:space="preserve">
-    <value>Etkinlik, Control+5</value>
+    <value>İndirilenler, Control+5</value>
   </data>
   <data name="Shell_ActivityNeedAttentionControl5" xml:space="preserve">
-    <value>Etkinlik, {0} öğe ilgi bekliyor, Control+5</value>
+    <value>İndirilenler, {0} öğe ilgi bekliyor, Control+5</value>
   </data>
   <data name="Shell_AllApplied" xml:space="preserve">
     <value>Tümü uygulandı</value>
@@ -3646,7 +3646,7 @@
     <value>Hedefler menüsü</value>
   </data>
   <data name="Shell_ExploreControl2" xml:space="preserve">
-    <value>Keşfet, Control+2</value>
+    <value>Mod bul, Control+2</value>
   </data>
   <data name="Shell_FrogLockClosedWhilePreparingChanges" xml:space="preserve">
     <value>FrogLock değişiklikleri hazırlarken, oyuna dokunmadan kapandı. Oyun değişmedi ve hazırlananlar atıldı. Seçiminiz hâlâ kayıtlı.</value>
@@ -3670,7 +3670,7 @@
     <value>Yalıtım kullanılamıyor: içe aktarma kapalı. Kütüphaneniz ve oyun değişmedi.</value>
   </data>
   <data name="Shell_LibraryControl1" xml:space="preserve">
-    <value>Kütüphane, Control+1</value>
+    <value>Modlarım, Control+1</value>
   </data>
   <data name="Shell_LookingForInstallation" xml:space="preserve">
     <value>Kurulum aranıyor</value>
@@ -3700,7 +3700,7 @@
     <value>Profiller, Control+4</value>
   </data>
   <data name="Shell_ProgressIsInActivity" xml:space="preserve">
-    <value>İlerleme Etkinlik'te.</value>
+    <value>İlerleme Bakım › Oyun işlemleri bölümünde.</value>
   </data>
   <data name="Shell_ReadingProfiles" xml:space="preserve">
     <value>Profiller okunuyor</value>
@@ -3841,14 +3841,13 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
 </value>
   </data>
   <data name="Tools_EachFileIsCopiedTo" xml:space="preserve">
-    <value>Her dosya “{0}” konumuna kopyalanır, ardından FrogLock klasöründen kaldırılır. İlerleme Etkinlik'te sürer.</value>
+    <value>Her dosya “{0}” konumuna kopyalanır, ardından FrogLock klasöründen kaldırılır. İlerleme Oyun işlemleri bölümünde sürer.</value>
   </data>
   <data name="Tools_EachOneIsCopiedTo" xml:space="preserve">
-    <value>Her biri kütüphanenize kopyalanır ve yalıtılmış işlemde incelenir. Özgün dosyalar yerinde kalır ve oyun değişmez. Her biri kütüphaneye seçili olmadan, yolundan sahiplenilmiş olarak gelir; ilerleme Etkinlik'te sürer.
-</value>
+    <value>Her biri kütüphanenize kopyalanır ve yalıtılmış işlemde incelenir. Özgün dosyalar yerinde kalır ve oyun değişmez. Her biri kütüphaneye seçili olmadan, yolundan sahiplenilmiş olarak gelir; ilerleme İndirilenler'de sürer.</value>
   </data>
   <data name="Tools_EachOneIsCopiedToYour" xml:space="preserve">
-    <value>Her biri kütüphanenize kopyalanır ve incelenir; özgün dosyalar yerinde kalır. İlerleme Etkinlik'te sürer.</value>
+    <value>Her biri kütüphanenize kopyalanır ve incelenir; özgün dosyalar yerinde kalır. İlerleme İndirilenler'de sürer.</value>
   </data>
   <data name="Tools_FileInAFrogLockFolder" xml:space="preserve">
     <value>FrogLock klasöründe dosya</value>
@@ -3983,7 +3982,7 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>Bilinmeyen bir nedenle hiçbir şey taşınmadı. Oyun değişmedi.</value>
   </data>
   <data name="Tools_NothingWasMovedFrogLockClosed" xml:space="preserve">
-    <value>Hiçbir şey taşınmadı: FrogLock başlamadan önce kapandı. Oyun değişmedi. Araçlar › Yabancı dosyalar'ı açın ve yeniden isteyin.</value>
+    <value>Hiçbir şey taşınmadı: FrogLock başlamadan önce kapandı. Oyun değişmedi. Bakım › Yabancı dosyalar bölümünü açın ve yeniden isteyin.</value>
   </data>
   <data name="Tools_NothingWasMovedGameinfogiCannot" xml:space="preserve">
     <value>Hiçbir şey taşınmadı: gameinfo.gi okunamıyor ve FrogLock sonucu denetleyemiyor. Oyun değişmedi.</value>
@@ -3998,7 +3997,7 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>Hiçbir şey taşınmadı. Oyun değişmedi.{0}</value>
   </data>
   <data name="Tools_NothingWasMovedTheSelected" xml:space="preserve">
-    <value>Hiçbir şey taşınmadı: seçili kurulum artık incelediğiniz kurulum değil. Oyun değişmedi. Araçlar › Yabancı dosyalar bölümünden yeniden isteyin.</value>
+    <value>Hiçbir şey taşınmadı: seçili kurulum artık incelediğiniz kurulum değil. Oyun değişmedi. Bakım › Yabancı dosyalar bölümünden yeniden isteyin.</value>
   </data>
   <data name="Tools_NothingWasMovedThereIs" xml:space="preserve">
     <value>Hiçbir şey taşınmadı: bu kurulumda yarım kalmış bir işlem var. Oyun değişmedi.{0} Önce onu kurtarın.</value>
@@ -4325,10 +4324,10 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>{0} Kütüphanenizde.</value>
   </data>
   <data name="Startup_GameBananaDownloadsAreNotAuthorized" xml:space="preserve">
-    <value>İndirilemedi: bu sürümün GameBanana'dan indirme yolu yoktu. Hiçbir şey eklenmedi; Keşfet'ten yeniden indirin.</value>
+    <value>İndirilemedi: bu sürümün GameBanana'dan indirme yolu yoktu. Hiçbir şey eklenmedi; “Mod bul” bölümünden yeniden indirin.</value>
   </data>
   <data name="Onboarding_GameBananaCatalogAndImages" xml:space="preserve">
-    <value>İndir, bir modun dosyalarını alır: dosyalar yalıtılmış olarak incelenir ve Kütüphane'ye seçili olmadan gelir.</value>
+    <value>“İndir”, bir modun dosyalarını alır: dosyalar yalıtılmış olarak incelenir ve Modlarım'a seçili olmadan gelir.</value>
   </data>
   <data name="Settings_CatalogAndImages" xml:space="preserve">
     <value>Katalog ve küçük resimler</value>
@@ -4487,7 +4486,7 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>İki mod aynı dosyayı değiştirirse listede önce gelen kazanır; buraya taşıdıklarınız siz uygulayana kadar bekler.</value>
   </data>
   <data name="Activity_InProgressHint" xml:space="preserve">
-    <value>İçe aktarmalar, indirmeler ve uyguladığınız değişiklikler sürdükleri boyunca aşamaları ve iptal yoluyla burada görünür.</value>
+    <value>İndirmeler ve içe aktarmalar sürdükleri boyunca aşamaları ve iptal yoluyla burada görünür.</value>
   </data>
   <data name="Activity_AttentionHint" xml:space="preserve">
     <value>Başarısız olan veya kararınızı bekleyenler nedeni ve yapabilecekleriniz ile burada görünür.</value>
@@ -4714,15 +4713,6 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Library_Deactivated" xml:space="preserve">
     <value>Devre dışı</value>
   </data>
-  <data name="Shell_WithMods" xml:space="preserve">
-    <value>Modlu</value>
-  </data>
-  <data name="Shell_WithoutMods" xml:space="preserve">
-    <value>Modsuz</value>
-  </data>
-  <data name="Shell_HowToPlay" xml:space="preserve">
-    <value>Nasıl oynanacak</value>
-  </data>
   <data name="Shell_AppliesWhenDeadlockCloses" xml:space="preserve">
     <value>Deadlock kapanınca uygulanır</value>
   </data>
@@ -4772,7 +4762,7 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>{0} dosya içe aktarılmadı: yalnızca .zip, .7z ve .vpk dosyaları içe aktarılır; FrogLock .rar dosyalarını açmaz.</value>
   </data>
   <data name="Library_TheRestIsImporting" xml:space="preserve">
-    <value>Geri kalanı içe aktarılıyor; Etkinlik'te izleyebilirsiniz.</value>
+    <value>Geri kalanı içe aktarılıyor; İndirilenler'de izleyebilirsiniz.</value>
   </data>
   <data name="Library_YourLibraryHasNotChanged" xml:space="preserve">
     <value>Kütüphaneniz değişmedi.</value>
@@ -4796,7 +4786,7 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>İndirildi. Kütüphanenizde, kapalı durumda.</value>
   </data>
   <data name="ModDetail_DownloadedNeedsReview" xml:space="preserve">
-    <value>İncelenecek bir şey var. Siz Kütüphane'de onaylayana kadar kapalı kalır.</value>
+    <value>İncelenecek bir şey var. Siz Modlarım'da onaylayana kadar kapalı kalır.</value>
   </data>
   <data name="ModDetail_ImageCounter" xml:space="preserve">
     <value>{0}/{1}</value>
@@ -4850,6 +4840,48 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>FrogLock Steam kurulumlarınıza yazmıyor. Etkinleştirdikleriniz korunur ve izin verdiğiniz anda uygulanır.</value>
   </data>
   <data name="Settings_WritePermissionWithdrawn" xml:space="preserve">
-    <value>İzin geri alındı: FrogLock artık kurulumlarınıza yazmıyor. Zaten uygulanmış modlar oyunda kalır; kaldırmak için yeniden izin verin ve onları Kütüphane'de kapatın.</value>
+    <value>İzin geri alındı: FrogLock artık kurulumlarınıza yazmıyor. Zaten uygulanmış modlar oyunda kalır; kaldırmak için yeniden izin verin ve onları Modlarım'da kapatın.</value>
+  </data>
+  <data name="Shell_PlayWithMods" xml:space="preserve">
+    <value>Modlu oyna</value>
+  </data>
+  <data name="Shell_Home" xml:space="preserve">
+    <value>Ana sayfa</value>
+  </data>
+  <data name="Shell_Locker" xml:space="preserve">
+    <value>Dolap</value>
+  </data>
+  <data name="Shell_Stats" xml:space="preserve">
+    <value>İstatistik</value>
+  </data>
+  <data name="Shell_Crosshairs" xml:space="preserve">
+    <value>Nişangâh</value>
+  </data>
+  <data name="Shell_Autoexec" xml:space="preserve">
+    <value>Autoexec</value>
+  </data>
+  <data name="Shell_Performance" xml:space="preserve">
+    <value>Performans</value>
+  </data>
+  <data name="Shell_Soon" xml:space="preserve">
+    <value>Yakında</value>
+  </data>
+  <data name="Shell_SoonHelp" xml:space="preserve">
+    <value>Yakında: henüz kullanılamıyor.</value>
+  </data>
+  <data name="Shell_ToolsNeedAttention" xml:space="preserve">
+    <value>Bakım, {0} öğe ilgi bekliyor</value>
+  </data>
+  <data name="Tools_GameChanges" xml:space="preserve">
+    <value>Oyun işlemleri</value>
+  </data>
+  <data name="Tools_WhatFrogLockDidInTheGame" xml:space="preserve">
+    <value>FrogLock'un oyunda uyguladığı, kaldırdığı ve başlattığı; devam eden veya kararınızı bekleyen işlemler.</value>
+  </data>
+  <data name="Tools_GameChangesTabs" xml:space="preserve">
+    <value>Oyun işlemleri sekmeleri</value>
+  </data>
+  <data name="Tools_GameChangesInProgressHint" xml:space="preserve">
+    <value>FrogLock'un oyuna uyguladığı değişiklikler, başlattığınız oyunlar ve dışarı taşıdıklarınız sürdükleri boyunca aşamaları ve iptal yoluyla burada görünür.</value>
   </data>
 </root>

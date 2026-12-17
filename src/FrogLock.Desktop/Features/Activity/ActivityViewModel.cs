@@ -46,6 +46,13 @@ public sealed record ActivityRow(Guid Id, string Title, StatusKind Kind, string 
     public bool Shows(ActivityRow other) => other is not null && (this with { Action = other.Action }).Equals(other);
 }
 
+public enum ActivityScope
+{
+    Downloads,
+
+    Game,
+}
+
 public sealed record ActivityTab(int Value, string Text);
 
 public sealed partial class ActivityViewModel(
@@ -58,7 +65,8 @@ public sealed partial class ActivityViewModel(
     INavigator navigator,
     Overlays overlays,
     GetModDetail? details = null,
-    RequestThumbnail? thumbnails = null) : ScreenViewModel
+    RequestThumbnail? thumbnails = null,
+    ActivityScope scope = ActivityScope.Downloads) : ScreenViewModel
 {
     private static string[] ImportPhases => [Strings.Activity_CopyingToTheStore, Strings.Activity_Inspecting, Strings.Activity_Extracting, Strings.Activity_SavingToTheLibrary];
 
@@ -71,6 +79,16 @@ public sealed partial class ActivityViewModel(
     private int? _pickedTab;
 
     private bool _showing;
+
+    public ActivityScope Scope => scope;
+
+    public bool ShowsTitle => scope == ActivityScope.Downloads;
+
+    public string TabsName => scope == ActivityScope.Downloads ? Strings.Activity_ActivityTabs : Strings.Tools_GameChangesTabs;
+
+    public string InProgressHint => scope == ActivityScope.Downloads ? Strings.Activity_InProgressHint : Strings.Tools_GameChangesInProgressHint;
+
+    internal Action? ShowForeignFiles { get; set; }
 
     public ObservableCollection<ActivityRow> InProgress { get; } = [];
 
@@ -145,9 +163,9 @@ public sealed partial class ActivityViewModel(
 
     private void Show(AppSnapshot snapshot)
     {
-        Replace(InProgress, [.. snapshot.Unfinished.Select(operation => RowOf(operation, snapshot))], SelectedInProgress, row => SelectedInProgress = row);
-        var attention = snapshot.FailedOperations.Select(operation => FailedRowOf(operation, snapshot))
-            .Concat(snapshot.ReviewRequired.Select(ReviewRowOf))
+        Replace(InProgress, [.. snapshot.Unfinished.Where(Lists).Select(operation => RowOf(operation, snapshot))], SelectedInProgress, row => SelectedInProgress = row);
+        var attention = snapshot.FailedOperations.Where(Lists).Select(operation => FailedRowOf(operation, snapshot))
+            .Concat(scope == ActivityScope.Downloads ? snapshot.ReviewRequired.Select(ReviewRowOf) : [])
             .ToList();
         Replace(Attention, attention, SelectedAttention, row => SelectedAttention = row);
         _showing = true;
@@ -178,6 +196,8 @@ public sealed partial class ActivityViewModel(
             _pickedTab = value.Value;
         }
     }
+
+    private bool Lists(Operation operation) => operation.Kind.WritesGame == (scope == ActivityScope.Game);
 
     private static string Count(string text, int count) => count == 0 ? text : string.Create(CultureInfo.InvariantCulture, $"{text} {count}");
 
@@ -319,7 +339,17 @@ public sealed partial class ActivityViewModel(
                 new RelayCommand(() => overlays.Open(new PlanReviewRoute())))
             : operation.Kind == OperationKind.MoveOut
             ? new ActivityRow(operation.Id, TitleOf(operation, snapshot), StatusKind.Failed, Strings.Common_NotMoved, reason, Strings.Common_ViewForeignFiles,
-                new RelayCommand(() => navigator.NavigateTo(new ToolsRoute())))
+                new RelayCommand(() =>
+                {
+                    if (ShowForeignFiles is { } show)
+                    {
+                        show();
+                    }
+                    else
+                    {
+                        navigator.NavigateTo(new ToolsRoute());
+                    }
+                }))
             : operation.Kind == OperationKind.Launch
             ? new ActivityRow(operation.Id, TitleOf(operation, snapshot), StatusKind.Failed,
                 operation.Failure?.Code == FailureCode.LaunchUnconfirmed ? Strings.Activity_Unconfirmed : Strings.Activity_NotLaunched, reason, null, null)

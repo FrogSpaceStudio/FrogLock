@@ -8,7 +8,7 @@ public sealed record Appearance(ThemePreference Theme, ContrastPreference Contra
     private static readonly string[] _typeScale =
     [
         "ControlContentThemeFontSize", "FontSizeScreenTitle", "FontSizePanelTitle", "FontSizeBody", "FontSizeRow", "FontSizeLabel",
-        "FontSizeMeta", "FontSizeMono", "LineHeightScreenTitle", "LineHeightPanelTitle", "LineHeightBody", "LineHeightRow", "LineHeightMeta",
+        "FontSizeMeta", "FontSizeNav", "FontSizeMono", "LineHeightScreenTitle", "LineHeightPanelTitle", "LineHeightBody", "LineHeightRow", "LineHeightMeta",
         "RowHeightComfortable", "NavItemHeight", "IconRow", "IconBar", "IconMark", "IconPlate", "BrandMarkSize", "BrandWordmarkHeight",
         "FontSizeDisplay", "FontSizeCardTitle", "FontSizeStat", "LineHeightDisplay", "LineHeightCardTitle", "LineHeightStat", "ActivityCardHeight",
         "LibraryCardHeight",

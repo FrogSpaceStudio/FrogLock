@@ -13,7 +13,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Activity_ActivityTabs" xml:space="preserve">
-    <value>Onglets d’activité</value>
+    <value>Onglets des téléchargements</value>
   </data>
   <data name="Activity_ApplyChangesToDeadlock" xml:space="preserve">
     <value>Appliquer les changements à Deadlock</value>
@@ -211,10 +211,10 @@
     <value>Impossible de vérifier si FrogLock peut écrire dans le dossier du jeu. Vos changements sont conservés dans le brouillon. Réessayez.</value>
   </data>
   <data name="Catalog_ConsentDenied" xml:space="preserve">
-    <value>Vous n’avez pas autorisé les requêtes à GameBanana, donc Explorer ne recherche rien. Votre bibliothèque ne change pas.</value>
+    <value>Vous n’avez pas autorisé les requêtes à GameBanana, donc « Trouver des mods » ne recherche rien. Votre bibliothèque ne change pas.</value>
   </data>
   <data name="Catalog_ConsentRequired" xml:space="preserve">
-    <value>Explorer interroge le catalogue GameBanana sur gamebanana.com : ce que vous recherchez et les pages de mods que vous ouvrez sont envoyés à ce site. Votre bibliothèque n’est pas envoyée.</value>
+    <value>« Trouver des mods » interroge le catalogue GameBanana sur gamebanana.com : ce que vous recherchez et les pages de mods que vous ouvrez sont envoyés à ce site. Votre bibliothèque n’est pas envoyée.</value>
   </data>
   <data name="Catalog_InvalidResponse" xml:space="preserve">
     <value>GameBanana a répondu quelque chose que FrogLock ne reconnaît pas. Rien n’a été enregistré.</value>
@@ -226,10 +226,10 @@
     <value>GameBanana vous demande d’attendre jusqu’à {0} avant de l’interroger à nouveau.</value>
   </data>
   <data name="Catalog_NotFound" xml:space="preserve">
-    <value>GameBanana n’affiche pas cet élément pour le moment. C’est peut-être temporaire : ce qui a été enregistré et votre Bibliothèque restent tels quels.</value>
+    <value>GameBanana n’affiche pas cet élément pour le moment. C’est peut-être temporaire : ce qui a été enregistré et « Mes mods » restent tels quels.</value>
   </data>
   <data name="Catalog_Retired" xml:space="preserve">
-    <value>Cet élément a été retiré de GameBanana. Ce qui a été enregistré et votre Bibliothèque restent tels quels.</value>
+    <value>Cet élément a été retiré de GameBanana. Ce qui a été enregistré et « Mes mods » restent tels quels.</value>
   </data>
   <data name="Catalog_Offline" xml:space="preserve">
     <value>Impossible de se connecter à GameBanana.</value>
@@ -250,7 +250,7 @@
     <value>1 fichier</value>
   </data>
   <data name="Common_Activity" xml:space="preserve">
-    <value>Activité</value>
+    <value>Téléchargements</value>
   </data>
   <data name="Common_Adopt" xml:space="preserve">
     <value>Adopter</value>
@@ -301,7 +301,7 @@
     <value>Date non disponible</value>
   </data>
   <data name="Common_Explore" xml:space="preserve">
-    <value>Explorer</value>
+    <value>Trouver des mods</value>
   </data>
   <data name="Common_Failed" xml:space="preserve">
     <value>Échec</value>
@@ -346,7 +346,7 @@
     <value>dans le profil</value>
   </data>
   <data name="Common_Library" xml:space="preserve">
-    <value>Bibliothèque</value>
+    <value>Mes mods</value>
   </data>
   <data name="Common_Mod" xml:space="preserve">
     <value>mod</value>
@@ -442,7 +442,7 @@
     <value>le profil</value>
   </data>
   <data name="Common_Tools" xml:space="preserve">
-    <value>Outils</value>
+    <value>Maintenance</value>
   </data>
   <data name="Common_Unmounted" xml:space="preserve">
     <value>Non monté</value>
@@ -838,7 +838,7 @@
     <value>le fichier ou le dossier est introuvable ({0})</value>
   </data>
   <data name="Failure_OperationNotFound" xml:space="preserve">
-    <value>Cette opération n’existe plus. Rien n’a été modifié ; consultez les opérations en cours dans Activité.</value>
+    <value>Cette opération n’existe plus. Rien n’a été modifié ; consultez les opérations en cours dans Téléchargements ou dans Maintenance › Modifs du jeu.</value>
   </data>
   <data name="Failure_OperationNotRetryable" xml:space="preserve">
     <value>Seule une opération qui a échoué, a été annulée ou a été interrompue peut être relancée. Rien n’a été modifié.</value>
@@ -898,7 +898,7 @@
     <value>Cet ensemble ne fait pas partie de la nouvelle version. Rien n’a été modifié.</value>
   </data>
   <data name="Failure_UpdateStillDownloading" xml:space="preserve">
-    <value>Des fichiers de la nouvelle version de « {0} » sont encore en téléchargement. Attendez qu’ils se terminent dans Activité ; votre copie reste telle quelle.</value>
+    <value>Des fichiers de la nouvelle version de « {0} » sont encore en téléchargement. Attendez qu’ils se terminent dans Téléchargements ; votre copie reste telle quelle.</value>
   </data>
   <data name="Failure_WorkerDidNotStart" xml:space="preserve">
     <value>il n’a pas démarré ({0})</value>
@@ -1027,7 +1027,7 @@
     <value>Nouvelle version téléchargée</value>
   </data>
   <data name="FilePicker_NoSetMarkedDeactivates" xml:space="preserve">
-    <value>Sans ensemble coché, enregistrer désactive « {0} » {1}, comme le fait son interrupteur dans la Bibliothèque. Votre choix d’ensembles est conservé et revient lorsque vous l’activez.</value>
+    <value>Sans ensemble coché, enregistrer désactive « {0} » {1}, comme le fait son interrupteur dans « Mes mods ». Votre choix d’ensembles est conservé et revient lorsque vous l’activez.</value>
   </data>
   <data name="FilePicker_NoSpace" xml:space="preserve">
     <value>Pas d’espace : il manque {0} sur le disque des téléchargements. Libérez de l’espace ou décochez un fichier ; rien n’a été mis en file d’attente.</value>
@@ -1105,7 +1105,7 @@
     <value>le fichier lui-même</value>
   </data>
   <data name="FilePicker_TheNewFilesAreDownloading" xml:space="preserve">
-    <value>Les nouveaux fichiers sont en cours de téléchargement. Leur progression est dans Activité.</value>
+    <value>Les nouveaux fichiers sont en cours de téléchargement. Leur progression est dans Téléchargements.</value>
   </data>
   <data name="FilePicker_TheNewVersion" xml:space="preserve">
     <value>La nouvelle version</value>
@@ -1117,7 +1117,7 @@
     <value>Le fichier d’origine de ce mod local est manquant. Ajoutez-le à nouveau avec « Ajouter un fichier local » ; votre sélection ne change pas.</value>
   </data>
   <data name="FilePicker_TheOriginalFileWasMissing" xml:space="preserve">
-    <value>Le fichier d’origine était manquant ou endommagé : la même version a été redemandée à GameBanana. Sa progression est dans Activité et, une fois terminé, FrogLock vérifie que l’empreinte est celle que vous aviez installée.</value>
+    <value>Le fichier d’origine était manquant ou endommagé : la même version a été redemandée à GameBanana. Sa progression est dans Téléchargements et, une fois terminé, FrogLock vérifie que l’empreinte est celle que vous aviez installée.</value>
   </data>
   <data name="FilePicker_TheseAreNewBytesReview" xml:space="preserve">
     <value>Ce sont de nouveaux octets : consultez l’inspection de chaque nouveau fichier et approuvez-le pour utiliser la nouvelle version. Votre copie reste telle quelle.</value>
@@ -1747,10 +1747,10 @@
     <value>Contenu pour adultes, selon GameBanana</value>
   </data>
   <data name="ModDetail_BackToExplore" xml:space="preserve">
-    <value>Retour à Explorer</value>
+    <value>Retour à « Trouver des mods »</value>
   </data>
   <data name="ModDetail_BackToExploreAltLeft" xml:space="preserve">
-    <value>Retour à Explorer, Alt+Left</value>
+    <value>Retour à « Trouver des mods », Alt+Left</value>
   </data>
   <data name="ModDetail_CannotCheckLinkOutsideGameBanana" xml:space="preserve">
     <value>Vérification impossible : lien hors de GameBanana</value>
@@ -1846,7 +1846,7 @@
     <value>Dans votre bibliothèque</value>
   </data>
   <data name="ModDetail_InYourLibrarySinceWhether" xml:space="preserve">
-    <value>Dans votre bibliothèque depuis le {0}. Le choix de l’utiliser se fait dans Bibliothèque.</value>
+    <value>Dans votre bibliothèque depuis le {0}. Le choix de l’utiliser se fait dans « Mes mods ».</value>
   </data>
   <data name="ModDetail_License" xml:space="preserve">
     <value>Licence</value>
@@ -1870,7 +1870,7 @@
     <value>Non déclarée</value>
   </data>
   <data name="ModDetail_NothingWasSavedAndYour" xml:space="preserve">
-    <value>Rien n’a été enregistré et votre bibliothèque ne change pas. Vous pouvez réessayer ou revenir à Explorer.</value>
+    <value>Rien n’a été enregistré et votre bibliothèque ne change pas. Vous pouvez réessayer ou revenir à « Trouver des mods ».</value>
   </data>
   <data name="ModDetail_Rating" xml:space="preserve">
     <value>Note : {0}</value>
@@ -1930,10 +1930,10 @@
     <value>Mis en ligne le {0}</value>
   </data>
   <data name="ModDetail_ViewInExplore" xml:space="preserve">
-    <value>Voir dans Explorer</value>
+    <value>Voir dans « Trouver des mods »</value>
   </data>
   <data name="ModDetail_ViewInLibrary" xml:space="preserve">
-    <value>Voir dans Bibliothèque</value>
+    <value>Voir dans « Mes mods »</value>
   </data>
   <data name="ModDetail_ViewsOnGameBanana" xml:space="preserve">
     <value>Vues sur GameBanana : {0}</value>
@@ -1975,7 +1975,7 @@
     <value>{0} fichiers étrangers</value>
   </data>
   <data name="Onboarding_FrogLockDidNotPlaceThem" xml:space="preserve">
-    <value>FrogLock ne les a pas placés : ils ne sont pas touchés, et l’application reste bloquée jusqu’à ce que vous décidiez quoi en faire dans Outils › Fichiers étrangers. La configuration reprend ici.</value>
+    <value>FrogLock ne les a pas placés : ils ne sont pas touchés, et l’application reste bloquée jusqu’à ce que vous décidiez quoi en faire dans Maintenance › Fichiers étrangers. La configuration reprend ici.</value>
   </data>
   <data name="Onboarding_FrogLockFolders" xml:space="preserve">
     <value>Dossiers FrogLock</value>
@@ -2035,7 +2035,7 @@
     <value>Reconnu, avec le bloc FrogLock</value>
   </data>
   <data name="Onboarding_SampleDataExploreShowsSynthetic" xml:space="preserve">
-    <value>Données d’exemple : Explorer affiche des réponses synthétiques et ne se connecte nulle part. Ce que vous décidez ici s’appliquera lorsque FrogLock interrogera GameBanana.</value>
+    <value>Données d’exemple : « Trouver des mods » affiche des réponses synthétiques et ne se connecte nulle part. Ce que vous décidez ici s’appliquera lorsque FrogLock interrogera GameBanana.</value>
   </data>
   <data name="Onboarding_SkipForNow" xml:space="preserve">
     <value>Passer pour l’instant</value>
@@ -2332,7 +2332,7 @@
     <value>Réduit</value>
   </data>
   <data name="PlanReview_ContainsWhichFrogLockDidNot" xml:space="preserve">
-    <value>{0} contient {1}, que FrogLock n’a pas placé. Sortez-le du dossier avec « Déplacer… » dans Outils › Fichiers étrangers pour appliquer ; FrogLock n’y touche pas sauf si vous le demandez.</value>
+    <value>{0} contient {1}, que FrogLock n’a pas placé. Sortez-le du dossier avec « Déplacer… » dans Maintenance › Fichiers étrangers pour appliquer ; FrogLock n’y touche pas sauf si vous le demandez.</value>
   </data>
   <data name="PlanReview_ContentOfIsMissingFrom" xml:space="preserve">
     <value>Le contenu de {0} est absent du dépôt FrogLock. Importez-le à nouveau ou retirez-le du profil.</value>
@@ -2440,7 +2440,7 @@
     <value>Non appliqué : le plan concernait une autre installation. Le jeu n’a pas changé et votre sélection est conservée. Ouvrez Appliquer pour examiner le plan de l’installation choisie.</value>
   </data>
   <data name="PlanReview_NotAppliedThePlanWould" xml:space="preserve">
-    <value>Non appliqué : le plan retirerait {0} fichiers appartenant à une autre bibliothèque FrogLock, et celle-ci ne pourrait pas les restaurer. Le jeu n’a pas changé et rien n’a été supprimé. Adoptez-les dans Outils › Fichiers étrangers, ou retirez le bloc pour qu’ils ne se chargent pas.</value>
+    <value>Non appliqué : le plan retirerait {0} fichiers appartenant à une autre bibliothèque FrogLock, et celle-ci ne pourrait pas les restaurer. Le jeu n’a pas changé et rien n’a été supprimé. Adoptez-les dans Maintenance › Fichiers étrangers, ou retirez le bloc pour qu’ils ne se chargent pas.</value>
   </data>
   <data name="PlanReview_NotAppliedTheReviewedPlan" xml:space="preserve">
     <value>Non appliqué : le plan examiné n’est plus en mémoire parce que FrogLock s’est fermé avant de l’appliquer. Le jeu n’a pas changé et votre sélection est conservée. Ouvrez Appliquer pour l’examiner à nouveau.</value>
@@ -2827,7 +2827,7 @@
     <value>Contenu du profil</value>
   </data>
   <data name="Profiles_ProfileCreatedEmptyActivateIt" xml:space="preserve">
-    <value>Profil créé, vide. Activez-le pour choisir ses mods dans la Bibliothèque.</value>
+    <value>Profil créé, vide. Activez-le pour choisir ses mods dans « Mes mods ».</value>
   </data>
   <data name="Profiles_ProfileListOrder" xml:space="preserve">
     <value>Ordre de la liste des profils</value>
@@ -2929,7 +2929,7 @@
     <value>Choisir « {0} »</value>
   </data>
   <data name="Profiles_ThisProfileDoesNotChoose" xml:space="preserve">
-    <value>Ce profil ne choisit encore aucun mod. Sélectionnez-le et choisissez ses mods dans la Bibliothèque.</value>
+    <value>Ce profil ne choisit encore aucun mod. Sélectionnez-le et choisissez ses mods dans « Mes mods ».</value>
   </data>
   <data name="Profiles_ThisProfileHasNoUnapplied" xml:space="preserve">
     <value>Ce profil n’a aucun changement non appliqué.</value>
@@ -2956,7 +2956,7 @@
     <value> Ce qui est dans le jeu appartient à ce profil et y reste jusqu’à ce que vous appliquiez « {0} » après avoir examiné son plan.</value>
   </data>
   <data name="Profiles_WhatThisProfileChoosesNow" xml:space="preserve">
-    <value>Ce que ce profil choisit maintenant, par priorité : la position 1 l’emporte. Modifiez-le dans la Bibliothèque avec ce profil sélectionné.</value>
+    <value>Ce que ce profil choisit maintenant, par priorité : la position 1 l’emporte. Modifiez-le dans « Mes mods » avec ce profil sélectionné.</value>
   </data>
   <data name="Profiles_WillAddToTheGame" xml:space="preserve">
     <value>ajoutera {0} au jeu</value>
@@ -3193,7 +3193,7 @@
     <value>S’applique immédiatement. Lorsque le contraste élevé du système est activé, FrogLock le respecte avec n’importe quel thème.</value>
   </data>
   <data name="Settings_AppliesToWhatGameBananaMarks" xml:space="preserve">
-    <value>S’applique à ce que GameBanana marque comme adulte dans Explorer et sur les pages de mods. Aucune option ne supprime ni ne désactive ce que vous avez déjà installé.</value>
+    <value>S’applique à ce que GameBanana marque comme adulte dans « Trouver des mods » et sur les pages de mods. Aucune option ne supprime ni ne désactive ce que vous avez déjà installé.</value>
   </data>
   <data name="Settings_BrowseTheGameBananaCatalog" xml:space="preserve">
     <value>Parcourir le catalogue GameBanana</value>
@@ -3286,7 +3286,7 @@
     <value>explore search network internet permission consent explorer recherche réseau autorisation consentement</value>
   </data>
   <data name="Settings_ExploreShowsSyntheticResponsesWritten" xml:space="preserve">
-    <value>Explorer affiche des réponses synthétiques écrites pour tester FrogLock. Il ne se connecte nulle part.</value>
+    <value>« Trouver des mods » affiche des réponses synthétiques écrites pour tester FrogLock. Il ne se connecte nulle part.</value>
   </data>
   <data name="Settings_FailedTheCheckOnAt" xml:space="preserve">
     <value>Échec de la vérification le {0} à {1} ({2}) : {3}. L’importation est désactivée ; votre bibliothèque et le jeu ne changent pas.</value>
@@ -3514,10 +3514,10 @@
     <value>Met à l’échelle tout le texte de FrogLock. S’applique immédiatement ; les lignes et les contrôles gardent leur hauteur.</value>
   </data>
   <data name="Settings_TheAddressOfEachImage" xml:space="preserve">
-    <value>L’adresse de chaque image affichée dans Explorer et sur les pages de mods. Les images sont ouvertes dans un processus isolé.</value>
+    <value>L’adresse de chaque image affichée dans « Trouver des mods » et sur les pages de mods. Les images sont ouvertes dans un processus isolé.</value>
   </data>
   <data name="Settings_TheCatalogExploreSearchesAnd" xml:space="preserve">
-    <value>Le catalogue dans lequel Explorer recherche et télécharge des mods. Sans lui, la bibliothèque fonctionne de la même façon avec des fichiers locaux.</value>
+    <value>Le catalogue dans lequel « Trouver des mods » recherche et télécharge des mods. Sans lui, la bibliothèque fonctionne de la même façon avec des fichiers locaux.</value>
   </data>
   <data name="Settings_TheLibraryWorksReadonlyUntil" xml:space="preserve">
     <value>La bibliothèque fonctionne en lecture seule jusqu’à ce que vous en choisissiez une.</value>
@@ -3568,7 +3568,7 @@
     <value>Ce qui quitte votre ordinateur : aujourd’hui, seulement des requêtes à GameBanana, et chaque fonction est décidée séparément. Votre bibliothèque, vos profils et vos fichiers ne sont pas envoyés. Comme pour toute connexion, le site voit votre adresse IP, et chaque requête porte le nom et la version de FrogLock.</value>
   </data>
   <data name="Settings_WhatYouSearchForThe" xml:space="preserve">
-    <value>Ce que vous recherchez, les filtres et le numéro de chaque page de mod que vous ouvrez. Utilisé pour Explorer et la page de chaque mod.</value>
+    <value>Ce que vous recherchez, les filtres et le numéro de chaque page de mod que vous ouvrez. Utilisé pour « Trouver des mods » et la page de chaque mod.</value>
   </data>
   <data name="Settings_WhereFrogLockAppliesYourProfiles" xml:space="preserve">
     <value>Où FrogLock applique vos profils. Il n’écrit que dans ses dossiers froglock_ de game\citadel et dans son bloc de gameinfo.gi.</value>
@@ -3589,10 +3589,10 @@
     <value>Les octets de vos mods, chacun stocké une seule fois. Ce n’est pas un cache : il ne se vide pas d’ici.</value>
   </data>
   <data name="Shell_ActivityControl5" xml:space="preserve">
-    <value>Activité, Control+5</value>
+    <value>Téléchargements, Control+5</value>
   </data>
   <data name="Shell_ActivityNeedAttentionControl5" xml:space="preserve">
-    <value>Activité, {0} requérant votre attention, Control+5</value>
+    <value>Téléchargements, {0} requérant votre attention, Control+5</value>
   </data>
   <data name="Shell_AllApplied" xml:space="preserve">
     <value>Tout appliqué</value>
@@ -3646,7 +3646,7 @@
     <value>Menu des destinations</value>
   </data>
   <data name="Shell_ExploreControl2" xml:space="preserve">
-    <value>Explorer, Control+2</value>
+    <value>Trouver des mods, Control+2</value>
   </data>
   <data name="Shell_FrogLockClosedWhilePreparingChanges" xml:space="preserve">
     <value>FrogLock s’est fermé pendant la préparation des changements, avant de toucher au jeu. Le jeu n’a pas changé et ce qui avait été préparé a été abandonné. Votre sélection est toujours enregistrée.</value>
@@ -3670,7 +3670,7 @@
     <value>Isolement non disponible : l’importation est désactivée. Votre bibliothèque et le jeu n’ont pas changé.</value>
   </data>
   <data name="Shell_LibraryControl1" xml:space="preserve">
-    <value>Bibliothèque, Control+1</value>
+    <value>Mes mods, Control+1</value>
   </data>
   <data name="Shell_LookingForInstallation" xml:space="preserve">
     <value>Recherche de l’installation</value>
@@ -3700,7 +3700,7 @@
     <value>Profils, Control+4</value>
   </data>
   <data name="Shell_ProgressIsInActivity" xml:space="preserve">
-    <value>La progression est dans Activité.</value>
+    <value>La progression est dans Maintenance › Modifs du jeu.</value>
   </data>
   <data name="Shell_ReadingProfiles" xml:space="preserve">
     <value>Lecture des profils</value>
@@ -3841,14 +3841,13 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
 </value>
   </data>
   <data name="Tools_EachFileIsCopiedTo" xml:space="preserve">
-    <value>Chaque fichier est copié dans « {0} » puis retiré du dossier FrogLock. La progression continue dans Activité.</value>
+    <value>Chaque fichier est copié dans « {0} » puis retiré du dossier FrogLock. La progression continue dans Modifs du jeu.</value>
   </data>
   <data name="Tools_EachOneIsCopiedTo" xml:space="preserve">
-    <value>Chacun est copié dans votre bibliothèque et inspecté dans le processus isolé. Les originaux restent où ils sont et le jeu ne change pas. Chacun arrive dans la bibliothèque sans être choisi, comme adopté depuis son chemin ; la progression continue dans Activité.
-</value>
+    <value>Chacun est copié dans votre bibliothèque et inspecté dans le processus isolé. Les originaux restent où ils sont et le jeu ne change pas. Chacun arrive dans la bibliothèque sans être choisi, comme adopté depuis son chemin ; la progression continue dans Téléchargements.</value>
   </data>
   <data name="Tools_EachOneIsCopiedToYour" xml:space="preserve">
-    <value>Chacun est copié dans votre bibliothèque et inspecté ; les originaux restent où ils sont. La progression continue dans Activité.</value>
+    <value>Chacun est copié dans votre bibliothèque et inspecté ; les originaux restent où ils sont. La progression continue dans Téléchargements.</value>
   </data>
   <data name="Tools_FileInAFrogLockFolder" xml:space="preserve">
     <value>Fichier dans un dossier FrogLock</value>
@@ -3983,7 +3982,7 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
     <value>Rien n’a été déplacé pour un motif inconnu. Le jeu n’a pas changé.</value>
   </data>
   <data name="Tools_NothingWasMovedFrogLockClosed" xml:space="preserve">
-    <value>Rien n’a été déplacé : FrogLock s’est fermé avant de commencer. Le jeu n’a pas changé. Ouvrez Outils › Fichiers étrangers et relancez la demande.</value>
+    <value>Rien n’a été déplacé : FrogLock s’est fermé avant de commencer. Le jeu n’a pas changé. Ouvrez Maintenance › Fichiers étrangers et relancez la demande.</value>
   </data>
   <data name="Tools_NothingWasMovedGameinfogiCannot" xml:space="preserve">
     <value>Rien n’a été déplacé : gameinfo.gi ne peut pas être lu et FrogLock ne peut pas vérifier le résultat. Le jeu n’a pas changé.</value>
@@ -3998,7 +3997,7 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
     <value>Rien n’a été déplacé. Le jeu n’a pas changé.{0}</value>
   </data>
   <data name="Tools_NothingWasMovedTheSelected" xml:space="preserve">
-    <value>Rien n’a été déplacé : l’installation sélectionnée n’est plus celle que vous avez examinée. Le jeu n’a pas changé. Relancez la demande dans Outils › Fichiers étrangers.</value>
+    <value>Rien n’a été déplacé : l’installation sélectionnée n’est plus celle que vous avez examinée. Le jeu n’a pas changé. Relancez la demande dans Maintenance › Fichiers étrangers.</value>
   </data>
   <data name="Tools_NothingWasMovedThereIs" xml:space="preserve">
     <value>Rien n’a été déplacé : une opération est restée à moitié faite dans cette installation. Le jeu n’a pas changé.{0} Récupérez-la d’abord.</value>
@@ -4325,10 +4324,10 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
     <value>{0} Dans votre bibliothèque.</value>
   </data>
   <data name="Startup_GameBananaDownloadsAreNotAuthorized" xml:space="preserve">
-    <value>Téléchargement impossible : cette version n’avait aucun moyen de télécharger depuis GameBanana. Rien n’a été ajouté ; téléchargez-le à nouveau depuis Explorer.</value>
+    <value>Téléchargement impossible : cette version n’avait aucun moyen de télécharger depuis GameBanana. Rien n’a été ajouté ; téléchargez-le à nouveau depuis « Trouver des mods ».</value>
   </data>
   <data name="Onboarding_GameBananaCatalogAndImages" xml:space="preserve">
-    <value>Télécharger récupère les fichiers d’un mod : ils sont inspectés de manière isolée et arrivent dans la Bibliothèque sans être choisis.</value>
+    <value>Télécharger récupère les fichiers d’un mod : ils sont inspectés de manière isolée et arrivent dans « Mes mods » sans être choisis.</value>
   </data>
   <data name="Settings_CatalogAndImages" xml:space="preserve">
     <value>Catalogue et miniatures</value>
@@ -4487,7 +4486,7 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
     <value>Si deux mods modifient le même fichier, celui listé en premier l’emporte ; ce que vous déplacez ici reste en attente jusqu’à ce que vous l’appliquiez.</value>
   </data>
   <data name="Activity_InProgressHint" xml:space="preserve">
-    <value>Les importations, les téléchargements et les changements que vous appliquez apparaissent ici pendant leur durée, avec leur phase et un moyen de les annuler.</value>
+    <value>Les téléchargements et les importations apparaissent ici pendant leur durée, avec leur phase et un moyen de les annuler.</value>
   </data>
   <data name="Activity_AttentionHint" xml:space="preserve">
     <value>Ce qui échoue ou attend votre décision apparaît ici, avec son motif et ce que vous pouvez faire.</value>
@@ -4714,15 +4713,6 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
   <data name="Library_Deactivated" xml:space="preserve">
     <value>Désactivé</value>
   </data>
-  <data name="Shell_WithMods" xml:space="preserve">
-    <value>Avec mods</value>
-  </data>
-  <data name="Shell_WithoutMods" xml:space="preserve">
-    <value>Sans mods</value>
-  </data>
-  <data name="Shell_HowToPlay" xml:space="preserve">
-    <value>Comment jouer</value>
-  </data>
   <data name="Shell_AppliesWhenDeadlockCloses" xml:space="preserve">
     <value>S’applique à la fermeture de Deadlock</value>
   </data>
@@ -4772,7 +4762,7 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
     <value>{0} fichiers n’ont pas été importés : seuls les fichiers .zip, .7z et .vpk sont importés ; FrogLock n’ouvre pas les fichiers .rar.</value>
   </data>
   <data name="Library_TheRestIsImporting" xml:space="preserve">
-    <value>Le reste est en cours d’importation ; vous pouvez le suivre dans Activité.</value>
+    <value>Le reste est en cours d’importation ; vous pouvez le suivre dans Téléchargements.</value>
   </data>
   <data name="Library_YourLibraryHasNotChanged" xml:space="preserve">
     <value>Votre bibliothèque n’a pas changé.</value>
@@ -4796,7 +4786,7 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
     <value>Téléchargé. Il est dans votre bibliothèque, désactivé.</value>
   </data>
   <data name="ModDetail_DownloadedNeedsReview" xml:space="preserve">
-    <value>Il y a quelque chose à examiner. Il reste désactivé jusqu’à ce que vous l’approuviez dans Bibliothèque.</value>
+    <value>Il y a quelque chose à examiner. Il reste désactivé jusqu’à ce que vous l’approuviez dans « Mes mods ».</value>
   </data>
   <data name="ModDetail_ImageCounter" xml:space="preserve">
     <value>{0} sur {1}</value>
@@ -4850,6 +4840,48 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
     <value>FrogLock n’écrit pas dans vos installations Steam. Ce que vous activez est conservé et appliqué dès que vous l’autorisez.</value>
   </data>
   <data name="Settings_WritePermissionWithdrawn" xml:space="preserve">
-    <value>Autorisation retirée : FrogLock n’écrit plus dans vos installations. Les mods déjà appliqués restent dans le jeu ; pour les retirer, autorisez-le à nouveau et désactivez-les dans la Bibliothèque.</value>
+    <value>Autorisation retirée : FrogLock n’écrit plus dans vos installations. Les mods déjà appliqués restent dans le jeu ; pour les retirer, autorisez-le à nouveau et désactivez-les dans « Mes mods ».</value>
+  </data>
+  <data name="Shell_PlayWithMods" xml:space="preserve">
+    <value>Jouer avec des mods</value>
+  </data>
+  <data name="Shell_Home" xml:space="preserve">
+    <value>Accueil</value>
+  </data>
+  <data name="Shell_Locker" xml:space="preserve">
+    <value>Vestiaire</value>
+  </data>
+  <data name="Shell_Stats" xml:space="preserve">
+    <value>Stats</value>
+  </data>
+  <data name="Shell_Crosshairs" xml:space="preserve">
+    <value>Viseur</value>
+  </data>
+  <data name="Shell_Autoexec" xml:space="preserve">
+    <value>Autoexec</value>
+  </data>
+  <data name="Shell_Performance" xml:space="preserve">
+    <value>Performances</value>
+  </data>
+  <data name="Shell_Soon" xml:space="preserve">
+    <value>Bientôt</value>
+  </data>
+  <data name="Shell_SoonHelp" xml:space="preserve">
+    <value>Bientôt disponible : pas encore accessible.</value>
+  </data>
+  <data name="Shell_ToolsNeedAttention" xml:space="preserve">
+    <value>Maintenance, {0} requérant votre attention</value>
+  </data>
+  <data name="Tools_GameChanges" xml:space="preserve">
+    <value>Modifs du jeu</value>
+  </data>
+  <data name="Tools_WhatFrogLockDidInTheGame" xml:space="preserve">
+    <value>Ce que FrogLock applique, retire et lance dans le jeu, en cours ou en attente de votre décision.</value>
+  </data>
+  <data name="Tools_GameChangesTabs" xml:space="preserve">
+    <value>Onglets des modifs du jeu</value>
+  </data>
+  <data name="Tools_GameChangesInProgressHint" xml:space="preserve">
+    <value>Les modifications que FrogLock applique au jeu, les parties que vous lancez et ce que vous sortez du dossier apparaissent ici pendant leur durée, avec leur phase et un moyen de les annuler.</value>
   </data>
 </root>

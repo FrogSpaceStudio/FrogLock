@@ -7,7 +7,12 @@ internal sealed class Texts(CultureInfo culture)
 {
     private static readonly ResourceManager _resources = new("FrogLock.Setup.Localization.Strings", typeof(Texts).Assembly);
 
-    public static IReadOnlyList<Language> Languages { get; } = [new("es", "Español"), new("en", "English")];
+    public static IReadOnlyList<Language> Languages { get; } =
+    [
+        new("en", "English"), new("es", "Español"), new("zh-Hans", "简体中文"), new("ru", "Русский"),
+        new("pt-BR", "Português (Brasil)"), new("de", "Deutsch"), new("fr", "Français"), new("pl", "Polski"),
+        new("tr", "Türkçe"), new("ja", "日本語"), new("ko", "한국어"), new("uk", "Українська"),
+    ];
 
     public CultureInfo Culture { get; } = culture;
 
@@ -47,8 +52,18 @@ internal sealed class Texts(CultureInfo culture)
 
     public string FailedHeading => Get(nameof(FailedHeading));
 
-    public static Language For(CultureInfo culture) =>
-        Languages.FirstOrDefault(language => language.Code == culture.TwoLetterISOLanguageName) ?? Languages.Single(language => language.Code == "en");
+    public static Language For(CultureInfo culture)
+    {
+        for (var current = culture; !Equals(current, CultureInfo.InvariantCulture); current = current.Parent)
+        {
+            if (Languages.FirstOrDefault(language => string.Equals(language.Code, current.Name, StringComparison.OrdinalIgnoreCase)) is { } exact)
+            {
+                return exact;
+            }
+        }
+
+        return Languages.FirstOrDefault(language => language.Culture.TwoLetterISOLanguageName == culture.TwoLetterISOLanguageName) ?? Languages[0];
+    }
 
     public string Get(string key) =>
         _resources.GetString(key, Culture) ?? throw new InvalidOperationException($"Falta el texto {key} en Localization/Strings.resx.");

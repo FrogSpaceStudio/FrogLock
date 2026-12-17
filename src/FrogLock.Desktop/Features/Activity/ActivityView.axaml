@@ -140,13 +140,14 @@
       </Grid.ColumnDefinitions>
       <StackPanel Spacing="{DynamicResource Space3}">
         <Grid Name="HeaderRow" Classes="screen-header" ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
-          <TextBlock Classes="screen-title" Text="{x:Static loc:Strings.Common_Activity}" VerticalAlignment="Center" Margin="{DynamicResource TitleGap}" />
+          <TextBlock Classes="screen-title" Text="{x:Static loc:Strings.Common_Activity}" VerticalAlignment="Center" Margin="{DynamicResource TitleGap}"
+                     IsVisible="{Binding ShowsTitle}" />
           <ListBox Name="Views"
                    Grid.Column="1"
                    Theme="{DynamicResource ChoiceList}"
                    ItemsSource="{Binding Tabs}"
                    SelectedItem="{Binding SelectedTab}"
-                   AutomationProperties.Name="{x:Static loc:Strings.Activity_ActivityTabs}">
+                   AutomationProperties.Name="{Binding TabsName}">
             <ListBox.ItemTemplate>
               <DataTemplate x:DataType="activity:ActivityTab">
                 <TextBlock Text="{Binding Text}" />
@@ -168,7 +169,7 @@
             <Border Classes="glyph-plate"><Viewbox Classes="glyph"><Path Data="{DynamicResource IconTrayDown}" /></Viewbox></Border>
             <StackPanel Spacing="{DynamicResource Space1}" VerticalAlignment="Center">
               <TextBlock Classes="body" Text="{x:Static loc:Strings.Activity_NothingIsInProgress}" AutomationProperties.AccessibilityView="Content" />
-              <TextBlock Classes="hint" Text="{x:Static loc:Strings.Activity_InProgressHint}" />
+              <TextBlock Classes="hint" Text="{Binding InProgressHint}" />
             </StackPanel>
           </StackPanel>
         </Border>

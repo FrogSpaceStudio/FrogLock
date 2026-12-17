@@ -11,7 +11,7 @@ namespace FrogLock.Setup;
 
 internal static class Program
 {
-    private const string CopyPrefix = "FrogLock.Setup-";
+    private const string CopyPrefix = PackageSource.TempPrefix;
 
     [STAThread]
     public static int Main(string[] args)
@@ -64,12 +64,12 @@ internal static class Program
         DeleteStaleCopies(self);
         var copy = IsCopy(self) ? Path.GetDirectoryName(self) : null;
         var folder = Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory);
+        using var package = PackageSource.Of(self, folder);
         if (options.Quiet)
         {
-            return options.Uninstall ? QuietUninstall(installation, language) : QuietInstall(folder, installation, language);
+            return options.Uninstall ? QuietUninstall(installation, language) : QuietInstall(package?.Prepare() ?? folder, installation, language);
         }
 
-        var package = File.Exists(Path.Combine(folder, Checksums.FileName)) ? folder : null;
         return ShowWindow(new SetupContext(installation, package, Version(), Installation.DataRoot, options.Uninstall, copy), language);
     }
 

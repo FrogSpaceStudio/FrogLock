@@ -53,6 +53,7 @@ public sealed partial class ShellWindow : Window
 
             WindowLayout.SetMode(this, mode);
             WindowLayout.SetIsShort(this, ClientSize.Height < WindowLayout.ShortBelow);
+            WindowLayout.SetIsRoomy(this, ClientSize.Width >= WindowLayout.RoomyFrom);
         }
     }
 

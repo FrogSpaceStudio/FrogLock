@@ -428,7 +428,8 @@ internal static partial class Registration
         services.AddSingleton<MoveOutWork>();
         services.AddSingleton(provider => new QueuedWork(OperationKind.MoveOut, provider.GetRequiredService<MoveOutWork>().ExecuteAsync));
         services.AddSingleton<ForeignFilesViewModel>();
-        services.AddSingleton<ToolsViewModel>();
+        services.AddSingleton(provider => new ToolsViewModel(provider.GetRequiredService<ForeignFilesViewModel>(),
+            ActivatorUtilities.CreateInstance<ActivityViewModel>(provider, ActivityScope.Game)));
         return services;
     }
 

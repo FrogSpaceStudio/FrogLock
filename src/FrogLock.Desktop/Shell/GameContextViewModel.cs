@@ -390,13 +390,7 @@ public sealed partial class GameContextViewModel : ObservableObject
         ? Localized.Format(Strings.Shell_PlayWithModsOf, InGameName)
         : Localized.Format(Strings.Shell_PlayWithWhatIsInGame, InGameName);
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(PlayName))]
-    public partial int PlayModeIndex { get; set; }
-
-    public bool PlaysWithoutMods => PlayModeIndex == 1;
-
-    public string PlayName => PlaysWithoutMods ? Strings.Shell_PlayWithoutAddons : Localized.Format(Strings.Shell_PlayNamed, PlaySubtitle);
+    public string PlayName => Localized.Format(Strings.Shell_PlayNamed, PlaySubtitle);
 
     public string? PlaqueTitle => Plaque switch
     {
@@ -458,12 +452,10 @@ public sealed partial class GameContextViewModel : ObservableObject
     }
 
     [RelayCommand(CanExecute = nameof(CanPlay))]
-    private Task PlayAsync()
-    {
-        var mode = PlaysWithoutMods ? LaunchWork.WithoutAddons : LaunchWork.Play;
-        PlayModeIndex = 0;
-        return EnqueueLaunchAsync(mode);
-    }
+    private Task PlayAsync() => EnqueueLaunchAsync(LaunchWork.Play);
+
+    [RelayCommand(CanExecute = nameof(CanPlay))]
+    private Task PlayWithoutAddonsAsync() => EnqueueLaunchAsync(LaunchWork.WithoutAddons);
 
     private bool CanPlay() => ShowsPlay && _queue is not null && _requests is not null
         && Snapshot?.Unfinished.Any(operation => operation.Kind == OperationKind.Launch) != true;
@@ -525,6 +517,7 @@ public sealed partial class GameContextViewModel : ObservableObject
         OpenPlanCommand.NotifyCanExecuteChanged();
         ChangeProfileCommand.NotifyCanExecuteChanged();
         PlayCommand.NotifyCanExecuteChanged();
+        PlayWithoutAddonsCommand.NotifyCanExecuteChanged();
         RestoreAddonsCommand.NotifyCanExecuteChanged();
     }
 }

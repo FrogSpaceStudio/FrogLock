@@ -101,7 +101,7 @@
     <value>FrogLock mods are still in Deadlock</value>
   </data>
   <data name="ModsBody" xml:space="preserve">
-    <value>Uninstalling does not remove them: they keep loading in the game. To remove them, open FrogLock, turn them off in the Library and close it; then uninstall again.</value>
+    <value>Uninstalling does not remove them: they keep loading in the game. To remove them, open FrogLock, turn them off in My mods and close it; then uninstall again.</value>
   </data>
   <data name="ModsFile" xml:space="preserve">
     <value>1 file in {0}</value>
@@ -113,7 +113,7 @@
     <value>Could not check for mods in Deadlock</value>
   </data>
   <data name="ModsUnknownBody" xml:space="preserve">
-    <value>The installer could not read your library. If FrogLock applied mods to the game, turn them off in its Library before uninstalling: uninstalling does not remove them.</value>
+    <value>The installer could not read your library. If FrogLock applied mods to the game, turn them off in My mods before uninstalling: uninstalling does not remove them.</value>
   </data>
   <data name="ProgressInstall" xml:space="preserve">
     <value>Installing FrogLock {0}</value>
@@ -222,5 +222,11 @@
   </data>
   <data name="Refusal_FilesNotDeleted" xml:space="preserve">
     <value>{0} files in {1} could not be deleted, for example {2}: they may be in use. FrogLock is still in Apps; close whatever uses them and uninstall again.</value>
+  </data>
+  <data name="ProgressUnpacking" xml:space="preserve">
+    <value>Unpacking the package</value>
+  </data>
+  <data name="Refusal_PackageDamaged" xml:space="preserve">
+    <value>{0} is damaged: the package inside it does not match its checksum. Download it again. Nothing has changed.</value>
   </data>
 </root>

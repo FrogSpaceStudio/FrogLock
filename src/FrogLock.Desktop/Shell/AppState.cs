@@ -66,7 +66,9 @@ public sealed record AppSnapshot(
     public IReadOnlyList<LibraryEntry> ReviewRequired =>
         [.. Entries.Where(entry => Facts.TryGetValue(entry.Id, out var facts) && facts.CannotChoose == ChoiceBlock.ReviewRequired)];
 
-    public int AttentionCount => FailedOperations.Count + ReviewRequired.Count;
+    public int AttentionCount => FailedOperations.Count(operation => !operation.Kind.WritesGame) + ReviewRequired.Count;
+
+    public int GameAttentionCount => FailedOperations.Count(operation => operation.Kind.WritesGame);
 }
 
 public sealed partial class AppState : ObservableObject

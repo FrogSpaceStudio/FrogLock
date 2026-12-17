@@ -13,7 +13,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Activity_ActivityTabs" xml:space="preserve">
-    <value>アクティビティのタブ</value>
+    <value>ダウンロードのタブ</value>
   </data>
   <data name="Activity_ApplyChangesToDeadlock" xml:space="preserve">
     <value>変更を Deadlock に適用</value>
@@ -211,10 +211,10 @@
     <value>FrogLock がゲームフォルダーに書き込めるかどうか確認できませんでした。変更は下書きに保持されています。もう一度お試しください。</value>
   </data>
   <data name="Catalog_ConsentDenied" xml:space="preserve">
-    <value>GameBanana への問い合わせを許可していないため、探索では何も検索しません。ライブラリは変わりません。</value>
+    <value>GameBanana への問い合わせを許可していないため、「MOD を探す」では何も検索しません。ライブラリは変わりません。</value>
   </data>
   <data name="Catalog_ConsentRequired" xml:space="preserve">
-    <value>探索は gamebanana.com の GameBanana カタログに問い合わせます。検索内容と開いた MOD ページはそのサイトに送られます。ライブラリは送信されません。</value>
+    <value>「MOD を探す」は gamebanana.com の GameBanana カタログに問い合わせます。検索内容と開いた MOD ページはそのサイトに送られます。ライブラリは送信されません。</value>
   </data>
   <data name="Catalog_InvalidResponse" xml:space="preserve">
     <value>GameBanana から FrogLock が認識できない応答が返されました。何も保存されていません。</value>
@@ -226,10 +226,10 @@
     <value>GameBanana から、{0} まで次の問い合わせを待つよう求められています。</value>
   </data>
   <data name="Catalog_NotFound" xml:space="preserve">
-    <value>現在 GameBanana にこの項目が表示されていません。一時的な可能性があります。保存済みの内容とライブラリはそのままです。</value>
+    <value>現在 GameBanana にこの項目が表示されていません。一時的な可能性があります。保存済みの内容と「マイ MOD」はそのままです。</value>
   </data>
   <data name="Catalog_Retired" xml:space="preserve">
-    <value>この項目は GameBanana から削除されました。保存済みの内容とライブラリはそのままです。</value>
+    <value>この項目は GameBanana から削除されました。保存済みの内容と「マイ MOD」はそのままです。</value>
   </data>
   <data name="Catalog_Offline" xml:space="preserve">
     <value>GameBanana に接続できませんでした。</value>
@@ -250,7 +250,7 @@
     <value>1 ファイル</value>
   </data>
   <data name="Common_Activity" xml:space="preserve">
-    <value>アクティビティ</value>
+    <value>ダウンロード</value>
   </data>
   <data name="Common_Adopt" xml:space="preserve">
     <value>取り込む</value>
@@ -301,7 +301,7 @@
     <value>日付なし</value>
   </data>
   <data name="Common_Explore" xml:space="preserve">
-    <value>探索</value>
+    <value>MOD を探す</value>
   </data>
   <data name="Common_Failed" xml:space="preserve">
     <value>失敗</value>
@@ -346,7 +346,7 @@
     <value>プロファイル内</value>
   </data>
   <data name="Common_Library" xml:space="preserve">
-    <value>ライブラリ</value>
+    <value>マイ MOD</value>
   </data>
   <data name="Common_Mod" xml:space="preserve">
     <value>MOD</value>
@@ -442,7 +442,7 @@
     <value>プロファイル</value>
   </data>
   <data name="Common_Tools" xml:space="preserve">
-    <value>ツール</value>
+    <value>メンテナンス</value>
   </data>
   <data name="Common_Unmounted" xml:space="preserve">
     <value>未マウント</value>
@@ -838,7 +838,7 @@
     <value>ファイルまたはフォルダーが見つかりませんでした ({0})</value>
   </data>
   <data name="Failure_OperationNotFound" xml:space="preserve">
-    <value>その操作はもう存在しません。何も変更されていません。現在の操作はアクティビティで確認できます。</value>
+    <value>その操作はもう存在しません。何も変更されていません。現在の操作は「ダウンロード」または メンテナンス › ゲームへの変更 で確認できます。</value>
   </data>
   <data name="Failure_OperationNotRetryable" xml:space="preserve">
     <value>再試行できるのは、失敗、キャンセル、または中断された操作だけです。何も変更されていません。</value>
@@ -898,7 +898,7 @@
     <value>そのセットは新しいバージョンに含まれていません。何も変更されていません。</value>
   </data>
   <data name="Failure_UpdateStillDownloading" xml:space="preserve">
-    <value>「{0}」の新しいバージョンのファイルはまだダウンロード中です。アクティビティで完了を待ってください。お使いのコピーは元のままです。</value>
+    <value>「{0}」の新しいバージョンのファイルはまだダウンロード中です。「ダウンロード」で完了を待ってください。お使いのコピーは元のままです。</value>
   </data>
   <data name="Failure_WorkerDidNotStart" xml:space="preserve">
     <value>起動しませんでした ({0})</value>
@@ -1027,7 +1027,7 @@
     <value>新しいバージョンをダウンロード済み</value>
   </data>
   <data name="FilePicker_NoSetMarkedDeactivates" xml:space="preserve">
-    <value>セットにチェックがない状態で保存すると、ライブラリのスイッチと同じく「{0}」{1} が無効になります。セットの選択は保持され、有効にすると元に戻ります。</value>
+    <value>セットにチェックがない状態で保存すると、「マイ MOD」のスイッチと同じく「{0}」{1} が無効になります。セットの選択は保持され、有効にすると元に戻ります。</value>
   </data>
   <data name="FilePicker_NoSpace" xml:space="preserve">
     <value>空き容量が足りません。ダウンロード先のディスクにあと {0} 必要です。空き容量を確保するか、ファイルのチェックを外してください。何もキューに追加されていません。</value>
@@ -1105,7 +1105,7 @@
     <value>ファイル本体</value>
   </data>
   <data name="FilePicker_TheNewFilesAreDownloading" xml:space="preserve">
-    <value>新しいファイルをダウンロード中です。進行状況はアクティビティで確認できます。</value>
+    <value>新しいファイルをダウンロード中です。進行状況は「ダウンロード」で確認できます。</value>
   </data>
   <data name="FilePicker_TheNewVersion" xml:space="preserve">
     <value>新しいバージョン</value>
@@ -1117,7 +1117,7 @@
     <value>このローカル MOD の元ファイルがありません。「ローカルファイルを追加」でもう一度追加してください。選択内容は変わりません。</value>
   </data>
   <data name="FilePicker_TheOriginalFileWasMissing" xml:space="preserve">
-    <value>元ファイルが見つからないか破損していたため、同じバージョンを GameBanana にもう一度リクエストしました。進行状況はアクティビティで確認できます。完了すると、FrogLock はハッシュがインストールしたものと同じか確認します。</value>
+    <value>元ファイルが見つからないか破損していたため、同じバージョンを GameBanana にもう一度リクエストしました。進行状況は「ダウンロード」で確認できます。完了すると、FrogLock はハッシュがインストールしたものと同じか確認します。</value>
   </data>
   <data name="FilePicker_TheseAreNewBytesReview" xml:space="preserve">
     <value>これらは新しいバイトです。新しいバージョンを使用するには、新しい各ファイルの検査結果を確認して承認してください。お使いのコピーは元のままです。</value>
@@ -1747,10 +1747,10 @@
     <value>成人向けコンテンツ (GameBanana による)</value>
   </data>
   <data name="ModDetail_BackToExplore" xml:space="preserve">
-    <value>探索に戻る</value>
+    <value>「MOD を探す」に戻る</value>
   </data>
   <data name="ModDetail_BackToExploreAltLeft" xml:space="preserve">
-    <value>探索に戻る、Alt+Left</value>
+    <value>「MOD を探す」に戻る、Alt+Left</value>
   </data>
   <data name="ModDetail_CannotCheckLinkOutsideGameBanana" xml:space="preserve">
     <value>確認不可: GameBanana 外のリンク</value>
@@ -1846,7 +1846,7 @@
     <value>ライブラリにあります</value>
   </data>
   <data name="ModDetail_InYourLibrarySinceWhether" xml:space="preserve">
-    <value>{0} からライブラリにあります。選択するかどうかはライブラリで決めます。</value>
+    <value>{0} からライブラリにあります。選択するかどうかは「マイ MOD」で決めます。</value>
   </data>
   <data name="ModDetail_License" xml:space="preserve">
     <value>ライセンス</value>
@@ -1870,7 +1870,7 @@
     <value>申告なし</value>
   </data>
   <data name="ModDetail_NothingWasSavedAndYour" xml:space="preserve">
-    <value>何も保存されておらず、ライブラリは変わりません。もう一度試すか、探索に戻ってください。</value>
+    <value>何も保存されておらず、ライブラリは変わりません。もう一度試すか、「MOD を探す」に戻ってください。</value>
   </data>
   <data name="ModDetail_Rating" xml:space="preserve">
     <value>評価: {0}</value>
@@ -1930,10 +1930,10 @@
     <value>{0} にアップロード</value>
   </data>
   <data name="ModDetail_ViewInExplore" xml:space="preserve">
-    <value>探索で表示</value>
+    <value>「MOD を探す」で表示</value>
   </data>
   <data name="ModDetail_ViewInLibrary" xml:space="preserve">
-    <value>ライブラリで表示</value>
+    <value>「マイ MOD」で表示</value>
   </data>
   <data name="ModDetail_ViewsOnGameBanana" xml:space="preserve">
     <value>GameBanana での閲覧数: {0}</value>
@@ -1975,7 +1975,7 @@
     <value>外部ファイル {0} 個</value>
   </data>
   <data name="Onboarding_FrogLockDidNotPlaceThem" xml:space="preserve">
-    <value>FrogLock が配置したものではありません。触れずに残し、ツール › 外部ファイル で対処を決めるまで適用はブロックされます。セットアップはここから再開します。</value>
+    <value>FrogLock が配置したものではありません。触れずに残し、メンテナンス › 外部ファイル で対処を決めるまで適用はブロックされます。セットアップはここから再開します。</value>
   </data>
   <data name="Onboarding_FrogLockFolders" xml:space="preserve">
     <value>FrogLock のフォルダー</value>
@@ -2035,7 +2035,7 @@
     <value>認識済み、FrogLock のブロックあり</value>
   </data>
   <data name="Onboarding_SampleDataExploreShowsSynthetic" xml:space="preserve">
-    <value>サンプルデータ: 探索には架空の応答が表示され、どこにも接続しません。ここで決めた内容は、FrogLock が GameBanana に問い合わせるときに適用されます。</value>
+    <value>サンプルデータ: 「MOD を探す」には架空の応答が表示され、どこにも接続しません。ここで決めた内容は、FrogLock が GameBanana に問い合わせるときに適用されます。</value>
   </data>
   <data name="Onboarding_SkipForNow" xml:space="preserve">
     <value>今はスキップ</value>
@@ -2332,7 +2332,7 @@
     <value>折りたたみ</value>
   </data>
   <data name="PlanReview_ContainsWhichFrogLockDidNot" xml:space="preserve">
-    <value>{0} には、FrogLock が配置していない {1} が含まれています。適用するには、ツール › 外部ファイル の「外に移動…」でフォルダーの外に移動してください。指示がない限り、FrogLock はこれに触れません。</value>
+    <value>{0} には、FrogLock が配置していない {1} が含まれています。適用するには、メンテナンス › 外部ファイル の「外に移動…」でフォルダーの外に移動してください。指示がない限り、FrogLock はこれに触れません。</value>
   </data>
   <data name="PlanReview_ContentOfIsMissingFrom" xml:space="preserve">
     <value>{0} の内容が FrogLock のストアにありません。もう一度インポートするか、プロファイルから削除してください。</value>
@@ -2440,7 +2440,7 @@
     <value>適用されていません。計画は別のインストール先のものでした。ゲームは変更されておらず、選択内容は保持されます。「適用」を開いて、選択したインストール先の計画を確認してください。</value>
   </data>
   <data name="PlanReview_NotAppliedThePlanWould" xml:space="preserve">
-    <value>適用されていません。計画では別の FrogLock ライブラリに属するファイル {0} 個が削除されることになり、このライブラリでは復元できません。ゲームは変更されておらず、何も削除されていません。ツール › 外部ファイル で取り込むか、読み込まれないようにブロックを削除してください。</value>
+    <value>適用されていません。計画では別の FrogLock ライブラリに属するファイル {0} 個が削除されることになり、このライブラリでは復元できません。ゲームは変更されておらず、何も削除されていません。メンテナンス › 外部ファイル で取り込むか、読み込まれないようにブロックを削除してください。</value>
   </data>
   <data name="PlanReview_NotAppliedTheReviewedPlan" xml:space="preserve">
     <value>適用されていません。適用前に FrogLock が終了したため、確認済みの計画はもうメモリにありません。ゲームは変更されておらず、選択内容は保持されます。「適用」を開いて、もう一度確認してください。</value>
@@ -2827,7 +2827,7 @@
     <value>プロファイルの内容</value>
   </data>
   <data name="Profiles_ProfileCreatedEmptyActivateIt" xml:space="preserve">
-    <value>空のプロファイルを作成しました。有効化して、ライブラリで MOD を選択してください。</value>
+    <value>空のプロファイルを作成しました。有効化して、「マイ MOD」で MOD を選択してください。</value>
   </data>
   <data name="Profiles_ProfileListOrder" xml:space="preserve">
     <value>プロファイル一覧の順序</value>
@@ -2929,7 +2929,7 @@
     <value>「{0}」を選択</value>
   </data>
   <data name="Profiles_ThisProfileDoesNotChoose" xml:space="preserve">
-    <value>このプロファイルではまだ MOD が選択されていません。プロファイルを選んで、ライブラリで MOD を選択してください。</value>
+    <value>このプロファイルではまだ MOD が選択されていません。プロファイルを選んで、「マイ MOD」で MOD を選択してください。</value>
   </data>
   <data name="Profiles_ThisProfileHasNoUnapplied" xml:space="preserve">
     <value>このプロファイルに未適用の変更はありません。</value>
@@ -2956,7 +2956,7 @@
     <value>ゲーム内の内容はこのプロファイルのもので、計画を確認して「{0}」を適用するまでそのまま残ります。</value>
   </data>
   <data name="Profiles_WhatThisProfileChoosesNow" xml:space="preserve">
-    <value>このプロファイルで現在選択されているもの (優先順、位置 1 が優先)。このプロファイルを選択した状態で、ライブラリで編集してください。</value>
+    <value>このプロファイルで現在選択されているもの (優先順、位置 1 が優先)。このプロファイルを選択した状態で、「マイ MOD」で編集してください。</value>
   </data>
   <data name="Profiles_WillAddToTheGame" xml:space="preserve">
     <value>ゲームに {0} を追加します</value>
@@ -3193,7 +3193,7 @@
     <value>すぐに適用されます。システムのハイコントラストがオンの場合、FrogLock はどのテーマでもそれに従います。</value>
   </data>
   <data name="Settings_AppliesToWhatGameBananaMarks" xml:space="preserve">
-    <value>探索と MOD ページで GameBanana が成人向けとしているものに適用されます。どのオプションも、インストール済みのものを削除したり無効にしたりはしません。</value>
+    <value>「MOD を探す」と MOD ページで GameBanana が成人向けとしているものに適用されます。どのオプションも、インストール済みのものを削除したり無効にしたりはしません。</value>
   </data>
   <data name="Settings_BrowseTheGameBananaCatalog" xml:space="preserve">
     <value>GameBanana カタログを閲覧</value>
@@ -3286,7 +3286,7 @@
     <value>explore search network internet permission consent 探索 検索 ネットワーク インターネット 許可 同意</value>
   </data>
   <data name="Settings_ExploreShowsSyntheticResponsesWritten" xml:space="preserve">
-    <value>探索には、FrogLock のテスト用に作成された架空の応答が表示されます。どこにも接続しません。</value>
+    <value>「MOD を探す」には、FrogLock のテスト用に作成された架空の応答が表示されます。どこにも接続しません。</value>
   </data>
   <data name="Settings_FailedTheCheckOnAt" xml:space="preserve">
     <value>{0} {1} のチェックで不合格 ({2}): {3}。インポートはオフです。ライブラリとゲームは変わりません。</value>
@@ -3514,10 +3514,10 @@
     <value>FrogLock のすべてのテキストを拡大縮小します。すぐに適用されます。行とコントロールの高さは変わりません。</value>
   </data>
   <data name="Settings_TheAddressOfEachImage" xml:space="preserve">
-    <value>探索と MOD ページに表示される各画像のアドレス。画像は分離されたプロセスで開かれます。</value>
+    <value>「MOD を探す」と MOD ページに表示される各画像のアドレス。画像は分離されたプロセスで開かれます。</value>
   </data>
   <data name="Settings_TheCatalogExploreSearchesAnd" xml:space="preserve">
-    <value>探索で検索し、MOD をダウンロードするカタログ。これがなくても、ライブラリはローカルファイルで同じように動作します。</value>
+    <value>「MOD を探す」で検索し、MOD をダウンロードするカタログ。これがなくても、ライブラリはローカルファイルで同じように動作します。</value>
   </data>
   <data name="Settings_TheLibraryWorksReadonlyUntil" xml:space="preserve">
     <value>インストール先を選ぶまで、ライブラリは読み取り専用で動作します。</value>
@@ -3568,7 +3568,7 @@
     <value>コンピューターの外に送られるもの: 現時点では GameBanana へのリクエストのみで、機能ごとに個別に判断されます。ライブラリ、プロファイル、ファイルは送信されません。他の接続と同様に、サイトには IP アドレスが見え、各リクエストには FrogLock の名前とバージョンが含まれます。</value>
   </data>
   <data name="Settings_WhatYouSearchForThe" xml:space="preserve">
-    <value>検索内容、フィルター、開いた各 MOD ページの番号。探索と各 MOD のページに使用されます。</value>
+    <value>検索内容、フィルター、開いた各 MOD ページの番号。「MOD を探す」と各 MOD のページに使用されます。</value>
   </data>
   <data name="Settings_WhereFrogLockAppliesYourProfiles" xml:space="preserve">
     <value>FrogLock がプロファイルを適用する場所。書き込むのは game\citadel 内の froglock_ フォルダーと gameinfo.gi 内の自身のブロックだけです。</value>
@@ -3589,10 +3589,10 @@
     <value>MOD のバイト。それぞれ 1 回だけ保存されます。キャッシュではないため、ここからはクリアされません。</value>
   </data>
   <data name="Shell_ActivityControl5" xml:space="preserve">
-    <value>アクティビティ、Control+5</value>
+    <value>ダウンロード、Control+5</value>
   </data>
   <data name="Shell_ActivityNeedAttentionControl5" xml:space="preserve">
-    <value>アクティビティ、要確認 {0} 件、Control+5</value>
+    <value>ダウンロード、要確認 {0} 件、Control+5</value>
   </data>
   <data name="Shell_AllApplied" xml:space="preserve">
     <value>すべて適用済み</value>
@@ -3646,7 +3646,7 @@
     <value>ナビゲーションメニュー</value>
   </data>
   <data name="Shell_ExploreControl2" xml:space="preserve">
-    <value>探索、Control+2</value>
+    <value>MOD を探す、Control+2</value>
   </data>
   <data name="Shell_FrogLockClosedWhilePreparingChanges" xml:space="preserve">
     <value>ゲームに触れる前、変更の準備中に FrogLock が終了しました。ゲームは変更されておらず、準備した内容は破棄されました。選択内容は保存されたままです。</value>
@@ -3670,7 +3670,7 @@
     <value>分離を利用できません。インポートはオフです。ライブラリとゲームは変更されていません。</value>
   </data>
   <data name="Shell_LibraryControl1" xml:space="preserve">
-    <value>ライブラリ、Control+1</value>
+    <value>マイ MOD、Control+1</value>
   </data>
   <data name="Shell_LookingForInstallation" xml:space="preserve">
     <value>インストール先を検索中</value>
@@ -3700,7 +3700,7 @@
     <value>プロファイル、Control+4</value>
   </data>
   <data name="Shell_ProgressIsInActivity" xml:space="preserve">
-    <value>進行状況はアクティビティで確認できます。</value>
+    <value>進行状況はメンテナンス › ゲームへの変更 で確認できます。</value>
   </data>
   <data name="Shell_ReadingProfiles" xml:space="preserve">
     <value>プロファイルを読み取り中</value>
@@ -3841,14 +3841,13 @@
 </value>
   </data>
   <data name="Tools_EachFileIsCopiedTo" xml:space="preserve">
-    <value>各ファイルは「{0}」にコピーされた後、FrogLock のフォルダーから削除されます。進行状況はアクティビティで確認できます。</value>
+    <value>各ファイルは「{0}」にコピーされた後、FrogLock のフォルダーから削除されます。進行状況は「ゲームへの変更」で確認できます。</value>
   </data>
   <data name="Tools_EachOneIsCopiedTo" xml:space="preserve">
-    <value>それぞれライブラリにコピーされ、分離されたプロセスで検査されます。元のファイルはそのままで、ゲームは変わりません。それぞれパスから取り込んだものとして未選択の状態でライブラリに追加されます。進行状況はアクティビティで確認できます。
-</value>
+    <value>それぞれライブラリにコピーされ、分離されたプロセスで検査されます。元のファイルはそのままで、ゲームは変わりません。それぞれパスから取り込んだものとして未選択の状態でライブラリに追加されます。進行状況は「ダウンロード」で確認できます。</value>
   </data>
   <data name="Tools_EachOneIsCopiedToYour" xml:space="preserve">
-    <value>それぞれライブラリにコピーされて検査されます。元のファイルはそのままです。進行状況はアクティビティで確認できます。</value>
+    <value>それぞれライブラリにコピーされて検査されます。元のファイルはそのままです。進行状況は「ダウンロード」で確認できます。</value>
   </data>
   <data name="Tools_FileInAFrogLockFolder" xml:space="preserve">
     <value>FrogLock のフォルダー内のファイル</value>
@@ -3983,7 +3982,7 @@
     <value>不明な理由で何も移動されていません。ゲームは変更されていません。</value>
   </data>
   <data name="Tools_NothingWasMovedFrogLockClosed" xml:space="preserve">
-    <value>何も移動されていません。開始前に FrogLock が終了しました。ゲームは変更されていません。ツール › 外部ファイル を開いて、もう一度実行してください。</value>
+    <value>何も移動されていません。開始前に FrogLock が終了しました。ゲームは変更されていません。メンテナンス › 外部ファイル を開いて、もう一度実行してください。</value>
   </data>
   <data name="Tools_NothingWasMovedGameinfogiCannot" xml:space="preserve">
     <value>何も移動されていません。gameinfo.gi を読み取れず、FrogLock は結果を確認できません。ゲームは変更されていません。</value>
@@ -3998,7 +3997,7 @@
     <value>何も移動されていません。ゲームは変更されていません。{0}</value>
   </data>
   <data name="Tools_NothingWasMovedTheSelected" xml:space="preserve">
-    <value>何も移動されていません。選択中のインストール先が、確認したものと異なります。ゲームは変更されていません。ツール › 外部ファイル でもう一度実行してください。</value>
+    <value>何も移動されていません。選択中のインストール先が、確認したものと異なります。ゲームは変更されていません。メンテナンス › 外部ファイル でもう一度実行してください。</value>
   </data>
   <data name="Tools_NothingWasMovedThereIs" xml:space="preserve">
     <value>何も移動されていません。このインストール先に途中のままの操作があります。ゲームは変更されていません。{0} 先に復旧してください。</value>
@@ -4325,10 +4324,10 @@
     <value>{0} ライブラリにあります。</value>
   </data>
   <data name="Startup_GameBananaDownloadsAreNotAuthorized" xml:space="preserve">
-    <value>ダウンロードできませんでした。このバージョンには GameBanana からダウンロードする手段がありませんでした。何も追加されていません。探索からもう一度ダウンロードしてください。</value>
+    <value>ダウンロードできませんでした。このバージョンには GameBanana からダウンロードする手段がありませんでした。何も追加されていません。「MOD を探す」からもう一度ダウンロードしてください。</value>
   </data>
   <data name="Onboarding_GameBananaCatalogAndImages" xml:space="preserve">
-    <value>ダウンロードすると MOD のファイルを取得します。ファイルは分離環境で検査され、未選択の状態でライブラリに追加されます。</value>
+    <value>ダウンロードすると MOD のファイルを取得します。ファイルは分離環境で検査され、未選択の状態で「マイ MOD」に追加されます。</value>
   </data>
   <data name="Settings_CatalogAndImages" xml:space="preserve">
     <value>カタログとサムネイル</value>
@@ -4487,7 +4486,7 @@
     <value>2 つの MOD が同じファイルを変更する場合、上にあるものが優先されます。ここで移動したものは、適用するまで保留されます。</value>
   </data>
   <data name="Activity_InProgressHint" xml:space="preserve">
-    <value>インポート、ダウンロード、適用中の変更は、その間ここに表示されます。段階とキャンセル方法も表示されます。</value>
+    <value>ダウンロードとインポートは、その間ここに表示されます。段階とキャンセル方法も表示されます。</value>
   </data>
   <data name="Activity_AttentionHint" xml:space="preserve">
     <value>失敗したものや判断を待っているものは、理由と対処方法とともにここに表示されます。</value>
@@ -4714,15 +4713,6 @@
   <data name="Library_Deactivated" xml:space="preserve">
     <value>無効</value>
   </data>
-  <data name="Shell_WithMods" xml:space="preserve">
-    <value>MOD あり</value>
-  </data>
-  <data name="Shell_WithoutMods" xml:space="preserve">
-    <value>MOD なし</value>
-  </data>
-  <data name="Shell_HowToPlay" xml:space="preserve">
-    <value>プレイ方法</value>
-  </data>
   <data name="Shell_AppliesWhenDeadlockCloses" xml:space="preserve">
     <value>Deadlock の終了時に適用</value>
   </data>
@@ -4772,7 +4762,7 @@
     <value>{0} 個のファイルはインポートされませんでした。インポートできるのは .zip、.7z、.vpk ファイルだけです。FrogLock は .rar ファイルを開きません。</value>
   </data>
   <data name="Library_TheRestIsImporting" xml:space="preserve">
-    <value>残りはインポート中です。アクティビティで進行状況を確認できます。</value>
+    <value>残りはインポート中です。「ダウンロード」で進行状況を確認できます。</value>
   </data>
   <data name="Library_YourLibraryHasNotChanged" xml:space="preserve">
     <value>ライブラリは変更されていません。</value>
@@ -4796,7 +4786,7 @@
     <value>ダウンロードしました。ライブラリにあり、無効の状態です。</value>
   </data>
   <data name="ModDetail_DownloadedNeedsReview" xml:space="preserve">
-    <value>確認が必要な点があります。ライブラリで承認するまで無効のままです。</value>
+    <value>確認が必要な点があります。「マイ MOD」で承認するまで無効のままです。</value>
   </data>
   <data name="ModDetail_ImageCounter" xml:space="preserve">
     <value>{0}/{1}</value>
@@ -4850,6 +4840,48 @@
     <value>FrogLock は Steam のインストール先に書き込みません。有効にした内容は保持され、許可するとすぐに適用されます。</value>
   </data>
   <data name="Settings_WritePermissionWithdrawn" xml:space="preserve">
-    <value>許可を取り消しました。FrogLock はインストール先に書き込みません。すでに適用された MOD はゲーム内に残ります。削除するには、もう一度許可してライブラリで無効にしてください。</value>
+    <value>許可を取り消しました。FrogLock はインストール先に書き込みません。すでに適用された MOD はゲーム内に残ります。削除するには、もう一度許可して「マイ MOD」で無効にしてください。</value>
+  </data>
+  <data name="Shell_PlayWithMods" xml:space="preserve">
+    <value>MOD ありでプレイ</value>
+  </data>
+  <data name="Shell_Home" xml:space="preserve">
+    <value>ホーム</value>
+  </data>
+  <data name="Shell_Locker" xml:space="preserve">
+    <value>ロッカー</value>
+  </data>
+  <data name="Shell_Stats" xml:space="preserve">
+    <value>統計</value>
+  </data>
+  <data name="Shell_Crosshairs" xml:space="preserve">
+    <value>クロスヘア</value>
+  </data>
+  <data name="Shell_Autoexec" xml:space="preserve">
+    <value>Autoexec</value>
+  </data>
+  <data name="Shell_Performance" xml:space="preserve">
+    <value>パフォーマンス</value>
+  </data>
+  <data name="Shell_Soon" xml:space="preserve">
+    <value>近日公開</value>
+  </data>
+  <data name="Shell_SoonHelp" xml:space="preserve">
+    <value>近日公開: まだ利用できません。</value>
+  </data>
+  <data name="Shell_ToolsNeedAttention" xml:space="preserve">
+    <value>メンテナンス、要確認 {0} 件</value>
+  </data>
+  <data name="Tools_GameChanges" xml:space="preserve">
+    <value>ゲームへの変更</value>
+  </data>
+  <data name="Tools_WhatFrogLockDidInTheGame" xml:space="preserve">
+    <value>FrogLock がゲームに対して行う適用、削除、起動のうち、進行中のものと判断を待っているもの。</value>
+  </data>
+  <data name="Tools_GameChangesTabs" xml:space="preserve">
+    <value>ゲームへの変更のタブ</value>
+  </data>
+  <data name="Tools_GameChangesInProgressHint" xml:space="preserve">
+    <value>FrogLock がゲームに適用する変更、起動したゲーム、外に移動するものは、その間ここに表示されます。段階とキャンセル方法も表示されます。</value>
   </data>
 </root>

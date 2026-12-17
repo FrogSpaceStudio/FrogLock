@@ -13,7 +13,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Activity_ActivityTabs" xml:space="preserve">
-    <value>Pestañas de Actividad</value>
+    <value>Pestañas de Descargas</value>
   </data>
   <data name="Activity_ApplyChangesToDeadlock" xml:space="preserve">
     <value>Aplicar cambios en Deadlock</value>
@@ -211,10 +211,10 @@
     <value>No se pudo comprobar si FrogLock puede escribir en la carpeta del juego. Tus cambios se conservan en el borrador. Vuelve a intentarlo.</value>
   </data>
   <data name="Catalog_ConsentDenied" xml:space="preserve">
-    <value>No permitiste consultar GameBanana, así que Explorar no busca nada. Tu biblioteca no cambia.</value>
+    <value>No permitiste consultar GameBanana, así que Buscar mods no busca nada. Tu biblioteca no cambia.</value>
   </data>
   <data name="Catalog_ConsentRequired" xml:space="preserve">
-    <value>Explorar consulta el catálogo de GameBanana en gamebanana.com: lo que buscas y las fichas que abres salen hacia ese sitio. Tu biblioteca no se envía.</value>
+    <value>Buscar mods consulta el catálogo de GameBanana en gamebanana.com: lo que buscas y las fichas que abres salen hacia ese sitio. Tu biblioteca no se envía.</value>
   </data>
   <data name="Catalog_InvalidResponse" xml:space="preserve">
     <value>GameBanana respondió algo que FrogLock no reconoce. No se ha guardado nada.</value>
@@ -226,10 +226,10 @@
     <value>GameBanana pide esperar hasta las {0} antes de volver a consultarlo.</value>
   </data>
   <data name="Catalog_NotFound" xml:space="preserve">
-    <value>GameBanana no muestra esta publicación ahora. Puede ser temporal: lo guardado y tu Biblioteca no cambian.</value>
+    <value>GameBanana no muestra esta publicación ahora. Puede ser temporal: lo guardado y Mis mods no cambian.</value>
   </data>
   <data name="Catalog_Retired" xml:space="preserve">
-    <value>Esta publicación se retiró de GameBanana. Lo guardado y tu Biblioteca no cambian.</value>
+    <value>Esta publicación se retiró de GameBanana. Lo guardado y Mis mods no cambian.</value>
   </data>
   <data name="Catalog_Offline" xml:space="preserve">
     <value>No se pudo conectar con GameBanana.</value>
@@ -250,7 +250,7 @@
     <value>1 archivo</value>
   </data>
   <data name="Common_Activity" xml:space="preserve">
-    <value>Actividad</value>
+    <value>Descargas</value>
   </data>
   <data name="Common_Adopt" xml:space="preserve">
     <value>Adoptar</value>
@@ -301,7 +301,7 @@
     <value>Fecha no disponible</value>
   </data>
   <data name="Common_Explore" xml:space="preserve">
-    <value>Explorar</value>
+    <value>Buscar mods</value>
   </data>
   <data name="Common_Failed" xml:space="preserve">
     <value>Falló</value>
@@ -346,7 +346,7 @@
     <value>en el perfil</value>
   </data>
   <data name="Common_Library" xml:space="preserve">
-    <value>Biblioteca</value>
+    <value>Mis mods</value>
   </data>
   <data name="Common_Mod" xml:space="preserve">
     <value>mod</value>
@@ -442,7 +442,7 @@
     <value>el perfil</value>
   </data>
   <data name="Common_Tools" xml:space="preserve">
-    <value>Herramientas</value>
+    <value>Mantenimiento</value>
   </data>
   <data name="Common_Unmounted" xml:space="preserve">
     <value>Sin montar</value>
@@ -838,7 +838,7 @@
     <value>no se encontró el archivo o la carpeta ({0})</value>
   </data>
   <data name="Failure_OperationNotFound" xml:space="preserve">
-    <value>Esa operación ya no existe. No se cambió nada; mira en Actividad las que hay ahora.</value>
+    <value>Esa operación ya no existe. No se cambió nada; mira en Descargas o en Mantenimiento › Cambios en el juego las que hay ahora.</value>
   </data>
   <data name="Failure_OperationNotRetryable" xml:space="preserve">
     <value>Solo se reintenta una operación que falló, se canceló o se interrumpió. No se cambió nada.</value>
@@ -898,7 +898,7 @@
     <value>Ese conjunto no es de la versión nueva. No se cambió nada.</value>
   </data>
   <data name="Failure_UpdateStillDownloading" xml:space="preserve">
-    <value>Aún se descargan archivos de la versión nueva de «{0}». Espera a que terminen en Actividad; tu copia sigue como estaba.</value>
+    <value>Aún se descargan archivos de la versión nueva de «{0}». Espera a que terminen en Descargas; tu copia sigue como estaba.</value>
   </data>
   <data name="Failure_WorkerDidNotStart" xml:space="preserve">
     <value>no llegó a empezar ({0})</value>
@@ -1027,7 +1027,7 @@
     <value>Versión nueva descargada</value>
   </data>
   <data name="FilePicker_NoSetMarkedDeactivates" xml:space="preserve">
-    <value>Sin ningún conjunto marcado, guardar desactiva «{0}» {1}, como su interruptor de la Biblioteca. Tu selección de conjuntos se conserva y vuelve cuando lo actives.</value>
+    <value>Sin ningún conjunto marcado, guardar desactiva «{0}» {1}, como su interruptor de Mis mods. Tu selección de conjuntos se conserva y vuelve cuando lo actives.</value>
   </data>
   <data name="FilePicker_NoSpace" xml:space="preserve">
     <value>Sin espacio: faltan {0} en el disco de las descargas. Libera espacio o desmarca algún archivo; no se ha puesto nada en la cola.</value>
@@ -1105,7 +1105,7 @@
     <value>el propio archivo</value>
   </data>
   <data name="FilePicker_TheNewFilesAreDownloading" xml:space="preserve">
-    <value>Los archivos nuevos se están descargando. Su progreso sigue en Actividad.</value>
+    <value>Los archivos nuevos se están descargando. Su progreso sigue en Descargas.</value>
   </data>
   <data name="FilePicker_TheNewVersion" xml:space="preserve">
     <value>La versión nueva</value>
@@ -1117,7 +1117,7 @@
     <value>Falta el archivo original de este mod local. Vuelve a añadirlo con «Añadir archivo local»; tu selección no cambia.</value>
   </data>
   <data name="FilePicker_TheOriginalFileWasMissing" xml:space="preserve">
-    <value>Faltaba el archivo original o estaba dañado: se pidió otra vez a GameBanana la misma versión. Su progreso sigue en Actividad, y al terminar se comprueba que la huella es la que instalaste.</value>
+    <value>Faltaba el archivo original o estaba dañado: se pidió otra vez a GameBanana la misma versión. Su progreso sigue en Descargas, y al terminar se comprueba que la huella es la que instalaste.</value>
   </data>
   <data name="FilePicker_TheseAreNewBytesReview" xml:space="preserve">
     <value>Son bytes nuevos: revisa la inspección de cada archivo nuevo y apruébalo para poder usar la versión nueva. Tu copia sigue como estaba.</value>
@@ -1747,10 +1747,10 @@
     <value>Contenido adulto, según GameBanana</value>
   </data>
   <data name="ModDetail_BackToExplore" xml:space="preserve">
-    <value>Volver a Explorar</value>
+    <value>Volver a Buscar mods</value>
   </data>
   <data name="ModDetail_BackToExploreAltLeft" xml:space="preserve">
-    <value>Volver a Explorar, Alt+Izquierda</value>
+    <value>Volver a Buscar mods, Alt+Izquierda</value>
   </data>
   <data name="ModDetail_CannotCheckLinkOutsideGameBanana" xml:space="preserve">
     <value>No se puede comprobar: enlace fuera de GameBanana</value>
@@ -1846,7 +1846,7 @@
     <value>En tu biblioteca</value>
   </data>
   <data name="ModDetail_InYourLibrarySinceWhether" xml:space="preserve">
-    <value>En tu biblioteca desde el {0}. Elegirlo o no se decide en Biblioteca.</value>
+    <value>En tu biblioteca desde el {0}. Elegirlo o no se decide en Mis mods.</value>
   </data>
   <data name="ModDetail_License" xml:space="preserve">
     <value>Licencia</value>
@@ -1870,7 +1870,7 @@
     <value>No declarada</value>
   </data>
   <data name="ModDetail_NothingWasSavedAndYour" xml:space="preserve">
-    <value>No se ha guardado nada y tu biblioteca no cambia. Puedes reintentarlo o volver a Explorar.</value>
+    <value>No se ha guardado nada y tu biblioteca no cambia. Puedes reintentarlo o volver a Buscar mods.</value>
   </data>
   <data name="ModDetail_Rating" xml:space="preserve">
     <value>Clasificación: {0}</value>
@@ -1930,10 +1930,10 @@
     <value>Subido el {0}</value>
   </data>
   <data name="ModDetail_ViewInExplore" xml:space="preserve">
-    <value>Ver en Explorar</value>
+    <value>Ver en Buscar mods</value>
   </data>
   <data name="ModDetail_ViewInLibrary" xml:space="preserve">
-    <value>Ver en Biblioteca</value>
+    <value>Ver en Mis mods</value>
   </data>
   <data name="ModDetail_ViewsOnGameBanana" xml:space="preserve">
     <value>Visitas en GameBanana: {0}</value>
@@ -1975,7 +1975,7 @@
     <value>{0} archivos ajenos</value>
   </data>
   <data name="Onboarding_FrogLockDidNotPlaceThem" xml:space="preserve">
-    <value>No los colocó FrogLock: no se tocan, y aplicar queda bloqueado hasta que decidas qué hacer con ellos en Herramientas › Archivos ajenos. La configuración se retoma aquí.</value>
+    <value>No los colocó FrogLock: no se tocan, y aplicar queda bloqueado hasta que decidas qué hacer con ellos en Mantenimiento › Archivos ajenos. La configuración se retoma aquí.</value>
   </data>
   <data name="Onboarding_FrogLockFolders" xml:space="preserve">
     <value>Carpetas de FrogLock</value>
@@ -2035,7 +2035,7 @@
     <value>Reconocido, con el bloque de FrogLock</value>
   </data>
   <data name="Onboarding_SampleDataExploreShowsSynthetic" xml:space="preserve">
-    <value>Datos de ejemplo: Explorar muestra respuestas sintéticas y no se conecta a ningún sitio. Lo que decidas aquí valdrá para cuando FrogLock consulte GameBanana.</value>
+    <value>Datos de ejemplo: Buscar mods muestra respuestas sintéticas y no se conecta a ningún sitio. Lo que decidas aquí valdrá para cuando FrogLock consulte GameBanana.</value>
   </data>
   <data name="Onboarding_SkipForNow" xml:space="preserve">
     <value>Omitir por ahora</value>
@@ -2332,7 +2332,7 @@
     <value>Plegado</value>
   </data>
   <data name="PlanReview_ContainsWhichFrogLockDidNot" xml:space="preserve">
-    <value>{0} contiene {1}, que FrogLock no colocó. Sácalo de la carpeta con «Mover fuera…» en Herramientas › Archivos ajenos para aplicar; FrogLock no lo toca sin que lo pidas.</value>
+    <value>{0} contiene {1}, que FrogLock no colocó. Sácalo de la carpeta con «Mover fuera…» en Mantenimiento › Archivos ajenos para aplicar; FrogLock no lo toca sin que lo pidas.</value>
   </data>
   <data name="PlanReview_ContentOfIsMissingFrom" xml:space="preserve">
     <value>Falta contenido de {0} en el almacén de FrogLock. Vuelve a importarlo o quítalo del perfil.</value>
@@ -2440,7 +2440,7 @@
     <value>No se aplicó: el plan era de otra instalación. El juego no cambió y tu selección se conserva. Abre Aplicar para revisar el plan de la instalación elegida.</value>
   </data>
   <data name="PlanReview_NotAppliedThePlanWould" xml:space="preserve">
-    <value>No se aplicó: el plan retiraría {0} archivos que son de otra biblioteca de FrogLock, y esta no podría reponerlos. El juego no cambió y no se borró nada. Adóptalos en Herramientas › Archivos ajenos, o retira el bloque para que no carguen.</value>
+    <value>No se aplicó: el plan retiraría {0} archivos que son de otra biblioteca de FrogLock, y esta no podría reponerlos. El juego no cambió y no se borró nada. Adóptalos en Mantenimiento › Archivos ajenos, o retira el bloque para que no carguen.</value>
   </data>
   <data name="PlanReview_NotAppliedTheReviewedPlan" xml:space="preserve">
     <value>No se aplicó: el plan revisado ya no está en memoria porque FrogLock se cerró antes de aplicarlo. El juego no cambió y tu selección se conserva. Abre Aplicar para revisarlo de nuevo.</value>
@@ -2827,7 +2827,7 @@
     <value>Contenido del perfil</value>
   </data>
   <data name="Profiles_ProfileCreatedEmptyActivateIt" xml:space="preserve">
-    <value>Perfil creado, vacío. Actívalo para elegir sus mods en la Biblioteca.</value>
+    <value>Perfil creado, vacío. Actívalo para elegir sus mods en Mis mods.</value>
   </data>
   <data name="Profiles_ProfileListOrder" xml:space="preserve">
     <value>Orden de la lista de perfiles</value>
@@ -2929,7 +2929,7 @@
     <value>Elegir «{0}»</value>
   </data>
   <data name="Profiles_ThisProfileDoesNotChoose" xml:space="preserve">
-    <value>Este perfil aún no elige ningún mod. Actívalo y elige sus mods en la Biblioteca.</value>
+    <value>Este perfil aún no elige ningún mod. Actívalo y elige sus mods en Mis mods.</value>
   </data>
   <data name="Profiles_ThisProfileHasNoUnapplied" xml:space="preserve">
     <value>No hay cambios sin aplicar en este perfil.</value>
@@ -2956,7 +2956,7 @@
     <value> Lo que hay en el juego es de este perfil y sigue allí hasta que apliques «{0}» tras revisar su plan.</value>
   </data>
   <data name="Profiles_WhatThisProfileChoosesNow" xml:space="preserve">
-    <value>Lo elegido ahora en este perfil, por precedencia: la posición 1 gana. Se edita en la Biblioteca con el perfil elegido.</value>
+    <value>Lo elegido ahora en este perfil, por precedencia: la posición 1 gana. Se edita en Mis mods con el perfil elegido.</value>
   </data>
   <data name="Profiles_WillAddToTheGame" xml:space="preserve">
     <value>añadirá {0} al juego</value>
@@ -3193,7 +3193,7 @@
     <value>Se aplica al momento. Con el alto contraste del sistema activo, FrogLock lo respeta con cualquier tema.</value>
   </data>
   <data name="Settings_AppliesToWhatGameBananaMarks" xml:space="preserve">
-    <value>Se aplica a lo que GameBanana declara adulto en Explorar y en las fichas. Ninguna opción borra ni desactiva lo que ya tienes instalado.</value>
+    <value>Se aplica a lo que GameBanana declara adulto en Buscar mods y en las fichas. Ninguna opción borra ni desactiva lo que ya tienes instalado.</value>
   </data>
   <data name="Settings_BrowseTheGameBananaCatalog" xml:space="preserve">
     <value>Consultar el catálogo de GameBanana</value>
@@ -3286,7 +3286,7 @@
     <value>explorar buscar red internet permiso consentimiento</value>
   </data>
   <data name="Settings_ExploreShowsSyntheticResponsesWritten" xml:space="preserve">
-    <value>Explorar muestra respuestas sintéticas escritas para probar FrogLock. No se conecta a ningún sitio.</value>
+    <value>Buscar mods muestra respuestas sintéticas escritas para probar FrogLock. No se conecta a ningún sitio.</value>
   </data>
   <data name="Settings_FailedTheCheckOnAt" xml:space="preserve">
     <value>No pasó la comprobación del {0} a las {1} ({2}): {3}. Importar está desactivado; tu biblioteca y el juego no cambian.</value>
@@ -3514,10 +3514,10 @@
     <value>Escala todo el texto de FrogLock. Se aplica al momento; las filas y los controles conservan su alto.</value>
   </data>
   <data name="Settings_TheAddressOfEachImage" xml:space="preserve">
-    <value>La dirección de cada imagen que se muestra en Explorar y en las fichas. Las imágenes se abren en un proceso aislado.</value>
+    <value>La dirección de cada imagen que se muestra en Buscar mods y en las fichas. Las imágenes se abren en un proceso aislado.</value>
   </data>
   <data name="Settings_TheCatalogExploreSearchesAnd" xml:space="preserve">
-    <value>El catálogo del que Explorar busca y descarga mods. Sin él, la biblioteca funciona igual con archivos locales.</value>
+    <value>El catálogo del que Buscar mods busca y descarga mods. Sin él, la biblioteca funciona igual con archivos locales.</value>
   </data>
   <data name="Settings_TheLibraryWorksReadonlyUntil" xml:space="preserve">
     <value>La biblioteca funciona en solo consulta hasta que elijas una.</value>
@@ -3568,7 +3568,7 @@
     <value>Qué sale de tu equipo: hoy, solo peticiones a GameBanana, y cada función se decide por separado. Tu biblioteca, tus perfiles y tus archivos no se envían. Como en cualquier conexión, el sitio ve tu dirección IP, y cada petición lleva el nombre y la versión de FrogLock.</value>
   </data>
   <data name="Settings_WhatYouSearchForThe" xml:space="preserve">
-    <value>Lo que buscas, los filtros y el número de cada ficha que abres. Sirve para Explorar y la ficha de cada mod.</value>
+    <value>Lo que buscas, los filtros y el número de cada ficha que abres. Sirve para Buscar mods y la ficha de cada mod.</value>
   </data>
   <data name="Settings_WhereFrogLockAppliesYourProfiles" xml:space="preserve">
     <value>Donde FrogLock aplica tus perfiles. Solo escribe en sus carpetas froglock_ de game\citadel y en su bloque de gameinfo.gi.</value>
@@ -3589,10 +3589,10 @@
     <value>Los bytes de tus mods, guardados una vez cada uno. No es una caché: no se vacía desde aquí.</value>
   </data>
   <data name="Shell_ActivityControl5" xml:space="preserve">
-    <value>Actividad, Control+5</value>
+    <value>Descargas, Control+5</value>
   </data>
   <data name="Shell_ActivityNeedAttentionControl5" xml:space="preserve">
-    <value>Actividad, {0} requieren atención, Control+5</value>
+    <value>Descargas, {0} requieren atención, Control+5</value>
   </data>
   <data name="Shell_AllApplied" xml:space="preserve">
     <value>Todo aplicado</value>
@@ -3646,7 +3646,7 @@
     <value>Menú de destinos</value>
   </data>
   <data name="Shell_ExploreControl2" xml:space="preserve">
-    <value>Explorar, Control+2</value>
+    <value>Buscar mods, Control+2</value>
   </data>
   <data name="Shell_FrogLockClosedWhilePreparingChanges" xml:space="preserve">
     <value>FrogLock se cerró mientras preparaba cambios, antes de tocar el juego. El juego no cambió y lo preparado se descartó. Tu selección sigue guardada.</value>
@@ -3670,7 +3670,7 @@
     <value>Aislamiento no disponible: importar está desactivado. Tu biblioteca y el juego no han cambiado.</value>
   </data>
   <data name="Shell_LibraryControl1" xml:space="preserve">
-    <value>Biblioteca, Control+1</value>
+    <value>Mis mods, Control+1</value>
   </data>
   <data name="Shell_LookingForInstallation" xml:space="preserve">
     <value>Buscando instalación</value>
@@ -3700,7 +3700,7 @@
     <value>Perfiles, Control+4</value>
   </data>
   <data name="Shell_ProgressIsInActivity" xml:space="preserve">
-    <value>El progreso está en Actividad.</value>
+    <value>El progreso está en Mantenimiento › Cambios en el juego.</value>
   </data>
   <data name="Shell_ReadingProfiles" xml:space="preserve">
     <value>Leyendo perfiles</value>
@@ -3841,14 +3841,13 @@ Se copia cada archivo allí, con su carpeta, y después se quita de la carpeta d
 </value>
   </data>
   <data name="Tools_EachFileIsCopiedTo" xml:space="preserve">
-    <value>Se copia cada archivo a «{0}» y después se quita de la carpeta de FrogLock. El progreso sigue en Actividad.</value>
+    <value>Se copia cada archivo a «{0}» y después se quita de la carpeta de FrogLock. El progreso sigue en Cambios en el juego.</value>
   </data>
   <data name="Tools_EachOneIsCopiedTo" xml:space="preserve">
-    <value>Se copia cada uno a tu biblioteca y se inspecciona en el proceso aislado. Los originales se quedan donde están y el juego no cambia. Cada uno llega a la biblioteca sin elegir, como adoptado de su ruta; el progreso sigue en Actividad.
-</value>
+    <value>Se copia cada uno a tu biblioteca y se inspecciona en el proceso aislado. Los originales se quedan donde están y el juego no cambia. Cada uno llega a la biblioteca sin elegir, como adoptado de su ruta; el progreso sigue en Descargas.</value>
   </data>
   <data name="Tools_EachOneIsCopiedToYour" xml:space="preserve">
-    <value>Cada uno se copia a tu biblioteca y se inspecciona; los originales se quedan donde están. El progreso sigue en Actividad.</value>
+    <value>Cada uno se copia a tu biblioteca y se inspecciona; los originales se quedan donde están. El progreso sigue en Descargas.</value>
   </data>
   <data name="Tools_FileInAFrogLockFolder" xml:space="preserve">
     <value>Archivo en una carpeta de FrogLock</value>
@@ -3983,7 +3982,7 @@ Se copia cada archivo allí, con su carpeta, y después se quita de la carpeta d
     <value>No se movió nada por un motivo desconocido. El juego no cambió.</value>
   </data>
   <data name="Tools_NothingWasMovedFrogLockClosed" xml:space="preserve">
-    <value>No se movió nada: FrogLock se cerró antes de empezar. El juego no cambió. Abre Herramientas › Archivos ajenos y vuelve a pedirlo.</value>
+    <value>No se movió nada: FrogLock se cerró antes de empezar. El juego no cambió. Abre Mantenimiento › Archivos ajenos y vuelve a pedirlo.</value>
   </data>
   <data name="Tools_NothingWasMovedGameinfogiCannot" xml:space="preserve">
     <value>No se movió nada: gameinfo.gi no se entiende y FrogLock no puede comprobar el resultado. El juego no cambió.</value>
@@ -3998,7 +3997,7 @@ Se copia cada archivo allí, con su carpeta, y después se quita de la carpeta d
     <value>No se movió nada. El juego no cambió.{0}</value>
   </data>
   <data name="Tools_NothingWasMovedTheSelected" xml:space="preserve">
-    <value>No se movió nada: la instalación elegida ya no es la que revisaste. El juego no cambió. Vuelve a pedirlo en Herramientas › Archivos ajenos.</value>
+    <value>No se movió nada: la instalación elegida ya no es la que revisaste. El juego no cambió. Vuelve a pedirlo en Mantenimiento › Archivos ajenos.</value>
   </data>
   <data name="Tools_NothingWasMovedThereIs" xml:space="preserve">
     <value>No se movió nada: hay una operación a medias en esta instalación. El juego no cambió.{0} Recupérala antes.</value>
@@ -4325,10 +4324,10 @@ Se copia cada archivo allí, con su carpeta, y después se quita de la carpeta d
     <value>{0} En tu biblioteca.</value>
   </data>
   <data name="Startup_GameBananaDownloadsAreNotAuthorized" xml:space="preserve">
-    <value>No se pudo descargar: esta versión no tenía cómo descargar de GameBanana. No se añadió nada; vuelve a descargarlo desde Explorar.</value>
+    <value>No se pudo descargar: esta versión no tenía cómo descargar de GameBanana. No se añadió nada; vuelve a descargarlo desde Buscar mods.</value>
   </data>
   <data name="Onboarding_GameBananaCatalogAndImages" xml:space="preserve">
-    <value>«Descargar» trae los archivos de un mod: se inspeccionan aislados y llegan a Biblioteca sin elegir.</value>
+    <value>«Descargar» trae los archivos de un mod: se inspeccionan aislados y llegan a Mis mods sin elegir.</value>
   </data>
   <data name="Settings_CatalogAndImages" xml:space="preserve">
     <value>Catálogo y miniaturas</value>
@@ -4487,7 +4486,7 @@ Se copia cada archivo allí, con su carpeta, y después se quita de la carpeta d
     <value>Si dos mods cambian el mismo archivo, gana el que va antes; lo que muevas aquí queda pendiente hasta que lo apliques.</value>
   </data>
   <data name="Activity_InProgressHint" xml:space="preserve">
-    <value>Las importaciones, las descargas y los cambios que apliques aparecen aquí mientras duran, con su fase y la forma de cancelarlos.</value>
+    <value>Las descargas y las importaciones aparecen aquí mientras duran, con su fase y la forma de cancelarlas.</value>
   </data>
   <data name="Activity_AttentionHint" xml:space="preserve">
     <value>Lo que falla o espera una decisión tuya aparece aquí, con su motivo y lo que puedes hacer.</value>
@@ -4714,15 +4713,6 @@ Se copia cada archivo allí, con su carpeta, y después se quita de la carpeta d
   <data name="Library_Deactivated" xml:space="preserve">
     <value>Desactivado</value>
   </data>
-  <data name="Shell_WithMods" xml:space="preserve">
-    <value>Con mods</value>
-  </data>
-  <data name="Shell_WithoutMods" xml:space="preserve">
-    <value>Sin mods</value>
-  </data>
-  <data name="Shell_HowToPlay" xml:space="preserve">
-    <value>Cómo jugar</value>
-  </data>
   <data name="Shell_AppliesWhenDeadlockCloses" xml:space="preserve">
     <value>Se aplica al cerrar Deadlock</value>
   </data>
@@ -4772,7 +4762,7 @@ Se copia cada archivo allí, con su carpeta, y después se quita de la carpeta d
     <value>{0} archivos no se importaron: solo se importan archivos .zip, .7z y .vpk; FrogLock no abre los .rar.</value>
   </data>
   <data name="Library_TheRestIsImporting" xml:space="preserve">
-    <value>El resto se está importando; lo ves en Actividad.</value>
+    <value>El resto se está importando; lo ves en Descargas.</value>
   </data>
   <data name="Library_YourLibraryHasNotChanged" xml:space="preserve">
     <value>Tu biblioteca no ha cambiado.</value>
@@ -4796,7 +4786,7 @@ Se copia cada archivo allí, con su carpeta, y después se quita de la carpeta d
     <value>Descargado. Está en tu biblioteca, sin activar.</value>
   </data>
   <data name="ModDetail_DownloadedNeedsReview" xml:space="preserve">
-    <value>Tiene algo que revisar. Queda sin activar hasta que lo apruebes en Biblioteca.</value>
+    <value>Tiene algo que revisar. Queda sin activar hasta que lo apruebes en Mis mods.</value>
   </data>
   <data name="ModDetail_ImageCounter" xml:space="preserve">
     <value>{0} de {1}</value>
@@ -4850,6 +4840,48 @@ Se copia cada archivo allí, con su carpeta, y después se quita de la carpeta d
     <value>FrogLock no escribe en tus instalaciones de Steam. Lo que actives se conserva y se aplica en cuanto lo permitas.</value>
   </data>
   <data name="Settings_WritePermissionWithdrawn" xml:space="preserve">
-    <value>Permiso retirado: FrogLock ya no escribe en tus instalaciones. Si había mods aplicados, siguen en el juego; para quitarlos, vuelve a permitirlo y desactívalos en la Biblioteca.</value>
+    <value>Permiso retirado: FrogLock ya no escribe en tus instalaciones. Si había mods aplicados, siguen en el juego; para quitarlos, vuelve a permitirlo y desactívalos en Mis mods.</value>
+  </data>
+  <data name="Shell_PlayWithMods" xml:space="preserve">
+    <value>Jugar con mods</value>
+  </data>
+  <data name="Shell_Home" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="Shell_Locker" xml:space="preserve">
+    <value>Vestuario</value>
+  </data>
+  <data name="Shell_Stats" xml:space="preserve">
+    <value>Estadísticas</value>
+  </data>
+  <data name="Shell_Crosshairs" xml:space="preserve">
+    <value>Miras</value>
+  </data>
+  <data name="Shell_Autoexec" xml:space="preserve">
+    <value>Autoexec</value>
+  </data>
+  <data name="Shell_Performance" xml:space="preserve">
+    <value>Rendimiento</value>
+  </data>
+  <data name="Shell_Soon" xml:space="preserve">
+    <value>Pronto</value>
+  </data>
+  <data name="Shell_SoonHelp" xml:space="preserve">
+    <value>Próximamente: aún no está disponible.</value>
+  </data>
+  <data name="Shell_ToolsNeedAttention" xml:space="preserve">
+    <value>Mantenimiento, {0} requieren atención</value>
+  </data>
+  <data name="Tools_GameChanges" xml:space="preserve">
+    <value>Cambios en el juego</value>
+  </data>
+  <data name="Tools_WhatFrogLockDidInTheGame" xml:space="preserve">
+    <value>Lo que FrogLock aplica, retira y lanza en el juego, en curso o pendiente de tu decisión.</value>
+  </data>
+  <data name="Tools_GameChangesTabs" xml:space="preserve">
+    <value>Pestañas de Cambios en el juego</value>
+  </data>
+  <data name="Tools_GameChangesInProgressHint" xml:space="preserve">
+    <value>Los cambios que FrogLock aplica en el juego, las partidas que lanzas y lo que mueves fuera aparecen aquí mientras duran, con su fase y la forma de cancelarlos.</value>
   </data>
 </root>

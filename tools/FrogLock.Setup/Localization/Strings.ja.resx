@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>FrogLock セットアップ</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Installed" xml:space="preserve">
+    <value>インストール済み</value>
+  </data>
+  <data name="ThisPackage" xml:space="preserve">
+    <value>このパッケージ</value>
+  </data>
+  <data name="Folder" xml:space="preserve">
+    <value>フォルダー</value>
+  </data>
+  <data name="NotInstalled" xml:space="preserve">
+    <value>未インストール</value>
+  </data>
+  <data name="NoPackage" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="HeadingInstall" xml:space="preserve">
+    <value>FrogLock {0} をインストール</value>
+  </data>
+  <data name="HeadingRepair" xml:space="preserve">
+    <value>FrogLock {0} はすでにインストールされています</value>
+  </data>
+  <data name="HeadingUpdate" xml:space="preserve">
+    <value>FrogLock を {0} に更新</value>
+  </data>
+  <data name="HeadingDowngrade" xml:space="preserve">
+    <value>FrogLock {0} に戻す</value>
+  </data>
+  <data name="HeadingNotInstalled" xml:space="preserve">
+    <value>FrogLock はインストールされていません</value>
+  </data>
+  <data name="HeadingInstalled" xml:space="preserve">
+    <value>FrogLock {0} はインストールされています</value>
+  </data>
+  <data name="NoPackageNote" xml:space="preserve">
+    <value>FrogLock を修復または更新するには、ダウンロードしたパッケージの FrogLock.Setup.exe を開いてください。</value>
+  </data>
+  <data name="ActionInstall" xml:space="preserve">
+    <value>インストール</value>
+  </data>
+  <data name="ActionRepair" xml:space="preserve">
+    <value>修復</value>
+  </data>
+  <data name="ActionUpdate" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="ActionDowngrade" xml:space="preserve">
+    <value>{0} をインストール</value>
+  </data>
+  <data name="ActionUninstall" xml:space="preserve">
+    <value>アンインストール</value>
+  </data>
+  <data name="DescribeInstall" xml:space="preserve">
+    <value>管理者権限なしで、このユーザー専用にアプリをインストールし、スタート メニューのショートカットと「アプリ」の項目を追加します。ライブラリと設定には触れません。</value>
+  </data>
+  <data name="DescribeRepair" xml:space="preserve">
+    <value>すべてのファイルをもう一度コピーして確認します。ライブラリと設定は保持されます。</value>
+  </data>
+  <data name="DescribeUpdate" xml:space="preserve">
+    <value>{0} から {1} に更新します。すべてのファイルをコピーして確認するため、修復も行われます。ライブラリと設定は保持されます。</value>
+  </data>
+  <data name="DescribeDowngrade" xml:space="preserve">
+    <value>{0} から以前のバージョンの {1} に戻します。ライブラリと設定は保持されます。新しいバージョンがそれらを変更した場合、以前のバージョンでは開けないことがあります。</value>
+  </data>
+  <data name="DescribeUninstall" xml:space="preserve">
+    <value>アプリ、スタート メニューのショートカット、「アプリ」の項目を削除します。ライブラリと設定は保持されます。</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="OpenFrogLock" xml:space="preserve">
+    <value>FrogLock を開く</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>再試行</value>
+  </data>
+  <data name="UninstallAnyway" xml:space="preserve">
+    <value>それでもアンインストール</value>
+  </data>
+  <data name="ConfirmHeading" xml:space="preserve">
+    <value>FrogLock をアンインストールしますか？</value>
+  </data>
+  <data name="ConfirmBody" xml:space="preserve">
+    <value>アプリ、スタート メニューのショートカット、「アプリ」の項目が削除されます。{0} にあるライブラリと設定は保持されます。</value>
+  </data>
+  <data name="ModsHeading" xml:space="preserve">
+    <value>FrogLock の MOD が Deadlock に残っています</value>
+  </data>
+  <data name="ModsBody" xml:space="preserve">
+    <value>アンインストールしても MOD は削除されず、ゲームで読み込まれ続けます。削除するには、FrogLock を開いて「マイ MOD」で無効にし、FrogLock を閉じてから、もう一度アンインストールしてください。</value>
+  </data>
+  <data name="ModsFile" xml:space="preserve">
+    <value>{0} に 1 ファイル</value>
+  </data>
+  <data name="ModsFiles" xml:space="preserve">
+    <value>{1} に {0} ファイル</value>
+  </data>
+  <data name="ModsUnknownHeading" xml:space="preserve">
+    <value>Deadlock に MOD が残っているか確認できませんでした</value>
+  </data>
+  <data name="ModsUnknownBody" xml:space="preserve">
+    <value>インストーラーがライブラリを読み取れませんでした。FrogLock でゲームに MOD を適用した場合は、アンインストールする前に「マイ MOD」で無効にしてください。アンインストールしても MOD は削除されません。</value>
+  </data>
+  <data name="ProgressInstall" xml:space="preserve">
+    <value>FrogLock {0} をインストールしています</value>
+  </data>
+  <data name="ProgressRepair" xml:space="preserve">
+    <value>FrogLock を修復しています</value>
+  </data>
+  <data name="ProgressUpdate" xml:space="preserve">
+    <value>FrogLock を {0} に更新しています</value>
+  </data>
+  <data name="ProgressUninstall" xml:space="preserve">
+    <value>FrogLock をアンインストールしています</value>
+  </data>
+  <data name="ProgressCopying" xml:space="preserve">
+    <value>ファイルをコピーして確認しています</value>
+  </data>
+  <data name="ProgressRemoving" xml:space="preserve">
+    <value>ファイルを削除しています</value>
+  </data>
+  <data name="ProgressCount" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="DoneInstall" xml:space="preserve">
+    <value>FrogLock {0} をインストールしました</value>
+  </data>
+  <data name="DoneInstallBody" xml:space="preserve">
+    <value>ここから、またはスタート メニューの「FrogLock」から開けます。アンインストールするには、設定 › アプリ を使用してください。</value>
+  </data>
+  <data name="DoneRepair" xml:space="preserve">
+    <value>FrogLock を修復しました</value>
+  </data>
+  <data name="DoneRepairBody" xml:space="preserve">
+    <value>すべてのファイルがハッシュと一致しています。ライブラリと設定は保持されています。</value>
+  </data>
+  <data name="DoneUpdate" xml:space="preserve">
+    <value>FrogLock を {0} に更新しました</value>
+  </data>
+  <data name="DoneUpdateBody" xml:space="preserve">
+    <value>ライブラリと設定は保持されています。</value>
+  </data>
+  <data name="DoneUninstall" xml:space="preserve">
+    <value>FrogLock をアンインストールしました</value>
+  </data>
+  <data name="DoneUninstallBody" xml:space="preserve">
+    <value>ライブラリと設定は {0} に残っています。不要な場合は手動で削除してください。</value>
+  </data>
+  <data name="DoneKept" xml:space="preserve">
+    <value>FrogLock がインストールしていないファイル {0} 個は残してあります (例: {1})。</value>
+  </data>
+  <data name="DoneCopy" xml:space="preserve">
+    <value>このアンインストーラーのコピーが {0} に残ります。Windows が一時ファイルを整理するときに削除されます。</value>
+  </data>
+  <data name="FailedHeading" xml:space="preserve">
+    <value>インストーラーが停止しました</value>
+  </data>
+  <data name="Interrupted" xml:space="preserve">
+    <value>インストーラーが停止しました: {0} もう一度実行してください。途中だった処理を最後まで行います。</value>
+  </data>
+  <data name="QuietInstalling" xml:space="preserve">
+    <value>FrogLock {0} をこのユーザー用に {1} にインストールしています…</value>
+  </data>
+  <data name="QuietInstalled" xml:space="preserve">
+    <value>FrogLock {0} を {1} にインストールしました。</value>
+  </data>
+  <data name="QuietUninstalled" xml:space="preserve">
+    <value>FrogLock をアンインストールしました。{0} にあるライブラリと設定は保持されています。</value>
+  </data>
+  <data name="Refusal_None" xml:space="preserve">
+    <value>インストーラーが停止しました。何も変更されていません。</value>
+  </data>
+  <data name="Refusal_NeedsWindows11" xml:space="preserve">
+    <value>FrogLock には 64 ビット版 Windows 11 が必要です。何も変更されていません。</value>
+  </data>
+  <data name="Refusal_Usage" xml:space="preserve">
+    <value>使用法: FrogLock.Setup.exe [--target &lt;フォルダー&gt;] [--quiet] | --uninstall [--quiet]</value>
+  </data>
+  <data name="Refusal_AlreadyInTarget" xml:space="preserve">
+    <value>このインストーラーはすでに {0} にあります。別のバージョンをインストールするには、.zip から展開したフォルダーにある FrogLock.Setup.exe を実行してください。何も変更されていません。</value>
+  </data>
+  <data name="Refusal_MissingChecksums" xml:space="preserve">
+    <value>インストーラーと同じ場所 ({1}) に {0} がありません。パッケージが不完全です。.zip 全体をもう一度展開してください。何も変更されていません。</value>
+  </data>
+  <data name="Refusal_UnreadableChecksumLine" xml:space="preserve">
+    <value>{0} に読み取れない行があります: 「{1}」。パッケージが破損しています。.zip 全体をもう一度展開してください。何も変更されていません。</value>
+  </data>
+  <data name="Refusal_ForeignFilesInTarget" xml:space="preserve">
+    <value>{0} には FrogLock がインストールしていないファイルが {1} 個あります (例: {2})。それらを別のフォルダーに移動するか、--target で別のフォルダーにインストールしてください。何も変更されていません。</value>
+  </data>
+  <data name="Refusal_AppOpen" xml:space="preserve">
+    <value>FrogLock が開いているか、{0} 内のファイルが使用中です。FrogLock を閉じて、もう一度お試しください。何も変更されていません。</value>
+  </data>
+  <data name="Refusal_MissingFile" xml:space="preserve">
+    <value>{1} に {0} がありません。パッケージが不完全です。.zip 全体をもう一度展開してください。何も変更されていません。</value>
+  </data>
+  <data name="Refusal_ChecksumMismatch" xml:space="preserve">
+    <value>{0} が {1} に記載されたハッシュと一致しません。パッケージが破損しています。もう一度ダウンロードして展開してください。何も変更されていません。</value>
+  </data>
+  <data name="Refusal_ForeignFilesInLeftover" xml:space="preserve">
+    <value>{0} に FrogLock のものではないファイルがあります (例: {1})。それらを別のフォルダーに移動して、もう一度お試しください。何も変更されていません。</value>
+  </data>
+  <data name="Refusal_NotAnInstallation" xml:space="preserve">
+    <value>{0} に {1} がありません。FrogLock のインストール先ではないため、中のものは何も削除しません。何も変更されていません。</value>
+  </data>
+  <data name="Refusal_AppOpenUninstall" xml:space="preserve">
+    <value>FrogLock が開いています ({0} が使用中です)。FrogLock を閉じて、もう一度アンインストールしてください。何も変更されていません。</value>
+  </data>
+  <data name="Refusal_FilesNotDeleted" xml:space="preserve">
+    <value>{1} 内の {0} 個のファイルを削除できませんでした (例: {2})。使用中の可能性があります。FrogLock は「アプリ」に残っています。それらを使用しているものを閉じて、もう一度アンインストールしてください。</value>
+  </data>
+  <data name="ProgressUnpacking" xml:space="preserve">
+    <value>パッケージを展開しています</value>
+  </data>
+  <data name="Refusal_PackageDamaged" xml:space="preserve">
+    <value>{0} が破損しています。中のパッケージがハッシュと一致しません。もう一度ダウンロードしてください。何も変更されていません。</value>
+  </data>
+</root>

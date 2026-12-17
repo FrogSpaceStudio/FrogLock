@@ -15,6 +15,7 @@ internal sealed class SetupViewModel : INotifyPropertyChanged
     private SetupOption? _selected;
     private string? _installed;
     private AppliedModsCheck? _mods;
+    private bool _unpacking;
     private int _done;
     private int _total;
     private IReadOnlyList<string> _kept = [];
@@ -151,7 +152,7 @@ internal sealed class SetupViewModel : INotifyPropertyChanged
         _ => T.Format("ProgressInstall", _context.PackageVersion),
     };
 
-    public string WorkDetail => T.Get(_running == SetupAction.Uninstall ? "ProgressRemoving" : "ProgressCopying");
+    public string WorkDetail => T.Get(_unpacking ? "ProgressUnpacking" : _running == SetupAction.Uninstall ? "ProgressRemoving" : "ProgressCopying");
 
     public double ProgressPercent => _total == 0 ? 0 : 100.0 * _done / _total;
 
@@ -268,30 +269,35 @@ internal sealed class SetupViewModel : INotifyPropertyChanged
         }
 
         _running = action;
+        _unpacking = false;
         _done = 0;
         _total = 0;
         Screen = SetupScreen.Working;
-        var progress = new Progress<(int Done, int Total)>(step =>
+        var progress = new Progress<(bool Unpacking, int Done, int Total)>(step =>
         {
-            (_done, _total) = step;
+            (_unpacking, _done, _total) = step;
             Changed();
         });
         Running = RunAsync(action, progress);
     }
 
-    private async Task RunAsync(SetupAction action, IProgress<(int Done, int Total)> progress)
+    private async Task RunAsync(SetupAction action, IProgress<(bool Unpacking, int Done, int Total)> progress)
     {
         var installation = _context.Installation;
         try
         {
             if (action == SetupAction.Uninstall)
             {
-                _kept = await Task.Run(() => Installer.Uninstall(installation, (done, total) => progress.Report((done, total))));
+                _kept = await Task.Run(() => Installer.Uninstall(installation, (done, total) => progress.Report((false, done, total))));
             }
             else
             {
                 var package = _context.Package ?? throw new InvalidOperationException("Sin paquete no se ofrece instalar.");
-                await Task.Run(() => Installer.Install(package, installation, _context.PackageVersion, (done, total) => progress.Report((done, total))));
+                await Task.Run(() =>
+                {
+                    var folder = package.Prepare((done, total) => progress.Report((true, done, total)));
+                    Installer.Install(folder, installation, _context.PackageVersion, (done, total) => progress.Report((false, done, total)));
+                });
             }
 
             Refresh();
@@ -382,7 +388,7 @@ internal enum SetupScreen
 
 internal sealed record SetupContext(
     Installation Installation,
-    string? Package,
+    PackageSource? Package,
     string PackageVersion,
     string DataRoot,
     bool StartWithUninstall = false,

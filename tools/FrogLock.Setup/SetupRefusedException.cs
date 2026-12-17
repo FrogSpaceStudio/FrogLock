@@ -50,4 +50,5 @@ internal enum Refusal
     NotAnInstallation,
     AppOpenUninstall,
     FilesNotDeleted,
+    PackageDamaged,
 }

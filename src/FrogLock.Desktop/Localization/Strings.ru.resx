@@ -13,7 +13,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Activity_ActivityTabs" xml:space="preserve">
-    <value>Вкладки активности</value>
+    <value>Вкладки загрузок</value>
   </data>
   <data name="Activity_ApplyChangesToDeadlock" xml:space="preserve">
     <value>Применить изменения в Deadlock</value>
@@ -211,10 +211,10 @@
     <value>Не удалось проверить, может ли FrogLock записывать в папку игры. Ваши изменения сохранены в черновике. Повторите попытку.</value>
   </data>
   <data name="Catalog_ConsentDenied" xml:space="preserve">
-    <value>Вы не разрешили запросы к GameBanana, поэтому Обзор ничего не ищет. Библиотека не изменится.</value>
+    <value>Вы не разрешили запросы к GameBanana, поэтому «Поиск модов» ничего не ищет. Библиотека не изменится.</value>
   </data>
   <data name="Catalog_ConsentRequired" xml:space="preserve">
-    <value>Обзор обращается к каталогу GameBanana на gamebanana.com: ваши поисковые запросы и открытые страницы модов передаются этому сайту. Ваша библиотека не передаётся.</value>
+    <value>«Поиск модов» обращается к каталогу GameBanana на gamebanana.com: ваши поисковые запросы и открытые страницы модов передаются этому сайту. Ваша библиотека не передаётся.</value>
   </data>
   <data name="Catalog_InvalidResponse" xml:space="preserve">
     <value>GameBanana ответил тем, что FrogLock не распознаёт. Ничего не сохранено.</value>
@@ -226,10 +226,10 @@
     <value>GameBanana просит подождать до {0} перед следующим запросом.</value>
   </data>
   <data name="Catalog_NotFound" xml:space="preserve">
-    <value>GameBanana сейчас не показывает этот элемент. Возможно, это временно: сохранённое и ваша библиотека остаются как есть.</value>
+    <value>GameBanana сейчас не показывает этот элемент. Возможно, это временно: сохранённое и раздел «Мои моды» остаются как есть.</value>
   </data>
   <data name="Catalog_Retired" xml:space="preserve">
-    <value>Этот элемент удалён с GameBanana. Сохранённое и ваша библиотека остаются как есть.</value>
+    <value>Этот элемент удалён с GameBanana. Сохранённое и раздел «Мои моды» остаются как есть.</value>
   </data>
   <data name="Catalog_Offline" xml:space="preserve">
     <value>Не удалось подключиться к GameBanana.</value>
@@ -250,7 +250,7 @@
     <value>1 файл</value>
   </data>
   <data name="Common_Activity" xml:space="preserve">
-    <value>Активность</value>
+    <value>Загрузки</value>
   </data>
   <data name="Common_Adopt" xml:space="preserve">
     <value>Принять</value>
@@ -301,7 +301,7 @@
     <value>Дата неизвестна</value>
   </data>
   <data name="Common_Explore" xml:space="preserve">
-    <value>Обзор</value>
+    <value>Поиск модов</value>
   </data>
   <data name="Common_Failed" xml:space="preserve">
     <value>Ошибка</value>
@@ -346,7 +346,7 @@
     <value>в профиле</value>
   </data>
   <data name="Common_Library" xml:space="preserve">
-    <value>Библиотека</value>
+    <value>Мои моды</value>
   </data>
   <data name="Common_Mod" xml:space="preserve">
     <value>мод</value>
@@ -442,7 +442,7 @@
     <value>профиль</value>
   </data>
   <data name="Common_Tools" xml:space="preserve">
-    <value>Инструменты</value>
+    <value>Обслуживание</value>
   </data>
   <data name="Common_Unmounted" xml:space="preserve">
     <value>Не подключено</value>
@@ -838,7 +838,7 @@
     <value>файл или папка не найдены ({0})</value>
   </data>
   <data name="Failure_OperationNotFound" xml:space="preserve">
-    <value>Этой операции больше нет. Ничего не изменилось; текущие операции — в разделе «Активность».</value>
+    <value>Этой операции больше нет. Ничего не изменилось; текущие операции — в разделе «Загрузки» или в разделе Обслуживание › Изменения игры.</value>
   </data>
   <data name="Failure_OperationNotRetryable" xml:space="preserve">
     <value>Повторить можно только операцию, которая завершилась ошибкой, была отменена или прервана. Ничего не изменилось.</value>
@@ -898,7 +898,7 @@
     <value>Этот набор не входит в новую версию. Ничего не изменилось.</value>
   </data>
   <data name="Failure_UpdateStillDownloading" xml:space="preserve">
-    <value>Файлы новой версии «{0}» ещё загружаются. Дождитесь завершения в разделе «Активность»; ваша копия остаётся прежней.</value>
+    <value>Файлы новой версии «{0}» ещё загружаются. Дождитесь завершения в разделе «Загрузки»; ваша копия остаётся прежней.</value>
   </data>
   <data name="Failure_WorkerDidNotStart" xml:space="preserve">
     <value>не запустился ({0})</value>
@@ -1027,7 +1027,7 @@
     <value>Новая версия загружена</value>
   </data>
   <data name="FilePicker_NoSetMarkedDeactivates" xml:space="preserve">
-    <value>Если не отмечен ни один набор, сохранение выключит «{0}» {1}, как его переключатель в Библиотеке. Ваш выбор наборов сохранится и вернётся, когда вы его включите.</value>
+    <value>Если не отмечен ни один набор, сохранение выключит «{0}» {1}, как его переключатель в разделе «Мои моды». Ваш выбор наборов сохранится и вернётся, когда вы его включите.</value>
   </data>
   <data name="FilePicker_NoSpace" xml:space="preserve">
     <value>Нет места: на диске загрузок нужно ещё {0}. Освободите место или снимите отметку с файла; в очередь ничего не добавлено.</value>
@@ -1105,7 +1105,7 @@
     <value>сам файл</value>
   </data>
   <data name="FilePicker_TheNewFilesAreDownloading" xml:space="preserve">
-    <value>Новые файлы загружаются. Ход загрузки — в разделе «Активность».</value>
+    <value>Новые файлы загружаются. Ход загрузки — в разделе «Загрузки».</value>
   </data>
   <data name="FilePicker_TheNewVersion" xml:space="preserve">
     <value>Новая версия</value>
@@ -1117,7 +1117,7 @@
     <value>Исходный файл этого локального мода отсутствует. Добавьте его снова через «Добавить локальный файл»; ваш выбор не изменится.</value>
   </data>
   <data name="FilePicker_TheOriginalFileWasMissing" xml:space="preserve">
-    <value>Исходный файл отсутствовал или был повреждён: та же версия снова запрошена с GameBanana. Ход загрузки — в разделе «Активность», а по завершении FrogLock проверит, что хеш совпадает с установленным.</value>
+    <value>Исходный файл отсутствовал или был повреждён: та же версия снова запрошена с GameBanana. Ход загрузки — в разделе «Загрузки», а по завершении FrogLock проверит, что хеш совпадает с установленным.</value>
   </data>
   <data name="FilePicker_TheseAreNewBytesReview" xml:space="preserve">
     <value>Это новые байты: просмотрите проверку каждого нового файла и одобрите его, чтобы использовать новую версию. Ваша копия остаётся прежней.</value>
@@ -1747,10 +1747,10 @@
     <value>Контент 18+ по данным GameBanana</value>
   </data>
   <data name="ModDetail_BackToExplore" xml:space="preserve">
-    <value>Назад к Обзору</value>
+    <value>Назад к поиску модов</value>
   </data>
   <data name="ModDetail_BackToExploreAltLeft" xml:space="preserve">
-    <value>Назад к Обзору, Alt+Left</value>
+    <value>Назад к поиску модов, Alt+Left</value>
   </data>
   <data name="ModDetail_CannotCheckLinkOutsideGameBanana" xml:space="preserve">
     <value>Нельзя проверить: ссылка вне GameBanana</value>
@@ -1846,7 +1846,7 @@
     <value>В вашей библиотеке</value>
   </data>
   <data name="ModDetail_InYourLibrarySinceWhether" xml:space="preserve">
-    <value>В вашей библиотеке с {0}. Выбирать ли его, решается в Библиотеке.</value>
+    <value>В вашей библиотеке с {0}. Выбирать ли его, решается в разделе «Мои моды».</value>
   </data>
   <data name="ModDetail_License" xml:space="preserve">
     <value>Лицензия</value>
@@ -1870,7 +1870,7 @@
     <value>Не указано</value>
   </data>
   <data name="ModDetail_NothingWasSavedAndYour" xml:space="preserve">
-    <value>Ничего не сохранено, библиотека не изменится. Можно повторить попытку или вернуться к Обзору.</value>
+    <value>Ничего не сохранено, библиотека не изменится. Можно повторить попытку или вернуться к поиску модов.</value>
   </data>
   <data name="ModDetail_Rating" xml:space="preserve">
     <value>Рейтинг: {0}</value>
@@ -1930,10 +1930,10 @@
     <value>Загружено {0}</value>
   </data>
   <data name="ModDetail_ViewInExplore" xml:space="preserve">
-    <value>Открыть в Обзоре</value>
+    <value>Открыть в поиске модов</value>
   </data>
   <data name="ModDetail_ViewInLibrary" xml:space="preserve">
-    <value>Открыть в Библиотеке</value>
+    <value>Открыть в «Моих модах»</value>
   </data>
   <data name="ModDetail_ViewsOnGameBanana" xml:space="preserve">
     <value>Просмотров на GameBanana: {0}</value>
@@ -1975,7 +1975,7 @@
     <value>Чужих файлов: {0}</value>
   </data>
   <data name="Onboarding_FrogLockDidNotPlaceThem" xml:space="preserve">
-    <value>FrogLock их не размещал: они не затрагиваются, а применение заблокировано, пока вы не решите, что с ними делать, в разделе Инструменты › Чужие файлы. Настройка продолжится здесь.</value>
+    <value>FrogLock их не размещал: они не затрагиваются, а применение заблокировано, пока вы не решите, что с ними делать, в разделе Обслуживание › Чужие файлы. Настройка продолжится здесь.</value>
   </data>
   <data name="Onboarding_FrogLockFolders" xml:space="preserve">
     <value>Папки FrogLock</value>
@@ -2035,7 +2035,7 @@
     <value>Распознано, с блоком FrogLock</value>
   </data>
   <data name="Onboarding_SampleDataExploreShowsSynthetic" xml:space="preserve">
-    <value>Демонстрационные данные: Обзор показывает синтетические ответы и никуда не подключается. Решение, принятое здесь, будет действовать, когда FrogLock начнёт обращаться к GameBanana.</value>
+    <value>Демонстрационные данные: «Поиск модов» показывает синтетические ответы и никуда не подключается. Решение, принятое здесь, будет действовать, когда FrogLock начнёт обращаться к GameBanana.</value>
   </data>
   <data name="Onboarding_SkipForNow" xml:space="preserve">
     <value>Пропустить</value>
@@ -2332,7 +2332,7 @@
     <value>Свёрнуто</value>
   </data>
   <data name="PlanReview_ContainsWhichFrogLockDidNot" xml:space="preserve">
-    <value>{0} содержит {1}, который FrogLock не размещал. Чтобы применить, уберите его из папки через «Переместить…» в разделе Инструменты › Чужие файлы; FrogLock не трогает его без вашей просьбы.</value>
+    <value>{0} содержит {1}, который FrogLock не размещал. Чтобы применить, уберите его из папки через «Переместить…» в разделе Обслуживание › Чужие файлы; FrogLock не трогает его без вашей просьбы.</value>
   </data>
   <data name="PlanReview_ContentOfIsMissingFrom" xml:space="preserve">
     <value>Содержимое {0} отсутствует в хранилище FrogLock. Импортируйте его снова или удалите из профиля.</value>
@@ -2440,7 +2440,7 @@
     <value>Не применено: план был для другой установки. Игра не изменилась, ваш выбор сохранён. Откройте «Применить», чтобы просмотреть план для выбранной установки.</value>
   </data>
   <data name="PlanReview_NotAppliedThePlanWould" xml:space="preserve">
-    <value>Не применено: план удалил бы файлы ({0}), принадлежащие другой библиотеке FrogLock, а эта не смогла бы их восстановить. Игра не изменилась, ничего не удалено. Примите их в разделе Инструменты › Чужие файлы или удалите блок, чтобы они не загружались.</value>
+    <value>Не применено: план удалил бы файлы ({0}), принадлежащие другой библиотеке FrogLock, а эта не смогла бы их восстановить. Игра не изменилась, ничего не удалено. Примите их в разделе Обслуживание › Чужие файлы или удалите блок, чтобы они не загружались.</value>
   </data>
   <data name="PlanReview_NotAppliedTheReviewedPlan" xml:space="preserve">
     <value>Не применено: просмотренного плана больше нет в памяти, потому что FrogLock закрылся до применения. Игра не изменилась, ваш выбор сохранён. Откройте «Применить», чтобы просмотреть план снова.</value>
@@ -2827,7 +2827,7 @@
     <value>Содержимое профиля</value>
   </data>
   <data name="Profiles_ProfileCreatedEmptyActivateIt" xml:space="preserve">
-    <value>Профиль создан пустым. Активируйте его, чтобы выбрать моды в Библиотеке.</value>
+    <value>Профиль создан пустым. Активируйте его, чтобы выбрать моды в разделе «Мои моды».</value>
   </data>
   <data name="Profiles_ProfileListOrder" xml:space="preserve">
     <value>Порядок списка профилей</value>
@@ -2929,7 +2929,7 @@
     <value>Выбрать «{0}»</value>
   </data>
   <data name="Profiles_ThisProfileDoesNotChoose" xml:space="preserve">
-    <value>Этот профиль ещё не выбирает ни одного мода. Выберите его и отметьте моды в Библиотеке.</value>
+    <value>Этот профиль ещё не выбирает ни одного мода. Выберите его и отметьте моды в разделе «Мои моды».</value>
   </data>
   <data name="Profiles_ThisProfileHasNoUnapplied" xml:space="preserve">
     <value>В этом профиле нет неприменённых изменений.</value>
@@ -2956,7 +2956,7 @@
     <value> То, что в игре, относится к этому профилю и останется там, пока вы не примените «{0}» после просмотра его плана.</value>
   </data>
   <data name="Profiles_WhatThisProfileChoosesNow" xml:space="preserve">
-    <value>Что этот профиль выбирает сейчас, по приоритету: побеждает позиция 1. Редактируйте в Библиотеке, выбрав этот профиль.</value>
+    <value>Что этот профиль выбирает сейчас, по приоритету: побеждает позиция 1. Редактируйте в разделе «Мои моды», выбрав этот профиль.</value>
   </data>
   <data name="Profiles_WillAddToTheGame" xml:space="preserve">
     <value>добавит в игру {0}</value>
@@ -3193,7 +3193,7 @@
     <value>Применяется сразу. Когда включена высокая контрастность системы, FrogLock учитывает её с любой темой.</value>
   </data>
   <data name="Settings_AppliesToWhatGameBananaMarks" xml:space="preserve">
-    <value>Относится к тому, что GameBanana помечает как контент для взрослых, в Обзоре и на страницах модов. Ни один вариант не удаляет и не выключает уже установленное.</value>
+    <value>Относится к тому, что GameBanana помечает как контент для взрослых, в разделе «Поиск модов» и на страницах модов. Ни один вариант не удаляет и не выключает уже установленное.</value>
   </data>
   <data name="Settings_BrowseTheGameBananaCatalog" xml:space="preserve">
     <value>Просмотр каталога GameBanana</value>
@@ -3286,7 +3286,7 @@
     <value>обзор поиск сеть интернет разрешение согласие explore search network internet permission consent</value>
   </data>
   <data name="Settings_ExploreShowsSyntheticResponsesWritten" xml:space="preserve">
-    <value>Обзор показывает синтетические ответы, созданные для тестирования FrogLock. Он никуда не подключается.</value>
+    <value>«Поиск модов» показывает синтетические ответы, созданные для тестирования FrogLock. Он никуда не подключается.</value>
   </data>
   <data name="Settings_FailedTheCheckOnAt" xml:space="preserve">
     <value>Проверка не пройдена {0} в {1} ({2}): {3}. Импорт отключён; библиотека и игра не меняются.</value>
@@ -3514,10 +3514,10 @@
     <value>Масштабирует весь текст FrogLock. Применяется сразу; строки и элементы управления сохраняют высоту.</value>
   </data>
   <data name="Settings_TheAddressOfEachImage" xml:space="preserve">
-    <value>Адрес каждого изображения, показанного в Обзоре и на страницах модов. Изображения открываются в изолированном процессе.</value>
+    <value>Адрес каждого изображения, показанного в разделе «Поиск модов» и на страницах модов. Изображения открываются в изолированном процессе.</value>
   </data>
   <data name="Settings_TheCatalogExploreSearchesAnd" xml:space="preserve">
-    <value>Каталог, в котором Обзор ищет и загружает моды. Без него библиотека так же работает с локальными файлами.</value>
+    <value>Каталог, в котором «Поиск модов» ищет и загружает моды. Без него библиотека так же работает с локальными файлами.</value>
   </data>
   <data name="Settings_TheLibraryWorksReadonlyUntil" xml:space="preserve">
     <value>Библиотека работает только для чтения, пока вы не выберете установку.</value>
@@ -3568,7 +3568,7 @@
     <value>Что покидает ваш компьютер: сейчас только запросы к GameBanana, и каждая функция разрешается отдельно. Библиотека, профили и файлы не отправляются. Как при любом подключении, сайт видит ваш IP-адрес, а каждый запрос содержит название и версию FrogLock.</value>
   </data>
   <data name="Settings_WhatYouSearchForThe" xml:space="preserve">
-    <value>Ваши поисковые запросы, фильтры и номер каждой открытой страницы мода. Используется для Обзора и страниц модов.</value>
+    <value>Ваши поисковые запросы, фильтры и номер каждой открытой страницы мода. Используется для раздела «Поиск модов» и страниц модов.</value>
   </data>
   <data name="Settings_WhereFrogLockAppliesYourProfiles" xml:space="preserve">
     <value>Куда FrogLock применяет ваши профили. Он записывает только в свои папки froglock_ в game\citadel и в свой блок в gameinfo.gi.</value>
@@ -3589,10 +3589,10 @@
     <value>Байты ваших модов, каждый хранится один раз. Это не кеш: здесь он не очищается.</value>
   </data>
   <data name="Shell_ActivityControl5" xml:space="preserve">
-    <value>Активность, Control+5</value>
+    <value>Загрузки, Control+5</value>
   </data>
   <data name="Shell_ActivityNeedAttentionControl5" xml:space="preserve">
-    <value>Активность, требуют внимания: {0}, Control+5</value>
+    <value>Загрузки, требуют внимания: {0}, Control+5</value>
   </data>
   <data name="Shell_AllApplied" xml:space="preserve">
     <value>Всё применено</value>
@@ -3646,7 +3646,7 @@
     <value>Меню разделов</value>
   </data>
   <data name="Shell_ExploreControl2" xml:space="preserve">
-    <value>Обзор, Control+2</value>
+    <value>Поиск модов, Control+2</value>
   </data>
   <data name="Shell_FrogLockClosedWhilePreparingChanges" xml:space="preserve">
     <value>FrogLock закрылся во время подготовки изменений, до того как затронуть игру. Игра не изменилась, подготовленное удалено. Ваш выбор по-прежнему сохранён.</value>
@@ -3670,7 +3670,7 @@
     <value>Изоляция недоступна: импорт отключён. Библиотека и игра не изменились.</value>
   </data>
   <data name="Shell_LibraryControl1" xml:space="preserve">
-    <value>Библиотека, Control+1</value>
+    <value>Мои моды, Control+1</value>
   </data>
   <data name="Shell_LookingForInstallation" xml:space="preserve">
     <value>Поиск установки</value>
@@ -3700,7 +3700,7 @@
     <value>Профили, Control+4</value>
   </data>
   <data name="Shell_ProgressIsInActivity" xml:space="preserve">
-    <value>Ход выполнения — в разделе «Активность».</value>
+    <value>Ход выполнения — в разделе Обслуживание › Изменения игры.</value>
   </data>
   <data name="Shell_ReadingProfiles" xml:space="preserve">
     <value>Чтение профилей</value>
@@ -3838,13 +3838,13 @@
     <value>Назначение: {0}¶¶Каждый файл копируется туда вместе со своей папкой, а затем удаляется из папки FrogLock с той же записью, что и любое изменение игры: если процесс прервётся, он будет восстановлен. FrogLock ничего не перезаписывает в месте назначения и никогда не удаляет единственную копию чего-либо. После этого применение больше не заблокировано.¶</value>
   </data>
   <data name="Tools_EachFileIsCopiedTo" xml:space="preserve">
-    <value>Каждый файл копируется в «{0}», а затем удаляется из папки FrogLock. Ход выполнения — в разделе «Активность».</value>
+    <value>Каждый файл копируется в «{0}», а затем удаляется из папки FrogLock. Ход выполнения — в разделе «Изменения игры».</value>
   </data>
   <data name="Tools_EachOneIsCopiedTo" xml:space="preserve">
-    <value>Каждый копируется в вашу библиотеку и проверяется в изолированном процессе. Оригиналы остаются на месте, игра не меняется. Каждый попадает в библиотеку невыбранным, как принятый из своего пути; ход выполнения — в разделе «Активность».¶</value>
+    <value>Каждый копируется в вашу библиотеку и проверяется в изолированном процессе. Оригиналы остаются на месте, игра не меняется. Каждый попадает в библиотеку невыбранным, как принятый из своего пути; ход выполнения — в разделе «Загрузки».</value>
   </data>
   <data name="Tools_EachOneIsCopiedToYour" xml:space="preserve">
-    <value>Каждый копируется в вашу библиотеку и проверяется; оригиналы остаются на месте. Ход выполнения — в разделе «Активность».</value>
+    <value>Каждый копируется в вашу библиотеку и проверяется; оригиналы остаются на месте. Ход выполнения — в разделе «Загрузки».</value>
   </data>
   <data name="Tools_FileInAFrogLockFolder" xml:space="preserve">
     <value>Файл в папке FrogLock</value>
@@ -3979,7 +3979,7 @@
     <value>Ничего не перемещено по неизвестной причине. Игра не изменилась.</value>
   </data>
   <data name="Tools_NothingWasMovedFrogLockClosed" xml:space="preserve">
-    <value>Ничего не перемещено: FrogLock закрылся до начала. Игра не изменилась. Откройте Инструменты › Чужие файлы и запросите снова.</value>
+    <value>Ничего не перемещено: FrogLock закрылся до начала. Игра не изменилась. Откройте Обслуживание › Чужие файлы и запросите снова.</value>
   </data>
   <data name="Tools_NothingWasMovedGameinfogiCannot" xml:space="preserve">
     <value>Ничего не перемещено: gameinfo.gi не читается, и FrogLock не может проверить результат. Игра не изменилась.</value>
@@ -3994,7 +3994,7 @@
     <value>Ничего не перемещено. Игра не изменилась.{0}</value>
   </data>
   <data name="Tools_NothingWasMovedTheSelected" xml:space="preserve">
-    <value>Ничего не перемещено: выбранная установка уже не та, что вы просматривали. Игра не изменилась. Запросите снова в разделе Инструменты › Чужие файлы.</value>
+    <value>Ничего не перемещено: выбранная установка уже не та, что вы просматривали. Игра не изменилась. Запросите снова в разделе Обслуживание › Чужие файлы.</value>
   </data>
   <data name="Tools_NothingWasMovedThereIs" xml:space="preserve">
     <value>Ничего не перемещено: в этой установке есть незавершённая операция. Игра не изменилась.{0} Сначала восстановите её.</value>
@@ -4321,10 +4321,10 @@
     <value>{0} В вашей библиотеке.</value>
   </data>
   <data name="Startup_GameBananaDownloadsAreNotAuthorized" xml:space="preserve">
-    <value>Не удалось загрузить: в этой версии не было способа загружать с GameBanana. Ничего не добавлено; загрузите снова из Обзора.</value>
+    <value>Не удалось загрузить: в этой версии не было способа загружать с GameBanana. Ничего не добавлено; загрузите снова из раздела «Поиск модов».</value>
   </data>
   <data name="Onboarding_GameBananaCatalogAndImages" xml:space="preserve">
-    <value>Загрузка получает файлы мода: они проверяются в изоляции и попадают в Библиотеку невыбранными.</value>
+    <value>«Загрузить» получает файлы мода: они проверяются в изоляции и попадают в раздел «Мои моды» невыбранными.</value>
   </data>
   <data name="Settings_CatalogAndImages" xml:space="preserve">
     <value>Каталог и миниатюры</value>
@@ -4483,7 +4483,7 @@
     <value>Если два мода меняют один файл, побеждает тот, что выше в списке; перемещённое здесь ожидает, пока вы его не примените.</value>
   </data>
   <data name="Activity_InProgressHint" xml:space="preserve">
-    <value>Здесь, пока выполняются, показываются импорты, загрузки и применяемые изменения — с их этапом и возможностью отмены.</value>
+    <value>Здесь, пока выполняются, показываются загрузки и импорты — с их этапом и возможностью отмены.</value>
   </data>
   <data name="Activity_AttentionHint" xml:space="preserve">
     <value>Здесь показывается то, что завершилось ошибкой или ждёт вашего решения, — с причиной и тем, что можно сделать.</value>
@@ -4710,15 +4710,6 @@
   <data name="Library_Deactivated" xml:space="preserve">
     <value>Выключен</value>
   </data>
-  <data name="Shell_WithMods" xml:space="preserve">
-    <value>С модами</value>
-  </data>
-  <data name="Shell_WithoutMods" xml:space="preserve">
-    <value>Без модов</value>
-  </data>
-  <data name="Shell_HowToPlay" xml:space="preserve">
-    <value>Как играть</value>
-  </data>
   <data name="Shell_AppliesWhenDeadlockCloses" xml:space="preserve">
     <value>Применится, когда Deadlock закроется</value>
   </data>
@@ -4768,7 +4759,7 @@
     <value>Не импортировано файлов: {0}. Импортируются только файлы .zip, .7z и .vpk; FrogLock не открывает файлы .rar.</value>
   </data>
   <data name="Library_TheRestIsImporting" xml:space="preserve">
-    <value>Остальное импортируется; ход можно отслеживать в разделе «Активность».</value>
+    <value>Остальное импортируется; ход можно отслеживать в разделе «Загрузки».</value>
   </data>
   <data name="Library_YourLibraryHasNotChanged" xml:space="preserve">
     <value>Ваша библиотека не изменилась.</value>
@@ -4792,7 +4783,7 @@
     <value>Загружен. Он в вашей библиотеке, выключен.</value>
   </data>
   <data name="ModDetail_DownloadedNeedsReview" xml:space="preserve">
-    <value>Есть что рассмотреть. Мод останется выключенным, пока вы не одобрите его в Библиотеке.</value>
+    <value>Есть что рассмотреть. Мод останется выключенным, пока вы не одобрите его в разделе «Мои моды».</value>
   </data>
   <data name="ModDetail_ImageCounter" xml:space="preserve">
     <value>{0} из {1}</value>
@@ -4846,6 +4837,48 @@
     <value>FrogLock не записывает в ваши установки Steam. То, что вы включите, сохранится и будет применено, как только вы дадите разрешение.</value>
   </data>
   <data name="Settings_WritePermissionWithdrawn" xml:space="preserve">
-    <value>Разрешение отозвано: FrogLock больше не записывает в ваши установки. Уже применённые моды остаются в игре; чтобы убрать их, снова дайте разрешение и выключите их в Библиотеке.</value>
+    <value>Разрешение отозвано: FrogLock больше не записывает в ваши установки. Уже применённые моды остаются в игре; чтобы убрать их, снова дайте разрешение и выключите их в разделе «Мои моды».</value>
+  </data>
+  <data name="Shell_PlayWithMods" xml:space="preserve">
+    <value>Играть с модами</value>
+  </data>
+  <data name="Shell_Home" xml:space="preserve">
+    <value>Главная</value>
+  </data>
+  <data name="Shell_Locker" xml:space="preserve">
+    <value>Гардероб</value>
+  </data>
+  <data name="Shell_Stats" xml:space="preserve">
+    <value>Статистика</value>
+  </data>
+  <data name="Shell_Crosshairs" xml:space="preserve">
+    <value>Прицел</value>
+  </data>
+  <data name="Shell_Autoexec" xml:space="preserve">
+    <value>Autoexec</value>
+  </data>
+  <data name="Shell_Performance" xml:space="preserve">
+    <value>Оптимизация</value>
+  </data>
+  <data name="Shell_Soon" xml:space="preserve">
+    <value>Скоро</value>
+  </data>
+  <data name="Shell_SoonHelp" xml:space="preserve">
+    <value>Скоро: пока недоступно.</value>
+  </data>
+  <data name="Shell_ToolsNeedAttention" xml:space="preserve">
+    <value>Обслуживание, требуют внимания: {0}</value>
+  </data>
+  <data name="Tools_GameChanges" xml:space="preserve">
+    <value>Изменения игры</value>
+  </data>
+  <data name="Tools_WhatFrogLockDidInTheGame" xml:space="preserve">
+    <value>Что FrogLock применяет, убирает и запускает в игре — в процессе или в ожидании вашего решения.</value>
+  </data>
+  <data name="Tools_GameChangesTabs" xml:space="preserve">
+    <value>Вкладки изменений игры</value>
+  </data>
+  <data name="Tools_GameChangesInProgressHint" xml:space="preserve">
+    <value>Здесь, пока выполняются, показываются изменения, которые FrogLock применяет к игре, запуски игры и то, что вы перемещаете из папки, — с их этапом и возможностью отмены.</value>
   </data>
 </root>

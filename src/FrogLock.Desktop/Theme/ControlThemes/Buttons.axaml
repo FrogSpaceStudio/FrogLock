@@ -458,13 +458,13 @@
 
   <ControlTheme x:Key="PlayButton" TargetType="Button">
     <Setter Property="ClipToBounds" Value="False" />
-    <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
-    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
     <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
     <Setter Property="Padding" Value="{DynamicResource ButtonPadding}" />
-    <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
-    <Setter Property="FontSize" Value="{DynamicResource FontSizeLabel}" />
-    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="MinHeight" Value="{DynamicResource PlayButtonHeight}" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeNav}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="Cursor" Value="Hand" />
@@ -490,7 +490,7 @@
       </ControlTemplate>
     </Setter>
     <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+      <Setter Property="Background" Value="{DynamicResource AccentHoverBrush}" />
     </Style>
     <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
       <Setter Property="IsVisible" Value="True" />
@@ -538,7 +538,7 @@
     <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
     <Setter Property="Padding" Value="{DynamicResource CellPadding}" />
     <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
-    <Setter Property="FontSize" Value="{DynamicResource FontSizeRow}" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
     <Setter Property="HorizontalAlignment" Value="Stretch" />
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
@@ -555,11 +555,6 @@
                             ContentTemplate="{TemplateBinding ContentTemplate}"
                             HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                             VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
-          <Border Name="PART_SelectionBar"
-                  BorderThickness="{DynamicResource SelectionBar}"
-                  BorderBrush="{DynamicResource AccentBrush}"
-                  CornerRadius="{DynamicResource RadiusControl}"
-                  IsVisible="False" />
           <Border Name="PART_FocusRing"
                   BorderThickness="{DynamicResource FocusRingThickness}"
                   BorderBrush="{DynamicResource FocusBrush}"
@@ -574,8 +569,8 @@
     <Style Selector="^.chosen /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
     </Style>
-    <Style Selector="^.chosen /template/ Border#PART_SelectionBar">
-      <Setter Property="IsVisible" Value="True" />
+    <Style Selector="^.chosen">
+      <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
     <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
       <Setter Property="IsVisible" Value="True" />

@@ -217,7 +217,7 @@
         </StackPanel>
       </Panel>
 
-      <Panel Grid.Row="2" Margin="{DynamicResource FooterInset}">
+      <Panel Name="Footer" Grid.Row="2" Margin="{DynamicResource FooterInset}">
         <StackPanel IsVisible="{Binding IsHome}" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="{DynamicResource Space2}">
           <Button Content="{Binding T.Cancel}" Command="{Binding CloseWindow}" IsCancel="True" />
           <Button Name="Proceed" Classes="accent" Content="{Binding ProceedLabel}" Command="{Binding Proceed}"
