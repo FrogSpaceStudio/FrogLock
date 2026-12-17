@@ -1,0 +1,96 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:picker="using:FrogLock.Desktop.Features.FilePicker"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             x:Class="FrogLock.Desktop.Features.FilePicker.UpdateReviewView"
+             x:DataType="picker:UpdateReviewViewModel"
+             MaxWidth="{DynamicResource ProseMaxWidth}">
+  <UserControl.Resources>
+    <DataTemplate x:Key="PickerRowTemplate" x:DataType="picker:PickerRow">
+      <DockPanel>
+        <Panel DockPanel.Dock="Left" Width="{DynamicResource DualMarkCellWidth}" IsVisible="{Binding !ShowsBox}" />
+        <CheckBox DockPanel.Dock="Left"
+                  Width="{DynamicResource DualMarkCellWidth}"
+                  IsChecked="{Binding IsChecked}"
+                  IsEnabled="{Binding CanToggle}"
+                  IsVisible="{Binding ShowsBox}"
+                  Focusable="False"
+                  AutomationProperties.Name="{Binding AccessibleName}" />
+        <Panel DockPanel.Dock="Left" Margin="{DynamicResource GroupIndent}" IsVisible="{Binding IsSet}" />
+        <controls:StatusPill DockPanel.Dock="Right"
+                             Width="{DynamicResource ColumnStatusWidth}"
+                             Padding="{DynamicResource CellPadding}"
+                             Kind="{Binding State}"
+                             Text="{Binding StateText}" />
+        <TextBlock DockPanel.Dock="Right" Classes="mono" Width="{DynamicResource ColumnSizeWidth}" Text="{Binding Size}"
+                   TextAlignment="Right" Padding="{DynamicResource CellPadding}" VerticalAlignment="Center" />
+        <TextBlock DockPanel.Dock="Right" Classes="row" Width="{DynamicResource ColumnSizeWidth}" Text="{Binding Date}"
+                   Padding="{DynamicResource CellPadding}" VerticalAlignment="Center" />
+        <TextBlock Classes="mono" Text="{Binding Name}" TextTrimming="CharacterEllipsis" Padding="{DynamicResource CellPadding}" VerticalAlignment="Center" />
+      </DockPanel>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <Grid RowDefinitions="Auto,*,Auto" RowSpacing="{DynamicResource Space4}">
+    <StackPanel Spacing="{DynamicResource Space2}">
+      <ContentControl Theme="{DynamicResource FocusableText}" HorizontalAlignment="Left" Margin="{DynamicResource Pad1}"
+                      AutomationProperties.Name="{Binding Title}">
+        <TextBlock Classes="panel-title" Text="{Binding Title}" TextWrapping="Wrap" />
+      </ContentControl>
+      <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding Versions}" />
+      <controls:Banner Tone="Warn" Text="{Binding Dropped}" IsVisible="{Binding Dropped, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="1" Classes="dialog-body" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Spacing="{DynamicResource Space3}">
+        <controls:StatusPill Kind="InProgress" HorizontalAlignment="Left" Text="{x:Static loc:Strings.FilePicker_CheckingTheNewVersion}" IsVisible="{Binding IsLoading}" />
+        <StackPanel Spacing="{DynamicResource Space1}" IsVisible="{Binding !IsLoading}">
+          <TextBlock Classes="field-label" Text="{x:Static loc:Strings.FilePicker_WhatYouHave}" />
+          <controls:DenseList ItemsSource="{Binding Installed}"
+                              ItemTemplate="{StaticResource PickerRowTemplate}"
+                              MaxHeight="{DynamicResource CandidateListMaxHeight}"
+                              AutomationProperties.Name="{x:Static loc:Strings.FilePicker_InstalledFiles}">
+            <controls:DenseList.Styles>
+              <Style Selector="ListBoxItem" x:DataType="picker:PickerRow">
+                <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+              </Style>
+            </controls:DenseList.Styles>
+          </controls:DenseList>
+        </StackPanel>
+        <StackPanel Spacing="{DynamicResource Space1}" IsVisible="{Binding !IsLoading}">
+          <TextBlock Classes="field-label" Text="{x:Static loc:Strings.FilePicker_TheNewVersion}" />
+          <controls:DenseList Name="OfferedList"
+                              ItemsSource="{Binding Offered}"
+                              SelectedItem="{Binding SelectedRow}"
+                              ItemTemplate="{StaticResource PickerRowTemplate}"
+                              MaxHeight="{DynamicResource CandidateListMaxHeight}"
+                              AutomationProperties.Name="{x:Static loc:Strings.FilePicker_FilesAndSetsOfThe}">
+            <controls:DenseList.Styles>
+              <Style Selector="ListBoxItem" x:DataType="picker:PickerRow">
+                <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+              </Style>
+            </controls:DenseList.Styles>
+          </controls:DenseList>
+        </StackPanel>
+
+        <StackPanel Name="InspectionPanel" Spacing="{DynamicResource Space3}" IsVisible="{Binding Inspection, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <Border Classes="rule" />
+          <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding Inspection}"
+                     AutomationProperties.LiveSetting="Polite" AutomationProperties.AccessibilityView="Content" />
+          <Button Content="{x:Static loc:Strings.Common_ApproveTheseFiles}" Command="{Binding ApproveCommand}" HorizontalAlignment="Left" />
+        </StackPanel>
+        <controls:Banner Tone="Danger" Text="{Binding Failure}" IsVisible="{Binding Failure, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+    </ScrollViewer>
+
+    <StackPanel Grid.Row="2" Spacing="{DynamicResource Space2}">
+      <controls:CapabilityNotice Reason="{Binding PrimaryReason}" IsVisible="{Binding PrimaryReason, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}" HorizontalAlignment="Right">
+        <Button Content="{x:Static loc:Strings.FilePicker_KeepTheCurrentFiles}" Command="{Binding KeepCommand}" IsVisible="{Binding CanKeep}" />
+        <Button Content="{x:Static loc:Strings.Common_Close}" Command="{Binding CloseCommand}" />
+        <Button Classes="accent" Content="{Binding PrimaryText}" Command="{Binding PrimaryCommand}" />
+      </WrapPanel>
+    </StackPanel>
+  </Grid>
+</UserControl>

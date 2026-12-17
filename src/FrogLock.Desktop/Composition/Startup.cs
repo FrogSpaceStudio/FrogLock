@@ -1,0 +1,242 @@
+using System.Runtime.Versioning;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Threading;
+using FrogLock.Core.Common;
+using FrogLock.Core.Operations;
+using FrogLock.Core.Settings;
+using FrogLock.Core.Store;
+using FrogLock.Desktop.Controls;
+using FrogLock.Desktop.Localization;
+using FrogLock.Desktop.Features.Launch;
+using FrogLock.Desktop.Shell;
+using FrogLock.Infrastructure.Catalog.GameBanana;
+using FrogLock.Infrastructure.Inspection;
+using FrogLock.Infrastructure.Persistence;
+using FrogLock.Infrastructure.Platform;
+using FrogLock.Infrastructure.Settings;
+using Microsoft.Data.Sqlite;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+
+namespace FrogLock.Desktop.Composition;
+
+[SupportedOSPlatform("windows")]
+internal static partial class Startup
+{
+    private static readonly TimeSpan _forwardTimeout = TimeSpan.FromSeconds(5);
+
+    public static int Run(string[] args)
+    {
+        var paths = PathOption(args, "--data-root") is { } root ? AppPaths.StartingAt(root) : AppPaths.ForCurrentUser();
+        Directory.CreateDirectory(paths.Root);
+        Localized.Use(SettingsRegistry.Language.Parse(BootstrapFile.Read(paths.Bootstrap).Settings.GetValueOrDefault(SettingsRegistry.Language.Key)));
+        using var logging = LoggerFactory.Create(builder =>
+            builder.AddProvider(new FileLoggerProvider(paths.Logs, Redactor.ForCurrentUser(), TimeProvider.System)));
+        var logger = logging.CreateLogger("FrogLock.Startup");
+
+        Window? mainWindow = null;
+        using var instance = SingleInstance.TryAcquire(paths.Root, _ => Dispatcher.UIThread.Post(() => BringToFront(mainWindow)), logger);
+        if (instance is null)
+        {
+            var forwarded = SingleInstance.ForwardAsync(paths.Root, args, _forwardTimeout, CancellationToken.None).GetAwaiter().GetResult();
+            SecondInstanceLog(logger, forwarded);
+            return forwarded ? 0 : 1;
+        }
+
+        var database = OpenLibrary(paths, logger, out var startupFailure);
+        using var provider = Compose(paths, logging, database, instance.PipeName, startupFailure, catalogFixtures: CatalogFixtures(args, logger));
+        UseSampleLatency(provider, args);
+        using var shutdown = new CancellationTokenSource();
+        var shell = provider.GetRequiredService<ShellViewModel>();
+
+        return AppBuilder.Configure(() => new App(() =>
+            {
+                var window = new ShellWindow { DataContext = shell };
+                window.Opened += (_, _) => StartInBackground(provider, shell, logger, shutdown.Token);
+                window.Closing += (_, _) =>
+                {
+                    shutdown.Cancel();
+                    shell.Isolation?.CheckCommand.Cancel();
+                };
+                mainWindow = window;
+                return window;
+            }, () => provider.GetService<CurrentSettings>() is { } settings ? Theme.Appearance.Of(settings) : Theme.Appearance.Default))
+            .UsePlatformDetect()
+            .StartWithClassicDesktopLifetime(args);
+    }
+
+    internal static ServiceProvider Compose(AppPaths paths, ILoggerFactory logging, SqliteConnectionFactory? database, string singleInstancePipe,
+        string? startupFailure, string containerName = WorkerSupervisorOptions.DefaultContainerName, Action<IServiceCollection>? replace = null,
+        string? catalogFixtures = null)
+    {
+        var services = new ServiceCollection()
+            .AddPlatform(paths, logging)
+            .AddShell(startupFailure);
+        if (database is not null)
+        {
+            services.AddPersistence(database)
+                .AddSettings(paths, sample: catalogFixtures is not null)
+                .AddCatalog(paths, catalogFixtures)
+                .AddOperations()
+                .AddStore(paths)
+                .AddDownloads(paths)
+                .AddInspection(paths, singleInstancePipe, containerName)
+                .AddLibrary()
+                .AddOverlaps(paths)
+                .AddInstallations()
+                .AddProfiles()
+                .AddDeployment()
+                .AddLaunch()
+                .AddTools();
+        }
+
+        replace?.Invoke(services);
+        return services.BuildServiceProvider();
+    }
+
+    internal static string? PathOption(string[] args, string name)
+    {
+        var at = Array.IndexOf(args, name);
+        return at >= 0 && at + 1 < args.Length && Path.IsPathFullyQualified(args[at + 1]) ? Path.GetFullPath(args[at + 1]) : null;
+    }
+
+    private static string? CatalogFixtures(string[] args, ILogger logger)
+    {
+        if (PathOption(args, "--catalog-fixtures") is not { } folder)
+        {
+            return null;
+        }
+
+        if (SyntheticGameBanana.IsFixtureFolder(folder))
+        {
+            return folder;
+        }
+
+        CatalogFixturesIgnoredLog(logger, folder);
+        return null;
+    }
+
+    internal static void UseSampleLatency(IServiceProvider provider, string[] args)
+    {
+        var at = Array.IndexOf(args, "--catalog-latency");
+        if (at >= 0 && at + 1 < args.Length
+            && int.TryParse(args[at + 1], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var milliseconds)
+            && milliseconds <= 5000 && provider.GetService<SyntheticGameBanana>() is { } sample)
+        {
+            sample.Latency = TimeSpan.FromMilliseconds(milliseconds);
+        }
+    }
+
+    internal static SqliteConnectionFactory? OpenLibrary(AppPaths paths, ILogger logger, out string? failure)
+    {
+        try
+        {
+            var database = new SqliteConnectionFactory(Path.Combine(paths.Root, "library.db"));
+            new MigrationRunner(database, TimeProvider.System).Run();
+            failure = null;
+            return database;
+        }
+        catch (Exception exception) when (exception is SqliteException or NotSupportedException
+            or IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            LibraryUnavailableLog(logger, exception);
+            var reason = exception is SqliteException sqlite
+                ? new Failure(FailureCode.LibraryDatabaseError) { Detail = $"SQLite {sqlite.SqliteErrorCode}/{sqlite.SqliteExtendedErrorCode}" }
+                : FailureTexts.FailureOf(exception);
+            failure = Localized.Format(Strings.Startup_CouldNotOpenTheLibrary, FailureTexts.Of(reason), paths.Logs);
+            return null;
+        }
+    }
+
+    private static void StartInBackground(IServiceProvider provider, ShellViewModel shell, ILogger logger, CancellationToken shutdown)
+    {
+        shell.Start();
+        provider.GetService<RemountOnClose>()?.Start();
+        Observe(shell.StartAsync(shutdown), logger, "instalación elegida, recuperación y estado del juego");
+        if (shell.Isolation is not { } isolation)
+        {
+            return;
+        }
+
+        Observe(RecoverThenCheckAsync(provider, isolation, logger, shutdown), logger, "recuperación de trabajos y autotest de aislamiento");
+    }
+
+    internal static async Task RecoverThenCheckAsync(IServiceProvider provider, IsolationState isolation, ILogger logger, CancellationToken shutdown)
+    {
+        await Task.Run(provider.GetRequiredService<WorkerSupervisor>().SweepJobs, shutdown);
+        await CollectGarbageAsync(provider, logger, shutdown);
+        await provider.GetRequiredService<OperationQueue>().StartAsync(shutdown);
+        provider.GetService<RemountOnClose>()?.CheckNow();
+        await isolation.CheckCommand.ExecuteAsync(null);
+        provider.GetRequiredService<OperationQueue>().IsolationChecked();
+        provider.GetRequiredService<OverlapState>().Start(shutdown);
+    }
+
+    private static async Task CollectGarbageAsync(IServiceProvider provider, ILogger logger, CancellationToken shutdown)
+    {
+        try
+        {
+            var collect = provider.GetRequiredService<CollectGarbage>();
+            var report = await Task.Run(() => collect.ExecuteAsync(shutdown), shutdown);
+            CollectedLog(logger, report.Deleted.Count, report.MissingContent.Count);
+        }
+        catch (OperationCanceledException) when (shutdown.IsCancellationRequested)
+        {
+            throw;
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            BackgroundFailedLog(logger, exception, "recolector del almacén");
+        }
+    }
+
+    private static async void Observe(Task task, ILogger logger, string what)
+    {
+        try
+        {
+            await task;
+        }
+        catch (OperationCanceledException)
+        {
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            BackgroundFailedLog(logger, exception, what);
+        }
+    }
+
+    private static void BringToFront(Window? window)
+    {
+        if (window is null)
+        {
+            return;
+        }
+
+        if (window.WindowState == WindowState.Minimized)
+        {
+            window.WindowState = WindowState.Normal;
+        }
+
+        window.Activate();
+    }
+
+    [LoggerMessage(Level = LogLevel.Information, Message = "Ya hay una instancia con esta raíz de datos; argumentos reenviados: {Forwarded}")]
+    private static partial void SecondInstanceLog(ILogger logger, bool forwarded);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "--catalog-fixtures {Folder} no tiene mod-index.json: se ignora")]
+    private static partial void CatalogFixturesIgnoredLog(ILogger logger, string folder);
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "No se pudo abrir library.db")]
+    private static partial void LibraryUnavailableLog(ILogger logger, Exception exception);
+
+    [LoggerMessage(Level = LogLevel.Information, Message = "Recolector del almacén: {Deleted} artefactos borrados, {Missing} filas sin contenido")]
+    private static partial void CollectedLog(ILogger logger, int deleted, int missing);
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "Falló en segundo plano: {What}")]
+    private static partial void BackgroundFailedLog(ILogger logger, Exception exception, string what);
+}

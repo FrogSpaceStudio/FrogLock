@@ -1,0 +1,287 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:tools="using:FrogLock.Desktop.Features.Tools"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             xmlns:shell="using:FrogLock.Desktop.Shell"
+             x:Class="FrogLock.Desktop.Features.Tools.ForeignFilesView"
+             x:DataType="tools:ForeignFilesViewModel">
+  <UserControl.Styles>
+    <Style Selector="controls|DenseList#ForeignList /template/ ScrollViewer#PART_ScrollViewer">
+      <Setter Property="KeyboardNavigation.TabNavigation" Value="Once" />
+    </Style>
+    <Style Selector="Grid#Workspace:not(.selected) Border#DetailsRegion, Grid#Workspace:not(.selected) GridSplitter#Splitter">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Border#DetailsRegion">
+      <Setter Property="Grid.Column" Value="2" />
+    </Style>
+    <Style Selector="Grid#ListArea[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Grid.ColumnSpan" Value="3" />
+    </Style>
+    <Style Selector="GridSplitter#Splitter[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Border#DetailsRegion[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.ColumnSpan" Value="3" />
+      <Setter Property="Margin" Value="{DynamicResource FootGap}" />
+      <Setter Property="Padding" Value="{DynamicResource RowBlockPadding}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+      <Setter Property="BorderThickness" Value="{DynamicResource HairlineTop}" />
+    </Style>
+    <Style Selector="controls|DenseList#ForeignList[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="MaxHeight" Value="{Binding $parent[ScrollViewer].Viewport.Height}" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,*" RowSpacing="{DynamicResource Space3}">
+    <StackPanel Spacing="{DynamicResource Space3}">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space4}">
+        <TextBlock Classes="body"
+                   MaxWidth="{DynamicResource ProseMaxWidth}"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Center"
+                   Foreground="{DynamicResource TextSecondaryBrush}"
+                   Text="{x:Static loc:Strings.Tools_WhatIsInTheGame}" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="{DynamicResource Space2}" VerticalAlignment="Top">
+          <ToggleButton Name="FiltersButton"
+                        Theme="{DynamicResource FiltersToggle}"
+                        Content="{x:Static loc:Strings.Common_Filters}"
+                        IsVisible="{Binding HasRows}"
+                        AutomationProperties.Name="{x:Static loc:Strings.Tools_FiltersNamed}" />
+          <Button Content="{x:Static loc:Strings.Tools_ScanAgain}" Command="{Binding RefreshCommand}" IsVisible="{Binding HasInstallation}" />
+        </StackPanel>
+      </Grid>
+
+      <WrapPanel ItemSpacing="{DynamicResource Space4}" LineSpacing="{DynamicResource Space2}" IsVisible="{Binding HasRows}">
+        <TextBlock Classes="meta" Text="{Binding Totals}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+        <ItemsControl ItemsSource="{Binding Chips}" IsVisible="{Binding HasChips}" ClipToBounds="False">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="tools:ForeignChip">
+              <Button Theme="{DynamicResource FilterChip}"
+                      Content="{Binding Text}"
+                      Command="{Binding $parent[UserControl].((tools:ForeignFilesViewModel)DataContext).RemoveChipCommand}"
+                      CommandParameter="{Binding}"
+                      AutomationProperties.Name="{Binding AccessibleName}" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <Button Theme="{DynamicResource FlatButton}" Content="{x:Static loc:Strings.Common_ClearFilters}" Command="{Binding ClearFiltersCommand}" IsVisible="{Binding HasChips}" />
+        <TextBlock Classes="meta" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"
+                   Text="{x:Static loc:Strings.Tools_ChooseARowToSee}" IsVisible="{Binding !HasSelection}" />
+        <TextBlock Classes="meta" VerticalAlignment="Center" Text="{Binding SelectionScope}" AutomationProperties.LiveSetting="Polite"
+                   IsVisible="{Binding HasSelection}" />
+      </WrapPanel>
+
+      <Border Name="FilterPanel" Classes="tray filters">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="{DynamicResource Space2}" Grid.IsSharedSizeScope="True">
+          <Grid ColumnSpacing="{DynamicResource Space3}">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" SharedSizeGroup="FilterLabel" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Panel Height="{DynamicResource ControlHeight}" VerticalAlignment="Top">
+              <TextBlock Classes="label" Foreground="{DynamicResource TextSecondaryBrush}" Text="{x:Static loc:Strings.Tools_Type}" VerticalAlignment="Center" />
+            </Panel>
+            <ListBox Name="KindOptionsList"
+                     Grid.Column="1"
+                     Theme="{DynamicResource ChoiceList}"
+                     ItemsSource="{x:Static tools:ForeignFilesViewModel.KindOptions}"
+                     SelectedItem="{Binding SelectedKind}"
+                     AutomationProperties.Name="{x:Static loc:Strings.Tools_TypeFilter}">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="tools:KindChoice">
+                  <TextBlock Text="{Binding Text}" />
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Grid>
+          <Grid ColumnSpacing="{DynamicResource Space3}">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" SharedSizeGroup="FilterLabel" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Panel Height="{DynamicResource ControlHeight}" VerticalAlignment="Top">
+              <TextBlock Classes="label" Foreground="{DynamicResource TextSecondaryBrush}" Text="{x:Static loc:Strings.Tools_Mount}" VerticalAlignment="Center" />
+            </Panel>
+            <ListBox Name="MountOptionsList"
+                     Grid.Column="1"
+                     Theme="{DynamicResource ChoiceList}"
+                     ItemsSource="{x:Static tools:ForeignFilesViewModel.MountOptions}"
+                     SelectedItem="{Binding SelectedMount}"
+                     AutomationProperties.Name="{x:Static loc:Strings.Tools_MountFilter}">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="tools:MountChoice">
+                  <TextBlock Text="{Binding Text}" />
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Grid>
+        </StackPanel>
+        </ScrollViewer>
+      </Border>
+
+      <WrapPanel ItemSpacing="{DynamicResource Space4}" LineSpacing="{DynamicResource Space2}" IsVisible="{Binding HasRows}">
+        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+          <Button Name="AdoptButton" Content="{x:Static loc:Strings.Tools_Adopt}" Command="{Binding AdoptCommand}" IsEnabled="{Binding CanAdopt}" VerticalAlignment="Top"
+                  AutomationProperties.Name="{x:Static loc:Strings.Tools_AdoptACopyOfThe}" />
+          <TextBlock Classes="meta" MaxWidth="{DynamicResource ReasonMaxWidth}" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding AdoptReason}"
+                     VerticalAlignment="Center" IsVisible="{Binding !CanAdopt}" TextWrapping="Wrap" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+          <Button Name="MoveOutButton" Content="{x:Static loc:Strings.Tools_MoveOut}" Command="{Binding MoveOutCommand}" IsEnabled="{Binding CanMoveOut}" VerticalAlignment="Top"
+                  AutomationProperties.Name="{x:Static loc:Strings.Tools_MoveEverythingFrogLockDidNot}" />
+          <TextBlock Classes="meta" MaxWidth="{DynamicResource ReasonMaxWidth}" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding MoveOutReason}"
+                     VerticalAlignment="Center" IsVisible="{Binding !CanMoveOut}" TextWrapping="Wrap" />
+        </StackPanel>
+      </WrapPanel>
+
+      <controls:Banner Tone="Danger" Text="{Binding ReadFailure}" ActionText="{x:Static loc:Strings.Tools_ScanAgain}" ActionCommand="{Binding RefreshCommand}"
+                       IsVisible="{Binding ReadFailure, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <controls:Banner Tone="Warn" Text="{Binding Notice}" IsVisible="{Binding Notice, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    </StackPanel>
+
+    <Panel Grid.Row="1">
+      <controls:EmptyState VerticalAlignment="Top"
+                           IsVisible="{Binding !HasInstallation}"
+                           Text="{x:Static loc:Strings.Tools_ChooseAnInstallationToSee}"
+                           ActionText="{x:Static loc:Strings.Common_ChooseInstallation}"
+                           ActionCommand="{Binding ChooseInstallationCommand}" />
+      <TextBlock Classes="body" VerticalAlignment="Top" Text="{x:Static loc:Strings.Tools_ScanningTheInstallation}" IsVisible="{Binding IsLoading}"
+                 AutomationProperties.LiveSetting="Polite" />
+      <controls:EmptyState VerticalAlignment="Top"
+                           IsVisible="{Binding IsEmpty}"
+                           Text="{x:Static loc:Strings.Tools_NothingForeignFrogLocksFoldersOnly}" />
+
+      <Grid Name="Workspace" RowDefinitions="*,Auto" Classes.selected="{Binding HasCurrent}" IsVisible="{Binding HasRows}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="{DynamicResource DetailsPanelWidth}"
+                            MinWidth="{DynamicResource DetailsPanelMinWidth}"
+                            MaxWidth="{DynamicResource DetailsPanelMaxWidth}" />
+        </Grid.ColumnDefinitions>
+
+        <Grid Name="ListArea" RowDefinitions="*,Auto">
+          <Panel>
+            <controls:EmptyState VerticalAlignment="Top"
+                                 IsVisible="{Binding IsFilteredEmpty}"
+                                 Text="{x:Static loc:Strings.Tools_NoItemMatchesTheFilters}"
+                                 ActionText="{x:Static loc:Strings.Common_ClearFilters}"
+                                 ActionCommand="{Binding ClearFiltersCommand}" />
+            <controls:DenseList Name="ForeignList"
+                                ItemsSource="{Binding Rows}"
+                                Selection="{Binding Selection}"
+                                SelectionMode="Multiple"
+                                KeyboardNavigation.TabNavigation="Continue"
+                                IsVisible="{Binding !IsFilteredEmpty}"
+                                AutomationProperties.Name="{x:Static loc:Strings.Tools_ForeignFilesAndFolders}">
+              <controls:DenseList.Styles>
+                <Style Selector="ListBoxItem" x:DataType="tools:ForeignRow">
+                  <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                </Style>
+              </controls:DenseList.Styles>
+              <controls:DenseList.Header>
+                <DockPanel>
+                  <TextBlock DockPanel.Dock="Right" Width="{DynamicResource ColumnSizeWidth}" Padding="{DynamicResource CellPadding}" Text="{x:Static loc:Strings.Common_Size}" TextAlignment="Right" VerticalAlignment="Center" />
+                  <TextBlock DockPanel.Dock="Right" Width="{DynamicResource ColumnStatusWidth}" Padding="{DynamicResource CellPadding}" Text="{x:Static loc:Strings.Common_Status}" VerticalAlignment="Center" />
+                  <TextBlock Padding="{DynamicResource CellPadding}" Text="{x:Static loc:Strings.Tools_Path}" VerticalAlignment="Center" />
+                </DockPanel>
+              </controls:DenseList.Header>
+              <controls:DenseList.ItemTemplate>
+                <DataTemplate x:DataType="tools:ForeignRow">
+                  <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Classes="mono" Width="{DynamicResource ColumnSizeWidth}" Padding="{DynamicResource CellPadding}"
+                               Text="{Binding SizeText}" TextAlignment="Right" VerticalAlignment="Center" />
+                    <controls:StatusPill DockPanel.Dock="Right" Width="{DynamicResource ColumnStatusWidth}" Padding="{DynamicResource CellPadding}"
+                                         Kind="{Binding Status}" Text="{Binding StatusText}" />
+                    <TextBlock DockPanel.Dock="Right" Classes="meta" Padding="{DynamicResource CellPadding}" Text="{Binding VpksText}"
+                               Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" IsVisible="{Binding IsFolder}" />
+                    <TextBlock Classes="row mono" Padding="{DynamicResource CellPadding}" Text="{Binding Path}" TextTrimming="PathSegmentEllipsis" VerticalAlignment="Center" />
+                  </DockPanel>
+                </DataTemplate>
+              </controls:DenseList.ItemTemplate>
+            </controls:DenseList>
+          </Panel>
+
+          <StackPanel Grid.Row="1">
+            <Border Name="ConfirmationPanel" Classes="tray" Margin="{DynamicResource FootGap}" IsVisible="{Binding IsConfirming}">
+              <StackPanel Spacing="{DynamicResource Space2}">
+                <TextBlock Classes="panel-title" Text="{Binding Confirmation.Title, FallbackValue={x:Null}}" TextWrapping="Wrap" />
+                <ScrollViewer MaxHeight="{DynamicResource RecoveryListMaxHeight}" HorizontalScrollBarVisibility="Disabled">
+                  <ContentControl Name="ConfirmationBody" Theme="{DynamicResource FocusableText}">
+                    <TextBlock Classes="body" Text="{Binding Confirmation.Body, FallbackValue={x:Null}}" TextWrapping="Wrap" />
+                  </ContentControl>
+                </ScrollViewer>
+                <CheckBox Content="{x:Static loc:Strings.Common_IHaveClosedDeadlock}" IsChecked="{Binding GameClosedDeclared}" IsVisible="{Binding RequiresClosedDeclaration}" />
+                <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+                  <Button Content="{x:Static loc:Strings.Common_Cancel}" Command="{Binding CancelConfirmationCommand}" />
+                  <Button Name="ConfirmButton" Classes="accent" Content="{Binding Confirmation.ConfirmText, FallbackValue={x:Null}}" Command="{Binding ConfirmCommand}" />
+                </WrapPanel>
+              </StackPanel>
+            </Border>
+
+            <Border Name="OutcomePanel" Classes="tray" Margin="{DynamicResource FootGap}" IsVisible="{Binding Outcome, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <StackPanel Spacing="{DynamicResource Space2}">
+                <controls:StatusPill Classes="wrap" Kind="{Binding Outcome.Kind, FallbackValue=Applied}" Text="{Binding Outcome.Summary, FallbackValue={x:Null}}"
+                                     AutomationProperties.LiveSetting="Polite" />
+                <TextBlock Classes="body" Text="{Binding Outcome.Detail, FallbackValue={x:Null}}" TextWrapping="Wrap" />
+                <Button Content="{x:Static loc:Strings.Common_CloseTheResult}" Command="{Binding DismissOutcomeCommand}" HorizontalAlignment="Left" />
+              </StackPanel>
+            </Border>
+
+          </StackPanel>
+        </Grid>
+
+        <GridSplitter Name="Splitter" Grid.Column="1" ResizeDirection="Columns" AutomationProperties.Name="{x:Static loc:Strings.Tools_PanelWidth}" />
+
+        <Border Name="DetailsRegion">
+          <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="{DynamicResource Space4}">
+              <StackPanel Spacing="{DynamicResource Space1}">
+                <Border Classes="copyable">
+                  <SelectableTextBlock FontFamily="{DynamicResource MonoFamily}"
+                                       FontSize="{DynamicResource FontSizeBody}"
+                                       Text="{Binding Current.Path, FallbackValue={x:Null}}"
+                                       TextWrapping="Wrap"
+                                       AutomationProperties.Name="{x:Static loc:Strings.Tools_Path}" />
+                </Border>
+                <TextBlock Classes="meta" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding Current.KindText, FallbackValue={x:Null}}" />
+                <TextBlock Classes="meta" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding Current.SizeAndVpks, FallbackValue={x:Null}}" />
+              </StackPanel>
+              <StackPanel Spacing="{DynamicResource Space1}">
+                <controls:StatusPill Classes="wrap" HorizontalAlignment="Left" Kind="{Binding Current.Status, FallbackValue=Unchecked}" Text="{Binding Current.StatusText, FallbackValue={x:Null}}" />
+                <TextBlock Classes="body" Text="{Binding Current.Load, FallbackValue={x:Null}}" TextWrapping="Wrap" />
+              </StackPanel>
+              <TextBlock Classes="body" Text="{Binding Current.Why, FallbackValue={x:Null}}" TextWrapping="Wrap" />
+              <TextBlock Classes="body" Text="{x:Static tools:ForeignRow.StillLoads}" TextWrapping="Wrap"
+                         IsVisible="{Binding Current.ShowsStillLoads, FallbackValue=False}" />
+              <StackPanel Spacing="{DynamicResource Space1}" IsVisible="{Binding Current.HasFiles, FallbackValue=False}">
+                <TextBlock Classes="field-label" Text="{x:Static loc:Strings.Common_Files3}" />
+                <ItemsControl ItemsSource="{Binding Current.Files, FallbackValue={x:Null}}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="tools:RowFile">
+                      <StackPanel>
+                        <TextBlock Classes="mono" Text="{Binding Path}" TextWrapping="Wrap" />
+                        <TextBlock Classes="meta" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding Refusal}" TextWrapping="Wrap"
+                                   IsVisible="{Binding Refusal, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+    </Panel>
+  </Grid>
+</UserControl>

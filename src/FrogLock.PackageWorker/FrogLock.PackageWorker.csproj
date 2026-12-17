@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <InvariantTimezone>true</InvariantTimezone>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FrogLock.Contracts\FrogLock.Contracts.csproj" />
+    <ProjectReference Include="..\..\third_party\SharpCompress\SharpCompress.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="ValvePak" />
+    <PackageReference Include="SkiaSharp" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="FrogLock.PackageWorker.Tests" />
+  </ItemGroup>
+</Project>

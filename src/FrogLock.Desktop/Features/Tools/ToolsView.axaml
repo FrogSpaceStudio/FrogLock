@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:tools="using:FrogLock.Desktop.Features.Tools"
+             xmlns:shell="using:FrogLock.Desktop.Shell"
+             x:Class="FrogLock.Desktop.Features.Tools.ToolsView"
+             x:DataType="tools:ToolsViewModel">
+  <UserControl.Styles>
+    <Style Selector="ScrollViewer#PageScroll">
+      <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
+    </Style>
+    <Style Selector="ScrollViewer#PageScroll[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+    </Style>
+  </UserControl.Styles>
+
+  <ScrollViewer Name="PageScroll" HorizontalScrollBarVisibility="Disabled">
+    <Grid RowDefinitions="Auto,*" RowSpacing="{DynamicResource Space3}">
+      <WrapPanel Classes="screen-header" ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+        <TextBlock Classes="screen-title" Text="{x:Static loc:Strings.Common_Tools}" VerticalAlignment="Center" Margin="{DynamicResource TitleGap}" />
+        <ListBox Name="ToolIndex"
+                 Theme="{DynamicResource ChoiceList}"
+                 ItemsSource="{x:Static tools:ToolsViewModel.Tools}"
+                 SelectedItem="{Binding SelectedTool}"
+                 VerticalAlignment="Center"
+                 AutomationProperties.Name="{x:Static loc:Strings.Common_Tools}">
+          <ListBox.Styles>
+            <Style Selector="ListBoxItem" x:DataType="tools:ToolOption">
+              <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
+              <Setter Property="AutomationProperties.HelpText" Value="{Binding Description}" />
+            </Style>
+          </ListBox.Styles>
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="tools:ToolOption">
+              <TextBlock Text="{Binding Name}" />
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </WrapPanel>
+      <ContentControl Name="ToolContent" Grid.Row="1" Content="{Binding ForeignFiles}" />
+    </Grid>
+  </ScrollViewer>
+</UserControl>

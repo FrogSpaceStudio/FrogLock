@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:profiles="using:FrogLock.Desktop.Features.Profiles"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             x:Class="FrogLock.Desktop.Features.Profiles.ProfileSwitchView"
+             x:DataType="profiles:ProfileSwitchViewModel"
+             MaxWidth="{DynamicResource OverlayMaxWidth}">
+  <Grid RowDefinitions="Auto,*,Auto" RowSpacing="{DynamicResource Space4}">
+    <StackPanel Spacing="{DynamicResource Space2}">
+      <ContentControl Theme="{DynamicResource FocusableText}" HorizontalAlignment="Left" Margin="{DynamicResource Pad1}"
+                      AutomationProperties.Name="{x:Static loc:Strings.Profiles_ChangeProfile}">
+        <TextBlock Classes="panel-title" Text="{x:Static loc:Strings.Profiles_ChangeProfile}" />
+      </ContentControl>
+      <TextBlock Classes="body" Foreground="{DynamicResource TextSecondaryBrush}" Text="{x:Static loc:Strings.Profiles_SwitchExplanation}" />
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="1" Classes="dialog-body" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Spacing="{DynamicResource Space3}">
+        <controls:DenseList Name="ProfilesList"
+                            ItemsSource="{Binding Rows}"
+                            SelectedItem="{Binding SelectedRow}"
+                            MaxHeight="{DynamicResource CandidateListMaxHeight}"
+                            AutomationProperties.Name="{x:Static loc:Strings.Common_Profiles}">
+          <controls:DenseList.Styles>
+            <Style Selector="ListBoxItem" x:DataType="profiles:ProfileRow">
+              <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+            </Style>
+          </controls:DenseList.Styles>
+          <controls:DenseList.ItemTemplate>
+            <DataTemplate x:DataType="profiles:ProfileRow">
+              <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="{DynamicResource Space3}">
+                <TextBlock Classes="row" Text="{Binding Name}" VerticalAlignment="Center" />
+                <controls:StatusPill Grid.Column="1" Kind="Applied" Text="{x:Static loc:Strings.Common_InGame}" IsVisible="{Binding IsInGame}" />
+                <TextBlock Grid.Column="2" Classes="mono" Text="{Binding ModsText}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+              </Grid>
+            </DataTemplate>
+          </controls:DenseList.ItemTemplate>
+        </controls:DenseList>
+
+        <StackPanel Name="PreviewPanel"
+                    Spacing="{DynamicResource Space3}"
+                    IsVisible="{Binding PreviewTitle, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <Border Classes="rule" />
+          <TextBlock Classes="label" Text="{Binding PreviewTitle}" TextWrapping="Wrap"
+                     AutomationProperties.LiveSetting="Polite" AutomationProperties.AccessibilityView="Content" />
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="{DynamicResource Space4}" RowSpacing="{DynamicResource Space2}">
+            <TextBlock Classes="field-label" Text="{x:Static loc:Strings.Common_Chosen}" />
+            <TextBlock Grid.Column="1" Classes="body" Text="{Binding PreviewChosen}" AutomationProperties.AccessibilityView="Content" />
+            <TextBlock Grid.Row="1" Classes="field-label" Text="{x:Static loc:Strings.Shell_ChangesCaption}" />
+            <TextBlock Grid.Row="1" Grid.Column="1" Classes="body" Text="{Binding PreviewChanges}" AutomationProperties.AccessibilityView="Content" />
+            <TextBlock Grid.Row="2" Classes="field-label" Text="{x:Static loc:Strings.Common_InGame}" />
+            <TextBlock Grid.Row="2" Grid.Column="1" Classes="body" Text="{Binding PreviewInGame}" AutomationProperties.AccessibilityView="Content" />
+          </Grid>
+        </StackPanel>
+        <controls:Banner Tone="Warn" Text="{Binding Failure}" IsVisible="{Binding Failure, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+    </ScrollViewer>
+
+    <Grid Grid.Row="2" ColumnDefinitions="Auto,Auto,Auto,*" ColumnSpacing="{DynamicResource Space2}" HorizontalAlignment="Right">
+      <Button Name="NewProfileButton" Theme="{DynamicResource FlatButton}" Content="{x:Static loc:Strings.Profiles_NewProfile}" Command="{Binding NewProfileCommand}" />
+      <Button Grid.Column="1" Theme="{DynamicResource FlatButton}" Content="{x:Static loc:Strings.Profiles_ManageProfiles}" Command="{Binding ManageCommand}"
+              AutomationProperties.Name="{x:Static loc:Strings.Profiles_ManageProfilesControl4}" />
+      <Button Grid.Column="2" Content="{x:Static loc:Strings.Common_Cancel}" Command="{Binding CancelCommand}" />
+      <Button Name="ChooseButton" Grid.Column="3" Classes="accent" Command="{Binding ChooseCommand}" AutomationProperties.Name="{Binding ChooseText}">
+        <TextBlock Text="{Binding ChooseText}" TextTrimming="CharacterEllipsis" />
+      </Button>
+    </Grid>
+  </Grid>
+</UserControl>

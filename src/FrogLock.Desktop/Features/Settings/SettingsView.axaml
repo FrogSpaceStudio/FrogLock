@@ -1,0 +1,151 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:settings="using:FrogLock.Desktop.Features.Settings"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             xmlns:shell="using:FrogLock.Desktop.Shell"
+             x:Class="FrogLock.Desktop.Features.Settings.SettingsView"
+             x:DataType="settings:SettingsViewModel">
+  <UserControl.Styles>
+    <Style Selector="TextBox#SearchBox">
+      <Setter Property="Grid.Column" Value="2" />
+    </Style>
+    <Style Selector="TextBox#SearchBox[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.ColumnSpan" Value="3" />
+      <Setter Property="Margin" Value="{DynamicResource FootGap}" />
+    </Style>
+    <Style Selector="controls|DenseList#SectionIndex">
+      <Setter Property="Grid.RowSpan" Value="2" />
+    </Style>
+    <Style Selector="ScrollViewer#SectionContent">
+      <Setter Property="Grid.Column" Value="1" />
+      <Setter Property="Grid.RowSpan" Value="2" />
+    </Style>
+    <Style Selector="ListBox#SectionTabs">
+      <Setter Property="IsVisible" Value="False" />
+      <Setter Property="IsEnabled" Value="False" />
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+    <Style Selector="controls|DenseList#SectionIndex[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="IsVisible" Value="False" />
+      <Setter Property="IsEnabled" Value="False" />
+    </Style>
+    <Style Selector="ListBox#SectionTabs[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="IsVisible" Value="True" />
+      <Setter Property="IsEnabled" Value="True" />
+    </Style>
+    <Style Selector="ScrollViewer#SectionContent[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Grid.RowSpan" Value="1" />
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+      <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
+    </Style>
+    <Style Selector="ScrollViewer#PageScroll">
+      <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
+    </Style>
+    <Style Selector="ScrollViewer#PageScroll[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+    </Style>
+  </UserControl.Styles>
+
+  <ScrollViewer Name="PageScroll" HorizontalScrollBarVisibility="Disabled">
+    <Grid RowDefinitions="Auto,*" RowSpacing="{DynamicResource Space4}">
+      <Grid Name="HeaderRow" Classes="screen-header" RowDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource Space2}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="3*" MaxWidth="{StaticResource SearchWidth}" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Classes="screen-title" Text="{x:Static loc:Strings.Common_Settings}" VerticalAlignment="Center" Margin="{DynamicResource TitleGap}" />
+        <TextBox Name="SearchBox"
+                 Text="{Binding Search}"
+                 PlaceholderText="{x:Static loc:Strings.Settings_SearchSettingsCtrlF}"
+                 AutomationProperties.Name="{x:Static loc:Strings.Settings_SearchSettingsByTitleDescription}" />
+      </Grid>
+
+      <Grid Grid.Row="1" ColumnSpacing="{DynamicResource Space6}" RowSpacing="{DynamicResource Space4}" RowDefinitions="Auto,*">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="{DynamicResource ToolIndexWidth}" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <controls:DenseList Name="SectionIndex"
+                            ItemsSource="{x:Static settings:SettingsViewModel.Sections}"
+                            SelectedItem="{Binding SelectedSection}"
+                            VerticalAlignment="Top"
+                            AutomationProperties.Name="{x:Static loc:Strings.Settings_SettingsSections}">
+          <controls:DenseList.Styles>
+            <Style Selector="ListBoxItem" x:DataType="settings:SectionEntry">
+              <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+            </Style>
+          </controls:DenseList.Styles>
+          <controls:DenseList.ItemTemplate>
+            <DataTemplate x:DataType="settings:SectionEntry">
+              <TextBlock Classes="row" Text="{Binding Title}" VerticalAlignment="Center" />
+            </DataTemplate>
+          </controls:DenseList.ItemTemplate>
+        </controls:DenseList>
+
+        <ListBox Name="SectionTabs"
+                 Theme="{DynamicResource ChoiceList}"
+                 ItemsSource="{x:Static settings:SettingsViewModel.Sections}"
+                 SelectedItem="{Binding SelectedSection}"
+                 AutomationProperties.Name="{x:Static loc:Strings.Settings_SettingsSections}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="settings:SectionEntry">
+              <TextBlock Text="{Binding Title}" />
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <ScrollViewer Name="SectionContent" HorizontalScrollBarVisibility="Disabled">
+          <Panel MaxWidth="{DynamicResource ProseMaxWidth}" HorizontalAlignment="Left">
+            <StackPanel Spacing="{DynamicResource Space2}" IsVisible="{Binding IsSearching}">
+              <TextBlock Classes="panel-title" Text="{x:Static loc:Strings.Settings_Results}" />
+              <ItemsControl Name="ResultList" ItemsSource="{Binding Results}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="settings:SearchResult">
+                    <Button Theme="{DynamicResource FlatButton}"
+                            HorizontalAlignment="Stretch"
+                            Command="{Binding Reveal}"
+                            CommandParameter="{Binding Item}"
+                            AutomationProperties.Name="{Binding AccessibleName}">
+                      <StackPanel Margin="{DynamicResource Pad1}">
+                        <TextBlock Classes="body" Text="{Binding Item.Title}" />
+                        <TextBlock Classes="meta" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding SectionTitle}" />
+                      </StackPanel>
+                    </Button>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <controls:EmptyState Text="{Binding NoResultsText}"
+                                   ActionText="{x:Static loc:Strings.Settings_ClearTheSearch}"
+                                   ActionCommand="{Binding ClearSearchCommand}"
+                                   IsVisible="{Binding HasNoResults}" />
+            </StackPanel>
+
+            <StackPanel Spacing="{DynamicResource Space3}" IsVisible="{Binding !IsSearching}">
+              <StackPanel Spacing="{DynamicResource Space1}">
+                <TextBlock Classes="panel-title" Text="{Binding SelectedSection.Title}" />
+                <TextBlock Classes="body"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Text="{Binding SelectedSection.Intro}"
+                           IsVisible="{Binding SelectedSection.Intro, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              </StackPanel>
+              <ItemsControl Name="SectionItems" ItemsSource="{Binding VisibleItems}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="settings:SettingItem">
+                    <settings:SettingItemView />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Panel>
+        </ScrollViewer>
+      </Grid>
+    </Grid>
+  </ScrollViewer>
+</UserControl>

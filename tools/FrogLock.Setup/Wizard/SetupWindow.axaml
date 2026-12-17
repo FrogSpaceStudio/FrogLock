@@ -1,0 +1,246 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wizard="using:FrogLock.Setup.Wizard"
+        xmlns:loc="using:FrogLock.Setup.Localization"
+        x:Class="FrogLock.Setup.Wizard.SetupWindow"
+        x:DataType="wizard:SetupViewModel"
+        Title="{Binding T.WindowTitle}"
+        Icon="/Assets/froglock.ico"
+        Width="{DynamicResource WindowWidth}"
+        Height="{DynamicResource WindowHeight}"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        ExtendClientAreaToDecorationsHint="True"
+        WindowDrawnDecorations.TitleBarDecorations="CloseButton"
+        WindowDecorationsTheme="{StaticResource WindowChrome}"
+        Background="{DynamicResource BgBrush}"
+        Foreground="{DynamicResource TextBrush}"
+        FontFamily="{DynamicResource SansFamily}"
+        FontSize="{DynamicResource FontSizeBody}">
+  <Window.Styles>
+    <Style Selector="TextBlock.heading">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeScreenTitle}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.title">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizePanelTitle}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.body">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.meta">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.mono">
+      <Setter Property="FontFamily" Value="{DynamicResource MonoFamily}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="Path.status">
+      <Setter Property="Width" Value="{DynamicResource IconRow}" />
+      <Setter Property="Height" Value="{DynamicResource IconRow}" />
+      <Setter Property="Stretch" Value="None" />
+      <Setter Property="StrokeThickness" Value="{DynamicResource IconStroke}" />
+      <Setter Property="StrokeLineCap" Value="Round" />
+      <Setter Property="StrokeJoin" Value="Round" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+    <Style Selector="ListBoxItem Border.radio">
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+    </Style>
+    <Style Selector="ListBoxItem:selected Border.radio">
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="ListBoxItem Ellipse.dot">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="ListBoxItem:selected Ellipse.dot">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </Window.Styles>
+
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="{DynamicResource AsideColumn}" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <Border Name="Aside" Background="{DynamicResource ShellBrush}" Padding="{DynamicResource AsideInset}"
+            WindowDecorationProperties.ElementRole="TitleBar">
+      <StackPanel Spacing="{DynamicResource Space6}">
+        <StackPanel Spacing="{DynamicResource Space3}" AutomationProperties.Name="FrogLock · FrogSpace Studio">
+          <Viewbox Width="{DynamicResource BrandStackMark}" Height="{DynamicResource BrandStackMark}" HorizontalAlignment="Left">
+            <Canvas Width="{StaticResource BrandFrogExtent}" Height="{StaticResource BrandFrogExtent}">
+              <Path Data="{StaticResource BrandFrogInk}" Fill="{DynamicResource BrandInkBrush}" />
+              <Path Data="{StaticResource BrandFrogPaper}" Fill="{DynamicResource BrandPaperBrush}" />
+            </Canvas>
+          </Viewbox>
+          <StackPanel Spacing="{DynamicResource Space1}">
+            <Viewbox Height="{DynamicResource BrandStackWordmark}" HorizontalAlignment="Left">
+              <Canvas Width="{StaticResource BrandWordmarkExtentWidth}" Height="{StaticResource BrandWordmarkExtentHeight}">
+                <Path Data="{StaticResource BrandWordmarkFrog}" Fill="{DynamicResource AccentBrush}" />
+                <Path Data="{StaticResource BrandWordmarkLock}" Fill="{DynamicResource TextBrush}" />
+              </Canvas>
+            </Viewbox>
+            <TextBlock Classes="meta" Text="FrogSpace Studio" />
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Spacing="{DynamicResource Space1}">
+          <TextBlock Classes="meta" Text="{Binding T.Installed}" />
+          <TextBlock Name="InstalledVersion" Classes="mono" Text="{Binding InstalledText}" Margin="{DynamicResource FactGap}" />
+          <TextBlock Classes="meta" Text="{Binding T.ThisPackage}" />
+          <TextBlock Name="PackageVersion" Classes="mono" Text="{Binding PackageText}" Margin="{DynamicResource FactGap}" />
+          <TextBlock Classes="meta" Text="{Binding T.Folder}" />
+          <TextBlock Classes="mono" Text="{Binding FolderText}" TextWrapping="Wrap" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top"
+                  Spacing="{DynamicResource Space2}" Margin="{DynamicResource LanguageInset}" Height="{DynamicResource ControlHeight}">
+        <Path Theme="{StaticResource ActionGlyph}" Data="{StaticResource IconGlobe}" VerticalAlignment="Center" />
+        <ComboBox Name="LanguagePicker"
+                  ItemsSource="{Binding Languages}"
+                  SelectedItem="{Binding SelectedLanguage}"
+                  IsEnabled="{Binding CanChangeLanguage}"
+                  AutomationProperties.Name="{Binding T.Language}"
+                  MinHeight="{DynamicResource ControlHeight}"
+                  FontSize="{DynamicResource FontSizeLabel}"
+                  Background="{DynamicResource SurfaceBrush}"
+                  BorderBrush="{DynamicResource BorderBrush}"
+                  Foreground="{DynamicResource TextBrush}"
+                  CornerRadius="{DynamicResource RadiusControl}">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="loc:Language">
+              <TextBlock Text="{Binding Name}" />
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </StackPanel>
+
+      <Panel Grid.Row="1" Margin="{DynamicResource ContentInset}">
+        <StackPanel Name="HomePanel" IsVisible="{Binding IsHome}" Spacing="{DynamicResource Space4}">
+          <TextBlock Name="Heading" Classes="heading" Text="{Binding Heading}" />
+          <ListBox Name="Options"
+                   Theme="{StaticResource OptionList}"
+                   ItemsSource="{Binding Options}"
+                   SelectedItem="{Binding SelectedOption}"
+                   AutomationProperties.Name="{Binding Heading}">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="wizard:SetupOption">
+                <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="{DynamicResource Space3}" AutomationProperties.Name="{Binding Title}">
+                  <Border Classes="radio" Width="{DynamicResource RadioSize}" Height="{DynamicResource RadioSize}"
+                          CornerRadius="{DynamicResource RadioRadius}" BorderThickness="{DynamicResource RadioStroke}" VerticalAlignment="Top" Margin="{DynamicResource IconNudge}">
+                    <Ellipse Classes="dot" Width="{DynamicResource RadioDot}" Height="{DynamicResource RadioDot}" Fill="{DynamicResource AccentBrush}" />
+                  </Border>
+                  <Panel Grid.Column="1" VerticalAlignment="Top" Margin="{DynamicResource IconNudge}">
+                    <Path Theme="{StaticResource ActionGlyph}" Data="{StaticResource IconInstall}" IsVisible="{Binding IsInstall}" />
+                    <Path Theme="{StaticResource ActionGlyph}" Data="{StaticResource IconRepair}" IsVisible="{Binding IsRepair}" />
+                    <Path Theme="{StaticResource ActionGlyph}" Data="{StaticResource IconUpdate}" IsVisible="{Binding IsUpdate}" />
+                    <Path Theme="{StaticResource ActionGlyph}" Data="{StaticResource IconUninstall}" IsVisible="{Binding IsUninstall}" />
+                  </Panel>
+                  <StackPanel Grid.Column="2" Spacing="{DynamicResource TextGap}">
+                    <TextBlock Text="{Binding Title}" FontWeight="Medium" />
+                    <TextBlock Classes="body" Text="{Binding Description}" FontSize="{DynamicResource FontSizeMeta}" />
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <TextBlock Classes="meta" Text="{Binding T.NoPackageNote}" IsVisible="{Binding ShowNoPackageNote}" />
+        </StackPanel>
+
+        <StackPanel Name="ConfirmPanel" IsVisible="{Binding IsConfirm}" Spacing="{DynamicResource Space4}">
+          <TextBlock Classes="title" Text="{Binding T.ConfirmHeading}" />
+          <TextBlock Classes="body" Text="{Binding ConfirmBody}" />
+          <Border Name="ModsNotice" IsVisible="{Binding HasMods}" Background="{DynamicResource RaisedBrush}"
+                  CornerRadius="{DynamicResource RadiusPanel}" Padding="{DynamicResource NoticePadding}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+              <Path Classes="status" Data="{StaticResource IconAlert}" Stroke="{DynamicResource WarnBrush}" Margin="{DynamicResource StatusNudge}" />
+              <StackPanel Grid.Column="1" Spacing="{DynamicResource Space1}">
+                <TextBlock Text="{Binding T.ModsHeading}" FontSize="{DynamicResource FontSizeLabel}" FontWeight="Medium" TextWrapping="Wrap" />
+                <TextBlock Classes="body" Text="{Binding T.ModsBody}" FontSize="{DynamicResource FontSizeMeta}" />
+                <ItemsControl ItemsSource="{Binding ModsLines}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                      <TextBlock Classes="mono" Foreground="{DynamicResource TextMutedBrush}" Text="{Binding}" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Grid>
+          </Border>
+          <Border Name="ModsUnknownNotice" IsVisible="{Binding ModsUnknown}" Background="{DynamicResource RaisedBrush}"
+                  CornerRadius="{DynamicResource RadiusPanel}" Padding="{DynamicResource NoticePadding}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+              <Path Classes="status" Data="{StaticResource IconAlert}" Stroke="{DynamicResource WarnBrush}" Margin="{DynamicResource StatusNudge}" />
+              <StackPanel Grid.Column="1" Spacing="{DynamicResource Space1}">
+                <TextBlock Text="{Binding T.ModsUnknownHeading}" FontSize="{DynamicResource FontSizeLabel}" FontWeight="Medium" TextWrapping="Wrap" />
+                <TextBlock Classes="body" Text="{Binding T.ModsUnknownBody}" FontSize="{DynamicResource FontSizeMeta}" />
+              </StackPanel>
+            </Grid>
+          </Border>
+        </StackPanel>
+
+        <StackPanel Name="WorkingPanel" IsVisible="{Binding IsWorking}" Spacing="{DynamicResource Space4}">
+          <TextBlock Classes="title" Text="{Binding WorkHeading}" />
+          <TextBlock Classes="body" Text="{Binding WorkDetail}" />
+          <ProgressBar Value="{Binding ProgressPercent}" Minimum="0" Maximum="100"
+                       Height="{DynamicResource ProgressHeight}" MinHeight="{DynamicResource ProgressHeight}"
+                       CornerRadius="{DynamicResource RadiusMark}"
+                       Foreground="{DynamicResource AccentBrush}" Background="{DynamicResource SelectionBrush}"
+                       AutomationProperties.Name="{Binding WorkHeading}" />
+          <TextBlock Classes="mono" Foreground="{DynamicResource TextMutedBrush}" Text="{Binding ProgressCount}" />
+        </StackPanel>
+
+        <StackPanel Name="DonePanel" IsVisible="{Binding IsDone}" Spacing="{DynamicResource Space4}">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
+            <Path Classes="status" Data="{StaticResource IconDone}" Stroke="{DynamicResource TextBrush}" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Name="DoneHeading" Classes="title" Text="{Binding DoneHeading}" />
+          </Grid>
+          <TextBlock Classes="body" Text="{Binding DoneBody}" />
+          <TextBlock Classes="meta" Text="{Binding DoneNote}" IsVisible="{Binding HasDoneNote}" />
+        </StackPanel>
+
+        <StackPanel Name="FailedPanel" IsVisible="{Binding IsFailed}" Spacing="{DynamicResource Space4}">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
+            <Path Classes="status" Data="{StaticResource IconAlert}" Stroke="{DynamicResource WarnBrush}" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Classes="title" Text="{Binding T.FailedHeading}" />
+          </Grid>
+          <SelectableTextBlock Name="FailedBody" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Text="{Binding FailedBody}" />
+        </StackPanel>
+      </Panel>
+
+      <Panel Grid.Row="2" Margin="{DynamicResource FooterInset}">
+        <StackPanel IsVisible="{Binding IsHome}" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="{DynamicResource Space2}">
+          <Button Content="{Binding T.Cancel}" Command="{Binding CloseWindow}" IsCancel="True" />
+          <Button Name="Proceed" Classes="accent" Content="{Binding ProceedLabel}" Command="{Binding Proceed}"
+                  IsVisible="{Binding CanProceed}" IsDefault="True" />
+        </StackPanel>
+        <DockPanel IsVisible="{Binding IsConfirm}">
+          <Button Content="{Binding T.OpenFrogLock}" Command="{Binding OpenFrogLock}" IsVisible="{Binding CanOpenFrogLock}" />
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="{DynamicResource Space2}">
+            <Button Content="{Binding T.Cancel}" Command="{Binding Back}" IsCancel="True" />
+            <Button Name="ConfirmUninstall" Classes="danger" Content="{Binding UninstallLabel}" Command="{Binding Uninstall}" />
+          </StackPanel>
+        </DockPanel>
+        <StackPanel IsVisible="{Binding IsDone}" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="{DynamicResource Space2}">
+          <Button Content="{Binding T.Close}" Command="{Binding CloseWindow}" IsVisible="{Binding DoneCanOpen}" IsCancel="True" />
+          <Button Classes="accent" Content="{Binding T.OpenFrogLock}" Command="{Binding OpenFrogLockAndClose}" IsVisible="{Binding DoneCanOpen}" />
+          <Button Classes="accent" Content="{Binding T.Close}" Command="{Binding CloseWindow}" IsVisible="{Binding DoneCannotOpen}" />
+        </StackPanel>
+        <StackPanel IsVisible="{Binding IsFailed}" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="{DynamicResource Space2}">
+          <Button Content="{Binding T.Cancel}" Command="{Binding Back}" IsVisible="{Binding CanRetry}" IsCancel="True" />
+          <Button Classes="accent" Content="{Binding T.Retry}" Command="{Binding Retry}" IsVisible="{Binding CanRetry}" />
+          <Button Classes="accent" Content="{Binding T.Close}" Command="{Binding CloseWindow}" IsVisible="{Binding !CanRetry}" />
+        </StackPanel>
+      </Panel>
+    </Grid>
+  </Grid>
+</Window>

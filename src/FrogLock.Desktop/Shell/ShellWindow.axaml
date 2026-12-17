@@ -1,0 +1,154 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:FrogLock.Desktop.Localization"
+        xmlns:shell="using:FrogLock.Desktop.Shell"
+        xmlns:controls="using:FrogLock.Desktop.Controls"
+        x:Class="FrogLock.Desktop.Shell.ShellWindow"
+        x:DataType="shell:ShellViewModel"
+        Title="FrogLock"
+        Icon="/Assets/Brand/froglock.ico"
+        ExtendClientAreaToDecorationsHint="True"
+        WindowDrawnDecorations.TitleBarDecorations="MinimizeButton, MaximizeButton, CloseButton"
+        WindowDecorationsTheme="{StaticResource WindowChrome}"
+        Width="{DynamicResource WindowWidth}"
+        Height="{DynamicResource WindowHeight}"
+        MinWidth="{DynamicResource WindowMinWidth}"
+        MinHeight="{DynamicResource WindowMinHeight}"
+        Background="{DynamicResource BgBrush}"
+        Foreground="{DynamicResource TextBrush}"
+        FontFamily="{DynamicResource SansFamily}"
+        FontSize="{DynamicResource FontSizeBody}"
+        Classes.band-shown="{Binding Band, Converter={x:Static ObjectConverters.IsNotNull}}">
+  <Window.KeyBindings>
+    <KeyBinding Gesture="Ctrl+D1" Command="{Binding GoToLibraryCommand}" />
+    <KeyBinding Gesture="Ctrl+D2" Command="{Binding GoToExploreCommand}" />
+    <KeyBinding Gesture="Ctrl+D4" Command="{Binding GoToProfilesCommand}" />
+    <KeyBinding Gesture="Ctrl+D5" Command="{Binding GoToActivityCommand}" />
+    <KeyBinding Gesture="Ctrl+OemComma" Command="{Binding GoToSettingsCommand}" />
+    <KeyBinding Gesture="Alt+Left" Command="{Binding GoBackCommand}" />
+  </Window.KeyBindings>
+
+  <Window.Styles>
+    <Style Selector="Window">
+      <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="{DynamicResource WindowButtonStrip}" />
+    </Style>
+    <Style Selector="Window[(shell|WindowLayout.Mode)=Medium]">
+      <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="{DynamicResource WindowButtonStripMedium}" />
+    </Style>
+    <Style Selector="Window[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="{DynamicResource WindowButtonStripNarrow}" />
+    </Style>
+    <Style Selector=":is(Control).screen-header">
+      <Setter Property="Margin" Value="{DynamicResource WindowButtonsReserve}" />
+    </Style>
+    <Style Selector=":is(Control).screen-header[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Margin" Value="0" />
+    </Style>
+    <Style Selector="ContentControl#Screen">
+      <Setter Property="Margin" Value="{DynamicResource ScreenMargin}" />
+    </Style>
+    <Style Selector="ContentControl#Screen[(shell|WindowLayout.Mode)=Medium]">
+      <Setter Property="Margin" Value="{DynamicResource ScreenMarginNarrow}" />
+    </Style>
+    <Style Selector="ContentControl#Screen[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Margin" Value="{DynamicResource ScreenMarginNarrow}" />
+    </Style>
+    <Style Selector="controls|Banner#GlobalBand">
+      <Setter Property="Margin" Value="{DynamicResource GlobalBandMargin}" />
+    </Style>
+    <Style Selector="controls|Banner#GlobalBand[(shell|WindowLayout.Mode)=Medium]">
+      <Setter Property="Margin" Value="{DynamicResource GlobalBandMarginMedium}" />
+    </Style>
+    <Style Selector="controls|Banner#GlobalBand[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Margin" Value="{DynamicResource GlobalBandMarginNarrow}" />
+    </Style>
+    <Style Selector="controls|Banner#GlobalBand[(shell|WindowLayout.IsShort)=True] /template/ TextBlock#PART_Text">
+      <Setter Property="TextWrapping" Value="NoWrap" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <Style Selector="controls|Banner#GlobalBand[(shell|WindowLayout.IsShort)=True] /template/ StackPanel#PART_Actions">
+      <Setter Property="Grid.Row" Value="0" />
+      <Setter Property="Grid.Column" Value="2" />
+      <Setter Property="Margin" Value="0" />
+    </Style>
+
+    <Style Selector="Border#SidebarSlot, shell|Sidebar#SidebarRegion">
+      <Setter Property="Width" Value="{DynamicResource SidebarWidth}" />
+    </Style>
+    <Style Selector="Border#SidebarSlot[(shell|WindowLayout.Mode)=Medium], shell|Sidebar#SidebarRegion[(shell|WindowLayout.Mode)=Medium]">
+      <Setter Property="Width" Value="{DynamicResource SidebarMediumWidth}" />
+    </Style>
+    <Style Selector="Border#SidebarSlot[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="shell|Sidebar#SidebarRegion[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Window.sidebar-open shell|Sidebar#SidebarRegion">
+      <Setter Property="IsVisible" Value="True" />
+      <Setter Property="KeyboardNavigation.TabNavigation" Value="Cycle" />
+    </Style>
+    <Style Selector="Border#SidebarVeil">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Window.sidebar-open Border#SidebarVeil">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="Border#NarrowStrip">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Border#NarrowStrip[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </Window.Styles>
+
+  <Panel>
+    <Grid ColumnDefinitions="Auto,*">
+      <shell:Sidebar Name="SidebarRegion" Grid.ColumnSpan="2" HorizontalAlignment="Left" ZIndex="2" />
+      <Border Name="SidebarSlot" />
+      <DockPanel Name="ContentRegion" Grid.Column="1">
+        <Border Name="NarrowStrip"
+                DockPanel.Dock="Top"
+                Background="{DynamicResource ShellBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="{DynamicResource HairlineBottom}"
+                Padding="{DynamicResource NarrowStripPadding}"
+                controls:StatusPill.IsOnStrongTone="True">
+          <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="{DynamicResource Space3}" DataContext="{Binding Context}" x:DataType="shell:GameContextViewModel">
+            <Button Name="MenuButton" AutomationProperties.Name="{x:Static loc:Strings.Shell_DestinationsMenu}">
+              <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                <Path Data="{DynamicResource IconMenu}"
+                      Width="{DynamicResource IconRow}"
+                      Height="{DynamicResource IconRow}"
+                      Stroke="{DynamicResource TextBrush}"
+                      StrokeThickness="{DynamicResource IconStroke}"
+                      StrokeLineCap="Round"
+                      VerticalAlignment="Center" />
+                <TextBlock Text="{x:Static loc:Strings.Shell_Menu}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <TextBlock Grid.Column="1" Classes="label" Text="{Binding ProfileText}" TextTrimming="CharacterEllipsis" HorizontalAlignment="Right" VerticalAlignment="Center" />
+            <controls:StatusPill Grid.Column="2" Kind="{Binding StatusKind}" Text="{Binding StatusText}" VerticalAlignment="Center" />
+            <Button Name="StripApply"
+                    Grid.Column="3"
+                    Classes="emphasis"
+                    Content="{Binding ApplyStatusAction}"
+                    Command="{Binding ApplyNowCommand}"
+                    IsVisible="{Binding ApplyStatusAction, Converter={x:Static ObjectConverters.IsNotNull}}"
+                    AutomationProperties.Name="{Binding ApplyName}" />
+          </Grid>
+        </Border>
+        <controls:Banner Name="GlobalBand"
+                         DockPanel.Dock="Top"
+                         Tone="{Binding Band.Tone, FallbackValue={x:Static controls:StatusTone.Info}}"
+                         Text="{Binding Band.Text}"
+                         ActionText="{Binding Band.ActionText}"
+                         ActionCommand="{Binding Band.Action}"
+                         IsVisible="{Binding Band, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <ContentControl Name="Screen" Content="{Binding Navigator.Current}" />
+      </DockPanel>
+      <Border Name="SidebarVeil" Grid.ColumnSpan="2" ZIndex="1" Background="{DynamicResource VeilBrush}" PointerPressed="OnSidebarVeilPressed" />
+    </Grid>
+    <shell:OverlayHost Name="Overlay" />
+  </Panel>
+</Window>

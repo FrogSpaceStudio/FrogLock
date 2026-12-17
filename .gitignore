@@ -1,0 +1,96 @@
+# ---------------------------------------------------------------------------
+# FrogLock · .gitignore
+# ---------------------------------------------------------------------------
+
+# Build output ---------------------------------------------------------------
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+publish/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rm64/
+*.binlog
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+*.nuget.props
+*.nuget.targets
+
+# Test and coverage results ----------------------------------------------------
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+coverage*.info
+*.cobertura.xml
+
+# Packages produced locally (tools/package.cs writes them to artifacts/) --------
+*.zip
+*.7z
+*.msi
+*.msix
+
+# Visual Studio, Rider and VS Code ---------------------------------------------
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.DotSettings.user
+*.sln.iml
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# Editor leftovers ---------------------------------------------------------------
+*~
+*.swp
+*.swo
+*.bak
+*.orig
+*.rej
+*.tmp
+
+# Operating system files -------------------------------------------------------
+Thumbs.db
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Secrets and signing keys: never commit them -----------------------------------
+.env
+.env.*
+*.pfx
+*.p12
+*.snk
+*.key
+*.pem
+secrets.json
+appsettings.*.local.json
+
+# Local data ---------------------------------------------------------------------
+# Your library, settings and logs live in %LOCALAPPDATA%\FrogLock, outside the repository.
+# Never commit game files, downloaded mods or captures made while testing.
+*.vpk
+*.log
+captures/

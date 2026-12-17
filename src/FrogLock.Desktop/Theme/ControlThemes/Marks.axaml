@@ -1,0 +1,226 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:loc="using:FrogLock.Desktop.Localization"
+                    xmlns:controls="using:FrogLock.Desktop.Controls">
+  <ControlTheme x:Key="{x:Type controls:StatusPill}" TargetType="controls:StatusPill">
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeRow}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}" ClipToBounds="False" Name="PART_Root">
+          <Border Name="PART_Plate"
+                  Width="{DynamicResource IconRow}"
+                  Height="{DynamicResource IconRow}"
+                  Background="{DynamicResource DangerBrush}"
+                  CornerRadius="{DynamicResource RadiusControl}"
+                  RenderTransform="scale(1.25)"
+                  VerticalAlignment="Center"
+                  IsVisible="False" />
+          <Path Name="PART_Icon"
+                Width="{DynamicResource IconRow}"
+                Height="{DynamicResource IconRow}"
+                StrokeThickness="{DynamicResource IconStroke}"
+                StrokeLineCap="Round"
+                StrokeJoin="Round"
+                VerticalAlignment="Center" />
+          <TextBlock Name="PART_Text"
+                     Grid.Column="1"
+                     AutomationProperties.AccessibilityView="Content"
+                     Text="{TemplateBinding DisplayText}"
+                     TextTrimming="CharacterEllipsis"
+                     VerticalAlignment="Center" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^.wrap /template/ TextBlock#PART_Text">
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="TextTrimming" Value="None" />
+    </Style>
+    <Style Selector="^.wrap /template/ Path#PART_Icon">
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+
+    <Style Selector="^[Tone=Neutral] /template/ Path#PART_Icon">
+      <Setter Property="Stroke" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="^[Tone=Neutral] /template/ TextBlock#PART_Text">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="^[Tone=Ok] /template/ Path#PART_Icon">
+      <Setter Property="Stroke" Value="{DynamicResource OkBrush}" />
+    </Style>
+    <Style Selector="^[Tone=Ok] /template/ TextBlock#PART_Text">
+      <Setter Property="Foreground" Value="{DynamicResource OkBrush}" />
+    </Style>
+    <Style Selector="^[Tone=Warn] /template/ Path#PART_Icon">
+      <Setter Property="Stroke" Value="{DynamicResource WarnBrush}" />
+    </Style>
+    <Style Selector="^[Tone=Warn] /template/ TextBlock#PART_Text">
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+    <Style Selector="^[Tone=Danger] /template/ Path#PART_Icon">
+      <Setter Property="Stroke" Value="{DynamicResource OnDangerBrush}" />
+    </Style>
+    <Style Selector="^[Tone=Danger] /template/ Border#PART_Plate">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^[Tone=Danger] /template/ Grid#PART_Root">
+      <Setter Property="Margin" Value="{DynamicResource IconPlateRoom}" />
+    </Style>
+    <Style Selector="^[Tone=Danger] /template/ TextBlock#PART_Text">
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="^[Tone=Info] /template/ Path#PART_Icon">
+      <Setter Property="Stroke" Value="{DynamicResource InfoBrush}" />
+    </Style>
+    <Style Selector="^[Tone=Info] /template/ TextBlock#PART_Text">
+      <Setter Property="Foreground" Value="{DynamicResource InfoBrush}" />
+    </Style>
+    <Style Selector="^[IsOnStrongTone=True] /template/ TextBlock#PART_Text">
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="^:high-contrast /template/ TextBlock#PART_Text">
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+
+    <Style Selector="^[Kind=Applied] /template/ Path#PART_Icon">
+      <Setter Property="Data" Value="{DynamicResource IconCheck}" />
+    </Style>
+    <Style Selector="^[Kind=Pending] /template/ Path#PART_Icon">
+      <Setter Property="Data" Value="{DynamicResource IconArrow}" />
+      <Setter Property="Stroke" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="^[Kind=Prepared] /template/ Path#PART_Icon">
+      <Setter Property="Data" Value="{DynamicResource IconDot}" />
+    </Style>
+    <Style Selector="^[Kind=InProgress] /template/ Path#PART_Icon">
+      <Setter Property="Data" Value="{DynamicResource IconArc}" />
+    </Style>
+    <Style Selector="^[Kind=ReviewRequired] /template/ Path#PART_Icon">
+      <Setter Property="Data" Value="{DynamicResource IconTriangle}" />
+    </Style>
+    <Style Selector="^[Kind=AwaitingSelection] /template/ Path#PART_Icon">
+      <Setter Property="Data" Value="{DynamicResource IconEmptyBox}" />
+    </Style>
+    <Style Selector="^[Kind=UpdateAvailable] /template/ Path#PART_Icon">
+      <Setter Property="Data" Value="{DynamicResource IconUpdate}" />
+    </Style>
+    <Style Selector="^[Kind=ChangedOutside] /template/ Path#PART_Icon">
+      <Setter Property="Data" Value="{DynamicResource IconDiamond}" />
+    </Style>
+    <Style Selector="^[Kind=MissingContent] /template/ Path#PART_Icon">
+      <Setter Property="Data" Value="{DynamicResource IconEmptyCircle}" />
+    </Style>
+    <Style Selector="^[Kind=MissingFromGame] /template/ Path#PART_Icon">
+      <Setter Property="Data" Value="{DynamicResource IconDashedSquare}" />
+    </Style>
+    <Style Selector="^[Kind=Unchecked] /template/ Path#PART_Icon">
+      <Setter Property="Data" Value="{DynamicResource IconClock}" />
+    </Style>
+    <Style Selector="^[Kind=Unmounted] /template/ Path#PART_Icon">
+      <Setter Property="Data" Value="{DynamicResource IconHollowCheck}" />
+    </Style>
+    <Style Selector="^[Kind=Failed] /template/ Path#PART_Icon">
+      <Setter Property="Data" Value="{DynamicResource IconCross}" />
+    </Style>
+    <Style Selector="^[Kind=Offline] /template/ Path#PART_Icon">
+      <Setter Property="Data" Value="{DynamicResource IconCloudOff}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:DualMark}" TargetType="controls:DualMark">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel Orientation="Horizontal">
+          <Panel Width="{DynamicResource DualMarkCellWidth}">
+            <CheckBox Name="PART_Chosen"
+                      Theme="{DynamicResource ChosenToggle}"
+                      IsChecked="{TemplateBinding IsChosen, Mode=TwoWay}"
+                      IsEnabled="{TemplateBinding CanChoose}"
+                      AutomationProperties.Name="{x:Static loc:Strings.Common_Chosen}" />
+          </Panel>
+          <Panel Width="{DynamicResource DualMarkArrowWidth}">
+            <Path Name="PART_Arrow"
+                  Data="{DynamicResource IconArrow}"
+                  Width="{DynamicResource IconMark}"
+                  Height="{DynamicResource IconMark}"
+                  Stretch="Uniform"
+                  Stroke="{DynamicResource TextBrush}"
+                  StrokeThickness="{DynamicResource IconStroke}"
+                  StrokeLineCap="Round"
+                  StrokeJoin="Round"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center"
+                  IsVisible="{TemplateBinding IsPending}" />
+          </Panel>
+          <Panel Width="{DynamicResource DualMarkCellWidth}">
+            <Path Name="PART_Applied"
+                  Width="{DynamicResource IconRow}"
+                  Height="{DynamicResource IconRow}"
+                  StrokeThickness="{DynamicResource IconStroke}"
+                  StrokeLineCap="Round"
+                  StrokeJoin="Round"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center" />
+            <Path Name="PART_Observed"
+                  Width="{DynamicResource IconMark}"
+                  Height="{DynamicResource IconMark}"
+                  Stretch="Uniform"
+                  StrokeThickness="{DynamicResource IconStroke}"
+                  StrokeLineCap="Round"
+                  StrokeJoin="Round"
+                  HorizontalAlignment="Right"
+                  VerticalAlignment="Top"
+                  Margin="{DynamicResource Pad1}"
+                  IsVisible="False" />
+          </Panel>
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^[Applied=Applied] /template/ Path#PART_Applied">
+      <Setter Property="Data" Value="{DynamicResource IconCheck}" />
+      <Setter Property="Stroke" Value="{DynamicResource OkBrush}" />
+    </Style>
+    <Style Selector="^[Applied=NotApplied] /template/ Path#PART_Applied">
+      <Setter Property="Data" Value="{DynamicResource IconDot}" />
+      <Setter Property="Stroke" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="^[Applied=Unmounted] /template/ Path#PART_Applied">
+      <Setter Property="Data" Value="{DynamicResource IconHollowCheck}" />
+      <Setter Property="Stroke" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="^[Observed=ChangedOutside] /template/ Path#PART_Observed">
+      <Setter Property="Data" Value="{DynamicResource IconDiamond}" />
+      <Setter Property="Stroke" Value="{DynamicResource WarnBrush}" />
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^[Observed=MissingFromGame] /template/ Path#PART_Observed">
+      <Setter Property="Data" Value="{DynamicResource IconDashedSquare}" />
+      <Setter Property="Stroke" Value="{DynamicResource DangerBrush}" />
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^[Observed=Unchecked] /template/ Path#PART_Observed">
+      <Setter Property="Data" Value="{DynamicResource IconClock}" />
+      <Setter Property="Stroke" Value="{DynamicResource TextSecondaryBrush}" />
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:HashText}" TargetType="controls:HashText">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+          <TextBlock Classes="mono" Text="{TemplateBinding Abbreviated}" VerticalAlignment="Center" />
+          <Button Name="PART_Copy"
+                  Theme="{DynamicResource FlatButton}"
+                  Content="{x:Static loc:Strings.Theme_Copy}"
+                  AutomationProperties.Name="{x:Static loc:Strings.Theme_CopyTheFullHash}" />
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+</ResourceDictionary>

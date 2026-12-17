@@ -1,0 +1,143 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:recovery="using:FrogLock.Desktop.Features.Recovery"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             xmlns:shell="using:FrogLock.Desktop.Shell"
+             x:Class="FrogLock.Desktop.Features.Recovery.RecoveryView"
+             x:DataType="recovery:RecoveryViewModel"
+             MaxWidth="{DynamicResource ProseMaxWidth}">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.file-action">
+      <Setter Property="Grid.Column" Value="1" />
+      <Setter Property="Width" Value="{DynamicResource RecoveryColumnWidth}" />
+      <Setter Property="Padding" Value="{DynamicResource CellPadding}" />
+    </Style>
+    <Style Selector="controls|StatusPill.file-now">
+      <Setter Property="Grid.Column" Value="2" />
+      <Setter Property="Width" Value="{DynamicResource RecoveryColumnWidth}" />
+    </Style>
+    <Style Selector="controls|DenseList#FilesList ListBoxItem[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Height" Value="{DynamicResource StackedRowHeight}" />
+    </Style>
+    <Style Selector="TextBlock.file-path[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Grid.ColumnSpan" Value="3" />
+      <Setter Property="TextTrimming" Value="None" />
+    </Style>
+    <Style Selector="TextBlock.file-action[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Width" Value="NaN" />
+      <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="controls|StatusPill.file-now[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Width" Value="NaN" />
+    </Style>
+    <Style Selector="TextBlock.file-column[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,*,Auto" RowSpacing="{DynamicResource Space3}">
+    <Border Height="0" Width="{DynamicResource ProseMaxWidth}" VerticalAlignment="Top" />
+    <StackPanel Spacing="{DynamicResource Space2}">
+      <WrapPanel ItemSpacing="{DynamicResource Space4}" LineSpacing="{DynamicResource Space1}">
+        <TextBlock Classes="panel-title" Text="{x:Static loc:Strings.Recovery_RecoverAHalffinishedOperation}" VerticalAlignment="Center" />
+        <controls:StatusPill Kind="ReviewRequired" Text="{x:Static loc:Strings.Recovery_ApplyAndPlayArePaused}" IsVisible="{Binding IsPaused}" />
+      </WrapPanel>
+      <ContentControl Theme="{DynamicResource FocusableText}" AutomationProperties.Name="{Binding Explanation}">
+        <TextBlock Classes="body" Text="{Binding Explanation}" />
+      </ContentControl>
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="1" Classes="dialog-body" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Spacing="{DynamicResource Space4}" IsVisible="{Binding HasOperation}">
+        <StackPanel Spacing="{DynamicResource Space2}">
+          <TextBlock Classes="body" FontWeight="Medium" Text="{Binding Suggestion}" IsVisible="{Binding Suggestion, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <TextBlock Classes="body" Text="{Binding UndoText}" />
+          <TextBlock Classes="body" Text="{Binding CompleteText}" />
+        </StackPanel>
+
+        <controls:Banner Tone="Warn" Text="{Binding WaitText}" IsVisible="{Binding WaitText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+        <StackPanel Spacing="{DynamicResource Space2}" IsVisible="{Binding HasSetAside}">
+          <TextBlock Classes="label" Text="{x:Static loc:Strings.Recovery_FilesInTheWay}" />
+          <ItemsControl ItemsSource="{Binding SetAside}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="recovery:SetAsideRow">
+                <CheckBox IsChecked="{Binding IsChosen}" AutomationProperties.Name="{Binding Path, Converter={x:Static loc:Formatted.Text}, ConverterParameter={x:Static loc:Strings.Recovery_SetAsideNamed}}">
+                  <StackPanel>
+                    <TextBlock Classes="mono" Text="{Binding Path}" TextWrapping="Wrap" />
+                    <TextBlock Classes="meta" Text="{Binding Reason}" />
+                  </StackPanel>
+                </CheckBox>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock Classes="body"
+                     Foreground="{DynamicResource TextSecondaryBrush}"
+                     Text="{x:Static loc:Strings.Recovery_SetAsideFolder}" />
+          <TextBlock Classes="mono" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding RecoveredPath}" TextWrapping="Wrap" />
+          <Button Content="{x:Static loc:Strings.Recovery_SetAsideAndContinue}" Command="{Binding SetAsideCommand}" HorizontalAlignment="Left" />
+        </StackPanel>
+
+        <StackPanel Spacing="{DynamicResource Space2}">
+          <ToggleButton Name="FilesToggle"
+                        Theme="{DynamicResource Disclosure}"
+                        Content="{Binding FilesToggleText}"
+                        IsChecked="{Binding ShowsFiles}"
+                        IsVisible="{Binding FilesFoldable}"
+                        AutomationProperties.Name="{Binding FilesToggleText}" />
+          <StackPanel Spacing="{DynamicResource Space2}" IsVisible="{Binding FilesVisible}">
+            <StackPanel Spacing="{DynamicResource Space1}" IsVisible="{Binding !HasSetAside}">
+              <TextBlock Classes="body" Foreground="{DynamicResource TextSecondaryBrush}" Text="{x:Static loc:Strings.Recovery_SetAsideFolder}" />
+              <TextBlock Classes="mono" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding RecoveredPath}" TextWrapping="Wrap" />
+            </StackPanel>
+            <controls:DenseList Name="FilesList"
+                                ItemsSource="{Binding Files}"
+                                MaxHeight="{DynamicResource RecoveryFilesMaxHeight}"
+                                IsVisible="{Binding HasFiles}"
+                                AutomationProperties.Name="{x:Static loc:Strings.Recovery_OperationFiles}">
+              <controls:DenseList.Styles>
+                <Style Selector="ListBoxItem" x:DataType="recovery:RecoveryFileRow">
+                  <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                </Style>
+              </controls:DenseList.Styles>
+              <controls:DenseList.Header>
+                <DockPanel>
+                  <TextBlock DockPanel.Dock="Right" Classes="file-column" Width="{DynamicResource RecoveryColumnWidth}" Text="{x:Static loc:Strings.Recovery_Now}" VerticalAlignment="Center" />
+                  <TextBlock DockPanel.Dock="Right" Classes="file-column" Width="{DynamicResource RecoveryColumnWidth}" Text="{x:Static loc:Strings.Recovery_WhatItWasDoing}" Padding="{DynamicResource CellPadding}" VerticalAlignment="Center" />
+                  <TextBlock Text="{x:Static loc:Strings.Recovery_File}" VerticalAlignment="Center" />
+                </DockPanel>
+              </controls:DenseList.Header>
+              <controls:DenseList.ItemTemplate>
+                <DataTemplate x:DataType="recovery:RecoveryFileRow">
+                  <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto" VerticalAlignment="Center">
+                    <TextBlock Classes="mono file-path" Text="{Binding Path}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    <TextBlock Classes="row file-action" Text="{Binding Action}" VerticalAlignment="Center" />
+                    <controls:StatusPill Classes="file-now" Kind="{Binding Kind}" Text="{Binding Position}" />
+                  </Grid>
+                </DataTemplate>
+              </controls:DenseList.ItemTemplate>
+            </controls:DenseList>
+          </StackPanel>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+
+    <Border Grid.Row="2" Classes="rule" Padding="{DynamicResource OverlayFootPadding}">
+      <StackPanel Spacing="{DynamicResource Space2}">
+        <CheckBox Content="{x:Static loc:Strings.Common_IHaveClosedDeadlock}" IsChecked="{Binding GameClosedDeclared}" IsVisible="{Binding AsksClosedDeclaration}" />
+        <DockPanel HorizontalSpacing="{DynamicResource Space2}">
+          <Button DockPanel.Dock="Left" Content="{x:Static loc:Strings.Recovery_CheckAgain}" Command="{Binding CheckAgainCommand}" VerticalAlignment="Top" />
+          <WrapPanel HorizontalAlignment="Right" ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+            <Button Content="{x:Static loc:Strings.Common_Close}" Command="{Binding CloseCommand}" />
+            <Button Content="{x:Static loc:Strings.Recovery_Complete}" Command="{Binding CompleteCommand}" Classes.accent="{Binding SuggestsComplete}" IsVisible="{Binding HasOperation}" />
+            <Button Content="{x:Static loc:Strings.Recovery_Undo}" Command="{Binding UndoCommand}" Classes.accent="{Binding SuggestsUndo}" IsVisible="{Binding HasOperation}" />
+          </WrapPanel>
+        </DockPanel>
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

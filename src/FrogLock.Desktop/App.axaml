@@ -1,0 +1,92 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:library="using:FrogLock.Desktop.Features.Library"
+             xmlns:order="using:FrogLock.Desktop.Features.Order"
+             xmlns:activity="using:FrogLock.Desktop.Features.Activity"
+             xmlns:onboarding="using:FrogLock.Desktop.Features.Onboarding"
+             xmlns:review="using:FrogLock.Desktop.Features.PlanReview"
+             xmlns:recovery="using:FrogLock.Desktop.Features.Recovery"
+             xmlns:explore="using:FrogLock.Desktop.Features.Explore"
+             xmlns:detail="using:FrogLock.Desktop.Features.ModDetail"
+             xmlns:picker="using:FrogLock.Desktop.Features.FilePicker"
+             xmlns:profiles="using:FrogLock.Desktop.Features.Profiles"
+             xmlns:tools="using:FrogLock.Desktop.Features.Tools"
+             xmlns:settings="using:FrogLock.Desktop.Features.Settings"
+             xmlns:launch="using:FrogLock.Desktop.Features.Launch"
+             x:Class="FrogLock.Desktop.App"
+             RequestedThemeVariant="Default">
+  <Application.DataTemplates>
+    <DataTemplate DataType="library:LibraryViewModel">
+      <library:LibraryView />
+    </DataTemplate>
+    <DataTemplate DataType="order:OrderViewModel">
+      <order:OrderView />
+    </DataTemplate>
+    <DataTemplate DataType="explore:ExploreViewModel">
+      <explore:ExploreView />
+    </DataTemplate>
+    <DataTemplate DataType="detail:ModDetailViewModel">
+      <detail:ModDetailView />
+    </DataTemplate>
+    <DataTemplate DataType="picker:FilePickerViewModel">
+      <picker:FilePickerView />
+    </DataTemplate>
+    <DataTemplate DataType="picker:UpdateReviewViewModel">
+      <picker:UpdateReviewView />
+    </DataTemplate>
+    <DataTemplate DataType="profiles:ProfilesViewModel">
+      <profiles:ProfilesView />
+    </DataTemplate>
+    <DataTemplate DataType="profiles:ProfileSwitchViewModel">
+      <profiles:ProfileSwitchView />
+    </DataTemplate>
+    <DataTemplate DataType="activity:ActivityViewModel">
+      <activity:ActivityView />
+    </DataTemplate>
+    <DataTemplate DataType="onboarding:OnboardingViewModel">
+      <onboarding:OnboardingView />
+    </DataTemplate>
+    <DataTemplate DataType="review:PlanReviewViewModel">
+      <review:PlanReviewView />
+    </DataTemplate>
+    <DataTemplate DataType="recovery:RecoveryViewModel">
+      <recovery:RecoveryView />
+    </DataTemplate>
+    <DataTemplate DataType="tools:ToolsViewModel">
+      <tools:ToolsView />
+    </DataTemplate>
+    <DataTemplate DataType="tools:ForeignFilesViewModel">
+      <tools:ForeignFilesView />
+    </DataTemplate>
+    <DataTemplate DataType="settings:SettingsViewModel">
+      <settings:SettingsView />
+    </DataTemplate>
+    <DataTemplate DataType="launch:LaunchConfirmViewModel">
+      <launch:LaunchConfirmView />
+    </DataTemplate>
+  </Application.DataTemplates>
+
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="/Theme/Tokens.axaml" />
+        <ResourceInclude Source="/Theme/Icons.axaml" />
+        <ResourceInclude Source="/Theme/Brand.axaml" />
+        <ResourceInclude Source="/Theme/ControlThemes/Buttons.axaml" />
+        <ResourceInclude Source="/Theme/ControlThemes/Lists.axaml" />
+        <ResourceInclude Source="/Theme/ControlThemes/Marks.axaml" />
+        <ResourceInclude Source="/Theme/ControlThemes/Notices.axaml" />
+        <ResourceInclude Source="/Theme/ControlThemes/Window.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="/Theme/Typography.axaml" />
+    <StyleInclude Source="/Theme/Density.axaml" />
+    <StyleInclude Source="/Theme/Patterns.axaml" />
+    <StyleInclude Source="/Theme/FluentControls.axaml" />
+    <StyleInclude Source="/Theme/Motion.axaml" />
+  </Application.Styles>
+</Application>

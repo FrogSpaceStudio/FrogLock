@@ -1,0 +1,168 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:settings="using:FrogLock.Desktop.Features.Settings"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             x:Class="FrogLock.Desktop.Features.Settings.SettingItemView"
+             x:DataType="settings:SettingItem">
+  <UserControl.Styles>
+    <Style Selector="Border.setting">
+      <Setter Property="Padding" Value="{DynamicResource RowBlockPadding}" />
+    </Style>
+    <Style Selector="Border.setting.revealed">
+      <Setter Property="Padding" Value="{DynamicResource Pad3}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusPanel}" />
+      <Setter Property="BorderThickness" Value="{DynamicResource SelectionBar}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+      <Setter Property="controls:StatusPill.IsOnStrongTone" Value="True" />
+    </Style>
+    <Style Selector="TextBlock.setting-title">
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.consequence">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="ListBox.choices">
+      <Setter Property="Theme" Value="{DynamicResource ChoiceList}" />
+    </Style>
+    <Style Selector="ListBox.choices.tiled">
+      <Setter Property="Theme" Value="{DynamicResource ChoiceTiles}" />
+    </Style>
+    <Style Selector="controls|ChoiceArt">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="ListBox.tiled controls|ChoiceArt">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="ListBox.tiled TextBlock.option">
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Margin" Value="{DynamicResource ChoiceLabelRoom}" />
+    </Style>
+    <Style Selector="settings|SettingItemView.compact TextBlock.consequence">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="settings|SettingItemView.compact TextBlock.consequence.restart">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </UserControl.Styles>
+
+  <UserControl.DataTemplates>
+    <DataTemplate DataType="settings:ChoiceSettingItem">
+      <StackPanel Spacing="{DynamicResource Space2}">
+        <StackPanel Spacing="{DynamicResource Space1}">
+          <TextBlock Classes="body setting-title" Text="{Binding Title}" />
+          <TextBlock Classes="body consequence" Classes.restart="{Binding RequiresRestart}" Text="{Binding Consequence}" />
+        </StackPanel>
+        <ListBox Classes="choices"
+                 Classes.tiled="{Binding IsTiled}"
+                 ItemsSource="{Binding Options}"
+                 SelectedItem="{Binding Selected}"
+                 HorizontalAlignment="Left"
+                 AutomationProperties.Name="{Binding Title}">
+          <ListBox.Styles>
+            <Style Selector="ListBoxItem" x:DataType="settings:ChoiceOption">
+              <Setter Property="AutomationProperties.Name" Value="{Binding Text}" />
+            </Style>
+          </ListBox.Styles>
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="settings:ChoiceOption">
+              <StackPanel Spacing="{DynamicResource Space2}">
+                <controls:ChoiceArt Value="{Binding Value}" Mark="{Binding Mark}" />
+                <TextBlock Classes="option" Text="{Binding Text}" />
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <StackPanel Spacing="{DynamicResource Space1}" IsVisible="{Binding Pending, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <controls:StatusPill Kind="Pending" Text="{x:Static loc:Strings.Settings_RequiresRestart}" HorizontalAlignment="Left" />
+          <TextBlock Classes="body" Text="{Binding Pending}" />
+        </StackPanel>
+        <controls:CapabilityNotice Reason="{Binding Failure}" IsVisible="{Binding Failure, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate DataType="settings:StatusSettingItem">
+      <StackPanel Spacing="{DynamicResource Space2}">
+        <StackPanel Spacing="{DynamicResource Space1}">
+          <TextBlock Classes="body setting-title" Text="{Binding Title}" />
+          <TextBlock Classes="body consequence" Text="{Binding Consequence}" />
+        </StackPanel>
+        <controls:StatusPill Classes="wrap" Kind="{Binding PillKind}" Text="{Binding PillText}" IsVisible="{Binding HasPill}" HorizontalAlignment="Left" />
+        <Border Classes="copyable" HorizontalAlignment="Left" IsVisible="{Binding Value, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <SelectableTextBlock FontFamily="{DynamicResource MonoFamily}"
+                               FontSize="{DynamicResource FontSizeMono}"
+                               Text="{Binding Value}"
+                               TextWrapping="Wrap"
+                               AutomationProperties.Name="{Binding Title}" />
+        </Border>
+        <TextBlock Classes="body" Text="{Binding Detail}" IsVisible="{Binding Detail, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <controls:CapabilityNotice Reason="{Binding Notice}" IsVisible="{Binding Notice, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <Button Content="{Binding ActionText}"
+                Command="{Binding Action}"
+                HorizontalAlignment="Left"
+                IsVisible="{Binding Action, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate DataType="settings:ConsentSettingItem">
+      <StackPanel Spacing="{DynamicResource Space2}">
+        <StackPanel Spacing="{DynamicResource Space1}">
+          <TextBlock Classes="body setting-title" Text="{Binding Title}" />
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
+            <TextBlock Classes="body consequence" Text="{x:Static loc:Strings.Settings_Destination}" VerticalAlignment="Top" />
+            <TextBlock Grid.Column="1" Classes="mono" Text="{Binding Disclosure.Host}" TextWrapping="Wrap" VerticalAlignment="Center" />
+          </Grid>
+          <TextBlock Classes="body consequence" Text="{Binding Disclosure.Sends}" />
+        </StackPanel>
+        <controls:StatusPill Classes="wrap" Kind="{Binding DecisionKind}" Text="{Binding DecisionText}" HorizontalAlignment="Left" />
+        <TextBlock Classes="body" Text="{Binding DecisionDetail}" />
+        <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+          <Button Content="{x:Static loc:Strings.Settings_Allow}"
+                  Command="{Binding AllowCommand}"
+                  IsVisible="{Binding CanAllow}"
+                  AutomationProperties.Name="{Binding Title, Converter={x:Static loc:Formatted.Text}, ConverterParameter={x:Static loc:Strings.Settings_AllowNamed}}" />
+          <Button Content="{x:Static loc:Strings.Settings_RevokePermission}"
+                  Command="{Binding RevokeCommand}"
+                  IsVisible="{Binding CanRevoke}"
+                  AutomationProperties.Name="{Binding Title, Converter={x:Static loc:Formatted.Text}, ConverterParameter={x:Static loc:Strings.Settings_RevokePermissionNamed}}" />
+        </WrapPanel>
+        <TextBlock Classes="body" Text="{Binding Note}" IsVisible="{Binding Note, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate DataType="settings:TextSettingItem">
+      <StackPanel Spacing="{DynamicResource Space2}">
+        <StackPanel Spacing="{DynamicResource Space1}">
+          <TextBlock Classes="body setting-title" Text="{Binding Title}" />
+          <TextBlock Classes="body consequence" Text="{Binding Consequence}" />
+        </StackPanel>
+        <ToggleButton Theme="{DynamicResource Disclosure}"
+                      IsChecked="{Binding IsExpanded}"
+                      Content="{Binding ToggleText}"
+                      AutomationProperties.Name="{Binding ToggleAccessibleName}" />
+        <Border Classes="copyable" CornerRadius="{DynamicResource RadiusPanel}" IsVisible="{Binding IsExpanded}">
+          <Border Background="{DynamicResource SurfaceBrush}"
+                  BorderBrush="{DynamicResource BorderBrush}"
+                  BorderThickness="{DynamicResource BorderThin}"
+                  CornerRadius="{DynamicResource RadiusPanel}"
+                  MaxHeight="{DynamicResource LicenseTextMaxHeight}">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+              <SelectableTextBlock FontFamily="{DynamicResource MonoFamily}"
+                                   FontSize="{DynamicResource FontSizeMono}"
+                                   Margin="{DynamicResource Pad3}"
+                                   Text="{Binding Text}"
+                                   AutomationProperties.Name="{Binding Title}" />
+            </ScrollViewer>
+          </Border>
+        </Border>
+      </StackPanel>
+    </DataTemplate>
+  </UserControl.DataTemplates>
+
+  <Border Classes="rule">
+    <Border Name="Frame" Classes="setting" Classes.revealed="{Binding IsRevealed}" Focusable="True" IsTabStop="False">
+      <ContentControl Content="{Binding}" />
+    </Border>
+  </Border>
+</UserControl>

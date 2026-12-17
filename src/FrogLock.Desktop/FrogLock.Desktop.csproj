@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Brand\froglock.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <IsolatedWorkerInPublish>true</IsolatedWorkerInPublish>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FrogLock.Core\FrogLock.Core.csproj" />
+    <ProjectReference Include="..\FrogLock.Infrastructure\FrogLock.Infrastructure.csproj" />
+    <ProjectReference Include="..\FrogLock.PackageWorker\FrogLock.PackageWorker.csproj" ReferenceOutputAssembly="false" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="FrogLock.Licenses.LICENSE" />
+    <EmbeddedResource Include="..\..\NOTICE" LogicalName="FrogLock.Licenses.NOTICE" />
+    <EmbeddedResource Include="..\..\THIRD-PARTY-LICENSES.md" LogicalName="FrogLock.Licenses.THIRD-PARTY-LICENSES.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="FrogLock.Desktop.Tests" />
+    <InternalsVisibleTo Include="FrogLock.Bench" />
+  </ItemGroup>
+  <PropertyGroup>
+    <NeutralLanguage>en</NeutralLanguage>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="Localization\Strings.resx" StronglyTypedLanguage="CSharp" StronglyTypedClassName="Strings" PublicClass="true"
+      StronglyTypedNamespace="FrogLock.Desktop.Localization" StronglyTypedFileName="$(IntermediateOutputPath)Strings.Designer.cs" />
+  </ItemGroup>
+
+  <Import Project="..\FrogLock.PackageWorker\IsolatedWorker.targets" />
+</Project>

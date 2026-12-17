@@ -1,0 +1,343 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:theme="using:FrogLock.Desktop.Theme">
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="BgBrush" Color="#111111" />
+      <SolidColorBrush x:Key="ShellBrush" Color="#0A0A0A" />
+      <SolidColorBrush x:Key="SurfaceBrush" Color="#171717" />
+      <SolidColorBrush x:Key="RaisedBrush" Color="#1F1F1F" />
+      <SolidColorBrush x:Key="HoverBrush" Color="#262626" />
+      <SolidColorBrush x:Key="BorderBrush" Color="#303030" />
+      <SolidColorBrush x:Key="BorderStrongBrush" Color="#7C7C7C" />
+      <SolidColorBrush x:Key="TextBrush" Color="#EDEDED" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#B4B4B4" />
+      <SolidColorBrush x:Key="TextMutedBrush" Color="#969696" />
+      <SolidColorBrush x:Key="TextDisabledBrush" Color="#6A6A6A" />
+      <SolidColorBrush x:Key="AccentBrush" Color="#A2DFAB" />
+      <SolidColorBrush x:Key="AccentHoverBrush" Color="#B9E9C0" />
+      <SolidColorBrush x:Key="OnAccentBrush" Color="#111111" />
+      <SolidColorBrush x:Key="AccentSoftBrush" Color="#18251A" />
+      <SolidColorBrush x:Key="SelectionBrush" Color="#2E2E2E" />
+      <SolidColorBrush x:Key="FocusBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="OkBrush" Color="#B4B4B4" />
+      <SolidColorBrush x:Key="WarnBrush" Color="#F5A524" />
+      <SolidColorBrush x:Key="DangerBrush" Color="#F87171" />
+      <SolidColorBrush x:Key="OnDangerBrush" Color="#111111" />
+      <SolidColorBrush x:Key="InfoBrush" Color="#EDEDED" />
+      <SolidColorBrush x:Key="TextRedBrush" Color="#FF8A80" />
+      <SolidColorBrush x:Key="TextOrangeBrush" Color="#FFB066" />
+      <SolidColorBrush x:Key="TextYellowBrush" Color="#F5D565" />
+      <SolidColorBrush x:Key="TextGreenBrush" Color="#7FD99A" />
+      <SolidColorBrush x:Key="TextBlueBrush" Color="#82B8FF" />
+      <SolidColorBrush x:Key="TextPurpleBrush" Color="#C8A2FF" />
+      <SolidColorBrush x:Key="TextPinkBrush" Color="#FF94C9" />
+      <SolidColorBrush x:Key="TintRedBrush" Color="#2E1B1B" />
+      <SolidColorBrush x:Key="TintOrangeBrush" Color="#2C2216" />
+      <SolidColorBrush x:Key="TintGreenBrush" Color="#1B2A20" />
+      <SolidColorBrush x:Key="TintBlueBrush" Color="#18222F" />
+      <SolidColorBrush x:Key="VeilBrush" Color="#000000" Opacity="0.6" />
+      <SolidColorBrush x:Key="DialogEdgeBrush" Color="Transparent" />
+      <StaticResource x:Key="TextControlBackground" ResourceKey="SurfaceBrush" />
+      <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="SurfaceBrush" />
+      <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="SurfaceBrush" />
+      <StaticResource x:Key="TextControlBorderBrush" ResourceKey="BorderStrongBrush" />
+      <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="BorderStrongBrush" />
+      <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="FocusBrush" />
+      <StaticResource x:Key="TextControlForeground" ResourceKey="TextBrush" />
+      <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="TextBrush" />
+      <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="TextBrush" />
+      <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="TextMutedBrush" />
+      <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="TextMutedBrush" />
+      <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="TextMutedBrush" />
+      <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="SelectionBrush" />
+      <Thickness x:Key="FocusRingThickness">2</Thickness>
+      <Thickness x:Key="FocusRingOutset">-4</Thickness>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="BgBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="ShellBrush" Color="#F5F5F5" />
+      <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="RaisedBrush" Color="#F5F5F5" />
+      <SolidColorBrush x:Key="HoverBrush" Color="#EDEDED" />
+      <SolidColorBrush x:Key="BorderBrush" Color="#E0E0E0" />
+      <SolidColorBrush x:Key="BorderStrongBrush" Color="#767676" />
+      <SolidColorBrush x:Key="TextBrush" Color="#171717" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#454545" />
+      <SolidColorBrush x:Key="TextMutedBrush" Color="#5C5C5C" />
+      <SolidColorBrush x:Key="TextDisabledBrush" Color="#9E9E9E" />
+      <SolidColorBrush x:Key="AccentBrush" Color="#2E7A39" />
+      <SolidColorBrush x:Key="AccentHoverBrush" Color="#24602D" />
+      <SolidColorBrush x:Key="OnAccentBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="AccentSoftBrush" Color="#E9F7EB" />
+      <SolidColorBrush x:Key="SelectionBrush" Color="#E3E3E3" />
+      <SolidColorBrush x:Key="FocusBrush" Color="#000000" />
+      <SolidColorBrush x:Key="OkBrush" Color="#454545" />
+      <SolidColorBrush x:Key="WarnBrush" Color="#B45309" />
+      <SolidColorBrush x:Key="DangerBrush" Color="#C62828" />
+      <SolidColorBrush x:Key="OnDangerBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="InfoBrush" Color="#171717" />
+      <SolidColorBrush x:Key="TextRedBrush" Color="#B71C1C" />
+      <SolidColorBrush x:Key="TextOrangeBrush" Color="#9A4700" />
+      <SolidColorBrush x:Key="TextYellowBrush" Color="#7A5D00" />
+      <SolidColorBrush x:Key="TextGreenBrush" Color="#276A2B" />
+      <SolidColorBrush x:Key="TextBlueBrush" Color="#1E5BB8" />
+      <SolidColorBrush x:Key="TextPurpleBrush" Color="#6B3FB5" />
+      <SolidColorBrush x:Key="TextPinkBrush" Color="#AD2F6B" />
+      <SolidColorBrush x:Key="TintRedBrush" Color="#FBE4E4" />
+      <SolidColorBrush x:Key="TintOrangeBrush" Color="#FCEADB" />
+      <SolidColorBrush x:Key="TintGreenBrush" Color="#E5F3E7" />
+      <SolidColorBrush x:Key="TintBlueBrush" Color="#E3ECFA" />
+      <SolidColorBrush x:Key="VeilBrush" Color="#171717" Opacity="0.4" />
+      <SolidColorBrush x:Key="DialogEdgeBrush" Color="Transparent" />
+      <StaticResource x:Key="TextControlBackground" ResourceKey="SurfaceBrush" />
+      <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="SurfaceBrush" />
+      <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="SurfaceBrush" />
+      <StaticResource x:Key="TextControlBorderBrush" ResourceKey="BorderStrongBrush" />
+      <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="BorderStrongBrush" />
+      <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="FocusBrush" />
+      <StaticResource x:Key="TextControlForeground" ResourceKey="TextBrush" />
+      <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="TextBrush" />
+      <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="TextBrush" />
+      <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="TextMutedBrush" />
+      <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="TextMutedBrush" />
+      <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="TextMutedBrush" />
+      <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="SelectionBrush" />
+      <Thickness x:Key="FocusRingThickness">2</Thickness>
+      <Thickness x:Key="FocusRingOutset">-4</Thickness>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="{x:Static theme:HighContrast.Dark}">
+      <SolidColorBrush x:Key="BorderBrush" Color="#AFAFAF" />
+      <SolidColorBrush x:Key="BorderStrongBrush" Color="#AFAFAF" />
+      <SolidColorBrush x:Key="DialogEdgeBrush" Color="#AFAFAF" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#C8C8C8" />
+      <SolidColorBrush x:Key="TextMutedBrush" Color="#B4B4B4" />
+      <Thickness x:Key="FocusRingThickness">4</Thickness>
+      <Thickness x:Key="FocusRingOutset">-6</Thickness>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="{x:Static theme:HighContrast.Light}">
+      <SolidColorBrush x:Key="BorderBrush" Color="#4B4B4B" />
+      <SolidColorBrush x:Key="BorderStrongBrush" Color="#4B4B4B" />
+      <SolidColorBrush x:Key="DialogEdgeBrush" Color="#4B4B4B" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#2E2E2E" />
+      <SolidColorBrush x:Key="TextMutedBrush" Color="#454545" />
+      <SolidColorBrush x:Key="TextRedBrush" Color="#9B1C1C" />
+      <SolidColorBrush x:Key="TextOrangeBrush" Color="#7A3900" />
+      <SolidColorBrush x:Key="TextYellowBrush" Color="#5C4600" />
+      <SolidColorBrush x:Key="TextGreenBrush" Color="#1B5E20" />
+      <SolidColorBrush x:Key="TextBlueBrush" Color="#134289" />
+      <SolidColorBrush x:Key="TextPurpleBrush" Color="#4E2A8A" />
+      <SolidColorBrush x:Key="TextPinkBrush" Color="#841F50" />
+      <Thickness x:Key="FocusRingThickness">4</Thickness>
+      <Thickness x:Key="FocusRingOutset">-6</Thickness>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+
+  <SolidColorBrush x:Key="PreviewDarkBgBrush" Color="#111111" />
+  <SolidColorBrush x:Key="PreviewDarkShellBrush" Color="#0A0A0A" />
+  <SolidColorBrush x:Key="PreviewDarkLineBrush" Color="#303030" />
+  <SolidColorBrush x:Key="PreviewDarkMutedBrush" Color="#7C7C7C" />
+  <SolidColorBrush x:Key="PreviewDarkInkBrush" Color="#EDEDED" />
+  <SolidColorBrush x:Key="PreviewLightBgBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="PreviewLightShellBrush" Color="#F5F5F5" />
+  <SolidColorBrush x:Key="PreviewLightLineBrush" Color="#E0E0E0" />
+  <SolidColorBrush x:Key="PreviewLightMutedBrush" Color="#767676" />
+  <SolidColorBrush x:Key="PreviewLightInkBrush" Color="#171717" />
+
+  <Thickness x:Key="FocusableTextInset">4,0</Thickness>
+  <Thickness x:Key="FocusableTextRingOutset">0,-4</Thickness>
+
+  <CornerRadius x:Key="RadiusControl">6</CornerRadius>
+  <CornerRadius x:Key="RadiusPanel">8</CornerRadius>
+  <CornerRadius x:Key="RadiusMark">3</CornerRadius>
+  <Thickness x:Key="BorderThin">1</Thickness>
+  <Thickness x:Key="HairlineBottom">0,0,0,1</Thickness>
+  <Thickness x:Key="HairlineRight">0,0,1,0</Thickness>
+  <Thickness x:Key="HairlineLeft">1,0,0,0</Thickness>
+  <Thickness x:Key="HairlineTop">0,1,0,0</Thickness>
+  <Thickness x:Key="SelectionBar">3,0,0,0</Thickness>
+  <Thickness x:Key="ChoiceBar">0,0,0,3</Thickness>
+
+  <x:Double x:Key="Space1">4</x:Double>
+  <x:Double x:Key="Space2">8</x:Double>
+  <x:Double x:Key="Space3">12</x:Double>
+  <x:Double x:Key="Space4">16</x:Double>
+  <x:Double x:Key="Space6">24</x:Double>
+  <x:Double x:Key="Space8">32</x:Double>
+  <Thickness x:Key="Pad1">4</Thickness>
+  <Thickness x:Key="Pad2">8</Thickness>
+  <Thickness x:Key="Pad3">12</Thickness>
+  <Thickness x:Key="Pad4">16</Thickness>
+  <Thickness x:Key="Pad6">24</Thickness>
+  <Thickness x:Key="ButtonPadding">12,0</Thickness>
+  <Thickness x:Key="InputPadding">8,0</Thickness>
+  <Thickness x:Key="BannerPadding">12,8</Thickness>
+  <Thickness x:Key="CellPadding">8,0</Thickness>
+  <Thickness x:Key="GroupGap">0,0,0,16</Thickness>
+  <Thickness x:Key="FootGap">0,8,0,0</Thickness>
+  <Thickness x:Key="GroupIndent">32,0,0,0</Thickness>
+  <Thickness x:Key="ScreenMargin">24</Thickness>
+  <Thickness x:Key="RailGroupGap">0,16,0,0</Thickness>
+  <Thickness x:Key="TitleGap">0,0,16,0</Thickness>
+  <Thickness x:Key="ScreenMarginNarrow">16</Thickness>
+
+  <x:Double x:Key="ControlHeight">32</x:Double>
+  <x:Double x:Key="ButtonMinWidth">88</x:Double>
+  <x:Double x:Key="RowHeight">32</x:Double>
+  <x:Double x:Key="SidebarWidth">232</x:Double>
+  <x:Double x:Key="SidebarMediumWidth">200</x:Double>
+  <Thickness x:Key="SidebarNavPadding">8,12,0,8</Thickness>
+  <Thickness x:Key="NavItemTrailing">0,0,8,0</Thickness>
+  <Thickness x:Key="NavTabEdge">1,1,0,1</Thickness>
+  <CornerRadius x:Key="NavTabRadius">8,0,0,8</CornerRadius>
+  <x:Double x:Key="NavTabFlareWidth">8</x:Double>
+  <x:Double x:Key="NavTabFlareHeight">9</x:Double>
+  <Thickness x:Key="NavTabFlareTop">0,-8,0,0</Thickness>
+  <Thickness x:Key="NavTabFlareBottom">0,0,0,-8</Thickness>
+  <x:Double x:Key="NavTabFlareStroke">1</x:Double>
+  <Thickness x:Key="BrandInset">16,16,16,0</Thickness>
+  <x:Double x:Key="WindowButtonWidth">46</x:Double>
+  <x:Double x:Key="WindowButtonStrip">56</x:Double>
+  <x:Double x:Key="WindowButtonStripMedium">48</x:Double>
+  <x:Double x:Key="WindowButtonStripNarrow">40</x:Double>
+  <x:Double x:Key="IconWindowButton">10</x:Double>
+  <Thickness x:Key="WindowButtonsReserve">0,0,130,0</Thickness>
+  <Thickness x:Key="RailInset">8,0,8,8</Thickness>
+  <Thickness x:Key="PlayModeInset">2</Thickness>
+  <x:Double x:Key="PlayModeItemHeight">28</x:Double>
+  <Thickness x:Key="NarrowStripPadding">16,8,146,8</Thickness>
+  <Thickness x:Key="ChevronGap">8,0,0,0</Thickness>
+  <Thickness x:Key="IconGap">0,0,8,0</Thickness>
+  <Thickness x:Key="GlobalBandMargin">24,16,154,0</Thickness>
+  <Thickness x:Key="GlobalBandMarginMedium">16,12,146,0</Thickness>
+  <Thickness x:Key="GlobalBandMarginNarrow">16,12,16,0</Thickness>
+  <x:Double x:Key="ProseMaxWidth">840</x:Double>
+  <x:Double x:Key="LibraryListMinWidth">470</x:Double>
+  <x:Double x:Key="FilterTrayMaxHeight">320</x:Double>
+  <x:Double x:Key="FilterLabelWidth">72</x:Double>
+  <x:Double x:Key="SearchWidth">320</x:Double>
+  <x:Double x:Key="SearchMinWidth">240</x:Double>
+  <GridLength x:Key="DetailsPanelWidth">360</GridLength>
+  <x:Double x:Key="SplitterWidth">24</x:Double>
+  <Thickness x:Key="SplitterLine">1,0,0,0</Thickness>
+  <x:Double x:Key="DetailsPanelMinWidth">320</x:Double>
+  <x:Double x:Key="DetailsPanelMaxWidth">480</x:Double>
+  <x:Double x:Key="OverlayMaxWidth">640</x:Double>
+  <x:Double x:Key="DialogPrimaryMinWidth">176</x:Double>
+  <x:Double x:Key="WindowMinWidth">640</x:Double>
+  <x:Double x:Key="WindowMinHeight">400</x:Double>
+  <x:Double x:Key="WindowWidth">1280</x:Double>
+  <x:Double x:Key="WindowHeight">800</x:Double>
+  <x:Double x:Key="ColumnStatusWidth">176</x:Double>
+  <x:Double x:Key="ColumnSizeWidth">88</x:Double>
+  <x:Double x:Key="DualMarkCellWidth">52</x:Double>
+  <x:Double x:Key="DualMarkArrowWidth">16</x:Double>
+  <x:Double x:Key="DualMarkHeaderWidth">68</x:Double>
+  <x:Double x:Key="ResultListMaxHeight">100</x:Double>
+  <x:Double x:Key="GripWidth">24</x:Double>
+  <x:Double x:Key="ColumnPositionWidth">48</x:Double>
+  <Thickness x:Key="DropLine">0,2,0,0</Thickness>
+  <Thickness x:Key="SkeletonShortLine">0,0,96,0</Thickness>
+  <GridLength x:Key="ProfileListWidth">260</GridLength>
+  <GridLength x:Key="ToolIndexWidth">200</GridLength>
+  <Thickness x:Key="RowBlockPadding">0,12</Thickness>
+  <x:Double x:Key="CandidateListMaxHeight">160</x:Double>
+  <x:Double x:Key="RecoveryListMaxHeight">256</x:Double>
+  <x:Double x:Key="RecoveryColumnWidth">232</x:Double>
+  <x:Double x:Key="StackedRowHeight">56</x:Double>
+  <x:Double x:Key="FilterListHeight">256</x:Double>
+  <x:Double x:Key="FilterListWidth">480</x:Double>
+  <x:Double x:Key="ActionFootMaxHeight">176</x:Double>
+  <x:Double x:Key="DateFieldWidth">128</x:Double>
+  <x:Double x:Key="ActivityMaxWidth">1200</x:Double>
+  <x:Double x:Key="LicenseTextMaxHeight">320</x:Double>
+
+  <x:Double x:Key="IconStroke">1.5</x:Double>
+  <Thickness x:Key="IconPlateRoom">2,0,0,0</Thickness>
+  <x:Double x:Key="IconGrid">16</x:Double>
+
+  <x:Double x:Key="ExploreCardWidth">288</x:Double>
+  <x:Double x:Key="CardMediaRatio">1.7778</x:Double>
+  <Thickness x:Key="CardGridRoom">4,4,16,4</Thickness>
+  <CornerRadius x:Key="RadiusCard">12</CornerRadius>
+  <Thickness x:Key="CardBodyPadding">16,12,16,16</Thickness>
+  <Thickness x:Key="MediaPlateMargin">8</Thickness>
+  <Thickness x:Key="MediaPlatePadding">8,3</Thickness>
+  <GridLength x:Key="HeroInfoWidth">400</GridLength>
+  <x:Double x:Key="DetailMaxWidth">1360</x:Double>
+  <Thickness x:Key="SectionCardPadding">20</Thickness>
+  <x:Double x:Key="ControlHeightLarge">40</x:Double>
+  <x:Double x:Key="StatPlateSize">32</x:Double>
+  <x:Double x:Key="AvatarSize">32</x:Double>
+  <CornerRadius x:Key="RadiusAvatar">16</CornerRadius>
+  <x:Double x:Key="HeroHeadSize">20</x:Double>
+  <x:Double x:Key="DescriptionImageMaxHeight">560</x:Double>
+  <x:Double x:Key="DescriptionImageWaitHeight">72</x:Double>
+  <x:Double x:Key="GalleryThumbWidth">96</x:Double>
+  <x:Double x:Key="GalleryThumbHeight">54</x:Double>
+  <Thickness x:Key="GalleryStripRoom">4</Thickness>
+  <x:Double x:Key="GalleryArrowSize">32</x:Double>
+  <Thickness x:Key="GalleryArrowInset">12</Thickness>
+  <x:Double x:Key="LibraryCardMinWidth">220</x:Double>
+  <x:Double x:Key="LibraryCardMediaHeight">124</x:Double>
+  <x:Double x:Key="DimmedOpacity">0.4</x:Double>
+  <x:Double x:Key="SwitchWidth">36</x:Double>
+  <x:Double x:Key="SwitchHeight">20</x:Double>
+  <x:Double x:Key="SwitchKnob">14</x:Double>
+  <CornerRadius x:Key="RadiusSwitch">10</CornerRadius>
+  <Thickness x:Key="SwitchKnobInset">3,0</Thickness>
+
+  <Thickness x:Key="PaneInsetLeft">16,0,0,0</Thickness>
+  <Thickness x:Key="PaneInsetTop">0,12,0,0</Thickness>
+  <x:Double x:Key="ProfileListStackedHeight">196</x:Double>
+  <x:Double x:Key="RevisionColumnWidth">232</x:Double>
+  <Thickness x:Key="ScrollbarRoom">0,0,12,0</Thickness>
+  <x:Double x:Key="ActivityRowsMaxHeight">624</x:Double>
+  <x:Double x:Key="ActivityThumbWidth">128</x:Double>
+  <x:Double x:Key="ActivityThumbHeight">72</x:Double>
+  <Thickness x:Key="ActivityCardPadding">12</Thickness>
+  <Thickness x:Key="ActivityCardGap">0,0,0,8</Thickness>
+  <Thickness x:Key="CardSelectedRing">2</Thickness>
+  <x:Double x:Key="ProgressHeight">6</x:Double>
+  <CornerRadius x:Key="RadiusProgress">3</CornerRadius>
+
+  <SolidColorBrush x:Key="MediaPlateBrush" Color="#000000" Opacity="0.66" />
+  <SolidColorBrush x:Key="OnMediaBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="BrandInkBrush" Color="#0B130F" />
+  <SolidColorBrush x:Key="BrandPaperBrush" Color="#FFFFFF" />
+  <LinearGradientBrush x:Key="MediaScrimBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0.55" Color="#00000000" />
+    <GradientStop Offset="1" Color="#B3000000" />
+  </LinearGradientBrush>
+
+  <Thickness x:Key="OverlayFootPadding">0,12,0,0</Thickness>
+  <x:Double x:Key="ReasonMaxWidth">360</x:Double>
+  <x:Double x:Key="InstallationListMaxHeight">168</x:Double>
+  <x:Double x:Key="RecoveryFilesMaxHeight">233</x:Double>
+  <x:Double x:Key="StepMarkWidth">32</x:Double>
+  <x:Double x:Key="StepMarkHeight">4</x:Double>
+  <x:Double x:Key="TopicPlateSize">32</x:Double>
+  <Thickness x:Key="ReasonTrayPadding">8,12,12,12</Thickness>
+  <GridLength x:Key="TopicPlateColumn">32</GridLength>
+  <Thickness x:Key="ReasonInfoInset">0,2,0,0</Thickness>
+  <Thickness x:Key="DisclosureOutdent">-8,0,0,0</Thickness>
+  <x:Double x:Key="TopicGridGap">16</x:Double>
+
+  <x:Double x:Key="ChoiceTileWidth">168</x:Double>
+  <x:Double x:Key="ChoiceArtHeight">76</x:Double>
+  <x:Double x:Key="ChoiceCheckSize">20</x:Double>
+  <x:Double x:Key="ChoiceGlyphSize">28</x:Double>
+  <Thickness x:Key="ChoiceCheckMargin">0,0,8,7</Thickness>
+  <Thickness x:Key="ChoiceLabelRoom">0,0,28,0</Thickness>
+  <CornerRadius x:Key="RadiusBadge">10</CornerRadius>
+  <GridLength x:Key="ChoicePreviewShellWidth">36</GridLength>
+  <x:Double x:Key="ChoicePreviewLineHeight">4</x:Double>
+  <x:Double x:Key="ChoicePreviewTitleWidth">40</x:Double>
+  <x:Double x:Key="ChoicePreviewLineWidth">56</x:Double>
+  <x:Double x:Key="ChoicePreviewShortWidth">32</x:Double>
+  <x:Double x:Key="ChoicePreviewButtonWidth">24</x:Double>
+  <x:Double x:Key="ChoicePreviewButtonHeight">8</x:Double>
+  <Thickness x:Key="ChoicePreviewInset">10,10,10,8</Thickness>
+  <Thickness x:Key="ChoicePreviewShellInset">6,10,6,0</Thickness>
+  <CornerRadius x:Key="RadiusPreviewLine">2</CornerRadius>
+</ResourceDictionary>

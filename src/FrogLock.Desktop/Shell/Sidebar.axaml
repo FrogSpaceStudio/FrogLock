@@ -1,0 +1,338 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:shell="using:FrogLock.Desktop.Shell"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             x:Class="FrogLock.Desktop.Shell.Sidebar"
+             x:DataType="shell:ShellViewModel">
+  <UserControl.Styles>
+    <Style Selector="Path.nav-icon">
+      <Setter Property="Width" Value="{DynamicResource IconRow}" />
+      <Setter Property="Height" Value="{DynamicResource IconRow}" />
+      <Setter Property="StrokeThickness" Value="{DynamicResource IconStroke}" />
+      <Setter Property="StrokeLineCap" Value="Round" />
+      <Setter Property="StrokeJoin" Value="Round" />
+    </Style>
+    <Style Selector="StackPanel.nav-entry">
+      <Setter Property="Orientation" Value="Horizontal" />
+      <Setter Property="Spacing" Value="{DynamicResource Space2}" />
+    </Style>
+    <Style Selector="StackPanel.nav-entry > TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <Style Selector="ListBox#Rail > ListBoxItem">
+      <Setter Property="DockPanel.Dock" Value="Top" />
+    </Style>
+    <Style Selector="ListBox#Rail > ListBoxItem.foot">
+      <Setter Property="DockPanel.Dock" Value="Bottom" />
+    </Style>
+    <Style Selector="ListBoxItem.group-start">
+      <Setter Property="Margin" Value="{DynamicResource RailGroupGap}" />
+    </Style>
+    <Style Selector="TextBlock.nav-count">
+      <Setter Property="DockPanel.Dock" Value="Right" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+
+    <Style Selector="Path.icon">
+      <Setter Property="Width" Value="{StaticResource IconGrid}" />
+      <Setter Property="Height" Value="{StaticResource IconGrid}" />
+      <Setter Property="StrokeThickness" Value="{DynamicResource IconStroke}" />
+      <Setter Property="StrokeLineCap" Value="Round" />
+      <Setter Property="StrokeJoin" Value="Round" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Path.chevron">
+      <Setter Property="Data" Value="{DynamicResource IconChevronDown}" />
+      <Setter Property="Stroke" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="TextBlock.meta-line">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+      <Setter Property="LineHeight" Value="{DynamicResource LineHeightMeta}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+      <Setter Property="MaxLines" Value="1" />
+    </Style>
+    <Style Selector="TextBlock.meta-line.explains">
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="TextTrimming" Value="None" />
+      <Setter Property="MaxLines" Value="3" />
+    </Style>
+    <Style Selector="TextBlock.status-line">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeRow}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Grid.status-row > Viewbox">
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+    <Style Selector="Path.pending">
+      <Setter Property="Data" Value="{DynamicResource IconArrow}" />
+      <Setter Property="Stroke" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="Path.pending.unchecked">
+      <Setter Property="Data" Value="{DynamicResource IconClock}" />
+      <Setter Property="Stroke" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="Button.text-button">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeLabel}" />
+      <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+    <Style Selector="Path.plaque-icon">
+      <Setter Property="Data" Value="{DynamicResource IconQuestion}" />
+      <Setter Property="Stroke" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="Path.plaque-icon.open, Path.plaque-icon.recovery">
+      <Setter Property="Data" Value="{DynamicResource IconTriangle}" />
+      <Setter Property="Stroke" Value="{DynamicResource WarnBrush}" />
+    </Style>
+    <Style Selector="Path.plaque-icon.updating">
+      <Setter Property="Data" Value="{DynamicResource IconArc}" />
+      <Setter Property="Stroke" Value="{DynamicResource InfoBrush}" />
+    </Style>
+    <Style Selector="TextBlock.play-mode">
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="TextAlignment" Value="Center" />
+    </Style>
+    <Style Selector="StackPanel#Brand > Viewbox">
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+
+  <Border Background="{DynamicResource ShellBrush}">
+    <ScrollViewer Name="SidebarScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <Grid RowDefinitions="Auto,*,Auto" MinHeight="{Binding #SidebarScroll.Viewport.Height}">
+        <Border Name="SidebarEdge" Grid.RowSpan="3" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="{DynamicResource HairlineRight}"
+                IsHitTestVisible="False" />
+        <Border Name="BrandZone" Background="Transparent" Padding="{DynamicResource BrandInset}"
+                WindowDecorationProperties.ElementRole="TitleBar" AutomationProperties.AccessibilityView="Raw">
+          <StackPanel Name="Brand" Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+            <Viewbox Name="BrandFrog" Width="{DynamicResource BrandMarkSize}" Height="{DynamicResource BrandMarkSize}">
+              <Canvas Width="{StaticResource BrandFrogExtent}" Height="{StaticResource BrandFrogExtent}">
+                <Path Data="{StaticResource BrandFrogInk}" Fill="{DynamicResource BrandInkBrush}" />
+                <Path Data="{StaticResource BrandFrogPaper}" Fill="{DynamicResource BrandPaperBrush}" />
+              </Canvas>
+            </Viewbox>
+            <Viewbox Name="BrandWordmark" Height="{DynamicResource BrandWordmarkHeight}">
+              <Canvas Width="{StaticResource BrandWordmarkExtentWidth}" Height="{StaticResource BrandWordmarkExtentHeight}">
+                <Path Name="BrandWordFrog" Data="{StaticResource BrandWordmarkFrog}" Fill="{DynamicResource AccentBrush}" />
+                <Path Name="BrandWordLock" Data="{StaticResource BrandWordmarkLock}" Fill="{DynamicResource TextBrush}" />
+              </Canvas>
+            </Viewbox>
+          </StackPanel>
+        </Border>
+        <ListBox Name="Rail"
+                 Grid.Row="1"
+                 Theme="{DynamicResource NavRailList}"
+                 Padding="{DynamicResource SidebarNavPadding}"
+                 SelectedIndex="{Binding DestinationIndex}"
+                 IsEnabled="{Binding CanNavigate}"
+                 AutomationProperties.Name="{x:Static loc:Strings.Shell_Destinations}">
+          <ListBox.ItemsPanel>
+            <ItemsPanelTemplate>
+              <DockPanel LastChildFill="False" />
+            </ItemsPanelTemplate>
+          </ListBox.ItemsPanel>
+          <ListBoxItem AutomationProperties.Name="{x:Static loc:Strings.Shell_LibraryControl1}">
+            <StackPanel Classes="nav-entry">
+              <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
+                <Path Classes="nav-icon" Data="{DynamicResource IconLibrary}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
+              </Viewbox>
+              <TextBlock Text="{x:Static loc:Strings.Common_Library}" />
+            </StackPanel>
+          </ListBoxItem>
+          <ListBoxItem AutomationProperties.Name="{x:Static loc:Strings.Shell_ExploreControl2}">
+            <StackPanel Classes="nav-entry">
+              <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
+                <Path Classes="nav-icon" Data="{DynamicResource IconExplore}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
+              </Viewbox>
+              <TextBlock Text="{x:Static loc:Strings.Common_Explore}" />
+            </StackPanel>
+          </ListBoxItem>
+          <ListBoxItem AutomationProperties.Name="{x:Static loc:Strings.Shell_ProfilesControl4}">
+            <StackPanel Classes="nav-entry">
+              <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
+                <Path Classes="nav-icon" Data="{DynamicResource IconProfiles}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
+              </Viewbox>
+              <TextBlock Text="{x:Static loc:Strings.Common_Profiles}" />
+            </StackPanel>
+          </ListBoxItem>
+          <ListBoxItem AutomationProperties.Name="{Binding ActivityName}">
+            <DockPanel>
+              <TextBlock Classes="mono nav-count" Text="{Binding AttentionCount}" IsVisible="{Binding HasAttention}" />
+              <StackPanel Classes="nav-entry">
+                <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
+                  <Path Classes="nav-icon" Data="{DynamicResource IconActivity}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
+                </Viewbox>
+                <TextBlock Text="{x:Static loc:Strings.Common_Activity}" />
+              </StackPanel>
+            </DockPanel>
+          </ListBoxItem>
+          <ListBoxItem Classes="group-start" AutomationProperties.Name="{x:Static loc:Strings.Common_Tools}">
+            <StackPanel Classes="nav-entry">
+              <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
+                <Path Classes="nav-icon" Data="{DynamicResource IconTools}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
+              </Viewbox>
+              <TextBlock Text="{x:Static loc:Strings.Common_Tools}" />
+            </StackPanel>
+          </ListBoxItem>
+          <ListBoxItem Classes="foot" AutomationProperties.Name="{x:Static loc:Strings.Shell_SettingsControlcomma}">
+            <StackPanel Classes="nav-entry">
+              <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
+                <Path Classes="nav-icon" Data="{DynamicResource IconSettings}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
+              </Viewbox>
+              <TextBlock Text="{x:Static loc:Strings.Common_Settings}" />
+            </StackPanel>
+          </ListBoxItem>
+        </ListBox>
+
+        <Border Name="Instrument"
+                Grid.Row="2"
+                DataContext="{Binding Context}"
+                x:DataType="shell:GameContextViewModel"
+                Margin="{DynamicResource RailInset}"
+                Padding="{DynamicResource Pad2}"
+                Background="{DynamicResource SurfaceBrush}"
+                CornerRadius="{DynamicResource RadiusPanel}">
+          <StackPanel Spacing="{DynamicResource Space2}">
+            <StackPanel Name="ProfileZoneArea" Spacing="{DynamicResource Space1}">
+              <Button Name="ProfileZone"
+                      Theme="{DynamicResource FlatButton}"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Stretch"
+                      Command="{Binding ChangeProfileCommand}"
+                      IsVisible="{Binding ShowsProfileButton}"
+                      AutomationProperties.Name="{Binding ProfileName}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space2}">
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Classes="label" Text="{Binding ProfileText}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Classes="meta-line"
+
+                               controls:Figures.Text="{Binding ProfileMeta}"
+                               IsVisible="{Binding ProfileMeta, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  </StackPanel>
+                  <Viewbox Grid.Column="1" Width="{DynamicResource IconMark}" Height="{DynamicResource IconMark}" VerticalAlignment="Center">
+                    <Path Classes="icon chevron" />
+                  </Viewbox>
+                </Grid>
+              </Button>
+
+              <ItemsControl Name="ProfileList" ItemsSource="{Binding ProfileChoices}" IsVisible="{Binding ShowsProfileList}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="shell:ProfileChoice">
+                    <Button Theme="{DynamicResource InstrumentRow}"
+                            Classes.chosen="{Binding IsChosen}"
+                            Command="{Binding Choose}"
+                            AutomationProperties.Name="{Binding AccessibleName}">
+                      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="{DynamicResource Space2}">
+                        <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="{DynamicResource Space1}" IsVisible="{Binding IsInGame}">
+                          <Viewbox Width="{DynamicResource IconMark}" Height="{DynamicResource IconMark}" VerticalAlignment="Center">
+                            <Path Classes="icon" Data="{DynamicResource IconCheck}" Stroke="{DynamicResource OkBrush}" />
+                          </Viewbox>
+                          <TextBlock Classes="meta" Text="{x:Static loc:Strings.Common_InGame}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="2" Classes="mono" Text="{Binding ModsText}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                      </Grid>
+                    </Button>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+
+              <Button Name="AllProfilesButton"
+                      Theme="{DynamicResource FlatButton}"
+                      Classes="text-button"
+                      Content="{x:Static loc:Strings.Shell_AllProfiles}"
+                      Command="{Binding ChangeProfileCommand}"
+                      IsVisible="{Binding ShowsAllProfiles}" />
+
+            </StackPanel>
+
+            <Grid Name="ApplyStatus" Classes="status-row" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space2}" Margin="{DynamicResource CellPadding}"
+                  IsVisible="{Binding ShowsApplyStatus}">
+              <Viewbox Width="{DynamicResource IconRow}" Height="{DynamicResource IconRow}">
+                <Path Classes="icon pending" Classes.unchecked="{Binding IsApplying}" />
+              </Viewbox>
+              <TextBlock Grid.Column="1" Classes="status-line" Text="{Binding ApplyStatusText}" />
+              <Button Name="ApplyStatusButton"
+                      Grid.Column="2"
+                      Theme="{DynamicResource FlatButton}"
+                      Classes="text-button"
+                      Content="{Binding ApplyStatusAction}"
+                      Command="{Binding ApplyNowCommand}"
+                      IsVisible="{Binding ApplyStatusAction, Converter={x:Static ObjectConverters.IsNotNull}}"
+                      AutomationProperties.Name="{Binding ApplyName}" />
+            </Grid>
+
+            <Grid Name="PlayZone" IsVisible="{Binding ShowsPlayZone}">
+              <StackPanel Spacing="{DynamicResource Space2}" Opacity="0" IsHitTestVisible="False" Focusable="False" IsEnabled="False"
+                          AutomationProperties.AccessibilityView="Raw">
+                <ListBox Theme="{DynamicResource PlayModeList}" Focusable="False" AutomationProperties.AccessibilityView="Raw">
+                  <ListBoxItem Focusable="False"><TextBlock Classes="play-mode" Text="{x:Static loc:Strings.Shell_WithMods}" /></ListBoxItem>
+                  <ListBoxItem Focusable="False"><TextBlock Classes="play-mode" Text="{x:Static loc:Strings.Shell_WithoutMods}" /></ListBoxItem>
+                </ListBox>
+                <Border MinHeight="{DynamicResource ControlHeight}" />
+              </StackPanel>
+
+              <StackPanel Name="PlayGroup" Spacing="{DynamicResource Space2}" IsVisible="{Binding ShowsPlay}">
+                <ListBox Name="PlayMode"
+                         Theme="{DynamicResource PlayModeList}"
+                         SelectedIndex="{Binding PlayModeIndex}"
+                         AutomationProperties.Name="{x:Static loc:Strings.Shell_HowToPlay}">
+                  <ListBoxItem Classes="with-mods" AutomationProperties.Name="{x:Static loc:Strings.Shell_WithMods}">
+                    <TextBlock Classes="play-mode" Text="{x:Static loc:Strings.Shell_WithMods}" />
+                  </ListBoxItem>
+                  <ListBoxItem AutomationProperties.Name="{x:Static loc:Strings.Shell_WithoutMods}">
+                    <TextBlock Classes="play-mode" Text="{x:Static loc:Strings.Shell_WithoutMods}" />
+                  </ListBoxItem>
+                </ListBox>
+                <Button Name="PlayButton"
+                        Theme="{DynamicResource PlayButton}"
+                        HorizontalAlignment="Stretch"
+                        Command="{Binding PlayCommand}"
+                        AutomationProperties.Name="{Binding PlayName}">
+                  <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                    <Viewbox Width="{DynamicResource IconRow}" Height="{DynamicResource IconRow}" VerticalAlignment="Center">
+                      <Path Classes="icon" Data="{DynamicResource IconPlay}" Stroke="{DynamicResource TextBrush}" />
+                    </Viewbox>
+                    <TextBlock Text="{x:Static loc:Strings.Shell_Play}" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+              </StackPanel>
+
+              <ContentControl Name="Plaque"
+                              Theme="{DynamicResource PlayPlaque}"
+                              IsVisible="{Binding ShowsPlaque}"
+                              AutomationProperties.Name="{Binding PlaqueName}">
+                <StackPanel Spacing="{DynamicResource Space1}">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}" HorizontalAlignment="Center">
+                    <Viewbox Width="{DynamicResource IconRow}" Height="{DynamicResource IconRow}" VerticalAlignment="Top">
+                      <Path Classes="icon plaque-icon"
+                            Classes.open="{Binding Plaque, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:PlaqueState.Open}}"
+                            Classes.recovery="{Binding Plaque, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:PlaqueState.Recovery}}"
+                            Classes.updating="{Binding Plaque, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:PlaqueState.SteamUpdating}}" />
+                    </Viewbox>
+                    <TextBlock Grid.Column="1" Classes="label" Text="{Binding PlaqueTitle}" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" />
+                  </Grid>
+                  <TextBlock Classes="meta" Text="{Binding PlaqueDetail}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"
+                             TextAlignment="Center" HorizontalAlignment="Center"
+                             IsVisible="{Binding PlaqueDetail, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                </StackPanel>
+              </ContentControl>
+            </Grid>
+
+            <StackPanel Spacing="{DynamicResource Space2}" IsVisible="{Binding NeedsInstallation}" controls:StatusPill.IsOnStrongTone="True">
+              <controls:StatusPill Classes="wrap" HorizontalAlignment="Left" Margin="{DynamicResource CellPadding}" Kind="{Binding StatusKind}" Text="{Binding StatusText}" />
+              <Button HorizontalAlignment="Stretch" Content="{x:Static loc:Strings.Common_ChooseInstallation}" Command="{Binding ChangeInstallationCommand}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </ScrollViewer>
+  </Border>
+</UserControl>

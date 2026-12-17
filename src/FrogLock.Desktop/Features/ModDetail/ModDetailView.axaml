@@ -1,0 +1,696 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:detail="using:FrogLock.Desktop.Features.ModDetail"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             xmlns:shell="using:FrogLock.Desktop.Shell"
+             x:Class="FrogLock.Desktop.Features.ModDetail.ModDetailView"
+             x:DataType="detail:ModDetailViewModel">
+  <UserControl.Resources>
+    <DataTemplate x:Key="MainActionTemplate" x:DataType="detail:ModDetailViewModel">
+      <StackPanel Spacing="{DynamicResource Space2}">
+        <Button Classes="accent tall" Content="{Binding DownloadText}" Command="{Binding DownloadCommand}" IsVisible="{Binding !IsDownloading}" />
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space2}" IsVisible="{Binding IsDownloading}">
+          <Border Classes="download-bar" AutomationProperties.Name="{Binding ProgressLabel}" AutomationProperties.HelpText="{Binding ProgressFigures}">
+            <Panel>
+              <TextBlock Classes="download-label" Text="{Binding ProgressLabel}" />
+              <controls:FractionClip Fraction="{Binding ProgressFraction}" AutomationProperties.AccessibilityView="Raw">
+                <Border Classes="download-fill">
+                  <TextBlock Classes="download-label" Text="{Binding ProgressLabel}" />
+                </Border>
+              </controls:FractionClip>
+            </Panel>
+          </Border>
+          <Button Grid.Column="1" Classes="download-cancel" Command="{Binding CancelDownloadCommand}"
+                  AutomationProperties.Name="{x:Static loc:Strings.ModDetail_CancelDownload}">
+            <Viewbox Classes="glyph"><Path Data="{DynamicResource IconCross}" /></Viewbox>
+          </Button>
+        </Grid>
+        <StackPanel Classes="action-status" Spacing="{DynamicResource Space2}">
+          <TextBlock Classes="mono" Text="{Binding ProgressFigures}" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}"
+                     IsVisible="{Binding ProgressFigures, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <TextBlock Classes="meta" Text="{Binding ProgressNote}" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}"
+                     IsVisible="{Binding ProgressNote, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <controls:StatusPill Classes="wrap" Kind="{Binding Result.Kind, FallbackValue=Unchecked}" Text="{Binding Result.Text, FallbackValue={x:Null}}"
+                               IsVisible="{Binding HasResult}" AutomationProperties.LiveSetting="Polite" />
+          <TextBlock Classes="body" Text="{Binding InstallStatus}" TextWrapping="Wrap"
+                     IsVisible="{Binding InstallStatus, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <controls:CapabilityNotice Reason="{Binding DownloadReason}" IsVisible="{Binding DownloadReason, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        </StackPanel>
+      </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="FactTemplate" x:DataType="detail:FactRow">
+      <Grid ColumnSpacing="{DynamicResource Space3}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" SharedSizeGroup="FactLabel" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Classes="field-label" Text="{Binding Label}" />
+        <TextBlock Grid.Column="1" Classes="meta" Text="{Binding Value}" TextWrapping="Wrap" />
+      </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="PersonTemplate" x:DataType="detail:AuthorRow">
+      <Border Classes="person">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+          <Border Classes="avatar" AutomationProperties.AccessibilityView="Raw">
+            <controls:ImageSlot Source="{Binding Avatar}">
+              <TextBlock Classes="initials" Text="{Binding Initials}" />
+            </controls:ImageSlot>
+          </Border>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <TextBlock Classes="body author-name" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+            <TextBlock Classes="field-label" Text="{Binding Role}" TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+        </Grid>
+      </Border>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <UserControl.Styles>
+    <Style Selector="Grid.split > :is(Control).split-side">
+      <Setter Property="Grid.Column" Value="1" />
+    </Style>
+    <Style Selector="Grid.split[(shell|WindowLayout.Mode)=Medium], Grid.split[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="RowSpacing" Value="{DynamicResource Space4}" />
+    </Style>
+    <Style Selector="Grid.split[(shell|WindowLayout.Mode)=Medium] > :is(Control).split-main, Grid.split[(shell|WindowLayout.Mode)=Narrow] > :is(Control).split-main">
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+    <Style Selector="Grid.split[(shell|WindowLayout.Mode)=Medium] > :is(Control).split-side, Grid.split[(shell|WindowLayout.Mode)=Narrow] > :is(Control).split-side">
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+
+    <Style Selector="Button.accent.tall">
+      <Setter Property="Height" Value="{DynamicResource ControlHeightLarge}" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border#ActionFoot">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="StackPanel.main-action[(shell|WindowLayout.Mode)=Medium], StackPanel.main-action[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Border#ActionFoot[(shell|WindowLayout.Mode)=Medium], Border#ActionFoot[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+
+    <Style Selector="Border.hero-media">
+      <Setter Property="ClipToBounds" Value="True" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+    <Style Selector="Panel.media-wait">
+      <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
+    </Style>
+
+    <Style Selector="Border.chip">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
+      <Setter Property="Padding" Value="{DynamicResource MediaPlatePadding}" />
+    </Style>
+
+    <Style Selector="StackPanel.section-head">
+      <Setter Property="Orientation" Value="Horizontal" />
+      <Setter Property="Spacing" Value="{DynamicResource Space3}" />
+    </Style>
+    <Style Selector="StackPanel.section-head > TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style Selector="Border.file-row">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusPanel}" />
+      <Setter Property="Padding" Value="{DynamicResource Pad3}" />
+    </Style>
+
+    <Style Selector="Panel.hero-head">
+      <Setter Property="Width" Value="{DynamicResource HeroHeadSize}" />
+      <Setter Property="Height" Value="{DynamicResource HeroHeadSize}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style Selector="Border.avatar">
+      <Setter Property="Width" Value="{DynamicResource AvatarSize}" />
+      <Setter Property="Height" Value="{DynamicResource AvatarSize}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusAvatar}" />
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <Style Selector="Border.avatar TextBlock.initials">
+      <Setter Property="FontFamily" Value="{StaticResource MonoFamily}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeMono}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.person">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusPanel}" />
+      <Setter Property="Padding" Value="{DynamicResource Pad2}" />
+    </Style>
+    <Style Selector="Button.collaborators">
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+    </Style>
+    <Style Selector="TextBlock.author-name">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="TextWrapping" Value="NoWrap" />
+    </Style>
+
+    <Style Selector="Border.stat-tile">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusPanel}" />
+      <Setter Property="Padding" Value="{DynamicResource Pad3}" />
+    </Style>
+
+    <Style Selector="Button.page-link TextBlock">
+      <Setter Property="TextWrapping" Value="NoWrap" />
+    </Style>
+
+    <Style Selector="Border.download-bar">
+      <Setter Property="Height" Value="{DynamicResource ControlHeightLarge}" />
+      <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
+      <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <Style Selector="Border.download-fill">
+      <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="TextBlock.download-label">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeLabel}" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <Style Selector="Border.download-fill TextBlock.download-label">
+      <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+    </Style>
+    <Style Selector="Button.download-cancel">
+      <Setter Property="Width" Value="{DynamicResource ControlHeightLarge}" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="Height" Value="{DynamicResource ControlHeightLarge}" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="StackPanel.action-status">
+      <Setter Property="MinHeight" Value="{DynamicResource LineHeightMeta}" />
+    </Style>
+
+    <Style Selector="Button.gallery-arrow">
+      <Setter Property="Width" Value="{DynamicResource GalleryArrowSize}" />
+      <Setter Property="Height" Value="{DynamicResource GalleryArrowSize}" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Margin" Value="{DynamicResource GalleryArrowInset}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="Background" Value="{DynamicResource MediaPlateBrush}" />
+    </Style>
+    <Style Selector="Button.gallery-arrow:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource DimmedOpacity}" />
+    </Style>
+    <Style Selector="Border.gallery-counter">
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+      <Setter Property="Margin" Value="{DynamicResource GalleryArrowInset}" />
+    </Style>
+    <Style Selector="ListBox#GalleryStrip ListBoxItem" x:DataType="detail:GalleryImage">
+      <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
+    </Style>
+
+    <Style Selector="Border.latest-update">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusPanel}" />
+      <Setter Property="Padding" Value="{DynamicResource Pad3}" />
+    </Style>
+    <Style Selector="Button.see-changelog">
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+
+    <Style Selector="Border.change-kind">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusMark}" />
+      <Setter Property="Padding" Value="{DynamicResource MediaPlatePadding}" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+
+    <Style Selector="Border.change-kind.added">
+      <Setter Property="Background" Value="{DynamicResource TintGreenBrush}" />
+    </Style>
+    <Style Selector="Border.change-kind.added > TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextGreenBrush}" />
+    </Style>
+    <Style Selector="Border.change-kind.improved">
+      <Setter Property="Background" Value="{DynamicResource TintBlueBrush}" />
+    </Style>
+    <Style Selector="Border.change-kind.improved > TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextBlueBrush}" />
+    </Style>
+    <Style Selector="Border.change-kind.fixed">
+      <Setter Property="Background" Value="{DynamicResource TintOrangeBrush}" />
+    </Style>
+    <Style Selector="Border.change-kind.fixed > TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextOrangeBrush}" />
+    </Style>
+    <Style Selector="Border.change-kind.removed">
+      <Setter Property="Background" Value="{DynamicResource TintRedBrush}" />
+    </Style>
+    <Style Selector="Border.change-kind.removed > TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextRedBrush}" />
+    </Style>
+    <Style Selector="Border.change-kind > TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style Selector="Border.description-image">
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusPanel}" />
+      <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <Style Selector="Border.description-image-wait">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="Padding" Value="{DynamicResource Pad3}" />
+      <Setter Property="MinHeight" Value="{DynamicResource DescriptionImageWaitHeight}" />
+    </Style>
+    <Style Selector="Border.description-image-wait Viewbox.glyph">
+      <Setter Property="Margin" Value="{DynamicResource IconGap}" />
+    </Style>
+
+    <Style Selector="Border.quote">
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+      <Setter Property="BorderThickness" Value="{DynamicResource SelectionBar}" />
+      <Setter Property="Padding" Value="{DynamicResource Pad3}" />
+    </Style>
+  </UserControl.Styles>
+
+  <DockPanel>
+    <Panel DockPanel.Dock="Bottom" IsVisible="{Binding IsReady}">
+      <Border Name="ActionFoot" Classes="tray" Margin="{DynamicResource FootGap}" MaxHeight="{DynamicResource ActionFootMaxHeight}">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+          <ContentControl Content="{Binding}" ContentTemplate="{StaticResource MainActionTemplate}" />
+        </ScrollViewer>
+      </Border>
+    </Panel>
+
+    <ScrollViewer Name="PageScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="{DynamicResource ScrollbarRoom}">
+      <StackPanel Spacing="{DynamicResource Space4}" MaxWidth="{DynamicResource DetailMaxWidth}">
+        <StackPanel Spacing="{DynamicResource Space2}">
+          <Button Theme="{DynamicResource FlatButton}" Command="{Binding BackCommand}" HorizontalAlignment="Left"
+                  AutomationProperties.Name="{x:Static loc:Strings.ModDetail_BackToExploreAltLeft}">
+            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+              <Path Data="{DynamicResource IconBack}" Width="{DynamicResource IconRow}" Height="{DynamicResource IconRow}"
+                    Stroke="{DynamicResource TextBrush}" StrokeThickness="{DynamicResource IconStroke}" StrokeLineCap="Round"
+                    VerticalAlignment="Center" />
+              <TextBlock Text="{x:Static loc:Strings.ModDetail_BackToExplore}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <TextBlock Classes="screen-title" Text="{Binding Title}" TextWrapping="Wrap" IsVisible="{Binding !IsReady}" />
+        </StackPanel>
+
+        <StackPanel Spacing="{DynamicResource Space2}">
+          <controls:Banner Tone="Info"
+                           Text="{x:Static loc:Strings.ModDetail_SampleDataThisModPage}"
+                           IsVisible="{Binding IsSample}" />
+          <controls:Banner Tone="Warn" Text="{Binding Notice}" IsVisible="{Binding Notice, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        </StackPanel>
+
+        <controls:StatusPill Kind="InProgress" Text="{x:Static loc:Strings.ModDetail_ReadingTheModPage}" HorizontalAlignment="Left"
+                             IsVisible="{Binding IsLoading}" AutomationProperties.LiveSetting="Polite" />
+
+        <StackPanel Spacing="{DynamicResource Space3}" MaxWidth="{DynamicResource ProseMaxWidth}" HorizontalAlignment="Left" IsVisible="{Binding IsFailed}">
+          <controls:StatusPill Classes="wrap" Kind="Failed" Text="{Binding FailureText}" />
+          <TextBlock Classes="body" Text="{x:Static loc:Strings.ModDetail_NothingWasSavedAndYour}" />
+          <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+            <Button Classes="accent" Content="{x:Static loc:Strings.Common_Retry}" Command="{Binding RetryCommand}" />
+            <Button Content="{x:Static loc:Strings.ModDetail_BackToExplore}" Command="{Binding BackCommand}" />
+          </WrapPanel>
+        </StackPanel>
+
+        <Grid Name="HeroLayout" Classes="split" IsVisible="{Binding IsReady}" RowDefinitions="Auto,Auto"
+              ColumnSpacing="{DynamicResource Space6}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="{DynamicResource HeroInfoWidth}" />
+          </Grid.ColumnDefinitions>
+
+          <StackPanel Name="GalleryRegion" Classes="split-main" Spacing="{DynamicResource Space2}" VerticalAlignment="Top">
+            <Border Classes="card hero-media">
+              <Panel>
+                <controls:ImageSlot Source="{Binding SelectedImage.Thumbnail}" Ratio="{StaticResource CardMediaRatio}" AutomationProperties.AccessibilityView="Raw">
+                  <Panel Classes="media-wait">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="{DynamicResource Space2}" Margin="{DynamicResource Pad4}">
+                      <Viewbox Classes="glyph" HorizontalAlignment="Center">
+                        <Path Data="{DynamicResource IconPicture}" />
+                      </Viewbox>
+                      <TextBlock Classes="meta" Text="{Binding HeroPlaceholder}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"
+                                 TextAlignment="Center" />
+                    </StackPanel>
+                  </Panel>
+                </controls:ImageSlot>
+                <controls:ImageSlot Source="{Binding HeroPreview}" Ratio="{StaticResource CardMediaRatio}" AutomationProperties.AccessibilityView="Raw" />
+                <controls:ImageSlot Source="{Binding Hero}" Ratio="{StaticResource CardMediaRatio}" AutomationProperties.AccessibilityView="Raw" />
+                <Button Name="PreviousImageButton" Theme="{DynamicResource FlatButton}" Classes="gallery-arrow" HorizontalAlignment="Left" Command="{Binding PreviousImageCommand}"
+                        IsVisible="{Binding HasGallery}" AutomationProperties.Name="{x:Static loc:Strings.ModDetail_PreviousImage}">
+                  <Viewbox Classes="glyph on-media"><Path Data="{DynamicResource IconBack}" /></Viewbox>
+                </Button>
+                <Button Name="NextImageButton" Theme="{DynamicResource FlatButton}" Classes="gallery-arrow" HorizontalAlignment="Right" Command="{Binding NextImageCommand}"
+                        IsVisible="{Binding HasGallery}" AutomationProperties.Name="{x:Static loc:Strings.ModDetail_NextImage}">
+                  <Viewbox Classes="glyph on-media"><Path Data="{DynamicResource IconChevronRight}" /></Viewbox>
+                </Button>
+                <Border Classes="media-plate gallery-counter" IsVisible="{Binding HasGallery}" AutomationProperties.AccessibilityView="Raw">
+                  <TextBlock Classes="mono" Text="{Binding ImageCounter}" />
+                </Border>
+              </Panel>
+            </Border>
+            <ListBox Name="GalleryStrip" Theme="{DynamicResource GalleryStrip}" ItemsSource="{Binding Gallery}" SelectedItem="{Binding SelectedImage}"
+                     IsVisible="{Binding HasGallery}" AutomationProperties.Name="{Binding GalleryName}">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="detail:GalleryImage">
+                  <controls:ImageSlot Source="{Binding Thumbnail}" AutomationProperties.Name="{Binding Name}">
+                    <Viewbox Classes="glyph small" HorizontalAlignment="Center"><Path Data="{DynamicResource IconPicture}" /></Viewbox>
+                  </controls:ImageSlot>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </StackPanel>
+
+          <Border Name="ActionRegion" Classes="card section split-side" VerticalAlignment="Top">
+            <StackPanel Spacing="{DynamicResource Space4}">
+              <StackPanel Spacing="{DynamicResource Space2}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space2}">
+                <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}" VerticalAlignment="Center">
+                  <Border Name="TagChip" Classes="chip" IsVisible="{Binding HasCategory}">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                      <Panel Classes="hero-head" IsVisible="{Binding IsHeroTag}">
+                        <Viewbox Classes="glyph brand" IsVisible="{Binding !#HeroHead.HasImage}">
+                          <Path Data="{DynamicResource IconPerson}" />
+                        </Viewbox>
+                        <controls:ImageSlot Name="HeroHead" Source="{Binding HeroIcon}" />
+                      </Panel>
+                      <Viewbox Classes="glyph small brand" IsVisible="{Binding !IsHeroTag}">
+                        <Path Data="{DynamicResource IconTag}" />
+                      </Viewbox>
+                      <TextBlock Classes="meta" Text="{Binding TagText}" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Border>
+                  <Border Classes="chip" IsVisible="{Binding IsAdult}">
+                    <TextBlock Classes="meta" Text="{x:Static loc:Strings.Explore_AdultContent}" VerticalAlignment="Center" />
+                  </Border>
+                </WrapPanel>
+                <Button Name="PageLinkButton" Grid.Column="1" Theme="{DynamicResource FlatButton}" Classes="page-link" Command="{Binding OpenPageCommand}"
+                        VerticalAlignment="Top" AutomationProperties.Name="{x:Static loc:Strings.ModDetail_ViewOnGameBanana}">
+                  <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                    <Viewbox Classes="glyph"><Path Data="{DynamicResource IconExternal}" /></Viewbox>
+                    <TextBlock Text="{x:Static loc:Strings.ModDetail_ViewOnGameBanana}" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+                </Grid>
+                <TextBlock Classes="display" Text="{Binding Title}" TextWrapping="Wrap" />
+              </StackPanel>
+
+              <Grid Name="SubmitterRow" ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}" IsVisible="{Binding HasSubmitter}">
+                <Border Classes="avatar" AutomationProperties.AccessibilityView="Raw">
+                  <controls:ImageSlot Source="{Binding Submitter.Avatar, FallbackValue={x:Null}}">
+                    <TextBlock Classes="initials" Text="{Binding Submitter.Initials, FallbackValue={x:Null}}" />
+                  </controls:ImageSlot>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                  <TextBlock Classes="body author-name" Text="{Binding Submitter.Name, FallbackValue={x:Null}}" TextTrimming="CharacterEllipsis" />
+                  <Button Name="ShowCreditsButton" Theme="{DynamicResource FlatButton}" Classes="collaborators" Command="{Binding ShowCreditsCommand}"
+                          Click="OnShowCredits" IsVisible="{Binding HasCollaborators}"
+                          AutomationProperties.Name="{Binding CollaboratorsText}">
+                    <TextBlock Text="{Binding CollaboratorsText}" TextDecorations="Underline" />
+                  </Button>
+                  <TextBlock Classes="field-label" Text="{Binding Submitter.Role, FallbackValue={x:Null}}" IsVisible="{Binding !HasCollaborators}" />
+                </StackPanel>
+              </Grid>
+
+              <UniformGrid Name="StatTiles" Columns="2" ColumnSpacing="{DynamicResource Space2}" RowSpacing="{DynamicResource Space2}">
+                <Border Classes="stat-tile" IsVisible="{Binding HasLikes}">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+                    <Border Classes="glyph-plate"><Viewbox Classes="glyph"><Path Data="{DynamicResource IconHeart}" /></Viewbox></Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                      <TextBlock Classes="card-title" Text="{Binding LikesText}" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Classes="field-label" Text="{x:Static loc:Strings.ModDetail_LikesLabel}" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+                <Border Classes="stat-tile" IsVisible="{Binding HasDownloads}">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+                    <Border Classes="glyph-plate"><Viewbox Classes="glyph"><Path Data="{DynamicResource IconTrayDown}" /></Viewbox></Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                      <TextBlock Classes="card-title" Text="{Binding DownloadsText}" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Classes="field-label" Text="{x:Static loc:Strings.ModDetail_DownloadsLabel}" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+                <Border Classes="stat-tile">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+                    <Border Classes="glyph-plate"><Viewbox Classes="glyph"><Path Data="{DynamicResource IconPublished}" /></Viewbox></Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                      <TextBlock Classes="card-title" Text="{Binding PublishedText}" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Classes="field-label" Text="{x:Static loc:Strings.ModDetail_PublishedLabel}" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+                <Border Classes="stat-tile">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+                    <Border Classes="glyph-plate"><Viewbox Classes="glyph"><Path Data="{DynamicResource IconUpdated}" /></Viewbox></Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                      <TextBlock Classes="card-title" Text="{Binding UpdatedText}" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Classes="field-label" Text="{x:Static loc:Strings.ModDetail_UpdatedLabel}" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+              </UniformGrid>
+
+              <StackPanel Spacing="{DynamicResource Space2}">
+                <StackPanel Classes="main-action">
+                  <ContentControl Content="{Binding}" ContentTemplate="{StaticResource MainActionTemplate}" />
+                </StackPanel>
+
+                <Border Classes="copyable" IsVisible="{Binding ShowsAddress}">
+                  <SelectableTextBlock Classes="mono" Text="{Binding PageAddress}" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" />
+                </Border>
+                <controls:CapabilityNotice Reason="{Binding PageReason}" IsVisible="{Binding PageReason, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                           AutomationProperties.LiveSetting="Polite" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </Grid>
+
+        <Grid Name="BodyLayout" Classes="split" IsVisible="{Binding IsReady}" RowDefinitions="Auto,Auto"
+              ColumnSpacing="{DynamicResource Space6}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="{DynamicResource HeroInfoWidth}" />
+          </Grid.ColumnDefinitions>
+
+          <StackPanel Name="ContentBody" Classes="split-main" Spacing="{DynamicResource Space4}">
+            <Border Name="ContentCard" Classes="card section">
+              <StackPanel Spacing="{DynamicResource Space4}">
+                <ListBox Name="ContentTabList" Theme="{DynamicResource ChoiceList}" ItemsSource="{Binding ContentTabs}" SelectedItem="{Binding SelectedTab}"
+                         AutomationProperties.Name="{x:Static loc:Strings.ModDetail_ContentTabs}">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="detail:ContentTab">
+                      <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                        <TextBlock Text="{Binding Text}" VerticalAlignment="Center" />
+                        <TextBlock Classes="mono" Text="{Binding Count}" IsVisible="{Binding HasCount}" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+
+                <StackPanel Name="DescriptionTab" Spacing="{DynamicResource Space3}" IsVisible="{Binding ShowsDescription}">
+                  <detail:DescriptionPresenter Description="{Binding Detail.Description, FallbackValue={x:Null}}" Images="{Binding DescriptionImages}"
+                                               Spacing="{DynamicResource Space2}" MaxWidth="{DynamicResource ProseMaxWidth}" HorizontalAlignment="Left" />
+                  <TextBlock Classes="meta" Foreground="{DynamicResource TextSecondaryBrush}"
+                             Text="{x:Static loc:Strings.ModDetail_TheDescriptionWasLongerAnd}" IsVisible="{Binding IsTruncated}" />
+                </StackPanel>
+
+                <ItemsControl Name="CreditsTab" ItemsSource="{Binding People}" ItemTemplate="{StaticResource PersonTemplate}" IsVisible="{Binding ShowsCredits}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <UniformGrid Columns="3" ColumnSpacing="{DynamicResource Space2}" RowSpacing="{DynamicResource Space2}" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                </ItemsControl>
+
+                <StackPanel Name="FilesTab" Spacing="{DynamicResource Space3}" IsVisible="{Binding ShowsFiles}">
+                  <TextBlock Classes="body" Text="{x:Static loc:Strings.ModDetail_ThisModHasNoFiles}" IsVisible="{Binding !HasFiles}" />
+                  <ItemsControl ItemsSource="{Binding Files}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <StackPanel Spacing="{DynamicResource Space2}" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="detail:FileRow">
+                        <Border Classes="file-row">
+                          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space3}">
+                            <Viewbox Classes="glyph" VerticalAlignment="Top">
+                              <Path Data="{DynamicResource IconArchive}" />
+                            </Viewbox>
+                            <StackPanel Grid.Column="1" Spacing="{DynamicResource Space1}">
+                              <TextBlock Classes="mono" Text="{Binding Name}" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextBrush}" />
+                              <TextBlock Classes="meta" Text="{Binding Added}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                              <TextBlock Classes="meta" Text="{Binding ProviderChecks}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Classes="mono" Text="{Binding Size}" VerticalAlignment="Top" />
+                          </Grid>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                  <ToggleButton Name="HashesToggle" Theme="{DynamicResource Disclosure}" IsVisible="{Binding HasHashes}"
+                                Content="{x:Static loc:Strings.ModDetail_FileHashes}"
+                                AutomationProperties.Name="{x:Static loc:Strings.ModDetail_FileHashes}" />
+                  <ItemsControl ItemsSource="{Binding Hashes}" IsVisible="{Binding #HashesToggle.IsChecked}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <StackPanel Spacing="{DynamicResource Space2}" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="detail:FileRow">
+                        <StackPanel>
+                          <TextBlock Classes="mono" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                          <TextBlock Classes="mono" Text="{Binding Md5}" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        </StackPanel>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                  <TextBlock Classes="meta" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"
+                             Text="{x:Static loc:Strings.ModDetail_TheScanAndTheAntivirus}" />
+                </StackPanel>
+
+                <StackPanel Name="LicenseTab" Spacing="{DynamicResource Space3}" IsVisible="{Binding ShowsLicense}">
+                  <detail:DescriptionPresenter Description="{Binding Detail.License, FallbackValue={x:Null}}" Images="{Binding DescriptionImages}"
+                                               IsVisible="{Binding HasLicense}" MaxWidth="{DynamicResource ProseMaxWidth}" HorizontalAlignment="Left" />
+                  <TextBlock Classes="body" Text="{x:Static loc:Strings.ModDetail_TheAuthorDoesNotDeclare}" IsVisible="{Binding !HasLicense}" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+
+            <Border Name="ChangelogSection" Classes="card section" IsVisible="{Binding HasChangelog}">
+              <StackPanel Spacing="{DynamicResource Space4}">
+                <StackPanel Classes="section-head">
+                  <Border Classes="glyph-plate"><Viewbox Classes="glyph"><Path Data="{DynamicResource IconUpdated}" /></Viewbox></Border>
+                  <TextBlock Classes="panel-title" Text="{x:Static loc:Strings.ModDetail_Changelog}" />
+                </StackPanel>
+                <ItemsControl ItemsSource="{Binding Updates}" Grid.IsSharedSizeScope="True">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <StackPanel Spacing="{DynamicResource Space4}" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="detail:UpdateRow">
+                      <StackPanel Spacing="{DynamicResource Space2}" MaxWidth="{DynamicResource ProseMaxWidth}" HorizontalAlignment="Left">
+                        <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space1}">
+                          <TextBlock Classes="card-title" Text="{Binding Version}" IsVisible="{Binding HasVersion}" VerticalAlignment="Center" />
+                          <TextBlock Classes="body" Text="{Binding Title}" IsVisible="{Binding HasTitle}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                          <TextBlock Classes="field-label" Text="{Binding Date}" VerticalAlignment="Center" />
+                        </WrapPanel>
+                        <ItemsControl ItemsSource="{Binding Changes}">
+                          <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                              <StackPanel Spacing="{DynamicResource Space1}" />
+                            </ItemsPanelTemplate>
+                          </ItemsControl.ItemsPanel>
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="detail:ChangeRow">
+                              <Grid ColumnSpacing="{DynamicResource Space2}">
+                                <Grid.ColumnDefinitions>
+                                  <ColumnDefinition Width="Auto" SharedSizeGroup="ChangeKind" />
+                                  <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Classes="change-kind" IsVisible="{Binding HasKind}" Classes.added="{Binding IsAdded}"
+                                        Classes.improved="{Binding IsImproved}" Classes.fixed="{Binding IsFixed}" Classes.removed="{Binding IsRemoved}">
+                                  <TextBlock Classes="field-label" Text="{Binding Kind}" />
+                                </Border>
+                                <TextBlock Grid.Column="1" Classes="body" Text="{Binding Text}" TextWrapping="Wrap" />
+                              </Grid>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                      </StackPanel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Classes="meta" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding UpdatesShownText}"
+                           IsVisible="{Binding UpdatesShownText, Converter={x:Static ObjectConverters.IsNotNull}}" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <StackPanel Classes="split-side" Spacing="{DynamicResource Space4}" VerticalAlignment="Top">
+            <Border Name="ReleaseCard" Classes="card section">
+              <StackPanel Spacing="{DynamicResource Space3}">
+                <StackPanel Classes="section-head">
+                  <Border Classes="glyph-plate"><Viewbox Classes="glyph"><Path Data="{DynamicResource IconUpdated}" /></Viewbox></Border>
+                  <TextBlock Classes="panel-title" Text="{x:Static loc:Strings.Settings_Version}" />
+                  <TextBlock Classes="mono" Text="{Binding VersionText}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                </StackPanel>
+                <TextBlock Classes="body" Text="{Binding Status}" TextWrapping="Wrap" IsVisible="{Binding Status, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <Border Name="LatestUpdateBox" Classes="latest-update" IsVisible="{Binding HasLatestUpdate}">
+                  <StackPanel Spacing="{DynamicResource Space1}">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                      <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconUpdated}" /></Viewbox>
+                      <TextBlock Classes="field-label" Text="{Binding LatestUpdateLabel}" VerticalAlignment="Center" />
+                      <TextBlock Classes="field-label" Text="{Binding LatestUpdate.Date, FallbackValue={x:Null}}" VerticalAlignment="Center"
+                                 Foreground="{DynamicResource TextMutedBrush}" />
+                    </StackPanel>
+                    <TextBlock Classes="body" Text="{Binding LatestUpdate.Title, FallbackValue={x:Null}}" TextWrapping="Wrap"
+                               IsVisible="{Binding LatestUpdate.HasTitle, FallbackValue=False}" />
+                    <Button Name="SeeChangelog" Theme="{DynamicResource FlatButton}" Classes="see-changelog" Content="{x:Static loc:Strings.ModDetail_SeeChangelog}" Click="OnSeeChangelog" />
+                  </StackPanel>
+                </Border>
+                <ToggleButton Name="MoreFactsToggle" Theme="{DynamicResource Disclosure}"
+                              Content="{x:Static loc:Strings.ModDetail_MoreFacts}"
+                              AutomationProperties.Name="{x:Static loc:Strings.ModDetail_MoreFactsNamed}" />
+                <ItemsControl Name="MoreFactsList" ItemsSource="{Binding MoreFacts}" ItemTemplate="{StaticResource FactTemplate}" Grid.IsSharedSizeScope="True"
+                              IsVisible="{Binding #MoreFactsToggle.IsChecked}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <StackPanel Spacing="{DynamicResource Space1}" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card section" IsVisible="{Binding HasRequirements}">
+              <StackPanel Spacing="{DynamicResource Space3}">
+                <TextBlock Classes="label" Text="{x:Static loc:Strings.ModDetail_RequirementsStatedByTheAuthor}" TextWrapping="Wrap" />
+                <ItemsControl ItemsSource="{Binding Requirements}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="detail:RequirementRow">
+                      <StackPanel Spacing="{DynamicResource Space1}" Margin="{DynamicResource GroupGap}">
+                        <TextBlock Classes="body" Text="{Binding Name}" TextWrapping="Wrap" />
+                        <controls:StatusPill Classes="wrap" HorizontalAlignment="Left" Kind="{Binding Kind}" Text="{Binding StateText}" />
+                        <Button Content="{x:Static loc:Strings.ModDetail_ViewInExplore}" IsVisible="{Binding CanOpen}" HorizontalAlignment="Left"
+                                Command="{Binding $parent[UserControl].((detail:ModDetailViewModel)DataContext).OpenRequirementCommand}"
+                                CommandParameter="{Binding}"
+                                AutomationProperties.Name="{Binding AccessibleName}" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Grid>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

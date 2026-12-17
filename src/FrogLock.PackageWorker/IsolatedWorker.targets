@@ -1,0 +1,30 @@
+<Project>
+  <PropertyGroup>
+    <_IsolatedWorkerProject>$(MSBuildThisFileDirectory)FrogLock.PackageWorker.csproj</_IsolatedWorkerProject>
+    <_IsolatedWorkerPublishDir>$(MSBuildThisFileDirectory)bin\$(Configuration)\isolated\</_IsolatedWorkerPublishDir>
+    <_IsolatedWorkerProperties>Configuration=$(Configuration);RuntimeIdentifier=win-x64;SelfContained=true;PublishDir=$(_IsolatedWorkerPublishDir)</_IsolatedWorkerProperties>
+  </PropertyGroup>
+
+  <Target Name="PublishIsolatedWorker" Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+    <MSBuild Projects="$(_IsolatedWorkerProject)" Targets="Restore" Properties="$(_IsolatedWorkerProperties);_IsolatedWorkerRestore=true" />
+    <MSBuild Projects="$(_IsolatedWorkerProject)" Targets="Publish" Properties="$(_IsolatedWorkerProperties)" />
+  </Target>
+
+  <Target Name="CopyIsolatedWorkerToOutput" AfterTargets="Build" DependsOnTargets="PublishIsolatedWorker" Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+    <ItemGroup>
+      <_IsolatedWorkerFile Include="$(_IsolatedWorkerPublishDir)**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_IsolatedWorkerFile)"
+          DestinationFiles="@(_IsolatedWorkerFile->'$(OutDir)worker\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="CopyIsolatedWorkerToPublish" AfterTargets="Publish" DependsOnTargets="PublishIsolatedWorker" Condition="'$(IsolatedWorkerInPublish)' == 'true' and $([MSBuild]::IsOSPlatform('Windows'))">
+    <ItemGroup>
+      <_IsolatedWorkerPublishFile Include="$(_IsolatedWorkerPublishDir)**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_IsolatedWorkerPublishFile)"
+          DestinationFiles="@(_IsolatedWorkerPublishFile->'$(PublishDir)worker\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+</Project>

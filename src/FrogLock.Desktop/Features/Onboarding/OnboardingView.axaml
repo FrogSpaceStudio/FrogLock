@@ -1,0 +1,368 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sys="using:System"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:onboarding="using:FrogLock.Desktop.Features.Onboarding"
+             xmlns:settings="using:FrogLock.Desktop.Features.Settings"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             x:Class="FrogLock.Desktop.Features.Onboarding.OnboardingView"
+             x:DataType="onboarding:OnboardingViewModel"
+             MaxWidth="{DynamicResource OverlayMaxWidth}">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.secondary">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="TextBlock.wrap">
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.topic-title">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style Selector="Border.step-mark">
+      <Setter Property="Width" Value="{DynamicResource StepMarkWidth}" />
+      <Setter Property="Height" Value="{DynamicResource StepMarkHeight}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusPreviewLine}" />
+      <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+    </Style>
+    <Style Selector="Border.step-mark.reached">
+      <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+    </Style>
+
+    <Style Selector="Border.plate">
+      <Setter Property="Width" Value="{DynamicResource TopicPlateSize}" />
+      <Setter Property="Height" Value="{DynamicResource TopicPlateSize}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
+      <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+    <Style Selector="Border.plate Viewbox">
+      <Setter Property="Width" Value="{DynamicResource IconRow}" />
+      <Setter Property="Height" Value="{DynamicResource IconRow}" />
+    </Style>
+    <Style Selector="Border.plate Path">
+      <Setter Property="Width" Value="{StaticResource IconGrid}" />
+      <Setter Property="Height" Value="{StaticResource IconGrid}" />
+      <Setter Property="Stroke" Value="{DynamicResource TextBrush}" />
+      <Setter Property="StrokeThickness" Value="{DynamicResource IconStroke}" />
+      <Setter Property="StrokeLineCap" Value="Round" />
+      <Setter Property="StrokeJoin" Value="Round" />
+    </Style>
+
+    <Style Selector="Border.plate.centered">
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style Selector="Border.reason-plate">
+      <Setter Property="Width" Value="{DynamicResource IconPlate}" />
+      <Setter Property="Height" Value="{DynamicResource IconPlate}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
+      <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+    <Style Selector="Border.tray.reason">
+      <Setter Property="Padding" Value="{DynamicResource ReasonTrayPadding}" />
+    </Style>
+    <Style Selector="Border.reason-plate Path">
+      <Setter Property="Stroke" Value="{DynamicResource OnDangerBrush}" />
+    </Style>
+    <Style Selector="Path.glyph">
+      <Setter Property="Width" Value="{StaticResource IconGrid}" />
+      <Setter Property="Height" Value="{StaticResource IconGrid}" />
+      <Setter Property="StrokeThickness" Value="{DynamicResource IconStroke}" />
+      <Setter Property="StrokeLineCap" Value="Round" />
+      <Setter Property="StrokeJoin" Value="Round" />
+    </Style>
+
+    <Style Selector="controls|DenseList#Candidates ListBoxItem">
+      <Setter Property="Height" Value="{DynamicResource StackedRowHeight}" />
+    </Style>
+
+    <Style Selector="TextBlock.sends">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="StackPanel.detailed TextBlock.sends">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </UserControl.Styles>
+
+  <UserControl.Resources>
+    <DataTemplate x:Key="Topic" x:DataType="settings:StatusSettingItem">
+      <StackPanel Spacing="{DynamicResource Space1}">
+        <TextBlock Classes="body topic-title" Text="{Binding Title}" />
+        <controls:StatusPill Classes="wrap" Kind="{Binding PillKind}" Text="{Binding PillText}" IsVisible="{Binding HasPill}" HorizontalAlignment="Left" />
+        <Border Classes="copyable" IsVisible="{Binding Value, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <SelectableTextBlock FontFamily="{DynamicResource MonoFamily}"
+                               FontSize="{DynamicResource FontSizeMono}"
+                               Text="{Binding Value}"
+                               TextTrimming="PathSegmentEllipsis"
+                               AutomationProperties.Name="{Binding Value}" />
+        </Border>
+        <TextBlock Classes="meta secondary wrap" Text="{Binding Detail}" IsVisible="{Binding Detail, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        <Button Content="{Binding ActionText}"
+                Command="{Binding Action}"
+                HorizontalAlignment="Left"
+                Margin="{DynamicResource FootGap}"
+                IsVisible="{Binding Action, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Flow" x:DataType="settings:ConsentSettingItem">
+      <Grid ColumnSpacing="{DynamicResource Space3}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" SharedSizeGroup="FlowState" />
+          <ColumnDefinition Width="Auto" SharedSizeGroup="FlowAction" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Spacing="{DynamicResource Space1}" VerticalAlignment="Center">
+          <TextBlock Classes="body topic-title" Text="{Binding Title}" />
+          <TextBlock Classes="mono secondary wrap" Text="{Binding Disclosure.Host}" />
+          <TextBlock Classes="meta secondary wrap sends" Text="{Binding Disclosure.Sends}" />
+          <TextBlock Classes="meta wrap" Text="{Binding Note}" IsVisible="{Binding Note, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        </StackPanel>
+        <controls:StatusPill Grid.Column="1" Kind="{Binding DecisionKind}" Text="{Binding DecisionText}" VerticalAlignment="Center" />
+        <Panel Grid.Column="2" VerticalAlignment="Center">
+          <Button Content="{x:Static loc:Strings.Settings_Allow}"
+                  Command="{Binding AllowCommand}"
+                  IsVisible="{Binding CanAllow}"
+                  HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Center"
+                  AutomationProperties.Name="{Binding Title, Converter={x:Static loc:Formatted.Text}, ConverterParameter={x:Static loc:Strings.Settings_AllowNamed}}" />
+          <Button Content="{x:Static loc:Strings.Settings_RevokePermission}"
+                  Command="{Binding RevokeCommand}"
+                  IsVisible="{Binding CanRevoke}"
+                  HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Center"
+                  AutomationProperties.Name="{Binding Title, Converter={x:Static loc:Formatted.Text}, ConverterParameter={x:Static loc:Strings.Settings_RevokePermissionNamed}}" />
+        </Panel>
+      </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Reason" x:DataType="onboarding:ApplyReason">
+      <Border Classes="tray reason">
+        <Grid ColumnSpacing="{DynamicResource Space3}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="{DynamicResource TopicPlateColumn}" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Border Classes="reason-plate" HorizontalAlignment="Center" IsVisible="{Binding IsBlocked}">
+            <Viewbox Width="{DynamicResource IconRow}" Height="{DynamicResource IconRow}">
+              <Path Classes="glyph" Data="{DynamicResource IconCross}" />
+            </Viewbox>
+          </Border>
+          <Viewbox Width="{DynamicResource IconRow}" Height="{DynamicResource IconRow}" HorizontalAlignment="Center" VerticalAlignment="Top"
+                   Margin="{DynamicResource ReasonInfoInset}" IsVisible="{Binding IsNotice}">
+            <Path Classes="glyph" Data="{DynamicResource IconInfo}" Stroke="{DynamicResource TextSecondaryBrush}" />
+          </Viewbox>
+          <StackPanel Grid.Column="1" Spacing="{DynamicResource Space1}">
+            <TextBlock Classes="body topic-title" Text="{x:Static loc:Strings.Onboarding_WhyItCannotBeApplied}" IsVisible="{Binding IsBlocked}" />
+            <TextBlock Classes="body wrap" Classes.secondary="{Binding IsBlocked}" Text="{Binding Text}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <Grid RowDefinitions="Auto,*,Auto" RowSpacing="{DynamicResource Space4}">
+    <Border Height="0" Width="{DynamicResource OverlayMaxWidth}" VerticalAlignment="Top" />
+    <StackPanel Spacing="{DynamicResource Space2}">
+      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}" IsVisible="{Binding ShowsStepNumber}">
+        <ItemsControl ItemsSource="{Binding StepMarks}" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="sys:Boolean">
+              <Border Classes="step-mark" Classes.reached="{Binding}" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock Grid.Column="1" Classes="meta secondary" Text="{Binding StepText}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+      </Grid>
+      <ContentControl Name="StepHeading" Focusable="True" IsTabStop="False" AutomationProperties.AccessibilityView="Content" AutomationProperties.Name="{Binding StepAccessibleName}">
+        <TextBlock Classes="panel-title" Text="{Binding StepTitle}" TextWrapping="Wrap" />
+      </ContentControl>
+      <TextBlock Classes="body secondary wrap" Text="{Binding StepLede}" />
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="1" Classes="dialog-body" HorizontalScrollBarVisibility="Disabled">
+      <Panel>
+        <StackPanel Spacing="{DynamicResource Space4}" IsVisible="{Binding IsGameStep}">
+          <StackPanel Spacing="{DynamicResource Space1}" IsVisible="{Binding CurrentPath, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <TextBlock Classes="field-label" Text="{x:Static loc:Strings.Onboarding_InstallationChosenNow}" />
+            <Border Classes="copyable">
+              <SelectableTextBlock FontFamily="{DynamicResource MonoFamily}" FontSize="{DynamicResource FontSizeMono}"
+                                   Text="{Binding CurrentPath}" TextTrimming="PathSegmentEllipsis" />
+            </Border>
+          </StackPanel>
+          <TextBlock Classes="body" Text="{x:Static loc:Strings.Onboarding_LookingForSteamInstallations}" IsVisible="{Binding IsDetecting}" />
+          <TextBlock Classes="body" Text="{x:Static onboarding:OnboardingViewModel.NothingFound}" IsVisible="{Binding IsNothingFound}" />
+
+          <StackPanel Spacing="{DynamicResource Space2}">
+          <controls:DenseList Name="Candidates"
+                              ItemsSource="{Binding Candidates}"
+                              SelectedItem="{Binding SelectedCandidate}"
+                              IsVisible="{Binding !IsNothingFound}"
+                              MaxHeight="{DynamicResource InstallationListMaxHeight}"
+                              AutomationProperties.Name="{x:Static loc:Strings.Onboarding_DetectedInstallations}">
+            <controls:DenseList.Styles>
+              <Style Selector="ListBoxItem" x:DataType="onboarding:InstallationCandidate">
+                <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+              </Style>
+            </controls:DenseList.Styles>
+            <controls:DenseList.ItemTemplate>
+              <DataTemplate x:DataType="onboarding:InstallationCandidate">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space3}" VerticalAlignment="Center">
+                  <Border Classes="plate" VerticalAlignment="Center">
+                    <Viewbox>
+                      <Path Data="{DynamicResource IconDrive}" />
+                    </Viewbox>
+                  </Border>
+                  <StackPanel Grid.Column="1" Spacing="{DynamicResource Space1}" VerticalAlignment="Center">
+                    <TextBlock Classes="mono" Text="{Binding Root}" TextTrimming="PathSegmentEllipsis" />
+                    <TextBlock Classes="meta secondary" Text="{Binding Details}" TextTrimming="CharacterEllipsis" />
+                  </StackPanel>
+                  <controls:StatusPill Grid.Column="2" Kind="{Binding ApplyStatus}" Text="{Binding ApplyText}" VerticalAlignment="Center" />
+                </Grid>
+              </DataTemplate>
+            </controls:DenseList.ItemTemplate>
+          </controls:DenseList>
+
+          <ContentControl Content="{Binding SelectedReason}" ContentTemplate="{StaticResource Reason}"
+                          IsVisible="{Binding SelectedReason, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+          <Border Classes="tray" IsVisible="{Binding AsksForWrites}">
+            <StackPanel Spacing="{DynamicResource Space2}">
+              <TextBlock Classes="body topic-title" Text="{x:Static loc:Strings.Onboarding_WritePermissionTitle}" />
+              <TextBlock Classes="body wrap" Text="{x:Static loc:Strings.Onboarding_WritePermissionWhat}" />
+              <TextBlock Classes="body wrap" Text="{x:Static loc:Strings.Onboarding_WritePermissionFolders}" />
+              <TextBlock Classes="body wrap" Text="{x:Static loc:Strings.Onboarding_WritePermissionGameInfo}" />
+              <TextBlock Classes="meta secondary wrap" Text="{x:Static loc:Strings.Onboarding_WritePermissionRespects}" />
+              <Button Content="{x:Static loc:Strings.Onboarding_UseForBrowsingOnly}" Command="{Binding UseSelectedCommand}" HorizontalAlignment="Left"
+                      Margin="{DynamicResource FootGap}" />
+            </StackPanel>
+          </Border>
+          </StackPanel>
+
+          <controls:Banner Tone="Danger" Text="{Binding Rejection}" IsVisible="{Binding Rejection, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <controls:CapabilityNotice Reason="{Binding IsolationNotice}" IsVisible="{Binding IsolationNotice, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        </StackPanel>
+
+        <StackPanel Spacing="{DynamicResource Space4}" IsVisible="{Binding IsCurrentStateStep}">
+          <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource TopicGridGap}" RowSpacing="{DynamicResource TopicGridGap}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+              <Border Classes="plate"><Viewbox><Path Data="{DynamicResource IconDrive}" /></Viewbox></Border>
+              <ContentControl Grid.Column="1" Content="{Binding InstallationItem}" ContentTemplate="{StaticResource Topic}" />
+            </Grid>
+            <Grid Grid.Column="1" ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+              <Border Classes="plate"><Viewbox><Path Data="{DynamicResource IconFile}" /></Viewbox></Border>
+              <ContentControl Grid.Column="1" Content="{Binding GameInfoItem}" ContentTemplate="{StaticResource Topic}" />
+            </Grid>
+            <Grid Grid.Row="1" ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+              <Border Classes="plate"><Viewbox><Path Data="{DynamicResource IconFolder}" /></Viewbox></Border>
+              <ContentControl Grid.Column="1" Content="{Binding ManagedFoldersItem}" ContentTemplate="{StaticResource Topic}" />
+            </Grid>
+            <Grid Grid.Row="1" Grid.Column="1" ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+              <Border Classes="plate"><Viewbox><Path Data="{DynamicResource IconContainer}" /></Viewbox></Border>
+              <ContentControl Grid.Column="1" Content="{Binding IsolationItem}" ContentTemplate="{StaticResource Topic}" />
+            </Grid>
+          </Grid>
+          <ContentControl Content="{Binding InstallationReason}" ContentTemplate="{StaticResource Reason}"
+                          IsVisible="{Binding InstallationReason, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        </StackPanel>
+
+        <StackPanel Spacing="{DynamicResource Space4}" IsVisible="{Binding IsNetworkStep}" Classes.detailed="{Binding ShowsWhatIsSent}">
+          <Border Classes="tray" IsVisible="{Binding IsSampleProvider}">
+            <controls:CapabilityNotice Reason="{Binding ProviderNotice}" />
+          </Border>
+          <StackPanel Grid.IsSharedSizeScope="True">
+            <Border Classes="rule" Padding="{DynamicResource RowBlockPadding}">
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+                <Border Classes="plate centered"><Viewbox><Path Data="{DynamicResource IconExplore}" /></Viewbox></Border>
+                <ContentControl Grid.Column="1" Content="{Binding Consents[0]}" ContentTemplate="{StaticResource Flow}" />
+              </Grid>
+            </Border>
+            <Border Classes="rule" Padding="{DynamicResource RowBlockPadding}">
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+                <Border Classes="plate centered"><Viewbox><Path Data="{DynamicResource IconDownload}" /></Viewbox></Border>
+                <ContentControl Grid.Column="1" Content="{Binding Consents[1]}" ContentTemplate="{StaticResource Flow}" />
+              </Grid>
+            </Border>
+            <Border Classes="rule" Padding="{DynamicResource RowBlockPadding}">
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+                <Border Classes="plate centered"><Viewbox><Path Data="{DynamicResource IconImage}" /></Viewbox></Border>
+                <ContentControl Grid.Column="1" Content="{Binding Consents[2]}" ContentTemplate="{StaticResource Flow}" />
+              </Grid>
+            </Border>
+          </StackPanel>
+
+          <StackPanel Spacing="{DynamicResource Space2}">
+            <ToggleButton Theme="{DynamicResource Disclosure}"
+                          IsChecked="{Binding ShowsWhatIsSent}"
+                          Content="{x:Static loc:Strings.Onboarding_WhatIsSent}"
+                          Margin="{DynamicResource DisclosureOutdent}"
+                          HorizontalAlignment="Left" />
+            <StackPanel Spacing="{DynamicResource Space1}" IsVisible="{Binding ShowsWhatIsSent}">
+              <TextBlock Classes="meta secondary wrap" Text="{x:Static onboarding:OnboardingViewModel.WhatTheSiteSees}" />
+              <TextBlock Classes="meta secondary wrap" Text="{Binding ProviderNotice}" IsVisible="{Binding !IsSampleProvider}" />
+            </StackPanel>
+          </StackPanel>
+
+          <Border Classes="rule" Padding="{DynamicResource RowBlockPadding}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+              <Border Classes="plate centered"><Viewbox><Path Data="{DynamicResource IconCloudOff}" /></Viewbox></Border>
+              <StackPanel Grid.Column="1" Spacing="{DynamicResource Space1}" VerticalAlignment="Center">
+                <TextBlock Classes="body topic-title" Text="{x:Static onboarding:OnboardingViewModel.TelemetryTitle}" />
+                <TextBlock Classes="meta secondary wrap" Text="{x:Static onboarding:OnboardingViewModel.TelemetryText}" />
+              </StackPanel>
+            </Grid>
+          </Border>
+        </StackPanel>
+
+        <ItemsControl ItemsSource="{Binding Preferences}" IsVisible="{Binding IsPreferencesStep}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="settings:ChoiceSettingItem">
+              <settings:SettingItemView Classes="compact" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <ItemsControl ItemsSource="{Binding Summary}" IsVisible="{Binding IsSummaryStep}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="onboarding:SummaryLine">
+              <Border Classes="rule" Padding="{DynamicResource RowBlockPadding}">
+                <StackPanel Spacing="{DynamicResource Space1}">
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space4}">
+                    <TextBlock Classes="body secondary wrap" Text="{Binding Label}" VerticalAlignment="Center" />
+                    <controls:StatusPill Grid.Column="1" Kind="{Binding Kind}" Text="{Binding State}" IsVisible="{Binding HasState}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Classes="body" FontWeight="Medium" Text="{Binding Detail}" IsVisible="{Binding IsPreference}" VerticalAlignment="Center" />
+                  </Grid>
+                  <TextBlock Classes="mono" Text="{Binding Path}" TextTrimming="PathSegmentEllipsis" AutomationProperties.Name="{Binding Path}"
+                             IsVisible="{Binding Path, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  <TextBlock Classes="meta secondary wrap" Text="{Binding Detail}" IsVisible="{Binding HasNote}" />
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </Panel>
+    </ScrollViewer>
+
+    <Border Grid.Row="2" Classes="rule" Padding="{DynamicResource OverlayFootPadding}">
+      <DockPanel HorizontalSpacing="{DynamicResource Space2}">
+        <Button DockPanel.Dock="Left" VerticalAlignment="Top" Content="{x:Static loc:Strings.Onboarding_SkipForNow}" Command="{Binding SkipCommand}" />
+        <WrapPanel HorizontalAlignment="Right" ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+          <Button Content="{x:Static loc:Strings.Onboarding_Back}" Command="{Binding BackCommand}" IsVisible="{Binding CanGoBack}" />
+          <Button Content="{x:Static loc:Strings.Onboarding_ChooseAnotherFolder}" Command="{Binding ChooseFolderCommand}" IsVisible="{Binding IsGameStep}" />
+          <Button Classes="accent" Content="{x:Static loc:Strings.Onboarding_UseThisInstallation}" Command="{Binding UseSelectedCommand}" IsVisible="{Binding ShowsUseSelected}" />
+          <Button Classes="accent" Content="{x:Static loc:Strings.Onboarding_UseAndAllowWrites}" Command="{Binding UseAndAllowWritesCommand}" IsVisible="{Binding ShowsUseAndAllowWrites}" />
+          <Button Classes="accent" Content="{x:Static loc:Strings.Onboarding_Continue}" Command="{Binding ContinueCommand}" IsVisible="{Binding IsMiddleStep}" />
+          <Button Classes="accent" Content="{x:Static loc:Strings.Onboarding_Start}" Command="{Binding FinishCommand}" IsVisible="{Binding IsSummaryStep}" />
+        </WrapPanel>
+      </DockPanel>
+    </Border>
+  </Grid>
+</UserControl>

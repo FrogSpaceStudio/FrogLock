@@ -1,0 +1,47 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:launch="using:FrogLock.Desktop.Features.Launch"
+             x:Class="FrogLock.Desktop.Features.Launch.LaunchConfirmView"
+             x:DataType="launch:LaunchConfirmViewModel"
+             MaxWidth="{DynamicResource OverlayMaxWidth}">
+  <Grid RowDefinitions="Auto,*,Auto" RowSpacing="{DynamicResource Space4}">
+    <ContentControl Theme="{DynamicResource FocusableText}" HorizontalAlignment="Left" Margin="{DynamicResource Pad1}"
+                    AutomationProperties.Name="{Binding Title}">
+      <TextBlock Classes="panel-title" Text="{Binding Title}" />
+    </ContentControl>
+
+    <ScrollViewer Grid.Row="1" Classes="dialog-body" HorizontalScrollBarVisibility="Disabled">
+      <ItemsControl ItemsSource="{Binding Facts}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Spacing="{DynamicResource Space3}" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="launch:LaunchFact">
+            <StackPanel Spacing="{DynamicResource Space1}">
+              <TextBlock Classes="field-label" Text="{Binding Label}" />
+              <TextBlock Classes="body" Text="{Binding Text}" AutomationProperties.AccessibilityView="Content" />
+              <ItemsControl ItemsSource="{Binding Paths}" IsVisible="{Binding HasPaths}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="x:String">
+                    <TextBlock Classes="mono" Text="{Binding}" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+
+    <Grid Grid.Row="2" ColumnDefinitions="Auto,Auto,Auto" ColumnSpacing="{DynamicResource Space2}" HorizontalAlignment="Right">
+      <Button Theme="{DynamicResource FlatButton}" Content="{x:Static loc:Strings.Common_ReviewThePlan}" Command="{Binding OpenPlanCommand}"
+              IsVisible="{Binding OffersPlan}" />
+      <Button Grid.Column="1" Content="{Binding CancelText}" Command="{Binding CancelCommand}" />
+      <Button Name="ConfirmButton" Grid.Column="2" Classes="accent" Content="{Binding ConfirmText}" Command="{Binding ConfirmCommand}"
+              IsVisible="{Binding CanConfirm}" />
+    </Grid>
+  </Grid>
+</UserControl>
