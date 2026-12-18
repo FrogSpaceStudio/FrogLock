@@ -78,6 +78,7 @@
           <controls:StatusPill Kind="Pending" Text="{x:Static loc:Strings.Settings_RequiresRestart}" HorizontalAlignment="Left" />
           <TextBlock Classes="body" Text="{Binding Pending}" />
         </StackPanel>
+        <controls:CapabilityNotice Reason="{Binding Notice}" IsVisible="{Binding Notice, Converter={x:Static ObjectConverters.IsNotNull}}" />
         <controls:CapabilityNotice Reason="{Binding Failure}" IsVisible="{Binding Failure, Converter={x:Static ObjectConverters.IsNotNull}}" />
       </StackPanel>
     </DataTemplate>
@@ -102,6 +103,40 @@
                 Command="{Binding Action}"
                 HorizontalAlignment="Left"
                 IsVisible="{Binding Action, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate DataType="settings:AppUpdateSettingItem">
+      <StackPanel Spacing="{DynamicResource Space2}">
+        <StackPanel Spacing="{DynamicResource Space1}">
+          <TextBlock Classes="body setting-title" Text="{Binding Title}" />
+          <TextBlock Classes="body consequence" Text="{Binding Consequence}" />
+        </StackPanel>
+        <controls:StatusPill Classes="wrap" Kind="{Binding PillKind}" Text="{Binding PillText}" HorizontalAlignment="Left" />
+        <TextBlock Classes="body" Text="{Binding Detail}" />
+        <Border Classes="tray" IsVisible="{Binding HasNotes}">
+          <StackPanel Spacing="{DynamicResource Space1}">
+            <TextBlock Classes="meta" Text="{x:Static loc:Strings.AppUpdate_WhatsNew}" />
+            <SelectableTextBlock Classes="body" Text="{Binding Notes}" TextWrapping="Wrap"
+                                 AutomationProperties.Name="{x:Static loc:Strings.AppUpdate_WhatsNew}" />
+          </StackPanel>
+        </Border>
+        <StackPanel Spacing="{DynamicResource Space1}" IsVisible="{Binding IsDownloading}">
+          <ProgressBar Theme="{StaticResource LineProgress}" Value="{Binding ProgressValue}" Maximum="100"
+                       AutomationProperties.Name="{Binding PillText}" />
+          <TextBlock Classes="meta" controls:Figures.Text="{Binding ProgressText}" />
+        </StackPanel>
+        <controls:CapabilityNotice Reason="{Binding Notice}" IsVisible="{Binding HasNotice}" />
+        <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+          <Button Classes="accent"
+                  Content="{x:Static loc:Strings.AppUpdate_Update}"
+                  Command="{Binding UpdateCommand}"
+                  IsVisible="{Binding ShowsUpdate}"
+                  IsEnabled="{Binding CanUpdate}" />
+          <Button Content="{x:Static loc:Strings.Common_Cancel}" Command="{Binding CancelCommand}" IsVisible="{Binding IsDownloading}" />
+          <Button Content="{x:Static loc:Strings.AppUpdate_CheckNow}" Command="{Binding CheckCommand}" IsVisible="{Binding CanCheck}" />
+        </WrapPanel>
+        <TextBlock Classes="meta" Text="{x:Static loc:Strings.AppUpdate_UpdateHint}" IsVisible="{Binding ShowsUpdate}" TextWrapping="Wrap" />
       </StackPanel>
     </DataTemplate>
 

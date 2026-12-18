@@ -1,4 +1,6 @@
 using System.Runtime.Versioning;
+using System.Reflection;
+using FrogLock.Core.AppUpdate;
 using FrogLock.Core.Catalog;
 using FrogLock.Core.Common;
 using FrogLock.Core.Deployment;
@@ -36,6 +38,7 @@ using FrogLock.Desktop.Features.Tools;
 using FrogLock.Desktop.Localization;
 using FrogLock.Desktop.Navigation;
 using FrogLock.Desktop.Shell;
+using FrogLock.Infrastructure.AppUpdate;
 using FrogLock.Infrastructure.Catalog;
 using FrogLock.Infrastructure.Catalog.GameBanana;
 using FrogLock.Infrastructure.Deployment;
@@ -141,6 +144,9 @@ internal static partial class Registration
         services.AddSingleton<SyncCatalog>();
         services.AddSingleton<GetModDetail>();
         services.AddSingleton<GetCardFacts>();
+        services.AddSingleton<ReadCollectionItems>();
+        services.AddSingleton<GetCategories>();
+        services.AddSingleton<GetCollectionCover>();
         services.AddSingleton<GetModUpdates>();
         return services;
     }
@@ -285,8 +291,22 @@ internal static partial class Registration
         services.AddSingleton<ImportDownload>();
         services.AddSingleton(provider => new QueuedWork(OperationKind.Download, async (operation, progress, cancellationToken) =>
         {
-            var entry = await provider.GetRequiredService<ImportDownload>().ExecuteAsync(DownloadJob.ParseInput(operation.Input), progress, cancellationToken)
-                .ConfigureAwait(false);
+            var job = DownloadJob.ParseInput(operation.Input);
+            LibraryEntry entry;
+            try
+            {
+                entry = await provider.GetRequiredService<ImportDownload>().ExecuteAsync(job, progress, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                if (provider.GetRequiredService<IDownloadStore>().Find(job) is { } failed)
+                {
+                    await provider.GetRequiredService<CollectionInstalls>().FailedAsync(failed.Source.Item).ConfigureAwait(false);
+                }
+
+                throw;
+            }
+
             await provider.GetRequiredService<ActivateDownloaded>().ExecuteAsync(entry.Id, cancellationToken).ConfigureAwait(false);
         }));
         services.AddSingleton(provider => new CheckApproval(
@@ -347,6 +367,7 @@ internal static partial class Registration
         services.AddSingleton(provider => new CreateInitialProfile(
             provider.GetRequiredService<IProfileStore>(), provider.GetRequiredService<IWriteBatch>(), provider.GetRequiredService<TimeProvider>(), Strings.Profile_InitialName));
         services.AddSingleton<CreateProfile>();
+        services.AddSingleton<StartCollectionProfile>();
         services.AddSingleton<DuplicateProfile>();
         services.AddSingleton<RenameProfile>();
         services.AddSingleton<ChooseProfile>();
@@ -400,7 +421,10 @@ internal static partial class Registration
         services.AddSingleton<ApplyReviewedPlan>();
         services.AddSingleton<ApplyChosen>();
         services.AddSingleton<ApplyWaiting>();
-        services.AddSingleton(provider => new LibraryImages(provider.GetRequiredService<ILocalCatalog>(), provider.GetService<RequestThumbnail>()));
+        services.AddSingleton(provider => new LibraryImages(provider.GetRequiredService<ILocalCatalog>(), provider.GetService<RequestThumbnail>(),
+            provider.GetService<GetCardFacts>()));
+        services.AddSingleton<LibraryUpdates>();
+        services.AddSingleton<CollectionInstalls>();
         services.AddSingleton<ActivateDownloaded>();
         services.AddSingleton<RecoveryState>();
         services.AddSingleton(provider => new QueuedWork(OperationKind.Deployment,
@@ -432,6 +456,29 @@ internal static partial class Registration
             ActivatorUtilities.CreateInstance<ActivityViewModel>(provider, ActivityScope.Game)));
         return services;
     }
+
+    public static IServiceCollection AddAppUpdate(this IServiceCollection services)
+    {
+        services.AddSingleton(provider => new GitHubReleases(new BoundedHttpClient(new HostAllowlist(GitHubReleases.Hosts),
+            RequestBudget.Conservative(provider.GetRequiredService<TimeProvider>()), UserAgent.Of(typeof(Registration).Assembly), HttpLimits.Default,
+            RetryPolicy.Default, provider.GetRequiredService<TimeProvider>(), provider.GetRequiredService<ILogger<BoundedHttpClient>>()),
+            GitHubReleases.DefaultFolder));
+        services.AddSingleton(provider => new CheckForAppUpdate(provider.GetRequiredService<GitHubReleases>(), TrustAnchors.Release,
+            InstalledVersion(), provider.GetRequiredService<CurrentSettings>(), provider.GetRequiredService<UpdateSetting>(),
+            provider.GetRequiredService<TimeProvider>()));
+        services.AddSingleton(provider => new InstallAppUpdate(provider.GetRequiredService<GitHubReleases>(), new QuietSetup(), provider.GetRequiredService<CurrentSettings>()));
+        services.AddSingleton(provider => new AppUpdateState(provider.GetRequiredService<CheckForAppUpdate>(),
+            provider.GetRequiredService<InstallAppUpdate>(), InstalledVersion(),
+            () => provider.GetRequiredService<GameContextViewModel>().UpdateGate,
+            () => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+                (Avalonia.Application.Current?.ApplicationLifetime as Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime)?.Shutdown()),
+            provider.GetRequiredService<ILogger<AppUpdateState>>()));
+        return services;
+    }
+
+    private static AppVersion InstalledVersion() =>
+        AppVersion.Parse(typeof(Registration).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion)
+        ?? AppVersion.Parse("0.0.0")!;
 
     public static IServiceCollection AddShell(this IServiceCollection services, string? startupFailure)
     {
@@ -475,6 +522,7 @@ internal static partial class Registration
             LibraryRoute => provider.GetRequiredService<LibraryViewModel>(),
             OrderRoute => provider.GetRequiredService<Features.Order.OrderViewModel>(),
             ExploreRoute => provider.GetRequiredService<ExploreViewModel>(),
+            CollectionRoute opened => ActivatorUtilities.CreateInstance<CollectionViewModel>(provider, opened.Item),
             ModDetailRoute detail => new ModDetailViewModel(detail.Item, provider.GetRequiredService<GetModDetail>(),
                 provider.GetRequiredService<CatalogAccess>(), provider.GetRequiredService<INavigator>(),
                 provider.GetRequiredService<InstallFromProvider>(), provider.GetRequiredService<CurrentSettings>(),
@@ -494,7 +542,8 @@ internal static partial class Registration
             provider.GetRequiredService<Overlays>(),
             provider.GetService<IsolationState>(),
             startupFailure,
-            provider.GetService<CurrentSettings>()));
+            provider.GetService<CurrentSettings>(),
+            provider.GetService<AppUpdateState>()));
         return services;
     }
 }

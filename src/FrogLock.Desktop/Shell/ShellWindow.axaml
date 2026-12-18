@@ -32,9 +32,6 @@
     <Style Selector="Window">
       <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="{DynamicResource WindowButtonStrip}" />
     </Style>
-    <Style Selector="Window[(shell|WindowLayout.Mode)=Medium]">
-      <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="{DynamicResource WindowButtonStripMedium}" />
-    </Style>
     <Style Selector="Window[(shell|WindowLayout.Mode)=Narrow]">
       <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="{DynamicResource WindowButtonStripNarrow}" />
     </Style>
@@ -47,17 +44,11 @@
     <Style Selector="ContentControl#Screen">
       <Setter Property="Margin" Value="{DynamicResource ScreenMargin}" />
     </Style>
-    <Style Selector="ContentControl#Screen[(shell|WindowLayout.Mode)=Medium]">
-      <Setter Property="Margin" Value="{DynamicResource ScreenMarginNarrow}" />
-    </Style>
     <Style Selector="ContentControl#Screen[(shell|WindowLayout.Mode)=Narrow]">
       <Setter Property="Margin" Value="{DynamicResource ScreenMarginNarrow}" />
     </Style>
     <Style Selector="controls|Banner#GlobalBand">
       <Setter Property="Margin" Value="{DynamicResource GlobalBandMargin}" />
-    </Style>
-    <Style Selector="controls|Banner#GlobalBand[(shell|WindowLayout.Mode)=Medium]">
-      <Setter Property="Margin" Value="{DynamicResource GlobalBandMarginMedium}" />
     </Style>
     <Style Selector="controls|Banner#GlobalBand[(shell|WindowLayout.Mode)=Narrow]">
       <Setter Property="Margin" Value="{DynamicResource GlobalBandMarginNarrow}" />
@@ -74,12 +65,6 @@
 
     <Style Selector="Border#SidebarSlot, shell|Sidebar#SidebarRegion">
       <Setter Property="Width" Value="{DynamicResource SidebarWidth}" />
-    </Style>
-    <Style Selector="Border#SidebarSlot[(shell|WindowLayout.IsRoomy)=True], shell|Sidebar#SidebarRegion[(shell|WindowLayout.IsRoomy)=True]">
-      <Setter Property="Width" Value="{DynamicResource SidebarRoomyWidth}" />
-    </Style>
-    <Style Selector="Border#SidebarSlot[(shell|WindowLayout.Mode)=Medium], shell|Sidebar#SidebarRegion[(shell|WindowLayout.Mode)=Medium]">
-      <Setter Property="Width" Value="{DynamicResource SidebarMediumWidth}" />
     </Style>
     <Style Selector="Border#SidebarSlot[(shell|WindowLayout.Mode)=Narrow]">
       <Setter Property="IsVisible" Value="False" />
@@ -116,9 +101,10 @@
                 BorderBrush="{DynamicResource BorderBrush}"
                 BorderThickness="{DynamicResource HairlineBottom}"
                 Padding="{DynamicResource NarrowStripPadding}"
-                controls:StatusPill.IsOnStrongTone="True">
+                controls:StatusPill.IsOnStrongTone="True"
+                WindowDecorationProperties.ElementRole="TitleBar">
           <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="{DynamicResource Space3}" DataContext="{Binding Context}" x:DataType="shell:GameContextViewModel">
-            <Button Name="MenuButton" AutomationProperties.Name="{x:Static loc:Strings.Shell_DestinationsMenu}">
+            <Button Name="MenuButton" AutomationProperties.Name="{x:Static loc:Strings.Shell_DestinationsMenu}" WindowDecorationProperties.ElementRole="User">
               <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
                 <Path Data="{DynamicResource IconMenu}"
                       Width="{DynamicResource IconRow}"
@@ -133,6 +119,7 @@
             <TextBlock Grid.Column="1" Classes="label" Text="{Binding ProfileText}" TextTrimming="CharacterEllipsis" HorizontalAlignment="Right" VerticalAlignment="Center" />
             <controls:StatusPill Grid.Column="2" Kind="{Binding StatusKind}" Text="{Binding StatusText}" VerticalAlignment="Center" />
             <Button Name="StripApply"
+                    WindowDecorationProperties.ElementRole="User"
                     Grid.Column="3"
                     Classes="emphasis"
                     Content="{Binding ApplyStatusAction}"

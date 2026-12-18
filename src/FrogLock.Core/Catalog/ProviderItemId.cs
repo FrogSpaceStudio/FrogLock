@@ -11,6 +11,10 @@ public enum CatalogSection
 {
     Mod,
     Sound,
+
+    Wip,
+
+    Collection,
 }
 
 public sealed record ProviderItemId

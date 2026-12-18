@@ -20,7 +20,7 @@
       <SolidColorBrush x:Key="OnAccentBrush" Color="#111111" />
       <SolidColorBrush x:Key="AccentSoftBrush" Color="#18251A" />
       <SolidColorBrush x:Key="SelectionBrush" Color="#2E2E2E" />
-      <SolidColorBrush x:Key="FocusBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="FocusBrush" Color="#B9E9C0" />
       <SolidColorBrush x:Key="OkBrush" Color="#B4B4B4" />
       <SolidColorBrush x:Key="WarnBrush" Color="#F5A524" />
       <SolidColorBrush x:Key="DangerBrush" Color="#F87171" />
@@ -73,7 +73,7 @@
       <SolidColorBrush x:Key="OnAccentBrush" Color="#FFFFFF" />
       <SolidColorBrush x:Key="AccentSoftBrush" Color="#E9F7EB" />
       <SolidColorBrush x:Key="SelectionBrush" Color="#E3E3E3" />
-      <SolidColorBrush x:Key="FocusBrush" Color="#000000" />
+      <SolidColorBrush x:Key="FocusBrush" Color="#24602D" />
       <SolidColorBrush x:Key="OkBrush" Color="#454545" />
       <SolidColorBrush x:Key="WarnBrush" Color="#B45309" />
       <SolidColorBrush x:Key="DangerBrush" Color="#C62828" />
@@ -114,6 +114,8 @@
       <SolidColorBrush x:Key="DialogEdgeBrush" Color="#AFAFAF" />
       <SolidColorBrush x:Key="TextSecondaryBrush" Color="#C8C8C8" />
       <SolidColorBrush x:Key="TextMutedBrush" Color="#B4B4B4" />
+      <SolidColorBrush x:Key="FocusBrush" Color="#FFFFFF" />
+      <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="FocusBrush" />
       <Thickness x:Key="FocusRingThickness">4</Thickness>
       <Thickness x:Key="FocusRingOutset">-6</Thickness>
     </ResourceDictionary>
@@ -130,6 +132,8 @@
       <SolidColorBrush x:Key="TextBlueBrush" Color="#134289" />
       <SolidColorBrush x:Key="TextPurpleBrush" Color="#4E2A8A" />
       <SolidColorBrush x:Key="TextPinkBrush" Color="#841F50" />
+      <SolidColorBrush x:Key="FocusBrush" Color="#000000" />
+      <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="FocusBrush" />
       <Thickness x:Key="FocusRingThickness">4</Thickness>
       <Thickness x:Key="FocusRingOutset">-6</Thickness>
     </ResourceDictionary>
@@ -187,9 +191,7 @@
   <x:Double x:Key="ControlHeight">32</x:Double>
   <x:Double x:Key="ButtonMinWidth">88</x:Double>
   <x:Double x:Key="RowHeight">32</x:Double>
-  <x:Double x:Key="SidebarRoomyWidth">264</x:Double>
-  <x:Double x:Key="SidebarWidth">232</x:Double>
-  <x:Double x:Key="SidebarMediumWidth">200</x:Double>
+  <x:Double x:Key="SidebarWidth">264</x:Double>
   <Thickness x:Key="SidebarNavPadding">8,0,0,4</Thickness>
   <Thickness x:Key="NavItemTrailing">0,0,8,0</Thickness>
   <Thickness x:Key="NavTabEdge">1,1,0,1</Thickness>
@@ -201,10 +203,10 @@
   <x:Double x:Key="NavTabFlareStroke">1</x:Double>
   <Thickness x:Key="BrandInset">16,0</Thickness>
   <x:Double x:Key="BrandZoneHeight">80</x:Double>
-  <x:Double x:Key="BrandZoneHeightMedium">64</x:Double>
+  <x:Double x:Key="BrandZoneHeightNarrow">64</x:Double>
   <x:Double x:Key="WindowButtonWidth">46</x:Double>
+  <x:Double x:Key="WindowButtonHeight">32</x:Double>
   <x:Double x:Key="WindowButtonStrip">56</x:Double>
-  <x:Double x:Key="WindowButtonStripMedium">48</x:Double>
   <x:Double x:Key="WindowButtonStripNarrow">40</x:Double>
   <x:Double x:Key="IconWindowButton">10</x:Double>
   <Thickness x:Key="WindowButtonsReserve">0,0,130,0</Thickness>
@@ -214,12 +216,9 @@
   <Thickness x:Key="ChevronGap">8,0,0,0</Thickness>
   <Thickness x:Key="IconGap">0,0,8,0</Thickness>
   <Thickness x:Key="GlobalBandMargin">24,16,154,0</Thickness>
-  <Thickness x:Key="GlobalBandMarginMedium">16,12,146,0</Thickness>
   <Thickness x:Key="GlobalBandMarginNarrow">16,12,16,0</Thickness>
   <x:Double x:Key="ProseMaxWidth">840</x:Double>
-  <x:Double x:Key="LibraryListMinWidth">470</x:Double>
   <x:Double x:Key="FilterTrayMaxHeight">320</x:Double>
-  <x:Double x:Key="FilterLabelWidth">72</x:Double>
   <x:Double x:Key="SearchWidth">320</x:Double>
   <x:Double x:Key="SearchMinWidth">240</x:Double>
   <GridLength x:Key="DetailsPanelWidth">360</GridLength>
@@ -250,10 +249,7 @@
   <x:Double x:Key="RecoveryListMaxHeight">256</x:Double>
   <x:Double x:Key="RecoveryColumnWidth">232</x:Double>
   <x:Double x:Key="StackedRowHeight">56</x:Double>
-  <x:Double x:Key="FilterListHeight">256</x:Double>
-  <x:Double x:Key="FilterListWidth">480</x:Double>
   <x:Double x:Key="ActionFootMaxHeight">176</x:Double>
-  <x:Double x:Key="DateFieldWidth">128</x:Double>
   <x:Double x:Key="ActivityMaxWidth">1200</x:Double>
   <x:Double x:Key="LicenseTextMaxHeight">320</x:Double>
 
@@ -261,11 +257,32 @@
   <Thickness x:Key="IconPlateRoom">2,0,0,0</Thickness>
   <x:Double x:Key="IconGrid">16</x:Double>
 
-  <x:Double x:Key="ExploreCardWidth">288</x:Double>
+  <x:Double x:Key="ExploreCardWidth">200</x:Double>
   <x:Double x:Key="CardMediaRatio">1.7778</x:Double>
+  <x:Double x:Key="CoverGap">2</x:Double>
+  <Thickness x:Key="CardActionMargin">0,0,12,12</Thickness>
+  <Thickness x:Key="CardFootGap">0,6,0,0</Thickness>
+  <Thickness x:Key="CardTagPadding">8,3</Thickness>
+  <x:Double x:Key="BarHeight">40</x:Double>
+  <x:Double x:Key="FilterPanelWidth">320</x:Double>
+  <x:Double x:Key="FilterSelectWidth">184</x:Double>
+  <x:Double x:Key="DropdownTextMaxWidth">160</x:Double>
+  <x:Double x:Key="ChipHeight">28</x:Double>
+  <x:Double x:Key="FooterButtonHeight">24</x:Double>
+  <Thickness x:Key="DropdownIconGap">0,0,8,0</Thickness>
+  <Thickness x:Key="DropdownArrowGap">8,0,0,0</Thickness>
+  <Thickness x:Key="SortTabsMargin">0,4,0,0</Thickness>
+  <x:Double x:Key="BarSearchMinWidth">240</x:Double>
+  <x:Double x:Key="BarSearchMaxWidth">400</x:Double>
+  <x:Double x:Key="FilterMenuWidth">208</x:Double>
+  <x:Double x:Key="FilterMenuListHeight">336</x:Double>
+  <x:Double x:Key="SortTabsMinWidth">1080</x:Double>
+  <x:Double x:Key="SortMenuMinWidth">180</x:Double>
+  <CornerRadius x:Key="RadiusRadio">50</CornerRadius>
+  <Thickness x:Key="RadioChosenThickness">5</Thickness>
   <Thickness x:Key="CardGridRoom">4,4,16,4</Thickness>
   <CornerRadius x:Key="RadiusCard">12</CornerRadius>
-  <Thickness x:Key="CardBodyPadding">16,12,16,16</Thickness>
+  <Thickness x:Key="CardBodyPadding">12,10,12,12</Thickness>
   <Thickness x:Key="MediaPlateMargin">8</Thickness>
   <Thickness x:Key="MediaPlatePadding">8,3</Thickness>
   <GridLength x:Key="HeroInfoWidth">400</GridLength>
@@ -283,8 +300,16 @@
   <Thickness x:Key="GalleryStripRoom">4</Thickness>
   <x:Double x:Key="GalleryArrowSize">32</x:Double>
   <Thickness x:Key="GalleryArrowInset">12</Thickness>
-  <x:Double x:Key="LibraryCardMinWidth">220</x:Double>
-  <x:Double x:Key="LibraryCardMediaHeight">124</x:Double>
+  <Thickness x:Key="LibraryCardBodyPadding">12,10,12,0</Thickness>
+  <Thickness x:Key="LibraryCardFootPadding">12,4,12,12</Thickness>
+  <Thickness x:Key="BareSwitchMargin">0,0,-8,0</Thickness>
+  <x:Double x:Key="MediaProgressHeight">4</x:Double>
+  <x:Double x:Key="LibraryPageAsideWidth">400</x:Double>
+  <Thickness x:Key="PageAsidePadding">20,0</Thickness>
+  <Thickness x:Key="PageAsideGap">24,0,0,0</Thickness>
+  <Thickness x:Key="NotePadding">0,12,0,0</Thickness>
+  <Thickness x:Key="ListScrollMargin">0,0,12,0</Thickness>
+  <Thickness x:Key="StackedRowMargin">0,8,0,0</Thickness>
   <x:Double x:Key="DimmedOpacity">0.4</x:Double>
   <x:Double x:Key="SwitchWidth">36</x:Double>
   <x:Double x:Key="SwitchHeight">20</x:Double>
@@ -308,6 +333,8 @@
 
   <SolidColorBrush x:Key="MediaPlateBrush" Color="#000000" Opacity="0.66" />
   <SolidColorBrush x:Key="OnMediaBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="WindowCloseBrush" Color="#E22A27" />
+  <SolidColorBrush x:Key="WindowClosePressedBrush" Color="#B81F1C" />
   <SolidColorBrush x:Key="BrandInkBrush" Color="#0B130F" />
   <SolidColorBrush x:Key="BrandPaperBrush" Color="#FFFFFF" />
   <LinearGradientBrush x:Key="MediaScrimBrush" StartPoint="0%,0%" EndPoint="0%,100%">

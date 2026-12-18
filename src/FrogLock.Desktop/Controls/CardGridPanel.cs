@@ -14,6 +14,12 @@ public sealed class CardGridPanel : VirtualizingPanel
     public static readonly StyledProperty<double> ItemHeightProperty =
         AvaloniaProperty.Register<CardGridPanel, double>(nameof(ItemHeight), 1);
 
+    public static readonly StyledProperty<double> MediaRatioProperty =
+        AvaloniaProperty.Register<CardGridPanel, double>(nameof(MediaRatio));
+
+    public static readonly StyledProperty<int> MaxColumnsProperty =
+        AvaloniaProperty.Register<CardGridPanel, int>(nameof(MaxColumns), int.MaxValue);
+
     public static readonly StyledProperty<double> SpacingProperty =
         AvaloniaProperty.Register<CardGridPanel, double>(nameof(Spacing));
 
@@ -33,11 +39,13 @@ public sealed class CardGridPanel : VirtualizingPanel
 
     private double _itemWidth;
 
+    private double _itemHeight;
+
     private int _scrollToIndex = -1;
 
     static CardGridPanel()
     {
-        AffectsMeasure<CardGridPanel>(ItemMinWidthProperty, ItemHeightProperty, SpacingProperty);
+        AffectsMeasure<CardGridPanel>(ItemMinWidthProperty, ItemHeightProperty, SpacingProperty, MediaRatioProperty, MaxColumnsProperty);
     }
 
     public CardGridPanel()
@@ -57,6 +65,18 @@ public sealed class CardGridPanel : VirtualizingPanel
         set => SetValue(ItemHeightProperty, value);
     }
 
+    public double MediaRatio
+    {
+        get => GetValue(MediaRatioProperty);
+        set => SetValue(MediaRatioProperty, value);
+    }
+
+    public int MaxColumns
+    {
+        get => GetValue(MaxColumnsProperty);
+        set => SetValue(MaxColumnsProperty, value);
+    }
+
     public double Spacing
     {
         get => GetValue(SpacingProperty);
@@ -65,7 +85,7 @@ public sealed class CardGridPanel : VirtualizingPanel
 
     public int Columns => _columns;
 
-    private double RowStep => ItemHeight + Spacing;
+    private double RowStep => _itemHeight + Spacing;
 
     protected override Size MeasureOverride(Size availableSize)
     {
@@ -73,8 +93,9 @@ public sealed class CardGridPanel : VirtualizingPanel
         var spacing = Spacing;
         var minWidth = Math.Max(ItemMinWidth, 1);
         var width = double.IsFinite(availableSize.Width) ? availableSize.Width : minWidth;
-        _columns = Math.Max(1, (int)((width + spacing) / (minWidth + spacing)));
+        _columns = Math.Clamp((int)((width + spacing) / (minWidth + spacing)), 1, Math.Max(MaxColumns, 1));
         _itemWidth = Math.Max(0, (width - (spacing * (_columns - 1))) / _columns);
+        _itemHeight = ItemHeight + (MediaRatio > 0 ? _itemWidth / MediaRatio : 0);
         var rows = (items.Count + _columns - 1) / _columns;
 
         var (first, last) = VisibleRange(items.Count);
@@ -94,13 +115,13 @@ public sealed class CardGridPanel : VirtualizingPanel
             }
         }
 
-        var size = new Size(_itemWidth, ItemHeight);
+        var size = new Size(_itemWidth, _itemHeight);
         foreach (var container in _realized.Values)
         {
             container.Measure(size);
         }
 
-        return new Size(width, rows == 0 ? 0 : (rows * ItemHeight) + ((rows - 1) * spacing));
+        return new Size(width, rows == 0 ? 0 : (rows * _itemHeight) + ((rows - 1) * spacing));
     }
 
     protected override Size ArrangeOverride(Size finalSize)
@@ -257,7 +278,7 @@ public sealed class CardGridPanel : VirtualizingPanel
         var columns = Math.Max(_columns, 1);
         var row = index / columns;
         var column = index % columns;
-        return new Rect(column * (_itemWidth + Spacing), row * RowStep, _itemWidth, ItemHeight);
+        return new Rect(column * (_itemWidth + Spacing), row * RowStep, _itemWidth, _itemHeight);
     }
 
     private (int First, int Last) VisibleRange(int count)
@@ -271,7 +292,7 @@ public sealed class CardGridPanel : VirtualizingPanel
         if (viewport.Width <= 0 && viewport.Height <= 0)
         {
             var height = TopLevel.GetTopLevel(this)?.ClientSize.Height ?? 0;
-            viewport = new Rect(0, 0, 0, height > 0 ? height : ItemHeight * 4);
+            viewport = new Rect(0, 0, 0, height > 0 ? height : _itemHeight * 4);
         }
 
         var step = Math.Max(RowStep, 1);

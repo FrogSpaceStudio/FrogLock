@@ -36,6 +36,16 @@ public static class SettingItems
         [(MotionPreference.Full, new(Strings.Settings_Off)), (MotionPreference.Reduced, new(Strings.Settings_On))],
         _ => ApplyAppearance(settings));
 
+    public static ChoiceSettingItem KeepInBackground(CurrentSettings settings, UpdateSetting update) => ChoiceSettingItem.For(
+        SettingsRegistry.Closing, settings, update, SettingsSection.Startup, Strings.Settings_KeepInBackground,
+        Strings.Settings_KeepInBackgroundConsequence, Strings.Settings_KeepInBackgroundKeywords,
+        [(CloseBehavior.Quit, new(Strings.Settings_Off)), (CloseBehavior.KeepInBackground, new(Strings.Settings_On))]);
+
+    public static ChoiceSettingItem OpenWithWindows(ILoginStartup startup) => ChoiceSettingItem.Switch(
+        SettingsSection.Startup, Strings.Settings_OpenWithWindows, Strings.Settings_OpenWithWindowsConsequence, Strings.Settings_OpenWithWindowsKeywords,
+        () => startup.Read() == LoginStartupState.On, startup.Change,
+        () => startup.Read() == LoginStartupState.BlockedBySystem ? Strings.Settings_OpenWithWindowsBlocked : null);
+
     public static ChoiceSettingItem AdultContent(CurrentSettings settings, UpdateSetting update) => ChoiceSettingItem.For(
         SettingsRegistry.AdultContent, settings, update, SettingsSection.Providers, Strings.Settings_AdultCatalogContent,
         Strings.Settings_AppliesToWhatGameBananaMarks,

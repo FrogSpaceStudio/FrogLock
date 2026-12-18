@@ -119,13 +119,18 @@ public sealed partial class InstallationState : ObservableObject
         using var timer = new PeriodicTimer(ProbeInterval, _time);
         while (await timer.WaitForNextTickAsync(cancellationToken))
         {
-            if (Selected is { } selected)
+            await EvaluateAsync(cancellationToken);
+        }
+    }
+
+    public async Task EvaluateAsync(CancellationToken cancellationToken)
+    {
+        if (Selected is { } selected)
+        {
+            var capabilities = await Task.Run(() => _evaluate.Execute(selected.Installation), cancellationToken);
+            if (Selected == selected)
             {
-                var capabilities = await Task.Run(() => _evaluate.Execute(selected.Installation), cancellationToken);
-                if (Selected == selected)
-                {
-                    Capabilities = capabilities;
-                }
+                Capabilities = capabilities;
             }
         }
     }

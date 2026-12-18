@@ -3,21 +3,17 @@
                     xmlns:loc="using:FrogLock.Desktop.Localization">
   <ControlTheme x:Key="WindowChromeButton" TargetType="Button">
     <Setter Property="Width" Value="{DynamicResource WindowButtonWidth}" />
-    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="Height" Value="{DynamicResource WindowButtonHeight}" />
+    <Setter Property="VerticalAlignment" Value="Top" />
     <Setter Property="Focusable" Value="False" />
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
     <Setter Property="(WindowDecorationProperties.ElementRole)" Value="DecorationsElement" />
     <Setter Property="Template">
       <ControlTemplate>
-        <Panel Background="{TemplateBinding Background}">
-          <Border Name="PART_Plate"
-                  Height="{DynamicResource ControlHeight}"
-                  VerticalAlignment="Bottom"
-                  CornerRadius="{DynamicResource RadiusControl}">
-            <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" />
-          </Border>
-        </Panel>
+        <Border Name="PART_Plate" Background="{TemplateBinding Background}">
+          <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
       </ControlTemplate>
     </Setter>
     <Style Selector="^:pointerover">
@@ -31,6 +27,18 @@
     </Style>
     <Style Selector="^:disabled">
       <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="WindowCloseButton" TargetType="Button" BasedOn="{StaticResource WindowChromeButton}">
+    <Style Selector="^:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource OnMediaBrush}" />
+    </Style>
+    <Style Selector="^:pointerover /template/ Border#PART_Plate">
+      <Setter Property="Background" Value="{DynamicResource WindowCloseBrush}" />
+    </Style>
+    <Style Selector="^:pressed /template/ Border#PART_Plate">
+      <Setter Property="Background" Value="{DynamicResource WindowClosePressedBrush}" />
     </Style>
   </ControlTheme>
 
@@ -85,7 +93,7 @@
                   <Path Name="MaximizeGlyph" Theme="{StaticResource WindowChromeGlyph}" Data="{DynamicResource IconWindowMaximize}" />
                 </Button>
                 <Button Name="PART_CloseButton"
-                        Theme="{StaticResource WindowChromeButton}"
+                        Theme="{StaticResource WindowCloseButton}"
                         WindowDecorationProperties.ElementRole="CloseButton"
                         AutomationProperties.Name="{x:Static loc:Strings.Shell_WindowClose}">
                   <Path Theme="{StaticResource WindowChromeGlyph}" Data="{DynamicResource IconWindowClose}" />

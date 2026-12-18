@@ -14,11 +14,13 @@ namespace FrogLock.Infrastructure.Catalog;
 [SupportedOSPlatform("windows")]
 internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, IDisposable
 {
-    public const int SchemaVersion = 2;
+    public const int SchemaVersion = 4;
 
     public static readonly TimeSpan PageFresh = TimeSpan.FromMinutes(10);
 
     public static readonly TimeSpan ProfileFresh = TimeSpan.FromHours(1);
+
+    public static readonly TimeSpan CoverFresh = TimeSpan.FromDays(7);
 
     public static readonly TimeSpan Kept = TimeSpan.FromDays(30);
 
@@ -66,6 +68,7 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
             category_id INTEGER NOT NULL,
             name TEXT NOT NULL,
             parent_id INTEGER,
+            icon TEXT,
             PRIMARY KEY (provider, section, category_id)
         ) STRICT, WITHOUT ROWID;
         CREATE TABLE sync_state (
@@ -74,6 +77,22 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
             state TEXT NOT NULL,
             PRIMARY KEY (provider, section)
         ) STRICT, WITHOUT ROWID;
+        """;
+
+    private const string CollectionSchema = """
+        CREATE TABLE IF NOT EXISTS collection_page (
+            provider TEXT NOT NULL,
+            collection_id INTEGER NOT NULL,
+            page INTEGER NOT NULL,
+            items TEXT NOT NULL,
+            omitted INTEGER NOT NULL,
+            total_count INTEGER NOT NULL,
+            page_size INTEGER NOT NULL,
+            is_last INTEGER NOT NULL,
+            saved_at INTEGER NOT NULL,
+            PRIMARY KEY (provider, collection_id, page)
+        ) STRICT, WITHOUT ROWID;
+
         """;
 
     private readonly ICatalogProvider _inner;
@@ -87,6 +106,8 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
     private readonly ConcurrentDictionary<ProviderItemId, (CardFacts Facts, DateTimeOffset At)> _cardFacts = new();
 
     private readonly ConcurrentDictionary<ProviderItemId, (IReadOnlyList<ModUpdate> Updates, DateTimeOffset At)> _updates = new();
+
+    private readonly ConcurrentDictionary<string, (IReadOnlyList<AuthorMatch> Authors, DateTimeOffset At)> _authors = new(StringComparer.OrdinalIgnoreCase);
     private long _version;
 
     public CatalogCache(string databasePath, CatalogProvider provider, ICatalogProvider inner, TimeProvider time, ILogger<CatalogCache> logger)
@@ -112,6 +133,7 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
         var cached = await Read(() => ReadPage(key, query), cancellationToken);
         if (cached is not null && _time.GetUtcNow() - cached.Freshness.SavedAt < PageFresh)
         {
+            _revalidating.TryRemove(key, out _);
             return cached;
         }
 
@@ -149,6 +171,28 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
         catch (CatalogUnavailableException exception)
         {
             return cached with { Freshness = new CatalogFreshness(cached.Freshness.SavedAt, exception.Failure) };
+        }
+    }
+
+    public async Task<CatalogPage> PreviewCollectionAsync(ProviderItemId collection, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(collection);
+        var query = new CatalogQuery(collection.Section, "", CatalogSort.Newest, 1, collection: collection.Id);
+        var cached = await Read(() => ReadPage(Key(query), query), cancellationToken);
+        if (cached is not null && _time.GetUtcNow() - cached.Freshness.SavedAt < CoverFresh)
+        {
+            return cached;
+        }
+
+        try
+        {
+            var page = await _inner.PreviewCollectionAsync(collection, cancellationToken);
+            await TrySaveAsync(batch => StorePage(batch, Key(query), page), cancellationToken);
+            return page;
+        }
+        catch (CatalogUnavailableException) when (cached is not null)
+        {
+            return cached;
         }
     }
 
@@ -198,6 +242,20 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
     public Task<IReadOnlyList<ProviderItemStatus>> ProbeAsync(CatalogSection section, IReadOnlyList<long> ids, CancellationToken cancellationToken) =>
         _inner.ProbeAsync(section, ids, cancellationToken);
 
+    public async Task<IReadOnlyList<AuthorMatch>> FindAuthorsAsync(string name, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        var now = _time.GetUtcNow();
+        if (_authors.TryGetValue(name, out var known) && now - known.At < ProfileFresh)
+        {
+            return known.Authors;
+        }
+
+        var authors = await _inner.FindAuthorsAsync(name, cancellationToken);
+        _authors[name] = (authors, now);
+        return authors;
+    }
+
     public async Task<IReadOnlyList<ModUpdate>> GetUpdatesAsync(ProviderItemId item, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(item);
@@ -246,6 +304,7 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
         Read(() =>
         {
             using var connection = _database.OpenRead();
+            using var moment = connection.BeginTransaction(deferred: true);
             using var command = connection.CreateCommand();
             command.CommandText = """
                 SELECT summary FROM provider_item WHERE provider = $provider AND section = $section AND availability = 'Available';
@@ -267,13 +326,14 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
                 at => parsed[at] = Deserialize(rows[at], CatalogCacheJson.Default.CatalogItem));
             var items = parsed.OfType<CatalogItem>().Where(item => item.Id.Section == section).ToList();
 
-            command.CommandText = "SELECT category_id, name, parent_id FROM provider_category WHERE provider = $provider AND section = $section;";
+            command.CommandText = "SELECT category_id, name, parent_id, icon FROM provider_category WHERE provider = $provider AND section = $section;";
             var categories = new List<CatalogCategory>();
             using (var reader = command.ExecuteReader())
             {
                 while (reader.Read())
                 {
-                    categories.Add(new CatalogCategory(reader.GetInt64(0), reader.GetString(1), reader.IsDBNull(2) ? null : reader.GetInt64(2)));
+                    categories.Add(new CatalogCategory(reader.GetInt64(0), reader.GetString(1), reader.IsDBNull(2) ? null : reader.GetInt64(2),
+                        reader.IsDBNull(3) ? null : new Uri(reader.GetString(3))));
                 }
             }
 
@@ -303,45 +363,43 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
                 OnPageWritten?.Invoke(state);
             }
 
-            using var command = SqliteWriteQueue.Command(batch, """
-                INSERT INTO sync_state (provider, section, state) VALUES ($provider, $section, $state)
-                ON CONFLICT (provider, section) DO UPDATE SET state = excluded.state;
-                """);
-            command.Parameters.AddWithValue("$provider", _provider.ToString());
-            command.Parameters.AddWithValue("$section", state.Section.ToString());
-            command.Parameters.AddWithValue("$state", JsonSerializer.Serialize(state, CatalogCacheJson.Default.CatalogSyncState));
-            command.ExecuteNonQuery();
+            StoreState(batch, state);
         }, changesItems: listing is { Items.Count: > 0 }, cancellationToken);
     }
 
-    public Task SaveCategoriesAsync(CatalogSection section, IReadOnlyList<CatalogCategory> categories, CancellationToken cancellationToken)
+    public Task SaveCategoriesAsync(CatalogSyncState state, IReadOnlyList<CatalogCategory> categories, CancellationToken cancellationToken)
     {
+        ArgumentNullException.ThrowIfNull(state);
         ArgumentNullException.ThrowIfNull(categories);
         return WriteAsync(batch =>
         {
             using (var clear = SqliteWriteQueue.Command(batch, "DELETE FROM provider_category WHERE provider = $provider AND section = $section;"))
             {
                 clear.Parameters.AddWithValue("$provider", _provider.ToString());
-                clear.Parameters.AddWithValue("$section", section.ToString());
+                clear.Parameters.AddWithValue("$section", state.Section.ToString());
                 clear.ExecuteNonQuery();
             }
 
             using var command = SqliteWriteQueue.Command(batch, """
-                INSERT OR REPLACE INTO provider_category (provider, section, category_id, name, parent_id)
-                VALUES ($provider, $section, $id, $name, $parent);
+                INSERT OR REPLACE INTO provider_category (provider, section, category_id, name, parent_id, icon)
+                VALUES ($provider, $section, $id, $name, $parent, $icon);
                 """);
             command.Parameters.AddWithValue("$provider", _provider.ToString());
-            command.Parameters.AddWithValue("$section", section.ToString());
+            command.Parameters.AddWithValue("$section", state.Section.ToString());
             var id = command.Parameters.Add("$id", SqliteType.Integer);
             var name = command.Parameters.Add("$name", SqliteType.Text);
             var parent = command.Parameters.Add("$parent", SqliteType.Integer);
+            var icon = command.Parameters.Add("$icon", SqliteType.Text);
             foreach (var category in categories)
             {
                 id.Value = category.Id;
                 name.Value = category.Name;
                 parent.Value = (object?)category.ParentId ?? DBNull.Value;
+                icon.Value = (object?)category.Icon?.AbsoluteUri ?? DBNull.Value;
                 command.ExecuteNonQuery();
             }
+
+            StoreState(batch, state);
         }, changesItems: true, cancellationToken);
     }
 
@@ -392,19 +450,21 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
     public void Dispose() => _writes.Dispose();
 
     public long SizeBytes => CacheDatabase.BytesIfNotEmpty(_database,
-        "SELECT EXISTS (SELECT 1 FROM provider_item) OR EXISTS (SELECT 1 FROM provider_release) OR EXISTS (SELECT 1 FROM page_cache);");
+        "SELECT EXISTS (SELECT 1 FROM provider_item) OR EXISTS (SELECT 1 FROM provider_release) OR EXISTS (SELECT 1 FROM page_cache) OR EXISTS (SELECT 1 FROM collection_page);");
 
     public async Task<long> ClearAsync(CancellationToken cancellationToken)
     {
         var freed = await CacheDatabase.ClearAsync(_database, _writes,
-            "DELETE FROM page_cache; DELETE FROM provider_release; DELETE FROM provider_item; DELETE FROM provider_category; DELETE FROM sync_state;",
+            "DELETE FROM page_cache; DELETE FROM collection_page; DELETE FROM provider_release; DELETE FROM provider_item; DELETE FROM provider_category; DELETE FROM sync_state;",
             cancellationToken);
         Interlocked.Increment(ref _version);
         return freed;
     }
 
-    internal string Key(CatalogQuery query) => string.Create(CultureInfo.InvariantCulture,
-        $"{_provider}/{query.Section}?sort={query.Sort}&category={query.RemoteCategory}&page={query.Page}&text={query.Text}");
+    internal string Key(CatalogQuery query) => query.Collection is { } collection
+        ? string.Create(CultureInfo.InvariantCulture, $"{_provider}/{query.Section}/{collection}?page={query.Page}")
+        : string.Create(CultureInfo.InvariantCulture,
+            $"{_provider}/{query.Section}?sort={query.Sort}&category={query.RemoteCategory}&author={query.Submitter}&page={query.Page}x{query.PerPage}&text={query.Text}");
 
     private static SqliteConnectionFactory Open(string path, TimeProvider time, ILogger logger)
     {
@@ -448,7 +508,7 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
 
             using var transaction = connection.BeginTransaction();
             command.Transaction = transaction;
-            command.CommandText = Schema + string.Create(CultureInfo.InvariantCulture, $"PRAGMA user_version = {SchemaVersion};");
+            command.CommandText = Schema + "\n" + CollectionSchema + string.Create(CultureInfo.InvariantCulture, $"PRAGMA user_version = {SchemaVersion};");
             command.ExecuteNonQuery();
             transaction.Commit();
             return true;
@@ -459,8 +519,9 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
             return false;
         }
 
-        command.CommandText = """
+        command.CommandText = CollectionSchema + """
             DELETE FROM page_cache WHERE saved_at < $before;
+            DELETE FROM collection_page WHERE saved_at < $before;
             DELETE FROM provider_release WHERE saved_at < $before;
             DELETE FROM provider_item WHERE seen_at < $before OR (availability <> 'Available' AND availability_since < $before);
             """;
@@ -473,6 +534,11 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
     {
         using var connection = _database.OpenRead();
         using var command = connection.CreateCommand();
+        if (query.Collection is { } collection)
+        {
+            return ReadCollection(command, query, collection);
+        }
+
         command.CommandText = "SELECT item_ids, total_count, is_last, saved_at FROM page_cache WHERE query_key = $key;";
         command.Parameters.AddWithValue("$key", key);
         long[] ids;
@@ -512,6 +578,25 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
         return new CatalogPage(query, items, total, isLast, new CatalogFreshness(savedAt));
     }
 
+    private CatalogPage? ReadCollection(SqliteCommand command, CatalogQuery query, long collection)
+    {
+        command.CommandText = """
+            SELECT items, omitted, total_count, page_size, is_last, saved_at FROM collection_page
+            WHERE provider = $provider AND collection_id = $collection AND page = $page;
+            """;
+        command.Parameters.AddWithValue("$provider", _provider.ToString());
+        command.Parameters.AddWithValue("$collection", collection);
+        command.Parameters.AddWithValue("$page", query.Page);
+        using var reader = command.ExecuteReader();
+        return reader.Read() && Deserialize(reader.GetString(0), CatalogCacheJson.Default.CatalogItemArray) is { } items
+            ? new CatalogPage(query, items, reader.GetInt32(2), reader.GetInt64(4) != 0, new CatalogFreshness(DateTimeOffset.FromUnixTimeMilliseconds(reader.GetInt64(5))))
+            {
+                Omitted = reader.GetInt32(1),
+                PageSize = reader.GetInt32(3),
+            }
+            : null;
+    }
+
     private ModProfile? ReadProfile(ProviderItemId item)
     {
         using var connection = _database.OpenRead();
@@ -526,9 +611,15 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
             : null;
     }
 
-    private static void StorePage(WriteTransaction batch, string key, CatalogPage page)
+    private void StorePage(WriteTransaction batch, string key, CatalogPage page)
     {
         var savedAt = page.Freshness.SavedAt.ToUnixTimeMilliseconds();
+        if (page.Query.Collection is { } collection)
+        {
+            StoreCollection(batch, collection, page, savedAt);
+            return;
+        }
+
         foreach (var item in page.Items)
         {
             StoreItem(batch, item, savedAt, savedAt, null);
@@ -544,6 +635,26 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
         command.Parameters.AddWithValue("$section", page.Query.Section.ToString());
         command.Parameters.AddWithValue("$ids", JsonSerializer.Serialize(page.Items.Select(item => item.Id.Id).ToArray(), CatalogCacheJson.Default.Int64Array));
         command.Parameters.AddWithValue("$total", page.TotalCount);
+        command.Parameters.AddWithValue("$isLast", page.IsLastPage ? 1 : 0);
+        command.Parameters.AddWithValue("$savedAt", savedAt);
+        command.ExecuteNonQuery();
+    }
+
+    private void StoreCollection(WriteTransaction batch, long collection, CatalogPage page, long savedAt)
+    {
+        using var command = SqliteWriteQueue.Command(batch, """
+            INSERT INTO collection_page (provider, collection_id, page, items, omitted, total_count, page_size, is_last, saved_at)
+            VALUES ($provider, $collection, $page, $items, $omitted, $total, $size, $isLast, $savedAt)
+            ON CONFLICT (provider, collection_id, page) DO UPDATE SET items = excluded.items, omitted = excluded.omitted,
+                total_count = excluded.total_count, page_size = excluded.page_size, is_last = excluded.is_last, saved_at = excluded.saved_at;
+            """);
+        command.Parameters.AddWithValue("$provider", _provider.ToString());
+        command.Parameters.AddWithValue("$collection", collection);
+        command.Parameters.AddWithValue("$page", page.Query.Page);
+        command.Parameters.AddWithValue("$items", JsonSerializer.Serialize(page.Items.ToArray(), CatalogCacheJson.Default.CatalogItemArray));
+        command.Parameters.AddWithValue("$omitted", page.Omitted);
+        command.Parameters.AddWithValue("$total", page.TotalCount);
+        command.Parameters.AddWithValue("$size", page.PageSize);
         command.Parameters.AddWithValue("$isLast", page.IsLastPage ? 1 : 0);
         command.Parameters.AddWithValue("$savedAt", savedAt);
         command.ExecuteNonQuery();
@@ -633,6 +744,18 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
             id.Value = status.Id;
             command.ExecuteNonQuery();
         }
+    }
+
+    private void StoreState(WriteTransaction batch, CatalogSyncState state)
+    {
+        using var command = SqliteWriteQueue.Command(batch, """
+            INSERT INTO sync_state (provider, section, state) VALUES ($provider, $section, $state)
+            ON CONFLICT (provider, section) DO UPDATE SET state = excluded.state;
+            """);
+        command.Parameters.AddWithValue("$provider", _provider.ToString());
+        command.Parameters.AddWithValue("$section", state.Section.ToString());
+        command.Parameters.AddWithValue("$state", JsonSerializer.Serialize(state, CatalogCacheJson.Default.CatalogSyncState));
+        command.ExecuteNonQuery();
     }
 
     private CatalogSyncState ReadState(SqliteConnection connection, CatalogSection section)
@@ -741,6 +864,7 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
 
 [JsonSourceGenerationOptions(UseStringEnumConverter = true, MaxDepth = 16)]
 [JsonSerializable(typeof(CatalogItem))]
+[JsonSerializable(typeof(CatalogItem[]))]
 [JsonSerializable(typeof(ModProfile))]
 [JsonSerializable(typeof(long[]))]
 [JsonSerializable(typeof(CatalogSyncState))]

@@ -1,12 +1,28 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using FrogLock.Core.Catalog;
 using FrogLock.Core.Profiles;
 using FrogLock.Desktop.Controls;
+using FrogLock.Desktop.Features.Explore;
 using FrogLock.Desktop.Localization;
 
 namespace FrogLock.Desktop.Features.Library;
 
+public enum UpdateStage
+{
+    None,
+    Available,
+    Queued,
+    Downloading,
+    Checking,
+    Done,
+    NeedsChoice,
+    NeedsReview,
+}
+
 public sealed partial class LibraryRow : ObservableObject
 {
+    internal const string LocalKind = "local";
+
     private bool _updating;
 
     public LibraryRow(Guid entryId, string name, string size)
@@ -29,30 +45,77 @@ public sealed partial class LibraryRow : ObservableObject
 
     public EntryOrigin Origin { get; init; }
 
-    public bool HasUpdate => UpdateText is not null;
+    public bool HasUpdate => UpdateText is not null || Stage is UpdateStage.NeedsChoice or UpdateStage.NeedsReview;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(AccessibleName), nameof(Status), nameof(StatusText), nameof(CanChoose), nameof(SwitchText), nameof(ShowsCardStatus))]
+    [NotifyPropertyChangedFor(nameof(AccessibleName), nameof(Status), nameof(StatusText), nameof(CanChoose), nameof(SwitchText), nameof(ShowsCardStatus), nameof(ShowsTag))]
+    [NotifyPropertyChangedFor(nameof(ShowsSwitch), nameof(ShowsReview), nameof(ShowsPick))]
     public partial bool IsChosen { get; set; }
 
     [ObservableProperty]
     public partial ThumbnailSource? Thumbnail { get; set; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Tag), nameof(HasTag), nameof(ShowsTag))]
     public partial string? Hero { get; set; }
+
+    public Uri? HeroIcon { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Tag), nameof(HasTag), nameof(ShowsTag), nameof(KindKey))]
+    public partial CatalogKind? Kind { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ByLine))]
+    public partial string? Author { get; set; }
+
+    [ObservableProperty]
+    public partial CatalogItem? Published { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(DownloadsText), nameof(HasDownloads))]
+    public partial long? Downloads { get; set; }
+
+    public string DownloadsText => Downloads is { } count ? Formats.Count(count) : "";
+
+    public bool HasDownloads => Downloads is not null;
+
+    public string? Tag => Hero ?? (Kind is { } kind ? CatalogCard.KindText(kind) : Origin == EntryOrigin.Local ? Strings.Library_LocalFile : null);
+
+    public bool HasTag => Tag is not null;
+
+    public string? KindKey => Origin == EntryOrigin.Local ? LocalKind : Kind?.ToString();
+
+    public string? ByLine => Author is { } author ? Localized.Format(Strings.Common_ByAuthor, author)
+        : Origin == EntryOrigin.Local ? Strings.Library_FromYourComputer
+        : null;
 
     public string Initials => Formats.Initials(Name);
 
+    public bool ShowsCardStatus => Status is StatusKind.MissingFromGame or StatusKind.ChangedOutside;
+
     public string SwitchText => IsChosen ? Strings.Library_Activated : Strings.Library_Deactivated;
 
-    public bool ShowsCardStatus => Status is not (StatusKind.Applied or StatusKind.Prepared or StatusKind.Pending);
+    public bool ShowsTag => HasTag && !ShowsCardStatus;
+
+    public bool ShowsSwitch => !ShowsReview && !ShowsPick;
+
+    public bool ShowsReview => !IsChosen && CannotChoose == ChoiceBlock.ReviewRequired;
+
+    public bool ShowsPick => !IsChosen && CannotChoose == ChoiceBlock.WaitingForSelection;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(AccessibleName), nameof(Status), nameof(StatusText), nameof(ShowsCardStatus))]
+    [NotifyPropertyChangedFor(nameof(ReviewText))]
+    public partial string? ReviewReason { get; set; }
+
+    public string ReviewText => ReviewReason is { } reason ? Localized.Format(Strings.Library_ReviewBecause, reason) : Strings.Common_Review;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(AccessibleName), nameof(Status), nameof(StatusText), nameof(ShowsCardStatus), nameof(ShowsTag))]
     public partial AppliedMark Applied { get; private set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(AccessibleName), nameof(Status), nameof(StatusText), nameof(ShowsCardStatus))]
+    [NotifyPropertyChangedFor(nameof(AccessibleName), nameof(Status), nameof(StatusText), nameof(ShowsCardStatus), nameof(ShowsTag))]
     public partial DiskObservation Observed { get; private set; } = DiskObservation.Unchecked;
 
     [ObservableProperty]
@@ -60,16 +123,50 @@ public sealed partial class LibraryRow : ObservableObject
     public partial DateTimeOffset? CheckedAt { get; private set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Status), nameof(StatusText), nameof(ShowsCardStatus))]
+    [NotifyPropertyChangedFor(nameof(Status), nameof(StatusText), nameof(ShowsCardStatus), nameof(ShowsTag))]
     public partial PendingChange? Pending { get; private set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(CanChoose), nameof(Status), nameof(ChooseReason), nameof(AccessibleName), nameof(ShowsCardStatus))]
+    [NotifyPropertyChangedFor(nameof(CanChoose), nameof(Status), nameof(ChooseReason), nameof(AccessibleName), nameof(ShowsCardStatus), nameof(ShowsTag))]
+    [NotifyPropertyChangedFor(nameof(ShowsSwitch), nameof(ShowsReview), nameof(ShowsPick))]
     public partial ChoiceBlock? CannotChoose { get; private set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Status), nameof(StatusText), nameof(AccessibleName), nameof(HasUpdate), nameof(ShowsCardStatus))]
+    [NotifyPropertyChangedFor(nameof(Status), nameof(StatusText), nameof(AccessibleName), nameof(HasUpdate), nameof(ShowsCardStatus), nameof(ShowsTag))]
     public partial string? UpdateText { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasUpdate), nameof(ShowsUpdateButton), nameof(ShowsUpdatePlate), nameof(UpdatePlateText), nameof(ShowsUpdateDecision))]
+    [NotifyPropertyChangedFor(nameof(UpdateDecisionText), nameof(IsDownloading), nameof(AccessibleName))]
+    public partial UpdateStage Stage { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(UpdatePlateText))]
+    public partial double UpdateFraction { get; set; }
+
+    public bool ShowsUpdateButton => Stage == UpdateStage.Available;
+
+    public bool ShowsUpdatePlate => Stage is UpdateStage.Queued or UpdateStage.Downloading or UpdateStage.Checking or UpdateStage.Done;
+
+    public string? UpdatePlateText => Stage switch
+    {
+        UpdateStage.Queued => Strings.Activity_Queued,
+        UpdateStage.Downloading => Localized.Format(Strings.Library_UpdatePercent, (int)Math.Floor(Math.Clamp(UpdateFraction, 0, 1) * 100)),
+        UpdateStage.Checking => Strings.Library_Checking,
+        UpdateStage.Done => Strings.Library_Updated,
+        _ => null,
+    };
+
+    public bool IsDownloading => Stage == UpdateStage.Downloading;
+
+    public bool ShowsUpdateDecision => Stage is UpdateStage.NeedsChoice or UpdateStage.NeedsReview;
+
+    public string? UpdateDecisionText => Stage switch
+    {
+        UpdateStage.NeedsChoice => Strings.Library_ChooseFile,
+        UpdateStage.NeedsReview => Strings.Common_Review,
+        _ => null,
+    };
 
     [ObservableProperty]
     public partial Placement? ChosenAt { get; private set; }
@@ -114,7 +211,7 @@ public sealed partial class LibraryRow : ObservableObject
         : Strings.Common_PendAdd;
 
     public string AccessibleName =>
-        Localized.Format(Strings.Library_Of2, Name, DualMark.Describe(IsChosen, Applied, Observed, CheckedAt), Position, Total, (ChooseReason is { } reason && !IsChosen ? ". " + reason : ""), (UpdateText is { } update ? ". " + update : ""));
+        Localized.Format(Strings.Library_Of2, Name, DualMark.Describe(IsChosen, Applied, Observed, CheckedAt), Position, Total, (ChooseReason is { } reason && !IsChosen ? ". " + reason : ""), (UpdateText is { } update ? ". " + update : UpdatePlateText is { } plate ? ". " + plate : ""));
 
     internal void Update(EntryFacts? facts, DateTimeOffset? observedAt)
     {

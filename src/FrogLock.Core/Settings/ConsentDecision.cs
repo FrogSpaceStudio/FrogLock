@@ -7,6 +7,8 @@ public enum DataFlow
     GameBananaDownloads,
 
     GameBananaImages,
+
+    AppUpdates,
 }
 
 public sealed record ConsentDecision(DataFlow Flow, bool Granted, DateTimeOffset DecidedAt);

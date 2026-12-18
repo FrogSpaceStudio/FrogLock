@@ -27,8 +27,13 @@ public sealed record CatalogItem(
     Uri? Origin,
     Uri? Image = null,
     CatalogCategory? Root = null,
-    ImageSizes? Sizes = null)
+    ImageSizes? Sizes = null,
+    bool IsObsolete = false)
 {
+    public WorkProgress? Work { get; init; }
+
+    public int? ItemCount { get; init; }
+
     public Uri? ImageFor(double pixelWidth) => Sizes switch
     {
         { Width220: { } small } when pixelWidth <= 220 => small,
@@ -38,6 +43,16 @@ public sealed record CatalogItem(
 
     public Uri? QuickImage => Sizes?.Width530 ?? Sizes?.Width220 ?? Image;
 }
+
+public enum WorkStage
+{
+    Unknown,
+    InDevelopment,
+    OnHold,
+    Completed,
+}
+
+public sealed record WorkProgress(WorkStage Stage, int? Percent);
 
 public sealed record ImageSizes(Uri? Width220, Uri? Width530);
 

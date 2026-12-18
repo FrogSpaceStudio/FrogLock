@@ -516,9 +516,6 @@
   <data name="Explore_AdultContent" xml:space="preserve">
     <value>成人向けコンテンツ</value>
   </data>
-  <data name="Explore_AdultContentSavedInSettings" xml:space="preserve">
-    <value>成人向けコンテンツ (設定に保存)</value>
-  </data>
   <data name="Explore_AllowGameBananaQueries" xml:space="preserve">
     <value>GameBanana への問い合わせを許可</value>
   </data>
@@ -540,9 +537,6 @@
   <data name="Explore_CouldNotCompleteTheSearch" xml:space="preserve">
     <value>検索を完了できませんでした。{0} 前回の結果を表示したままです。</value>
   </data>
-  <data name="Explore_CouldNotLoadPageYou" xml:space="preserve">
-    <value>ページ {0} を読み込めませんでした。{1} ページ {2} を表示したままです。</value>
-  </data>
   <data name="Explore_DueToAdultContent" xml:space="preserve">
     <value>成人向けコンテンツのため {0} {1}</value>
   </data>
@@ -554,12 +548,6 @@
   </data>
   <data name="Explore_Hidden2" xml:space="preserve">
     <value>非表示</value>
-  </data>
-  <data name="Explore_In" xml:space="preserve">
-    <value>{2} で {0} {1}</value>
-  </data>
-  <data name="Explore_LikesOnGameBanana" xml:space="preserve">
-    <value>GameBanana でのいいね {0} 件</value>
   </data>
   <data name="Explore_DownloadsOnGameBanana" xml:space="preserve">
     <value>GameBanana でのダウンロード {0} 回</value>
@@ -624,12 +612,6 @@
   <data name="Explore_MostDownloaded" xml:space="preserve">
     <value>ダウンロード数順</value>
   </data>
-  <data name="Explore_NextPage" xml:space="preserve">
-    <value>次のページ</value>
-  </data>
-  <data name="Explore_NextPagePageDown" xml:space="preserve">
-    <value>次のページ、Page Down</value>
-  </data>
   <data name="Explore_NoCategory" xml:space="preserve">
     <value>カテゴリなし</value>
   </data>
@@ -644,18 +626,6 @@
   </data>
   <data name="Explore_OpenTheModPageTo" xml:space="preserve">
     <value>表示するには MOD のページを開いてください</value>
-  </data>
-  <data name="Explore_PageOf" xml:space="preserve">
-    <value>ページ {0}/{1}</value>
-  </data>
-  <data name="Explore_PreviousPage" xml:space="preserve">
-    <value>前のページ</value>
-  </data>
-  <data name="Explore_PreviousPagePageUp" xml:space="preserve">
-    <value>前のページ、Page Up</value>
-  </data>
-  <data name="Explore_Recent" xml:space="preserve">
-    <value>新着順</value>
   </data>
   <data name="Explore_RetrievedAt" xml:space="preserve">
     <value>{0} に取得</value>
@@ -1323,9 +1293,6 @@
   <data name="Library_Approved" xml:space="preserve">
     <value>承認済み</value>
   </data>
-  <data name="Library_AvailableVersion" xml:space="preserve">
-    <value>利用可能なバージョン</value>
-  </data>
   <data name="Library_AwaitingSelectionThisPackageHas" xml:space="preserve">
     <value>選択待ち: このパッケージには複数の VPK セットがあります。有効にするには、ファイルタブの「ファイルを管理…」で使用するセットを選んでください。</value>
   </data>
@@ -1347,9 +1314,6 @@
   <data name="Library_ChunkThatNoDirectoryVPK" xml:space="preserve">
     <value>パッケージ内のどのディレクトリ VPK も使用していないチャンク</value>
   </data>
-  <data name="Library_CloseTheDetailsPanelEsc" xml:space="preserve">
-    <value>詳細パネルを閉じる、Esc</value>
-  </data>
   <data name="Library_ComparedWithTheModsChosen" xml:space="preserve">
     <value>「{0}」で選択されている MOD と、その読み込み順で比較しています。{1}</value>
   </data>
@@ -1370,9 +1334,6 @@
   </data>
   <data name="Library_DecisionTheApprovalExpiredBecause" xml:space="preserve">
     <value>判断: 検査ポリシーが変更されたため、承認は期限切れになりました。すでにゲームにあるものは、判断するまでそのまま残ります。</value>
-  </data>
-  <data name="Library_DetailsPanelWidth" xml:space="preserve">
-    <value>詳細パネルの幅</value>
   </data>
   <data name="Library_Disable" xml:space="preserve">
     <value>無効にする</value>
@@ -1397,9 +1358,6 @@
   </data>
   <data name="Library_FrogLockCouldNotIndexThe" xml:space="preserve">
     <value>FrogLock はこの VPK のパスをインデックス化できませんでした: {0}。どの MOD とファイルを共有しているかは不明です。</value>
-  </data>
-  <data name="Library_GameInterfaceLayoutOrStyle" xml:space="preserve">
-    <value>ゲーム UI のレイアウトまたはスタイル</value>
   </data>
   <data name="Library_GameInterfaceScript" xml:space="preserve">
     <value>ゲーム UI のスクリプト</value>
@@ -1437,9 +1395,6 @@
   <data name="Library_LibraryMods" xml:space="preserve">
     <value>ライブラリの MOD</value>
   </data>
-  <data name="Library_Local" xml:space="preserve">
-    <value>ローカル</value>
-  </data>
   <data name="Library_ManageFiles" xml:space="preserve">
     <value>ファイルを管理…</value>
   </data>
@@ -1452,9 +1407,6 @@
   <data name="Library_ModsZip7zVpk" xml:space="preserve">
     <value>MOD (.zip、.7z、.vpk)</value>
   </data>
-  <data name="Library_NeedAttention" xml:space="preserve">
-    <value>要確認</value>
-  </data>
   <data name="Library_NoDeclaredVersion" xml:space="preserve">
     <value>、バージョンの申告なし</value>
   </data>
@@ -1466,9 +1418,6 @@
   </data>
   <data name="Library_NoFindingsThisIsNot" xml:space="preserve">
     <value>検出事項なし {0}。これはゲーム内での MOD の動作を保証するものではありません。</value>
-  </data>
-  <data name="Library_NoItemMatchesTheSearch" xml:space="preserve">
-    <value>検索とフィルターに一致する項目はありません。</value>
   </data>
   <data name="Library_NoProfileChoosesIt" xml:space="preserve">
     <value>どのプロファイルでも選択されていません。</value>
@@ -1485,9 +1434,6 @@
   <data name="Library_NotApplicableItIsA" xml:space="preserve">
     <value>該当なし: ローカルファイルです</value>
   </data>
-  <data name="Library_NotChecked" xml:space="preserve">
-    <value>未チェック</value>
-  </data>
   <data name="Library_NotChosen" xml:space="preserve">
     <value>無効</value>
   </data>
@@ -1496,9 +1442,6 @@
   </data>
   <data name="Library_NotInAnySavedRevision" xml:space="preserve">
     <value>保存されたリビジョンにはまだ含まれていません。</value>
-  </data>
-  <data name="Library_NotSortedPressToSort" xml:space="preserve">
-    <value>{0}。並べ替えなし。押すと昇順に並べ替えます。</value>
   </data>
   <data name="Library_Of" xml:space="preserve">
     <value>{0}/{1} {2}。</value>
@@ -1512,9 +1455,6 @@
   <data name="Library_OfFailed" xml:space="preserve">
     <value>{0}/{1} {2} · {3} 件失敗。</value>
   </data>
-  <data name="Library_Origin" xml:space="preserve">
-    <value>入手元: {0}</value>
-  </data>
   <data name="Library_OtherFileSetAsideAnd" xml:space="preserve">
     <value>その他のファイル: 別に保管され、使用されません</value>
   </data>
@@ -1526,9 +1466,6 @@
   </data>
   <data name="Library_PackageSource" xml:space="preserve">
     <value>パッケージの入手元</value>
-  </data>
-  <data name="Library_PanelTabs" xml:space="preserve">
-    <value>パネルのタブ</value>
   </data>
   <data name="Library_PendRemove" xml:space="preserve">
     <value>削除待ち</value>
@@ -1570,22 +1507,16 @@
     <value>失敗したものを再試行</value>
   </data>
   <data name="Library_ReviewRequiredCheckTheInspection" xml:space="preserve">
-    <value>確認が必要: 選択するには、検査タブを確認してこれらのファイルを承認してください。</value>
+    <value>確認が必要: ページを開いて、これらのファイルを使うか決めてください。</value>
   </data>
   <data name="Library_ReviewRequiredFindingsFilesThat" xml:space="preserve">
     <value>確認が必要 {0}: 検出事項 {1} 件。VPK 以外のファイルは配置も実行もされません。VPK の中身は、承認するとゲームに反映されます。</value>
-  </data>
-  <data name="Library_ReviewUpdate" xml:space="preserve">
-    <value>更新を確認…</value>
   </data>
   <data name="Library_Revision" xml:space="preserve">
     <value>「{0}」、リビジョン {1} · {2} {3} · {4}</value>
   </data>
   <data name="Library_Saved" xml:space="preserve">
     <value>保存済み</value>
-  </data>
-  <data name="Library_Search" xml:space="preserve">
-    <value>検索:「{0}」</value>
   </data>
   <data name="Library_SearchTheLibrary" xml:space="preserve">
     <value>ライブラリを検索</value>
@@ -1595,9 +1526,6 @@
   </data>
   <data name="Library_Set" xml:space="preserve">
     <value>セット {0}{1}: {2} {3}、{4}</value>
-  </data>
-  <data name="Library_SharesFilesWith" xml:space="preserve">
-    <value>ファイルを共有</value>
   </data>
   <data name="Library_SharesFilesWith2" xml:space="preserve">
     <value>{0} とファイルを共有</value>
@@ -1613,24 +1541,6 @@
   </data>
   <data name="Library_SharesNoFilesWithWhat" xml:space="preserve">
     <value>分析済みのものとはファイルを共有していません。{0} 件は未分析</value>
-  </data>
-  <data name="Library_SortedAscendingPressToSort" xml:space="preserve">
-    <value>{0}。昇順。押すと降順に並べ替えます。</value>
-  </data>
-  <data name="Library_SortedDescendingPressToReturn" xml:space="preserve">
-    <value>{0}。降順。押すとライブラリの順序に戻ります。</value>
-  </data>
-  <data name="Library_SourceFilter" xml:space="preserve">
-    <value>入手元フィルター</value>
-  </data>
-  <data name="Library_Status" xml:space="preserve">
-    <value>状態: {0}</value>
-  </data>
-  <data name="Library_StatusFilter" xml:space="preserve">
-    <value>状態フィルター</value>
-  </data>
-  <data name="Library_Summary" xml:space="preserve">
-    <value>概要</value>
   </data>
   <data name="Library_SystemScript" xml:space="preserve">
     <value>システムスクリプト</value>
@@ -1718,12 +1628,6 @@
   </data>
   <data name="Library_WithOn" xml:space="preserve">
     <value>{0}、{1}</value>
-  </data>
-  <data name="Library_WithUnappliedChanges" xml:space="preserve">
-    <value>未適用の変更あり</value>
-  </data>
-  <data name="Library_WithUpdate" xml:space="preserve">
-    <value>更新あり</value>
   </data>
   <data name="Library_WithoutAnInstallationTheLibrary" xml:space="preserve">
     <value>インストール先がないため、ライブラリは読み取り専用です。MOD を選択するには Deadlock のフォルダーを選んでください。</value>
@@ -2653,7 +2557,7 @@
     <value>「{0}」は選択中のプロファイルです。削除する前に、代わりのプロファイルを選んでください。何も削除されていません。</value>
   </data>
   <data name="Profile_InitialName" xml:space="preserve">
-    <value>メインプロファイル</value>
+    <value>Main</value>
   </data>
   <data name="Profile_NameEmpty" xml:space="preserve">
     <value>プロファイルの名前を入力してください。何も保存されていません。</value>
@@ -4089,9 +3993,6 @@
   <data name="Update_CouldNotCheck" xml:space="preserve">
     <value>確認できませんでした: {0} お使いのコピーは変わりません。</value>
   </data>
-  <data name="Explore_Mods" xml:space="preserve">
-    <value>MOD</value>
-  </data>
   <data name="Explore_Sounds" xml:space="preserve">
     <value>サウンド</value>
   </data>
@@ -4101,38 +4002,8 @@
   <data name="Explore_SoundsLower" xml:space="preserve">
     <value>サウンド</value>
   </data>
-  <data name="Explore_SectionLabel" xml:space="preserve">
-    <value>セクション</value>
-  </data>
   <data name="Explore_Relevance" xml:space="preserve">
     <value>関連度</value>
-  </data>
-  <data name="Explore_RecentlyUpdated" xml:space="preserve">
-    <value>最近更新</value>
-  </data>
-  <data name="Explore_Published" xml:space="preserve">
-    <value>公開日</value>
-  </data>
-  <data name="Explore_UpdatedField" xml:space="preserve">
-    <value>更新日</value>
-  </data>
-  <data name="Explore_AnyDate" xml:space="preserve">
-    <value>すべての日付</value>
-  </data>
-  <data name="Explore_Last24Hours" xml:space="preserve">
-    <value>24 時間以内</value>
-  </data>
-  <data name="Explore_Last7Days" xml:space="preserve">
-    <value>7 日間</value>
-  </data>
-  <data name="Explore_Last14Days" xml:space="preserve">
-    <value>14 日間</value>
-  </data>
-  <data name="Explore_Last28Days" xml:space="preserve">
-    <value>28 日間</value>
-  </data>
-  <data name="Explore_ThisYear" xml:space="preserve">
-    <value>今年</value>
   </data>
   <data name="Explore_CatalogFrom" xml:space="preserve">
     <value>{0} 時点のローカルカタログ</value>
@@ -4158,12 +4029,6 @@
   <data name="Explore_SyncingOf" xml:space="preserve">
     <value>同期中: {0}/{1} {2}</value>
   </data>
-  <data name="Explore_PartialCoverageOf" xml:space="preserve">
-    <value>一部のみ: {1} {2} 中 {0} を保存済み</value>
-  </data>
-  <data name="Explore_PartialCoverage" xml:space="preserve">
-    <value>一部のみ: {0} {1} を保存済み</value>
-  </data>
   <data name="Explore_StaleCatalog" xml:space="preserve">
     <value>古いデータ: カタログは {0} {1} に更新</value>
   </data>
@@ -4182,69 +4047,6 @@
   <data name="Explore_ReceivedNotSaved" xml:space="preserve">
     <value>受信しましたが保存されていません。オフラインでは利用できません</value>
   </data>
-  <data name="Explore_IncludesChip" xml:space="preserve">
-    <value>含む: {0}</value>
-  </data>
-  <data name="Explore_ExcludesChip" xml:space="preserve">
-    <value>除外: {0}</value>
-  </data>
-  <data name="Explore_AuthorChip" xml:space="preserve">
-    <value>作者: {0}</value>
-  </data>
-  <data name="Explore_PublishedSinceChip" xml:space="preserve">
-    <value>{0} 以降に公開</value>
-  </data>
-  <data name="Explore_UpdatedSinceChip" xml:space="preserve">
-    <value>{0} 以降に更新</value>
-  </data>
-  <data name="Explore_IncludeCategory" xml:space="preserve">
-    <value>{0} を含む</value>
-  </data>
-  <data name="Explore_ExcludeCategory" xml:space="preserve">
-    <value>{0} を除外</value>
-  </data>
-  <data name="Explore_Include" xml:space="preserve">
-    <value>含む</value>
-  </data>
-  <data name="Explore_Exclude" xml:space="preserve">
-    <value>除外</value>
-  </data>
-  <data name="Explore_CategoriesAndHeroes" xml:space="preserve">
-    <value>カテゴリとヒーロー</value>
-  </data>
-  <data name="Explore_FindCategoryOrHero" xml:space="preserve">
-    <value>カテゴリまたはヒーローを検索</value>
-  </data>
-  <data name="Explore_CategoriesHelp" xml:space="preserve">
-    <value>「含む」はそのカテゴリとサブカテゴリを表示し、「除外」はそれらを除きます。ヒーローは GameBanana のカテゴリです。</value>
-  </data>
-  <data name="Explore_NoCategoriesYet" xml:space="preserve">
-    <value>カタログが同期されるか結果が得られると、カテゴリが表示されます。</value>
-  </data>
-  <data name="Explore_Author" xml:space="preserve">
-    <value>作者</value>
-  </data>
-  <data name="Explore_ExactAuthor" xml:space="preserve">
-    <value>作者名の完全一致 (大文字小文字とアクセントは区別しない)</value>
-  </data>
-  <data name="Explore_Apply" xml:space="preserve">
-    <value>適用</value>
-  </data>
-  <data name="Explore_Date" xml:space="preserve">
-    <value>日付</value>
-  </data>
-  <data name="Explore_DateField" xml:space="preserve">
-    <value>項目</value>
-  </data>
-  <data name="Explore_DateRange" xml:space="preserve">
-    <value>期間</value>
-  </data>
-  <data name="Explore_LocalZone" xml:space="preserve">
-    <value>期間の境界は、検索時にローカル時刻 ({0}) で計算されます。</value>
-  </data>
-  <data name="Explore_LocalFiltersPaused" xml:space="preserve">
-    <value>ダウンロード数順は GameBanana が提供しています。除外、作者、日付は、別の並び順に切り替えると再び適用されます。</value>
-  </data>
   <data name="Explore_Refresh" xml:space="preserve">
     <value>更新</value>
   </data>
@@ -4253,72 +4055,6 @@
   </data>
   <data name="Explore_SearchGameBanana" xml:space="preserve">
     <value>GameBanana を検索</value>
-  </data>
-  <data name="Explore_SearchCatalogCtrlF" xml:space="preserve">
-    <value>カタログを検索 (Ctrl+F)</value>
-  </data>
-  <data name="Explore_WithCount" xml:space="preserve">
-    <value>{0} ({1})</value>
-  </data>
-  <data name="Explore_BetweenDates" xml:space="preserve">
-    <value>期間を指定</value>
-  </data>
-  <data name="Explore_DateFrom" xml:space="preserve">
-    <value>開始</value>
-  </data>
-  <data name="Explore_DateTo" xml:space="preserve">
-    <value>終了</value>
-  </data>
-  <data name="Explore_DateFromName" xml:space="preserve">
-    <value>開始日 (その日を含む、yyyy/mm/dd)</value>
-  </data>
-  <data name="Explore_DateToName" xml:space="preserve">
-    <value>終了日 (その日を含む、yyyy/mm/dd)</value>
-  </data>
-  <data name="Explore_DateFormatHint" xml:space="preserve">
-    <value>yyyy/mm/dd</value>
-  </data>
-  <data name="Format_DateInput" xml:space="preserve">
-    <value>yyyy/M/d</value>
-  </data>
-  <data name="Explore_DateEdgesHelp" xml:space="preserve">
-    <value>開始日はその日の 00:00 から、終了日はその日全体を含みます。日付は {0} の形式で入力してください。片方は空欄でもかまいません。</value>
-  </data>
-  <data name="Explore_DateNotRecognized" xml:space="preserve">
-    <value>「{0}」は日付ではありません。期間は適用されず、日付フィルターは変わっていません。{1} の形式で入力してください。</value>
-  </data>
-  <data name="Explore_DateNeedsOneSide" xml:space="preserve">
-    <value>開始日または終了日の少なくとも一方を入力してください。期間は適用されず、日付フィルターは変わっていません。</value>
-  </data>
-  <data name="Explore_DateFromAfterTo" xml:space="preserve">
-    <value>開始日が終了日より後です。期間は適用されず、日付フィルターは変わっていません。どちらかの日付を変更してください。</value>
-  </data>
-  <data name="Explore_PublishedBetweenChip" xml:space="preserve">
-    <value>{0} から {1} より前までに公開</value>
-  </data>
-  <data name="Explore_UpdatedBetweenChip" xml:space="preserve">
-    <value>{0} から {1} より前までに更新</value>
-  </data>
-  <data name="Explore_PublishedBeforeChip" xml:space="preserve">
-    <value>{0} より前に公開</value>
-  </data>
-  <data name="Explore_UpdatedBeforeChip" xml:space="preserve">
-    <value>{0} より前に更新</value>
-  </data>
-  <data name="Explore_View" xml:space="preserve">
-    <value>表示</value>
-  </data>
-  <data name="Explore_ResultsView" xml:space="preserve">
-    <value>結果をカードまたはリストで表示</value>
-  </data>
-  <data name="Explore_Cards" xml:space="preserve">
-    <value>カード</value>
-  </data>
-  <data name="Explore_List" xml:space="preserve">
-    <value>リスト</value>
-  </data>
-  <data name="Explore_InYourLibrary" xml:space="preserve">
-    <value>ライブラリにあります</value>
   </data>
   <data name="Explore_InYourLibraryName" xml:space="preserve">
     <value>{0} ライブラリにあります。</value>
@@ -4335,15 +4071,6 @@
   <data name="Settings_GameBananaCatalogAndImagesDetail" xml:space="preserve">
     <value>FrogLock は GameBanana のカタログとサムネイルに問い合わせ、指示があったときに MOD のファイルをダウンロードします。いずれも許可がある場合に限ります。</value>
   </data>
-  <data name="Explore_FullPassOnRequest" xml:space="preserve">
-    <value>カタログ全体を検索するには「更新」を押してください。GameBanana から 1 秒に 1 ページずつ、1 回だけダウンロードします。</value>
-  </data>
-  <data name="Explore_FullPassOnRequestPages" xml:space="preserve">
-    <value>カタログ全体を検索するには「更新」を押してください。GameBanana から {0} ページを 1 秒に 1 ページずつ、1 回だけダウンロードします。</value>
-  </data>
-  <data name="Explore_AmongSaved" xml:space="preserve">
-    <value>保存済みの中に {0} {1}</value>
-  </data>
   <data name="ModDetail_ViewOnGameBanana" xml:space="preserve">
     <value>GameBanana で表示</value>
   </data>
@@ -4353,35 +4080,11 @@
   <data name="ModDetail_TheBrowserDidNotOpen" xml:space="preserve">
     <value>ブラウザーが開きませんでした。何も変更されていません。上のアドレスをコピーして、ブラウザーで開いてください。</value>
   </data>
-  <data name="Explore_ViewsOnGameBanana" xml:space="preserve">
-    <value>GameBanana での閲覧数 {0}</value>
-  </data>
-  <data name="Explore_AuthorAndCategory" xml:space="preserve">
-    <value>作者とカテゴリ</value>
-  </data>
-  <data name="Explore_RatingHeader" xml:space="preserve">
-    <value>評価</value>
-  </data>
-  <data name="Explore_LikesHeader" xml:space="preserve">
-    <value>GameBanana でのいいね</value>
-  </data>
-  <data name="Explore_ViewsHeader" xml:space="preserve">
-    <value>GameBanana での閲覧数</value>
-  </data>
   <data name="Explore_ClearSearch" xml:space="preserve">
     <value>検索をクリア</value>
   </data>
   <data name="Explore_ClearSearchAndFilters" xml:space="preserve">
     <value>検索とフィルターをクリア</value>
-  </data>
-  <data name="Explore_AdultBlurredChip" xml:space="preserve">
-    <value>成人向けコンテンツ: ぼかす</value>
-  </data>
-  <data name="Explore_AdultShownChip" xml:space="preserve">
-    <value>成人向けコンテンツ: 表示</value>
-  </data>
-  <data name="Explore_CategoryChildren" xml:space="preserve">
-    <value>{0} のサブカテゴリ。{1}。</value>
   </data>
   <data name="Profiles_SelectedChangesInGameRev" xml:space="preserve">
     <value>選択中 · 未適用の変更あり · ゲーム内: リビジョン {0}</value>
@@ -4449,9 +4152,6 @@
   <data name="Common_Filters" xml:space="preserve">
     <value>フィルター</value>
   </data>
-  <data name="Library_FiltersNamed" xml:space="preserve">
-    <value>フィルター: 状態、ヒーロー、入手元</value>
-  </data>
   <data name="PlanReview_TargetInstallation" xml:space="preserve">
     <value>対象のインストール先</value>
   </data>
@@ -4494,23 +4194,8 @@
   <data name="Activity_ChooseARow" xml:space="preserve">
     <value>行を選ぶと、詳細がすべて表示されます。</value>
   </data>
-  <data name="Explore_FiltersNamed" xml:space="preserve">
-    <value>フィルター: カテゴリとヒーロー、作者、日付、成人向けコンテンツ</value>
-  </data>
-  <data name="Explore_FilterSections" xml:space="preserve">
-    <value>フィルターのセクション</value>
-  </data>
-  <data name="Explore_LikesCount" xml:space="preserve">
-    <value>いいね {0}</value>
-  </data>
-  <data name="Explore_ViewsCount" xml:space="preserve">
-    <value>閲覧数 {0}</value>
-  </data>
   <data name="Explore_FiguresFrom" xml:space="preserve">
     <value>日付と数値は {0} 時点</value>
-  </data>
-  <data name="Explore_AdultSavedNote" xml:space="preserve">
-    <value>ここで選んだ内容は設定に保存されます。</value>
   </data>
   <data name="ModDetail_MoreFacts" xml:space="preserve">
     <value>詳細情報</value>
@@ -4526,9 +4211,6 @@
   </data>
   <data name="Shell_InGameStatus" xml:space="preserve">
     <value>ゲーム内: {0}</value>
-  </data>
-  <data name="Explore_Count" xml:space="preserve">
-    <value>{0} {1}</value>
   </data>
   <data name="Order_LayerPosition" xml:space="preserve">
     <value>{0} レイヤー、位置 {1}</value>
@@ -4719,9 +4401,6 @@
   <data name="Shell_ApplyNow" xml:space="preserve">
     <value>適用</value>
   </data>
-  <data name="Library_SortBy" xml:space="preserve">
-    <value>並べ替え</value>
-  </data>
   <data name="PlanReview_LineOfGameinfogiLoadsAfter" xml:space="preserve">
     <value>gameinfo.gi の {0} 行目 (別のプログラムによるもの): FrogLock のフォルダーより後に読み込まれます。FrogLock はこれに触れません。両方が同じものを変更する場合は、お使いのものが優先されます。</value>
   </data>
@@ -4742,18 +4421,6 @@
   </data>
   <data name="Onboarding_WhyItCannotBeApplied" xml:space="preserve">
     <value>適用できない理由</value>
-  </data>
-  <data name="Library_HeroChip" xml:space="preserve">
-    <value>ヒーロー: {0}</value>
-  </data>
-  <data name="Library_Hero" xml:space="preserve">
-    <value>ヒーロー</value>
-  </data>
-  <data name="Library_HeroFilter" xml:space="preserve">
-    <value>ヒーローのフィルター</value>
-  </data>
-  <data name="Library_NoHeroInTheLibrary" xml:space="preserve">
-    <value>ライブラリには GameBanana のヒーロースキンの MOD がありません。</value>
   </data>
   <data name="Library_NotImportedOne" xml:space="preserve">
     <value>「{0}」はインポートされませんでした。インポートできるのは .zip、.7z、.vpk ファイルだけです。FrogLock は .rar ファイルを開きません。</value>
@@ -4883,5 +4550,548 @@
   </data>
   <data name="Tools_GameChangesInProgressHint" xml:space="preserve">
     <value>FrogLock がゲームに適用する変更、起動したゲーム、外に移動するものは、その間ここに表示されます。段階とキャンセル方法も表示されます。</value>
+  </data>
+  <data name="Library_BackToMyModsAltLeft" xml:space="preserve">
+    <value>「マイ MOD」に戻る、Alt+Left</value>
+  </data>
+  <data name="Library_Checking" xml:space="preserve">
+    <value>確認中</value>
+  </data>
+  <data name="Library_ChooseFile" xml:space="preserve">
+    <value>ファイルを選択</value>
+  </data>
+  <data name="Library_ChooseWhichFile" xml:space="preserve">
+    <value>使うファイルを選択</value>
+  </data>
+  <data name="Library_FromYourComputer" xml:space="preserve">
+    <value>この PC のファイル</value>
+  </data>
+  <data name="Library_GameInterfaceLayout" xml:space="preserve">
+    <value>ゲーム UI のレイアウト: コードを含むことがあります</value>
+  </data>
+  <data name="Library_GameInterfaceStyle" xml:space="preserve">
+    <value>ゲーム UI のスタイル: コードは含められません</value>
+  </data>
+  <data name="Library_InProfile" xml:space="preserve">
+    <value>プロファイル「{0}」</value>
+  </data>
+  <data name="Library_LoadOrder" xml:space="preserve">
+    <value>読み込み順</value>
+  </data>
+  <data name="Library_LocalFile" xml:space="preserve">
+    <value>ローカルファイル</value>
+  </data>
+  <data name="Library_NoModMatches" xml:space="preserve">
+    <value>一致する MOD はありません。MOD はそのままです。検索を変えるか、フィルターを解除してください。</value>
+  </data>
+  <data name="Library_OnYourComputer" xml:space="preserve">
+    <value>この PC 上</value>
+  </data>
+  <data name="Library_ReasonInterfaceCode" xml:space="preserve">
+    <value>ゲーム UI のコードを含みます</value>
+  </data>
+  <data name="Library_ReasonNoReport" xml:space="preserve">
+    <value>検査レポートがありません</value>
+  </data>
+  <data name="Library_ReasonNotDecided" xml:space="preserve">
+    <value>判断待ち</value>
+  </data>
+  <data name="Library_ReasonProgram" xml:space="preserve">
+    <value>プログラムを含みます</value>
+  </data>
+  <data name="Library_ReasonScript" xml:space="preserve">
+    <value>スクリプトを含みます</value>
+  </data>
+  <data name="Library_ReviewBecause" xml:space="preserve">
+    <value>{0}: 確認</value>
+  </data>
+  <data name="Library_ReviewExplanation" xml:space="preserve">
+    <value>{0}。中身が実行されることはなく、判断するまで FrogLock はゲームにコピーしません。使う場合はこれらのファイルを承認し、使わない場合はブロックしたままにしてください。</value>
+  </data>
+  <data name="Library_Select" xml:space="preserve">
+    <value>選択</value>
+  </data>
+  <data name="Library_SelectSeveral" xml:space="preserve">
+    <value>複数の MOD を選んで、まとめて有効化・無効化・削除する</value>
+  </data>
+  <data name="Library_Show" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="Library_StopSelecting" xml:space="preserve">
+    <value>選択を終了</value>
+  </data>
+  <data name="Library_StopUsingUpdates" xml:space="preserve">
+    <value>更新をキャンセル: ダウンロード中のものは「ダウンロード」で続き、インストール済みのものは変わりません</value>
+  </data>
+  <data name="Library_TechnicalDetails" xml:space="preserve">
+    <value>技術的な詳細</value>
+  </data>
+  <data name="Library_Update" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Library_UpdateAll" xml:space="preserve">
+    <value>すべて更新 ({0})</value>
+  </data>
+  <data name="Library_UpdateNamed" xml:space="preserve">
+    <value>{0} を更新</value>
+  </data>
+  <data name="Library_UpdatePercent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Library_UpdateWaitsForYou" xml:space="preserve">
+    <value>新しいバージョンが判断を待っています。使うファイルを選ぶか、内容を確認してください。それまでは今のバージョンのままです。</value>
+  </data>
+  <data name="Library_Updated" xml:space="preserve">
+    <value>更新済み</value>
+  </data>
+  <data name="Library_UpdatingOf" xml:space="preserve">
+    <value>{1} 件中 {0} 件目を更新中</value>
+  </data>
+  <data name="Library_WithNotices" xml:space="preserve">
+    <value>要対応</value>
+  </data>
+  <data name="Explore_TypeSkins" xml:space="preserve">
+    <value>スキン</value>
+  </data>
+  <data name="Explore_TypeFixes" xml:space="preserve">
+    <value>快適化と修正</value>
+  </data>
+  <data name="Explore_TypeAnimations" xml:space="preserve">
+    <value>アニメーション</value>
+  </data>
+  <data name="Explore_TypeModels" xml:space="preserve">
+    <value>モデル</value>
+  </data>
+  <data name="Explore_TypeMaps" xml:space="preserve">
+    <value>マップ</value>
+  </data>
+  <data name="Explore_TypeOther" xml:space="preserve">
+    <value>その他</value>
+  </data>
+  <data name="Explore_Trending" xml:space="preserve">
+    <value>トレンド</value>
+  </data>
+  <data name="Explore_Newest" xml:space="preserve">
+    <value>新着</value>
+  </data>
+  <data name="Explore_FindHero" xml:space="preserve">
+    <value>ヒーローを検索</value>
+  </data>
+  <data name="Explore_NoHeroMatches" xml:space="preserve">
+    <value>一致するヒーローはいません。</value>
+  </data>
+  <data name="Explore_NoHeroesYet" xml:space="preserve">
+    <value>ヒーローは GameBanana のカテゴリと一緒に届きます。閲覧中に一度だけ取得します。</value>
+  </data>
+  <data name="Explore_DownloadName" xml:space="preserve">
+    <value>{0} をダウンロード</value>
+  </data>
+  <data name="Settings_Updates" xml:space="preserve">
+    <value>アップデート</value>
+  </data>
+  <data name="Settings_CheckForFrogLockUpdates" xml:space="preserve">
+    <value>FrogLock のアップデートを確認</value>
+  </data>
+  <data name="AppUpdate_Sends" xml:space="preserve">
+    <value>起動時、「今すぐ確認」を押したとき、アップデート時に、IP アドレスと FrogLock のバージョン。ライブラリの内容は送りません。</value>
+  </data>
+  <data name="AppUpdate_ConsentKeywords" xml:space="preserve">
+    <value>アップデート github ネットワーク インターネット 許可 バージョン</value>
+  </data>
+  <data name="AppUpdate_SidebarLabel" xml:space="preserve">
+    <value>新しいバージョン</value>
+  </data>
+  <data name="AppUpdate_SidebarName" xml:space="preserve">
+    <value>FrogLock の新しいバージョン: {0}。設定 › アップデートを開きます。</value>
+  </data>
+  <data name="AppUpdate_Title" xml:space="preserve">
+    <value>FrogLock のバージョン</value>
+  </data>
+  <data name="AppUpdate_Consequence" xml:space="preserve">
+    <value>FrogLock は GitHub のページで新しいバージョンを探し、FrogSpace Studio が署名したものだけをインストールします。アップデートしても MOD、プロファイル、設定は変わりません。</value>
+  </data>
+  <data name="AppUpdate_Keywords" xml:space="preserve">
+    <value>アップデート 更新 新しいバージョン リリース github ダウンロード インストール</value>
+  </data>
+  <data name="AppUpdate_NotChecked" xml:space="preserve">
+    <value>未確認</value>
+  </data>
+  <data name="AppUpdate_Checking" xml:space="preserve">
+    <value>確認中…</value>
+  </data>
+  <data name="AppUpdate_UpToDate" xml:space="preserve">
+    <value>最新</value>
+  </data>
+  <data name="AppUpdate_Available" xml:space="preserve">
+    <value>バージョン {0} があります</value>
+  </data>
+  <data name="AppUpdate_Downloading" xml:space="preserve">
+    <value>{0} をダウンロード中</value>
+  </data>
+  <data name="AppUpdate_Closing" xml:space="preserve">
+    <value>{0} をインストール中</value>
+  </data>
+  <data name="AppUpdate_CouldNotCheck" xml:space="preserve">
+    <value>確認できませんでした</value>
+  </data>
+  <data name="AppUpdate_Rejected" xml:space="preserve">
+    <value>通知を拒否しました</value>
+  </data>
+  <data name="AppUpdate_Withdrawn" xml:space="preserve">
+    <value>確認は取り消し済み</value>
+  </data>
+  <data name="AppUpdate_NotConfigured" xml:space="preserve">
+    <value>このビルドでは使えません</value>
+  </data>
+  <data name="AppUpdate_YouHave" xml:space="preserve">
+    <value>現在のバージョンは {0} です。</value>
+  </data>
+  <data name="AppUpdate_CheckedAt" xml:space="preserve">
+    <value>現在のバージョンは {0} です。{1} {2} に確認しました。</value>
+  </data>
+  <data name="AppUpdate_ReleaseFacts" xml:space="preserve">
+    <value>現在のバージョンは {0} です。公開 {1} · {2} · FrogSpace Studio の署名付き。</value>
+  </data>
+  <data name="AppUpdate_ClosingDetail" xml:space="preserve">
+    <value>署名とチェックサムを確認しました。FrogLock は {0} をインストールするために閉じ、自動で再び開きます。</value>
+  </data>
+  <data name="AppUpdate_Unreachable" xml:space="preserve">
+    <value>GitHub に接続できません。FrogLock はそのままです。次に開いたときにもう一度確認します。</value>
+  </data>
+  <data name="AppUpdate_NotPublished" xml:space="preserve">
+    <value>最新リリースには署名付きのバージョン通知がまだありません。FrogLock はそのままです。</value>
+  </data>
+  <data name="AppUpdate_Refused" xml:space="preserve">
+    <value>応答が FrogLock のネットワーク規則に合わなかったため破棄しました。何もインストールしていません。</value>
+  </data>
+  <data name="AppUpdate_RejectedDetail" xml:space="preserve">
+    <value>バージョン通知を拒否しました: {0}。何もインストールせず、FrogLock はそのままです。</value>
+  </data>
+  <data name="AppUpdate_WithdrawnDetail" xml:space="preserve">
+    <value>アップデートの確認を取り消しました。GitHub には何も要求しません。もう一度確認するには、下で許可してください。</value>
+  </data>
+  <data name="AppUpdate_NotConfiguredDetail" xml:space="preserve">
+    <value>このビルドには FrogSpace Studio の鍵がないため、アップデートを受け付けません。GitHub で公開されたバージョンをインストールしてください。</value>
+  </data>
+  <data name="AppUpdate_WhatsNew" xml:space="preserve">
+    <value>新機能</value>
+  </data>
+  <data name="AppUpdate_GameOpen" xml:space="preserve">
+    <value>アップデートするには Deadlock を閉じてください。新しいバージョンはここに残ります。</value>
+  </data>
+  <data name="AppUpdate_GameOperationPending" xml:space="preserve">
+    <value>ゲームへの変更が実行中か、復旧待ちです。終わってからアップデートしてください。</value>
+  </data>
+  <data name="AppUpdate_CorruptDownload" xml:space="preserve">
+    <value>ダウンロードしたものが署名付きチェックサムと一致しなかったため削除しました。何もインストールしていません。もう一度お試しください。</value>
+  </data>
+  <data name="AppUpdate_DownloadFailed" xml:space="preserve">
+    <value>インストーラーが完全に届きませんでした。FrogLock はそのままです。後でもう一度お試しください。</value>
+  </data>
+  <data name="AppUpdate_Received" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="AppUpdate_Update" xml:space="preserve">
+    <value>アップデート</value>
+  </data>
+  <data name="AppUpdate_CheckNow" xml:space="preserve">
+    <value>今すぐ確認</value>
+  </data>
+  <data name="AppUpdate_UpdateHint" xml:space="preserve">
+    <value>FrogLock は閉じて新しいバージョンをインストールし、再び開きます。</value>
+  </data>
+  <data name="AppUpdate_RejectMalformed" xml:space="preserve">
+    <value>有効な通知ではありません</value>
+  </data>
+  <data name="AppUpdate_RejectUnknownKey" xml:space="preserve">
+    <value>この FrogLock が知らない鍵で署名されています</value>
+  </data>
+  <data name="AppUpdate_RejectRevokedKey" xml:space="preserve">
+    <value>取り消された鍵で署名されています</value>
+  </data>
+  <data name="AppUpdate_RejectBadSignature" xml:space="preserve">
+    <value>署名が内容と一致しません</value>
+  </data>
+  <data name="AppUpdate_RejectBadManifest" xml:space="preserve">
+    <value>Windows 版 FrogLock 用ではありません</value>
+  </data>
+  <data name="AppUpdate_RejectRevocation" xml:space="preserve">
+    <value>鍵を取り消せるのは予備の鍵だけです</value>
+  </data>
+  <data name="AppUpdate_RejectExpired" xml:space="preserve">
+    <value>有効期限が切れています</value>
+  </data>
+  <data name="AppUpdate_RejectOlder" xml:space="preserve">
+    <value>すでに受け取った通知より古いものです</value>
+  </data>
+  <data name="Explore_TypeWips" xml:space="preserve">
+    <value>WiP</value>
+  </data>
+  <data name="Explore_TypeCollections" xml:space="preserve">
+    <value>コレクション</value>
+  </data>
+  <data name="Explore_WipInDevelopment" xml:space="preserve">
+    <value>開発中</value>
+  </data>
+  <data name="Explore_WipOnHold" xml:space="preserve">
+    <value>中断中</value>
+  </data>
+  <data name="Explore_WipCompleted" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="Explore_WipOne" xml:space="preserve">
+    <value>WiP</value>
+  </data>
+  <data name="Explore_WipMany" xml:space="preserve">
+    <value>WiP</value>
+  </data>
+  <data name="Explore_CollectionOne" xml:space="preserve">
+    <value>コレクション</value>
+  </data>
+  <data name="Explore_CollectionMany" xml:space="preserve">
+    <value>コレクション</value>
+  </data>
+  <data name="Explore_CollectionTag" xml:space="preserve">
+    <value>コレクション</value>
+  </data>
+  <data name="Explore_WipProgressName" xml:space="preserve">
+    <value>作者によると {0} 完了。</value>
+  </data>
+  <data name="Explore_BackToCollections" xml:space="preserve">
+    <value>コレクションに戻る、Esc</value>
+  </data>
+  <data name="Explore_NoWipMatches" xml:space="preserve">
+    <value>検索とフィルターに一致する WiP はありません。</value>
+  </data>
+  <data name="Explore_NoCollectionMatches" xml:space="preserve">
+    <value>検索に一致するコレクションはありません。</value>
+  </data>
+  <data name="Explore_CollectionHasNothing" xml:space="preserve">
+    <value>このコレクションには、ここに表示できる Deadlock の MOD がありません。</value>
+  </data>
+  <data name="Common_ByAuthor" xml:space="preserve">
+    <value>作者: {0}</value>
+  </data>
+  <data name="Filters_Heroes" xml:space="preserve">
+    <value>ヒーロー</value>
+  </data>
+  <data name="Filters_Categories" xml:space="preserve">
+    <value>カテゴリ</value>
+  </data>
+  <data name="Filters_NoCategories" xml:space="preserve">
+    <value>カテゴリは GameBanana のカタログと一緒に届きます。</value>
+  </data>
+  <data name="Filters_MatchTitle" xml:space="preserve">
+    <value>選択したヒーローとカテゴリ</value>
+  </data>
+  <data name="Filters_Include" xml:space="preserve">
+    <value>含める</value>
+  </data>
+  <data name="Filters_Exclude" xml:space="preserve">
+    <value>除外</value>
+  </data>
+  <data name="Filters_HideOutdated" xml:space="preserve">
+    <value>古いものを隠す</value>
+  </data>
+  <data name="Filters_Default" xml:space="preserve">
+    <value>既定</value>
+  </data>
+  <data name="Filters_SortBy" xml:space="preserve">
+    <value>並び順: {0}</value>
+  </data>
+  <data name="Library_NoHeroesYet" xml:space="preserve">
+    <value>ヒーロー用の MOD を入手すると、ここに表示されます。</value>
+  </data>
+  <data name="Explore_SectionMods" xml:space="preserve">
+    <value>MOD</value>
+  </data>
+  <data name="Explore_SectionsName" xml:space="preserve">
+    <value>カタログのセクション</value>
+  </data>
+  <data name="Explore_ItemCount" xml:space="preserve">
+    <value>MOD {0} 件</value>
+  </data>
+  <data name="Explore_ItemCountOne" xml:space="preserve">
+    <value>MOD 1 件</value>
+  </data>
+  <data name="Collection_Download" xml:space="preserve">
+    <value>コレクションをダウンロード</value>
+  </data>
+  <data name="Collection_DownloadRest" xml:space="preserve">
+    <value>残りをダウンロード ({0})</value>
+  </data>
+  <data name="Collection_Ready" xml:space="preserve">
+    <value>プロファイルの準備完了</value>
+  </data>
+  <data name="Collection_Reading" xml:space="preserve">
+    <value>コレクションを読み込み中: {0}/{1}</value>
+  </data>
+  <data name="Collection_Downloading" xml:space="preserve">
+    <value>ダウンロード中 {0}/{1}</value>
+  </data>
+  <data name="Collection_Explains" xml:space="preserve">
+    <value>ダウンロードするとプロファイル「{0}」が作成・選択され、これらの MOD はそこでのみ有効になります。他のプロファイルは変わりません。</value>
+  </data>
+  <data name="Collection_ActiveIn" xml:space="preserve">
+    <value>「{2}」で {1} 件中 {0} 件が有効です。他のプロファイルは変わりません。</value>
+  </data>
+  <data name="Collection_NeedsChoiceOne" xml:space="preserve">
+    <value>1 件の MOD に複数のファイルがあります。下で開いて使うものを選んでください。</value>
+  </data>
+  <data name="Collection_NeedsChoice" xml:space="preserve">
+    <value>{0} 件の MOD に複数のファイルがあります。下で開いて使うものを選んでください。</value>
+  </data>
+  <data name="Collection_NeedsReviewOne" xml:space="preserve">
+    <value>1 件の MOD は「マイ MOD」にありますが有効ではありません。確認や選択が必要な内容はそこに表示されます。</value>
+  </data>
+  <data name="Collection_NeedsReview" xml:space="preserve">
+    <value>{0} 件の MOD は「マイ MOD」にありますが有効ではありません。確認や選択が必要な内容はそこに表示されます。</value>
+  </data>
+  <data name="Collection_FailedOne" xml:space="preserve">
+    <value>1 件の MOD を GameBanana から取得できませんでした。「残りをダウンロード」でもう一度お試しください。</value>
+  </data>
+  <data name="Collection_Failed" xml:space="preserve">
+    <value>{0} 件の MOD を GameBanana から取得できませんでした。「残りをダウンロード」でもう一度お試しください。</value>
+  </data>
+  <data name="Collection_NothingToInstallOne" xml:space="preserve">
+    <value>1 件の MOD には FrogLock で開けるファイルがないため、ダウンロードされません。</value>
+  </data>
+  <data name="Collection_NothingToInstall" xml:space="preserve">
+    <value>{0} 件の MOD には FrogLock で開けるファイルがないため、ダウンロードされません。</value>
+  </data>
+  <data name="Collection_HiddenNsfwOne" xml:space="preserve">
+    <value>NSFW の MOD 1 件はフィルターで非表示のため、ダウンロードされません。</value>
+  </data>
+  <data name="Collection_HiddenNsfw" xml:space="preserve">
+    <value>NSFW の MOD {0} 件はフィルターで非表示のため、ダウンロードされません。</value>
+  </data>
+  <data name="Collection_UnsupportedOne" xml:space="preserve">
+    <value>1 件は Deadlock の MOD ではないため、ダウンロードされません。</value>
+  </data>
+  <data name="Collection_Unsupported" xml:space="preserve">
+    <value>{0} 件は Deadlock の MOD ではないため、ダウンロードされません。</value>
+  </data>
+  <data name="Explore_SearchMods" xml:space="preserve">
+    <value>MOD や作者を検索</value>
+  </data>
+  <data name="Explore_SearchSounds" xml:space="preserve">
+    <value>サウンドや作者を検索</value>
+  </data>
+  <data name="Explore_SearchWips" xml:space="preserve">
+    <value>WiP や作者を検索</value>
+  </data>
+  <data name="Explore_SearchCollections" xml:space="preserve">
+    <value>コレクションを検索</value>
+  </data>
+  <data name="Library_SearchYourMods" xml:space="preserve">
+    <value>自分の MOD や作者を検索</value>
+  </data>
+  <data name="Filters_AllHeroes" xml:space="preserve">
+    <value>すべてのヒーロー</value>
+  </data>
+  <data name="Filters_AllCategories" xml:space="preserve">
+    <value>すべてのカテゴリー</value>
+  </data>
+  <data name="Filters_SelectedCount" xml:space="preserve">
+    <value>{0} 件選択</value>
+  </data>
+  <data name="Filters_FindCategory" xml:space="preserve">
+    <value>カテゴリーを検索</value>
+  </data>
+  <data name="Filters_NoCategoryMatches" xml:space="preserve">
+    <value>一致するカテゴリーはありません。</value>
+  </data>
+  <data name="Filters_Named" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="Filters_Reset" xml:space="preserve">
+    <value>リセット</value>
+  </data>
+  <data name="Filters_Match" xml:space="preserve">
+    <value>条件</value>
+  </data>
+  <data name="Filters_IncludeHint" xml:space="preserve">
+    <value>選んだヒーローとカテゴリーの MOD だけを表示します。</value>
+  </data>
+  <data name="Filters_ExcludeHint" xml:space="preserve">
+    <value>選んだヒーローとカテゴリーの MOD を非表示にします。</value>
+  </data>
+  <data name="Filters_Updated" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Filters_Added" xml:space="preserve">
+    <value>公開</value>
+  </data>
+  <data name="Filters_AnyTime" xml:space="preserve">
+    <value>指定なし</value>
+  </data>
+  <data name="Filters_LastDay" xml:space="preserve">
+    <value>過去 24 時間</value>
+  </data>
+  <data name="Filters_LastWeek" xml:space="preserve">
+    <value>過去 7 日間</value>
+  </data>
+  <data name="Filters_LastTwoWeeks" xml:space="preserve">
+    <value>過去 14 日間</value>
+  </data>
+  <data name="Filters_LastFourWeeks" xml:space="preserve">
+    <value>過去 28 日間</value>
+  </data>
+  <data name="Filters_ThisYear" xml:space="preserve">
+    <value>今年</value>
+  </data>
+  <data name="Filters_HideNsfw" xml:space="preserve">
+    <value>NSFW を非表示</value>
+  </data>
+  <data name="Filters_OnlyNsfw" xml:space="preserve">
+    <value>NSFW のみ</value>
+  </data>
+  <data name="Filters_RemoveChip" xml:space="preserve">
+    <value>フィルター「{0}」を外す</value>
+  </data>
+  <data name="Filters_ExcludedChip" xml:space="preserve">
+    <value>{0} を除く</value>
+  </data>
+  <data name="Explore_LoadingMore" xml:space="preserve">
+    <value>さらに読み込み中…</value>
+  </data>
+  <data name="Explore_KeepLooking" xml:space="preserve">
+    <value>さらに探す</value>
+  </data>
+  <data name="Explore_FewMatchSoFar" xml:space="preserve">
+    <value>このフィルターに合う MOD はわずかです。もっと古いものがあるかもしれません。</value>
+  </data>
+  <data name="Explore_CouldNotLoadMore" xml:space="preserve">
+    <value>続きを読み込めませんでした: {0}</value>
+  </data>
+  <data name="Settings_StartupAndClosing" xml:space="preserve">
+    <value>起動と終了</value>
+  </data>
+  <data name="Settings_KeepInBackground" xml:space="preserve">
+    <value>閉じてもバックグラウンドで動かす</value>
+  </data>
+  <data name="Settings_KeepInBackgroundConsequence" xml:space="preserve">
+    <value>ウィンドウを閉じても FrogLock は時計の横に残り、次に速く開きます。完全に終了するには、アイコンの「終了」を使います。</value>
+  </data>
+  <data name="Settings_KeepInBackgroundKeywords" xml:space="preserve">
+    <value>バックグラウンド トレイ アイコン 時計 閉じる 終了 メモリ</value>
+  </data>
+  <data name="Settings_OpenWithWindows" xml:space="preserve">
+    <value>Windows の起動時に FrogLock を開く</value>
+  </data>
+  <data name="Settings_OpenWithWindowsConsequence" xml:space="preserve">
+    <value>バックグラウンドで動かす設定なら、ウィンドウを出さずに時計の横で起動します。</value>
+  </data>
+  <data name="Settings_OpenWithWindowsKeywords" xml:space="preserve">
+    <value>起動 スタートアップ サインイン 自動</value>
+  </data>
+  <data name="Settings_OpenWithWindowsBlocked" xml:space="preserve">
+    <value>Windows でオフになっています。Windows の設定 › アプリ › スタートアップで FrogLock をオンにしてください。</value>
+  </data>
+  <data name="Shell_TrayOpen" xml:space="preserve">
+    <value>FrogLock を開く</value>
+  </data>
+  <data name="Shell_TrayQuit" xml:space="preserve">
+    <value>終了</value>
   </data>
 </root>

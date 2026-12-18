@@ -55,6 +55,13 @@ public sealed class ImportLocalMod(
             }
 
             library.Add(batch, entry);
+
+            if (report.Outcome == InspectionOutcome.NoFindings
+                && TrustDecision.StateOf(inspections.DecisionsFor(report.Artifact), report.Inspector) != TrustState.Rejected)
+            {
+                inspections.SaveDecision(batch, new TrustDecision(report.Artifact, report.Inspector, TrustVerdict.Approved, now));
+            }
+
             foreach (var artifact in entry.Artifacts)
             {
                 blobs.AddReference(batch, new ArtifactRef(artifact, entry.Holder));

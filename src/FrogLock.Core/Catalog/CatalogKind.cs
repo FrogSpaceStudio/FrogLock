@@ -46,6 +46,12 @@ public sealed record CatalogTag(CatalogKind Kind, string? Hero, Uri? HeroIcon = 
         ["Weapons"] = CatalogKind.Weapons,
     };
 
+    public static bool IsRoot(CatalogCategory category, CatalogKind kind)
+    {
+        ArgumentNullException.ThrowIfNull(category);
+        return category.ParentId is null && _roots.TryGetValue(category.Name, out var known) && known == kind;
+    }
+
     public static CatalogTag Of(CatalogItem item, IReadOnlyCollection<CatalogCategory> tree, CatalogCategory? parent = null, CatalogCategory? leaf = null)
     {
         ArgumentNullException.ThrowIfNull(item);

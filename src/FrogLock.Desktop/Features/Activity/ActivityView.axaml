@@ -133,116 +133,124 @@
     </Style>
   </UserControl.Styles>
 
-  <ScrollViewer Name="PageScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+  <Grid RowDefinitions="Auto,*" RowSpacing="{DynamicResource Space3}">
     <Grid>
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="*" MaxWidth="{StaticResource ActivityMaxWidth}" />
       </Grid.ColumnDefinitions>
-      <StackPanel Spacing="{DynamicResource Space3}">
-        <Grid Name="HeaderRow" Classes="screen-header" ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
-          <TextBlock Classes="screen-title" Text="{x:Static loc:Strings.Common_Activity}" VerticalAlignment="Center" Margin="{DynamicResource TitleGap}"
-                     IsVisible="{Binding ShowsTitle}" />
-          <ListBox Name="Views"
-                   Grid.Column="1"
-                   Theme="{DynamicResource ChoiceList}"
-                   ItemsSource="{Binding Tabs}"
-                   SelectedItem="{Binding SelectedTab}"
-                   AutomationProperties.Name="{Binding TabsName}">
-            <ListBox.ItemTemplate>
-              <DataTemplate x:DataType="activity:ActivityTab">
-                <TextBlock Text="{Binding Text}" />
-              </DataTemplate>
-            </ListBox.ItemTemplate>
-          </ListBox>
-        </Grid>
-
-        <controls:Banner Tone="Warn" Text="{Binding Notice}" IsVisible="{Binding Notice, Converter={x:Static ObjectConverters.IsNotNull}}" />
-
-        <Border Name="InProgressEmpty" Classes="card section">
-          <Border.IsVisible>
-            <MultiBinding Converter="{x:Static BoolConverters.And}">
-              <Binding Path="IsInProgressTab" />
-              <Binding Path="IsEmpty" />
-            </MultiBinding>
-          </Border.IsVisible>
-          <StackPanel Classes="empty-row">
-            <Border Classes="glyph-plate"><Viewbox Classes="glyph"><Path Data="{DynamicResource IconTrayDown}" /></Viewbox></Border>
-            <StackPanel Spacing="{DynamicResource Space1}" VerticalAlignment="Center">
-              <TextBlock Classes="body" Text="{x:Static loc:Strings.Activity_NothingIsInProgress}" AutomationProperties.AccessibilityView="Content" />
-              <TextBlock Classes="hint" Text="{Binding InProgressHint}" />
-            </StackPanel>
-          </StackPanel>
-        </Border>
-
-        <Border Name="AttentionEmpty" Classes="card section">
-          <Border.IsVisible>
-            <MultiBinding Converter="{x:Static BoolConverters.And}">
-              <Binding Path="IsAttentionTab" />
-              <Binding Path="IsAttentionEmpty" />
-            </MultiBinding>
-          </Border.IsVisible>
-          <StackPanel Classes="empty-row">
-            <Border Classes="glyph-plate"><Viewbox Classes="glyph"><Path Data="{DynamicResource IconCheck}" /></Viewbox></Border>
-            <StackPanel Spacing="{DynamicResource Space1}" VerticalAlignment="Center">
-              <TextBlock Classes="body" Text="{x:Static loc:Strings.Activity_NothingNeedsYourAttention}" AutomationProperties.AccessibilityView="Content" />
-              <TextBlock Classes="hint" Text="{x:Static loc:Strings.Activity_AttentionHint}" />
-            </StackPanel>
-          </StackPanel>
-        </Border>
-
-        <controls:DenseList Name="InProgressList"
-                            Classes="jobs"
-                            ItemContainerTheme="{StaticResource JobCard}"
-                            ItemTemplate="{StaticResource JobTemplate}"
-                            ItemsSource="{Binding InProgress}"
-                            SelectedItem="{Binding SelectedInProgress}"
-                            AutomationProperties.Name="{x:Static loc:Strings.Activity_QueuedOrInprogressJobs}">
-          <controls:DenseList.IsVisible>
-            <MultiBinding Converter="{x:Static BoolConverters.And}">
-              <Binding Path="IsInProgressTab" />
-              <Binding Path="!IsEmpty" />
-            </MultiBinding>
-          </controls:DenseList.IsVisible>
-          <controls:DenseList.Styles>
-            <Style Selector="ListBoxItem" x:DataType="activity:ActivityRow">
-              <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
-            </Style>
-          </controls:DenseList.Styles>
-        </controls:DenseList>
-
-        <controls:DenseList Name="AttentionList"
-                            Classes="jobs"
-                            ItemContainerTheme="{StaticResource JobCard}"
-                            ItemTemplate="{StaticResource JobTemplate}"
-                            ItemsSource="{Binding Attention}"
-                            SelectedItem="{Binding SelectedAttention}"
-                            AutomationProperties.Name="{x:Static loc:Strings.Activity_WhatNeedsAttention}">
-          <controls:DenseList.IsVisible>
-            <MultiBinding Converter="{x:Static BoolConverters.And}">
-              <Binding Path="IsAttentionTab" />
-              <Binding Path="!IsAttentionEmpty" />
-            </MultiBinding>
-          </controls:DenseList.IsVisible>
-          <controls:DenseList.Styles>
-            <Style Selector="ListBoxItem" x:DataType="activity:ActivityRow">
-              <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
-            </Style>
-          </controls:DenseList.Styles>
-        </controls:DenseList>
-
-        <TextBlock Classes="hint" Text="{x:Static loc:Strings.Activity_ChooseARow}" IsVisible="{Binding ShowsRowHint}" />
-        <StackPanel Name="DetailRegion" IsVisible="{Binding SelectedRow, Converter={x:Static ObjectConverters.IsNotNull}}">
-          <Border Classes="rule" />
-          <TextBlock Classes="label" Margin="{DynamicResource FootGap}" TextWrapping="Wrap" Text="{Binding SelectedRow.Title, FallbackValue={x:Null}}" />
-          <Panel Classes="detail-figures">
-            <TextBlock Classes="meta" Margin="{DynamicResource FootGap}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"
-                       Text="{Binding SelectedRow.Figures, FallbackValue={x:Null}}"
-                       IsVisible="{Binding SelectedRow.HasFigures, FallbackValue=False}" />
-          </Panel>
-          <TextBlock Classes="body" Margin="{DynamicResource FootGap}" MaxWidth="{DynamicResource ProseMaxWidth}" HorizontalAlignment="Left"
-                     Text="{Binding SelectedRow.Detail, FallbackValue={x:Null}}" />
-        </StackPanel>
-      </StackPanel>
+      <Grid Name="HeaderRow" Classes="screen-header" ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
+        <TextBlock Classes="screen-title" Text="{x:Static loc:Strings.Common_Activity}" VerticalAlignment="Center" Margin="{DynamicResource TitleGap}"
+                   IsVisible="{Binding ShowsTitle}" />
+        <ListBox Name="Views"
+                 Grid.Column="1"
+                 Theme="{DynamicResource ChoiceList}"
+                 ItemsSource="{Binding Tabs}"
+                 SelectedItem="{Binding SelectedTab}"
+                 AutomationProperties.Name="{Binding TabsName}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="activity:ActivityTab">
+              <TextBlock Text="{Binding Text}" />
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </Grid>
     </Grid>
-  </ScrollViewer>
+
+    <ScrollViewer Name="PageScroll" Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" MaxWidth="{StaticResource ActivityMaxWidth}" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Spacing="{DynamicResource Space3}">
+
+          <controls:Banner Tone="Warn" Text="{Binding Notice}" IsVisible="{Binding Notice, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+          <Border Name="InProgressEmpty" Classes="card section">
+            <Border.IsVisible>
+              <MultiBinding Converter="{x:Static BoolConverters.And}">
+                <Binding Path="IsInProgressTab" />
+                <Binding Path="IsEmpty" />
+              </MultiBinding>
+            </Border.IsVisible>
+            <StackPanel Classes="empty-row">
+              <Border Classes="glyph-plate"><Viewbox Classes="glyph"><Path Data="{DynamicResource IconTrayDown}" /></Viewbox></Border>
+              <StackPanel Spacing="{DynamicResource Space1}" VerticalAlignment="Center">
+                <TextBlock Classes="body" Text="{x:Static loc:Strings.Activity_NothingIsInProgress}" AutomationProperties.AccessibilityView="Content" />
+                <TextBlock Classes="hint" Text="{Binding InProgressHint}" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+
+          <Border Name="AttentionEmpty" Classes="card section">
+            <Border.IsVisible>
+              <MultiBinding Converter="{x:Static BoolConverters.And}">
+                <Binding Path="IsAttentionTab" />
+                <Binding Path="IsAttentionEmpty" />
+              </MultiBinding>
+            </Border.IsVisible>
+            <StackPanel Classes="empty-row">
+              <Border Classes="glyph-plate"><Viewbox Classes="glyph"><Path Data="{DynamicResource IconCheck}" /></Viewbox></Border>
+              <StackPanel Spacing="{DynamicResource Space1}" VerticalAlignment="Center">
+                <TextBlock Classes="body" Text="{x:Static loc:Strings.Activity_NothingNeedsYourAttention}" AutomationProperties.AccessibilityView="Content" />
+                <TextBlock Classes="hint" Text="{x:Static loc:Strings.Activity_AttentionHint}" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+
+          <controls:DenseList Name="InProgressList"
+                              Classes="jobs"
+                              ItemContainerTheme="{StaticResource JobCard}"
+                              ItemTemplate="{StaticResource JobTemplate}"
+                              ItemsSource="{Binding InProgress}"
+                              SelectedItem="{Binding SelectedInProgress}"
+                              AutomationProperties.Name="{x:Static loc:Strings.Activity_QueuedOrInprogressJobs}">
+            <controls:DenseList.IsVisible>
+              <MultiBinding Converter="{x:Static BoolConverters.And}">
+                <Binding Path="IsInProgressTab" />
+                <Binding Path="!IsEmpty" />
+              </MultiBinding>
+            </controls:DenseList.IsVisible>
+            <controls:DenseList.Styles>
+              <Style Selector="ListBoxItem" x:DataType="activity:ActivityRow">
+                <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+              </Style>
+            </controls:DenseList.Styles>
+          </controls:DenseList>
+
+          <controls:DenseList Name="AttentionList"
+                              Classes="jobs"
+                              ItemContainerTheme="{StaticResource JobCard}"
+                              ItemTemplate="{StaticResource JobTemplate}"
+                              ItemsSource="{Binding Attention}"
+                              SelectedItem="{Binding SelectedAttention}"
+                              AutomationProperties.Name="{x:Static loc:Strings.Activity_WhatNeedsAttention}">
+            <controls:DenseList.IsVisible>
+              <MultiBinding Converter="{x:Static BoolConverters.And}">
+                <Binding Path="IsAttentionTab" />
+                <Binding Path="!IsAttentionEmpty" />
+              </MultiBinding>
+            </controls:DenseList.IsVisible>
+            <controls:DenseList.Styles>
+              <Style Selector="ListBoxItem" x:DataType="activity:ActivityRow">
+                <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+              </Style>
+            </controls:DenseList.Styles>
+          </controls:DenseList>
+
+          <TextBlock Classes="hint" Text="{x:Static loc:Strings.Activity_ChooseARow}" IsVisible="{Binding ShowsRowHint}" />
+          <StackPanel Name="DetailRegion" IsVisible="{Binding SelectedRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <Border Classes="rule" />
+            <TextBlock Classes="label" Margin="{DynamicResource FootGap}" TextWrapping="Wrap" Text="{Binding SelectedRow.Title, FallbackValue={x:Null}}" />
+            <Panel Classes="detail-figures">
+              <TextBlock Classes="meta" Margin="{DynamicResource FootGap}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"
+                         Text="{Binding SelectedRow.Figures, FallbackValue={x:Null}}"
+                         IsVisible="{Binding SelectedRow.HasFigures, FallbackValue=False}" />
+            </Panel>
+            <TextBlock Classes="body" Margin="{DynamicResource FootGap}" MaxWidth="{DynamicResource ProseMaxWidth}" HorizontalAlignment="Left"
+                       Text="{Binding SelectedRow.Detail, FallbackValue={x:Null}}" />
+          </StackPanel>
+        </StackPanel>
+      </Grid>
+    </ScrollViewer>
+  </Grid>
 </UserControl>

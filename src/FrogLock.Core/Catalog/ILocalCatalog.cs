@@ -10,7 +10,7 @@ public interface ILocalCatalog
 
     Task SaveAsync(CatalogSyncState state, ProviderListing? listing, bool seenInRun, CancellationToken cancellationToken);
 
-    Task SaveCategoriesAsync(CatalogSection section, IReadOnlyList<CatalogCategory> categories, CancellationToken cancellationToken);
+    Task SaveCategoriesAsync(CatalogSyncState state, IReadOnlyList<CatalogCategory> categories, CancellationToken cancellationToken);
 
     Task<int> CountSeenAsync(CatalogSection section, long runId, CancellationToken cancellationToken);
 
@@ -52,7 +52,8 @@ public sealed record CatalogSyncState(
     int Limits = 0,
     CatalogSyncStop? Stopped = null,
     int? ProviderTotal = null,
-    DateTimeOffset? FullDueAt = null)
+    DateTimeOffset? FullDueAt = null,
+    IReadOnlyList<long>? UnreadCategories = null)
 {
     public bool FullInProgress => NextPage > 0;
 }

@@ -188,7 +188,7 @@
     <value>Для FrogLock потрібна 64-розрядна Windows 11. Нічого не змінилося.</value>
   </data>
   <data name="Refusal_Usage" xml:space="preserve">
-    <value>Використання: FrogLock.Setup.exe [--target &lt;папка&gt;] [--quiet] | --uninstall [--quiet]</value>
+    <value>Використання: FrogLock.Setup.exe [--target &lt;папка&gt;] [--quiet] [--launch] | --uninstall [--quiet]</value>
   </data>
   <data name="Refusal_AlreadyInTarget" xml:space="preserve">
     <value>Цей інсталятор уже в {0}. Щоб встановити іншу версію, запустіть FrogLock.Setup.exe з папки, розпакованої з .zip. Нічого не змінилося.</value>
@@ -203,7 +203,7 @@
     <value>У {0} є файли, які встановив не FrogLock ({1}), наприклад {2}. Перемістіть їх до іншої папки або встановіть в іншу за допомогою --target. Нічого не змінилося.</value>
   </data>
   <data name="Refusal_AppOpen" xml:space="preserve">
-    <value>FrogLock відкрито, або щось використовує файл у {0}. Закрийте FrogLock і спробуйте ще раз. Нічого не змінилося.</value>
+    <value>FrogLock відкрито, або щось використовує файл у {0}. Закрийте FrogLock (якщо вікна немає, виберіть «Вийти» в меню значка біля годинника) і спробуйте ще раз. Нічого не змінилося.</value>
   </data>
   <data name="Refusal_MissingFile" xml:space="preserve">
     <value>У {1} немає {0}: пакет неповний. Знову розпакуйте весь .zip. Нічого не змінилося.</value>
@@ -218,7 +218,7 @@
     <value>У {0} немає {1}: це не встановлення FrogLock, і з цієї папки нічого не видаляється. Нічого не змінилося.</value>
   </data>
   <data name="Refusal_AppOpenUninstall" xml:space="preserve">
-    <value>FrogLock відкрито: {0} використовується. Закрийте його й знову запустіть видалення. Нічого не змінилося.</value>
+    <value>FrogLock відкрито: {0} використовується. Закрийте його (якщо вікна немає, виберіть «Вийти» в меню значка біля годинника) й знову запустіть видалення. Нічого не змінилося.</value>
   </data>
   <data name="Refusal_FilesNotDeleted" xml:space="preserve">
     <value>Не вдалося видалити файли в {1} ({0}), наприклад {2}: можливо, вони використовуються. FrogLock і далі є в розділі «Програми»; закрийте те, що їх використовує, і знову запустіть видалення.</value>

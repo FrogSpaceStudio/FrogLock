@@ -6,7 +6,8 @@ using FrogLock.Desktop.Localization;
 
 namespace FrogLock.Desktop.Features.Settings;
 
-public sealed record DataFlowDisclosure(DataFlow Flow, string Title, string Host, string Sends, string Keywords)
+public sealed record DataFlowDisclosure(DataFlow Flow, string Title, string Host, string Sends, string Keywords,
+    SettingsSection Section = SettingsSection.Privacy)
 {
     public static IReadOnlyList<DataFlowDisclosure> All =>
     [
@@ -19,6 +20,8 @@ public sealed record DataFlowDisclosure(DataFlow Flow, string Title, string Host
         new(DataFlow.GameBananaImages, Strings.Settings_RequestCatalogImages, "images.gamebanana.com",
             Strings.Settings_TheAddressOfEachImage,
             Strings.Settings_ThumbnailsImagesNetworkInternetPermission),
+        new(DataFlow.AppUpdates, Strings.Settings_CheckForFrogLockUpdates, "github.com, release-assets.githubusercontent.com",
+            Strings.AppUpdate_Sends, Strings.AppUpdate_ConsentKeywords, SettingsSection.Updates),
     ];
 
     public static DataFlowDisclosure Of(DataFlow flow) => All.Single(disclosure => disclosure.Flow == flow);
@@ -30,7 +33,7 @@ public sealed partial class ConsentSettingItem : SettingItem
     private readonly RecordConsent _consent;
 
     public ConsentSettingItem(DataFlowDisclosure disclosure, CurrentSettings settings, RecordConsent consent)
-        : base(SettingsSection.Privacy, (disclosure ?? throw new ArgumentNullException(nameof(disclosure))).Title,
+        : base(disclosure?.Section ?? SettingsSection.Privacy, (disclosure ?? throw new ArgumentNullException(nameof(disclosure))).Title,
             Localized.Format(Strings.Settings_SendsTo, disclosure.Host, disclosure.Sends), disclosure.Keywords + " " + disclosure.Host)
     {
         Disclosure = disclosure;

@@ -188,7 +188,7 @@
     <value>FrogLock には 64 ビット版 Windows 11 が必要です。何も変更されていません。</value>
   </data>
   <data name="Refusal_Usage" xml:space="preserve">
-    <value>使用法: FrogLock.Setup.exe [--target &lt;フォルダー&gt;] [--quiet] | --uninstall [--quiet]</value>
+    <value>使用法: FrogLock.Setup.exe [--target &lt;フォルダー&gt;] [--quiet] [--launch] | --uninstall [--quiet]</value>
   </data>
   <data name="Refusal_AlreadyInTarget" xml:space="preserve">
     <value>このインストーラーはすでに {0} にあります。別のバージョンをインストールするには、.zip から展開したフォルダーにある FrogLock.Setup.exe を実行してください。何も変更されていません。</value>
@@ -203,7 +203,7 @@
     <value>{0} には FrogLock がインストールしていないファイルが {1} 個あります (例: {2})。それらを別のフォルダーに移動するか、--target で別のフォルダーにインストールしてください。何も変更されていません。</value>
   </data>
   <data name="Refusal_AppOpen" xml:space="preserve">
-    <value>FrogLock が開いているか、{0} 内のファイルが使用中です。FrogLock を閉じて、もう一度お試しください。何も変更されていません。</value>
+    <value>FrogLock が開いているか、{0} 内のファイルが使用中です。FrogLock を閉じて (ウィンドウがない場合は、時計の横のアイコンで「終了」を選択)、もう一度お試しください。何も変更されていません。</value>
   </data>
   <data name="Refusal_MissingFile" xml:space="preserve">
     <value>{1} に {0} がありません。パッケージが不完全です。.zip 全体をもう一度展開してください。何も変更されていません。</value>
@@ -218,7 +218,7 @@
     <value>{0} に {1} がありません。FrogLock のインストール先ではないため、中のものは何も削除しません。何も変更されていません。</value>
   </data>
   <data name="Refusal_AppOpenUninstall" xml:space="preserve">
-    <value>FrogLock が開いています ({0} が使用中です)。FrogLock を閉じて、もう一度アンインストールしてください。何も変更されていません。</value>
+    <value>FrogLock が開いています ({0} が使用中です)。FrogLock を閉じて (ウィンドウがない場合は、時計の横のアイコンで「終了」を選択)、もう一度アンインストールしてください。何も変更されていません。</value>
   </data>
   <data name="Refusal_FilesNotDeleted" xml:space="preserve">
     <value>{1} 内の {0} 個のファイルを削除できませんでした (例: {2})。使用中の可能性があります。FrogLock は「アプリ」に残っています。それらを使用しているものを閉じて、もう一度アンインストールしてください。</value>

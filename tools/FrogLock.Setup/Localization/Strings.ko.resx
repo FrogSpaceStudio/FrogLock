@@ -188,7 +188,7 @@
     <value>FrogLock에는 64비트 Windows 11이 필요합니다. 아무것도 바뀌지 않았습니다.</value>
   </data>
   <data name="Refusal_Usage" xml:space="preserve">
-    <value>사용법: FrogLock.Setup.exe [--target &lt;폴더&gt;] [--quiet] | --uninstall [--quiet]</value>
+    <value>사용법: FrogLock.Setup.exe [--target &lt;폴더&gt;] [--quiet] [--launch] | --uninstall [--quiet]</value>
   </data>
   <data name="Refusal_AlreadyInTarget" xml:space="preserve">
     <value>이 설치 프로그램은 이미 {0}에 있습니다. 다른 버전을 설치하려면 .zip에서 압축을 푼 폴더의 FrogLock.Setup.exe를 실행하세요. 아무것도 바뀌지 않았습니다.</value>
@@ -203,7 +203,7 @@
     <value>{0}에 FrogLock이 설치하지 않은 파일이 {1}개 있습니다(예: {2}). 다른 폴더로 옮기거나 --target으로 다른 폴더에 설치하세요. 아무것도 바뀌지 않았습니다.</value>
   </data>
   <data name="Refusal_AppOpen" xml:space="preserve">
-    <value>FrogLock이 열려 있거나 무언가가 {0}의 파일을 사용하고 있습니다. FrogLock을 닫고 다시 시도하세요. 아무것도 바뀌지 않았습니다.</value>
+    <value>FrogLock이 열려 있거나 무언가가 {0}의 파일을 사용하고 있습니다. FrogLock을 닫고(창이 없으면 시계 옆 아이콘에서 종료 선택) 다시 시도하세요. 아무것도 바뀌지 않았습니다.</value>
   </data>
   <data name="Refusal_MissingFile" xml:space="preserve">
     <value>{1}에 {0}이(가) 없습니다. 패키지가 불완전합니다. .zip 전체의 압축을 다시 푸세요. 아무것도 바뀌지 않았습니다.</value>
@@ -218,7 +218,7 @@
     <value>{0}에 {1}이(가) 없습니다. FrogLock 설치 폴더가 아니므로 그 안의 아무것도 삭제하지 않습니다. 아무것도 바뀌지 않았습니다.</value>
   </data>
   <data name="Refusal_AppOpenUninstall" xml:space="preserve">
-    <value>FrogLock이 열려 있습니다: {0}이(가) 사용 중입니다. FrogLock을 닫고 다시 제거하세요. 아무것도 바뀌지 않았습니다.</value>
+    <value>FrogLock이 열려 있습니다: {0}이(가) 사용 중입니다. FrogLock을 닫고(창이 없으면 시계 옆 아이콘에서 종료 선택) 다시 제거하세요. 아무것도 바뀌지 않았습니다.</value>
   </data>
   <data name="Refusal_FilesNotDeleted" xml:space="preserve">
     <value>{1}의 파일 {0}개를 삭제할 수 없습니다(예: {2}). 사용 중일 수 있습니다. FrogLock은 앱 목록에 계속 남아 있습니다. 파일을 사용하는 프로그램을 닫고 다시 제거하세요.</value>

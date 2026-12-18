@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace FrogLock.Core.Settings;
 
 public static class SettingsRegistry
@@ -32,11 +34,23 @@ public static class SettingsRegistry
         "motion", MotionPreference.Full, requiresRestart: false,
         (MotionPreference.Full, "full"), (MotionPreference.Reduced, "reduced"));
 
+    public static Setting<CloseBehavior> Closing { get; } = Choice(
+        "closing", CloseBehavior.KeepInBackground, requiresRestart: false,
+        (CloseBehavior.KeepInBackground, "background"), (CloseBehavior.Quit, "quit"));
+
     public static Setting<SetupProgress> Setup { get; } = Choice(
         "setup", SetupProgress.NotStarted, requiresRestart: false,
         (SetupProgress.NotStarted, "not-started"), (SetupProgress.Game, "game"), (SetupProgress.CurrentState, "current-state"),
         (SetupProgress.Network, "network"), (SetupProgress.Preferences, "preferences"), (SetupProgress.Summary, "summary"),
         (SetupProgress.Finished, "finished"));
+
+    public static Setting<long> AppUpdateSequence { get; } = new(
+        "appUpdateSequence", 0L, requiresRestart: false,
+        parse: text => long.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out var sequence) ? sequence : 0L,
+        format: sequence => sequence >= 0 ? sequence.ToString(CultureInfo.InvariantCulture) : null);
+
+    public static Setting<string> AppUpdateRevokedKeys { get; } = new(
+        "appUpdateRevokedKeys", "", requiresRestart: false, parse: text => text, format: text => text);
 
     private static Setting<T> Choice<T>(string key, T defaultValue, bool requiresRestart, params (T Value, string Text)[] choices)
         where T : struct, Enum =>
@@ -92,6 +106,13 @@ public enum MotionPreference
     Full,
 
     Reduced,
+}
+
+public enum CloseBehavior
+{
+    KeepInBackground,
+
+    Quit,
 }
 
 public enum SetupProgress

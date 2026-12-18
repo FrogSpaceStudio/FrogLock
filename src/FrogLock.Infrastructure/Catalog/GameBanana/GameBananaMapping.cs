@@ -13,8 +13,8 @@ internal static class GameBananaMapping
 
     public static CatalogPage Page(GbIndex index, CatalogQuery query, DateTimeOffset now, ICollection<string> discarded)
     {
-        var listing = Listing(index, query.Section, query.Page, CatalogQuery.PageSize, now, discarded);
-        return new CatalogPage(query, listing.Items, listing.TotalCount, listing.IsLastPage, new CatalogFreshness(now)) { Discarded = listing.Discarded };
+        var listing = Listing(index, query.Section, query.Page, query.PerPage, now, discarded);
+        return new CatalogPage(query, listing.Items, listing.TotalCount, listing.IsLastPage, new CatalogFreshness(now)) { PageSize = query.PerPage, Discarded = listing.Discarded };
     }
 
     public static ProviderListing Listing(GbIndex index, CatalogSection section, int page, int perPage, DateTimeOffset requestedAt, ICollection<string> discarded)
@@ -52,10 +52,69 @@ internal static class GameBananaMapping
             records.Count - items.Count, requestedAt);
     }
 
+    public static CatalogPage CollectionPage(GbIndex index, CatalogQuery query, DateTimeOffset now, ICollection<string> discarded)
+    {
+        var endpoint = string.Create(CultureInfo.InvariantCulture, $"Collection/{query.Collection}/Items");
+        ThrowIfError(index.ErrorCode, endpoint);
+        var metadata = index.Metadata ?? throw Invalid(endpoint, "falta _aMetadata");
+        var records = index.Records ?? throw Invalid(endpoint, "falta _aRecords");
+        if (metadata.RecordCount is not ({ } total and >= 0))
+        {
+            throw Invalid(endpoint, "_aMetadata._nRecordCount falta o es negativo");
+        }
+
+        var perPage = metadata.PerPage is > 0 and <= ProviderListing.MaxPerPage ? metadata.PerPage.Value : CollectionPageSize;
+        if (records.Count > perPage)
+        {
+            throw Invalid(endpoint, string.Create(CultureInfo.InvariantCulture, $"la página trae {records.Count} registros y dice {perPage}"));
+        }
+
+        var items = new List<CatalogItem>(records.Count);
+        var omitted = 0;
+        var refused = 0;
+        for (var position = 0; position < records.Count; position++)
+        {
+            var record = records[position];
+            if (record.Game?.Id != GameBananaClient.DeadlockGameId || SectionOf(record.ModelName) is not { } section)
+            {
+                omitted++;
+            }
+            else if (Refusal(record) is { } refusal)
+            {
+                discarded.Add(string.Create(CultureInfo.InvariantCulture, $"{endpoint}, _aRecords[{position}]: {refusal}"));
+                refused++;
+            }
+            else
+            {
+                items.Add(Item(record, section, record.SubCategory ?? record.RootCategory, record.SubCategory is null ? null : record.RootCategory));
+            }
+        }
+
+        return new CatalogPage(query, items, total, records.Count == 0 || (metadata.IsComplete ?? (query.Page * perPage >= total)), new CatalogFreshness(now))
+        {
+            PageSize = perPage,
+            Omitted = omitted,
+            Discarded = refused,
+        };
+    }
+
+    private const int CollectionPageSize = 15;
+
+    private static CatalogSection? SectionOf(string? model) => model switch
+    {
+        "Mod" => CatalogSection.Mod,
+        "Sound" => CatalogSection.Sound,
+        "Wip" => CatalogSection.Wip,
+        _ => null,
+    };
+
+    public static IReadOnlyList<AuthorMatch> Authors(GbIndex index) =>
+        [.. (index.Records ?? []).Where(row => row.Id is > 0).Select(row => new AuthorMatch(row.Id!.Value, ProviderText.Line(row.Name))).Where(author => author.Name.Length > 0)];
+
     public static IReadOnlyList<ProviderCategory> Categories(IReadOnlyList<GbCategoryRow> rows, long? parent) =>
-        [.. rows.Select(row => (row.Id, Name: ProviderText.Line(row.Name), row.Children))
+        [.. rows.Select(row => (row.Id, Name: ProviderText.Line(row.Name), row.Children, Icon: Picture(row.IconUrl)))
             .Where(row => row.Id is > 0 && row.Name.Length > 0)
-            .Select(row => new ProviderCategory(new CatalogCategory(row.Id!.Value, row.Name, parent), row.Children is >= 0 ? row.Children : null))];
+            .Select(row => new ProviderCategory(new CatalogCategory(row.Id!.Value, row.Name, parent, row.Icon), row.Children is >= 0 ? row.Children : null))];
 
     public static IReadOnlyList<ProviderItemStatus> Statuses(IReadOnlyList<GbStatus> rows) =>
         [.. rows.Where(row => row.Id is > 0).Select(row => new ProviderItemStatus(row.Id!.Value, row switch
@@ -223,14 +282,29 @@ internal static class GameBananaMapping
             Origin(record.ProfileUrl),
             Image(record.PreviewMedia, image => image.File),
             rootCategory is not null && rootCategory.Id != leaf?.Id ? rootCategory : null,
-            small is null && medium is null ? null : new ImageSizes(small, medium));
+            small is null && medium is null ? null : new ImageSizes(small, medium),
+            record.IsObsolete ?? false)
+        {
+            Work = section == CatalogSection.Wip ? Work(record) : null,
+            ItemCount = section == CatalogSection.Collection && record.ItemCount is >= 0 ? record.ItemCount : null,
+        };
     }
+
+    private static WorkProgress Work(GbRecord record) => new(
+        record.DevelopmentState switch
+        {
+            "indev" => WorkStage.InDevelopment,
+            "onhold" => WorkStage.OnHold,
+            "comp" => WorkStage.Completed,
+            _ => WorkStage.Unknown,
+        },
+        record.CompletionPercentage is >= 0 and <= 100 ? record.CompletionPercentage : null);
 
     private static CatalogCategory? Category(GbCategory? category)
     {
         var name = ProviderText.Line(category?.Name);
         var id = category?.Id is > 0 ? category.Id
-            : Origin(category?.ProfileUrl) is { } uri && uri.AbsolutePath.Split('/', StringSplitOptions.RemoveEmptyEntries) is ["mods" or "sounds", "cats", var number]
+            : Origin(category?.ProfileUrl) is { } uri && uri.AbsolutePath.Split('/', StringSplitOptions.RemoveEmptyEntries) is ["mods" or "sounds" or "wips", "cats", var number]
                 && long.TryParse(number, NumberStyles.None, CultureInfo.InvariantCulture, out var parsed) && parsed > 0 ? parsed
             : null;
         return id is { } known && name.Length > 0 ? new CatalogCategory(known, name, Icon: Picture(category?.IconUrl)) : null;

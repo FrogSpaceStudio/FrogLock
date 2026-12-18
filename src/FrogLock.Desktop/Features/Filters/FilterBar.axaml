@@ -1,0 +1,275 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:filters="using:FrogLock.Desktop.Features.Filters"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             xmlns:shell="using:FrogLock.Desktop.Shell"
+             x:Class="FrogLock.Desktop.Features.Filters.FilterBar"
+             x:DataType="filters:FilterBarViewModel">
+  <UserControl.Resources>
+    <ControlTheme x:Key="OptionRow" TargetType="ListBoxItem">
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="ClipToBounds" Value="False" />
+      <Setter Property="Height" Value="{DynamicResource RowHeight}" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" VerticalContentAlignment="Center" />
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <Style Selector="ListBox.options">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="ItemContainerTheme" Value="{StaticResource OptionRow}" />
+      <Setter Property="MaxHeight" Value="{DynamicResource FilterMenuListHeight}" />
+      <Setter Property="KeyboardNavigation.TabNavigation" Value="Once" />
+    </Style>
+    <Style Selector="ListBox.options CheckBox">
+      <Setter Property="Margin" Value="{DynamicResource ListScrollMargin}" />
+    </Style>
+    <Style Selector="StackPanel.menu">
+      <Setter Property="Width" Value="{DynamicResource FilterMenuWidth}" />
+      <Setter Property="Spacing" Value="{DynamicResource Space2}" />
+    </Style>
+    <Style Selector="StackPanel.panel">
+      <Setter Property="Width" Value="{DynamicResource FilterPanelWidth}" />
+      <Setter Property="Spacing" Value="{DynamicResource Space3}" />
+    </Style>
+    <Style Selector="Button#ResetPanelButton:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+    </Style>
+    <Style Selector="Grid.setting > TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="Border.rule">
+      <Setter Property="Height" Value="1" />
+      <Setter Property="Background" Value="{DynamicResource BorderBrush}" />
+    </Style>
+    <Style Selector="Panel.head">
+      <Setter Property="Width" Value="{DynamicResource HeroHeadSize}" />
+      <Setter Property="Height" Value="{DynamicResource HeroHeadSize}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.chip">
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="MinHeight" Value="{DynamicResource ChipHeight}" />
+      <Setter Property="Height" Value="{DynamicResource ChipHeight}" />
+      <Setter Property="Padding" Value="{DynamicResource CellPadding}" />
+      <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="WrapPanel#Menus">
+      <Setter Property="Grid.Column" Value="1" />
+    </Style>
+    <Style Selector="Panel#Order">
+      <Setter Property="Grid.Column" Value="2" />
+    </Style>
+    <Style Selector="TextBox#SearchBox[(shell|WindowLayout.Mode)=Narrow], TextBox#SearchBox[(shell|WindowLayout.Mode)=Medium]">
+      <Setter Property="Grid.ColumnSpan" Value="3" />
+    </Style>
+    <Style Selector="WrapPanel#Menus[(shell|WindowLayout.Mode)=Narrow], WrapPanel#Menus[(shell|WindowLayout.Mode)=Medium]">
+      <Setter Property="Margin" Value="{DynamicResource StackedRowMargin}" />
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+    <Style Selector="Panel#Order[(shell|WindowLayout.Mode)=Narrow], Panel#Order[(shell|WindowLayout.Mode)=Medium]">
+      <Setter Property="Margin" Value="{DynamicResource StackedRowMargin}" />
+      <Setter Property="Grid.Row" Value="1" />
+    </Style>
+  </UserControl.Styles>
+
+  <StackPanel Spacing="{DynamicResource Space2}">
+  <Grid Name="Bar" ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource Space2}" RowSpacing="0">
+    <TextBox Name="SearchBox"
+             MinHeight="{DynamicResource BarHeight}"
+             VerticalContentAlignment="Center"
+             Text="{Binding Search, RelativeSource={RelativeSource AncestorType=filters:FilterBar}, Mode=TwoWay}"
+             PlaceholderText="{Binding SearchPlaceholder, RelativeSource={RelativeSource AncestorType=filters:FilterBar}}"
+             VerticalAlignment="Top"
+             AutomationProperties.Name="{Binding SearchName, RelativeSource={RelativeSource AncestorType=filters:FilterBar}}" />
+    <WrapPanel Name="Menus" ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}" VerticalAlignment="Top">
+      <controls:Dropdown Name="HeroesMenu" Icon="{StaticResource IconPerson}" Image="{Binding HeroesIcon}" Text="{Binding HeroesText}" SpokenName="{Binding HeroesName}"
+                         IsMarked="{Binding HasHeroes}" IsVisible="{Binding ShowsHeroes}">
+        <StackPanel Classes="menu">
+          <TextBox Name="HeroSearchBox"
+                   Text="{Binding HeroSearch}"
+                   PlaceholderText="{x:Static loc:Strings.Explore_FindHero}"
+                   AutomationProperties.Name="{x:Static loc:Strings.Explore_FindHero}" />
+          <ListBox Name="HeroList" Classes="options" ItemsSource="{Binding Heroes}" AutomationProperties.Name="{x:Static loc:Strings.Filters_Heroes}">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="filters:FilterOption">
+                <CheckBox Theme="{DynamicResource PickRow}"
+                          IsChecked="{Binding IsSelected, Mode=OneWay}"
+                          Command="{Binding $parent[filters:FilterBar].((filters:FilterBarViewModel)DataContext).ToggleHeroCommand}"
+                          CommandParameter="{Binding}"
+                          AutomationProperties.Name="{Binding Text}">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
+                    <Panel Classes="head">
+                      <Viewbox Classes="glyph" IsVisible="{Binding !#Head.HasImage}"><Path Data="{DynamicResource IconPerson}" /></Viewbox>
+                      <controls:ImageSlot Name="Head" Source="{Binding Icon}" />
+                    </Panel>
+                    <TextBlock Grid.Column="1" Text="{Binding Text}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                  </Grid>
+                </CheckBox>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <TextBlock Classes="body" TextWrapping="Wrap" Text="{x:Static loc:Strings.Explore_NoHeroMatches}" IsVisible="{Binding HasNoHeroMatch}" AutomationProperties.LiveSetting="Polite" />
+          <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding $parent[filters:FilterBar].NoHeroesText}" IsVisible="{Binding HasNoHeroes}" />
+        </StackPanel>
+      </controls:Dropdown>
+
+      <controls:Dropdown Name="CategoriesMenu" Icon="{StaticResource IconTag}" Text="{Binding CategoriesText}" SpokenName="{Binding CategoriesName}"
+                         IsMarked="{Binding HasCategories}" IsVisible="{Binding ShowsCategories}">
+        <StackPanel Classes="menu">
+          <TextBox Name="CategorySearchBox"
+                   Text="{Binding CategorySearch}"
+                   PlaceholderText="{x:Static loc:Strings.Filters_FindCategory}"
+                   AutomationProperties.Name="{x:Static loc:Strings.Filters_FindCategory}" />
+          <ListBox Name="CategoryList" Classes="options" ItemsSource="{Binding Categories}" AutomationProperties.Name="{x:Static loc:Strings.Filters_Categories}">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="filters:FilterOption">
+                <CheckBox Theme="{DynamicResource PickRow}"
+                          IsChecked="{Binding IsSelected, Mode=OneWay}"
+                          Command="{Binding $parent[filters:FilterBar].((filters:FilterBarViewModel)DataContext).ToggleCategoryCommand}"
+                          CommandParameter="{Binding}"
+                          AutomationProperties.Name="{Binding Text}">
+                  <TextBlock Text="{Binding Text}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                </CheckBox>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <TextBlock Classes="body" TextWrapping="Wrap" Text="{x:Static loc:Strings.Filters_NoCategoryMatches}" IsVisible="{Binding HasNoCategoryMatch}" AutomationProperties.LiveSetting="Polite" />
+          <TextBlock Classes="body" TextWrapping="Wrap" Text="{x:Static loc:Strings.Filters_NoCategories}" IsVisible="{Binding HasNoCategories}" />
+        </StackPanel>
+      </controls:Dropdown>
+
+      <controls:Dropdown Name="FiltersMenu" Icon="{StaticResource IconFilters}" Text="{x:Static loc:Strings.Common_Filters}" SpokenName="{x:Static loc:Strings.Common_Filters}"
+                         IsMarked="{Binding HasPanelFilters}" Padding="{DynamicResource Pad4}" IsVisible="{Binding ShowsFilters}">
+        <StackPanel Classes="panel">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Classes="card-title" Text="{x:Static loc:Strings.Common_Filters}" VerticalAlignment="Center" />
+            <Button Name="ResetPanelButton" Grid.Column="1" Theme="{DynamicResource FlatButton}" Content="{x:Static loc:Strings.Filters_Reset}"
+                    Command="{Binding ClearPanelCommand}" IsEnabled="{Binding HasPanelFilters}" />
+          </Grid>
+          <Border Classes="rule" />
+          <Grid Classes="setting" ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space3}">
+            <TextBlock Classes="label" Text="{x:Static loc:Strings.Filters_Match}" />
+            <ListBox Name="MatchList" Grid.Column="1" Width="{DynamicResource FilterSelectWidth}" Theme="{DynamicResource SegmentList}"
+                     ItemsSource="{x:Static filters:FilterBarViewModel.MatchOptions}" SelectedItem="{Binding Match}"
+                     AutomationProperties.Name="{x:Static loc:Strings.Filters_MatchTitle}">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="filters:MatchOption">
+                  <TextBlock Text="{Binding Text}" />
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Grid>
+          <TextBlock Classes="meta" TextWrapping="Wrap" Text="{Binding MatchHint}" Foreground="{DynamicResource TextSecondaryBrush}" AutomationProperties.LiveSetting="Polite" />
+          <Border Classes="rule" />
+          <Grid Classes="setting" ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space3}">
+            <TextBlock Classes="label" Text="{x:Static loc:Strings.Filters_Updated}" />
+            <controls:Dropdown Name="UpdatedMenu" Grid.Column="1" MinHeight="{DynamicResource ControlHeight}" Width="{DynamicResource FilterSelectWidth}"
+                               Text="{Binding Updated.Text}" SpokenName="{Binding UpdatedName}" AlignsRight="True" ClosesOnPick="True">
+              <ListBox Name="UpdatedList" Theme="{DynamicResource RadioList}" MinWidth="{DynamicResource SortMenuMinWidth}"
+                       ItemsSource="{x:Static filters:FilterBarViewModel.DateOptions}" SelectedItem="{Binding Updated}" AutomationProperties.Name="{x:Static loc:Strings.Filters_Updated}">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="filters:DateOption">
+                    <TextBlock Text="{Binding Text}" />
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </controls:Dropdown>
+          </Grid>
+          <Grid Classes="setting" ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space3}">
+            <TextBlock Classes="label" Text="{x:Static loc:Strings.Filters_Added}" />
+            <controls:Dropdown Name="AddedMenu" Grid.Column="1" MinHeight="{DynamicResource ControlHeight}" Width="{DynamicResource FilterSelectWidth}"
+                               Text="{Binding Added.Text}" SpokenName="{Binding AddedName}" AlignsRight="True" ClosesOnPick="True">
+              <ListBox Name="AddedList" Theme="{DynamicResource RadioList}" MinWidth="{DynamicResource SortMenuMinWidth}"
+                       ItemsSource="{x:Static filters:FilterBarViewModel.DateOptions}" SelectedItem="{Binding Added}" AutomationProperties.Name="{x:Static loc:Strings.Filters_Added}">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="filters:DateOption">
+                    <TextBlock Text="{Binding Text}" />
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </controls:Dropdown>
+          </Grid>
+          <Border Classes="rule" />
+          <Grid Classes="setting" ColumnDefinitions="*,Auto">
+            <TextBlock Classes="label" Text="{x:Static loc:Strings.Filters_HideNsfw}" />
+            <CheckBox Name="HideNsfwSwitch" Grid.Column="1" Theme="{DynamicResource Switch}" Margin="{DynamicResource BareSwitchMargin}" IsChecked="{Binding HidesNsfw}"
+                      AutomationProperties.Name="{x:Static loc:Strings.Filters_HideNsfw}" />
+          </Grid>
+          <Grid Classes="setting" ColumnDefinitions="*,Auto">
+            <TextBlock Classes="label" Text="{x:Static loc:Strings.Filters_OnlyNsfw}" />
+            <CheckBox Name="OnlyNsfwSwitch" Grid.Column="1" Theme="{DynamicResource Switch}" Margin="{DynamicResource BareSwitchMargin}" IsChecked="{Binding OnlyNsfw}"
+                      AutomationProperties.Name="{x:Static loc:Strings.Filters_OnlyNsfw}" />
+          </Grid>
+          <Grid Classes="setting" ColumnDefinitions="*,Auto">
+            <TextBlock Classes="label" Text="{x:Static loc:Strings.Filters_HideOutdated}" />
+            <CheckBox Name="HideOutdatedSwitch" Grid.Column="1" Theme="{DynamicResource Switch}" Margin="{DynamicResource BareSwitchMargin}" IsChecked="{Binding HideOutdated}"
+                      AutomationProperties.Name="{x:Static loc:Strings.Filters_HideOutdated}" />
+          </Grid>
+        </StackPanel>
+      </controls:Dropdown>
+    </WrapPanel>
+
+    <Panel Name="Order" VerticalAlignment="Top">
+      <ListBox Name="SortTabs" Theme="{DynamicResource ChoiceList}" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding Sort}"
+               Margin="{DynamicResource SortTabsMargin}"
+               IsVisible="{Binding !IsCompact, RelativeSource={RelativeSource AncestorType=filters:FilterBar}}"
+               AutomationProperties.Name="{x:Static loc:Strings.Explore_Sort}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="filters:SortOption">
+            <TextBlock Text="{Binding Text}" />
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <controls:Dropdown Name="SortMenu" Text="{Binding SortText}" SpokenName="{Binding SortText}" AlignsRight="True" ClosesOnPick="True"
+                         IsVisible="{Binding IsCompact, RelativeSource={RelativeSource AncestorType=filters:FilterBar}}">
+        <ListBox Name="SortList" Theme="{DynamicResource RadioList}" MinWidth="{DynamicResource SortMenuMinWidth}" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding Sort}"
+                 AutomationProperties.Name="{x:Static loc:Strings.Explore_Sort}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="filters:SortOption">
+              <TextBlock Text="{Binding Text}" />
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </controls:Dropdown>
+    </Panel>
+  </Grid>
+
+  <StackPanel Name="ChipRow" IsVisible="{Binding Chips.Count}">
+    <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+      <ItemsControl ItemsSource="{Binding Chips}" ClipToBounds="False">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="filters:FilterChip">
+            <Button Classes="chip"
+                    Command="{Binding $parent[filters:FilterBar].((filters:FilterBarViewModel)DataContext).RemoveChipCommand}"
+                    CommandParameter="{Binding}"
+                    AutomationProperties.Name="{Binding RemoveName}">
+              <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                <controls:ImageSlot Width="{DynamicResource IconRow}" Height="{DynamicResource IconRow}" Source="{Binding Icon}"
+                                    IsVisible="{Binding Icon, Converter={x:Static ObjectConverters.IsNotNull}}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding Text}" VerticalAlignment="Center" />
+                <Viewbox Classes="glyph small"><Path Data="{DynamicResource IconCross}" /></Viewbox>
+              </StackPanel>
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <Button Name="ClearFiltersButton" Theme="{DynamicResource FlatButton}" MinHeight="{DynamicResource ChipHeight}" Height="{DynamicResource ChipHeight}"
+              Content="{x:Static loc:Strings.Common_ClearFilters}" Command="{Binding ClearCommand}" />
+    </WrapPanel>
+  </StackPanel>
+  </StackPanel>
+</UserControl>

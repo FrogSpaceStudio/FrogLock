@@ -188,7 +188,7 @@
     <value>FrogLock wymaga 64-bitowego systemu Windows 11. Nic się nie zmieniło.</value>
   </data>
   <data name="Refusal_Usage" xml:space="preserve">
-    <value>Użycie: FrogLock.Setup.exe [--target &lt;folder&gt;] [--quiet] | --uninstall [--quiet]</value>
+    <value>Użycie: FrogLock.Setup.exe [--target &lt;folder&gt;] [--quiet] [--launch] | --uninstall [--quiet]</value>
   </data>
   <data name="Refusal_AlreadyInTarget" xml:space="preserve">
     <value>Ten instalator jest już w {0}. Aby zainstalować inną wersję, uruchom FrogLock.Setup.exe z folderu wypakowanego z .zip. Nic się nie zmieniło.</value>
@@ -203,7 +203,7 @@
     <value>W {0} są pliki, których nie zainstalował FrogLock ({1}), na przykład {2}. Przenieś je do innego folderu albo zainstaluj w innym za pomocą --target. Nic się nie zmieniło.</value>
   </data>
   <data name="Refusal_AppOpen" xml:space="preserve">
-    <value>FrogLock jest otwarty lub coś używa pliku w {0}. Zamknij FrogLock i spróbuj ponownie. Nic się nie zmieniło.</value>
+    <value>FrogLock jest otwarty lub coś używa pliku w {0}. Zamknij FrogLock (jeśli nie widać okna, wybierz Zakończ na jego ikonie obok zegara) i spróbuj ponownie. Nic się nie zmieniło.</value>
   </data>
   <data name="Refusal_MissingFile" xml:space="preserve">
     <value>Brakuje {0} w {1}: pakiet jest niekompletny. Wypakuj ponownie cały .zip. Nic się nie zmieniło.</value>
@@ -218,7 +218,7 @@
     <value>W {0} nie ma {1}: to nie jest instalacja FrogLock i nic z tego folderu nie zostanie usunięte. Nic się nie zmieniło.</value>
   </data>
   <data name="Refusal_AppOpenUninstall" xml:space="preserve">
-    <value>FrogLock jest otwarty: {0} jest w użyciu. Zamknij go i odinstaluj ponownie. Nic się nie zmieniło.</value>
+    <value>FrogLock jest otwarty: {0} jest w użyciu. Zamknij go (jeśli nie widać okna, wybierz Zakończ na jego ikonie obok zegara) i odinstaluj ponownie. Nic się nie zmieniło.</value>
   </data>
   <data name="Refusal_FilesNotDeleted" xml:space="preserve">
     <value>Nie udało się usunąć plików w {1} ({0}), na przykład {2}: mogą być w użyciu. FrogLock nadal jest w sekcji Aplikacje; zamknij to, co ich używa, i odinstaluj ponownie.</value>

@@ -188,7 +188,7 @@
     <value>FrogLock 需要 64 位 Windows 11。没有任何更改。</value>
   </data>
   <data name="Refusal_Usage" xml:space="preserve">
-    <value>用法: FrogLock.Setup.exe [--target &lt;文件夹&gt;] [--quiet] | --uninstall [--quiet]</value>
+    <value>用法: FrogLock.Setup.exe [--target &lt;文件夹&gt;] [--quiet] [--launch] | --uninstall [--quiet]</value>
   </data>
   <data name="Refusal_AlreadyInTarget" xml:space="preserve">
     <value>此安装程序已位于 {0} 中。要安装其他版本，请运行从 .zip 解压出的文件夹中的 FrogLock.Setup.exe。没有任何更改。</value>
@@ -203,7 +203,7 @@
     <value>{0} 中有 {1} 个不是由 FrogLock 安装的文件，例如 {2}。请将它们移到其他文件夹，或使用 --target 安装到其他文件夹。没有任何更改。</value>
   </data>
   <data name="Refusal_AppOpen" xml:space="preserve">
-    <value>FrogLock 已打开，或有程序正在使用 {0} 中的文件。请关闭 FrogLock 后重试。没有任何更改。</value>
+    <value>FrogLock 已打开，或有程序正在使用 {0} 中的文件。请关闭 FrogLock（如果没有窗口，请在时钟旁的图标上选择“退出”）后重试。没有任何更改。</value>
   </data>
   <data name="Refusal_MissingFile" xml:space="preserve">
     <value>{1} 中缺少 {0}：安装包不完整。请重新解压整个 .zip。没有任何更改。</value>
@@ -218,7 +218,7 @@
     <value>{0} 中没有 {1}：它不是 FrogLock 安装，其中的任何内容都不会被删除。没有任何更改。</value>
   </data>
   <data name="Refusal_AppOpenUninstall" xml:space="preserve">
-    <value>FrogLock 已打开：{0} 正在使用中。请关闭它后再次卸载。没有任何更改。</value>
+    <value>FrogLock 已打开：{0} 正在使用中。请关闭它（如果没有窗口，请在时钟旁的图标上选择“退出”）后再次卸载。没有任何更改。</value>
   </data>
   <data name="Refusal_FilesNotDeleted" xml:space="preserve">
     <value>无法删除 {1} 中的 {0} 个文件，例如 {2}：它们可能正在使用中。FrogLock 仍在“应用”中；请关闭正在使用它们的程序，然后再次卸载。</value>

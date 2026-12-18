@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
 using Avalonia.Controls.Selection;
@@ -11,23 +12,13 @@ using FrogLock.Core.Operations;
 using FrogLock.Core.Profiles;
 using FrogLock.Desktop.Controls;
 using FrogLock.Desktop.Features.FilePicker;
+using FrogLock.Desktop.Features.Filters;
 using FrogLock.Desktop.Features.PlanReview;
 using FrogLock.Desktop.Localization;
 using FrogLock.Desktop.Navigation;
 using FrogLock.Desktop.Shell;
 
 namespace FrogLock.Desktop.Features.Library;
-
-public enum DetailsTab
-{
-    Summary,
-    Files,
-    Inspection,
-    Overlaps,
-    History,
-}
-
-public sealed record TabOption(DetailsTab Value, string Text);
 
 public sealed partial class LibraryViewModel : ScreenViewModel
 {
@@ -42,6 +33,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     private readonly OperationQueue _operations;
     private readonly Overlays _overlays;
     private readonly INavigator _navigator;
+    private readonly LibraryUpdates _updates;
     private readonly Dictionary<Guid, LibraryRow> _rows = [];
     private IReadOnlySet<string> _foreignDismissed = new HashSet<string>();
     private readonly Action _offersChanged;
@@ -55,10 +47,13 @@ public sealed partial class LibraryViewModel : ScreenViewModel
 
     private bool _syncing;
 
+    private Dictionary<Guid, (bool Chosen, Placement? At)>? _frozen;
+
     public LibraryViewModel(IsolationState isolation, AppState state, InstallationState installations, EditDraft edit, LibraryDetails details,
         RemoveEntry remove, OperationQueue operations, Overlays overlays, EntryFilesViewModel entryFiles, OverlapState overlapIndex, INavigator navigator,
-        ApplyChosen apply, LibraryImages images)
+        ApplyChosen apply, LibraryImages images, LibraryUpdates updates, TimeProvider time, FrogLock.Core.Inspection.Media.RequestThumbnail? thumbnails = null)
     {
+        _updates = updates;
         _apply = apply;
         _images = images;
         _navigator = navigator;
@@ -72,6 +67,10 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         _overlays = overlays;
         EntryFiles = entryFiles;
         _offersChanged = () => Show(_state.Snapshot);
+        Filters = new FilterBarViewModel(NsfwFilter.Show, time, thumbnails);
+        Filters.Changed += OnFiltersChanged;
+        Filters.SortChanged += OnFiltersChanged;
+        _updates.Changed += () => ShowStages(_state.Snapshot);
         Selection = new SelectionModel<LibraryRow>(Rows) { SingleSelect = false };
         Selection.SelectionChanged += (_, _) => OnSelectionChanged();
         Selection.PropertyChanged += (_, e) =>
@@ -85,6 +84,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         {
             OnPropertyChanged(nameof(IsFilteredEmpty));
             OnPropertyChanged(nameof(IsEmpty));
+            OnPropertyChanged(nameof(ShowsTools));
         };
         overlapIndex.Changed += () =>
         {
@@ -101,51 +101,13 @@ public sealed partial class LibraryViewModel : ScreenViewModel
 
     public SelectionModel<LibraryRow> Selection { get; }
 
-    public static IReadOnlyList<StatusChoice> StatusOptions => LibraryQuery.StatusOptions;
+    public FilterBarViewModel Filters { get; }
 
-    public static IReadOnlyList<OriginChoice> OriginOptions => LibraryQuery.OriginOptions;
+    public ObservableCollection<StatusTab> StatusTabs { get; } = [new(StatusFilter.All), new(StatusFilter.Chosen), new(StatusFilter.NotChosen)];
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(SelectedHero), nameof(HasHeroes))]
-    public partial IReadOnlyList<HeroChoice> HeroOptions { get; private set; } = [new(null, Strings.Common_All)];
-
-    public bool HasHeroes => HeroOptions.Count > 1;
-
-    public HeroChoice SelectedHero
+    public StatusTab? SelectedStatusTab
     {
-        get => HeroOptions.FirstOrDefault(option => option.Value == Query.Hero) ?? HeroOptions[0];
-        set
-        {
-            if (value is not null)
-            {
-                Query = Query with { Hero = value.Value };
-            }
-        }
-    }
-
-    public static IReadOnlyList<TabOption> Tabs =>
-    [
-        new(DetailsTab.Summary, Strings.Library_Summary),
-        new(DetailsTab.Files, Strings.Common_Files3),
-        new(DetailsTab.Inspection, Strings.Library_Inspection),
-        new(DetailsTab.Overlaps, Strings.Common_Overlaps),
-        new(DetailsTab.History, Strings.Common_History),
-    ];
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Search), nameof(SelectedStatus), nameof(SelectedHero), nameof(SelectedOrigin), nameof(Chips), nameof(HasChips))]
-    [NotifyPropertyChangedFor(nameof(ChosenHeader), nameof(NameHeader), nameof(StatusHeader), nameof(SizeHeader))]
-    public partial LibraryQuery Query { get; set; } = LibraryQuery.Default;
-
-    public string Search
-    {
-        get => Query.Search;
-        set => Query = Query with { Search = value ?? "" };
-    }
-
-    public StatusChoice SelectedStatus
-    {
-        get => StatusOptions.First(option => option.Value == Query.Status);
+        get => StatusTabs.FirstOrDefault(tab => tab.Value == Query.Status);
         set
         {
             if (value is not null)
@@ -155,55 +117,71 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         }
     }
 
-    public OriginChoice SelectedOrigin
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Search), nameof(SelectedStatusTab))]
+    public partial LibraryQuery Query { get; set; } = LibraryQuery.Default;
+
+    public string Search
     {
-        get => OriginOptions.First(option => option.Value == Query.Origin);
-        set
-        {
-            if (value is not null)
-            {
-                Query = Query with { Origin = value.Value };
-            }
-        }
+        get => Query.Search;
+        set => Query = Query with { Search = value ?? "" };
     }
 
-    public IReadOnlyList<FilterChip> Chips => Query.Chips;
-
-    public bool HasChips => Query.IsFiltered;
-
-    public ColumnHeader ChosenHeader => Query.HeaderOf(SortColumn.Chosen, Strings.Library_Activated);
-
-    public ColumnHeader NameHeader => Query.HeaderOf(SortColumn.Name, Strings.Common_Name);
-
-    public ColumnHeader StatusHeader => Query.HeaderOf(SortColumn.Status, Strings.Common_Status);
-
-    public ColumnHeader SizeHeader => Query.HeaderOf(SortColumn.Size, Strings.Common_Size);
-
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasSelection), nameof(OrderText))]
+    [NotifyPropertyChangedFor(nameof(HasSelection), nameof(OrderText), nameof(PageUpdateText), nameof(ReviewExplanation), nameof(PageChooseReason), nameof(CanViewInExplore), nameof(ProfileText))]
     public partial LibraryRow? SelectedRow { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsSummaryTab), nameof(IsFilesTab), nameof(IsInspectionTab), nameof(IsOverlapsTab), nameof(IsHistoryTab))]
-    public partial TabOption SelectedTab { get; set; } = Tabs[0];
+    [NotifyPropertyChangedFor(nameof(IsGridShown), nameof(ShowsTools))]
+    public partial bool IsPageOpen { get; private set; }
 
-    public bool IsSummaryTab => SelectedTab.Value == DetailsTab.Summary;
+    public bool IsGridShown => !IsPageOpen;
 
-    public bool IsFilesTab => SelectedTab.Value == DetailsTab.Files;
+    public bool ShowsTools => !IsEmpty && !IsPageOpen;
 
-    public bool IsInspectionTab => SelectedTab.Value == DetailsTab.Inspection;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsBulkBar))]
+    public partial bool IsSelecting { get; private set; }
 
-    public bool IsOverlapsTab => SelectedTab.Value == DetailsTab.Overlaps;
+    public int UpdatableCount => _rows.Values.Count(row => row.Stage == UpdateStage.Available);
 
-    public bool IsHistoryTab => SelectedTab.Value == DetailsTab.History;
+    public bool CanUpdateAll => UpdatableCount > 0 && !_updates.IsBusy;
 
-    public double? DetailsWidth { get; set; }
+    public string UpdateAllText => Localized.Format(Strings.Library_UpdateAll, UpdatableCount);
+
+    public bool IsUpdating => _updates.IsBusy;
+
+    public string? UpdatingText => _updates.IsBusy
+        ? Localized.Format(Strings.Library_UpdatingOf, Math.Min(_updates.Batch.Total, _updates.Batch.Done + 1), _updates.Batch.Total)
+        : null;
+
+    public string? PageUpdateText => SelectedRow is { Stage: UpdateStage.Available } ? EntryFiles.UpdateText : null;
+
+    public string? ProfileText => _state.Snapshot.Chosen is { } profile ? Localized.Format(Strings.Library_InProfile, profile.Name) : null;
+
+    public string ReviewExplanation => Details is { Report: null } details && details.EntryId == SelectedRow?.EntryId
+        ? details.OutcomeText
+        : Localized.Format(Strings.Library_ReviewExplanation, SelectedRow?.ReviewReason ?? Strings.Common_ReviewRequired);
+
+    public string? PageChooseReason => SelectedRow is { ShowsReview: false, ChooseReason: { } reason } ? reason : null;
+
+    public bool CanViewInExplore => SelectedRow?.Origin == EntryOrigin.GameBanana;
+
+    [RelayCommand]
+    private void ViewInExplore()
+    {
+        if (SelectedRow is { } row && _state.Snapshot.Entries.FirstOrDefault(entry => entry.Id == row.EntryId)?.Release is { } release)
+        {
+            _navigator.NavigateTo(new ModDetailRoute(release.Item));
+        }
+    }
 
     public string? OrderText => SelectedRow?.ChosenAt is { } at
         ? Localized.Format(Strings.Library_PositionOf, at.Position + 1, _rows.Values.Count(row => row.ChosenAt?.Layer == at.Layer), (at.Layer == Layer.Global ? Strings.Common_InGlobal : Strings.Common_InTheProfile))
         : null;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ReviewExplanation))]
     [NotifyCanExecuteChangedFor(nameof(ApproveCommand), nameof(KeepBlockedCommand))]
     public partial EntryDetails? Details { get; private set; }
 
@@ -216,7 +194,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
 
     public bool HasBulkSelection => Selection.Count >= 2;
 
-    public bool ShowsBulkBar => HasBulkSelection && Confirmation is null;
+    public bool ShowsBulkBar => IsSelecting && Confirmation is null;
 
     public string SelectionScope
     {
@@ -244,7 +222,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     public partial BulkOutcome? Outcome { get; private set; }
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(ActivateSelectionCommand), nameof(DeactivateSelectionCommand), nameof(ApproveSelectionCommand))]
+    [NotifyCanExecuteChangedFor(nameof(ActivateSelectionCommand), nameof(DeactivateSelectionCommand))]
     [NotifyCanExecuteChangedFor(nameof(RemoveSelectionCommand), nameof(ConfirmCommand), nameof(RetryFailedCommand))]
     public partial bool IsBusy { get; private set; }
 
@@ -279,6 +257,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         _installations.PropertyChanged += OnInstallationChanged;
         EntryFiles.OffersChanged += _offersChanged;
         OnIsolationChanged(this, new PropertyChangedEventArgs(null));
+        _frozen = null;
         Show(_state.Snapshot);
         _state.Refresh();
     }
@@ -289,6 +268,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         _state.PropertyChanged -= OnStateChanged;
         _installations.PropertyChanged -= OnInstallationChanged;
         EntryFiles.OffersChanged -= _offersChanged;
+        _updates.ForgetDone();
     }
 
     [RelayCommand(CanExecute = nameof(CanImport), AllowConcurrentExecutions = false)]
@@ -373,22 +353,29 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     private void ChooseInstallation() => _overlays.Open(new OnboardingRoute());
 
     [RelayCommand]
-    private void ClearFilters() => Query = Query.WithoutFilters();
+    private void ClearFilters()
+    {
+        Filters.Reset();
+        Query = LibraryQuery.Default with { Sort = Filters.Sort.Value };
+    }
 
-    [RelayCommand]
-    private void RemoveChip(FilterChip chip) => Query = Query.Without(chip.Kind);
-
-    [RelayCommand]
-    private void SortBy(SortColumn column) => Query = Query.SortedBy(column);
+    private void OnFiltersChanged() => Query = Query with
+    {
+        Heroes = [.. Filters.ChosenHeroes],
+        Kinds = [.. Filters.ChosenCategories],
+        Excludes = Filters.Match.Excludes,
+        Nsfw = Filters.Nsfw,
+        HideOutdated = Filters.HideOutdated,
+        AddedSince = Filters.AddedSince,
+        UpdatedSince = Filters.UpdatedSince,
+        Sort = Filters.Sort.Value,
+    };
 
     [RelayCommand(CanExecute = nameof(CanRunBulk))]
     private Task ActivateSelectionAsync() => RunAsync(BulkAction.Activate, Targets());
 
     [RelayCommand(CanExecute = nameof(CanRunBulk))]
     private Task DeactivateSelectionAsync() => RunAsync(BulkAction.Deactivate, Targets());
-
-    [RelayCommand(CanExecute = nameof(CanRunBulk))]
-    private void ApproveSelection() => Confirmation = new BulkConfirmation(BulkAction.Approve, Selected());
 
     [RelayCommand(CanExecute = nameof(CanRemove))]
     private void RemoveSelection() => Confirmation = new BulkConfirmation(BulkAction.Remove, Selected());
@@ -411,7 +398,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     [RelayCommand]
     private void DismissOutcome() => Outcome = null;
 
-    private bool CanRunBulk() => !IsBusy && Selection.Count >= 2;
+    private bool CanRunBulk() => !IsBusy && Selection.Count >= 1;
 
     private bool CanRemove() => !IsBusy && Selection.Count >= 1;
 
@@ -452,8 +439,77 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     public void Reveal(Guid entryId)
     {
         ClearFilters();
-        SelectedRow = _rows.GetValueOrDefault(entryId);
-        SelectedTab = Tabs.Single(tab => tab.Value == DetailsTab.Inspection);
+        if (_rows.GetValueOrDefault(entryId) is { } row)
+        {
+            OpenPage(row);
+        }
+    }
+
+    [RelayCommand]
+    private void OpenPage(LibraryRow? row)
+    {
+        if ((row ?? SelectedRow) is not { } target)
+        {
+            return;
+        }
+
+        if (SelectedRow != target)
+        {
+            SelectedRow = target;
+        }
+
+        IsPageOpen = true;
+    }
+
+    [RelayCommand]
+    private void ClosePage() => IsPageOpen = false;
+
+    [RelayCommand]
+    private void ToggleSelecting()
+    {
+        IsSelecting = !IsSelecting;
+        Selection.Clear();
+        Confirmation = null;
+
+        OnSelectionChanged();
+    }
+
+    [RelayCommand]
+    private Task UpdateRowAsync(LibraryRow? row) =>
+        (row ?? SelectedRow) is { } target ? _updates.UpdateAsync(target.EntryId) : Task.CompletedTask;
+
+    [RelayCommand]
+    private Task UpdateAllAsync() =>
+        _updates.UpdateAsync([.. _order.Select(id => _rows[id]).Where(row => row.Stage == UpdateStage.Available).Select(row => row.EntryId)]);
+
+    [RelayCommand]
+    private void ForgetUpdates() => _updates.Forget();
+
+    [RelayCommand]
+    private void ResolveUpdate(LibraryRow? row)
+    {
+        if ((row ?? SelectedRow) is { } target)
+        {
+            _updates.OpenReview(target.EntryId);
+        }
+    }
+
+    [RelayCommand]
+    private void PickSets(LibraryRow? row)
+    {
+        if ((row ?? SelectedRow) is { } target)
+        {
+            _overlays.Open(new FilePickerRoute(_state.Snapshot.Entries.FirstOrDefault(entry => entry.Id == target.EntryId)?.Release?.Item, target.EntryId));
+        }
+    }
+
+    [RelayCommand]
+    private void RemoveShown()
+    {
+        if (SelectedRow is { } row)
+        {
+            Confirmation = new BulkConfirmation(BulkAction.Remove, [row]);
+        }
     }
 
     [ObservableProperty]
@@ -479,6 +535,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
             : foreign.Count == 1 ? Strings.Library_ThereIs1FileIn
             : Localized.Format(Strings.Library_ThereAreFilesInFrogLocks, foreign.Count);
         var present = new HashSet<Guid>();
+        var added = new List<(LibraryRow Row, InstalledRelease Release)>();
         foreach (var entry in snapshot.Entries)
         {
             present.Add(entry.Id);
@@ -494,12 +551,23 @@ public sealed partial class LibraryViewModel : ScreenViewModel
                 _ = ShowThumbnailAsync(row, entry.Release);
                 if (entry.Release is { } release)
                 {
-                    _ = ShowHeroAsync(row, release);
+                    _ = ShowPublicationAsync(row, release);
+                    added.Add((row, release));
                 }
             }
 
+            var before = row.CannotChoose;
             row.Update(snapshot.Facts.GetValueOrDefault(entry.Id), snapshot.ObservedAt);
             row.UpdateText = EntryFiles.BadgeOf(entry);
+            if (row.CannotChoose == ChoiceBlock.ReviewRequired && (before != row.CannotChoose || row.ReviewReason is null))
+            {
+                _ = ShowReviewReasonAsync(row);
+            }
+        }
+
+        if (added.Count > 0)
+        {
+            _ = ShowDownloadsAsync(added);
         }
 
         foreach (var gone in _rows.Keys.Where(id => !present.Contains(id)).ToList())
@@ -510,7 +578,8 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         }
 
         _order = [.. snapshot.Entries.Select(entry => entry.Id)];
-        RefreshHeroOptions();
+        OfferFilters();
+        ShowStages(snapshot);
         ShowRows();
         OnPropertyChanged(nameof(IsEmpty));
         OnPropertyChanged(nameof(Totals));
@@ -519,6 +588,72 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         {
             EntryFiles.Show(selected.EntryId);
             Loading = LoadDetailsAsync(selected);
+        }
+        else if (IsPageOpen)
+        {
+            IsPageOpen = false;
+        }
+
+        _ = _updates.FinishAsync();
+        if (IsActive)
+        {
+            _ = _updates.LookForChangesAsync(snapshot.Entries, _loads);
+        }
+    }
+
+    private void ShowStages(AppSnapshot snapshot)
+    {
+        foreach (var entry in snapshot.Entries)
+        {
+            if (_rows.TryGetValue(entry.Id, out var row))
+            {
+                (row.Stage, row.UpdateFraction) = _updates.StageOf(entry, snapshot);
+            }
+        }
+
+        OnPropertyChanged(nameof(UpdatableCount));
+        OnPropertyChanged(nameof(CanUpdateAll));
+        OnPropertyChanged(nameof(UpdateAllText));
+        OnPropertyChanged(nameof(IsUpdating));
+        OnPropertyChanged(nameof(UpdatingText));
+        OnPropertyChanged(nameof(PageUpdateText));
+        RefreshTabs();
+    }
+
+    private void RefreshTabs()
+    {
+        var rows = _rows.Values.ToList();
+        var attention = Query.CountIn(StatusFilter.NeedsAttention, rows);
+        var shown = StatusTabs.FirstOrDefault(tab => tab.Value == StatusFilter.NeedsAttention);
+        if (shown is null && (attention > 0 || Query.Status == StatusFilter.NeedsAttention))
+        {
+            StatusTabs.Add(new(StatusFilter.NeedsAttention));
+        }
+        else if (shown is not null && attention == 0 && Query.Status != StatusFilter.NeedsAttention)
+        {
+            StatusTabs.Remove(shown);
+        }
+
+        foreach (var tab in StatusTabs)
+        {
+            tab.Count = tab.Value == StatusFilter.NeedsAttention ? attention : Query.CountIn(tab.Value, rows);
+        }
+    }
+
+    private async Task ShowReviewReasonAsync(LibraryRow row)
+    {
+        try
+        {
+            var reason = await Task.Run(() => _details.ReviewReasonOf(row.EntryId));
+            if (_rows.GetValueOrDefault(row.EntryId) == row)
+            {
+                row.ReviewReason = reason;
+            }
+        }
+#pragma warning disable CA1031
+        catch (Exception exception) when (exception is not OperationCanceledException)
+#pragma warning restore CA1031
+        {
         }
     }
 
@@ -536,12 +671,12 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         }
     }
 
-    private async Task ShowHeroAsync(LibraryRow row, InstalledRelease release)
+    private async Task ShowPublicationAsync(LibraryRow row, InstalledRelease release)
     {
-        string? hero;
+        LibraryPublication? publication;
         try
         {
-            hero = await _images.HeroAsync(release, CancellationToken.None);
+            publication = await _images.PublicationAsync(release, CancellationToken.None);
         }
 #pragma warning disable CA1031
         catch (Exception exception) when (exception is not OperationCanceledException)
@@ -550,33 +685,46 @@ public sealed partial class LibraryViewModel : ScreenViewModel
             return;
         }
 
-        if (hero is null || _rows.GetValueOrDefault(row.EntryId) != row)
+        if (publication is null || _rows.GetValueOrDefault(row.EntryId) != row)
         {
             return;
         }
 
-        row.Hero = hero;
-        RefreshHeroOptions();
-        if (Query.Hero == hero)
+        row.Hero = publication.Hero;
+        row.HeroIcon = publication.HeroIcon;
+        row.Kind = publication.Kind;
+        row.Author = publication.Item.Author;
+        row.Published = publication.Item;
+        OfferFilters();
+        if (Query.HasBarFilters || Query.Search.Trim().Length > 0 || Query.Sort is BarSort.Trending)
         {
             ShowRows();
         }
     }
 
-    private void RefreshHeroOptions()
+    private void OfferFilters() => Filters.Offer(
+        [.. _rows.Values.Where(row => row.Hero is not null).GroupBy(row => row.Hero!, StringComparer.Ordinal)
+            .Select(group => new FilterChoice(group.Key, group.Key, group.Select(row => row.HeroIcon).OfType<Uri>().FirstOrDefault()))],
+        [.. _rows.Values.Select(row => row.KindKey).OfType<string>().Distinct(StringComparer.Ordinal).Select(key => new FilterChoice(key, LibraryQuery.KindText(key)))]);
+
+    private async Task ShowDownloadsAsync(IReadOnlyList<(LibraryRow Row, InstalledRelease Release)> rows)
     {
-        var heroes = _rows.Values.Select(row => row.Hero).Append(Query.Hero).OfType<string>().Distinct(StringComparer.Ordinal)
-            .Order(StringComparer.Create(CultureInfo.CurrentCulture, ignoreCase: true));
-        List<HeroChoice> options = [new(null, Strings.Common_All), .. heroes.Select(hero => new HeroChoice(hero, hero))];
-        if (!options.SequenceEqual(HeroOptions))
+        var found = await _images.DownloadsAsync([.. rows.Select(pair => pair.Release.Item)], CancellationToken.None);
+        foreach (var (row, release) in rows)
         {
-            HeroOptions = options;
+            row.Downloads = found.TryGetValue(release.Item, out var downloads) ? downloads : row.Downloads;
+        }
+
+        if (Query.Sort == BarSort.MostDownloaded)
+        {
+            ShowRows();
         }
     }
 
     partial void OnQueryChanged(LibraryQuery value)
     {
-        RefreshHeroOptions();
+        _frozen = null;
+        RefreshTabs();
         ShowRows();
     }
 
@@ -782,15 +930,23 @@ public sealed partial class LibraryViewModel : ScreenViewModel
 
     private void OnRowChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(LibraryRow.HasUpdate) && Query.Status == StatusFilter.HasUpdate)
+        if (e.PropertyName is nameof(LibraryRow.IsChosen) or nameof(LibraryRow.HasUpdate) or nameof(LibraryRow.CannotChoose) or nameof(LibraryRow.Status))
         {
-            ShowRows();
+            RefreshTabs();
+        }
+
+        if (sender == SelectedRow && e.PropertyName is nameof(LibraryRow.ReviewReason) or nameof(LibraryRow.Stage) or nameof(LibraryRow.CannotChoose) or nameof(LibraryRow.IsChosen))
+        {
+            OnPropertyChanged(nameof(ReviewExplanation));
+            OnPropertyChanged(nameof(PageChooseReason));
+            OnPropertyChanged(nameof(PageUpdateText));
         }
     }
 
     private void ShowRows()
     {
-        var visible = Query.Apply(_order.Select(id => _rows[id]));
+        _frozen ??= _rows.Values.ToDictionary(row => row.EntryId, row => (row.IsChosen, row.ChosenAt));
+        var visible = Query.Apply(_order.Select(id => _rows[id]), _frozen);
         for (var i = 0; i < visible.Count; i++)
         {
             visible[i].Position = i + 1;
@@ -862,7 +1018,6 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         OnPropertyChanged(nameof(SelectionScope));
         ActivateSelectionCommand.NotifyCanExecuteChanged();
         DeactivateSelectionCommand.NotifyCanExecuteChanged();
-        ApproveSelectionCommand.NotifyCanExecuteChanged();
         RemoveSelectionCommand.NotifyCanExecuteChanged();
     }
 

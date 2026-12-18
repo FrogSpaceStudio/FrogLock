@@ -96,8 +96,19 @@ internal static class Installer
             File.Delete(installation.Shortcut);
         }
 
+        RemoveLoginStartup(installation);
         Unregister(installation);
         return kept;
+    }
+
+    private static void RemoveLoginStartup(Installation installation)
+    {
+        using var run = Registry.CurrentUser.OpenSubKey(installation.RunKey, writable: true);
+        if (run?.GetValue(Installation.RunValue) is string command
+            && command.StartsWith($"\"{installation.Executable}\"", StringComparison.OrdinalIgnoreCase))
+        {
+            run.DeleteValue(Installation.RunValue, throwOnMissingValue: false);
+        }
     }
 
     private static long CopyVerified(string source, string staging, Dictionary<string, string> files, Action<int, int>? progress)

@@ -6,7 +6,6 @@ using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using FrogLock.Desktop.Controls;
 using FrogLock.Desktop.Localization;
 using FrogLock.Desktop.Shell;
 
@@ -14,9 +13,7 @@ namespace FrogLock.Desktop.Features.Library;
 
 public sealed partial class LibraryView : UserControl
 {
-    private const string DetailsOpen = "details-open";
-
-    private double? _clampedTo;
+    private const string Selecting = "selecting";
 
     private static FilePickerFileType Mods => new(Strings.Library_ModsZip7zVpk)
     {
@@ -40,53 +37,26 @@ public sealed partial class LibraryView : UserControl
             {
                 _library.PickFiles = PickFilesAsync;
                 _library.PropertyChanged += OnLibraryChanged;
+                ShowSelecting();
             }
         };
         RowsList.AddHandler(KeyDownEvent, OnListKeyDown, RoutingStrategies.Tunnel);
-        RowsList.AddHandler(PointerReleasedEvent, OnRowReleased, RoutingStrategies.Bubble, handledEventsToo: true);
-        DetailsRegion.AddHandler(KeyDownEvent, OnDetailsKeyDown, RoutingStrategies.Bubble);
-        DetailsRegion.AddHandler(LostFocusEvent, OnDetailsLostFocus, RoutingStrategies.Bubble, handledEventsToo: true);
-        Workspace.AddHandler(GotFocusEvent, OnWorkspaceGotFocus, RoutingStrategies.Bubble);
+        RowsList.AddHandler(PointerReleasedEvent, OnCardReleased, RoutingStrategies.Bubble, handledEventsToo: true);
+        PageView.AddHandler(KeyDownEvent, OnPageKeyDown, RoutingStrategies.Bubble);
         ConfirmationPanel.AddHandler(KeyDownEvent, OnConfirmationKeyDown, RoutingStrategies.Bubble);
-        FilterTray.Attach(FiltersButton, FilterPanel, StatusOptionsList, HeroOptionsList, OriginOptionsList);
 
         DragDrop.SetAllowDrop(this, true);
         AddHandler(DragDrop.DragEnterEvent, OnDragOver);
         AddHandler(DragDrop.DragOverEvent, OnDragOver);
         AddHandler(DragDrop.DropEvent, OnDrop);
-        Splitter.DragCompleted += (_, _) => OnSplitterMoved();
-        Splitter.KeyUp += (_, _) => OnSplitterMoved();
-        Workspace.SizeChanged += (_, _) => ArrangeDetailsColumn();
 
         AttachedToVisualTree += (_, _) =>
         {
-            ArrangeDetailsColumn();
-
-            if (_library?.SelectedRow is { } selected)
+            if (_library?.SelectedRow is { } selected && _library.IsGridShown)
             {
                 RowsList.ScrollIntoView(selected);
             }
         };
-        DetachedFromVisualTree += (_, _) =>
-        {
-            RememberDetailsWidth();
-        };
-    }
-
-    public bool IsDetailsOpen => Classes.Contains(DetailsOpen);
-
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
-    {
-        base.OnPropertyChanged(change);
-        if (change.Property == WindowLayout.ModeProperty)
-        {
-            if (WindowLayout.GetMode(this) == LayoutMode.Wide)
-            {
-                Classes.Set(DetailsOpen, false);
-            }
-
-            ArrangeDetailsColumn();
-        }
     }
 
     private void OnListKeyDown(object? sender, KeyEventArgs e)
@@ -106,77 +76,47 @@ public sealed partial class LibraryView : UserControl
                 library.ToggleSelection(row);
                 e.Handled = true;
                 break;
+            case (Key.Enter, KeyModifiers.None) when library.IsSelecting:
+                library.ToggleSelection(row);
+                e.Handled = true;
+                break;
             case (Key.Enter, KeyModifiers.None):
-                if (!library.Selection.SelectedItems.Contains(row))
+                library.OpenPageCommand.Execute(row);
+                e.Handled = true;
+                break;
+            case (Key.Delete, KeyModifiers.None):
+                if (library.Selection.Count == 0)
                 {
                     library.SelectedRow = row;
                 }
 
-                OpenDetails();
-                e.Handled = true;
-                break;
-            case (Key.Delete, KeyModifiers.None):
                 library.RemoveSelectionCommand.Execute(null);
                 e.Handled = true;
                 break;
         }
     }
 
-    private void OnRowReleased(object? sender, PointerReleasedEventArgs e)
+    private void OnCardReleased(object? sender, PointerReleasedEventArgs e)
     {
-        if (e.InitialPressMouseButton == MouseButton.Left
+        if (_library is { IsSelecting: false } library
+            && e.InitialPressMouseButton == MouseButton.Left
             && e.KeyModifiers == KeyModifiers.None
             && e.Source is Visual source
+            && source.FindAncestorOfType<Button>(includeSelf: true) is null
             && source.FindAncestorOfType<CheckBox>(includeSelf: true) is null
-            && source.FindAncestorOfType<ListBoxItem>(includeSelf: true) is not null
-            && WindowLayout.GetMode(this) != LayoutMode.Wide)
+            && source.FindAncestorOfType<ListBoxItem>(includeSelf: true) is { DataContext: LibraryRow row })
         {
-            Classes.Set(DetailsOpen, true);
+            library.OpenPageCommand.Execute(row);
         }
     }
 
-    private void OnWorkspaceGotFocus(object? sender, FocusChangedEventArgs e)
+    private void OnPageKeyDown(object? sender, KeyEventArgs e)
     {
-        if (IsDetailsOpen && e.Source is Visual source
-            && !DetailsRegion.IsVisualAncestorOf(source) && source != DetailsRegion
-            && !RowsList.IsVisualAncestorOf(source) && source != RowsList)
+        if (_library is { IsPageOpen: true } library && (e.Key == Key.Escape || (e.Key == Key.Left && e.KeyModifiers == KeyModifiers.Alt)))
         {
-            Classes.Set(DetailsOpen, false);
-        }
-    }
-
-    private void OpenDetails()
-    {
-        Classes.Set(DetailsOpen, true);
-        Dispatcher.UIThread.Post(() => FocusOrder.FocusFirst(DetailsRegion), DispatcherPriority.Loaded);
-    }
-
-    private void OnCloseDetailsClick(object? sender, RoutedEventArgs e) => CloseDetails();
-
-    private void OnDetailsKeyDown(object? sender, KeyEventArgs e)
-    {
-        if (e.Key == Key.Escape)
-        {
-            CloseDetails();
+            library.ClosePageCommand.Execute(null);
             e.Handled = true;
         }
-    }
-
-    private void OnDetailsLostFocus(object? sender, RoutedEventArgs e) => Dispatcher.UIThread.Post(() =>
-    {
-        if (Classes.Contains(DetailsOpen) || DetailsRegion.IsEffectivelyVisible)
-        {
-            if (TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is null && PanelTabs.SelectedItem is { } tab)
-            {
-                PanelTabs.ContainerFromItem(tab)?.Focus(NavigationMethod.Tab);
-            }
-        }
-    }, DispatcherPriority.Loaded);
-
-    private void CloseDetails()
-    {
-        Classes.Set(DetailsOpen, false);
-        FocusCurrentRow();
     }
 
     private void OnConfirmationKeyDown(object? sender, KeyEventArgs e)
@@ -198,15 +138,31 @@ public sealed partial class LibraryView : UserControl
             case nameof(LibraryViewModel.Confirmation):
                 Dispatcher.UIThread.Post(FocusAfterConfirmation, DispatcherPriority.Loaded);
                 break;
-            case nameof(LibraryViewModel.SelectedRow):
-                if (_library?.SelectedRow is null)
+            case nameof(LibraryViewModel.IsPageOpen):
+                Dispatcher.UIThread.Post(() =>
                 {
-                    Classes.Set(DetailsOpen, false);
-                }
-
-                ArrangeDetailsColumn();
+                    if (_library?.IsPageOpen == true)
+                    {
+                        PageView.Offset = default;
+                        BackButton.Focus(NavigationMethod.Tab);
+                    }
+                    else
+                    {
+                        FocusCurrentRow();
+                    }
+                }, DispatcherPriority.Loaded);
+                break;
+            case nameof(LibraryViewModel.IsSelecting):
+                ShowSelecting();
                 break;
         }
+    }
+
+    private void ShowSelecting()
+    {
+        var selecting = _library?.IsSelecting == true;
+        Classes.Set(Selecting, selecting);
+        RowsList.SelectionMode = selecting ? SelectionMode.Multiple | SelectionMode.Toggle : SelectionMode.Multiple;
     }
 
     private void FocusAfterConfirmation()
@@ -216,81 +172,28 @@ public sealed partial class LibraryView : UserControl
             return;
         }
 
+        if (_library?.IsPageOpen == true)
+        {
+            BackButton.Focus(NavigationMethod.Tab);
+            return;
+        }
+
         FocusCurrentRow();
     }
 
     private void FocusCurrentRow()
     {
-        if (_library?.SelectedRow is { } row && RowsList.ContainerFromItem(row) is { } container)
+        if (_library?.SelectedRow is { } row)
         {
-            container.Focus(NavigationMethod.Tab);
-        }
-        else
-        {
-            RowsList.Focus(NavigationMethod.Tab);
-        }
-    }
-
-    private void ArrangeDetailsColumn()
-    {
-        if (TopLevel.GetTopLevel(this) is null)
-        {
-            return;
+            RowsList.ScrollIntoView(row);
+            if (RowsList.ContainerFromItem(row) is { } container)
+            {
+                container.Focus(NavigationMethod.Tab);
+                return;
+            }
         }
 
-        var (list, panel) = (Workspace.ColumnDefinitions[0], Workspace.ColumnDefinitions[2]);
-        var wide = WindowLayout.GetMode(this) == LayoutMode.Wide;
-        if (wide && _library is not { HasSelection: true })
-        {
-            RememberDetailsWidth();
-            _clampedTo = null;
-            list.MinWidth = 0;
-            panel.MinWidth = 0;
-            panel.Width = new GridLength(0);
-            return;
-        }
-
-        var smallest = (double)this.FindResource("DetailsPanelMinWidth")!;
-        var preferred = _library?.DetailsWidth ?? ((GridLength)this.FindResource("DetailsPanelWidth")!).Value;
-        panel.MinWidth = smallest;
-        if (!wide || Workspace.Bounds.Width <= 0)
-        {
-            _clampedTo = null;
-            list.MinWidth = 0;
-            SetPanelWidth(panel, preferred);
-            return;
-        }
-
-        var listSmallest = (double)this.FindResource("LibraryListMinWidth")!;
-        var beside = Workspace.Bounds.Width - (double)this.FindResource("SplitterWidth")!;
-        var width = Math.Max(smallest, Math.Min(preferred, beside - listSmallest));
-        _clampedTo = width < preferred ? width : null;
-        list.MinWidth = listSmallest;
-        SetPanelWidth(panel, width);
-    }
-
-    private static void SetPanelWidth(ColumnDefinition panel, double width)
-    {
-        if (!panel.Width.IsAbsolute || Math.Abs(panel.Width.Value - width) > 0.5)
-        {
-            panel.Width = new GridLength(width);
-        }
-    }
-
-    private void OnSplitterMoved()
-    {
-        _clampedTo = null;
-        RememberDetailsWidth();
-        ArrangeDetailsColumn();
-    }
-
-    private void RememberDetailsWidth()
-    {
-        if (_library is not null && Workspace.ColumnDefinitions[2].Width is { IsAbsolute: true, Value: > 0 } width
-            && (_clampedTo is not { } clamped || Math.Abs(width.Value - clamped) > 0.5))
-        {
-            _library.DetailsWidth = width.Value;
-        }
+        RowsList.Focus(NavigationMethod.Tab);
     }
 
     private void OnDragOver(object? sender, DragEventArgs e)

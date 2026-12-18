@@ -188,7 +188,7 @@
     <value>FrogLock necesita Windows 11 de 64 bits. No se ha cambiado nada.</value>
   </data>
   <data name="Refusal_Usage" xml:space="preserve">
-    <value>Uso: FrogLock.Setup.exe [--target &lt;carpeta&gt;] [--quiet] | --uninstall [--quiet]</value>
+    <value>Uso: FrogLock.Setup.exe [--target &lt;carpeta&gt;] [--quiet] [--launch] | --uninstall [--quiet]</value>
   </data>
   <data name="Refusal_AlreadyInTarget" xml:space="preserve">
     <value>Este instalador ya está en {0}. Para instalar otra versión, ejecuta el FrogLock.Setup.exe de la carpeta extraída del .zip. No se ha cambiado nada.</value>
@@ -203,7 +203,7 @@
     <value>En {0} hay {1} archivos que no instaló FrogLock, por ejemplo {2}. Muévelos a otra carpeta o instala en otra con --target. No se ha cambiado nada.</value>
   </data>
   <data name="Refusal_AppOpen" xml:space="preserve">
-    <value>FrogLock está abierto o algo usa un archivo de {0}. Cierra FrogLock y vuelve a intentarlo. No se ha cambiado nada.</value>
+    <value>FrogLock está abierto o algo usa un archivo de {0}. Cierra FrogLock (si no ves su ventana, elige Salir en su icono, junto al reloj) y vuelve a intentarlo. No se ha cambiado nada.</value>
   </data>
   <data name="Refusal_MissingFile" xml:space="preserve">
     <value>Falta {0} en {1}: el paquete está incompleto. Vuelve a extraer el .zip entero. No se ha cambiado nada.</value>
@@ -218,7 +218,7 @@
     <value>{0} no tiene {1}: no es una instalación de FrogLock y no se borra nada en ella. No se ha cambiado nada.</value>
   </data>
   <data name="Refusal_AppOpenUninstall" xml:space="preserve">
-    <value>FrogLock está abierto: {0} está en uso. Ciérralo y vuelve a desinstalar. No se ha cambiado nada.</value>
+    <value>FrogLock está abierto: {0} está en uso. Ciérralo (si no ves su ventana, elige Salir en su icono, junto al reloj) y vuelve a desinstalar. No se ha cambiado nada.</value>
   </data>
   <data name="Refusal_FilesNotDeleted" xml:space="preserve">
     <value>No se pudieron borrar {0} archivos de {1}, por ejemplo {2}: puede que estén en uso. FrogLock sigue en Aplicaciones; cierra lo que los use y vuelve a desinstalar.</value>

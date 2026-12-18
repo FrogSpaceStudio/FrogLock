@@ -188,7 +188,7 @@
     <value>FrogLock benötigt Windows 11 (64 Bit). Nichts wurde geändert.</value>
   </data>
   <data name="Refusal_Usage" xml:space="preserve">
-    <value>Verwendung: FrogLock.Setup.exe [--target &lt;Ordner&gt;] [--quiet] | --uninstall [--quiet]</value>
+    <value>Verwendung: FrogLock.Setup.exe [--target &lt;Ordner&gt;] [--quiet] [--launch] | --uninstall [--quiet]</value>
   </data>
   <data name="Refusal_AlreadyInTarget" xml:space="preserve">
     <value>Dieses Setup befindet sich bereits in {0}. Um eine andere Version zu installieren, führe FrogLock.Setup.exe aus dem Ordner aus, der aus der .zip entpackt wurde. Nichts wurde geändert.</value>
@@ -203,7 +203,7 @@
     <value>In {0} liegen {1} Dateien, die FrogLock nicht installiert hat, zum Beispiel {2}. Verschiebe sie in einen anderen Ordner oder installiere mit --target in einen anderen. Nichts wurde geändert.</value>
   </data>
   <data name="Refusal_AppOpen" xml:space="preserve">
-    <value>FrogLock ist geöffnet oder etwas verwendet eine Datei in {0}. Schließe FrogLock und versuche es erneut. Nichts wurde geändert.</value>
+    <value>FrogLock ist geöffnet oder etwas verwendet eine Datei in {0}. Schließe FrogLock (ohne Fenster: Beenden am Symbol neben der Uhr) und versuche es erneut. Nichts wurde geändert.</value>
   </data>
   <data name="Refusal_MissingFile" xml:space="preserve">
     <value>{0} fehlt in {1}: Das Paket ist unvollständig. Entpacke die ganze .zip erneut. Nichts wurde geändert.</value>
@@ -218,7 +218,7 @@
     <value>In {0} fehlt {1}: Das ist keine FrogLock-Installation, und darin wird nichts gelöscht. Nichts wurde geändert.</value>
   </data>
   <data name="Refusal_AppOpenUninstall" xml:space="preserve">
-    <value>FrogLock ist geöffnet: {0} wird verwendet. Schließe es und deinstalliere erneut. Nichts wurde geändert.</value>
+    <value>FrogLock ist geöffnet: {0} wird verwendet. Schließe es (ohne Fenster: Beenden am Symbol neben der Uhr) und deinstalliere erneut. Nichts wurde geändert.</value>
   </data>
   <data name="Refusal_FilesNotDeleted" xml:space="preserve">
     <value>{0} Dateien in {1} konnten nicht gelöscht werden, zum Beispiel {2}: Sie werden möglicherweise verwendet. FrogLock ist weiterhin unter Apps aufgeführt; schließe, was sie verwendet, und deinstalliere erneut.</value>

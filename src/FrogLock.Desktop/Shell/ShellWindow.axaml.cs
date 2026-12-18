@@ -16,6 +16,7 @@ public sealed partial class ShellWindow : Window
     public ShellWindow()
     {
         InitializeComponent();
+        FocusRing.FollowInput(this);
         MenuButton.Click += (_, _) => ToggleSidebar();
         Overlay.Closed += (_, _) => _shell?.Overlays.Close();
         DataContextChanged += (_, _) =>
@@ -53,7 +54,6 @@ public sealed partial class ShellWindow : Window
 
             WindowLayout.SetMode(this, mode);
             WindowLayout.SetIsShort(this, ClientSize.Height < WindowLayout.ShortBelow);
-            WindowLayout.SetIsRoomy(this, ClientSize.Width >= WindowLayout.RoomyFrom);
         }
     }
 

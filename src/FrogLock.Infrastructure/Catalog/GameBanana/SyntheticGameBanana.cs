@@ -77,7 +77,7 @@ internal sealed class SyntheticGameBanana(string directory, long bytesPerSecond 
         {
             return segments switch
             {
-                ["img", "ss", "mods", var image] => Image(request, image),
+                ["img", "ss", "mods" or "wips", var image] => Image(request, image),
                 ["img", "ico", "ModCategory", var icon] => Image(request, icon),
                 _ => new HttpResponseMessage(HttpStatusCode.NotFound) { RequestMessage = request },
             };
@@ -97,14 +97,17 @@ internal sealed class SyntheticGameBanana(string directory, long bytesPerSecond 
         var query = Query(uri);
         var (status, body) = segments switch
         {
-            ["apiv11", "Mod" or "Sound", "Index"] => Serialized(() => Index(segments[1], query)),
-            ["apiv11", "Mod" or "Sound", "Categories"] => Serialized(() => Categories(segments[1], query)),
-            ["apiv11", "Mod" or "Sound", "Multi"] => Serialized(() => Multi(segments[1], query)),
-            ["apiv11", "Mod" or "Sound", var id, "ProfilePage" or "DownloadPage"]
+            ["apiv11", "Util", "Search", "Results"] when query.GetValueOrDefault("_sModelName") == "Member" => Serialized(() => Members(query)),
+            ["apiv11", "Mod" or "Sound" or "Wip" or "Collection", "Index"] => Serialized(() => Index(segments[1], query)),
+            ["apiv11", "Mod" or "Sound" or "Wip" or "Collection", "Categories"] => Serialized(() => Categories(segments[1], query)),
+            ["apiv11", "Mod" or "Sound" or "Wip" or "Collection", "Multi"] => Serialized(() => Multi(segments[1], query)),
+            ["apiv11", "Mod" or "Sound" or "Wip" or "Collection", var id, "ProfilePage" or "DownloadPage"]
                 when long.TryParse(id, NumberStyles.None, CultureInfo.InvariantCulture, out var number) =>
                 await ProfileAsync(segments[1], number, download: segments[3] == "DownloadPage", cancellationToken),
-            ["apiv11", "Mod" or "Sound", var updated, "Updates"]
+            ["apiv11", "Mod" or "Sound" or "Wip" or "Collection", var updated, "Updates"]
                 when long.TryParse(updated, NumberStyles.None, CultureInfo.InvariantCulture, out var number) => Updates(segments[1], number),
+            ["apiv11", "Collection", var opened, "Items"]
+                when long.TryParse(opened, NumberStyles.None, CultureInfo.InvariantCulture, out var number) => Serialized(() => CollectionItems(number, query)),
             _ => (HttpStatusCode.OK, """{"_sErrorCode":"NO_SUCH_ROUTE"}"""u8.ToArray()),
         };
         Interlocked.Increment(ref _requests);
@@ -367,9 +370,17 @@ internal sealed class SyntheticGameBanana(string directory, long bytesPerSecond 
             categories = Descendants(section, root);
         }
 
+        long? submitter = query.TryGetValue("_aFilters[Generic_Submitter]", out var author) && long.TryParse(author, NumberStyles.None, CultureInfo.InvariantCulture, out var member)
+            ? member
+            : null;
+        if (section == "Collection" && query.GetValueOrDefault("_sSort") is "Generic_MostDownloaded")
+        {
+            return InputError("_sSort", "UNKNOWN_SORT", "Sort alias not recognized");
+        }
+
         var game = query.GetValueOrDefault("_aFilters[Generic_Game]") == GameBananaClient.DeadlockGameId.ToString(CultureInfo.InvariantCulture);
         var records = Records(section)
-            .Where(record => game && !Hidden(record))
+            .Where(record => game && !Hidden(record) && (submitter is null || (long?)record["_aSubmitter"]?["_idRow"] == submitter))
             .Where(record => text is null
                 || CultureInfo.InvariantCulture.CompareInfo.IndexOf((string?)record["_sName"] ?? "", text, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) >= 0)
             .Where(record => categories is null
@@ -379,6 +390,7 @@ internal sealed class SyntheticGameBanana(string directory, long bytesPerSecond 
         {
             "Generic_MostDownloaded" => records.OrderByDescending(record => (long?)record["_nDownloadCount"] ?? 0),
             "Generic_LatestModified" => records.OrderByDescending(record => (long?)record["_tsDateModified"] ?? 0),
+            "Generic_MostLiked" => records.OrderByDescending(record => (long?)record["_nLikeCount"] ?? 0),
             _ => records.OrderByDescending(record => (long?)record["_tsDateAdded"] ?? 0),
         };
         var matching = sorted.ThenByDescending(record => (long?)record["_idRow"] ?? 0).ToList();
@@ -395,6 +407,53 @@ internal sealed class SyntheticGameBanana(string directory, long bytesPerSecond 
             ["_aRecords"] = new JsonArray(slice),
         };
         return (HttpStatusCode.OK, Encoding.UTF8.GetBytes(response.ToJsonString()));
+    }
+
+    private (HttpStatusCode, byte[]) Members(Dictionary<string, string> query)
+    {
+        var text = query.GetValueOrDefault("_sSearchString", "");
+        var members = Records("Mod").Concat(Records("Sound")).Concat(Records("Wip")).Select(record => record["_aSubmitter"]).OfType<JsonObject>()
+            .Where(one => one["_idRow"] is not null && ((string?)one["_sName"])?.Contains(text, StringComparison.OrdinalIgnoreCase) == true)
+            .DistinctBy(one => (long?)one["_idRow"])
+            .Select(one => (JsonNode)new JsonObject { ["_idRow"] = (long?)one["_idRow"], ["_sName"] = (string?)one["_sName"], ["_sModelName"] = "Member" })
+            .ToArray();
+        return (HttpStatusCode.OK, Encoding.UTF8.GetBytes(new JsonObject
+        {
+            ["_aMetadata"] = new JsonObject { ["_nRecordCount"] = members.Length, ["_nPerpage"] = 15, ["_bIsComplete"] = true },
+            ["_aRecords"] = new JsonArray(members),
+        }.ToJsonString()));
+    }
+
+    private (HttpStatusCode, byte[]) CollectionItems(long id, Dictionary<string, string> query)
+    {
+        const int PerPage = 15;
+        if (Records("Collection").FirstOrDefault(record => (long?)record["_idRow"] == id) is not { } collection)
+        {
+            return Error(HttpStatusCode.NotFound, "NO_SUCH_RECORD");
+        }
+
+        var names = collection["_aSyntheticItems"]?.AsArray().Select(name => (string?)name).OfType<string>().ToList() ?? [];
+        var page = Math.Max(1, int.TryParse(query.GetValueOrDefault("_nPage"), CultureInfo.InvariantCulture, out var number) ? number : 1);
+        var records = names.Skip((page - 1) * PerPage).Take(PerPage).Select(name =>
+        {
+            var parts = name.Split('/');
+            var item = long.Parse(parts[1], CultureInfo.InvariantCulture);
+            var record = Records(parts[0]).FirstOrDefault(candidate => (long?)candidate["_idRow"] == item) is { } found
+                ? (JsonObject)found.DeepClone()
+                : new JsonObject { ["_idRow"] = item, ["_sName"] = name };
+            record["_sModelName"] = parts[0];
+            record["_aGame"] = new JsonObject
+            {
+                ["_idRow"] = parts.Length > 2 ? long.Parse(parts[2], CultureInfo.InvariantCulture) : GameBananaClient.DeadlockGameId,
+            };
+            record.Remove("_aSubCategory");
+            return (JsonNode)record;
+        });
+        return (HttpStatusCode.OK, Encoding.UTF8.GetBytes(new JsonObject
+        {
+            ["_aMetadata"] = new JsonObject { ["_nRecordCount"] = names.Count, ["_nPerpage"] = PerPage, ["_bIsComplete"] = page * PerPage >= names.Count },
+            ["_aRecords"] = new JsonArray([.. records]),
+        }.ToJsonString()));
     }
 
     private HashSet<long> Descendants(string section, long root)
@@ -437,6 +496,7 @@ internal sealed class SyntheticGameBanana(string directory, long bytesPerSecond 
                 ["_sName"] = node["_sName"]?.DeepClone(),
                 ["_nCategoryCount"] = tree.Count(child => (long?)child["_idParentCategoryRow"] == (long?)node["_idRow"]),
                 ["_sUrl"] = node["_sProfileUrl"]?.DeepClone(),
+                ["_sIconUrl"] = (string?)node["_sIconUrl"] ?? string.Create(CultureInfo.InvariantCulture, $"https://images.gamebanana.com/img/ico/ModCategory/{(long?)node["_idRow"]}.png"),
             });
         return (HttpStatusCode.OK, Encoding.UTF8.GetBytes(new JsonArray([.. level]).ToJsonString()));
     }

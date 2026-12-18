@@ -5,7 +5,9 @@ namespace FrogLock.Core.Profiles;
 
 public sealed class EditDraft(IProfileStore profiles, ILibraryStore library, CheckApproval approval, IWriteBatch writes)
 {
-    public async Task<ChosenLayers> ExecuteAsync(DraftOrder order, CancellationToken cancellationToken)
+    public Task<ChosenLayers> ExecuteAsync(DraftOrder order, CancellationToken cancellationToken) => ExecuteAsync(order, profileId: null, cancellationToken);
+
+    public async Task<ChosenLayers> ExecuteAsync(DraftOrder order, Guid? profileId, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(order);
         var hasProfile = profiles.Current() is not null;
@@ -19,7 +21,8 @@ public sealed class EditDraft(IProfileStore profiles, ILibraryStore library, Che
 
         return await writes.ExecuteAsync(batch =>
         {
-            var chosen = new ChosenLayers(profiles.GlobalLayer(batch), profiles.Draft(batch, profiles.Current(batch)!.Id));
+            var target = profileId is { } id ? profiles.Find(batch, id) ?? throw new ProfileNotFoundException(id) : profiles.Current(batch)!;
+            var chosen = new ChosenLayers(profiles.GlobalLayer(batch), profiles.Draft(batch, target.Id));
             var edited = chosen.With(order);
             if (!ReferenceEquals(edited.Global, chosen.Global))
             {

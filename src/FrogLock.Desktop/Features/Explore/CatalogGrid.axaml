@@ -1,0 +1,231 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:explore="using:FrogLock.Desktop.Features.Explore"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             x:Class="FrogLock.Desktop.Features.Explore.CatalogGrid">
+  <UserControl.Resources>
+    <ControlTheme x:Key="ModCard" TargetType="Button">
+      <Setter Property="ClipToBounds" Value="False" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusCard}" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Stretch" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border Name="PART_FocusRing"
+                    Margin="{DynamicResource FocusRingOutset}"
+                    BorderThickness="{DynamicResource FocusRingThickness}"
+                    BorderBrush="{DynamicResource FocusBrush}"
+                    CornerRadius="{DynamicResource RadiusCard}"
+                    IsVisible="False" />
+            <ContentPresenter Name="PART_ContentPresenter"
+                              Background="{TemplateBinding Background}"
+                              BorderBrush="{TemplateBinding BorderBrush}"
+                              BorderThickness="{TemplateBinding BorderThickness}"
+                              CornerRadius="{TemplateBinding CornerRadius}"
+                              Padding="{TemplateBinding Padding}"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              HorizontalContentAlignment="Stretch"
+                              VerticalContentAlignment="Stretch" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="CardRowItem" TargetType="ListBoxItem">
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="ClipToBounds" Value="False" />
+      <Setter Property="Margin" Value="{DynamicResource GroupGap}" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="CardGrid" TargetType="ListBox">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="ItemContainerTheme" Value="{StaticResource CardRowItem}" />
+      <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+      <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+      <Setter Property="ItemsPanel">
+        <ItemsPanelTemplate>
+          <VirtualizingStackPanel />
+        </ItemsPanelTemplate>
+      </Setter>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <ScrollViewer Name="PART_ScrollViewer"
+                        Background="{TemplateBinding Background}"
+                        HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                        VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+            <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" Margin="{DynamicResource CardGridRoom}" />
+          </ScrollViewer>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <Style Selector="Border.mod-frame">
+      <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <Style Selector="Panel.card-host:pointerover Border.mod-frame">
+      <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+    </Style>
+    <Style Selector="Panel.media-wait">
+      <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
+    </Style>
+    <Style Selector="TextBlock.initials">
+      <Setter Property="FontFamily" Value="{StaticResource MonoFamily}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeMono}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.media-plate.centered">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.card-line">
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.card-figure">
+      <Setter Property="FontFamily" Value="{StaticResource MonoFamily}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeMono}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Panel.tag-head">
+      <Setter Property="Width" Value="{DynamicResource IconRow}" />
+      <Setter Property="Height" Value="{DynamicResource IconRow}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Grid.card-foot">
+      <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
+      <Setter Property="Margin" Value="{DynamicResource CardFootGap}" />
+    </Style>
+    <Style Selector="Button.card-download">
+      <Setter Property="Width" Value="{DynamicResource ControlHeight}" />
+      <Setter Property="Height" Value="{DynamicResource ControlHeight}" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+      <Setter Property="Margin" Value="{DynamicResource CardActionMargin}" />
+    </Style>
+    <Style Selector="Button.card-download:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="Button.card-download Viewbox.glyph > Path">
+      <Setter Property="Stroke" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="Button.card-download:pointerover Viewbox.glyph > Path">
+      <Setter Property="Stroke" Value="{DynamicResource OnAccentBrush}" />
+    </Style>
+    <Style Selector="Panel.card-host.compact Panel.media">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+  </UserControl.Styles>
+
+  <ListBox Name="CardList"
+           Theme="{StaticResource CardGrid}"
+           AutomationProperties.Name="{x:Static loc:Strings.Explore_CatalogResults}">
+    <ListBox.ItemTemplate>
+      <DataTemplate x:DataType="explore:CardRow">
+        <ItemsControl ItemsSource="{Binding Cards}" ClipToBounds="False">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <UniformGrid Rows="1" Columns="{Binding $parent[explore:CatalogGrid].Columns}" ColumnSpacing="{DynamicResource Space4}" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="explore:CatalogCard">
+              <Panel Classes="card-host" Classes.compact="{Binding !$parent[explore:CatalogGrid].ShowsImages}">
+                <Button Classes="mod-card"
+                        Theme="{StaticResource ModCard}"
+                        Command="{Binding $parent[explore:CatalogGrid].OpenCommand}"
+                        CommandParameter="{Binding}"
+                        AutomationProperties.Name="{Binding AccessibleName}">
+                  <Border Classes="card mod-frame">
+                    <StackPanel>
+                      <Panel Classes="media" AutomationProperties.AccessibilityView="Raw">
+                        <controls:ImageSlot Source="{Binding Thumbnail}" Ratio="{StaticResource CardMediaRatio}">
+                          <Panel Classes="media-wait">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="{DynamicResource Space2}">
+                              <Viewbox Classes="glyph" HorizontalAlignment="Center">
+                                <Path Data="{DynamicResource IconPicture}" />
+                              </Viewbox>
+                              <TextBlock Classes="initials" Text="{Binding Initials}" />
+                            </StackPanel>
+                          </Panel>
+                        </controls:ImageSlot>
+                        <controls:CoverMosaic Source="{Binding Cover}" Ratio="{StaticResource CardMediaRatio}" Gap="{StaticResource CoverGap}" IsVisible="{Binding IsCollection}" />
+                        <Border Classes="media-plate centered" IsVisible="{Binding IsAdult}">
+                          <TextBlock Text="{x:Static loc:Strings.Explore_AdultContent}" />
+                        </Border>
+                      </Panel>
+                      <StackPanel Margin="{DynamicResource CardBodyPadding}">
+                        <TextBlock Classes="card-title" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space2}">
+                          <TextBlock Classes="meta card-line" Text="{Binding ByLine}" />
+                          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="{DynamicResource Space1}" IsVisible="{Binding HasDownloads}">
+                            <Viewbox Classes="glyph small">
+                              <Path Data="{DynamicResource IconTrayDown}" />
+                            </Viewbox>
+                            <TextBlock Classes="card-figure" Text="{Binding DownloadsText}" />
+                          </StackPanel>
+                          <TextBlock Grid.Column="1" Classes="meta card-line" Text="{Binding AsideText}" IsVisible="{Binding AsideText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                        </Grid>
+                        <TextBlock Classes="meta card-line" Text="{Binding Detail}" IsVisible="{Binding IsConcealed}" />
+                        <Grid Classes="card-foot" ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space2}" IsVisible="{Binding !IsConcealed}">
+                          <Border Classes="card-tag" IsVisible="{Binding HasTag}">
+                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                              <Panel Classes="tag-head" IsVisible="{Binding IsHeroTag}">
+                                <Viewbox Classes="glyph small" IsVisible="{Binding !#TagHead.HasImage}">
+                                  <Path Data="{DynamicResource IconPerson}" />
+                                </Viewbox>
+                                <controls:ImageSlot Name="TagHead" Source="{Binding HeroIcon}" />
+                              </Panel>
+                              <TextBlock Text="{Binding TagText}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                            </StackPanel>
+                          </Border>
+                          <Panel Grid.Column="1" Width="{DynamicResource ControlHeight}">
+                            <Viewbox Classes="glyph brand" IsVisible="{Binding IsInLibrary}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                              <Path Data="{DynamicResource IconCheck}" />
+                            </Viewbox>
+                          </Panel>
+                        </Grid>
+                      </StackPanel>
+                    </StackPanel>
+                  </Border>
+                </Button>
+                <Button Classes="card-download"
+                        IsVisible="{Binding ShowsDownload}"
+                        Command="{Binding $parent[explore:CatalogGrid].DownloadCommand}"
+                        CommandParameter="{Binding}"
+                        AutomationProperties.Name="{Binding DownloadName}">
+                  <Viewbox Classes="glyph">
+                    <Path Data="{DynamicResource IconTrayDown}" />
+                  </Viewbox>
+                </Button>
+              </Panel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </DataTemplate>
+    </ListBox.ItemTemplate>
+  </ListBox>
+</UserControl>

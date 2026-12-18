@@ -300,28 +300,27 @@
       </Border>
     </Panel>
 
+    <Border DockPanel.Dock="Top" Padding="{DynamicResource ScrollbarRoom}">
+      <StackPanel Spacing="{DynamicResource Space2}" MaxWidth="{DynamicResource DetailMaxWidth}" Margin="{DynamicResource GroupGap}">
+        <Button Theme="{DynamicResource FlatButton}" Command="{Binding BackCommand}" HorizontalAlignment="Left"
+                AutomationProperties.Name="{x:Static loc:Strings.ModDetail_BackToExploreAltLeft}">
+          <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+            <Path Data="{DynamicResource IconBack}" Width="{DynamicResource IconRow}" Height="{DynamicResource IconRow}"
+                  Stroke="{DynamicResource TextBrush}" StrokeThickness="{DynamicResource IconStroke}" StrokeLineCap="Round"
+                  VerticalAlignment="Center" />
+            <TextBlock Text="{x:Static loc:Strings.ModDetail_BackToExplore}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+        <TextBlock Classes="screen-title" Text="{Binding Title}" TextWrapping="Wrap" IsVisible="{Binding !IsReady}" />
+      </StackPanel>
+    </Border>
+
     <ScrollViewer Name="PageScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="{DynamicResource ScrollbarRoom}">
       <StackPanel Spacing="{DynamicResource Space4}" MaxWidth="{DynamicResource DetailMaxWidth}">
-        <StackPanel Spacing="{DynamicResource Space2}">
-          <Button Theme="{DynamicResource FlatButton}" Command="{Binding BackCommand}" HorizontalAlignment="Left"
-                  AutomationProperties.Name="{x:Static loc:Strings.ModDetail_BackToExploreAltLeft}">
-            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
-              <Path Data="{DynamicResource IconBack}" Width="{DynamicResource IconRow}" Height="{DynamicResource IconRow}"
-                    Stroke="{DynamicResource TextBrush}" StrokeThickness="{DynamicResource IconStroke}" StrokeLineCap="Round"
-                    VerticalAlignment="Center" />
-              <TextBlock Text="{x:Static loc:Strings.ModDetail_BackToExplore}" VerticalAlignment="Center" />
-            </StackPanel>
-          </Button>
-          <TextBlock Classes="screen-title" Text="{Binding Title}" TextWrapping="Wrap" IsVisible="{Binding !IsReady}" />
-        </StackPanel>
-
-        <StackPanel Spacing="{DynamicResource Space2}">
-          <controls:Banner Tone="Info"
-                           Text="{x:Static loc:Strings.ModDetail_SampleDataThisModPage}"
-                           IsVisible="{Binding IsSample}" />
-          <controls:Banner Tone="Warn" Text="{Binding Notice}" IsVisible="{Binding Notice, Converter={x:Static ObjectConverters.IsNotNull}}" />
-        </StackPanel>
-
+        <controls:Banner Tone="Info"
+                         Text="{x:Static loc:Strings.ModDetail_SampleDataThisModPage}"
+                         IsVisible="{Binding IsSample}" />
+        <controls:Banner Tone="Warn" Text="{Binding Notice}" IsVisible="{Binding Notice, Converter={x:Static ObjectConverters.IsNotNull}}" />
         <controls:StatusPill Kind="InProgress" Text="{x:Static loc:Strings.ModDetail_ReadingTheModPage}" HorizontalAlignment="Left"
                              IsVisible="{Binding IsLoading}" AutomationProperties.LiveSetting="Polite" />
 

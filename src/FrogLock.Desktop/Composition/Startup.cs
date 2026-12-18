@@ -1,6 +1,7 @@
 using System.Runtime.Versioning;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Platform;
 using Avalonia.Threading;
 using FrogLock.Core.Common;
 using FrogLock.Core.Operations;
@@ -12,6 +13,7 @@ using FrogLock.Desktop.Features.Launch;
 using FrogLock.Desktop.Shell;
 using FrogLock.Infrastructure.Catalog.GameBanana;
 using FrogLock.Infrastructure.Inspection;
+using FrogLock.Infrastructure.Native;
 using FrogLock.Infrastructure.Persistence;
 using FrogLock.Infrastructure.Platform;
 using FrogLock.Infrastructure.Settings;
@@ -24,7 +26,11 @@ namespace FrogLock.Desktop.Composition;
 [SupportedOSPlatform("windows")]
 internal static partial class Startup
 {
+    private const string QuitArgument = "--quit";
+
     private static readonly TimeSpan _forwardTimeout = TimeSpan.FromSeconds(5);
+
+    private static readonly TimeSpan _settle = TimeSpan.FromSeconds(5);
 
     public static int Run(string[] args)
     {
@@ -35,40 +41,133 @@ internal static partial class Startup
             builder.AddProvider(new FileLoggerProvider(paths.Logs, Redactor.ForCurrentUser(), TimeProvider.System)));
         var logger = logging.CreateLogger("FrogLock.Startup");
 
-        Window? mainWindow = null;
-        using var instance = SingleInstance.TryAcquire(paths.Root, _ => Dispatcher.UIThread.Post(() => BringToFront(mainWindow)), logger);
+        Action<IReadOnlyList<string>>? received = null;
+        using var instance = SingleInstance.TryAcquire(paths.Root, arguments => Dispatcher.UIThread.Post(() => received?.Invoke(arguments)), logger);
         if (instance is null)
         {
+            BackgroundProcess.YieldForeground();
             var forwarded = SingleInstance.ForwardAsync(paths.Root, args, _forwardTimeout, CancellationToken.None).GetAwaiter().GetResult();
             SecondInstanceLog(logger, forwarded);
             return forwarded ? 0 : 1;
         }
 
+        if (args.Contains(QuitArgument))
+        {
+            return 0;
+        }
+
         var database = OpenLibrary(paths, logger, out var startupFailure);
-        using var provider = Compose(paths, logging, database, instance.PipeName, startupFailure, catalogFixtures: CatalogFixtures(args, logger));
+        var loginStartup = PathOption(args, "--data-root") is null && Environment.ProcessPath is { } executable ? new LoginStartupWindows(executable) : null;
+        using var provider = Compose(paths, logging, database, instance.PipeName, startupFailure, catalogFixtures: CatalogFixtures(args, logger),
+            loginStartup: loginStartup);
         UseSampleLatency(provider, args);
         using var shutdown = new CancellationTokenSource();
         var shell = provider.GetRequiredService<ShellViewModel>();
 
-        return AppBuilder.Configure(() => new App(() =>
+        bool KeepsRunning() => provider.GetService<CurrentSettings>()?.Get(SettingsRegistry.Closing) == CloseBehavior.KeepInBackground;
+
+        return AppBuilder.Configure(() => new App(desktop =>
             {
-                var window = new ShellWindow { DataContext = shell };
-                window.Opened += (_, _) => StartInBackground(provider, shell, logger, shutdown.Token);
-                window.Closing += (_, _) =>
+                var started = false;
+                TrayIcon? tray = null;
+                WindowHost? host = null;
+                void ReleaseWhenSettled() => DispatcherTimer.RunOnce(() =>
+                {
+                    if (host is { IsOpen: false })
+                    {
+                        ReleaseMemory();
+                    }
+                }, _settle, DispatcherPriority.Background);
+
+                host = new WindowHost(
+                    create: () =>
+                    {
+                        tray!.IsVisible = false;
+                        var window = new ShellWindow { DataContext = shell };
+                        window.Opened += (_, _) =>
+                        {
+                            if (!started)
+                            {
+                                started = true;
+                                StartInBackground(provider, shell, logger, shutdown.Token);
+                            }
+
+                            CheckForAppUpdate(shell, logger, shutdown.Token);
+                        };
+                        return window;
+                    },
+                    KeepsRunning,
+                    entered: () =>
+                    {
+                        tray!.IsVisible = true;
+                        shell.EnterBackground();
+                        ReleaseWhenSettled();
+                    },
+                    leaving: shell.LeaveBackground,
+                    quit: () => desktop.Shutdown());
+                tray = CreateTrayIcon(host.Show, () => desktop.Shutdown());
+                shell.BackgroundWorkFinished += ReleaseWhenSettled;
+                received = arguments =>
+                {
+                    if (arguments.Contains(QuitArgument))
+                    {
+                        desktop.Shutdown();
+                    }
+                    else if (!arguments.Contains(LoginStartupWindows.BackgroundArgument))
+                    {
+                        host.Show();
+                    }
+                };
+                desktop.Exit += (_, _) =>
                 {
                     shutdown.Cancel();
                     shell.Isolation?.CheckCommand.Cancel();
+                    tray.Dispose();
                 };
-                mainWindow = window;
-                return window;
+                if (args.Contains(LoginStartupWindows.BackgroundArgument) && KeepsRunning())
+                {
+                    tray.IsVisible = true;
+                    ReleaseWhenSettled();
+                }
+                else
+                {
+                    host.Show();
+                }
             }, () => provider.GetService<CurrentSettings>() is { } settings ? Theme.Appearance.Of(settings) : Theme.Appearance.Default))
             .UsePlatformDetect()
-            .StartWithClassicDesktopLifetime(args);
+            .StartWithClassicDesktopLifetime(args, ShutdownMode.OnExplicitShutdown);
+    }
+
+    private static TrayIcon CreateTrayIcon(Action open, Action quit)
+    {
+        var openItem = new NativeMenuItem(Strings.Shell_TrayOpen);
+        openItem.Click += (_, _) => open();
+        var quitItem = new NativeMenuItem(Strings.Shell_TrayQuit);
+        quitItem.Click += (_, _) => quit();
+        var tray = new TrayIcon
+        {
+            Icon = new WindowIcon(AssetLoader.Open(new Uri("avares://FrogLock.Desktop/Assets/Brand/froglock.ico"))),
+            ToolTipText = "FrogLock",
+            Menu = new NativeMenu { openItem, quitItem },
+            IsVisible = false,
+        };
+        tray.Clicked += (_, _) => open();
+        TrayIcon.SetIcons(Application.Current!, [tray]);
+        return tray;
+    }
+
+    private static void ReleaseMemory()
+    {
+        SqliteConnection.ClearAllPools();
+        GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, blocking: true, compacting: true);
+        GC.WaitForPendingFinalizers();
+        GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, blocking: true, compacting: true);
+        BackgroundProcess.TrimWorkingSet();
     }
 
     internal static ServiceProvider Compose(AppPaths paths, ILoggerFactory logging, SqliteConnectionFactory? database, string singleInstancePipe,
         string? startupFailure, string containerName = WorkerSupervisorOptions.DefaultContainerName, Action<IServiceCollection>? replace = null,
-        string? catalogFixtures = null)
+        string? catalogFixtures = null, ILoginStartup? loginStartup = null)
     {
         var services = new ServiceCollection()
             .AddPlatform(paths, logging)
@@ -88,7 +187,13 @@ internal static partial class Startup
                 .AddProfiles()
                 .AddDeployment()
                 .AddLaunch()
-                .AddTools();
+                .AddTools()
+                .AddAppUpdate();
+        }
+
+        if (loginStartup is not null)
+        {
+            services.AddSingleton(loginStartup);
         }
 
         replace?.Invoke(services);
@@ -210,19 +315,12 @@ internal static partial class Startup
         }
     }
 
-    private static void BringToFront(Window? window)
+    private static void CheckForAppUpdate(ShellViewModel shell, ILogger logger, CancellationToken shutdown)
     {
-        if (window is null)
+        if (shell.AppUpdate is { } updates)
         {
-            return;
+            Observe(updates.CheckAsync(shutdown), logger, "comprobar si hay una versión nueva de FrogLock");
         }
-
-        if (window.WindowState == WindowState.Minimized)
-        {
-            window.WindowState = WindowState.Normal;
-        }
-
-        window.Activate();
     }
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Ya hay una instancia con esta raíz de datos; argumentos reenviados: {Forwarded}")]

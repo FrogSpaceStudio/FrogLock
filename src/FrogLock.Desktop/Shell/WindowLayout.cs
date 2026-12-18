@@ -18,8 +18,6 @@ public sealed class WindowLayout
 
     public const double MediumFrom = 900;
 
-    public const double RoomyFrom = 1280;
-
     public const double ShortBelow = 500;
 
     public static readonly AttachedProperty<LayoutMode> ModeProperty =
@@ -27,9 +25,6 @@ public sealed class WindowLayout
 
     public static readonly AttachedProperty<bool> IsShortProperty =
         AvaloniaProperty.RegisterAttached<WindowLayout, Control, bool>("IsShort", inherits: true);
-
-    public static readonly AttachedProperty<bool> IsRoomyProperty =
-        AvaloniaProperty.RegisterAttached<WindowLayout, Control, bool>("IsRoomy", inherits: true);
 
     private WindowLayout()
     {
@@ -44,8 +39,4 @@ public sealed class WindowLayout
     public static bool GetIsShort(Control control) => control.GetValue(IsShortProperty);
 
     public static void SetIsShort(Control control, bool value) => control.SetValue(IsShortProperty, value);
-
-    public static bool GetIsRoomy(Control control) => control.GetValue(IsRoomyProperty);
-
-    public static void SetIsRoomy(Control control, bool value) => control.SetValue(IsRoomyProperty, value);
 }

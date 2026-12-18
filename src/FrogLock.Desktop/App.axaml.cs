@@ -1,5 +1,4 @@
 using Avalonia;
-using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using FrogLock.Desktop.Theme;
@@ -8,16 +7,16 @@ namespace FrogLock.Desktop;
 
 public sealed class App : Application
 {
-    private readonly Func<Window>? _createMainWindow;
+    private readonly Action<IClassicDesktopStyleApplicationLifetime>? _started;
     private readonly Func<Appearance> _appearance = () => Appearance.Default;
 
     public App()
     {
     }
 
-    internal App(Func<Window> createMainWindow, Func<Appearance> appearance)
+    internal App(Action<IClassicDesktopStyleApplicationLifetime> started, Func<Appearance> appearance)
     {
-        _createMainWindow = createMainWindow;
+        _started = started;
         _appearance = appearance;
     }
 
@@ -26,9 +25,9 @@ public sealed class App : Application
     public override void OnFrameworkInitializationCompleted()
     {
         Appearance.Follow(this, _appearance);
-        if (_createMainWindow is not null && ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            desktop.MainWindow = _createMainWindow();
+            _started?.Invoke(desktop);
         }
 
         base.OnFrameworkInitializationCompleted();

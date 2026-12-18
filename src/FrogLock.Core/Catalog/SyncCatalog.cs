@@ -17,7 +17,10 @@ public enum CatalogSyncResult
 
 public sealed record CatalogSyncOutcome(CatalogSyncState State, CatalogSyncResult Result);
 
-public sealed record CatalogSyncProgress(CatalogSection Section, int Seen, int Total);
+public sealed record CatalogSyncProgress(CatalogSection Section, int Seen, int Total)
+{
+    public bool TreeChanged { get; init; }
+}
 
 public sealed class SyncCatalog : IDisposable
 {
@@ -65,6 +68,8 @@ public sealed class SyncCatalog : IDisposable
         _random = random ?? Random.Shared.NextDouble;
     }
 
+    public static bool Covers(CatalogSection section) => section != CatalogSection.Collection;
+
     public void Dispose() => _one.Dispose();
 
     public async Task<CatalogSyncOutcome> ExecuteAsync(CatalogSection section, bool force, IProgress<CatalogSyncProgress>? progress, CancellationToken cancellationToken)
@@ -100,7 +105,7 @@ public sealed class SyncCatalog : IDisposable
                 {
                     if (!canIncrement)
                     {
-                        return new CatalogSyncOutcome(state, CatalogSyncResult.NeedsFullPass);
+                        return new CatalogSyncOutcome(await pass.CategoriesIfMissingAsync(state).ConfigureAwait(false), CatalogSyncResult.NeedsFullPass);
                     }
 
                     full = false;
@@ -174,6 +179,7 @@ public sealed class SyncCatalog : IDisposable
 
             _state = _state with { Watermark = watermark, SyncedAt = sync._time.GetUtcNow(), Limits = 0, Stopped = null, ResumeAt = null };
             await sync._local.SaveAsync(_state, null, seenInRun: false, cancellationToken).ConfigureAwait(false);
+            await CategoriesAsync(renew: false).ConfigureAwait(false);
             return new CatalogSyncOutcome(_state, _state.Complete ? CatalogSyncResult.Complete : CatalogSyncResult.Incomplete);
         }
 
@@ -185,7 +191,8 @@ public sealed class SyncCatalog : IDisposable
                 await ResumeAsync().ConfigureAwait(false);
             }
 
-            if (!_state.FullInProgress)
+            var starts = !_state.FullInProgress;
+            if (starts)
             {
                 _state = _state with
                 {
@@ -200,8 +207,9 @@ public sealed class SyncCatalog : IDisposable
                     Stopped = null,
                 };
                 await sync._local.SaveAsync(_state, null, seenInRun: true, cancellationToken).ConfigureAwait(false);
-                await CategoriesAsync().ConfigureAwait(false);
             }
+
+            await CategoriesAsync(renew: starts).ConfigureAwait(false);
 
             var watermark = _state.Watermark;
             for (var page = _state.NextPage; ; page++)
@@ -314,41 +322,73 @@ public sealed class SyncCatalog : IDisposable
 
         private Task<ProviderListing> ListAsync(int page) => sync._provider.ListAsync(section, CatalogSort.Newest, page, PerPage, cancellationToken);
 
-        private async Task CategoriesAsync()
+        public async Task<CatalogSyncState> CategoriesIfMissingAsync(CatalogSyncState state)
         {
-            var tree = new List<CatalogCategory>();
-            var pending = new Queue<long?>([null]);
-            var requests = 0;
-            try
-            {
-                while (pending.Count > 0 && requests < MaxCategoryRequests)
-                {
-                    var parent = pending.Dequeue();
-                    requests++;
-                    foreach (var child in await sync._provider.GetCategoriesAsync(section, parent, cancellationToken).ConfigureAwait(false))
-                    {
-                        if (tree.Any(known => known.Id == child.Category.Id))
-                        {
-                            continue;
-                        }
+            _state = state;
+            await CategoriesAsync(renew: false).ConfigureAwait(false);
+            return _state;
+        }
 
-                        tree.Add(child.Category);
-                        if (child.Children is not 0)
-                        {
-                            pending.Enqueue(child.Category.Id);
-                        }
-                    }
-                }
-            }
-            catch (CatalogUnavailableException exception) when (exception.Failure.Kind is CatalogFailureKind.InvalidResponse or CatalogFailureKind.NotFound)
+        private async Task CategoriesAsync(bool renew)
+        {
+            var saved = (await sync._local.ReadAsync(section, cancellationToken).ConfigureAwait(false)).Categories;
+            var whole = saved.Count > 0 && _state.UnreadCategories is null;
+            if (whole && !renew)
             {
                 return;
             }
 
-            if (tree.Count > 0)
+            List<CatalogCategory> tree = whole ? [] : [.. saved];
+            List<long?> pending = tree.Count == 0 ? [null] : [.. _state.UnreadCategories!.Select(id => (long?)id)];
+            for (var requests = 0; pending.Count > 0 && requests < MaxCategoryRequests; requests++)
             {
-                await sync._local.SaveCategoriesAsync(section, tree, cancellationToken).ConfigureAwait(false);
+                var parent = pending[0];
+                pending.RemoveAt(0);
+                IReadOnlyList<ProviderCategory> children;
+                try
+                {
+                    children = await sync._provider.GetCategoriesAsync(section, parent, cancellationToken).ConfigureAwait(false);
+                }
+                catch (CatalogUnavailableException exception) when (exception.Failure.Kind is CatalogFailureKind.InvalidResponse or CatalogFailureKind.NotFound)
+                {
+                    if (parent is not null && !whole)
+                    {
+                        pending.Add(parent);
+                        await SaveTreeAsync(tree, pending).ConfigureAwait(false);
+                    }
+
+                    return;
+                }
+
+                foreach (var child in children.Where(child => !tree.Any(known => known.Id == child.Category.Id)).ToList())
+                {
+                    tree.Add(child.Category);
+                    if (child.Children is not 0)
+                    {
+                        pending.Insert(CatalogTag.IsRoot(child.Category, CatalogKind.Skin) ? 0 : pending.Count, child.Category.Id);
+                    }
+                }
+
+                if (!whole && tree.Count > 0)
+                {
+                    await SaveTreeAsync(tree, pending).ConfigureAwait(false);
+                    if (parent is null || tree.Any(category => category.Id == parent && CatalogTag.IsRoot(category, CatalogKind.Skin)))
+                    {
+                        progress?.Report(new CatalogSyncProgress(section, 0, 0) { TreeChanged = true });
+                    }
+                }
             }
+
+            if (whole && tree.Count > 0)
+            {
+                await SaveTreeAsync(tree, pending).ConfigureAwait(false);
+            }
+        }
+
+        private async Task SaveTreeAsync(List<CatalogCategory> tree, List<long?> unread)
+        {
+            _state = _state with { UnreadCategories = unread.Count == 0 ? null : [.. unread.OfType<long>()] };
+            await sync._local.SaveCategoriesAsync(_state, tree, cancellationToken).ConfigureAwait(false);
         }
 
         private async Task ReconcileAsync(ProviderListing first, int firstTotal, DateTimeOffset started)

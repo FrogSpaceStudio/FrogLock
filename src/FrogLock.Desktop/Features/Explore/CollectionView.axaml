@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:explore="using:FrogLock.Desktop.Features.Explore"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             xmlns:shell="using:FrogLock.Desktop.Shell"
+             x:Class="FrogLock.Desktop.Features.Explore.CollectionView"
+             x:DataType="explore:CollectionViewModel">
+  <UserControl.Styles>
+    <Style Selector="ScrollViewer#PageScroll">
+      <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
+    </Style>
+    <Style Selector="ScrollViewer#PageScroll[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+    </Style>
+    <Style Selector="Panel#ResultsArea[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="MaxHeight" Value="{Binding $parent[ScrollViewer].Viewport.Height}" />
+    </Style>
+  </UserControl.Styles>
+
+  <ScrollViewer Name="PageScroll" HorizontalScrollBarVisibility="Disabled">
+  <Grid RowDefinitions="Auto,*" RowSpacing="{DynamicResource Space4}">
+    <StackPanel Spacing="{DynamicResource Space3}">
+      <StackPanel Classes="screen-header">
+        <Button Name="BackButton" Theme="{DynamicResource FlatButton}" HorizontalAlignment="Left" Command="{Binding BackCommand}"
+                AutomationProperties.Name="{x:Static loc:Strings.Explore_BackToCollections}">
+          <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+            <Viewbox Classes="glyph"><Path Data="{DynamicResource IconBack}" /></Viewbox>
+            <TextBlock Text="{x:Static loc:Strings.Explore_TypeCollections}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+      <StackPanel Spacing="{DynamicResource Space1}">
+        <TextBlock Classes="screen-title" Text="{Binding Name}" TextWrapping="Wrap" />
+        <TextBlock Classes="body" Text="{Binding ByLine}" Foreground="{DynamicResource TextSecondaryBrush}" IsVisible="{Binding ByLine, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+      </StackPanel>
+      <TextBlock Classes="body" Text="{Binding Explanation}" TextWrapping="Wrap" MaxWidth="{DynamicResource ProseMaxWidth}" HorizontalAlignment="Left"
+                 IsVisible="{Binding !IsEmpty}" AutomationProperties.LiveSetting="Polite" />
+      <WrapPanel ItemSpacing="{DynamicResource Space3}" LineSpacing="{DynamicResource Space2}" IsVisible="{Binding !IsEmpty}">
+        <Button Name="DownloadCollectionButton" Classes="accent" Content="{Binding ActionText}" Command="{Binding DownloadCommand}" />
+        <controls:StatusPill Kind="InProgress" Text="{Binding ReadingText}" VerticalAlignment="Center"
+                             IsVisible="{Binding ReadingText, Converter={x:Static ObjectConverters.IsNotNull}}" AutomationProperties.LiveSetting="Polite" />
+        <controls:StatusPill Kind="InProgress" Text="{Binding ProgressText}" VerticalAlignment="Center"
+                             IsVisible="{Binding ProgressText, Converter={x:Static ObjectConverters.IsNotNull}}" AutomationProperties.LiveSetting="Polite" />
+      </WrapPanel>
+      <controls:CapabilityNotice Reason="{Binding BlockedReason}" IsVisible="{Binding BlockedReason, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <ItemsControl ItemsSource="{Binding Notes}" IsVisible="{Binding Notes.Count}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="x:String">
+            <TextBlock Classes="meta" Text="{Binding}" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <controls:Banner Tone="Danger" Text="{Binding Failure}" ActionText="{x:Static loc:Strings.Common_Retry}" ActionCommand="{Binding RetryCommand}"
+                       IsVisible="{Binding Failure, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    </StackPanel>
+
+    <Panel Name="ResultsArea" Grid.Row="1">
+      <TextBlock Classes="body" VerticalAlignment="Top" TextWrapping="Wrap" Text="{x:Static loc:Strings.Explore_CollectionHasNothing}" IsVisible="{Binding IsEmpty}" />
+      <explore:CatalogGrid Name="Results" Cards="{Binding Cards}" OpenCommand="{Binding OpenCommand}" DownloadCommand="{Binding DownloadOneCommand}" />
+    </Panel>
+  </Grid>
+  </ScrollViewer>
+</UserControl>

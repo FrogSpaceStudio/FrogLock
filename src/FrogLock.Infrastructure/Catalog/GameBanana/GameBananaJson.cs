@@ -64,11 +64,35 @@ internal class GbRecord
     [JsonPropertyName("_nViewCount")]
     public long? ViewCount { get; init; }
 
+    [JsonPropertyName("_bIsObsolete")]
+    public bool? IsObsolete { get; init; }
+
     [JsonPropertyName("_nDownloadCount")]
     public long? DownloadCount { get; init; }
 
+    [JsonPropertyName("_sModelName")]
+    public string? ModelName { get; init; }
+
+    [JsonPropertyName("_aGame")]
+    public GbGame? Game { get; init; }
+
+    [JsonPropertyName("_akDevelopmentState")]
+    public string? DevelopmentState { get; init; }
+
+    [JsonPropertyName("_iCompletionPercentage")]
+    public int? CompletionPercentage { get; init; }
+
+    [JsonPropertyName("_nItemCount")]
+    public int? ItemCount { get; init; }
+
     [JsonPropertyName("_aPreviewMedia")]
     public GbPreviewMedia? PreviewMedia { get; init; }
+}
+
+internal sealed class GbGame
+{
+    [JsonPropertyName("_idRow")]
+    public long? Id { get; init; }
 }
 
 internal sealed class GbPreviewMedia
@@ -111,9 +135,6 @@ internal sealed class GbProfile : GbRecord
 
     [JsonPropertyName("_nUpdatesCount")]
     public int? UpdatesCount { get; init; }
-
-    [JsonPropertyName("_bIsObsolete")]
-    public bool? IsObsolete { get; init; }
 
     [JsonPropertyName("_aCredits")]
     public IReadOnlyList<GbCreditGroup>? Credits { get; init; }
@@ -183,6 +204,9 @@ internal sealed class GbCategoryRow
 
     [JsonPropertyName("_nCategoryCount")]
     public int? Children { get; init; }
+
+    [JsonPropertyName("_sIconUrl")]
+    public string? IconUrl { get; init; }
 }
 
 internal sealed class GbStatus

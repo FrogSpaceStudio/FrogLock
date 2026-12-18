@@ -4,6 +4,10 @@ public interface ICatalogProvider
 {
     Task<CatalogPage> SearchAsync(CatalogQuery query, CancellationToken cancellationToken);
 
+    Task<IReadOnlyList<AuthorMatch>> FindAuthorsAsync(string name, CancellationToken cancellationToken);
+
+    Task<CatalogPage> PreviewCollectionAsync(ProviderItemId collection, CancellationToken cancellationToken);
+
     Task<ModProfile> GetProfileAsync(ProviderItemId item, CancellationToken cancellationToken);
 
     Task<ResolvedDownload> ResolveDownloadAsync(ProviderItemId item, ProviderFileId file, CancellationToken cancellationToken);
@@ -18,6 +22,8 @@ public interface ICatalogProvider
 
     Task<IReadOnlyList<ModUpdate>> GetUpdatesAsync(ProviderItemId item, CancellationToken cancellationToken);
 }
+
+public sealed record AuthorMatch(long Id, string Name);
 
 public sealed record CardFacts(ProviderMetrics Metrics, CatalogCategory? Parent, CatalogCategory? Category = null, CatalogCategory? Root = null);
 

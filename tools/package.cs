@@ -473,8 +473,16 @@ internal static class Smoke
                 : $"no disponible en {isolation.Value.FailedCheck}: {isolation.Value.Reason}");
 
             app.CloseMainWindow();
+            var background = !app.WaitForExit(TimeSpan.FromSeconds(3));
+            record("Segundo plano", background, background ? "sigue en marcha tras cerrar la ventana" : $"terminó al cerrar la ventana, con código {app.ExitCode}");
+            start.ArgumentList.Add("--quit");
+            using (var quit = Process.Start(start))
+            {
+                quit?.WaitForExit(TimeSpan.FromSeconds(30));
+            }
+
             var closed = app.WaitForExit(TimeSpan.FromSeconds(30));
-            record("Cierre", closed && app.ExitCode == 0, closed ? $"código {app.ExitCode}" : "no terminó en 30 s tras cerrar la ventana");
+            record("Cierre", closed && app.ExitCode == 0, closed ? $"código {app.ExitCode}" : "no terminó en 30 s tras pedirle que salga");
         }
         finally
         {

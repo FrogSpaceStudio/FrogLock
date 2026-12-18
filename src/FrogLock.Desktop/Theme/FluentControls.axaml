@@ -9,7 +9,7 @@
     <Setter Property="BorderBrush" Value="Transparent" />
     <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
   </Style>
-  <Style Selector="Border.copyable:focus-within">
+  <Style Selector="Window.keyboard-focus Border.copyable:focus-within">
     <Setter Property="BorderBrush" Value="{DynamicResource FocusBrush}" />
   </Style>
 

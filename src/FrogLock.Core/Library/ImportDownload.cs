@@ -89,6 +89,7 @@ public sealed class ImportDownload(
             var installed = library.FindInstalled(batch, source.Item);
             LibraryEntry entry;
             var added = true;
+            var staged = false;
             if (installed?.Release is not { } release)
             {
                 entry = new LibraryEntry(job.Id, source.ItemName, package, source.File.ToString(), now, sets,
@@ -101,6 +102,7 @@ public sealed class ImportDownload(
                 {
                     entry = installed.WithStaged(source.Version, source.OfferHash, now, new StagedFile(file, sets));
                     added = false;
+                    staged = true;
                 }
                 else if (release.Files.Any(known => known.Id == file.Id))
                 {
@@ -115,7 +117,7 @@ public sealed class ImportDownload(
                 library.Update(batch, entry);
             }
 
-            if (added && ApprovedByDownload(report))
+            if ((added || staged) && ApprovedByDownload(report))
             {
                 inspections.SaveDecision(batch, new TrustDecision(report.Artifact, report.Inspector, TrustVerdict.Approved, now));
             }

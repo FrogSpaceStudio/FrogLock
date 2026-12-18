@@ -3,6 +3,7 @@ using System.Windows.Input;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FrogLock.Core.Deployment.MountWatch;
+using FrogLock.Core.Operations;
 using FrogLock.Core.Settings;
 using FrogLock.Desktop.Controls;
 using FrogLock.Desktop.Localization;
@@ -26,8 +27,12 @@ public sealed partial class ShellViewModel : ObservableObject
 
     private readonly CurrentSettings? _settings;
 
+    private TaskCompletionSource _watchAgain = new();
+    private CancellationTokenSource? _watching;
+    private bool _wasIdle;
+
     public ShellViewModel(INavigator navigator, GameContextViewModel context, Overlays overlays, IsolationState? isolation, string? startupFailure = null,
-        CurrentSettings? settings = null)
+        CurrentSettings? settings = null, AppUpdateState? appUpdate = null)
     {
         Navigator = navigator;
         Context = context;
@@ -35,6 +40,21 @@ public sealed partial class ShellViewModel : ObservableObject
         Isolation = isolation;
         _startupFailure = startupFailure;
         _settings = settings;
+        AppUpdate = appUpdate;
+        if (appUpdate is not null)
+        {
+            appUpdate.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName is nameof(AppUpdateState.HasUpdate) or nameof(AppUpdateState.Last) or nameof(AppUpdateState.Phase))
+                {
+                    OnPropertyChanged(nameof(HasAppUpdate));
+                    OnPropertyChanged(nameof(AppUpdateVersion));
+                    OnPropertyChanged(nameof(AppUpdateName));
+                }
+            };
+            context.PropertyChanged += (_, _) => appUpdate.GateChanged();
+        }
+
         navigator.PropertyChanged += OnNavigatorChanged;
         if (isolation is not null)
         {
@@ -62,9 +82,14 @@ public sealed partial class ShellViewModel : ObservableObject
                 OnPropertyChanged(nameof(ToolsAttentionCount));
                 OnPropertyChanged(nameof(HasToolsAttention));
                 OnPropertyChanged(nameof(ToolsName));
+                FollowBackgroundWork();
             };
         }
     }
+
+    public event Action? BackgroundWorkFinished;
+
+    public bool IsInBackground { get; private set; }
 
     public INavigator Navigator { get; }
 
@@ -73,6 +98,14 @@ public sealed partial class ShellViewModel : ObservableObject
     public Overlays Overlays { get; }
 
     public IsolationState? Isolation { get; }
+
+    public AppUpdateState? AppUpdate { get; }
+
+    public bool HasAppUpdate => AppUpdate is { HasUpdate: true };
+
+    public string? AppUpdateVersion => AppUpdate?.Available?.Version.Text;
+
+    public string AppUpdateName => Localized.Format(Strings.AppUpdate_SidebarName, AppUpdateVersion ?? "");
 
     public bool CanNavigate => _startupFailure is null;
 
@@ -94,7 +127,7 @@ public sealed partial class ShellViewModel : ObservableObject
     {
         get => Navigator.CurrentRoute switch
         {
-            ModDetailRoute => Array.IndexOf(_destinations, new ExploreRoute()),
+            ModDetailRoute or CollectionRoute => Array.IndexOf(_destinations, new ExploreRoute()),
             OrderRoute => Array.IndexOf(_destinations, new LibraryRoute()),
             { } route => Array.IndexOf(_destinations, route),
             null => -1,
@@ -105,6 +138,14 @@ public sealed partial class ShellViewModel : ObservableObject
             {
                 Navigator.NavigateTo(route);
             }
+        }
+    }
+
+    public void ReturnToDestination()
+    {
+        if (DestinationIndex is var index && index >= 0 && _destinations[index] is { } route && CanNavigate)
+        {
+            Navigator.ReturnTo(route);
         }
     }
 
@@ -143,13 +184,90 @@ public sealed partial class ShellViewModel : ObservableObject
 
         await installations.LoadAsync(cancellationToken);
         Context.State?.Refresh();
+        OfferSetup(installations);
+        for (var resumed = false; ; resumed = true)
+        {
+            if (!WatchesGame)
+            {
+                await _watchAgain.Task.WaitAsync(cancellationToken);
+            }
+
+            using var watching = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            _watching = watching;
+            try
+            {
+                if (resumed)
+                {
+                    await installations.EvaluateAsync(watching.Token);
+                }
+
+                await installations.PollAsync(watching.Token);
+            }
+            catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+            {
+            }
+            finally
+            {
+                _watching = null;
+            }
+        }
+    }
+
+    public void EnterBackground()
+    {
+        IsInBackground = true;
+        _wasIdle = IsIdle;
+        Overlays.Close();
+        Navigator.Suspend();
+        FollowBackgroundWork();
+    }
+
+    public void LeaveBackground()
+    {
+        IsInBackground = false;
+        FollowBackgroundWork();
+        Navigator.Reactivate();
+        if (Context.Installations is { IsLoaded: true } installations)
+        {
+            OfferSetup(installations);
+            Context.State?.Refresh();
+        }
+    }
+
+    private bool WatchesGame => !IsInBackground || (Context.State is { } state
+        && (state.Snapshot.Retired is not null
+            || state.Snapshot.Unfinished.Any(operation => operation.Kind == OperationKind.Launch || operation.Kind == OperationKind.Remount)));
+
+    private bool IsIdle => IsInBackground && !WatchesGame && Context.State is not { Snapshot.Unfinished.Count: > 0 };
+
+    private void FollowBackgroundWork()
+    {
+        if (!WatchesGame)
+        {
+            _watching?.Cancel();
+        }
+        else if (_watching is null)
+        {
+            var again = _watchAgain;
+            _watchAgain = new TaskCompletionSource();
+            again.TrySetResult();
+        }
+
+        var finished = IsIdle && !_wasIdle;
+        _wasIdle = IsIdle;
+        if (finished)
+        {
+            BackgroundWorkFinished?.Invoke();
+        }
+    }
+
+    private void OfferSetup(InstallationState installations)
+    {
         var setup = _settings?.Get(SettingsRegistry.Setup) ?? SetupProgress.NotStarted;
         if (installations.Selected is null || setup is not (SetupProgress.NotStarted or SetupProgress.Finished))
         {
             Overlays.Open(new OnboardingRoute(OnboardingEntry.Resume));
         }
-
-        await installations.PollAsync(cancellationToken);
     }
 
     [RelayCommand]
@@ -178,6 +296,16 @@ public sealed partial class ShellViewModel : ObservableObject
 
     [RelayCommand(CanExecute = nameof(CanNavigate))]
     private void GoToSettings() => Navigator.NavigateTo(new SettingsRoute());
+
+    [RelayCommand(CanExecute = nameof(CanNavigate))]
+    private void OpenAppUpdate()
+    {
+        Navigator.NavigateTo(new SettingsRoute());
+        if (Navigator.Current is Features.Settings.SettingsViewModel settings)
+        {
+            settings.ShowSection(Features.Settings.SettingsSection.Updates);
+        }
+    }
 
     [RelayCommand(CanExecute = nameof(CanNavigate))]
     private void GoBack() => Navigator.GoBack();

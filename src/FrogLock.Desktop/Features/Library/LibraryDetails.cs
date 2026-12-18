@@ -85,7 +85,7 @@ public sealed class LibraryDetails(ILibraryStore library, IInspectionStore inspe
             trust,
             kind,
             outcome,
-            [.. report?.Findings.Select(finding => new FindingRow(string.Join('/', finding.Label), KindOf(finding.Kind))) ?? []],
+            [.. report?.Findings.Select(finding => new FindingRow(string.Join('/', finding.Label), KindOf(finding))) ?? []],
             [.. report?.NotAnalyzed.Select(item => $"{string.Join('/', item.Label)}: {ReasonOf(item.Reason)}") ?? []],
             DecisionOf(trust, decided),
             [.. entry.Sets.Select((set, index) => new SetDetails(
@@ -118,6 +118,25 @@ public sealed class LibraryDetails(ILibraryStore library, IInspectionStore inspe
             Revisions = RevisionsOf(entry.Id),
             Overlaps = OverlapsOf(entry),
         };
+    }
+
+    public string? ReviewReasonOf(Guid entryId)
+    {
+        if (library.Find(entryId) is not { } entry)
+        {
+            return null;
+        }
+
+        if (inspections.FindReport(entry.Package, worker.Inspector) is not { } report)
+        {
+            return Strings.Library_ReasonNoReport;
+        }
+
+        var kinds = report.Findings.Where(finding => finding.RequiresReview).Select(finding => finding.Kind).ToHashSet();
+        return kinds.Contains(FindingKind.Binary) ? Strings.Library_ReasonProgram
+            : kinds.Contains(FindingKind.Script) ? Strings.Library_ReasonScript
+            : kinds.Count > 0 ? Strings.Library_ReasonInterfaceCode
+            : Strings.Library_ReasonNotDecided;
     }
 
     public Task DecideAsync(InspectionReport report, TrustVerdict verdict, CancellationToken cancellationToken) =>
@@ -180,12 +199,12 @@ public sealed class LibraryDetails(ILibraryStore library, IInspectionStore inspe
         _ => Strings.Library_DecisionNoneYetWhileIt,
     };
 
-    private static string KindOf(FindingKind kind) => kind switch
+    private static string KindOf(Finding finding) => finding.Kind switch
     {
         FindingKind.Script => Strings.Library_SystemScript,
         FindingKind.Binary => Strings.Library_ExecutableOrLibrary,
         FindingKind.GameScript => Strings.Library_GameInterfaceScript,
-        FindingKind.GameLayout => Strings.Library_GameInterfaceLayoutOrStyle,
+        FindingKind.GameLayout => finding.RequiresReview ? Strings.Library_GameInterfaceLayout : Strings.Library_GameInterfaceStyle,
         _ => Strings.Library_OtherFileSetAsideAnd,
     };
 

@@ -3,9 +3,10 @@
              xmlns:loc="using:FrogLock.Desktop.Localization"
              xmlns:library="using:FrogLock.Desktop.Features.Library"
              xmlns:controls="using:FrogLock.Desktop.Controls"
+             xmlns:explore="using:FrogLock.Desktop.Features.Explore"
+             xmlns:filters="using:FrogLock.Desktop.Features.Filters"
              xmlns:picker="using:FrogLock.Desktop.Features.FilePicker"
              xmlns:shell="using:FrogLock.Desktop.Shell"
-             xmlns:order="using:FrogLock.Desktop.Features.Order"
              x:Class="FrogLock.Desktop.Features.Library.LibraryView"
              x:DataType="library:LibraryViewModel">
   <UserControl.Styles>
@@ -16,153 +17,225 @@
       <Setter Property="Height" Value="NaN" />
     </Style>
 
-    <Style Selector="Path.sort">
-      <Setter Property="Width" Value="{DynamicResource IconMark}" />
-      <Setter Property="Height" Value="{DynamicResource IconMark}" />
-      <Setter Property="Stretch" Value="Uniform" />
-      <Setter Property="Stroke" Value="{Binding $parent[Button].Foreground}" />
-      <Setter Property="StrokeThickness" Value="{DynamicResource IconStroke}" />
-      <Setter Property="StrokeLineCap" Value="Round" />
-      <Setter Property="StrokeJoin" Value="Round" />
-      <Setter Property="VerticalAlignment" Value="Center" />
-    </Style>
-
     <Style Selector="Border.foot">
       <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       <Setter Property="BorderThickness" Value="{DynamicResource BorderThin}" />
       <Setter Property="CornerRadius" Value="{DynamicResource RadiusPanel}" />
       <Setter Property="Padding" Value="{DynamicResource BannerPadding}" />
       <Setter Property="controls:StatusPill.IsOnStrongTone" Value="True" />
     </Style>
 
-    <Style Selector="Border#DetailsRegion">
-      <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-    </Style>
-    <Style Selector="Grid#ListArea[(shell|WindowLayout.Mode)=Medium]">
-      <Setter Property="Grid.ColumnSpan" Value="3" />
-    </Style>
-    <Style Selector="Grid#ListArea[(shell|WindowLayout.Mode)=Narrow]">
-      <Setter Property="Grid.ColumnSpan" Value="3" />
-    </Style>
-    <Style Selector="GridSplitter#Splitter[(shell|WindowLayout.Mode)=Medium]">
-      <Setter Property="IsVisible" Value="False" />
-    </Style>
-    <Style Selector="GridSplitter#Splitter[(shell|WindowLayout.Mode)=Narrow]">
-      <Setter Property="IsVisible" Value="False" />
-    </Style>
-    <Style Selector="Border#DetailsRegion[(shell|WindowLayout.Mode)=Medium]">
-      <Setter Property="ZIndex" Value="1" />
-      <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
-      <Setter Property="IsVisible" Value="False" />
-    </Style>
-    <Style Selector="Border#DetailsRegion[(shell|WindowLayout.Mode)=Narrow]">
-      <Setter Property="Grid.Column" Value="0" />
-      <Setter Property="Grid.ColumnSpan" Value="3" />
-      <Setter Property="ZIndex" Value="1" />
-      <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
-      <Setter Property="IsVisible" Value="False" />
-    </Style>
-    <Style Selector="library|LibraryView.details-open Border#DetailsRegion">
-      <Setter Property="IsVisible" Value="True" />
-    </Style>
-    <Style Selector="Button#CloseDetailsButton">
-      <Setter Property="IsVisible" Value="False" />
-    </Style>
-    <Style Selector="Button#CloseDetailsButton[(shell|WindowLayout.Mode)=Medium]">
-      <Setter Property="IsVisible" Value="True" />
-    </Style>
-    <Style Selector="Button#CloseDetailsButton[(shell|WindowLayout.Mode)=Narrow]">
-      <Setter Property="IsVisible" Value="True" />
-    </Style>
-
-    <Style Selector="TextBox#SearchBox">
-      <Setter Property="Grid.Column" Value="3" />
-    </Style>
-    <Style Selector="TextBox#SearchBox[(shell|WindowLayout.Mode)=Narrow], TextBox#SearchBox[(shell|WindowLayout.Mode)=Medium]">
-      <Setter Property="Grid.Row" Value="1" />
-      <Setter Property="Grid.Column" Value="0" />
-      <Setter Property="Grid.ColumnSpan" Value="6" />
-      <Setter Property="Margin" Value="{DynamicResource FootGap}" />
-    </Style>
-    <Style Selector="TextBlock.filter-label">
-      <Setter Property="Width" Value="{DynamicResource FilterLabelWidth}" />
-      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
-      <Setter Property="VerticalAlignment" Value="Center" />
-    </Style>
-    <Style Selector="Grid#Workspace:not(.selected) Border#DetailsRegion">
-      <Setter Property="IsVisible" Value="False" />
-    </Style>
-    <Style Selector="Grid#Workspace:not(.selected) GridSplitter#Splitter">
-      <Setter Property="IsVisible" Value="False" />
-    </Style>
-    <Style Selector="Border#DetailsRegion[(shell|WindowLayout.Mode)=Medium], Border#DetailsRegion[(shell|WindowLayout.Mode)=Narrow]">
-      <Setter Property="BorderThickness" Value="{DynamicResource BorderThin}" />
-      <Setter Property="CornerRadius" Value="{DynamicResource RadiusPanel}" />
-      <Setter Property="Padding" Value="{DynamicResource Pad4}" />
-    </Style>
     <Style Selector="ScrollViewer#PageScroll">
       <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
     </Style>
     <Style Selector="ScrollViewer#PageScroll[(shell|WindowLayout.Mode)=Narrow]">
       <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
     </Style>
+    <Style Selector="WrapPanel#ToolActions">
+      <Setter Property="Grid.Column" Value="1" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+    </Style>
+    <Style Selector="Grid#ToolRow[(shell|WindowLayout.Mode)=Narrow] WrapPanel#ToolActions, Grid#ToolRow[(shell|WindowLayout.Mode)=Medium] WrapPanel#ToolActions">
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="Margin" Value="{DynamicResource StackedRowMargin}" />
+    </Style>
     <Style Selector="Grid#Workspace[(shell|WindowLayout.Mode)=Narrow]">
       <Setter Property="MaxHeight" Value="{Binding $parent[ScrollViewer].Viewport.Height}" />
     </Style>
-    <Style Selector="Grid.mod-card Border.thumb">
-      <Setter Property="Height" Value="{DynamicResource LibraryCardMediaHeight}" />
+
+    <Style Selector="Border.lib-card">
       <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-      <Setter Property="BorderThickness" Value="{DynamicResource BorderThin}" />
-      <Setter Property="CornerRadius" Value="{DynamicResource RadiusPanel}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusCard}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="BorderThickness" Value="0" />
       <Setter Property="ClipToBounds" Value="True" />
     </Style>
-    <Style Selector="ListBoxItem:pointerover Grid.mod-card Border.thumb">
-      <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+    <Style Selector="ListBoxItem:pointerover Border.lib-card">
+      <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
     </Style>
-    <Style Selector="ListBoxItem:selected Grid.mod-card Border.thumb">
-      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    <Style Selector="library|LibraryView.selecting ListBoxItem:selected Border.lib-card">
+      <Setter Property="BorderThickness" Value="{DynamicResource CardSelectedRing}" />
     </Style>
-    <Style Selector="Grid.mod-card.off controls|ImageSlot[HasImage=True]">
+    <Style Selector="Panel.media">
+      <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+    </Style>
+    <Style Selector="Border.lib-card.off controls|ImageSlot[HasImage=True]">
       <Setter Property="Opacity" Value="{DynamicResource DimmedOpacity}" />
     </Style>
-    <Style Selector="Grid.mod-card.off TextBlock.row">
+    <Style Selector="Border.lib-card.off TextBlock.card-title">
       <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="TextBlock.initials">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeScreenTitle}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.media-plate.corner">
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+      <Setter Property="Margin" Value="{DynamicResource MediaPlateMargin}" />
+    </Style>
+    <Style Selector="Border.media-plate.right, Button.on-media">
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+      <Setter Property="Margin" Value="{DynamicResource MediaPlateMargin}" />
+    </Style>
+    <Style Selector="Button.on-media">
+      <Setter Property="Background" Value="{DynamicResource MediaPlateBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource OnMediaBrush}" />
+      <Setter Property="Padding" Value="{DynamicResource MediaPlatePadding}" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.on-media:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+    </Style>
+    <Style Selector="Button.on-media:pointerover Viewbox.glyph > Path">
+      <Setter Property="Stroke" Value="{DynamicResource OnAccentBrush}" />
+    </Style>
+    <Style Selector="Border.pick-box">
+      <Setter Property="IsVisible" Value="False" />
+      <Setter Property="Width" Value="{DynamicResource IconPlate}" />
+      <Setter Property="Height" Value="{DynamicResource IconPlate}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusMark}" />
+      <Setter Property="Background" Value="{DynamicResource MediaPlateBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource OnMediaBrush}" />
+      <Setter Property="BorderThickness" Value="{DynamicResource BorderThin}" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+      <Setter Property="Margin" Value="{DynamicResource MediaPlateMargin}" />
+    </Style>
+    <Style Selector="library|LibraryView.selecting Border.pick-box">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="Border.pick-box Viewbox">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="ListBoxItem:selected Border.pick-box">
+      <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="ListBoxItem:selected Border.pick-box Viewbox">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="ListBoxItem:selected Border.pick-box Path">
+      <Setter Property="Stroke" Value="{DynamicResource OnAccentBrush}" />
+    </Style>
+    <Style Selector="library|LibraryView.selecting Button.on-media, library|LibraryView.selecting Border.media-plate.right">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Border.media-progress">
+      <Setter Property="Height" Value="{DynamicResource MediaProgressHeight}" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+      <Setter Property="Background" Value="{DynamicResource MediaPlateBrush}" />
+    </Style>
+    <Style Selector="Border.media-progress-fill">
+      <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="TextBlock.card-line">
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="Grid.card-foot > Button">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+    <Style Selector="TextBlock.card-figure">
+      <Setter Property="FontFamily" Value="{StaticResource MonoFamily}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeMono}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Path.warn">
+      <Setter Property="Stroke" Value="{DynamicResource WarnBrush}" />
+    </Style>
+
+    <Style Selector="Border#PageMedia">
+      <Setter Property="Grid.Column" Value="0" />
+    </Style>
+    <Style Selector="StackPanel#PageSide">
+      <Setter Property="Grid.Column" Value="1" />
+      <Setter Property="Width" Value="{DynamicResource LibraryPageAsideWidth}" />
+      <Setter Property="Margin" Value="{DynamicResource PageAsideGap}" />
+    </Style>
+    <Style Selector="Grid#PageColumns[(shell|WindowLayout.Mode)=Narrow] StackPanel#PageSide, Grid#PageColumns[(shell|WindowLayout.Mode)=Medium] StackPanel#PageSide">
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Width" Value="NaN" />
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+      <Setter Property="Margin" Value="0" />
+    </Style>
+    <Style Selector="Grid#PageColumns[(shell|WindowLayout.Mode)=Narrow] Border#PageMedia, Grid#PageColumns[(shell|WindowLayout.Mode)=Medium] Border#PageMedia">
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+    <Style Selector="Border#PageMedia">
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusCard}" />
+      <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
+      <Setter Property="ClipToBounds" Value="True" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+    <Style Selector="Border.switch-row">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusPanel}" />
+      <Setter Property="Padding" Value="{DynamicResource CellPadding}" />
+    </Style>
+    <Style Selector="Border.note">
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+      <Setter Property="BorderThickness" Value="0,1,0,0" />
+      <Setter Property="Padding" Value="{DynamicResource NotePadding}" />
     </Style>
   </UserControl.Styles>
 
   <ScrollViewer Name="PageScroll" HorizontalScrollBarVisibility="Disabled">
-  <Grid RowDefinitions="Auto,*" RowSpacing="{DynamicResource Space3}">
+  <Grid RowDefinitions="Auto,*,Auto" RowSpacing="{DynamicResource Space3}">
     <StackPanel Spacing="{DynamicResource Space3}">
-    <Grid Name="HeaderRow" Classes="screen-header" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="{DynamicResource Space2}">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="Auto" />
-        <ColumnDefinition Width="Auto" />
-        <ColumnDefinition Width="*" />
-        <ColumnDefinition Width="3*" MaxWidth="{StaticResource SearchWidth}" />
-        <ColumnDefinition Width="Auto" />
-        <ColumnDefinition Width="Auto" />
-      </Grid.ColumnDefinitions>
-      <TextBlock Classes="screen-title" Text="{x:Static loc:Strings.Common_Library}" VerticalAlignment="Center" Margin="{DynamicResource TitleGap}" />
-      <order:LibraryViewSwitch Grid.Column="1" Selected="List" Command="{Binding OpenOrderCommand}" IsVisible="{Binding !IsEmpty}" />
-      <TextBox Name="SearchBox"
-               Text="{Binding Search}"
-               PlaceholderText="{x:Static loc:Strings.Common_SearchByNameCtrlF}"
-               AutomationProperties.Name="{x:Static loc:Strings.Library_SearchTheLibrary}"
-               IsVisible="{Binding !IsEmpty}" />
-      <ToggleButton Name="FiltersButton"
-                    Grid.Column="4"
-                    Theme="{DynamicResource FiltersToggle}"
-                    Content="{x:Static loc:Strings.Common_Filters}"
-                    IsVisible="{Binding !IsEmpty}"
-                    AutomationProperties.Name="{x:Static loc:Strings.Library_FiltersNamed}" />
-      <Button Grid.Column="5"
-              Content="{x:Static loc:Strings.Library_AddLocalFile}"
-              Command="{Binding AddLocalFileCommand}"
-              IsVisible="{Binding !IsEmpty}" />
-      <controls:CapabilityNotice Classes="band" Grid.Row="2" Grid.ColumnSpan="6" HorizontalAlignment="Right" MaxWidth="{DynamicResource ProseMaxWidth}"
-                                 Margin="{DynamicResource FootGap}"
+      <Grid Name="ToolRow" Classes="screen-header" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource Space4}" IsVisible="{Binding ShowsTools}">
+        <ListBox Name="StatusTabsList"
+                 Theme="{DynamicResource ChoiceList}"
+                 ItemsSource="{Binding StatusTabs}"
+                 SelectedItem="{Binding SelectedStatusTab}"
+                 AutomationProperties.Name="{x:Static loc:Strings.Library_Show}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="library:StatusTab">
+              <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                <TextBlock Text="{Binding Text}" VerticalAlignment="Center" />
+                <TextBlock Classes="mono" Text="{Binding CountText}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <WrapPanel Name="ToolActions" ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}" VerticalAlignment="Top">
+          <Button Name="UpdateAllButton" Command="{Binding UpdateAllCommand}" IsVisible="{Binding CanUpdateAll}">
+            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+              <Viewbox Classes="glyph brand"><Path Data="{DynamicResource IconUpdate}" /></Viewbox>
+              <TextBlock Text="{Binding UpdateAllText}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}" IsVisible="{Binding IsUpdating}">
+            <controls:StatusPill Kind="InProgress" Text="{Binding UpdatingText}" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+            <Button Theme="{DynamicResource FlatButton}" Content="{x:Static loc:Strings.Common_Cancel}" Command="{Binding ForgetUpdatesCommand}"
+                    AutomationProperties.Name="{x:Static loc:Strings.Library_StopUsingUpdates}" />
+          </StackPanel>
+          <ToggleButton Name="SelectButton"
+                        Theme="{DynamicResource FlatToggle}"
+                        Content="{x:Static loc:Strings.Library_Select}"
+                        IsChecked="{Binding IsSelecting, Mode=OneWay}"
+                        Command="{Binding ToggleSelectingCommand}"
+                        AutomationProperties.Name="{x:Static loc:Strings.Library_SelectSeveral}" />
+          <Button Theme="{DynamicResource FlatButton}" Content="{x:Static loc:Strings.Library_LoadOrder}" Command="{Binding OpenOrderCommand}"
+                  AutomationProperties.Name="{x:Static loc:Strings.Library_ViewTheLoadOrderIn}" />
+          <Button Content="{x:Static loc:Strings.Library_AddLocalFile}" Command="{Binding AddLocalFileCommand}" />
+        </WrapPanel>
+      </Grid>
+      <controls:CapabilityNotice Classes="band screen-header" HorizontalAlignment="Right" MaxWidth="{DynamicResource ProseMaxWidth}"
                                  Reason="{Binding ImportReason}"
                                  NextStep="{Binding ImportNextStep}">
         <controls:CapabilityNotice.IsVisible>
@@ -172,81 +245,14 @@
           </MultiBinding>
         </controls:CapabilityNotice.IsVisible>
       </controls:CapabilityNotice>
-    </Grid>
 
-    <WrapPanel ItemSpacing="{DynamicResource Space3}" LineSpacing="{DynamicResource Space2}" IsVisible="{Binding !IsEmpty}">
-      <TextBlock Classes="meta" Text="{Binding Totals}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
-      <ItemsControl ItemsSource="{Binding Chips}" IsVisible="{Binding HasChips}" ClipToBounds="False">
-        <ItemsControl.ItemsPanel>
-          <ItemsPanelTemplate>
-            <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}" />
-          </ItemsPanelTemplate>
-        </ItemsControl.ItemsPanel>
-        <ItemsControl.ItemTemplate>
-          <DataTemplate x:DataType="library:FilterChip">
-            <Button Theme="{DynamicResource FilterChip}"
-                    Content="{Binding Text}"
-                    Command="{Binding $parent[UserControl].((library:LibraryViewModel)DataContext).RemoveChipCommand}"
-                    CommandParameter="{Binding}"
-                    AutomationProperties.Name="{Binding AccessibleName}" />
-          </DataTemplate>
-        </ItemsControl.ItemTemplate>
-      </ItemsControl>
-      <Button Theme="{DynamicResource FlatButton}" Content="{x:Static loc:Strings.Common_ClearFilters}" Command="{Binding ClearFiltersCommand}" IsVisible="{Binding HasChips}" />
-    </WrapPanel>
-
-    <Border Name="FilterPanel" Classes="tray filters">
-      <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-      <StackPanel Spacing="{DynamicResource Space2}">
-        <DockPanel>
-          <TextBlock DockPanel.Dock="Left" Classes="label filter-label" Text="{x:Static loc:Strings.Common_Status}" />
-          <ListBox Name="StatusOptionsList"
-                   Theme="{DynamicResource ChoiceList}"
-                   ItemsSource="{x:Static library:LibraryViewModel.StatusOptions}"
-                   SelectedItem="{Binding SelectedStatus}"
-                   AutomationProperties.Name="{x:Static loc:Strings.Library_StatusFilter}">
-            <ListBox.ItemTemplate>
-              <DataTemplate x:DataType="library:StatusChoice">
-                <TextBlock Text="{Binding Text}" />
-              </DataTemplate>
-            </ListBox.ItemTemplate>
-          </ListBox>
-        </DockPanel>
-        <DockPanel>
-          <TextBlock DockPanel.Dock="Left" Classes="label filter-label" Text="{x:Static loc:Strings.Library_Hero}" />
-          <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space3}">
-            <ListBox Name="HeroOptionsList"
-                     Theme="{DynamicResource ChoiceList}"
-                     ItemsSource="{Binding HeroOptions}"
-                     SelectedItem="{Binding SelectedHero}"
-                     AutomationProperties.Name="{x:Static loc:Strings.Library_HeroFilter}">
-              <ListBox.ItemTemplate>
-                <DataTemplate x:DataType="library:HeroChoice">
-                  <TextBlock Text="{Binding Text}" />
-                </DataTemplate>
-              </ListBox.ItemTemplate>
-            </ListBox>
-            <TextBlock Classes="body" Text="{x:Static loc:Strings.Library_NoHeroInTheLibrary}" Foreground="{DynamicResource TextSecondaryBrush}"
-                       VerticalAlignment="Center" TextWrapping="Wrap" IsVisible="{Binding !HasHeroes}" />
-          </StackPanel>
-        </DockPanel>
-        <DockPanel>
-          <TextBlock DockPanel.Dock="Left" Classes="label filter-label" Text="{x:Static loc:Strings.Common_Source}" />
-          <ListBox Name="OriginOptionsList"
-                   Theme="{DynamicResource ChoiceList}"
-                   ItemsSource="{x:Static library:LibraryViewModel.OriginOptions}"
-                   SelectedItem="{Binding SelectedOrigin}"
-                   AutomationProperties.Name="{x:Static loc:Strings.Library_SourceFilter}">
-            <ListBox.ItemTemplate>
-              <DataTemplate x:DataType="library:OriginChoice">
-                <TextBlock Text="{Binding Text}" />
-              </DataTemplate>
-            </ListBox.ItemTemplate>
-          </ListBox>
-        </DockPanel>
-      </StackPanel>
-      </ScrollViewer>
-    </Border>
+      <filters:FilterBar Name="Filters"
+                         DataContext="{Binding Filters}"
+                         Search="{Binding $parent[library:LibraryView].((library:LibraryViewModel)DataContext).Search, Mode=TwoWay}"
+                         SearchPlaceholder="{x:Static loc:Strings.Library_SearchYourMods}"
+                         SearchName="{x:Static loc:Strings.Library_SearchTheLibrary}"
+                         NoHeroesText="{x:Static loc:Strings.Library_NoHeroesYet}"
+                         IsVisible="{Binding $parent[library:LibraryView].((library:LibraryViewModel)DataContext).ShowsTools}" />
 
       <controls:CapabilityNotice Classes="band" Reason="{Binding ImportReason}"
                                  NextStep="{Binding ImportNextStep}">
@@ -278,226 +284,236 @@
                          ActionText="{x:Static loc:Strings.Library_AddLocalFile}"
                          ActionCommand="{Binding AddLocalFileCommand}" />
 
-    <Grid Name="Workspace" Grid.Row="1" Classes.selected="{Binding HasSelection}" IsVisible="{Binding !IsEmpty}">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="*" />
-        <ColumnDefinition Width="Auto" />
-        <ColumnDefinition Width="{DynamicResource DetailsPanelWidth}"
-                          MinWidth="{DynamicResource DetailsPanelMinWidth}"
-                          MaxWidth="{DynamicResource DetailsPanelMaxWidth}" />
-      </Grid.ColumnDefinitions>
+    <Grid Name="Workspace" Grid.Row="1" IsVisible="{Binding !IsEmpty}">
+      <Panel Name="ListArea" IsVisible="{Binding IsGridShown}">
+        <controls:EmptyState VerticalAlignment="Top"
+                             IsVisible="{Binding IsFilteredEmpty}"
+                             Text="{x:Static loc:Strings.Library_NoModMatches}"
+                             ActionText="{x:Static loc:Strings.Common_ClearFilters}"
+                             ActionCommand="{Binding ClearFiltersCommand}" />
 
-      <Grid Name="ListArea" RowDefinitions="*,Auto">
-        <Panel>
-          <controls:EmptyState VerticalAlignment="Top"
-                               IsVisible="{Binding IsFilteredEmpty}"
-                               Text="{x:Static loc:Strings.Library_NoItemMatchesTheSearch}"
-                               ActionText="{x:Static loc:Strings.Common_ClearFilters}"
-                               ActionCommand="{Binding ClearFiltersCommand}" />
-
-          <controls:DenseList Name="RowsList"
-                              ItemsSource="{Binding Rows}"
-                              Selection="{Binding Selection}"
-                              SelectionMode="Multiple"
-                              ItemContainerTheme="{DynamicResource LibraryCardItem}"
-                              KeyboardNavigation.TabNavigation="Continue"
-                              IsVisible="{Binding !IsFilteredEmpty}"
-                              AutomationProperties.Name="{x:Static loc:Strings.Library_LibraryMods}">
-            <controls:DenseList.Styles>
-              <Style Selector="ListBoxItem" x:DataType="library:LibraryRow">
-                <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
-              </Style>
-            </controls:DenseList.Styles>
-            <controls:DenseList.Header>
-              <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
-                <TextBlock Text="{x:Static loc:Strings.Library_SortBy}" VerticalAlignment="Center" />
-                <Button Theme="{DynamicResource ColumnHeader}"
-                        Command="{Binding SortByCommand}"
-                        CommandParameter="{x:Static library:SortColumn.Chosen}"
-                        AutomationProperties.Name="{Binding ChosenHeader.AccessibleName}">
-                  <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
-                    <TextBlock Text="{x:Static loc:Strings.Library_Activated}" VerticalAlignment="Center" />
-                    <Path Classes="sort" Data="{DynamicResource IconSortAscending}" IsVisible="{Binding ChosenHeader.IsAscending}" />
-                    <Path Classes="sort" Data="{DynamicResource IconSortDescending}" IsVisible="{Binding ChosenHeader.IsDescending}" />
-                  </StackPanel>
-                </Button>
-                <Button Theme="{DynamicResource ColumnHeader}"
-                        Command="{Binding SortByCommand}"
-                        CommandParameter="{x:Static library:SortColumn.Name}"
-                        AutomationProperties.Name="{Binding NameHeader.AccessibleName}">
-                  <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
-                    <TextBlock Text="{x:Static loc:Strings.Common_Name}" VerticalAlignment="Center" />
-                    <Path Classes="sort" Data="{DynamicResource IconSortAscending}" IsVisible="{Binding NameHeader.IsAscending}" />
-                    <Path Classes="sort" Data="{DynamicResource IconSortDescending}" IsVisible="{Binding NameHeader.IsDescending}" />
-                  </StackPanel>
-                </Button>
-                <Button Theme="{DynamicResource ColumnHeader}"
-                        Command="{Binding SortByCommand}"
-                        CommandParameter="{x:Static library:SortColumn.Status}"
-                        AutomationProperties.Name="{Binding StatusHeader.AccessibleName}">
-                  <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
-                    <TextBlock Text="{x:Static loc:Strings.Common_Status}" VerticalAlignment="Center" />
-                    <Path Classes="sort" Data="{DynamicResource IconSortAscending}" IsVisible="{Binding StatusHeader.IsAscending}" />
-                    <Path Classes="sort" Data="{DynamicResource IconSortDescending}" IsVisible="{Binding StatusHeader.IsDescending}" />
-                  </StackPanel>
-                </Button>
-                <Button Theme="{DynamicResource ColumnHeader}"
-                        Command="{Binding SortByCommand}"
-                        CommandParameter="{x:Static library:SortColumn.Size}"
-                        AutomationProperties.Name="{Binding SizeHeader.AccessibleName}">
-                  <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
-                    <TextBlock Text="{x:Static loc:Strings.Common_Size}" VerticalAlignment="Center" />
-                    <Path Classes="sort" Data="{DynamicResource IconSortAscending}" IsVisible="{Binding SizeHeader.IsAscending}" />
-                    <Path Classes="sort" Data="{DynamicResource IconSortDescending}" IsVisible="{Binding SizeHeader.IsDescending}" />
-                  </StackPanel>
-                </Button>
-              </StackPanel>
-            </controls:DenseList.Header>
-            <controls:DenseList.ItemsPanel>
-              <ItemsPanelTemplate>
-                <controls:CardGridPanel ItemMinWidth="{DynamicResource LibraryCardMinWidth}" ItemHeight="{DynamicResource LibraryCardHeight}"
-                                        Spacing="{DynamicResource Space4}" Margin="{DynamicResource CardGridRoom}" />
-              </ItemsPanelTemplate>
-            </controls:DenseList.ItemsPanel>
-            <controls:DenseList.ItemTemplate>
-              <DataTemplate x:DataType="library:LibraryRow">
-                <Grid Classes="mod-card" Classes.off="{Binding !IsChosen}" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="{DynamicResource Space2}">
-                  <Border Classes="thumb" AutomationProperties.AccessibilityView="Raw">
-                    <controls:ImageSlot Source="{Binding Thumbnail}">
-                      <TextBlock Classes="screen-title" Text="{Binding Initials}" Foreground="{DynamicResource TextSecondaryBrush}"
-                                 HorizontalAlignment="Center" VerticalAlignment="Center" />
+        <controls:DenseList Name="RowsList"
+                            ItemsSource="{Binding Rows}"
+                            Selection="{Binding Selection}"
+                            SelectionMode="Multiple"
+                            ItemContainerTheme="{DynamicResource LibraryCardItem}"
+                            KeyboardNavigation.TabNavigation="Continue"
+                            IsVisible="{Binding !IsFilteredEmpty}"
+                            AutomationProperties.Name="{x:Static loc:Strings.Library_LibraryMods}">
+          <controls:DenseList.Styles>
+            <Style Selector="ListBoxItem" x:DataType="library:LibraryRow">
+              <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+            </Style>
+          </controls:DenseList.Styles>
+          <controls:DenseList.ItemsPanel>
+            <ItemsPanelTemplate>
+              <controls:CardGridPanel ItemMinWidth="{DynamicResource ExploreCardWidth}" ItemHeight="{DynamicResource LibraryCardHeight}"
+                                      MediaRatio="{StaticResource CardMediaRatio}" MaxColumns="{x:Static explore:CatalogGrid.MaxColumns}"
+                                      Spacing="{DynamicResource Space4}" Margin="{DynamicResource CardGridRoom}" />
+            </ItemsPanelTemplate>
+          </controls:DenseList.ItemsPanel>
+          <controls:DenseList.ItemTemplate>
+            <DataTemplate x:DataType="library:LibraryRow">
+              <Border Classes="lib-card" Classes.off="{Binding !IsChosen}">
+                <Grid RowDefinitions="Auto,*,Auto">
+                  <Panel Classes="media">
+                    <controls:ImageSlot Source="{Binding Thumbnail}" Ratio="{StaticResource CardMediaRatio}" AutomationProperties.AccessibilityView="Raw">
+                      <TextBlock Classes="initials" Text="{Binding Initials}" />
                     </controls:ImageSlot>
-                  </Border>
-                  <TextBlock Grid.Row="1" Classes="row" Text="{Binding Name}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
-                  <controls:StatusPill Grid.Row="2" VerticalAlignment="Top" HorizontalAlignment="Left"
-                                       Kind="{Binding Status}" Text="{Binding StatusText}" IsVisible="{Binding ShowsCardStatus}" />
-                  <CheckBox Grid.Row="3"
-                            Theme="{DynamicResource Switch}"
-                            IsChecked="{Binding IsChosen}"
-                            IsEnabled="{Binding CanChoose}"
-                            Content="{Binding SwitchText}"
-                            AutomationProperties.Name="{Binding Name}" />
+                    <Button Classes="on-media" Theme="{DynamicResource FlatButton}" IsVisible="{Binding ShowsUpdateButton}"
+                            Command="{Binding $parent[UserControl].((library:LibraryViewModel)DataContext).UpdateRowCommand}" CommandParameter="{Binding}"
+                            AutomationProperties.Name="{Binding Name, Converter={x:Static loc:Formatted.Text}, ConverterParameter={x:Static loc:Strings.Library_UpdateNamed}}">
+                      <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                        <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconUpdate}" /></Viewbox>
+                        <TextBlock Text="{x:Static loc:Strings.Library_Update}" VerticalAlignment="Center" />
+                      </StackPanel>
+                    </Button>
+                    <Border Classes="media-plate right" IsVisible="{Binding ShowsUpdatePlate}">
+                      <TextBlock Text="{Binding UpdatePlateText}" AutomationProperties.LiveSetting="Polite" />
+                    </Border>
+                    <Button Classes="on-media" Theme="{DynamicResource FlatButton}" IsVisible="{Binding ShowsUpdateDecision}"
+                            Command="{Binding $parent[UserControl].((library:LibraryViewModel)DataContext).ResolveUpdateCommand}" CommandParameter="{Binding}">
+                      <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                        <Viewbox Classes="glyph small"><Path Classes="warn" Data="{DynamicResource IconTriangle}" /></Viewbox>
+                        <TextBlock Text="{Binding UpdateDecisionText}" VerticalAlignment="Center" />
+                      </StackPanel>
+                    </Button>
+                    <Border Classes="pick-box">
+                      <Viewbox Classes="glyph small" HorizontalAlignment="Center"><Path Data="{DynamicResource IconCheck}" /></Viewbox>
+                    </Border>
+                    <Border Classes="media-progress" IsVisible="{Binding IsDownloading}">
+                      <controls:FractionClip Fraction="{Binding UpdateFraction}" AutomationProperties.AccessibilityView="Raw">
+                        <Border Classes="media-progress-fill" />
+                      </controls:FractionClip>
+                    </Border>
+                  </Panel>
+                  <StackPanel Grid.Row="1" Margin="{DynamicResource LibraryCardBodyPadding}">
+                    <TextBlock Classes="card-title" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space2}">
+                      <TextBlock Classes="meta card-line" Text="{Binding ByLine}" VerticalAlignment="Center" />
+                      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="{DynamicResource Space1}" IsVisible="{Binding HasDownloads}">
+                        <Viewbox Classes="glyph small"><Path Data="{DynamicResource IconTrayDown}" /></Viewbox>
+                        <TextBlock Classes="card-figure" Text="{Binding DownloadsText}" />
+                      </StackPanel>
+                    </Grid>
+                  </StackPanel>
+                  <Grid Grid.Row="2" Classes="card-foot" ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space2}" Margin="{DynamicResource LibraryCardFootPadding}">
+                    <Panel IsVisible="{Binding ShowsSwitch}" VerticalAlignment="Center">
+                      <Border Classes="card-tag" IsVisible="{Binding ShowsTag}">
+                        <TextBlock Text="{Binding Tag}" TextTrimming="CharacterEllipsis" />
+                      </Border>
+                      <controls:StatusPill HorizontalAlignment="Left" Kind="{Binding Status}" Text="{Binding StatusText}" IsVisible="{Binding ShowsCardStatus}" />
+                    </Panel>
+                    <CheckBox Grid.Column="1" Theme="{DynamicResource Switch}"
+                              Margin="{DynamicResource BareSwitchMargin}"
+                              IsVisible="{Binding ShowsSwitch}"
+                              IsChecked="{Binding IsChosen}"
+                              IsEnabled="{Binding CanChoose}"
+                              AutomationProperties.Name="{Binding Name}" />
+                    <Button Theme="{DynamicResource FlatButton}" IsVisible="{Binding ShowsReview}"
+                            Command="{Binding $parent[UserControl].((library:LibraryViewModel)DataContext).OpenPageCommand}" CommandParameter="{Binding}">
+                      <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                        <Viewbox Classes="glyph"><Path Classes="warn" Data="{DynamicResource IconTriangle}" /></Viewbox>
+                        <TextBlock Classes="meta" Text="{Binding ReviewText}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                      </StackPanel>
+                    </Button>
+                    <Button Theme="{DynamicResource FlatButton}" IsVisible="{Binding ShowsPick}"
+                            Command="{Binding $parent[UserControl].((library:LibraryViewModel)DataContext).PickSetsCommand}" CommandParameter="{Binding}">
+                      <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                        <Viewbox Classes="glyph"><Path Classes="warn" Data="{DynamicResource IconTriangle}" /></Viewbox>
+                        <TextBlock Classes="meta" Text="{x:Static loc:Strings.Library_ChooseWhichFile}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                      </StackPanel>
+                    </Button>
+                  </Grid>
                 </Grid>
-              </DataTemplate>
-            </controls:DenseList.ItemTemplate>
-          </controls:DenseList>
-        </Panel>
+              </Border>
+            </DataTemplate>
+          </controls:DenseList.ItemTemplate>
+        </controls:DenseList>
+      </Panel>
 
-        <StackPanel Grid.Row="1">
-          <Border Name="ConfirmationPanel"
-                  Classes="foot"
-                  Margin="{DynamicResource FootGap}"
-                  IsVisible="{Binding Confirmation, Converter={x:Static ObjectConverters.IsNotNull}}">
-            <StackPanel Spacing="{DynamicResource Space2}">
-              <TextBlock Classes="panel-title" Text="{Binding Confirmation.Title, FallbackValue={x:Null}}" TextWrapping="Wrap" />
-              <ContentControl Name="ConfirmationBody" Theme="{DynamicResource FocusableText}">
-                <TextBlock Classes="body" Text="{Binding Confirmation.Body, FallbackValue={x:Null}}" />
-              </ContentControl>
-              <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
-                <Button Content="{x:Static loc:Strings.Common_Cancel}" Command="{Binding CancelConfirmationCommand}" />
-                <Button Name="ConfirmButton"
-                        Content="{Binding Confirmation.ConfirmText, FallbackValue={x:Null}}"
-                        Command="{Binding ConfirmCommand}"
-                        Classes.accent="{Binding Confirmation.IsApprove, FallbackValue=False}"
-                        Classes.danger="{Binding Confirmation.IsRemove, FallbackValue=False}" />
-              </WrapPanel>
+      <ScrollViewer Name="PageView" HorizontalScrollBarVisibility="Disabled" IsVisible="{Binding IsPageOpen}">
+        <StackPanel Spacing="{DynamicResource Space4}" MaxWidth="{DynamicResource DetailMaxWidth}" HorizontalAlignment="Stretch" Margin="{DynamicResource CardGridRoom}">
+          <Button Name="BackButton" Theme="{DynamicResource FlatButton}" HorizontalAlignment="Left" Command="{Binding ClosePageCommand}"
+                  AutomationProperties.Name="{x:Static loc:Strings.Library_BackToMyModsAltLeft}">
+            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+              <Viewbox Classes="glyph"><Path Data="{DynamicResource IconBack}" /></Viewbox>
+              <TextBlock Text="{x:Static loc:Strings.Common_Library}" VerticalAlignment="Center" />
             </StackPanel>
-          </Border>
+          </Button>
+          <Grid Name="PageColumns" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="{DynamicResource Space4}">
+            <Border Name="PageMedia">
+              <controls:ImageSlot Source="{Binding SelectedRow.Thumbnail, FallbackValue={x:Null}}" Ratio="{StaticResource CardMediaRatio}" AutomationProperties.AccessibilityView="Raw">
+                <TextBlock Classes="initials" Text="{Binding SelectedRow.Initials, FallbackValue={x:Null}}" />
+              </controls:ImageSlot>
+            </Border>
+            <StackPanel Name="PageSide" Spacing="{DynamicResource Space4}">
+              <Border Classes="card section">
+                <StackPanel Spacing="{DynamicResource Space3}">
+                  <DockPanel>
+                    <Button DockPanel.Dock="Right" Theme="{DynamicResource FlatButton}" Content="{x:Static loc:Strings.ModDetail_ViewInExplore}"
+                            Command="{Binding ViewInExploreCommand}" IsVisible="{Binding CanViewInExplore}" />
+                    <Border Classes="media-plate" HorizontalAlignment="Left" VerticalAlignment="Center" IsVisible="{Binding SelectedRow.HasTag, FallbackValue=False}">
+                      <TextBlock Text="{Binding SelectedRow.Tag, FallbackValue={x:Null}}" />
+                    </Border>
+                  </DockPanel>
+                  <StackPanel Spacing="{DynamicResource Space1}">
+                    <TextBlock Name="PageTitle" Classes="screen-title" Text="{Binding SelectedRow.Name, FallbackValue={x:Null}}" TextWrapping="Wrap" />
+                    <TextBlock Classes="body" Text="{Binding SelectedRow.ByLine, FallbackValue={x:Null}}" Foreground="{DynamicResource TextSecondaryBrush}"
+                               IsVisible="{Binding SelectedRow.ByLine, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue=False}" />
+                  </StackPanel>
+                  <Border Classes="switch-row">
+                    <DockPanel>
+                      <TextBlock DockPanel.Dock="Right" Classes="meta" Text="{Binding ProfileText}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                      <CheckBox Name="PageSwitch" Theme="{DynamicResource Switch}"
+                                IsChecked="{Binding SelectedRow.IsChosen, FallbackValue=False}"
+                                IsEnabled="{Binding SelectedRow.CanChoose, FallbackValue=False}"
+                                Content="{Binding SelectedRow.SwitchText, FallbackValue={x:Null}}"
+                                AutomationProperties.Name="{Binding SelectedRow.Name, FallbackValue={x:Null}}" />
+                    </DockPanel>
+                  </Border>
+                  <controls:CapabilityNotice Reason="{Binding PageChooseReason}"
+                                             IsVisible="{Binding PageChooseReason, Converter={x:Static ObjectConverters.IsNotNull}}" />
 
-          <Border Name="OutcomePanel"
-                  Classes="foot"
-                  Margin="{DynamicResource FootGap}"
-                  IsVisible="{Binding Outcome, Converter={x:Static ObjectConverters.IsNotNull}}">
-            <StackPanel Spacing="{DynamicResource Space2}">
-              <controls:StatusPill Classes="wrap"
-                                   Kind="{Binding Outcome.Kind, FallbackValue=Applied}"
-                                   Text="{Binding Outcome.Summary, FallbackValue={x:Null}}"
-                                   AutomationProperties.LiveSetting="Polite" />
-              <TextBlock Classes="body" Text="{Binding Outcome.Detail, FallbackValue={x:Null}}" />
-              <ScrollViewer MaxHeight="{DynamicResource ResultListMaxHeight}"
-                            HorizontalScrollBarVisibility="Disabled"
-                            IsVisible="{Binding Outcome.HasFailures, FallbackValue=False}">
-                <ItemsControl ItemsSource="{Binding Outcome.Failed, FallbackValue={x:Null}}">
-                  <ItemsControl.ItemTemplate>
-                    <DataTemplate x:DataType="library:BulkItemResult">
-                      <TextBlock Classes="body" Text="{Binding Text}" />
-                    </DataTemplate>
-                  </ItemsControl.ItemTemplate>
-                </ItemsControl>
-              </ScrollViewer>
-              <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
-                <Button Content="{x:Static loc:Strings.Library_RetryFailed}" Command="{Binding RetryFailedCommand}" IsVisible="{Binding Outcome.HasFailures, FallbackValue=False}" />
-                <Button Content="{x:Static loc:Strings.Common_CloseTheResult}" Command="{Binding DismissOutcomeCommand}" />
-              </WrapPanel>
-            </StackPanel>
-          </Border>
+                  <Border Classes="note" IsVisible="{Binding PageUpdateText, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <StackPanel Spacing="{DynamicResource Space2}">
+                      <TextBlock Classes="body" Text="{Binding PageUpdateText}" TextWrapping="Wrap" />
+                      <Button HorizontalAlignment="Left" Content="{x:Static loc:Strings.Library_Update}" Command="{Binding UpdateRowCommand}" />
+                    </StackPanel>
+                  </Border>
+                  <Border Classes="note" IsVisible="{Binding SelectedRow.ShowsUpdatePlate, FallbackValue=False}">
+                    <controls:StatusPill Kind="InProgress" Text="{Binding SelectedRow.UpdatePlateText, FallbackValue={x:Null}}" AutomationProperties.LiveSetting="Polite" />
+                  </Border>
+                  <Border Classes="note" IsVisible="{Binding SelectedRow.ShowsUpdateDecision, FallbackValue=False}">
+                    <StackPanel Spacing="{DynamicResource Space2}">
+                      <TextBlock Classes="body" Text="{x:Static loc:Strings.Library_UpdateWaitsForYou}" TextWrapping="Wrap" />
+                      <Button HorizontalAlignment="Left" Content="{Binding SelectedRow.UpdateDecisionText, FallbackValue={x:Null}}" Command="{Binding ResolveUpdateCommand}" />
+                    </StackPanel>
+                  </Border>
 
-          <Border Name="BulkBar"
-                  Classes="foot"
-                  Margin="{DynamicResource FootGap}"
-                  IsVisible="{Binding ShowsBulkBar}">
-            <StackPanel Spacing="{DynamicResource Space2}">
-              <TextBlock Classes="label"
-                         Text="{Binding SelectionScope}"
-                         AutomationProperties.LiveSetting="Polite" />
-              <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
-                <Button Content="{x:Static loc:Strings.Library_Enable}" Command="{Binding ActivateSelectionCommand}" AutomationProperties.Name="{x:Static loc:Strings.Library_EnableTheSelectedModsIn}" />
-                <Button Content="{x:Static loc:Strings.Library_Disable}" Command="{Binding DeactivateSelectionCommand}" AutomationProperties.Name="{x:Static loc:Strings.Library_DisableTheSelectedModsIn}" />
-                <Button Content="{x:Static loc:Strings.Common_ApproveTheseFiles}" Command="{Binding ApproveSelectionCommand}" />
-                <Button Classes="destructive" Content="{x:Static loc:Strings.Library_RemoveFromLibrary}" Command="{Binding RemoveSelectionCommand}" />
-              </WrapPanel>
-            </StackPanel>
-          </Border>
-        </StackPanel>
-      </Grid>
+                  <Border Classes="note" IsVisible="{Binding SelectedRow.ShowsReview, FallbackValue=False}">
+                    <StackPanel Spacing="{DynamicResource Space2}">
+                      <TextBlock Classes="body" Text="{Binding ReviewExplanation}" TextWrapping="Wrap" />
+                      <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}" IsVisible="{Binding Details.Report, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue=False}">
+                        <Button Content="{x:Static loc:Strings.Common_ApproveTheseFiles}" Command="{Binding ApproveCommand}" />
+                        <Button Theme="{DynamicResource FlatButton}" Content="{x:Static loc:Strings.Library_KeepBlocked}" Command="{Binding KeepBlockedCommand}" />
+                      </WrapPanel>
+                    </StackPanel>
+                  </Border>
 
-      <GridSplitter Name="Splitter" Grid.Column="1" ResizeDirection="Columns" AutomationProperties.Name="{x:Static loc:Strings.Library_DetailsPanelWidth}" />
+                  <Border Classes="note" IsVisible="{Binding Details.Overlaps.HasRows, FallbackValue=False}">
+                    <StackPanel Spacing="{DynamicResource Space2}">
+                      <ItemsControl ItemsSource="{Binding Details.Overlaps.Rows, FallbackValue={x:Null}}" AutomationProperties.Name="{x:Static loc:Strings.Library_ModsItSharesFilesWith}">
+                        <ItemsControl.ItemsPanel>
+                          <ItemsPanelTemplate>
+                            <StackPanel Spacing="{DynamicResource Space2}" />
+                          </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="library:OverlapRow">
+                            <StackPanel AutomationProperties.Name="{Binding AccessibleName}">
+                              <TextBlock Classes="body" Text="{Binding Name, Converter={x:Static loc:Formatted.Text}, ConverterParameter={x:Static loc:Strings.Library_SharesFilesWith2}}" TextWrapping="Wrap" />
+                              <TextBlock Classes="meta" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding Winner}" TextWrapping="Wrap" />
+                            </StackPanel>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                      <Button HorizontalAlignment="Left" Content="{x:Static loc:Strings.Library_ViewOrder}" Command="{Binding OpenOrderCommand}"
+                              AutomationProperties.Name="{x:Static loc:Strings.Library_ViewTheLoadOrderIn}" />
+                    </StackPanel>
+                  </Border>
 
-      <Border Name="DetailsRegion"
-              Grid.Column="2"
-              Background="{DynamicResource BgBrush}">
-        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-        <Panel>
-          <Grid RowDefinitions="Auto,Auto,*" RowSpacing="{DynamicResource Space3}" IsVisible="{Binding HasSelection}">
-            <StackPanel Spacing="{DynamicResource Space2}">
-              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space2}">
-                <TextBlock Classes="panel-title" Text="{Binding SelectedRow.Name, FallbackValue={x:Null}}" TextWrapping="Wrap" VerticalAlignment="Center" />
-                <Button Name="CloseDetailsButton"
-                        Grid.Column="1"
-                        VerticalAlignment="Top"
-                        Content="{x:Static loc:Strings.Common_Close}"
-                        Click="OnCloseDetailsClick"
-                        AutomationProperties.Name="{x:Static loc:Strings.Library_CloseTheDetailsPanelEsc}" />
-              </Grid>
-              <controls:StatusPill Classes="wrap"
-                                   HorizontalAlignment="Left"
-                                   Kind="{Binding SelectedRow.Status, FallbackValue=Prepared}"
-                                   Text="{Binding SelectedRow.StatusText, FallbackValue={x:Null}}" />
-              <controls:CapabilityNotice Reason="{Binding SelectedRow.ChooseReason, FallbackValue={x:Null}}"
-                                         IsVisible="{Binding SelectedRow.ChooseReason, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue=False}" />
-              <StackPanel Spacing="{DynamicResource Space2}" IsVisible="{Binding SelectedRow.IsChosen, FallbackValue=False}">
-                <TextBlock Classes="body" Text="{Binding OrderText}" />
-                <Button HorizontalAlignment="Left" Content="{x:Static loc:Strings.Library_ViewOrder}" Command="{Binding OpenOrderCommand}"
-                        AutomationProperties.Name="{x:Static loc:Strings.Library_ViewTheLoadOrderIn}" />
-              </StackPanel>
-            </StackPanel>
+                  <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+                    <Button Content="{x:Static loc:Strings.Library_ManageFiles}" Command="{Binding ManageFilesCommand}" />
+                    <Button Theme="{DynamicResource FlatButton}" Content="{x:Static loc:Strings.Library_RemoveFromLibrary}" Command="{Binding RemoveShownCommand}" />
+                  </WrapPanel>
+                </StackPanel>
+              </Border>
 
-            <ListBox Grid.Row="1"
-                     Theme="{DynamicResource ChoiceList}"
-                     ItemsSource="{x:Static library:LibraryViewModel.Tabs}"
-                     SelectedItem="{Binding SelectedTab}"
-                     Name="PanelTabs"
-                     AutomationProperties.Name="{x:Static loc:Strings.Library_PanelTabs}">
-              <ListBox.ItemTemplate>
-                <DataTemplate x:DataType="library:TabOption">
-                  <TextBlock Text="{Binding Text}" />
-                </DataTemplate>
-              </ListBox.ItemTemplate>
-            </ListBox>
+              <StackPanel Spacing="{DynamicResource Space2}" Margin="{DynamicResource PageAsidePadding}">
+                <TextBlock Classes="label" Text="{x:Static loc:Strings.Library_OnYourComputer}" />
+                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="{DynamicResource Space4}" RowSpacing="{DynamicResource Space1}">
+                  <TextBlock Classes="meta" Text="{x:Static loc:Strings.Library_InstalledVersion}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="1" Classes="body" Text="{Binding Details.InstalledVersion, FallbackValue={x:Null}}" VerticalAlignment="Center" TextWrapping="Wrap"
+                             IsVisible="{Binding Details.InstalledVersion, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue=False}" />
+                  <TextBlock Grid.Column="1" Classes="body" Text="{Binding Details.NoVersionReason, FallbackValue={x:Null}}" VerticalAlignment="Center" TextWrapping="Wrap"
+                             IsVisible="{Binding Details.NoVersionReason, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue=False}" />
+                  <TextBlock Grid.Row="1" Classes="meta" Text="{x:Static loc:Strings.Library_InTheLibrarySince}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                  <TextBlock Grid.Row="1" Grid.Column="1" Classes="body" Text="{Binding Details.Imported, FallbackValue={x:Null}}" VerticalAlignment="Center" />
+                  <TextBlock Grid.Row="2" Classes="meta" Text="{x:Static loc:Strings.Common_Size}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                  <TextBlock Grid.Row="2" Grid.Column="1" Classes="mono" Text="{Binding Details.Size, FallbackValue={x:Null}}" VerticalAlignment="Center" />
+                  <TextBlock Grid.Row="3" Classes="meta" Text="{x:Static loc:Strings.Library_ProfilesThatUseIt}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Top" />
+                  <TextBlock Grid.Row="3" Grid.Column="1" Classes="body" Text="{Binding Details.UsedBy, FallbackValue={x:Null}}" TextWrapping="Wrap" />
+                  <TextBlock Grid.Row="4" Classes="meta" Text="{x:Static loc:Strings.Common_Position}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"
+                             IsVisible="{Binding OrderText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  <TextBlock Grid.Row="4" Grid.Column="1" Classes="body" Text="{Binding OrderText}" TextWrapping="Wrap"
+                             IsVisible="{Binding OrderText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                </Grid>
 
-            <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Disabled">
-              <Panel>
-                <StackPanel Spacing="{DynamicResource Space3}" IsVisible="{Binding IsSummaryTab}">
+                <ToggleButton Name="TechnicalToggle" Theme="{DynamicResource Disclosure}" Margin="{DynamicResource DisclosureOutdent}"
+                              Content="{x:Static loc:Strings.Library_TechnicalDetails}"
+                              AutomationProperties.Name="{x:Static loc:Strings.Library_TechnicalDetails}" />
+                <StackPanel Name="TechnicalDetails" Spacing="{DynamicResource Space4}" IsVisible="{Binding #TechnicalToggle.IsChecked}">
                   <StackPanel Spacing="{DynamicResource Space1}">
                     <TextBlock Classes="meta" Text="{x:Static loc:Strings.Common_Source}" Foreground="{DynamicResource TextSecondaryBrush}" />
                     <Border Classes="copyable" IsVisible="{Binding !Details.IsLocal, FallbackValue=False}">
@@ -509,153 +525,167 @@
                                            Text="{Binding Details.Origin, FallbackValue={x:Null}}" TextTrimming="PathSegmentEllipsis" />
                     </Border>
                   </StackPanel>
-                  <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="{DynamicResource Space4}" RowSpacing="{DynamicResource Space1}">
-                    <TextBlock Classes="meta" Text="{x:Static loc:Strings.Library_InstalledVersion}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
-                    <TextBlock Grid.Column="1" Classes="mono" Text="{Binding Details.InstalledVersion, FallbackValue={x:Null}}" VerticalAlignment="Center"
-                               IsVisible="{Binding Details.InstalledVersion, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue=False}" />
-                    <TextBlock Grid.Column="1" Classes="body" Text="{Binding Details.NoVersionReason, FallbackValue={x:Null}}" VerticalAlignment="Center"
-                               IsVisible="{Binding Details.NoVersionReason, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue=False}" />
-                    <TextBlock Grid.Row="1" Classes="meta" Text="{x:Static loc:Strings.Library_AvailableVersion}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
-                    <TextBlock Grid.Row="1" Grid.Column="1" Classes="body" Text="{x:Static loc:Strings.Library_NotChecked}" VerticalAlignment="Center" />
-                    <TextBlock Grid.Row="2" Classes="meta" Text="{x:Static loc:Strings.Common_Size}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
-                    <TextBlock Grid.Row="2" Grid.Column="1" Classes="mono" Text="{Binding Details.Size, FallbackValue={x:Null}}" VerticalAlignment="Center" />
-                    <TextBlock Grid.Row="3" Classes="meta" Text="{x:Static loc:Strings.Library_InTheLibrarySince}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
-                    <TextBlock Grid.Row="3" Grid.Column="1" Classes="body" Text="{Binding Details.Imported, FallbackValue={x:Null}}" VerticalAlignment="Center" />
-                  </Grid>
-                  <StackPanel Spacing="{DynamicResource Space1}">
-                    <TextBlock Classes="meta" Text="{x:Static loc:Strings.Library_ProfilesThatUseIt}" Foreground="{DynamicResource TextSecondaryBrush}" />
-                    <TextBlock Classes="body" Text="{Binding Details.UsedBy, FallbackValue={x:Null}}" />
-                  </StackPanel>
-                </StackPanel>
 
-                <StackPanel Spacing="{DynamicResource Space3}" IsVisible="{Binding IsFilesTab}">
-                  <controls:CapabilityNotice Reason="{Binding Details.SetsNotice, FallbackValue={x:Null}}" IsVisible="{Binding Details.HasSetsNotice, FallbackValue=False}" />
-                  <Button Content="{x:Static loc:Strings.Library_ManageFiles}" Command="{Binding ManageFilesCommand}" HorizontalAlignment="Left" />
-                  <StackPanel Spacing="{DynamicResource Space2}" DataContext="{Binding EntryFiles}" x:DataType="picker:EntryFilesViewModel">
-                    <TextBlock Classes="body" Text="{Binding UpdateText}" TextWrapping="Wrap" IsVisible="{Binding UpdateText, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                    <WrapPanel Orientation="Horizontal" ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
-                      <Button Content="{x:Static loc:Strings.Library_CheckForUpdates}" Command="{Binding CheckUpdatesCommand}" IsVisible="{Binding IsProvided}" />
-                      <Button Content="{x:Static loc:Strings.Library_ReviewUpdate}" Command="{Binding ReviewUpdateCommand}" IsVisible="{Binding CanReview}" />
-                      <Button Content="{x:Static loc:Strings.Library_Reinstall}" Command="{Binding ReinstallCommand}" />
+                  <StackPanel Spacing="{DynamicResource Space2}">
+                    <TextBlock Classes="label" Text="{x:Static loc:Strings.Library_Inspection}" />
+                    <controls:StatusPill Classes="wrap"
+                                         Kind="{Binding Details.OutcomeKind, FallbackValue=Unchecked}"
+                                         Text="{Binding Details.OutcomeText, FallbackValue={x:Null}}" />
+                    <StackPanel Spacing="{DynamicResource Space1}" IsVisible="{Binding Details.HasFindings, FallbackValue=False}">
+                      <TextBlock Classes="label" Text="{x:Static loc:Strings.Library_Findings}" />
+                      <ItemsControl ItemsSource="{Binding Details.Findings, FallbackValue={x:Null}}">
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="library:FindingRow">
+                            <StackPanel>
+                              <TextBlock Classes="mono" Text="{Binding Path}" TextWrapping="Wrap" />
+                              <TextBlock Classes="meta" Text="{Binding Kind}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </StackPanel>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </StackPanel>
+                    <StackPanel Spacing="{DynamicResource Space1}" IsVisible="{Binding Details.HasNotAnalyzed, FallbackValue=False}">
+                      <TextBlock Classes="label" Text="{x:Static loc:Strings.Library_NotAnalyzed}" />
+                      <ItemsControl ItemsSource="{Binding Details.NotAnalyzed, FallbackValue={x:Null}}">
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="x:String">
+                            <TextBlock Classes="body" Text="{Binding}" TextWrapping="Wrap" />
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </StackPanel>
+                    <TextBlock Classes="body" Text="{Binding Details.DecisionText, FallbackValue={x:Null}}" TextWrapping="Wrap" />
+                    <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}" IsVisible="{Binding !SelectedRow.ShowsReview, FallbackValue=True}">
+                      <Button Content="{x:Static loc:Strings.Library_KeepBlocked}" Command="{Binding KeepBlockedCommand}" />
+                      <Button Content="{x:Static loc:Strings.Common_ApproveTheseFiles}" Command="{Binding ApproveCommand}" />
                     </WrapPanel>
-                    <TextBlock Classes="body" Text="{Binding Outcome}" TextWrapping="Wrap" IsVisible="{Binding Outcome, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    <StackPanel Spacing="{DynamicResource Space1}">
+                      <TextBlock Classes="meta" Text="{x:Static loc:Strings.Library_PackageHash}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                      <controls:HashText Value="{Binding Details.Package, FallbackValue={x:Null}}" />
+                    </StackPanel>
                   </StackPanel>
-                  <ItemsControl ItemsSource="{Binding Details.Sets, FallbackValue={x:Null}}">
-                    <ItemsControl.ItemTemplate>
-                      <DataTemplate x:DataType="library:SetDetails">
-                        <StackPanel Spacing="{DynamicResource Space1}" Margin="{DynamicResource GroupGap}">
-                          <TextBlock Classes="label" Text="{Binding Title}" />
-                          <ItemsControl ItemsSource="{Binding Members}">
-                            <ItemsControl.ItemTemplate>
-                              <DataTemplate x:DataType="library:MemberRow">
-                                <StackPanel>
-                                  <TextBlock Classes="mono" Text="{Binding Path}" TextWrapping="Wrap" />
-                                  <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
-                                    <TextBlock Classes="mono" Text="{Binding Part}" VerticalAlignment="Center" />
-                                    <TextBlock Classes="mono" Text="{Binding Size}" VerticalAlignment="Center" />
-                                    <controls:HashText Value="{Binding Sha256}" />
-                                  </StackPanel>
-                                </StackPanel>
-                              </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                          </ItemsControl>
-                        </StackPanel>
-                      </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                  </ItemsControl>
-                </StackPanel>
 
-                <StackPanel Spacing="{DynamicResource Space3}" IsVisible="{Binding IsInspectionTab}">
-                  <controls:StatusPill Classes="wrap"
-                                       Kind="{Binding Details.OutcomeKind, FallbackValue=Unchecked}"
-                                       Text="{Binding Details.OutcomeText, FallbackValue='Leyendo el informe…'}" />
-                  <StackPanel Spacing="{DynamicResource Space1}" IsVisible="{Binding Details.HasFindings, FallbackValue=False}">
-                    <TextBlock Classes="label" Text="{x:Static loc:Strings.Library_Findings}" />
-                    <ItemsControl ItemsSource="{Binding Details.Findings, FallbackValue={x:Null}}">
+                  <StackPanel Spacing="{DynamicResource Space2}">
+                    <TextBlock Classes="label" Text="{x:Static loc:Strings.Common_Files3}" />
+                    <controls:CapabilityNotice Reason="{Binding Details.SetsNotice, FallbackValue={x:Null}}" IsVisible="{Binding Details.HasSetsNotice, FallbackValue=False}" />
+                    <StackPanel Spacing="{DynamicResource Space2}" DataContext="{Binding EntryFiles}" x:DataType="picker:EntryFilesViewModel">
+                      <TextBlock Classes="body" Text="{Binding UpdateText}" TextWrapping="Wrap" IsVisible="{Binding UpdateText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                      <WrapPanel Orientation="Horizontal" ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+                        <Button Content="{x:Static loc:Strings.Library_CheckForUpdates}" Command="{Binding CheckUpdatesCommand}" IsVisible="{Binding IsProvided}" />
+                        <Button Content="{x:Static loc:Strings.Library_Reinstall}" Command="{Binding ReinstallCommand}" />
+                      </WrapPanel>
+                      <TextBlock Classes="body" Text="{Binding Outcome}" TextWrapping="Wrap" IsVisible="{Binding Outcome, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    </StackPanel>
+                    <ItemsControl ItemsSource="{Binding Details.Sets, FallbackValue={x:Null}}">
                       <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="library:FindingRow">
-                          <StackPanel>
-                            <TextBlock Classes="mono" Text="{Binding Path}" TextWrapping="Wrap" />
-                            <TextBlock Classes="meta" Text="{Binding Kind}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <DataTemplate x:DataType="library:SetDetails">
+                          <StackPanel Spacing="{DynamicResource Space1}" Margin="{DynamicResource GroupGap}">
+                            <TextBlock Classes="label" Text="{Binding Title}" />
+                            <ItemsControl ItemsSource="{Binding Members}">
+                              <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="library:MemberRow">
+                                  <StackPanel>
+                                    <TextBlock Classes="mono" Text="{Binding Path}" TextWrapping="Wrap" />
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                                      <TextBlock Classes="mono" Text="{Binding Part}" VerticalAlignment="Center" />
+                                      <TextBlock Classes="mono" Text="{Binding Size}" VerticalAlignment="Center" />
+                                      <controls:HashText Value="{Binding Sha256}" />
+                                    </StackPanel>
+                                  </StackPanel>
+                                </DataTemplate>
+                              </ItemsControl.ItemTemplate>
+                            </ItemsControl>
                           </StackPanel>
                         </DataTemplate>
                       </ItemsControl.ItemTemplate>
                     </ItemsControl>
                   </StackPanel>
-                  <StackPanel Spacing="{DynamicResource Space1}" IsVisible="{Binding Details.HasNotAnalyzed, FallbackValue=False}">
-                    <TextBlock Classes="label" Text="{x:Static loc:Strings.Library_NotAnalyzed}" />
-                    <ItemsControl ItemsSource="{Binding Details.NotAnalyzed, FallbackValue={x:Null}}">
-                      <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="x:String">
-                          <TextBlock Classes="body" Text="{Binding}" />
-                        </DataTemplate>
-                      </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                  </StackPanel>
-                  <TextBlock Classes="body" Text="{Binding Details.DecisionText, FallbackValue={x:Null}}" />
-                  <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
-                    <Button Content="{x:Static loc:Strings.Library_KeepBlocked}" Command="{Binding KeepBlockedCommand}" />
-                    <Button Content="{x:Static loc:Strings.Common_ApproveTheseFiles}" Command="{Binding ApproveCommand}" />
-                  </WrapPanel>
-                  <StackPanel Spacing="{DynamicResource Space1}">
-                    <TextBlock Classes="meta" Text="{x:Static loc:Strings.Library_PackageHash}" Foreground="{DynamicResource TextSecondaryBrush}" />
-                    <controls:HashText Value="{Binding Details.Package, FallbackValue={x:Null}}" />
-                  </StackPanel>
-                </StackPanel>
 
-                <StackPanel Spacing="{DynamicResource Space3}" IsVisible="{Binding IsOverlapsTab}">
-                  <controls:StatusPill Classes="wrap"
-                                       HorizontalAlignment="Left"
-                                       Kind="{Binding Details.Overlaps.Kind, FallbackValue=Unchecked}"
-                                       Text="{Binding Details.Overlaps.Status, FallbackValue='Solapamientos: no analizados'}" />
-                  <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding Details.Overlaps.Note, FallbackValue={x:Null}}" />
-                  <StackPanel Spacing="{DynamicResource Space1}" IsVisible="{Binding Details.Overlaps.HasRows, FallbackValue=False}">
-                    <TextBlock Classes="label" Text="{x:Static loc:Strings.Library_SharesFilesWith}" />
-                    <ItemsControl ItemsSource="{Binding Details.Overlaps.Rows, FallbackValue={x:Null}}" AutomationProperties.Name="{x:Static loc:Strings.Library_ModsItSharesFilesWith}">
-                      <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                          <StackPanel Spacing="{DynamicResource Space2}" />
-                        </ItemsPanelTemplate>
-                      </ItemsControl.ItemsPanel>
-                      <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="library:OverlapRow">
-                          <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource Space2}"
-                                AutomationProperties.Name="{Binding AccessibleName}">
-                            <TextBlock Classes="body" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
-                            <TextBlock Grid.Column="1" Classes="mono" Text="{Binding Files}" VerticalAlignment="Center" />
-                            <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Classes="meta" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding Winner}" />
-                          </Grid>
-                        </DataTemplate>
-                      </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                  </StackPanel>
-                  <TextBlock Classes="body" TextWrapping="Wrap"
-                             Text="{Binding Details.Overlaps.NotAnalyzed, FallbackValue={x:Null}}"
-                             IsVisible="{Binding Details.Overlaps.HasNotAnalyzed, FallbackValue=False}" />
-                </StackPanel>
-
-                <StackPanel Spacing="{DynamicResource Space3}" IsVisible="{Binding IsHistoryTab}">
-                  <TextBlock Classes="body" Text="{Binding Details.Installed, FallbackValue={x:Null}}" />
                   <StackPanel Spacing="{DynamicResource Space1}">
+                    <TextBlock Classes="label" Text="{x:Static loc:Strings.Common_History}" />
+                    <TextBlock Classes="body" Text="{Binding Details.Installed, FallbackValue={x:Null}}" TextWrapping="Wrap" />
                     <TextBlock Classes="label" Text="{x:Static loc:Strings.Library_ProfileRevisions}" />
                     <TextBlock Classes="body" Foreground="{DynamicResource TextSecondaryBrush}" Text="{x:Static loc:Strings.Library_NotInAnySavedRevision}"
                                IsVisible="{Binding !Details.HasRevisions, FallbackValue=False}" />
                     <ItemsControl ItemsSource="{Binding Details.Revisions, FallbackValue={x:Null}}">
                       <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="x:String">
-                          <TextBlock Classes="body" Text="{Binding}" />
+                          <TextBlock Classes="body" Text="{Binding}" TextWrapping="Wrap" />
                         </DataTemplate>
                       </ItemsControl.ItemTemplate>
                     </ItemsControl>
                   </StackPanel>
                 </StackPanel>
-              </Panel>
-            </ScrollViewer>
+              </StackPanel>
+            </StackPanel>
           </Grid>
-        </Panel>
-        </ScrollViewer>
-      </Border>
+        </StackPanel>
+      </ScrollViewer>
     </Grid>
+
+    <StackPanel Grid.Row="2" Spacing="{DynamicResource Space2}">
+      <Border Name="ConfirmationPanel"
+              Classes="foot"
+              IsVisible="{Binding Confirmation, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <StackPanel Spacing="{DynamicResource Space2}">
+          <TextBlock Classes="panel-title" Text="{Binding Confirmation.Title, FallbackValue={x:Null}}" TextWrapping="Wrap" />
+          <ContentControl Name="ConfirmationBody" Theme="{DynamicResource FocusableText}">
+            <TextBlock Classes="body" Text="{Binding Confirmation.Body, FallbackValue={x:Null}}" TextWrapping="Wrap" />
+          </ContentControl>
+          <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+            <Button Content="{x:Static loc:Strings.Common_Cancel}" Command="{Binding CancelConfirmationCommand}" />
+            <Button Name="ConfirmButton"
+                    Content="{Binding Confirmation.ConfirmText, FallbackValue={x:Null}}"
+                    Command="{Binding ConfirmCommand}"
+                    Classes.danger="{Binding Confirmation.IsRemove, FallbackValue=False}" />
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <Border Name="OutcomePanel"
+              Classes="foot"
+              IsVisible="{Binding Outcome, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <StackPanel Spacing="{DynamicResource Space2}">
+          <controls:StatusPill Classes="wrap"
+                               Kind="{Binding Outcome.Kind, FallbackValue=Applied}"
+                               Text="{Binding Outcome.Summary, FallbackValue={x:Null}}"
+                               AutomationProperties.LiveSetting="Polite" />
+          <TextBlock Classes="body" Text="{Binding Outcome.Detail, FallbackValue={x:Null}}" TextWrapping="Wrap" />
+          <ScrollViewer MaxHeight="{DynamicResource ResultListMaxHeight}"
+                        HorizontalScrollBarVisibility="Disabled"
+                        IsVisible="{Binding Outcome.HasFailures, FallbackValue=False}">
+            <ItemsControl ItemsSource="{Binding Outcome.Failed, FallbackValue={x:Null}}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="library:BulkItemResult">
+                  <TextBlock Classes="body" Text="{Binding Text}" TextWrapping="Wrap" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+          <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+            <Button Content="{x:Static loc:Strings.Library_RetryFailed}" Command="{Binding RetryFailedCommand}" IsVisible="{Binding Outcome.HasFailures, FallbackValue=False}" />
+            <Button Content="{x:Static loc:Strings.Common_CloseTheResult}" Command="{Binding DismissOutcomeCommand}" />
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <Border Name="BulkBar"
+              Classes="foot"
+              IsVisible="{Binding ShowsBulkBar}">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Left" Classes="label" VerticalAlignment="Center" Margin="{DynamicResource IconGap}"
+                     Text="{Binding SelectionScope}"
+                     AutomationProperties.LiveSetting="Polite" />
+          <WrapPanel HorizontalAlignment="Right" ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+            <Button Content="{x:Static loc:Strings.Library_Enable}" Command="{Binding ActivateSelectionCommand}" AutomationProperties.Name="{x:Static loc:Strings.Library_EnableTheSelectedModsIn}" />
+            <Button Content="{x:Static loc:Strings.Library_Disable}" Command="{Binding DeactivateSelectionCommand}" AutomationProperties.Name="{x:Static loc:Strings.Library_DisableTheSelectedModsIn}" />
+            <Button Classes="destructive" Content="{x:Static loc:Strings.Library_RemoveFromLibrary}" Command="{Binding RemoveSelectionCommand}" />
+            <Button Theme="{DynamicResource FlatButton}" Content="{x:Static loc:Strings.Common_Cancel}" Command="{Binding ToggleSelectingCommand}"
+                    AutomationProperties.Name="{x:Static loc:Strings.Library_StopSelecting}" />
+          </WrapPanel>
+        </DockPanel>
+      </Border>
+    </StackPanel>
   </Grid>
   </ScrollViewer>
 </UserControl>

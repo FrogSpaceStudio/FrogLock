@@ -49,7 +49,8 @@ public sealed partial class SettingsViewModel : ScreenViewModel
     private CancellationToken _loads;
 
     public SettingsViewModel(InstallationState installations, IsolationState? isolation, CurrentSettings settings, UpdateSetting update,
-        RecordConsent consent, CatalogAccess access, StorageReadings storage, Overlays overlays, ApplyWaiting applyWaiting)
+        RecordConsent consent, CatalogAccess access, StorageReadings storage, Overlays overlays, ApplyWaiting applyWaiting,
+        AppUpdateState? appUpdate = null, ILoginStartup? loginStartup = null)
     {
         _installations = installations;
         _applyWaiting = applyWaiting;
@@ -62,6 +63,8 @@ public sealed partial class SettingsViewModel : ScreenViewModel
         [
             SettingItems.AdultContent(settings, update), SettingItems.Theme(settings, update), SettingItems.TextSize(settings, update),
             SettingItems.Language(settings, update), SettingItems.Contrast(settings, update), SettingItems.Motion(settings, update),
+            SettingItems.KeepInBackground(settings, update),
+            .. loginStartup is null ? Array.Empty<ChoiceSettingItem>() : [SettingItems.OpenWithWindows(loginStartup)],
         ];
         _consents = [.. DataFlowDisclosure.All.Select(disclosure => new ConsentSettingItem(disclosure, settings, consent))];
         _caches =
@@ -93,11 +96,14 @@ public sealed partial class SettingsViewModel : ScreenViewModel
             _installation, _writes, _setup,
             _gameBanana, _choices[0],
             .. _caches.Select(cache => cache.Item), _store,
+            .. _choices[6..],
             _choices[1], _choices[2],
             _choices[3],
             _choices[4], _choices[5],
-            .. _consents, _telemetry,
+            .. _consents.Where(item => item.Section == SettingsSection.Privacy), _telemetry,
             _isolationItem,
+            .. appUpdate is null ? Array.Empty<SettingItem>() : [new AppUpdateSettingItem(appUpdate)],
+            .. _consents.Where(item => item.Section == SettingsSection.Updates),
             _version, _dataFolder,
             new TextSettingItem(SettingsSection.About, Strings.Settings_FrogLockLicense, Strings.Settings_GNUGeneralPublicLicenseVersion,
                 Strings.Settings_LicenseGplCopyleftFreeSoftware, () => Licenses.Read(Licenses.License)),
@@ -117,12 +123,14 @@ public sealed partial class SettingsViewModel : ScreenViewModel
         new(SettingsSection.Providers, Strings.Settings_Providers),
         new(SettingsSection.Downloads, Strings.Settings_Downloads,
             Strings.Settings_WhatFrogLockKeepsOnYour),
+        new(SettingsSection.Startup, Strings.Settings_StartupAndClosing),
         new(SettingsSection.Appearance, Strings.Settings_Appearance),
         new(SettingsSection.Language, Strings.Settings_Language),
         new(SettingsSection.Accessibility, Strings.Settings_Accessibility),
         new(SettingsSection.Privacy, Strings.Settings_Privacy,
             Strings.Settings_WhatLeavesYourComputerToday),
         new(SettingsSection.Security, Strings.Settings_Security),
+        new(SettingsSection.Updates, Strings.Settings_Updates),
         new(SettingsSection.About, Strings.Settings_About),
     ];
 
@@ -175,6 +183,12 @@ public sealed partial class SettingsViewModel : ScreenViewModel
         {
             _isolation.PropertyChanged -= OnIsolationChanged;
         }
+    }
+
+    public void ShowSection(SettingsSection section)
+    {
+        Search = "";
+        SelectedSection = Sections.First(entry => entry.Section == section);
     }
 
     [RelayCommand]

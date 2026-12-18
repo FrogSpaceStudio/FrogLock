@@ -67,7 +67,22 @@ internal static class Program
         using var package = PackageSource.Of(self, folder);
         if (options.Quiet)
         {
-            return options.Uninstall ? QuietUninstall(installation, language) : QuietInstall(package?.Prepare() ?? folder, installation, language);
+            if (options.Uninstall)
+            {
+                return QuietUninstall(installation, language);
+            }
+
+            try
+            {
+                return QuietInstall(package?.Prepare() ?? folder, installation, language);
+            }
+            finally
+            {
+                if (options.Launch && File.Exists(installation.Executable))
+                {
+                    Launch(installation.Executable);
+                }
+            }
         }
 
         return ShowWindow(new SetupContext(installation, package, Version(), Installation.DataRoot, options.Uninstall, copy), language);
@@ -183,11 +198,11 @@ internal static class Program
     }
 }
 
-internal sealed record SetupOptions(bool Quiet, bool Uninstall, string? Target, int? After)
+internal sealed record SetupOptions(bool Quiet, bool Uninstall, string? Target, int? After, bool Launch = false)
 {
     public static SetupOptions Parse(string[] args)
     {
-        bool quiet = false, uninstall = false;
+        bool quiet = false, uninstall = false, launch = false;
         string? target = null;
         int? after = null;
         for (var i = 0; i < args.Length; i++)
@@ -199,6 +214,9 @@ internal sealed record SetupOptions(bool Quiet, bool Uninstall, string? Target, 
                     break;
                 case "--uninstall":
                     uninstall = true;
+                    break;
+                case "--launch":
+                    launch = true;
                     break;
                 case "--target" when i + 1 < args.Length && Path.IsPathFullyQualified(args[i + 1]):
                     target = args[++i];
@@ -212,7 +230,7 @@ internal sealed record SetupOptions(bool Quiet, bool Uninstall, string? Target, 
             }
         }
 
-        return new(quiet, uninstall, target, after);
+        return new(quiet, uninstall, target, after, launch);
     }
 
     public IEnumerable<string> WithParent(int parent)
@@ -225,6 +243,11 @@ internal sealed record SetupOptions(bool Quiet, bool Uninstall, string? Target, 
         if (Uninstall)
         {
             yield return "--uninstall";
+        }
+
+        if (Launch)
+        {
+            yield return "--launch";
         }
 
         if (Target is not null)

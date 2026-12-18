@@ -591,4 +591,65 @@
       <Setter Property="IsVisible" Value="True" />
     </Style>
   </ControlTheme>
+
+  <ControlTheme x:Key="RadioItem" TargetType="ListBoxItem">
+    <Setter Property="MinHeight" Value="{DynamicResource RowHeight}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeLabel}" />
+    <Setter Property="Padding" Value="{DynamicResource CellPadding}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Border Background="{TemplateBinding Background}" CornerRadius="{DynamicResource RadiusControl}" Padding="{TemplateBinding Padding}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
+              <Border Name="PART_Radio"
+                      Width="{DynamicResource IconRow}" Height="{DynamicResource IconRow}"
+                      CornerRadius="{DynamicResource RadiusRadio}"
+                      BorderThickness="1"
+                      BorderBrush="{DynamicResource BorderStrongBrush}"
+                      VerticalAlignment="Center" />
+              <ContentPresenter Name="PART_ContentPresenter" Grid.Column="1"
+                                Foreground="{TemplateBinding Foreground}"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                VerticalAlignment="Center" />
+            </Grid>
+          </Border>
+          <Border Name="PART_FocusRing"
+                  BorderThickness="{DynamicResource FocusRingThickness}"
+                  BorderBrush="{DynamicResource FocusBrush}"
+                  CornerRadius="{DynamicResource RadiusControl}"
+                  IsVisible="False" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="^:selected /template/ Border#PART_Radio">
+      <Setter Property="BorderThickness" Value="{DynamicResource RadioChosenThickness}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="RadioList" TargetType="ListBox">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="ItemContainerTheme" Value="{StaticResource RadioItem}" />
+    <Setter Property="SelectionMode" Value="Single,AlwaysSelected" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
 </ResourceDictionary>

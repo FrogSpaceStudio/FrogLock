@@ -188,7 +188,7 @@
     <value>FrogLock needs 64-bit Windows 11. Nothing has changed.</value>
   </data>
   <data name="Refusal_Usage" xml:space="preserve">
-    <value>Usage: FrogLock.Setup.exe [--target &lt;folder&gt;] [--quiet] | --uninstall [--quiet]</value>
+    <value>Usage: FrogLock.Setup.exe [--target &lt;folder&gt;] [--quiet] [--launch] | --uninstall [--quiet]</value>
   </data>
   <data name="Refusal_AlreadyInTarget" xml:space="preserve">
     <value>This installer is already in {0}. To install another version, run the FrogLock.Setup.exe from the folder extracted from the .zip. Nothing has changed.</value>
@@ -203,7 +203,7 @@
     <value>{0} has {1} files that FrogLock did not install, for example {2}. Move them to another folder or install in another one with --target. Nothing has changed.</value>
   </data>
   <data name="Refusal_AppOpen" xml:space="preserve">
-    <value>FrogLock is open or something is using a file in {0}. Close FrogLock and try again. Nothing has changed.</value>
+    <value>FrogLock is open or something is using a file in {0}. Close FrogLock (if there is no window, choose Quit on its icon next to the clock) and try again. Nothing has changed.</value>
   </data>
   <data name="Refusal_MissingFile" xml:space="preserve">
     <value>{0} is missing in {1}: the package is incomplete. Extract the whole .zip again. Nothing has changed.</value>
@@ -218,7 +218,7 @@
     <value>{0} has no {1}: it is not a FrogLock installation and nothing in it is deleted. Nothing has changed.</value>
   </data>
   <data name="Refusal_AppOpenUninstall" xml:space="preserve">
-    <value>FrogLock is open: {0} is in use. Close it and uninstall again. Nothing has changed.</value>
+    <value>FrogLock is open: {0} is in use. Close it (if there is no window, choose Quit on its icon next to the clock) and uninstall again. Nothing has changed.</value>
   </data>
   <data name="Refusal_FilesNotDeleted" xml:space="preserve">
     <value>{0} files in {1} could not be deleted, for example {2}: they may be in use. FrogLock is still in Apps; close whatever uses them and uninstall again.</value>

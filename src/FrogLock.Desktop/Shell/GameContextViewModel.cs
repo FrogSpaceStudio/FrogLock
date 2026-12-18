@@ -100,6 +100,8 @@ public sealed partial class GameContextViewModel : ObservableObject
 
     private GameRunState? Game => Selected is null ? null : Installations!.Capabilities.Game;
 
+    public Core.AppUpdate.AppUpdateGate UpdateGate => new(Game, IsApplying || Recovery?.IsPending == true);
+
     private AppSnapshot? Snapshot => State?.Snapshot;
 
     public string ProfileText => Snapshot?.Chosen?.Name

@@ -188,7 +188,7 @@
     <value>FrogLock nécessite Windows 11 64 bits. Rien n’a changé.</value>
   </data>
   <data name="Refusal_Usage" xml:space="preserve">
-    <value>Utilisation : FrogLock.Setup.exe [--target &lt;dossier&gt;] [--quiet] | --uninstall [--quiet]</value>
+    <value>Utilisation : FrogLock.Setup.exe [--target &lt;dossier&gt;] [--quiet] [--launch] | --uninstall [--quiet]</value>
   </data>
   <data name="Refusal_AlreadyInTarget" xml:space="preserve">
     <value>Ce programme d’installation est déjà dans {0}. Pour installer une autre version, exécutez le FrogLock.Setup.exe du dossier extrait du .zip. Rien n’a changé.</value>
@@ -203,7 +203,7 @@
     <value>{0} contient {1} fichiers que FrogLock n’a pas installés, par exemple {2}. Déplacez-les vers un autre dossier ou installez dans un autre avec --target. Rien n’a changé.</value>
   </data>
   <data name="Refusal_AppOpen" xml:space="preserve">
-    <value>FrogLock est ouvert ou quelque chose utilise un fichier dans {0}. Fermez FrogLock et réessayez. Rien n’a changé.</value>
+    <value>FrogLock est ouvert ou quelque chose utilise un fichier dans {0}. Fermez FrogLock (sans fenêtre, choisissez Quitter sur son icône à côté de l’horloge) et réessayez. Rien n’a changé.</value>
   </data>
   <data name="Refusal_MissingFile" xml:space="preserve">
     <value>{0} manque dans {1} : le paquet est incomplet. Extrayez à nouveau tout le .zip. Rien n’a changé.</value>
@@ -218,7 +218,7 @@
     <value>{0} ne contient pas {1} : ce n’est pas une installation de FrogLock et rien n’y est supprimé. Rien n’a changé.</value>
   </data>
   <data name="Refusal_AppOpenUninstall" xml:space="preserve">
-    <value>FrogLock est ouvert : {0} est en cours d’utilisation. Fermez-le et désinstallez à nouveau. Rien n’a changé.</value>
+    <value>FrogLock est ouvert : {0} est en cours d’utilisation. Fermez-le (sans fenêtre, choisissez Quitter sur son icône à côté de l’horloge) et désinstallez à nouveau. Rien n’a changé.</value>
   </data>
   <data name="Refusal_FilesNotDeleted" xml:space="preserve">
     <value>{0} fichiers de {1} n’ont pas pu être supprimés, par exemple {2} : ils sont peut-être en cours d’utilisation. FrogLock figure toujours dans Applications ; fermez ce qui les utilise et désinstallez à nouveau.</value>

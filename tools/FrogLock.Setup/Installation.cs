@@ -2,9 +2,13 @@ using Microsoft.Win32;
 
 namespace FrogLock.Setup;
 
-internal sealed record Installation(string Root, string Shortcut, string UninstallKey)
+internal sealed record Installation(string Root, string Shortcut, string UninstallKey, string RunKey)
 {
     public const string ProductUninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\FrogLock";
+
+    public const string WindowsRunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
+
+    public const string RunValue = "FrogLock";
 
     public const string AppExecutable = "FrogLock.Desktop.exe";
 
@@ -24,7 +28,7 @@ internal sealed record Installation(string Root, string Shortcut, string Uninsta
     public static Installation ForCurrentUser(string root) => new(
         Path.TrimEndingDirectorySeparator(Path.GetFullPath(root)),
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "FrogLock.lnk"),
-        ProductUninstallKey);
+        ProductUninstallKey, WindowsRunKey);
 
     public static string RecordedRoot()
     {

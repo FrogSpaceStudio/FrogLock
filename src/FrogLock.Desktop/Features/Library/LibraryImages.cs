@@ -5,10 +5,8 @@ using FrogLock.Desktop.Controls;
 
 namespace FrogLock.Desktop.Features.Library;
 
-public sealed class LibraryImages(ILocalCatalog catalog, RequestThumbnail? thumbnails = null)
+public sealed class LibraryImages(ILocalCatalog catalog, RequestThumbnail? thumbnails = null, GetCardFacts? facts = null)
 {
-    private const double CardPixels = 220;
-
     private readonly Dictionary<CatalogSection, Task<SavedSection>> _sections = [];
 
     public async Task<ThumbnailSource?> ForAsync(InstalledRelease? release, CancellationToken cancellationToken)
@@ -19,12 +17,12 @@ public sealed class LibraryImages(ILocalCatalog catalog, RequestThumbnail? thumb
         }
 
         var (shown, _) = await PublicationAsync(release.Item, cancellationToken);
-        return shown?.ImageFor(CardPixels) is { } image
+        return shown?.QuickImage is { } image
             ? new ThumbnailSource(thumbnails, image, ThumbnailSpec.Card)
             : null;
     }
 
-    public async Task<string?> HeroAsync(InstalledRelease? release, CancellationToken cancellationToken)
+    public async Task<LibraryPublication?> PublicationAsync(InstalledRelease? release, CancellationToken cancellationToken)
     {
         if (release is null)
         {
@@ -32,7 +30,42 @@ public sealed class LibraryImages(ILocalCatalog catalog, RequestThumbnail? thumb
         }
 
         var (shown, categories) = await PublicationAsync(release.Item, cancellationToken);
-        return shown is null ? null : CatalogTag.Of(shown, categories).Hero;
+        if (shown is null)
+        {
+            return null;
+        }
+
+        var tag = CatalogTag.Of(shown, categories);
+        var icon = tag.Hero is { } hero ? categories.FirstOrDefault(category => category.Icon is not null && category.Name == hero)?.Icon : null;
+        return new LibraryPublication(tag.Hero, tag.Kind, shown, icon);
+    }
+
+    public async Task<IReadOnlyDictionary<ProviderItemId, long>> DownloadsAsync(IReadOnlyCollection<ProviderItemId> items, CancellationToken cancellationToken)
+    {
+        var found = new Dictionary<ProviderItemId, long>();
+        if (facts is null)
+        {
+            return found;
+        }
+
+        foreach (var section in items.GroupBy(item => item.Section))
+        {
+            try
+            {
+                foreach (var (id, known) in await facts.ExecuteAsync(section.Key, [.. section.Select(item => item.Id)], cancellationToken))
+                {
+                    if (known.Metrics.Downloads is { } downloads)
+                    {
+                        found[new ProviderItemId(CatalogProvider.GameBanana, section.Key, id)] = downloads;
+                    }
+                }
+            }
+            catch (CatalogUnavailableException)
+            {
+            }
+        }
+
+        return found;
     }
 
     private async Task<(CatalogItem? Item, IReadOnlyList<CatalogCategory> Categories)> PublicationAsync(ProviderItemId item, CancellationToken cancellationToken)
@@ -66,3 +99,5 @@ public sealed class LibraryImages(ILocalCatalog catalog, RequestThumbnail? thumb
 
     private sealed record SavedSection(Dictionary<long, CatalogItem> Items, IReadOnlyList<CatalogCategory> Categories);
 }
+
+public sealed record LibraryPublication(string? Hero, CatalogKind Kind, CatalogItem Item, Uri? HeroIcon = null);

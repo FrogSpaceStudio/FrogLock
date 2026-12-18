@@ -1,14 +1,23 @@
 using FrogLock.Core.Inspection;
+using FrogLock.Core.Library;
 using FrogLock.Core.Profiles;
+using FrogLock.Desktop.Features.Explore;
 using FrogLock.Desktop.Features.PlanReview;
 
 namespace FrogLock.Desktop.Features.Library;
 
-public sealed class ActivateDownloaded(IProfileStore profiles, LibraryDetails details, EditDraft edit, ApplyChosen apply)
+public sealed class ActivateDownloaded(IProfileStore profiles, ILibraryStore library, LibraryDetails details, EditDraft edit, ApplyChosen apply, CollectionInstalls collections)
 {
     public async Task ExecuteAsync(Guid entryId, CancellationToken cancellationToken)
     {
-        if (profiles.Current() is null || details.Read(entryId) is not { Trust: TrustState.Approved })
+        var approved = details.Read(entryId) is { Trust: TrustState.Approved };
+
+        if (library.Find(entryId) is { } entry && await collections.ArrivedAsync(entry, approved, cancellationToken).ConfigureAwait(false))
+        {
+            return;
+        }
+
+        if (profiles.Current() is null || !approved)
         {
             return;
         }

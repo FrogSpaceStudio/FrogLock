@@ -24,6 +24,8 @@ internal sealed record MediaWorkerOptions
 
     public int RecycleAfter { get; init; } = 200;
 
+    public TimeSpan IdleAfter { get; init; } = TimeSpan.FromMinutes(1);
+
     public MediaLimits Limits { get; init; } = MediaLimits.Default;
 }
 
@@ -34,6 +36,7 @@ internal sealed partial class MediaWorkerClient(MediaWorkerOptions options, Time
 
     private readonly SemaphoreSlim _one = new(1, 1);
     private ContainedWorker? _worker;
+    private ITimer? _idle;
     private int _served;
     private int _nextId;
 
@@ -42,6 +45,8 @@ internal sealed partial class MediaWorkerClient(MediaWorkerOptions options, Time
     private string Mechanism => options.LessPrivileged ? "Windows AppContainer + Job Object (LPAC, token restringido)" : "Windows AppContainer + Job Object (token restringido)";
 
     internal int Launches { get; private set; }
+
+    internal bool IsRunning => _worker is not null;
 
     public async Task<Thumbnail> DecodeAsync(ReadOnlyMemory<byte> encoded, ThumbnailSpec spec, CancellationToken cancellationToken)
     {
@@ -102,12 +107,15 @@ internal sealed partial class MediaWorkerClient(MediaWorkerOptions options, Time
         }
         finally
         {
+            _idle ??= time.CreateTimer(_ => StopIfIdle(), null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
+            _idle.Change(options.IdleAfter, Timeout.InfiniteTimeSpan);
             _one.Release();
         }
     }
 
     public void Dispose()
     {
+        _idle?.Dispose();
         Recycle();
         _one.Dispose();
     }
@@ -139,6 +147,23 @@ internal sealed partial class MediaWorkerClient(MediaWorkerOptions options, Time
         _served = 0;
         _worker = worker;
         return worker;
+    }
+
+    private void StopIfIdle()
+    {
+        try
+        {
+            if (!_one.Wait(0))
+            {
+                return;
+            }
+
+            Recycle();
+            _one.Release();
+        }
+        catch (ObjectDisposedException)
+        {
+        }
     }
 
     private void Recycle()

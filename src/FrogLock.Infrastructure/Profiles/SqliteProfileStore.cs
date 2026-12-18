@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Runtime.Versioning;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using FrogLock.Core.Catalog;
 using FrogLock.Core.Common;
 using FrogLock.Core.Library;
 using FrogLock.Core.Profiles;
@@ -97,6 +98,103 @@ internal sealed class SqliteProfileStore(SqliteConnectionFactory database) : IPr
             command.Parameters.AddWithValue("$profile", profileId.ToString());
             command.ExecuteNonQuery();
         }
+    }
+
+    public Profile? OfCollection(ProviderItemId collection)
+    {
+        using var connection = database.OpenRead();
+        using var command = connection.CreateCommand();
+        return OfCollection(command, collection);
+    }
+
+    public Profile? OfCollection(WriteTransaction batch, ProviderItemId collection)
+    {
+        using var command = SqliteWriteQueue.Command(batch, "");
+        return OfCollection(command, collection);
+    }
+
+    public void LinkCollection(WriteTransaction batch, Guid profileId, ProviderItemId collection)
+    {
+        ArgumentNullException.ThrowIfNull(collection);
+        using var command = SqliteWriteQueue.Command(batch, "INSERT INTO profile_collection (profile_id, provider, collection_id) VALUES ($profile, $provider, $id);");
+        command.Parameters.AddWithValue("$profile", profileId.ToString());
+        command.Parameters.AddWithValue("$provider", collection.Provider.ToString());
+        command.Parameters.AddWithValue("$id", collection.Id);
+        command.ExecuteNonQuery();
+    }
+
+    public void Await(WriteTransaction batch, Guid profileId, IReadOnlyList<ProviderItemId> items)
+    {
+        ArgumentNullException.ThrowIfNull(items);
+        foreach (var item in items)
+        {
+            using var command = SqliteWriteQueue.Command(batch,
+                "INSERT OR IGNORE INTO profile_awaiting (profile_id, provider, section, item_id) VALUES ($profile, $provider, $section, $id);");
+            BindAwaiting(command, profileId, item);
+            command.ExecuteNonQuery();
+        }
+    }
+
+    public IReadOnlyList<Guid> Awaiting(ProviderItemId item)
+    {
+        ArgumentNullException.ThrowIfNull(item);
+        using var connection = database.OpenRead();
+        using var command = connection.CreateCommand();
+        command.CommandText = "SELECT profile_id FROM profile_awaiting WHERE provider = $provider AND section = $section AND item_id = $id;";
+        command.Parameters.AddWithValue("$provider", item.Provider.ToString());
+        command.Parameters.AddWithValue("$section", item.Section.ToString());
+        command.Parameters.AddWithValue("$id", item.Id);
+        var found = new List<Guid>();
+        using var reader = command.ExecuteReader();
+        while (reader.Read())
+        {
+            found.Add(Guid.Parse(reader.GetString(0)));
+        }
+
+        return found;
+    }
+
+    public IReadOnlyList<ProviderItemId> AwaitedBy(Guid profileId)
+    {
+        using var connection = database.OpenRead();
+        using var command = connection.CreateCommand();
+        command.CommandText = "SELECT provider, section, item_id FROM profile_awaiting WHERE profile_id = $profile ORDER BY section, item_id;";
+        command.Parameters.AddWithValue("$profile", profileId.ToString());
+        var found = new List<ProviderItemId>();
+        using var reader = command.ExecuteReader();
+        while (reader.Read())
+        {
+            found.Add(new ProviderItemId(Enum.Parse<CatalogProvider>(reader.GetString(0)), Enum.Parse<CatalogSection>(reader.GetString(1)), reader.GetInt64(2)));
+        }
+
+        return found;
+    }
+
+    public void StopAwaiting(WriteTransaction batch, Guid profileId, ProviderItemId item)
+    {
+        using var command = SqliteWriteQueue.Command(batch,
+            "DELETE FROM profile_awaiting WHERE profile_id = $profile AND provider = $provider AND section = $section AND item_id = $id;");
+        BindAwaiting(command, profileId, item);
+        command.ExecuteNonQuery();
+    }
+
+    private static void BindAwaiting(SqliteCommand command, Guid profileId, ProviderItemId item)
+    {
+        command.Parameters.AddWithValue("$profile", profileId.ToString());
+        command.Parameters.AddWithValue("$provider", item.Provider.ToString());
+        command.Parameters.AddWithValue("$section", item.Section.ToString());
+        command.Parameters.AddWithValue("$id", item.Id);
+    }
+
+    private static Profile? OfCollection(SqliteCommand command, ProviderItemId collection)
+    {
+        command.CommandText = $"""
+            SELECT {ProfileColumns} FROM profile JOIN profile_collection ON profile_collection.profile_id = profile.id
+            WHERE profile_collection.provider = $provider AND profile_collection.collection_id = $id;
+            """;
+        command.Parameters.AddWithValue("$provider", collection.Provider.ToString());
+        command.Parameters.AddWithValue("$id", collection.Id);
+        return ReadProfiles(command).SingleOrDefault();
     }
 
     public ProfileDraft Draft(Guid profileId)

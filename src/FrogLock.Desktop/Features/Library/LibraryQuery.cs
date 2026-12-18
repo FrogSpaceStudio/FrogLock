@@ -1,6 +1,10 @@
 using System.Globalization;
+using CommunityToolkit.Mvvm.ComponentModel;
+using FrogLock.Core.Catalog;
 using FrogLock.Core.Profiles;
 using FrogLock.Desktop.Controls;
+using FrogLock.Desktop.Features.Explore;
+using FrogLock.Desktop.Features.Filters;
 using FrogLock.Desktop.Localization;
 
 namespace FrogLock.Desktop.Features.Library;
@@ -10,9 +14,7 @@ public enum StatusFilter
     All,
     Chosen,
     NotChosen,
-    Pending,
 
-    HasUpdate,
     NeedsAttention,
 }
 
@@ -22,172 +24,112 @@ public enum EntryOrigin
     GameBanana,
 }
 
-public enum OriginFilter
+public sealed partial class StatusTab(StatusFilter value) : ObservableObject
 {
-    All,
-    Local,
-    GameBanana,
-}
+    public StatusFilter Value => value;
 
-public enum SortColumn
-{
-    Library,
-    Chosen,
-    Name,
-    Status,
-    Size,
-}
-
-public enum ChipKind
-{
-    Search,
-    Status,
-    Origin,
-    Hero,
-}
-
-public sealed record StatusChoice(StatusFilter Value, string Text);
-
-public sealed record OriginChoice(OriginFilter Value, string Text);
-
-public sealed record HeroChoice(string? Value, string Text);
-
-public sealed record FilterChip(ChipKind Kind, string Text)
-{
-    public string AccessibleName => Localized.Format(Strings.Library_RemoveTheFilter, Text);
-}
-
-public sealed record ColumnHeader(SortColumn Column, string Text, bool IsSorted, bool Descending)
-{
-    public bool IsAscending => IsSorted && !Descending;
-
-    public bool IsDescending => IsSorted && Descending;
-
-    public string AccessibleName => !IsSorted ? Localized.Format(Strings.Library_NotSortedPressToSort, Text)
-        : Descending ? Localized.Format(Strings.Library_SortedDescendingPressToReturn, Text)
-        : Localized.Format(Strings.Library_SortedAscendingPressToSort, Text);
-}
-
-public sealed record LibraryQuery(string Search, StatusFilter Status, OriginFilter Origin, SortColumn Column, bool Descending)
-{
-    public static LibraryQuery Default { get; } = new("", StatusFilter.All, OriginFilter.All, SortColumn.Library, false);
-
-    public string? Hero { get; init; }
-
-    public static IReadOnlyList<StatusChoice> StatusOptions =>
-    [
-        new(StatusFilter.All, Strings.Common_All),
-        new(StatusFilter.Chosen, Strings.Library_Chosen2),
-        new(StatusFilter.NotChosen, Strings.Library_NotChosen),
-        new(StatusFilter.Pending, Strings.Library_WithUnappliedChanges),
-        new(StatusFilter.HasUpdate, Strings.Library_WithUpdate),
-        new(StatusFilter.NeedsAttention, Strings.Library_NeedAttention),
-    ];
-
-    public static IReadOnlyList<OriginChoice> OriginOptions =>
-    [
-        new(OriginFilter.All, Strings.Common_All),
-        new(OriginFilter.Local, Strings.Library_Local),
-        new(OriginFilter.GameBanana, "GameBanana"),
-    ];
-
-    public bool IsFiltered => Search.Trim().Length > 0 || Status != StatusFilter.All || Hero is not null || Origin != OriginFilter.All;
-
-    public IReadOnlyList<FilterChip> Chips
+    public string Text => Value switch
     {
-        get
-        {
-            var chips = new List<FilterChip>();
-            if (Search.Trim() is { Length: > 0 } term)
-            {
-                chips.Add(new FilterChip(ChipKind.Search, Localized.Format(Strings.Library_Search, term)));
-            }
-
-            if (Status != StatusFilter.All)
-            {
-                chips.Add(new FilterChip(ChipKind.Status, Localized.Format(Strings.Library_Status, StatusOptions.Single(option => option.Value == Status).Text)));
-            }
-
-            if (Hero is { } hero)
-            {
-                chips.Add(new FilterChip(ChipKind.Hero, Localized.Format(Strings.Library_HeroChip, hero)));
-            }
-
-            if (Origin != OriginFilter.All)
-            {
-                chips.Add(new FilterChip(ChipKind.Origin, Localized.Format(Strings.Library_Origin, OriginOptions.Single(option => option.Value == Origin).Text)));
-            }
-
-            return chips;
-        }
-    }
-
-    public LibraryQuery Without(ChipKind kind) => kind switch
-    {
-        ChipKind.Search => this with { Search = "" },
-        ChipKind.Status => this with { Status = StatusFilter.All },
-        ChipKind.Hero => this with { Hero = null },
-        _ => this with { Origin = OriginFilter.All },
+        StatusFilter.Chosen => Strings.Library_Chosen2,
+        StatusFilter.NotChosen => Strings.Library_NotChosen,
+        StatusFilter.NeedsAttention => Strings.Library_WithNotices,
+        _ => Strings.Common_All,
     };
 
-    public LibraryQuery WithoutFilters() => this with { Search = "", Status = StatusFilter.All, Hero = null, Origin = OriginFilter.All };
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CountText))]
+    public partial int Count { get; set; }
 
-    public LibraryQuery SortedBy(SortColumn column) =>
-        Column != column ? this with { Column = column, Descending = false }
-        : !Descending ? this with { Descending = true }
-        : this with { Column = SortColumn.Library, Descending = false };
+    public string CountText => Count.ToString(CultureInfo.CurrentCulture);
+}
 
-    public ColumnHeader HeaderOf(SortColumn column, string text) => new(column, text, Column == column, Descending);
+public sealed record LibraryQuery(string Search, StatusFilter Status, BarSort Sort)
+{
+    public static LibraryQuery Default { get; } = new("", StatusFilter.All, BarSort.Default);
 
-    public List<LibraryRow> Apply(IEnumerable<LibraryRow> inLibraryOrder)
+    public IReadOnlyCollection<string> Heroes { get; init; } = [];
+
+    public IReadOnlyCollection<string> Kinds { get; init; } = [];
+
+    public bool Excludes { get; init; }
+
+    public NsfwFilter Nsfw { get; init; } = NsfwFilter.Show;
+
+    public bool HideOutdated { get; init; }
+
+    public DateTimeOffset? AddedSince { get; init; }
+
+    public DateTimeOffset? UpdatedSince { get; init; }
+
+    public static string KindText(string key) =>
+        key == LibraryRow.LocalKind ? Strings.Library_LocalFile
+        : Enum.TryParse<CatalogKind>(key, out var kind) ? CatalogCard.KindText(kind)
+        : key;
+
+    public bool HasBarFilters => Heroes.Count > 0 || Kinds.Count > 0 || Nsfw != NsfwFilter.Show || HideOutdated
+        || AddedSince is not null || UpdatedSince is not null;
+
+    public bool IsFiltered => Search.Trim().Length > 0 || Status != StatusFilter.All || HasBarFilters;
+
+    public int CountIn(StatusFilter status, IEnumerable<LibraryRow> rows)
     {
         var term = Search.Trim();
-        var matching = inLibraryOrder.Where(row => Matches(row, term));
-        return Column switch
+        var probe = this with { Status = status };
+        return rows.Count(row => probe.Matches(row, term, row.IsChosen));
+    }
+
+    public List<LibraryRow> Apply(IEnumerable<LibraryRow> inLibraryOrder, IReadOnlyDictionary<Guid, (bool Chosen, Placement? At)>? frozen = null)
+    {
+        var term = Search.Trim();
+        (bool Chosen, Placement? At) Facts(LibraryRow row) => frozen is not null && frozen.TryGetValue(row.EntryId, out var known) ? known : (row.IsChosen, row.ChosenAt);
+        var matching = inLibraryOrder.Where(row => Matches(row, term, Facts(row).Chosen)).ToList();
+        var newest = matching.Select(row => row.Published?.Added).Max() ?? DateTimeOffset.UnixEpoch;
+        var oldest = matching.Select(row => row.Published?.Added).Min() ?? DateTimeOffset.UnixEpoch;
+        return Sort switch
         {
-            SortColumn.Chosen => Sort(matching, row => row.ChosenAt is { } at ? ((int)at.Layer, at.Position) : (int.MaxValue, 0), Comparer<(int, int)>.Default),
-            SortColumn.Name => Sort(matching, row => row.Name, StringComparer.Create(CultureInfo.CurrentCulture, ignoreCase: true)),
-            SortColumn.Status => Sort(matching, row => Urgency(row.Status), Comparer<int>.Default),
-            SortColumn.Size => Sort(matching, row => row.Bytes, Comparer<long>.Default),
-            _ => [.. matching],
+            BarSort.Newest => [.. Enumerable.Reverse(matching)],
+            BarSort.Trending => [.. matching.OrderByDescending(row => row.Published is { } shown ? CatalogIndex.TrendScore(shown, newest, oldest) : -1)],
+            BarSort.MostDownloaded => [.. matching.OrderByDescending(row => row.Downloads ?? -1)],
+            _ => [.. matching.OrderBy(row => Facts(row) is (true, { } at) ? ((int)at.Layer, at.Position) : (int.MaxValue, 0))],
         };
     }
 
-    private bool Matches(LibraryRow row, string term) =>
-        (term.Length == 0 || row.Name.Contains(term, StringComparison.CurrentCultureIgnoreCase))
+    internal static bool NeedsAttention(LibraryRow row) =>
+        row.CannotChoose is ChoiceBlock.ReviewRequired or ChoiceBlock.WaitingForSelection
+        || row.HasUpdate
+        || row.Observed is DiskObservation.ChangedOutside or DiskObservation.MissingFromGame;
+
+    private bool Matches(LibraryRow row, string term, bool chosen) =>
+        (term.Length == 0
+            || row.Name.Contains(term, StringComparison.CurrentCultureIgnoreCase)
+            || row.Author?.Contains(term, StringComparison.CurrentCultureIgnoreCase) == true)
         && Status switch
         {
-            StatusFilter.Chosen => row.IsChosen,
-            StatusFilter.NotChosen => !row.IsChosen,
-            StatusFilter.Pending => row.Status == StatusKind.Pending,
-            StatusFilter.HasUpdate => row.HasUpdate,
-            StatusFilter.NeedsAttention => row.CannotChoose == ChoiceBlock.ReviewRequired
-                || row.Observed is DiskObservation.ChangedOutside or DiskObservation.MissingFromGame,
+            StatusFilter.Chosen => chosen,
+            StatusFilter.NotChosen => !chosen,
+            StatusFilter.NeedsAttention => NeedsAttention(row),
             _ => true,
         }
-        && (Hero is null || string.Equals(row.Hero, Hero, StringComparison.Ordinal))
-        && Origin switch
+        && MatchesChosen(row)
+        && Nsfw switch
         {
-            OriginFilter.Local => row.Origin == EntryOrigin.Local,
-            OriginFilter.GameBanana => row.Origin == EntryOrigin.GameBanana,
+            NsfwFilter.Hide => row.Published?.Rating != ContentRating.Adult,
+            NsfwFilter.Only => row.Published?.Rating == ContentRating.Adult,
             _ => true,
-        };
+        }
+        && !(HideOutdated && row.Published?.IsObsolete == true)
+        && (AddedSince is not { } added || row.Published?.Added >= added)
+        && (UpdatedSince is not { } updated || row.Published?.Updated >= updated);
 
-    private List<LibraryRow> Sort<TKey>(IEnumerable<LibraryRow> rows, Func<LibraryRow, TKey> key, IComparer<TKey> comparer) =>
-        [.. Descending ? rows.OrderByDescending(key, comparer) : rows.OrderBy(key, comparer)];
-
-    private static int Urgency(StatusKind kind) => kind switch
+    private bool MatchesChosen(LibraryRow row)
     {
-        StatusKind.MissingFromGame => 0,
-        StatusKind.ChangedOutside => 1,
-        StatusKind.Pending => 2,
-        StatusKind.ReviewRequired => 3,
-        StatusKind.AwaitingSelection => 4,
-        StatusKind.Failed => 5,
-        StatusKind.UpdateAvailable => 6,
-        StatusKind.Applied => 7,
-        StatusKind.Unmounted => 8,
-        StatusKind.Prepared => 9,
-        _ => 10,
-    };
+        if (Heroes.Count == 0 && Kinds.Count == 0)
+        {
+            return true;
+        }
+
+        var byHero = row.Hero is { } hero && Heroes.Contains(hero);
+        var byKind = row.KindKey is { } kind && Kinds.Contains(kind) && (Excludes || Heroes.Count == 0 || kind != nameof(CatalogKind.Skin));
+        return (byHero || byKind) != Excludes;
+    }
 }

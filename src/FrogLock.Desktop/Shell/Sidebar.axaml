@@ -116,8 +116,8 @@
     <Style Selector="Border#BrandZone">
       <Setter Property="Height" Value="{DynamicResource BrandZoneHeight}" />
     </Style>
-    <Style Selector="Border#BrandZone[(shell|WindowLayout.Mode)=Medium], Border#BrandZone[(shell|WindowLayout.Mode)=Narrow]">
-      <Setter Property="Height" Value="{DynamicResource BrandZoneHeightMedium}" />
+    <Style Selector="Border#BrandZone[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Height" Value="{DynamicResource BrandZoneHeightNarrow}" />
     </Style>
     <Style Selector="StackPanel#Brand > Viewbox">
       <Setter Property="VerticalAlignment" Value="Center" />
@@ -126,8 +126,8 @@
 
   <Border Background="{DynamicResource ShellBrush}">
     <ScrollViewer Name="SidebarScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-      <Grid RowDefinitions="Auto,*,Auto" MinHeight="{Binding #SidebarScroll.Viewport.Height}">
-        <Border Name="SidebarEdge" Grid.RowSpan="3" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="{DynamicResource HairlineRight}"
+      <Grid RowDefinitions="Auto,*,Auto,Auto" MinHeight="{Binding #SidebarScroll.Viewport.Height}">
+        <Border Name="SidebarEdge" Grid.RowSpan="4" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="{DynamicResource HairlineRight}"
                 IsHitTestVisible="False" />
         <Border Name="BrandZone" Background="Transparent" Padding="{DynamicResource BrandInset}"
                 WindowDecorationProperties.ElementRole="TitleBar" AutomationProperties.AccessibilityView="Raw">
@@ -288,8 +288,31 @@
           </ListBoxItem>
         </ListBox>
 
-        <Border Name="Instrument"
+        <Button Name="AppUpdateLine"
                 Grid.Row="2"
+                Theme="{DynamicResource FlatButton}"
+                Margin="{DynamicResource RailInset}"
+                Height="{DynamicResource ControlHeight}"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch"
+                Background="{DynamicResource RaisedBrush}"
+                CornerRadius="{DynamicResource RadiusControl}"
+                Command="{Binding OpenAppUpdateCommand}"
+                IsVisible="{Binding HasAppUpdate}"
+                AutomationProperties.Name="{Binding AppUpdateName}">
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space2}">
+            <Viewbox Width="{DynamicResource IconRow}" Height="{DynamicResource IconRow}" VerticalAlignment="Center">
+              <Path Classes="icon" Data="{DynamicResource IconUpdate}" Stroke="{DynamicResource AccentBrush}" />
+            </Viewbox>
+            <TextBlock Grid.Column="1" Classes="label" Text="{x:Static loc:Strings.AppUpdate_SidebarLabel}" VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis" />
+            <TextBlock Grid.Column="2" Classes="mono" Text="{Binding AppUpdateVersion}" Foreground="{DynamicResource TextSecondaryBrush}"
+                       VerticalAlignment="Center" />
+          </Grid>
+        </Button>
+
+        <Border Name="Instrument"
+                Grid.Row="3"
                 DataContext="{Binding Context}"
                 x:DataType="shell:GameContextViewModel"
                 Margin="{DynamicResource RailInset}"

@@ -188,7 +188,7 @@
     <value>FrogLock için 64 bit Windows 11 gerekir. Hiçbir şey değişmedi.</value>
   </data>
   <data name="Refusal_Usage" xml:space="preserve">
-    <value>Kullanım: FrogLock.Setup.exe [--target &lt;klasör&gt;] [--quiet] | --uninstall [--quiet]</value>
+    <value>Kullanım: FrogLock.Setup.exe [--target &lt;klasör&gt;] [--quiet] [--launch] | --uninstall [--quiet]</value>
   </data>
   <data name="Refusal_AlreadyInTarget" xml:space="preserve">
     <value>Bu yükleyici zaten {0} konumunda. Başka bir sürüm kurmak için .zip dosyasından çıkarılan klasördeki FrogLock.Setup.exe dosyasını çalıştırın. Hiçbir şey değişmedi.</value>
@@ -203,7 +203,7 @@
     <value>{0} konumunda FrogLock'un kurmadığı {1} dosya var, örneğin {2}. Onları başka bir klasöre taşıyın veya --target ile başka bir klasöre kurun. Hiçbir şey değişmedi.</value>
   </data>
   <data name="Refusal_AppOpen" xml:space="preserve">
-    <value>FrogLock açık veya bir şey {0} içindeki bir dosyayı kullanıyor. FrogLock'u kapatın ve yeniden deneyin. Hiçbir şey değişmedi.</value>
+    <value>FrogLock açık veya bir şey {0} içindeki bir dosyayı kullanıyor. FrogLock'u kapatın (pencere yoksa saatin yanındaki simgesinden Çıkış'ı seçin) ve yeniden deneyin. Hiçbir şey değişmedi.</value>
   </data>
   <data name="Refusal_MissingFile" xml:space="preserve">
     <value>{1} içinde {0} dosyası yok: paket eksik. .zip dosyasının tamamını yeniden çıkarın. Hiçbir şey değişmedi.</value>
@@ -218,7 +218,7 @@
     <value>{0} içinde {1} yok: burası bir FrogLock kurulumu değil ve içindeki hiçbir şey silinmez. Hiçbir şey değişmedi.</value>
   </data>
   <data name="Refusal_AppOpenUninstall" xml:space="preserve">
-    <value>FrogLock açık: {0} kullanımda. FrogLock'u kapatın ve yeniden kaldırın. Hiçbir şey değişmedi.</value>
+    <value>FrogLock açık: {0} kullanımda. FrogLock'u kapatın (pencere yoksa saatin yanındaki simgesinden Çıkış'ı seçin) ve yeniden kaldırın. Hiçbir şey değişmedi.</value>
   </data>
   <data name="Refusal_FilesNotDeleted" xml:space="preserve">
     <value>{1} içindeki {0} dosya silinemedi, örneğin {2}: kullanımda olabilirler. FrogLock hâlâ Uygulamalar'da; onları kullanan şeyi kapatın ve yeniden kaldırın.</value>

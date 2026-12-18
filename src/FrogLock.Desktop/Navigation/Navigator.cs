@@ -14,6 +14,8 @@ public sealed record ExploreRoute : Route;
 
 public sealed record ModDetailRoute(FrogLock.Core.Catalog.ProviderItemId Item) : Route;
 
+public sealed record CollectionRoute(FrogLock.Core.Catalog.ProviderItemId Item) : Route;
+
 public sealed record FilePickerRoute(FrogLock.Core.Catalog.ProviderItemId? Item, Guid? EntryId) : Route;
 
 public sealed record UpdateReviewRoute(Guid EntryId) : Route;
@@ -52,6 +54,12 @@ public interface INavigator : INotifyPropertyChanged
     void NavigateTo(Route route);
 
     bool GoBack();
+
+    void ReturnTo(Route route);
+
+    void Suspend();
+
+    void Reactivate();
 }
 
 [SuppressMessage("Design", "CA1001:Types that own disposable fields should be disposable", Justification = "El token de cargas no tiene temporizador: cancelarlo basta y no retiene recursos.")]
@@ -84,6 +92,16 @@ public abstract class ScreenViewModel : ObservableObject
     }
 
     protected virtual void OnDeactivated()
+    {
+    }
+
+    internal void Suspend()
+    {
+        Deactivate();
+        OnSuspended();
+    }
+
+    protected virtual void OnSuspended()
     {
     }
 }
@@ -124,6 +142,43 @@ public sealed partial class Navigator(Func<Route, ScreenViewModel> create) : Obs
 
         Show(route);
         return true;
+    }
+
+    public void ReturnTo(Route route)
+    {
+        ArgumentNullException.ThrowIfNull(route);
+        if (route == CurrentRoute)
+        {
+            return;
+        }
+
+        if (!_history.Contains(route))
+        {
+            NavigateTo(route);
+            return;
+        }
+
+        while (_history.Pop() != route)
+        {
+        }
+
+        Show(route);
+    }
+
+    public void Suspend()
+    {
+        foreach (var screen in _screens.Values)
+        {
+            screen.Suspend();
+        }
+    }
+
+    public void Reactivate()
+    {
+        if (Current is { IsActive: false } screen)
+        {
+            screen.Activate();
+        }
     }
 
     private void Show(Route route)

@@ -188,7 +188,7 @@
     <value>O FrogLock precisa do Windows 11 de 64 bits. Nada mudou.</value>
   </data>
   <data name="Refusal_Usage" xml:space="preserve">
-    <value>Uso: FrogLock.Setup.exe [--target &lt;pasta&gt;] [--quiet] | --uninstall [--quiet]</value>
+    <value>Uso: FrogLock.Setup.exe [--target &lt;pasta&gt;] [--quiet] [--launch] | --uninstall [--quiet]</value>
   </data>
   <data name="Refusal_AlreadyInTarget" xml:space="preserve">
     <value>Este instalador já está em {0}. Para instalar outra versão, execute o FrogLock.Setup.exe da pasta extraída do .zip. Nada mudou.</value>
@@ -203,7 +203,7 @@
     <value>Em {0} há {1} arquivos que o FrogLock não instalou, por exemplo {2}. Mova-os para outra pasta ou instale em outra com --target. Nada mudou.</value>
   </data>
   <data name="Refusal_AppOpen" xml:space="preserve">
-    <value>O FrogLock está aberto ou algo está usando um arquivo em {0}. Feche o FrogLock e tente de novo. Nada mudou.</value>
+    <value>O FrogLock está aberto ou algo está usando um arquivo em {0}. Feche o FrogLock (se não houver janela, escolha Sair no ícone ao lado do relógio) e tente de novo. Nada mudou.</value>
   </data>
   <data name="Refusal_MissingFile" xml:space="preserve">
     <value>Falta {0} em {1}: o pacote está incompleto. Extraia o .zip inteiro de novo. Nada mudou.</value>
@@ -218,7 +218,7 @@
     <value>{0} não tem {1}: não é uma instalação do FrogLock e nada nela é excluído. Nada mudou.</value>
   </data>
   <data name="Refusal_AppOpenUninstall" xml:space="preserve">
-    <value>O FrogLock está aberto: {0} está em uso. Feche-o e desinstale de novo. Nada mudou.</value>
+    <value>O FrogLock está aberto: {0} está em uso. Feche-o (se não houver janela, escolha Sair no ícone ao lado do relógio) e desinstale de novo. Nada mudou.</value>
   </data>
   <data name="Refusal_FilesNotDeleted" xml:space="preserve">
     <value>Não foi possível excluir {0} arquivos de {1}, por exemplo {2}: eles podem estar em uso. O FrogLock continua em Aplicativos; feche o que os estiver usando e desinstale de novo.</value>

@@ -14,7 +14,6 @@ public sealed class CatalogIndex
     private const byte Prefix = 7;
     private const byte Exact = 10;
     private const int TitleWeight = 3;
-    private const int CategoryWeight = 2;
     private const int AuthorWeight = 1;
     private const int TitleEqualsBonus = 40;
     private const int TitleStartsBonus = 20;
@@ -26,7 +25,7 @@ public sealed class CatalogIndex
     private const int CancellationStride = 1024;
     private const int NoAuthor = -1;
 
-    private static readonly CategoryPath _noPath = new([], []);
+    private static readonly CategoryPath _noPath = new([]);
 
     private readonly string[] _vocabulary;
 
@@ -37,6 +36,8 @@ public sealed class CatalogIndex
     private readonly Dictionary<string, int> _authors;
 
     private readonly string[] _authorNames;
+
+    private Dictionary<long, CatalogCategory> _byId = [];
 
     private readonly int[][] _orders;
 
@@ -71,13 +72,27 @@ public sealed class CatalogIndex
         Newest,
         Updated,
         Downloads,
+        Likes,
+        Trending,
     }
+
+    internal const double TrendLikeWeight = 20;
+
+    internal const double TrendAgeOffsetDays = 2;
+
+    internal const double TrendGravity = 1.4;
+
+    internal const int TrendMaxPerGroup = 2;
+
+    private const int MaxWaitingScan = 64;
 
     public CatalogSection Section { get; }
 
     public int Count => _documents.Length;
 
     public IReadOnlyList<CatalogCategory> Categories { get; }
+
+    public IReadOnlyList<CatalogCategory> Heroes { get; private init; } = [];
 
     public static CatalogIndex Build(CatalogSection section, IReadOnlyList<CatalogItem> items, IReadOnlyList<CatalogCategory> categories,
         CatalogIndex? previous = null, CancellationToken cancellationToken = default)
@@ -96,7 +111,7 @@ public sealed class CatalogIndex
         }
 
         var words = new HashSet<string>(StringComparer.Ordinal);
-        var paths = new Dictionary<long, (long[] Ids, List<string> Words)>();
+        var paths = new Dictionary<long, CategoryPath>();
         var pending = new List<(CatalogItem Item, List<string> Title, List<string> Author, string? FoldedAuthor)>(items.Count);
         var seen = new HashSet<long>();
         for (var at = 0; at < items.Count; at++)
@@ -139,10 +154,7 @@ public sealed class CatalogIndex
             words.UnionWith(author);
             if (Start(item) is { } start && !paths.ContainsKey(start))
             {
-                var ids = Ancestors(start, byId);
-                var names = ids.SelectMany(id => byId.TryGetValue(id, out var category) ? SearchText.Tokens(category.Name) : []).ToList();
-                words.UnionWith(names);
-                paths[start] = (ids, names);
+                paths[start] = new CategoryPath(Ancestors(start, byId));
             }
 
             pending.Add((item, title, author, foldedAuthor));
@@ -156,7 +168,6 @@ public sealed class CatalogIndex
             idOf[vocabulary[id]] = id;
         }
 
-        var shared = paths.ToDictionary(pair => pair.Key, pair => new CategoryPath(pair.Value.Ids, [.. pair.Value.Words.Select(word => idOf[word]).Distinct()]));
         var authors = new Dictionary<string, int>(StringComparer.Ordinal);
         var authorNames = new List<string>();
         var frequency = new int[vocabulary.Length];
@@ -172,8 +183,8 @@ public sealed class CatalogIndex
                 tokens[word] = idOf[word < title.Count ? title[word] : author[word - title.Count]];
             }
 
-            var path = Start(item) is { } start ? shared[start] : _noPath;
-            foreach (var id in tokens.Concat(path.Tokens))
+            var path = Start(item) is { } start ? paths[start] : _noPath;
+            foreach (var id in tokens)
             {
                 if (lastSeen[id] != at)
                 {
@@ -193,7 +204,22 @@ public sealed class CatalogIndex
             documents[at] = new Document(item, tokens, title.Count, path, authorKey);
         }
 
-        return new CatalogIndex(section, tree, vocabulary, frequency, documents, authors, [.. authorNames]);
+        var skins = categories.FirstOrDefault(category => CatalogTag.IsRoot(category, CatalogKind.Skin));
+        return new CatalogIndex(section, tree, vocabulary, frequency, documents, authors, [.. authorNames])
+        {
+            _byId = byId,
+            Heroes = skins is null ? [] : [.. categories.Where(category => category.ParentId == skins.Id)],
+        };
+    }
+
+    public bool Accepts(CatalogItem item, CatalogFilters filters)
+    {
+        ArgumentNullException.ThrowIfNull(item);
+        ArgumentNullException.ThrowIfNull(filters);
+        var path = Start(item) is { } start ? Ancestors(start, _byId) : [];
+        path = item.Root is { } root && !path.Contains(root.Id) ? [.. path, root.Id] : path;
+        var author = item.Author is null ? "" : SearchText.Fold(item.Author);
+        return (filters.Author.Length == 0 || author == SearchText.Fold(filters.Author)) && Accepts(item, path, filters);
     }
 
     public LocalSearchResult Search(CatalogQuery query, AdultContentPolicy policy, CancellationToken cancellationToken) =>
@@ -209,6 +235,7 @@ public sealed class CatalogIndex
 
         cancellationToken.ThrowIfCancellationRequested();
         var filter = new Filter(query.Filters, AuthorKey(query.Filters.Author));
+        policy = query.Filters.AdultOnly && policy == AdultContentPolicy.Hide ? AdultContentPolicy.Show : policy;
         var skip = (long)(query.Page - 1) * CatalogQuery.PageSize;
         var words = SearchText.Words(query.Text);
         return words.Count == 0
@@ -461,11 +488,6 @@ public sealed class CatalogIndex
             Consider(quality[tokens[at]], at < document.TitleCount ? TitleWeight : AuthorWeight, ref best, ref direct);
         }
 
-        foreach (var id in document.Path.Tokens)
-        {
-            Consider(quality[id], CategoryWeight, ref best, ref direct);
-        }
-
         return (best, direct);
 
         static void Consider(byte quality, int weight, ref int best, ref bool direct)
@@ -513,11 +535,18 @@ public sealed class CatalogIndex
         CatalogSort.Newest => Order.Newest,
         CatalogSort.Updated => Order.Updated,
         CatalogSort.MostDownloaded => Order.Downloads,
+        CatalogSort.MostLiked => Order.Likes,
+        CatalogSort.Trending => Order.Trending,
         _ => Order.Ties,
     };
 
     private static int[] Sorted(Document[] documents, Order order)
     {
+        if (order == Order.Trending)
+        {
+            return Trending(documents);
+        }
+
         var positions = Enumerable.Range(0, documents.Length).ToArray();
         Comparison<CatalogItem> compare = order switch
         {
@@ -526,6 +555,9 @@ public sealed class CatalogIndex
                 : Descending(left.Updated?.UtcTicks, right.Updated?.UtcTicks),
             Order.Newest => (left, right) => Descending(left.Added?.UtcTicks, right.Added?.UtcTicks),
             Order.Updated => (left, right) => Descending(left.Updated?.UtcTicks, right.Updated?.UtcTicks),
+            Order.Likes => (left, right) => Descending(left.Metrics.Likes, right.Metrics.Likes) is var likes && likes != 0
+                ? likes
+                : Descending(left.Added?.UtcTicks, right.Added?.UtcTicks),
             _ => (left, right) => Descending(left.Metrics.Downloads, right.Metrics.Downloads),
         };
         Array.Sort(positions, (left, right) =>
@@ -536,6 +568,108 @@ public sealed class CatalogIndex
         });
         return positions;
     }
+
+    public static double TrendScore(CatalogItem item, DateTimeOffset newest, DateTimeOffset oldest)
+    {
+        var added = item.Added ?? oldest;
+        var days = Math.Max(0, (newest - added).TotalDays);
+        var interest = (item.Metrics.Views ?? 0) + (TrendLikeWeight * (item.Metrics.Likes ?? 0)) + 1;
+        return interest / Math.Pow(days + TrendAgeOffsetDays, TrendGravity);
+    }
+
+    private static int[] Trending(Document[] documents)
+    {
+        if (documents.Length == 0)
+        {
+            return [];
+        }
+
+        var dated = documents.Select(document => document.Item.Added).OfType<DateTimeOffset>().ToList();
+        var newest = dated.Count > 0 ? dated.Max() : DateTimeOffset.UnixEpoch;
+        var oldest = dated.Count > 0 ? dated.Min() : DateTimeOffset.UnixEpoch;
+        var scores = documents.Select(document => TrendScore(document.Item, newest, oldest)).ToArray();
+        var byScore = Enumerable.Range(0, documents.Length).ToArray();
+        Array.Sort(byScore, (left, right) => scores[right].CompareTo(scores[left]) is var result && result != 0
+            ? result
+            : documents[right].Item.Id.Id.CompareTo(documents[left].Item.Id.Id));
+
+        var window = CatalogQuery.PageSize;
+        var placed = new List<int>(documents.Length);
+        var waiting = new List<int>();
+        var next = 0;
+        while (placed.Count < documents.Length)
+        {
+            var at = placed.Count;
+            var chosen = -1;
+            var fromWaiting = -1;
+            for (var wait = 0; wait < waiting.Count && wait < MaxWaitingScan; wait++)
+            {
+                if (Fits(waiting[wait]))
+                {
+                    chosen = waiting[wait];
+                    fromWaiting = wait;
+                    break;
+                }
+            }
+
+            while (next < byScore.Length && (chosen < 0 || scores[byScore[next]] > scores[chosen]))
+            {
+                var candidate = byScore[next++];
+                if (Fits(candidate))
+                {
+                    chosen = candidate;
+                    fromWaiting = -1;
+                    break;
+                }
+
+                waiting.Add(candidate);
+            }
+
+            if (chosen < 0)
+            {
+                chosen = waiting[0];
+                fromWaiting = 0;
+            }
+
+            if (fromWaiting >= 0)
+            {
+                waiting.RemoveAt(fromWaiting);
+            }
+
+            placed.Add(chosen);
+
+            bool Fits(int candidate)
+            {
+                ref readonly var document = ref documents[candidate];
+                var group = Group(document);
+                var sameGroup = 0;
+                for (var back = Math.Max(0, at - window + 1); back < at; back++)
+                {
+                    ref readonly var earlier = ref documents[placed[back]];
+                    if (document.Author != NoAuthor && earlier.Author == document.Author)
+                    {
+                        return false;
+                    }
+
+                    if (group is { } mine && Group(earlier) == mine && ++sameGroup >= TrendMaxPerGroup)
+                    {
+                        return false;
+                    }
+                }
+
+                return true;
+            }
+        }
+
+        return [.. placed];
+    }
+
+    private static long? Group(in Document document) => document.Path.Ids switch
+    {
+        [] => null,
+        [var only] => only,
+        var ids => ids[^2],
+    };
 
     private static int Descending(long? left, long? right) => (left, right) switch
     {
@@ -594,7 +728,7 @@ public sealed class CatalogIndex
         }
     }
 
-    private sealed record CategoryPath(long[] Ids, int[] Tokens);
+    private sealed record CategoryPath(long[] Ids);
 
     private readonly record struct Document(CatalogItem Item, int[] Tokens, int TitleCount, CategoryPath Path, int Author);
 
@@ -602,39 +736,31 @@ public sealed class CatalogIndex
     {
         public bool Accepts(in Document document)
         {
-            if (filters.Include.Count > 0 && !Intersects(document.Path.Ids, filters.Include))
-            {
-                return false;
-            }
-
-            if (filters.Exclude.Count > 0 && Intersects(document.Path.Ids, filters.Exclude))
-            {
-                return false;
-            }
-
-            if (author != NoAuthor && document.Author != author)
-            {
-                return false;
-            }
-
-            return filters.Dates is not { } dates
-                || dates.Contains(dates.Field == CatalogDateField.Added ? document.Item.Added : document.Item.Updated);
+            return (author == NoAuthor || document.Author == author) && CatalogIndex.Accepts(document.Item, document.Path.Ids, filters);
         }
+    }
 
-        private static bool Intersects(long[] path, IReadOnlyList<long> ids)
+    private static bool Accepts(CatalogItem item, long[] path, CatalogFilters filters) =>
+        (filters.Include.Count == 0 || Intersects(path, filters.Include))
+        && (filters.Exclude.Count == 0 || !Intersects(path, filters.Exclude))
+        && (!filters.AdultOnly || item.Rating == ContentRating.Adult)
+        && !(filters.HideObsolete && item.IsObsolete)
+        && (filters.AddedSince is not { } added || item.Added >= added)
+        && (filters.UpdatedSince is not { } updated || item.Updated >= updated);
+
+    private static bool Intersects(long[] path, IReadOnlyList<long> ids)
+    {
+        foreach (var id in path)
         {
-            foreach (var id in path)
+            for (var at = 0; at < ids.Count; at++)
             {
-                for (var at = 0; at < ids.Count; at++)
+                if (ids[at] == id)
                 {
-                    if (ids[at] == id)
-                    {
-                        return true;
-                    }
+                    return true;
                 }
             }
-
-            return false;
         }
+
+        return false;
     }
 }

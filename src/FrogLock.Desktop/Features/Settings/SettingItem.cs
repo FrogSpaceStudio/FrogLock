@@ -13,11 +13,13 @@ public enum SettingsSection
     Game,
     Providers,
     Downloads,
+    Startup,
     Appearance,
     Language,
     Accessibility,
     Privacy,
     Security,
+    Updates,
     About,
 }
 
@@ -57,10 +59,11 @@ public sealed partial class ChoiceSettingItem : SettingItem
     private readonly Func<int> _saved;
     private readonly Func<int> _inUse;
     private readonly Func<int, Task> _choose;
+    private readonly Func<string?>? _notice;
     private bool _loading;
 
     private ChoiceSettingItem(SettingsSection section, string title, string consequence, string keywords, IReadOnlyList<ChoiceOption> options,
-        bool requiresRestart, bool isTiled, Func<int> saved, Func<int> inUse, Func<int, Task> choose)
+        bool requiresRestart, bool isTiled, Func<int> saved, Func<int> inUse, Func<int, Task> choose, Func<string?>? notice = null)
         : base(section, title, consequence, keywords)
     {
         Options = options;
@@ -69,6 +72,7 @@ public sealed partial class ChoiceSettingItem : SettingItem
         _saved = saved;
         _inUse = inUse;
         _choose = choose;
+        _notice = notice;
         Refresh();
     }
 
@@ -86,6 +90,9 @@ public sealed partial class ChoiceSettingItem : SettingItem
 
     [ObservableProperty]
     public partial string? Failure { get; private set; }
+
+    [ObservableProperty]
+    public partial string? Notice { get; private set; }
 
     internal Task Saving { get; private set; } = Task.CompletedTask;
 
@@ -107,6 +114,11 @@ public sealed partial class ChoiceSettingItem : SettingItem
             });
     }
 
+    public static ChoiceSettingItem Switch(SettingsSection section, string title, string consequence, string keywords,
+        Func<bool> read, Action<bool> change, Func<string?> notice) =>
+        new(section, title, consequence, keywords, [new(Strings.Settings_Off) { Value = false }, new(Strings.Settings_On) { Value = true }],
+            requiresRestart: false, isTiled: false, () => read() ? 1 : 0, () => read() ? 1 : 0, index => Task.Run(() => change(index == 1)), notice);
+
     public void Refresh()
     {
         _loading = true;
@@ -118,6 +130,7 @@ public sealed partial class ChoiceSettingItem : SettingItem
             Pending = RequiresRestart && saved >= 0 && inUse >= 0 && saved != inUse
                 ? Localized.Format(Strings.Settings_RequiresRestartWillBeUsed, Options[saved].Text, Options[inUse].Text)
                 : null;
+            Notice = _notice?.Invoke();
         }
         finally
         {

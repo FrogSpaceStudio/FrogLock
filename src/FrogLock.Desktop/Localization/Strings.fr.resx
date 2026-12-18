@@ -516,9 +516,6 @@
   <data name="Explore_AdultContent" xml:space="preserve">
     <value>Contenu pour adultes</value>
   </data>
-  <data name="Explore_AdultContentSavedInSettings" xml:space="preserve">
-    <value>Contenu pour adultes, enregistré dans Paramètres</value>
-  </data>
   <data name="Explore_AllowGameBananaQueries" xml:space="preserve">
     <value>Autoriser les requêtes à GameBanana</value>
   </data>
@@ -540,9 +537,6 @@
   <data name="Explore_CouldNotCompleteTheSearch" xml:space="preserve">
     <value>Impossible de terminer la recherche. {0} Vous voyez toujours les résultats précédents.</value>
   </data>
-  <data name="Explore_CouldNotLoadPageYou" xml:space="preserve">
-    <value>Impossible de charger la page {0}. {1} Vous voyez toujours la page {2}.</value>
-  </data>
   <data name="Explore_DueToAdultContent" xml:space="preserve">
     <value>{0} {1} en raison de contenu pour adultes</value>
   </data>
@@ -554,12 +548,6 @@
   </data>
   <data name="Explore_Hidden2" xml:space="preserve">
     <value>masqués</value>
-  </data>
-  <data name="Explore_In" xml:space="preserve">
-    <value>{0} {1} dans {2}</value>
-  </data>
-  <data name="Explore_LikesOnGameBanana" xml:space="preserve">
-    <value>{0} j’aime sur GameBanana</value>
   </data>
   <data name="Explore_DownloadsOnGameBanana" xml:space="preserve">
     <value>{0} téléchargements sur GameBanana</value>
@@ -624,12 +612,6 @@
   <data name="Explore_MostDownloaded" xml:space="preserve">
     <value>Plus téléchargés</value>
   </data>
-  <data name="Explore_NextPage" xml:space="preserve">
-    <value>Page suivante</value>
-  </data>
-  <data name="Explore_NextPagePageDown" xml:space="preserve">
-    <value>Page suivante, Page Down</value>
-  </data>
   <data name="Explore_NoCategory" xml:space="preserve">
     <value>Sans catégorie</value>
   </data>
@@ -644,18 +626,6 @@
   </data>
   <data name="Explore_OpenTheModPageTo" xml:space="preserve">
     <value>Ouvrez la page du mod pour le voir</value>
-  </data>
-  <data name="Explore_PageOf" xml:space="preserve">
-    <value>Page {0} sur {1}</value>
-  </data>
-  <data name="Explore_PreviousPage" xml:space="preserve">
-    <value>Page précédente</value>
-  </data>
-  <data name="Explore_PreviousPagePageUp" xml:space="preserve">
-    <value>Page précédente, Page Up</value>
-  </data>
-  <data name="Explore_Recent" xml:space="preserve">
-    <value>Récents</value>
   </data>
   <data name="Explore_RetrievedAt" xml:space="preserve">
     <value>Récupéré à {0}</value>
@@ -1323,9 +1293,6 @@
   <data name="Library_Approved" xml:space="preserve">
     <value>approuvé</value>
   </data>
-  <data name="Library_AvailableVersion" xml:space="preserve">
-    <value>Version disponible</value>
-  </data>
   <data name="Library_AwaitingSelectionThisPackageHas" xml:space="preserve">
     <value>En attente de sélection : ce paquet contient plusieurs ensembles VPK. Choisissez lequel utiliser dans l’onglet Fichiers, avec « Gérer les fichiers… », pour pouvoir l’activer.</value>
   </data>
@@ -1347,9 +1314,6 @@
   <data name="Library_ChunkThatNoDirectoryVPK" xml:space="preserve">
     <value>partie qu’aucun VPK répertoire du paquet n’utilise</value>
   </data>
-  <data name="Library_CloseTheDetailsPanelEsc" xml:space="preserve">
-    <value>Fermer le panneau de détails, Esc</value>
-  </data>
   <data name="Library_ComparedWithTheModsChosen" xml:space="preserve">
     <value>Comparé aux mods choisis dans « {0} », dans leur ordre de chargement. {1}</value>
   </data>
@@ -1370,9 +1334,6 @@
   </data>
   <data name="Library_DecisionTheApprovalExpiredBecause" xml:space="preserve">
     <value>Décision : l’approbation a expiré parce que la politique d’inspection a changé. Ce qui est déjà dans le jeu y reste jusqu’à votre décision.</value>
-  </data>
-  <data name="Library_DetailsPanelWidth" xml:space="preserve">
-    <value>Largeur du panneau de détails</value>
   </data>
   <data name="Library_Disable" xml:space="preserve">
     <value>Désactiver</value>
@@ -1397,9 +1358,6 @@
   </data>
   <data name="Library_FrogLockCouldNotIndexThe" xml:space="preserve">
     <value>FrogLock n’a pas pu indexer les chemins de ce VPK : {0}. On ne sait pas avec quels mods il partage des fichiers.</value>
-  </data>
-  <data name="Library_GameInterfaceLayoutOrStyle" xml:space="preserve">
-    <value>Disposition ou style de l’interface du jeu</value>
   </data>
   <data name="Library_GameInterfaceScript" xml:space="preserve">
     <value>Script de l’interface du jeu</value>
@@ -1437,9 +1395,6 @@
   <data name="Library_LibraryMods" xml:space="preserve">
     <value>Mods de la bibliothèque</value>
   </data>
-  <data name="Library_Local" xml:space="preserve">
-    <value>Local</value>
-  </data>
   <data name="Library_ManageFiles" xml:space="preserve">
     <value>Gérer les fichiers…</value>
   </data>
@@ -1452,9 +1407,6 @@
   <data name="Library_ModsZip7zVpk" xml:space="preserve">
     <value>Mods (.zip, .7z, .vpk)</value>
   </data>
-  <data name="Library_NeedAttention" xml:space="preserve">
-    <value>Requièrent attention</value>
-  </data>
   <data name="Library_NoDeclaredVersion" xml:space="preserve">
     <value>, aucune version déclarée</value>
   </data>
@@ -1466,9 +1418,6 @@
   </data>
   <data name="Library_NoFindingsThisIsNot" xml:space="preserve">
     <value>Aucun constat {0}. Ce n’est pas une garantie du comportement du mod dans le jeu.</value>
-  </data>
-  <data name="Library_NoItemMatchesTheSearch" xml:space="preserve">
-    <value>Aucun élément ne correspond à la recherche et aux filtres.</value>
   </data>
   <data name="Library_NoProfileChoosesIt" xml:space="preserve">
     <value>Aucun profil ne le choisit.</value>
@@ -1485,9 +1434,6 @@
   <data name="Library_NotApplicableItIsA" xml:space="preserve">
     <value>Sans objet : c’est un fichier local</value>
   </data>
-  <data name="Library_NotChecked" xml:space="preserve">
-    <value>Non vérifié</value>
-  </data>
   <data name="Library_NotChosen" xml:space="preserve">
     <value>Désactivé</value>
   </data>
@@ -1496,9 +1442,6 @@
   </data>
   <data name="Library_NotInAnySavedRevision" xml:space="preserve">
     <value>Dans aucune révision enregistrée pour l’instant.</value>
-  </data>
-  <data name="Library_NotSortedPressToSort" xml:space="preserve">
-    <value>{0}. Non trié. Appuyez pour trier par ordre croissant.</value>
   </data>
   <data name="Library_Of" xml:space="preserve">
     <value>{0} sur {1} {2}.</value>
@@ -1512,9 +1455,6 @@
   <data name="Library_OfFailed" xml:space="preserve">
     <value>{0} sur {1} {2} · {3} en échec.</value>
   </data>
-  <data name="Library_Origin" xml:space="preserve">
-    <value>Origine : {0}</value>
-  </data>
   <data name="Library_OtherFileSetAsideAnd" xml:space="preserve">
     <value>Autre fichier : mis de côté et non utilisé</value>
   </data>
@@ -1526,9 +1466,6 @@
   </data>
   <data name="Library_PackageSource" xml:space="preserve">
     <value>Source du paquet</value>
-  </data>
-  <data name="Library_PanelTabs" xml:space="preserve">
-    <value>Onglets du panneau</value>
   </data>
   <data name="Library_PendRemove" xml:space="preserve">
     <value>Retrait att.</value>
@@ -1570,22 +1507,16 @@
     <value>Relancer les échecs</value>
   </data>
   <data name="Library_ReviewRequiredCheckTheInspection" xml:space="preserve">
-    <value>Examen requis : consultez l’onglet Inspection et approuvez ces fichiers pour le choisir.</value>
+    <value>Examen requis : ouvrez sa fiche et décidez si vous utilisez ces fichiers.</value>
   </data>
   <data name="Library_ReviewRequiredFindingsFilesThat" xml:space="preserve">
     <value>Examen requis {0} : {1} constats. Les fichiers qui ne sont pas des VPK ne sont ni déployés ni exécutés ; ce qui se trouve dans un VPK parvient au jeu si vous l’approuvez.</value>
-  </data>
-  <data name="Library_ReviewUpdate" xml:space="preserve">
-    <value>Examiner la mise à jour…</value>
   </data>
   <data name="Library_Revision" xml:space="preserve">
     <value>« {0} », révision {1} · {2} {3} · {4}</value>
   </data>
   <data name="Library_Saved" xml:space="preserve">
     <value>enregistré</value>
-  </data>
-  <data name="Library_Search" xml:space="preserve">
-    <value>Recherche : « {0} »</value>
   </data>
   <data name="Library_SearchTheLibrary" xml:space="preserve">
     <value>Rechercher dans la bibliothèque</value>
@@ -1595,9 +1526,6 @@
   </data>
   <data name="Library_Set" xml:space="preserve">
     <value>Ensemble {0}{1} : {2} {3}, {4}</value>
-  </data>
-  <data name="Library_SharesFilesWith" xml:space="preserve">
-    <value>Partage des fichiers avec</value>
   </data>
   <data name="Library_SharesFilesWith2" xml:space="preserve">
     <value>Partage des fichiers avec {0}</value>
@@ -1613,24 +1541,6 @@
   </data>
   <data name="Library_SharesNoFilesWithWhat" xml:space="preserve">
     <value>Ne partage aucun fichier avec ce qui a été analysé ; {0} non analysé(s)</value>
-  </data>
-  <data name="Library_SortedAscendingPressToSort" xml:space="preserve">
-    <value>{0}. Trié par ordre croissant. Appuyez pour trier par ordre décroissant.</value>
-  </data>
-  <data name="Library_SortedDescendingPressToReturn" xml:space="preserve">
-    <value>{0}. Trié par ordre décroissant. Appuyez pour revenir à l’ordre de la bibliothèque.</value>
-  </data>
-  <data name="Library_SourceFilter" xml:space="preserve">
-    <value>Filtre de source</value>
-  </data>
-  <data name="Library_Status" xml:space="preserve">
-    <value>État : {0}</value>
-  </data>
-  <data name="Library_StatusFilter" xml:space="preserve">
-    <value>Filtre d’état</value>
-  </data>
-  <data name="Library_Summary" xml:space="preserve">
-    <value>Résumé</value>
   </data>
   <data name="Library_SystemScript" xml:space="preserve">
     <value>Script système</value>
@@ -1718,12 +1628,6 @@
   </data>
   <data name="Library_WithOn" xml:space="preserve">
     <value>avec {0}, le {1}</value>
-  </data>
-  <data name="Library_WithUnappliedChanges" xml:space="preserve">
-    <value>Avec changements non appliqués</value>
-  </data>
-  <data name="Library_WithUpdate" xml:space="preserve">
-    <value>Avec mise à jour</value>
   </data>
   <data name="Library_WithoutAnInstallationTheLibrary" xml:space="preserve">
     <value>Sans installation, la bibliothèque est en lecture seule. Choisissez le dossier de Deadlock pour choisir des mods.</value>
@@ -2653,7 +2557,7 @@
     <value>« {0} » est le profil sélectionné : choisissez le profil qui le remplace avant de le supprimer. Rien n’a été supprimé.</value>
   </data>
   <data name="Profile_InitialName" xml:space="preserve">
-    <value>Profil principal</value>
+    <value>Main</value>
   </data>
   <data name="Profile_NameEmpty" xml:space="preserve">
     <value>Saisissez un nom pour le profil. Rien n’a été enregistré.</value>
@@ -4089,9 +3993,6 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
   <data name="Update_CouldNotCheck" xml:space="preserve">
     <value>Vérification impossible : {0} Votre copie ne change pas.</value>
   </data>
-  <data name="Explore_Mods" xml:space="preserve">
-    <value>Mods</value>
-  </data>
   <data name="Explore_Sounds" xml:space="preserve">
     <value>Sons</value>
   </data>
@@ -4101,38 +4002,8 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
   <data name="Explore_SoundsLower" xml:space="preserve">
     <value>sons</value>
   </data>
-  <data name="Explore_SectionLabel" xml:space="preserve">
-    <value>Section</value>
-  </data>
   <data name="Explore_Relevance" xml:space="preserve">
     <value>Pertinence</value>
-  </data>
-  <data name="Explore_RecentlyUpdated" xml:space="preserve">
-    <value>Mis à jour récemment</value>
-  </data>
-  <data name="Explore_Published" xml:space="preserve">
-    <value>Publication</value>
-  </data>
-  <data name="Explore_UpdatedField" xml:space="preserve">
-    <value>Mise à jour</value>
-  </data>
-  <data name="Explore_AnyDate" xml:space="preserve">
-    <value>Toute date</value>
-  </data>
-  <data name="Explore_Last24Hours" xml:space="preserve">
-    <value>Dernières 24 h</value>
-  </data>
-  <data name="Explore_Last7Days" xml:space="preserve">
-    <value>7 jours</value>
-  </data>
-  <data name="Explore_Last14Days" xml:space="preserve">
-    <value>14 jours</value>
-  </data>
-  <data name="Explore_Last28Days" xml:space="preserve">
-    <value>28 jours</value>
-  </data>
-  <data name="Explore_ThisYear" xml:space="preserve">
-    <value>Cette année</value>
   </data>
   <data name="Explore_CatalogFrom" xml:space="preserve">
     <value>Catalogue local au {0}</value>
@@ -4158,12 +4029,6 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
   <data name="Explore_SyncingOf" xml:space="preserve">
     <value>Synchronisation : {0} sur {1} {2}</value>
   </data>
-  <data name="Explore_PartialCoverageOf" xml:space="preserve">
-    <value>Couverture partielle : {0} {2} sur {1} enregistrés</value>
-  </data>
-  <data name="Explore_PartialCoverage" xml:space="preserve">
-    <value>Couverture partielle : {0} {1} enregistrés</value>
-  </data>
   <data name="Explore_StaleCatalog" xml:space="preserve">
     <value>Données anciennes : catalogue mis à jour le {0} à {1}</value>
   </data>
@@ -4182,69 +4047,6 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
   <data name="Explore_ReceivedNotSaved" xml:space="preserve">
     <value>Reçu mais non enregistré : il ne sera pas disponible hors ligne</value>
   </data>
-  <data name="Explore_IncludesChip" xml:space="preserve">
-    <value>Inclut : {0}</value>
-  </data>
-  <data name="Explore_ExcludesChip" xml:space="preserve">
-    <value>Exclut : {0}</value>
-  </data>
-  <data name="Explore_AuthorChip" xml:space="preserve">
-    <value>Auteur : {0}</value>
-  </data>
-  <data name="Explore_PublishedSinceChip" xml:space="preserve">
-    <value>Publié depuis le {0}</value>
-  </data>
-  <data name="Explore_UpdatedSinceChip" xml:space="preserve">
-    <value>Mis à jour depuis le {0}</value>
-  </data>
-  <data name="Explore_IncludeCategory" xml:space="preserve">
-    <value>Inclure {0}</value>
-  </data>
-  <data name="Explore_ExcludeCategory" xml:space="preserve">
-    <value>Exclure {0}</value>
-  </data>
-  <data name="Explore_Include" xml:space="preserve">
-    <value>Inclure</value>
-  </data>
-  <data name="Explore_Exclude" xml:space="preserve">
-    <value>Exclure</value>
-  </data>
-  <data name="Explore_CategoriesAndHeroes" xml:space="preserve">
-    <value>Catégories et héros</value>
-  </data>
-  <data name="Explore_FindCategoryOrHero" xml:space="preserve">
-    <value>Trouver une catégorie ou un héros</value>
-  </data>
-  <data name="Explore_CategoriesHelp" xml:space="preserve">
-    <value>Inclure affiche cette catégorie et ses sous-catégories ; exclure les retire. Les héros sont des catégories GameBanana.</value>
-  </data>
-  <data name="Explore_NoCategoriesYet" xml:space="preserve">
-    <value>Les catégories apparaissent une fois le catalogue synchronisé ou des résultats reçus.</value>
-  </data>
-  <data name="Explore_Author" xml:space="preserve">
-    <value>Auteur</value>
-  </data>
-  <data name="Explore_ExactAuthor" xml:space="preserve">
-    <value>Auteur exact, sans tenir compte de la casse ni des accents</value>
-  </data>
-  <data name="Explore_Apply" xml:space="preserve">
-    <value>Appliquer</value>
-  </data>
-  <data name="Explore_Date" xml:space="preserve">
-    <value>Date</value>
-  </data>
-  <data name="Explore_DateField" xml:space="preserve">
-    <value>Champ</value>
-  </data>
-  <data name="Explore_DateRange" xml:space="preserve">
-    <value>Intervalle</value>
-  </data>
-  <data name="Explore_LocalZone" xml:space="preserve">
-    <value>Les limites sont calculées dans votre heure locale ({0}) lors de la recherche.</value>
-  </data>
-  <data name="Explore_LocalFiltersPaused" xml:space="preserve">
-    <value>GameBanana fournit l’ordre des plus téléchargés : les exclusions, l’auteur et la date s’appliquent à nouveau lorsque vous passez à un autre ordre.</value>
-  </data>
   <data name="Explore_Refresh" xml:space="preserve">
     <value>Actualiser</value>
   </data>
@@ -4253,72 +4055,6 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
   </data>
   <data name="Explore_SearchGameBanana" xml:space="preserve">
     <value>Rechercher sur GameBanana</value>
-  </data>
-  <data name="Explore_SearchCatalogCtrlF" xml:space="preserve">
-    <value>Rechercher dans le catalogue (Ctrl+F)</value>
-  </data>
-  <data name="Explore_WithCount" xml:space="preserve">
-    <value>{0} ({1})</value>
-  </data>
-  <data name="Explore_BetweenDates" xml:space="preserve">
-    <value>Entre deux dates</value>
-  </data>
-  <data name="Explore_DateFrom" xml:space="preserve">
-    <value>Du</value>
-  </data>
-  <data name="Explore_DateTo" xml:space="preserve">
-    <value>Au</value>
-  </data>
-  <data name="Explore_DateFromName" xml:space="preserve">
-    <value>Du, premier jour inclus (jj/mm/aaaa)</value>
-  </data>
-  <data name="Explore_DateToName" xml:space="preserve">
-    <value>Au, dernier jour inclus (jj/mm/aaaa)</value>
-  </data>
-  <data name="Explore_DateFormatHint" xml:space="preserve">
-    <value>jj/mm/aaaa</value>
-  </data>
-  <data name="Format_DateInput" xml:space="preserve">
-    <value>d/M/yyyy</value>
-  </data>
-  <data name="Explore_DateEdgesHelp" xml:space="preserve">
-    <value>« Du » commence à 00:00 de son jour et « Au » inclut tout son jour. Saisissez les dates au format {0} ; vous pouvez laisser un côté vide.</value>
-  </data>
-  <data name="Explore_DateNotRecognized" xml:space="preserve">
-    <value>« {0} » n’est pas une date. L’intervalle n’a pas été appliqué et le filtre de date est inchangé. Saisissez-la au format {1}.</value>
-  </data>
-  <data name="Explore_DateNeedsOneSide" xml:space="preserve">
-    <value>Saisissez au moins une date, dans « Du » ou « Au ». L’intervalle n’a pas été appliqué et le filtre de date est inchangé.</value>
-  </data>
-  <data name="Explore_DateFromAfterTo" xml:space="preserve">
-    <value>« Du » est après « Au » : l’intervalle n’a pas été appliqué et le filtre de date est inchangé. Modifiez l’une des deux dates.</value>
-  </data>
-  <data name="Explore_PublishedBetweenChip" xml:space="preserve">
-    <value>Publié du {0} jusqu’avant le {1}</value>
-  </data>
-  <data name="Explore_UpdatedBetweenChip" xml:space="preserve">
-    <value>Mis à jour du {0} jusqu’avant le {1}</value>
-  </data>
-  <data name="Explore_PublishedBeforeChip" xml:space="preserve">
-    <value>Publié avant le {0}</value>
-  </data>
-  <data name="Explore_UpdatedBeforeChip" xml:space="preserve">
-    <value>Mis à jour avant le {0}</value>
-  </data>
-  <data name="Explore_View" xml:space="preserve">
-    <value>Vue</value>
-  </data>
-  <data name="Explore_ResultsView" xml:space="preserve">
-    <value>Afficher les résultats en cartes ou en liste</value>
-  </data>
-  <data name="Explore_Cards" xml:space="preserve">
-    <value>Cartes</value>
-  </data>
-  <data name="Explore_List" xml:space="preserve">
-    <value>Liste</value>
-  </data>
-  <data name="Explore_InYourLibrary" xml:space="preserve">
-    <value>Dans votre bibliothèque</value>
   </data>
   <data name="Explore_InYourLibraryName" xml:space="preserve">
     <value>{0} Dans votre bibliothèque.</value>
@@ -4335,15 +4071,6 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
   <data name="Settings_GameBananaCatalogAndImagesDetail" xml:space="preserve">
     <value>FrogLock interroge le catalogue GameBanana et ses miniatures, et télécharge les fichiers d’un mod lorsque vous le demandez, chaque fois uniquement avec votre autorisation.</value>
   </data>
-  <data name="Explore_FullPassOnRequest" xml:space="preserve">
-    <value>Pour rechercher dans tout le catalogue, appuyez sur « Actualiser » : il le télécharge une fois depuis GameBanana, à raison d’une page par seconde.</value>
-  </data>
-  <data name="Explore_FullPassOnRequestPages" xml:space="preserve">
-    <value>Pour rechercher dans tout le catalogue, appuyez sur « Actualiser » : il télécharge une fois ses {0} pages depuis GameBanana, à raison d’une par seconde.</value>
-  </data>
-  <data name="Explore_AmongSaved" xml:space="preserve">
-    <value>{0} {1} parmi ce qui est enregistré</value>
-  </data>
   <data name="ModDetail_ViewOnGameBanana" xml:space="preserve">
     <value>Voir sur GameBanana</value>
   </data>
@@ -4353,35 +4080,11 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
   <data name="ModDetail_TheBrowserDidNotOpen" xml:space="preserve">
     <value>Votre navigateur ne s’est pas ouvert. Rien n’a changé : copiez l’adresse ci-dessus et ouvrez-la dans votre navigateur.</value>
   </data>
-  <data name="Explore_ViewsOnGameBanana" xml:space="preserve">
-    <value>{0} vues sur GameBanana</value>
-  </data>
-  <data name="Explore_AuthorAndCategory" xml:space="preserve">
-    <value>Auteur et catégorie</value>
-  </data>
-  <data name="Explore_RatingHeader" xml:space="preserve">
-    <value>Note</value>
-  </data>
-  <data name="Explore_LikesHeader" xml:space="preserve">
-    <value>J’aime sur GameBanana</value>
-  </data>
-  <data name="Explore_ViewsHeader" xml:space="preserve">
-    <value>Vues sur GameBanana</value>
-  </data>
   <data name="Explore_ClearSearch" xml:space="preserve">
     <value>Effacer la recherche</value>
   </data>
   <data name="Explore_ClearSearchAndFilters" xml:space="preserve">
     <value>Effacer la recherche et les filtres</value>
-  </data>
-  <data name="Explore_AdultBlurredChip" xml:space="preserve">
-    <value>Contenu pour adultes : flouté</value>
-  </data>
-  <data name="Explore_AdultShownChip" xml:space="preserve">
-    <value>Contenu pour adultes : affiché</value>
-  </data>
-  <data name="Explore_CategoryChildren" xml:space="preserve">
-    <value>Sous-catégories de {0}. {1}.</value>
   </data>
   <data name="Profiles_SelectedChangesInGameRev" xml:space="preserve">
     <value>Choisi · changements non appliqués · en jeu : rév. {0}</value>
@@ -4449,9 +4152,6 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
   <data name="Common_Filters" xml:space="preserve">
     <value>Filtres</value>
   </data>
-  <data name="Library_FiltersNamed" xml:space="preserve">
-    <value>Filtres : état, héros et source</value>
-  </data>
   <data name="PlanReview_TargetInstallation" xml:space="preserve">
     <value>Installation cible</value>
   </data>
@@ -4494,23 +4194,8 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
   <data name="Activity_ChooseARow" xml:space="preserve">
     <value>Choisissez une ligne pour lire son détail complet.</value>
   </data>
-  <data name="Explore_FiltersNamed" xml:space="preserve">
-    <value>Filtres : catégories et héros, auteur, date et contenu pour adultes</value>
-  </data>
-  <data name="Explore_FilterSections" xml:space="preserve">
-    <value>Sections de filtres</value>
-  </data>
-  <data name="Explore_LikesCount" xml:space="preserve">
-    <value>{0} j’aime</value>
-  </data>
-  <data name="Explore_ViewsCount" xml:space="preserve">
-    <value>{0} vues</value>
-  </data>
   <data name="Explore_FiguresFrom" xml:space="preserve">
     <value>Dates et chiffres de {0}</value>
-  </data>
-  <data name="Explore_AdultSavedNote" xml:space="preserve">
-    <value>Ce que vous choisissez ici est enregistré dans Paramètres.</value>
   </data>
   <data name="ModDetail_MoreFacts" xml:space="preserve">
     <value>Plus de détails</value>
@@ -4526,9 +4211,6 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
   </data>
   <data name="Shell_InGameStatus" xml:space="preserve">
     <value>En jeu : {0}</value>
-  </data>
-  <data name="Explore_Count" xml:space="preserve">
-    <value>{0} {1}</value>
   </data>
   <data name="Order_LayerPosition" xml:space="preserve">
     <value>Couche {0}, position {1}</value>
@@ -4719,9 +4401,6 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
   <data name="Shell_ApplyNow" xml:space="preserve">
     <value>Appliquer</value>
   </data>
-  <data name="Library_SortBy" xml:space="preserve">
-    <value>Trier par</value>
-  </data>
   <data name="PlanReview_LineOfGameinfogiLoadsAfter" xml:space="preserve">
     <value>Ligne {0} de gameinfo.gi, d’un autre programme : se charge après les dossiers FrogLock. FrogLock n’y touche pas ; là où les deux modifient la même chose, la vôtre l’emporte.</value>
   </data>
@@ -4742,18 +4421,6 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
   </data>
   <data name="Onboarding_WhyItCannotBeApplied" xml:space="preserve">
     <value>Pourquoi il ne peut pas être appliqué</value>
-  </data>
-  <data name="Library_HeroChip" xml:space="preserve">
-    <value>Héros : {0}</value>
-  </data>
-  <data name="Library_Hero" xml:space="preserve">
-    <value>Héros</value>
-  </data>
-  <data name="Library_HeroFilter" xml:space="preserve">
-    <value>Filtre de héros</value>
-  </data>
-  <data name="Library_NoHeroInTheLibrary" xml:space="preserve">
-    <value>Aucun mod de votre bibliothèque n’est un skin de héros GameBanana.</value>
   </data>
   <data name="Library_NotImportedOne" xml:space="preserve">
     <value>« {0} » n’a pas été importé : seuls les fichiers .zip, .7z et .vpk sont importés ; FrogLock n’ouvre pas les fichiers .rar.</value>
@@ -4883,5 +4550,548 @@ Chaque fichier y est copié, avec son dossier, puis retiré du dossier FrogLock 
   </data>
   <data name="Tools_GameChangesInProgressHint" xml:space="preserve">
     <value>Les modifications que FrogLock applique au jeu, les parties que vous lancez et ce que vous sortez du dossier apparaissent ici pendant leur durée, avec leur phase et un moyen de les annuler.</value>
+  </data>
+  <data name="Library_BackToMyModsAltLeft" xml:space="preserve">
+    <value>Retour à « Mes mods », Alt+Left</value>
+  </data>
+  <data name="Library_Checking" xml:space="preserve">
+    <value>Vérification</value>
+  </data>
+  <data name="Library_ChooseFile" xml:space="preserve">
+    <value>Choisir le fichier</value>
+  </data>
+  <data name="Library_ChooseWhichFile" xml:space="preserve">
+    <value>Choisissez le fichier à utiliser</value>
+  </data>
+  <data name="Library_FromYourComputer" xml:space="preserve">
+    <value>Fichier de votre ordinateur</value>
+  </data>
+  <data name="Library_GameInterfaceLayout" xml:space="preserve">
+    <value>Mise en page de l’interface du jeu : peut contenir du code</value>
+  </data>
+  <data name="Library_GameInterfaceStyle" xml:space="preserve">
+    <value>Style de l’interface du jeu : ne peut pas contenir de code</value>
+  </data>
+  <data name="Library_InProfile" xml:space="preserve">
+    <value>Profil « {0} »</value>
+  </data>
+  <data name="Library_LoadOrder" xml:space="preserve">
+    <value>Ordre de chargement</value>
+  </data>
+  <data name="Library_LocalFile" xml:space="preserve">
+    <value>Fichier local</value>
+  </data>
+  <data name="Library_NoModMatches" xml:space="preserve">
+    <value>Aucun mod ne correspond. Vos mods sont toujours là : modifiez la recherche ou retirez les filtres.</value>
+  </data>
+  <data name="Library_OnYourComputer" xml:space="preserve">
+    <value>Sur votre ordinateur</value>
+  </data>
+  <data name="Library_ReasonInterfaceCode" xml:space="preserve">
+    <value>Contient du code de l’interface du jeu</value>
+  </data>
+  <data name="Library_ReasonNoReport" xml:space="preserve">
+    <value>Aucun rapport d’inspection</value>
+  </data>
+  <data name="Library_ReasonNotDecided" xml:space="preserve">
+    <value>Attend votre décision</value>
+  </data>
+  <data name="Library_ReasonProgram" xml:space="preserve">
+    <value>Contient un programme</value>
+  </data>
+  <data name="Library_ReasonScript" xml:space="preserve">
+    <value>Contient un script</value>
+  </data>
+  <data name="Library_ReviewBecause" xml:space="preserve">
+    <value>{0} : examiner</value>
+  </data>
+  <data name="Library_ReviewExplanation" xml:space="preserve">
+    <value>{0}. Rien n’y est exécuté, et FrogLock ne le copie pas dans le jeu tant que vous n’avez pas décidé. Approuvez ces fichiers pour l’utiliser ou laissez-le bloqué.</value>
+  </data>
+  <data name="Library_Select" xml:space="preserve">
+    <value>Sélectionner</value>
+  </data>
+  <data name="Library_SelectSeveral" xml:space="preserve">
+    <value>Sélectionner plusieurs mods pour les activer, les désactiver ou les retirer en une fois</value>
+  </data>
+  <data name="Library_Show" xml:space="preserve">
+    <value>Afficher</value>
+  </data>
+  <data name="Library_StopSelecting" xml:space="preserve">
+    <value>Arrêter la sélection</value>
+  </data>
+  <data name="Library_StopUsingUpdates" xml:space="preserve">
+    <value>Annuler les mises à jour : les téléchargements continuent dans Téléchargements et rien d’installé ne change</value>
+  </data>
+  <data name="Library_TechnicalDetails" xml:space="preserve">
+    <value>Détails techniques</value>
+  </data>
+  <data name="Library_Update" xml:space="preserve">
+    <value>Mettre à jour</value>
+  </data>
+  <data name="Library_UpdateAll" xml:space="preserve">
+    <value>Tout mettre à jour ({0})</value>
+  </data>
+  <data name="Library_UpdateNamed" xml:space="preserve">
+    <value>Mettre à jour {0}</value>
+  </data>
+  <data name="Library_UpdatePercent" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="Library_UpdateWaitsForYou" xml:space="preserve">
+    <value>La nouvelle version attend votre décision : choisissez le fichier à utiliser ou examinez son contenu. D’ici là, vous gardez la version actuelle.</value>
+  </data>
+  <data name="Library_Updated" xml:space="preserve">
+    <value>Mis à jour</value>
+  </data>
+  <data name="Library_UpdatingOf" xml:space="preserve">
+    <value>Mise à jour {0} sur {1}</value>
+  </data>
+  <data name="Library_WithNotices" xml:space="preserve">
+    <value>Avec alertes</value>
+  </data>
+  <data name="Explore_TypeSkins" xml:space="preserve">
+    <value>Skins</value>
+  </data>
+  <data name="Explore_TypeFixes" xml:space="preserve">
+    <value>Confort et correctifs</value>
+  </data>
+  <data name="Explore_TypeAnimations" xml:space="preserve">
+    <value>Animations</value>
+  </data>
+  <data name="Explore_TypeModels" xml:space="preserve">
+    <value>Modèles</value>
+  </data>
+  <data name="Explore_TypeMaps" xml:space="preserve">
+    <value>Cartes</value>
+  </data>
+  <data name="Explore_TypeOther" xml:space="preserve">
+    <value>Autres</value>
+  </data>
+  <data name="Explore_Trending" xml:space="preserve">
+    <value>Tendances</value>
+  </data>
+  <data name="Explore_Newest" xml:space="preserve">
+    <value>Nouveautés</value>
+  </data>
+  <data name="Explore_FindHero" xml:space="preserve">
+    <value>Chercher un héros</value>
+  </data>
+  <data name="Explore_NoHeroMatches" xml:space="preserve">
+    <value>Aucun héros ne correspond.</value>
+  </data>
+  <data name="Explore_NoHeroesYet" xml:space="preserve">
+    <value>Les héros arrivent avec les catégories de GameBanana. Ils sont demandés une fois, pendant que vous parcourez.</value>
+  </data>
+  <data name="Explore_DownloadName" xml:space="preserve">
+    <value>Télécharger {0}</value>
+  </data>
+  <data name="Settings_Updates" xml:space="preserve">
+    <value>Mises à jour</value>
+  </data>
+  <data name="Settings_CheckForFrogLockUpdates" xml:space="preserve">
+    <value>Rechercher les mises à jour de FrogLock</value>
+  </data>
+  <data name="AppUpdate_Sends" xml:space="preserve">
+    <value>Votre adresse IP et la version de FrogLock, à l’ouverture, quand vous appuyez sur « Vérifier maintenant » et lors de la mise à jour. Rien de votre bibliothèque.</value>
+  </data>
+  <data name="AppUpdate_ConsentKeywords" xml:space="preserve">
+    <value>mises à jour github réseau internet autorisation version</value>
+  </data>
+  <data name="AppUpdate_SidebarLabel" xml:space="preserve">
+    <value>Nouvelle version</value>
+  </data>
+  <data name="AppUpdate_SidebarName" xml:space="preserve">
+    <value>Nouvelle version de FrogLock : {0}. Ouvre Paramètres › Mises à jour.</value>
+  </data>
+  <data name="AppUpdate_Title" xml:space="preserve">
+    <value>Version de FrogLock</value>
+  </data>
+  <data name="AppUpdate_Consequence" xml:space="preserve">
+    <value>FrogLock cherche les nouvelles versions sur sa page GitHub et n’installe que ce que FrogSpace Studio a signé. La mise à jour ne touche ni à vos mods, ni à vos profils, ni à vos paramètres.</value>
+  </data>
+  <data name="AppUpdate_Keywords" xml:space="preserve">
+    <value>mise à jour mettre à jour nouvelle version release github télécharger installer</value>
+  </data>
+  <data name="AppUpdate_NotChecked" xml:space="preserve">
+    <value>Pas encore vérifié</value>
+  </data>
+  <data name="AppUpdate_Checking" xml:space="preserve">
+    <value>Vérification…</value>
+  </data>
+  <data name="AppUpdate_UpToDate" xml:space="preserve">
+    <value>À jour</value>
+  </data>
+  <data name="AppUpdate_Available" xml:space="preserve">
+    <value>Version {0} disponible</value>
+  </data>
+  <data name="AppUpdate_Downloading" xml:space="preserve">
+    <value>Téléchargement de la {0}</value>
+  </data>
+  <data name="AppUpdate_Closing" xml:space="preserve">
+    <value>Installation de la {0}</value>
+  </data>
+  <data name="AppUpdate_CouldNotCheck" xml:space="preserve">
+    <value>Vérification impossible</value>
+  </data>
+  <data name="AppUpdate_Rejected" xml:space="preserve">
+    <value>Avis refusé</value>
+  </data>
+  <data name="AppUpdate_Withdrawn" xml:space="preserve">
+    <value>Vérification retirée</value>
+  </data>
+  <data name="AppUpdate_NotConfigured" xml:space="preserve">
+    <value>Indisponible dans cette compilation</value>
+  </data>
+  <data name="AppUpdate_YouHave" xml:space="preserve">
+    <value>Vous avez la {0}.</value>
+  </data>
+  <data name="AppUpdate_CheckedAt" xml:space="preserve">
+    <value>Vous avez la {0}. Vérifié le {1} à {2}.</value>
+  </data>
+  <data name="AppUpdate_ReleaseFacts" xml:space="preserve">
+    <value>Vous avez la {0}. Publiée le {1} · {2} · signée par FrogSpace Studio.</value>
+  </data>
+  <data name="AppUpdate_ClosingDetail" xml:space="preserve">
+    <value>Signature et empreinte vérifiées. FrogLock se ferme pour installer la {0} et se rouvre tout seul.</value>
+  </data>
+  <data name="AppUpdate_Unreachable" xml:space="preserve">
+    <value>Pas de connexion avec GitHub. Votre FrogLock reste tel quel ; la vérification reprend à sa prochaine ouverture.</value>
+  </data>
+  <data name="AppUpdate_NotPublished" xml:space="preserve">
+    <value>La dernière release n’a pas encore d’avis de version signé. Votre FrogLock reste tel quel.</value>
+  </data>
+  <data name="AppUpdate_Refused" xml:space="preserve">
+    <value>La réponse ne respectait pas les règles réseau de FrogLock et a été écartée. Rien n’a été installé.</value>
+  </data>
+  <data name="AppUpdate_RejectedDetail" xml:space="preserve">
+    <value>L’avis de version a été refusé : {0}. Rien n’est installé et votre FrogLock reste tel quel.</value>
+  </data>
+  <data name="AppUpdate_WithdrawnDetail" xml:space="preserve">
+    <value>Vous avez retiré la vérification : rien n’est demandé à GitHub. Autorisez-la ci-dessous pour vérifier à nouveau.</value>
+  </data>
+  <data name="AppUpdate_NotConfiguredDetail" xml:space="preserve">
+    <value>Cette compilation n’a pas les clés de FrogSpace Studio : elle n’accepte aucune mise à jour. Installez une version publiée sur GitHub.</value>
+  </data>
+  <data name="AppUpdate_WhatsNew" xml:space="preserve">
+    <value>Nouveautés</value>
+  </data>
+  <data name="AppUpdate_GameOpen" xml:space="preserve">
+    <value>Fermez Deadlock pour mettre à jour. La nouvelle version reste ici.</value>
+  </data>
+  <data name="AppUpdate_GameOperationPending" xml:space="preserve">
+    <value>Une modification du jeu est en cours ou attend une récupération. Mettez à jour quand elle est terminée.</value>
+  </data>
+  <data name="AppUpdate_CorruptDownload" xml:space="preserve">
+    <value>Le téléchargement ne correspondait pas à l’empreinte signée et a été supprimé. Rien n’a été installé ; réessayez.</value>
+  </data>
+  <data name="AppUpdate_DownloadFailed" xml:space="preserve">
+    <value>Le programme d’installation n’est pas arrivé complet. FrogLock reste tel quel ; réessayez plus tard.</value>
+  </data>
+  <data name="AppUpdate_Received" xml:space="preserve">
+    <value>{0} sur {1}</value>
+  </data>
+  <data name="AppUpdate_Update" xml:space="preserve">
+    <value>Mettre à jour</value>
+  </data>
+  <data name="AppUpdate_CheckNow" xml:space="preserve">
+    <value>Vérifier maintenant</value>
+  </data>
+  <data name="AppUpdate_UpdateHint" xml:space="preserve">
+    <value>FrogLock se ferme, installe la nouvelle version et se rouvre.</value>
+  </data>
+  <data name="AppUpdate_RejectMalformed" xml:space="preserve">
+    <value>ce n’est pas un avis valide</value>
+  </data>
+  <data name="AppUpdate_RejectUnknownKey" xml:space="preserve">
+    <value>il est signé par une clé que ce FrogLock ne connaît pas</value>
+  </data>
+  <data name="AppUpdate_RejectRevokedKey" xml:space="preserve">
+    <value>il est signé par une clé retirée</value>
+  </data>
+  <data name="AppUpdate_RejectBadSignature" xml:space="preserve">
+    <value>sa signature ne correspond pas à son contenu</value>
+  </data>
+  <data name="AppUpdate_RejectBadManifest" xml:space="preserve">
+    <value>il ne concerne pas FrogLock pour Windows</value>
+  </data>
+  <data name="AppUpdate_RejectRevocation" xml:space="preserve">
+    <value>seule la clé de réserve peut retirer des clés</value>
+  </data>
+  <data name="AppUpdate_RejectExpired" xml:space="preserve">
+    <value>il a expiré</value>
+  </data>
+  <data name="AppUpdate_RejectOlder" xml:space="preserve">
+    <value>il est plus ancien qu’un avis déjà vu</value>
+  </data>
+  <data name="Explore_TypeWips" xml:space="preserve">
+    <value>WiP</value>
+  </data>
+  <data name="Explore_TypeCollections" xml:space="preserve">
+    <value>Collections</value>
+  </data>
+  <data name="Explore_WipInDevelopment" xml:space="preserve">
+    <value>En développement</value>
+  </data>
+  <data name="Explore_WipOnHold" xml:space="preserve">
+    <value>En pause</value>
+  </data>
+  <data name="Explore_WipCompleted" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
+  <data name="Explore_WipOne" xml:space="preserve">
+    <value>WiP</value>
+  </data>
+  <data name="Explore_WipMany" xml:space="preserve">
+    <value>WiP</value>
+  </data>
+  <data name="Explore_CollectionOne" xml:space="preserve">
+    <value>collection</value>
+  </data>
+  <data name="Explore_CollectionMany" xml:space="preserve">
+    <value>collections</value>
+  </data>
+  <data name="Explore_CollectionTag" xml:space="preserve">
+    <value>Collection</value>
+  </data>
+  <data name="Explore_WipProgressName" xml:space="preserve">
+    <value>Avancement de {0}, selon son auteur.</value>
+  </data>
+  <data name="Explore_BackToCollections" xml:space="preserve">
+    <value>Retour aux collections, Esc</value>
+  </data>
+  <data name="Explore_NoWipMatches" xml:space="preserve">
+    <value>Aucun WiP ne correspond à la recherche et aux filtres.</value>
+  </data>
+  <data name="Explore_NoCollectionMatches" xml:space="preserve">
+    <value>Aucune collection ne correspond à la recherche.</value>
+  </data>
+  <data name="Explore_CollectionHasNothing" xml:space="preserve">
+    <value>Cette collection ne contient aucun mod Deadlock à afficher ici.</value>
+  </data>
+  <data name="Common_ByAuthor" xml:space="preserve">
+    <value>Par {0}</value>
+  </data>
+  <data name="Filters_Heroes" xml:space="preserve">
+    <value>Héros</value>
+  </data>
+  <data name="Filters_Categories" xml:space="preserve">
+    <value>Catégories</value>
+  </data>
+  <data name="Filters_NoCategories" xml:space="preserve">
+    <value>Les catégories arrivent avec le catalogue de GameBanana.</value>
+  </data>
+  <data name="Filters_MatchTitle" xml:space="preserve">
+    <value>Héros et catégories choisis</value>
+  </data>
+  <data name="Filters_Include" xml:space="preserve">
+    <value>Inclure</value>
+  </data>
+  <data name="Filters_Exclude" xml:space="preserve">
+    <value>Exclure</value>
+  </data>
+  <data name="Filters_HideOutdated" xml:space="preserve">
+    <value>Masquer les obsolètes</value>
+  </data>
+  <data name="Filters_Default" xml:space="preserve">
+    <value>Par défaut</value>
+  </data>
+  <data name="Filters_SortBy" xml:space="preserve">
+    <value>Tri : {0}</value>
+  </data>
+  <data name="Library_NoHeroesYet" xml:space="preserve">
+    <value>Les héros apparaissent ici quand vous avez un mod pour l’un d’eux.</value>
+  </data>
+  <data name="Explore_SectionMods" xml:space="preserve">
+    <value>Mods</value>
+  </data>
+  <data name="Explore_SectionsName" xml:space="preserve">
+    <value>Sections du catalogue</value>
+  </data>
+  <data name="Explore_ItemCount" xml:space="preserve">
+    <value>{0} mods</value>
+  </data>
+  <data name="Explore_ItemCountOne" xml:space="preserve">
+    <value>1 mod</value>
+  </data>
+  <data name="Collection_Download" xml:space="preserve">
+    <value>Télécharger la collection</value>
+  </data>
+  <data name="Collection_DownloadRest" xml:space="preserve">
+    <value>Télécharger le reste ({0})</value>
+  </data>
+  <data name="Collection_Ready" xml:space="preserve">
+    <value>Profil prêt</value>
+  </data>
+  <data name="Collection_Reading" xml:space="preserve">
+    <value>Lecture de la collection : {0} sur {1}</value>
+  </data>
+  <data name="Collection_Downloading" xml:space="preserve">
+    <value>Téléchargement {0} sur {1}</value>
+  </data>
+  <data name="Collection_Explains" xml:space="preserve">
+    <value>Le téléchargement crée le profil « {0} », le sélectionne et y active ces mods, et seulement là. Vos autres profils ne changent pas.</value>
+  </data>
+  <data name="Collection_ActiveIn" xml:space="preserve">
+    <value>{0} sur {1} activés dans « {2} ». Vos autres profils ne changent pas.</value>
+  </data>
+  <data name="Collection_NeedsChoiceOne" xml:space="preserve">
+    <value>1 mod a plusieurs fichiers : ouvrez-le ci-dessous et choisissez lequel utiliser.</value>
+  </data>
+  <data name="Collection_NeedsChoice" xml:space="preserve">
+    <value>{0} mods ont plusieurs fichiers : ouvrez-les ci-dessous et choisissez lequel utiliser.</value>
+  </data>
+  <data name="Collection_NeedsReviewOne" xml:space="preserve">
+    <value>1 mod est dans Mes mods sans être activé : il y est dit quoi vérifier ou choisir.</value>
+  </data>
+  <data name="Collection_NeedsReview" xml:space="preserve">
+    <value>{0} mods sont dans Mes mods sans être activés : il y est dit quoi vérifier ou choisir.</value>
+  </data>
+  <data name="Collection_FailedOne" xml:space="preserve">
+    <value>1 mod n’a pas pu être demandé à GameBanana. Réessayez avec « Télécharger le reste ».</value>
+  </data>
+  <data name="Collection_Failed" xml:space="preserve">
+    <value>{0} mods n’ont pas pu être demandés à GameBanana. Réessayez avec « Télécharger le reste ».</value>
+  </data>
+  <data name="Collection_NothingToInstallOne" xml:space="preserve">
+    <value>1 mod n’a aucun fichier que FrogLock puisse ouvrir : il n’est pas téléchargé.</value>
+  </data>
+  <data name="Collection_NothingToInstall" xml:space="preserve">
+    <value>{0} mods n’ont aucun fichier que FrogLock puisse ouvrir : ils ne sont pas téléchargés.</value>
+  </data>
+  <data name="Collection_HiddenNsfwOne" xml:space="preserve">
+    <value>1 mod NSFW est masqué par votre filtre : il n’est pas téléchargé.</value>
+  </data>
+  <data name="Collection_HiddenNsfw" xml:space="preserve">
+    <value>{0} mods NSFW sont masqués par votre filtre : ils ne sont pas téléchargés.</value>
+  </data>
+  <data name="Collection_UnsupportedOne" xml:space="preserve">
+    <value>1 élément n’est pas un mod de Deadlock : il n’est pas téléchargé.</value>
+  </data>
+  <data name="Collection_Unsupported" xml:space="preserve">
+    <value>{0} éléments ne sont pas des mods de Deadlock : ils ne sont pas téléchargés.</value>
+  </data>
+  <data name="Explore_SearchMods" xml:space="preserve">
+    <value>Rechercher des mods ou des auteurs</value>
+  </data>
+  <data name="Explore_SearchSounds" xml:space="preserve">
+    <value>Rechercher des sons ou des auteurs</value>
+  </data>
+  <data name="Explore_SearchWips" xml:space="preserve">
+    <value>Rechercher des WiP ou des auteurs</value>
+  </data>
+  <data name="Explore_SearchCollections" xml:space="preserve">
+    <value>Rechercher des collections</value>
+  </data>
+  <data name="Library_SearchYourMods" xml:space="preserve">
+    <value>Rechercher vos mods ou des auteurs</value>
+  </data>
+  <data name="Filters_AllHeroes" xml:space="preserve">
+    <value>Tous les héros</value>
+  </data>
+  <data name="Filters_AllCategories" xml:space="preserve">
+    <value>Toutes les catégories</value>
+  </data>
+  <data name="Filters_SelectedCount" xml:space="preserve">
+    <value>Sélection : {0}</value>
+  </data>
+  <data name="Filters_FindCategory" xml:space="preserve">
+    <value>Trouver une catégorie</value>
+  </data>
+  <data name="Filters_NoCategoryMatches" xml:space="preserve">
+    <value>Aucune catégorie ne correspond.</value>
+  </data>
+  <data name="Filters_Named" xml:space="preserve">
+    <value>{0} : {1}</value>
+  </data>
+  <data name="Filters_Reset" xml:space="preserve">
+    <value>Réinitialiser</value>
+  </data>
+  <data name="Filters_Match" xml:space="preserve">
+    <value>Critère</value>
+  </data>
+  <data name="Filters_IncludeHint" xml:space="preserve">
+    <value>N’afficher que les mods des héros et catégories choisis.</value>
+  </data>
+  <data name="Filters_ExcludeHint" xml:space="preserve">
+    <value>Masquer les mods des héros et catégories choisis.</value>
+  </data>
+  <data name="Filters_Updated" xml:space="preserve">
+    <value>Mis à jour</value>
+  </data>
+  <data name="Filters_Added" xml:space="preserve">
+    <value>Ajouté</value>
+  </data>
+  <data name="Filters_AnyTime" xml:space="preserve">
+    <value>N’importe quand</value>
+  </data>
+  <data name="Filters_LastDay" xml:space="preserve">
+    <value>24 dernières heures</value>
+  </data>
+  <data name="Filters_LastWeek" xml:space="preserve">
+    <value>7 derniers jours</value>
+  </data>
+  <data name="Filters_LastTwoWeeks" xml:space="preserve">
+    <value>14 derniers jours</value>
+  </data>
+  <data name="Filters_LastFourWeeks" xml:space="preserve">
+    <value>28 derniers jours</value>
+  </data>
+  <data name="Filters_ThisYear" xml:space="preserve">
+    <value>Cette année</value>
+  </data>
+  <data name="Filters_HideNsfw" xml:space="preserve">
+    <value>Masquer le NSFW</value>
+  </data>
+  <data name="Filters_OnlyNsfw" xml:space="preserve">
+    <value>NSFW uniquement</value>
+  </data>
+  <data name="Filters_RemoveChip" xml:space="preserve">
+    <value>Retirer le filtre « {0} »</value>
+  </data>
+  <data name="Filters_ExcludedChip" xml:space="preserve">
+    <value>Sauf {0}</value>
+  </data>
+  <data name="Explore_LoadingMore" xml:space="preserve">
+    <value>Chargement de la suite…</value>
+  </data>
+  <data name="Explore_KeepLooking" xml:space="preserve">
+    <value>Continuer la recherche</value>
+  </data>
+  <data name="Explore_FewMatchSoFar" xml:space="preserve">
+    <value>Peu de mods correspondent à ces filtres. Il peut y en avoir de plus anciens.</value>
+  </data>
+  <data name="Explore_CouldNotLoadMore" xml:space="preserve">
+    <value>Impossible de charger la suite : {0}</value>
+  </data>
+  <data name="Settings_StartupAndClosing" xml:space="preserve">
+    <value>Démarrage et fermeture</value>
+  </data>
+  <data name="Settings_KeepInBackground" xml:space="preserve">
+    <value>Rester en arrière-plan à la fermeture</value>
+  </data>
+  <data name="Settings_KeepInBackgroundConsequence" xml:space="preserve">
+    <value>Quand vous fermez la fenêtre, FrogLock reste à côté de l’horloge et s’ouvre plus vite. Pour le fermer complètement, utilisez Quitter sur son icône.</value>
+  </data>
+  <data name="Settings_KeepInBackgroundKeywords" xml:space="preserve">
+    <value>arrière-plan zone de notification icône horloge fermer quitter mémoire</value>
+  </data>
+  <data name="Settings_OpenWithWindows" xml:space="preserve">
+    <value>Ouvrir FrogLock au démarrage de Windows</value>
+  </data>
+  <data name="Settings_OpenWithWindowsConsequence" xml:space="preserve">
+    <value>S’il reste en arrière-plan, il démarre sans fenêtre, à côté de l’horloge.</value>
+  </data>
+  <data name="Settings_OpenWithWindowsKeywords" xml:space="preserve">
+    <value>démarrage session allumage automatique</value>
+  </data>
+  <data name="Settings_OpenWithWindowsBlocked" xml:space="preserve">
+    <value>Windows l’a désactivé. Activez FrogLock dans Paramètres Windows › Applications › Démarrage.</value>
+  </data>
+  <data name="Shell_TrayOpen" xml:space="preserve">
+    <value>Ouvrir FrogLock</value>
+  </data>
+  <data name="Shell_TrayQuit" xml:space="preserve">
+    <value>Quitter</value>
   </data>
 </root>

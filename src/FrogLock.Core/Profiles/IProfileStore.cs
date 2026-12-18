@@ -1,3 +1,4 @@
+using FrogLock.Core.Catalog;
 using FrogLock.Core.Common;
 
 namespace FrogLock.Core.Profiles;
@@ -47,6 +48,20 @@ public interface IProfileStore
     IReadOnlyList<Profile> Choosing(Guid entryId);
 
     IReadOnlyList<RevisionRef> Containing(Guid entryId);
+
+    Profile? OfCollection(ProviderItemId collection);
+
+    Profile? OfCollection(WriteTransaction batch, ProviderItemId collection);
+
+    void LinkCollection(WriteTransaction batch, Guid profileId, ProviderItemId collection);
+
+    void Await(WriteTransaction batch, Guid profileId, IReadOnlyList<ProviderItemId> items);
+
+    IReadOnlyList<Guid> Awaiting(ProviderItemId item);
+
+    IReadOnlyList<ProviderItemId> AwaitedBy(Guid profileId);
+
+    void StopAwaiting(WriteTransaction batch, Guid profileId, ProviderItemId item);
 }
 
 public sealed record RevisionRef(Profile Profile, Guid RevisionId, int Sequence, DateTimeOffset SavedAt, Guid? OperationId);

@@ -25,6 +25,9 @@
     <DataTemplate DataType="explore:ExploreViewModel">
       <explore:ExploreView />
     </DataTemplate>
+    <DataTemplate DataType="explore:CollectionViewModel">
+      <explore:CollectionView />
+    </DataTemplate>
     <DataTemplate DataType="detail:ModDetailViewModel">
       <detail:ModDetailView />
     </DataTemplate>
@@ -73,6 +76,7 @@
         <ResourceInclude Source="/Theme/Icons.axaml" />
         <ResourceInclude Source="/Theme/Brand.axaml" />
         <ResourceInclude Source="/Theme/ControlThemes/Buttons.axaml" />
+        <ResourceInclude Source="/Theme/ControlThemes/Dropdowns.axaml" />
         <ResourceInclude Source="/Theme/ControlThemes/Lists.axaml" />
         <ResourceInclude Source="/Theme/ControlThemes/Marks.axaml" />
         <ResourceInclude Source="/Theme/ControlThemes/Notices.axaml" />

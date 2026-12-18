@@ -1,0 +1,147 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:FrogLock.Desktop.Controls">
+  <ControlTheme x:Key="{x:Type controls:Dropdown}" TargetType="controls:Dropdown">
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="MinHeight" Value="{DynamicResource BarHeight}" />
+    <Setter Property="Padding" Value="{DynamicResource Pad2}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <ToggleButton Name="PART_Toggle"
+                        MinWidth="0"
+                        MinHeight="{TemplateBinding MinHeight}"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Stretch"
+                        IsChecked="{Binding IsOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                        AutomationProperties.Name="{TemplateBinding SpokenName}">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Panel Width="{DynamicResource IconRow}" Height="{DynamicResource IconRow}" Margin="{DynamicResource DropdownIconGap}"
+                     IsVisible="{TemplateBinding Icon, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <Viewbox Classes="glyph" IsVisible="{Binding !#PART_Image.HasImage}"><Path Data="{TemplateBinding Icon}" /></Viewbox>
+                <controls:ImageSlot Name="PART_Image" Source="{TemplateBinding Image}" />
+              </Panel>
+              <TextBlock Grid.Column="1" Text="{TemplateBinding Text}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="{DynamicResource DropdownTextMaxWidth}" HorizontalAlignment="Left" />
+              <Path Grid.Column="2" Classes="disclosure" Margin="{DynamicResource DropdownArrowGap}" />
+            </Grid>
+          </ToggleButton>
+          <Popup Name="PART_Popup"
+                 IsOpen="{Binding IsOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                 PlacementTarget="{Binding #PART_Toggle}"
+                 VerticalOffset="{DynamicResource Space1}"
+                 ShouldUseOverlayLayer="True"
+                 IsLightDismissEnabled="True"
+                 OverlayDismissEventPassThrough="False">
+            <Border Background="{DynamicResource RaisedBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="{DynamicResource BorderThin}"
+                    CornerRadius="{DynamicResource RadiusPanel}"
+                    Padding="{TemplateBinding Padding}"
+                    KeyboardNavigation.TabNavigation="Cycle">
+              <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </Border>
+          </Popup>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^[IsMarked=True] /template/ ToggleButton#PART_Toggle">
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="PickRow" TargetType="CheckBox">
+    <Setter Property="MinHeight" Value="{DynamicResource RowHeight}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeLabel}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Border Background="{TemplateBinding Background}" CornerRadius="{DynamicResource RadiusControl}" Padding="{DynamicResource CellPadding}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
+              <Panel Width="{DynamicResource IconRow}">
+                <Viewbox Name="PART_Mark" Classes="glyph brand" IsVisible="False" VerticalAlignment="Center"><Path Data="{DynamicResource IconCheck}" /></Viewbox>
+              </Panel>
+              <ContentPresenter Grid.Column="1" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" VerticalAlignment="Center" />
+            </Grid>
+          </Border>
+          <Border Name="PART_FocusRing"
+                  BorderThickness="{DynamicResource FocusRingThickness}"
+                  BorderBrush="{DynamicResource FocusBrush}"
+                  CornerRadius="{DynamicResource RadiusControl}"
+                  IsVisible="False" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:checked">
+      <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+    </Style>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+    </Style>
+    <Style Selector="^:checked /template/ Viewbox#PART_Mark">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="SegmentItem" TargetType="ListBoxItem">
+    <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeLabel}" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Border Name="PART_Segment"
+                  BorderBrush="Transparent"
+                  BorderThickness="{DynamicResource BorderThin}"
+                  CornerRadius="{DynamicResource RadiusControl}">
+            <ContentPresenter Name="PART_ContentPresenter" Foreground="{TemplateBinding Foreground}" Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <Border Name="PART_FocusRing"
+                  BorderThickness="{DynamicResource FocusRingThickness}"
+                  BorderBrush="{DynamicResource FocusBrush}"
+                  CornerRadius="{DynamicResource RadiusControl}"
+                  IsVisible="False" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover, ^:selected">
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="^:selected /template/ Border#PART_Segment">
+      <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="SegmentList" TargetType="ListBox">
+    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+    <Setter Property="ItemContainerTheme" Value="{StaticResource SegmentItem}" />
+    <Setter Property="SelectionMode" Value="Single,AlwaysSelected" />
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <UniformGrid Rows="1" />
+      </ItemsPanelTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="{DynamicResource BorderThin}" CornerRadius="{DynamicResource RadiusPanel}">
+          <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+</ResourceDictionary>

@@ -142,9 +142,6 @@
         </Panel>
       </ControlTemplate>
     </Setter>
-    <Style Selector="^[(shell|WindowLayout.Mode)=Medium] /template/ Border#PART_DragStrip">
-      <Setter Property="Height" Value="{DynamicResource WindowButtonStripMedium}" />
-    </Style>
     <Style Selector="^[(shell|WindowLayout.Mode)=Narrow] /template/ Border#PART_DragStrip">
       <Setter Property="Height" Value="{DynamicResource WindowButtonStripNarrow}" />
     </Style>

@@ -6,6 +6,7 @@ using FrogLock.Core.Catalog;
 using FrogLock.Core.Inspection.Media;
 using FrogLock.Core.Settings;
 using FrogLock.Desktop.Controls;
+using FrogLock.Desktop.Features.Filters;
 using FrogLock.Desktop.Localization;
 using FrogLock.Desktop.Navigation;
 using FrogLock.Desktop.Shell;
@@ -23,27 +24,11 @@ public enum ExplorePhase
     Failed,
 }
 
-public enum ExplorePanel
-{
-    None,
-    Categories,
-    Author,
-    Dates,
-
-    Adult,
-}
-
-public sealed partial class FilterSectionOption(ExplorePanel panel, string text) : ObservableObject
-{
-    public ExplorePanel Panel { get; } = panel;
-
-    [ObservableProperty]
-    public partial string Text { get; set; } = text;
-}
-
 public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
 {
     public static readonly TimeSpan SearchDelay = TimeSpan.FromMilliseconds(300);
+
+    private const int FewCards = 12;
 
     public static readonly TimeSpan SkeletonDelay = TimeSpan.FromMilliseconds(150);
 
@@ -61,51 +46,56 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
     private readonly RequestThumbnail? _thumbnails;
     private readonly GetCardFacts? _facts;
     private readonly AppState? _library;
-    private readonly HashSet<long> _include = [];
-    private readonly HashSet<long> _exclude = [];
+    private readonly Overlays? _overlays;
+    private readonly GetCategories? _categories;
+    private readonly GetCollectionCover? _covers;
 
-    private readonly HashSet<long> _expanded = [];
     private readonly Dictionary<CatalogSection, Task> _syncs = [];
     private readonly HashSet<CatalogSection> _resuming = [];
-    private readonly CancellationTokenSource _lifetime = new();
+    private CancellationTokenSource _lifetime = new();
+
+    private IReadOnlyList<CatalogCategory> _modTree = [];
+
+    private IReadOnlyList<CatalogCategory> _heroTree = [];
+
     private IReadOnlyList<CatalogCategory> _tree = [];
     private CancellationToken _loads;
     private CancellationTokenSource? _typing;
     private CancellationTokenSource? _inflight;
     private CatalogQuery? _requested;
-    private (DateOnly? From, DateOnly? To)? _days;
     private HashSet<ProviderItemId> _held = [];
     private long _generation;
     private long _factsGeneration;
 
     private static readonly TimeSpan _factsDelay = TimeSpan.FromMilliseconds(300);
     private bool _applying;
-    private double _cardPixels;
-    private FilterSectionOption _filterSection;
+
+    private AdultContentPolicy? _policyShown;
+
+    private CatalogBookmark _bookmark = CatalogBookmark.Start;
+    private readonly HashSet<ProviderItemId> _shown = [];
+    private bool _isEnd;
+    private int _hiddenAdult;
 
     public ExploreViewModel(SearchCatalog search, ComplementSearch complement, SyncCatalog sync, CatalogAccess access, RecordConsent consent,
         UpdateSetting update, CurrentSettings settings, INavigator navigator, TimeProvider time, RequestThumbnail? thumbnails = null, AppState? library = null,
-        GetCardFacts? facts = null)
+        GetCardFacts? facts = null, Overlays? overlays = null, GetCategories? categories = null, GetCollectionCover? covers = null)
     {
         ArgumentNullException.ThrowIfNull(settings);
         _settings = settings;
+        _categories = categories;
+        _covers = covers;
         _thumbnails = thumbnails;
         _facts = facts;
         _library = library;
+        _overlays = overlays;
         if (library is not null)
         {
             _held = Held(library.Snapshot);
             library.PropertyChanged += OnLibraryChanged;
         }
 
-        Cards.CollectionChanged += (_, change) =>
-        {
-            MarkHeld(change.NewItems?.OfType<CatalogCard>() ?? []);
-            if (Selected is { } selected && !Cards.Contains(selected))
-            {
-                Selected = null;
-            }
-        };
+        Cards.CollectionChanged += (_, change) => MarkHeld(change.NewItems?.OfType<CatalogCard>() ?? []);
         _search = search;
         _complement = complement;
         _sync = sync;
@@ -114,78 +104,49 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         _update = update;
         _navigator = navigator;
         _time = time;
+        Filters = new FilterBarViewModel(NsfwFilter.Hide, time, thumbnails);
+        Filters.ShowNsfw(NsfwOf(settings.Get(SettingsRegistry.AdultContent)));
+        Filters.Changed += OnFiltersChanged;
+        Filters.SortChanged += OnSortChanged;
         _applying = true;
-        Adult = AdultOptions.First(option => option.Value == settings.Get(SettingsRegistry.AdultContent));
-        Section = Sections[0];
-        Sort = SortOptions[0];
-        DateField = DateFields[1];
-        DatePreset = DatePresets[0];
-        Layout = Layouts[0];
+        SelectedSection = Sections[0];
         _applying = false;
-        _filterSection = FilterSections[0];
-        UpdateSectionTexts();
     }
 
-    public static IReadOnlyList<LayoutOption> Layouts => [new(ExploreLayout.Cards, Strings.Explore_Cards), new(ExploreLayout.List, Strings.Explore_List)];
+    public static IReadOnlyList<int> SkeletonCards { get; } = [.. Enumerable.Range(0, 12)];
 
-    public static IReadOnlyList<SectionOption> Sections => [new(CatalogSection.Mod, Strings.Explore_Mods), new(CatalogSection.Sound, Strings.Explore_Sounds)];
-
-    public static IReadOnlyList<AdultOption> AdultOptions =>
-        [new(AdultContentPolicy.Hide, Strings.Common_Hide), new(AdultContentPolicy.Blur, Strings.Common_Blur), new(AdultContentPolicy.Show, Strings.Common_Show)];
-
-    public static IReadOnlyList<DateFieldOption> DateFields =>
-        [new(CatalogDateField.Added, Strings.Explore_Published), new(CatalogDateField.Updated, Strings.Explore_UpdatedField)];
-
-    public static IReadOnlyList<DatePresetOption> DatePresets =>
+    public static IReadOnlyList<SectionOption> Sections =>
     [
-        new(DatePresetKind.Any, Strings.Explore_AnyDate),
-        new(DatePresetKind.Day, Strings.Explore_Last24Hours),
-        new(DatePresetKind.Week, Strings.Explore_Last7Days),
-        new(DatePresetKind.TwoWeeks, Strings.Explore_Last14Days),
-        new(DatePresetKind.FourWeeks, Strings.Explore_Last28Days),
-        new(DatePresetKind.Year, Strings.Explore_ThisYear),
-        new(DatePresetKind.Between, Strings.Explore_BetweenDates),
+        new(CatalogSection.Mod, Strings.Explore_SectionMods),
+        new(CatalogSection.Collection, Strings.Explore_TypeCollections),
+        new(CatalogSection.Sound, Strings.Explore_Sounds),
+        new(CatalogSection.Wip, Strings.Explore_TypeWips),
     ];
 
-    public static IReadOnlyList<int> SkeletonCards { get; } = [.. Enumerable.Range(0, 8)];
+    public FilterBarViewModel Filters { get; }
 
-    public ObservableCollection<SortOption> SortOptions { get; } = [.. Sorts(withText: false)];
-
-    public ObservableCollection<CategoryRow> CategoryRows { get; } = [];
-
-    public ObservableCollection<ExploreChip> Chips { get; } = [];
+    public event Action? Restarted;
 
     public ObservableCollection<CatalogCard> Cards { get; } = [];
 
-    public ObservableCollection<CardRow> Rows { get; } = [];
-
     public ObservableCollection<ExploreStatus> Statuses { get; } = [];
 
-    public IReadOnlyList<FilterSectionOption> FilterSections { get; } =
-    [
-        new(ExplorePanel.Categories, Strings.Explore_CategoriesAndHeroes),
-        new(ExplorePanel.Author, Strings.Explore_Author),
-        new(ExplorePanel.Dates, Strings.Explore_Date),
-        new(ExplorePanel.Adult, Strings.Explore_AdultContent),
-    ];
-
-    public FilterSectionOption FilterSection
-    {
-        get => _filterSection;
-        set
-        {
-            if (value is not null && SetProperty(ref _filterSection, value) && IsPanelOpen)
-            {
-                OpenPanel = value.Panel;
-            }
-        }
-    }
-
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(MetricHeader))]
-    public partial SectionOption Section { get; set; }
+    [NotifyPropertyChangedFor(nameof(SearchPlaceholder), nameof(CanSync))]
+    [NotifyCanExecuteChangedFor(nameof(RefreshCommand))]
+    public partial SectionOption SelectedSection { get; set; }
 
-    public string MetricHeader => Section?.Value == CatalogSection.Sound ? Strings.Explore_ViewsHeader : Strings.Explore_LikesHeader;
+    public CatalogSection Section => SelectedSection?.Value ?? CatalogSection.Mod;
+
+    public bool CanSync => SyncCatalog.Covers(Section);
+
+    public string SearchPlaceholder => Section switch
+    {
+        CatalogSection.Sound => Strings.Explore_SearchSounds,
+        CatalogSection.Wip => Strings.Explore_SearchWips,
+        CatalogSection.Collection => Strings.Explore_SearchCollections,
+        _ => Strings.Explore_SearchMods,
+    };
 
     [ObservableProperty]
     public partial string? SyncText { get; private set; }
@@ -194,46 +155,10 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
     public partial string Search { get; set; } = "";
 
     [ObservableProperty]
-    public partial SortOption Sort { get; set; }
-
-    [ObservableProperty]
-    public partial AdultOption Adult { get; set; }
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsCategoriesOpen), nameof(IsAuthorOpen), nameof(IsDatesOpen), nameof(IsAdultOpen), nameof(IsPanelOpen))]
-    public partial ExplorePanel OpenPanel { get; set; }
-
-    [ObservableProperty]
-    public partial string CategorySearch { get; set; } = "";
-
-    [ObservableProperty]
-    public partial string AuthorDraft { get; set; } = "";
-
-    [ObservableProperty]
-    public partial DateFieldOption DateField { get; set; }
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsBetweenDates))]
-    public partial DatePresetOption DatePreset { get; set; }
-
-    [ObservableProperty]
-    public partial string DateFromDraft { get; set; } = "";
-
-    [ObservableProperty]
-    public partial string DateToDraft { get; set; } = "";
-
-    [ObservableProperty]
-    public partial string? DateError { get; private set; }
-
-    public static string DatesHelpText => Localized.Format(Strings.Explore_DateEdgesHelp, Strings.Explore_DateFormatHint);
-
-    public bool IsBetweenDates => DatePreset?.Value == DatePresetKind.Between;
-
-    [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsBlocked), nameof(IsLoading), nameof(IsFailed), nameof(HasCards), nameof(IsEmpty), nameof(CanSearch),
-        nameof(HasFooter), nameof(EmptyText), nameof(CanAskProvider),
+        nameof(EmptyText), nameof(CanAskProvider),
         nameof(IsPlainEmpty))]
-    [NotifyCanExecuteChangedFor(nameof(NextPageCommand), nameof(PreviousPageCommand), nameof(RefreshCommand))]
+    [NotifyCanExecuteChangedFor(nameof(RefreshCommand))]
     public partial ExplorePhase Phase { get; private set; } = ExplorePhase.Loading;
 
     [ObservableProperty]
@@ -241,10 +166,19 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
     public partial CatalogFailure? Failure { get; private set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(PageText), nameof(TotalText), nameof(SavedText), nameof(HiddenText), nameof(HasCards), nameof(IsEmpty),
+    [NotifyPropertyChangedFor(nameof(SavedText), nameof(HiddenText), nameof(HasCards), nameof(IsEmpty),
         nameof(EmptyText), nameof(CanAskProvider), nameof(IsPlainEmpty), nameof(CorrectionText))]
-    [NotifyCanExecuteChangedFor(nameof(NextPageCommand), nameof(PreviousPageCommand))]
     public partial CatalogResults? Results { get; private set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsEmpty), nameof(CanAskProvider), nameof(IsPlainEmpty))]
+    public partial bool IsLoadingMore { get; private set; }
+
+    [ObservableProperty]
+    public partial bool CanKeepLooking { get; private set; }
+
+    [ObservableProperty]
+    public partial string? MoreFailure { get; private set; }
 
     [ObservableProperty]
     public partial string? Notice { get; private set; }
@@ -258,9 +192,6 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
 
     [ObservableProperty]
     public partial bool ShowsImages { get; private set; }
-
-    [ObservableProperty]
-    public partial bool HasLibraryCards { get; private set; }
 
     public string? ImagesAllowText => ImagesNotice is not null && !_settings.Allows(DataFlow.GameBananaImages) ? Strings.Explore_AllowImages : null;
 
@@ -280,20 +211,6 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
     [ObservableProperty]
     public partial CatalogSyncProgress? SyncProgress { get; private set; }
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsList))]
-    public partial LayoutOption Layout { get; set; }
-
-    public bool IsList => Layout?.Value == ExploreLayout.List;
-
-    [ObservableProperty]
-    public partial CatalogCard? Selected { get; set; }
-
-    [ObservableProperty]
-    public partial int Columns { get; set; } = 4;
-
-    public double CardPixels { get; set; } = 220;
-
     public double ScrollOffset { get; set; }
 
     public CatalogCard? LastOpened { get; private set; }
@@ -310,55 +227,20 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
 
     public bool HasCards => Phase == ExplorePhase.Ready && Cards.Count > 0;
 
-    public bool IsEmpty => Phase == ExplorePhase.Ready && Cards.Count == 0;
-
-    public bool HasFooter => Phase == ExplorePhase.Ready;
+    public bool IsEmpty => Phase == ExplorePhase.Ready && Cards.Count == 0 && !IsLoadingMore;
 
     public bool CanSearch => Phase != ExplorePhase.Blocked;
-
-    public bool IsPanelOpen => OpenPanel != ExplorePanel.None;
-
-    public bool IsCategoriesOpen => OpenPanel == ExplorePanel.Categories;
-
-    public bool IsAuthorOpen => OpenPanel == ExplorePanel.Author;
-
-    public bool IsDatesOpen => OpenPanel == ExplorePanel.Dates;
-
-    public bool IsAdultOpen => OpenPanel == ExplorePanel.Adult;
-
-    public string FiltersButtonText => Counted(Strings.Common_Filters, Chips.Count);
-
-    public string FiltersButtonName => Counted(Strings.Explore_FiltersNamed, Chips.Count);
-
-    private bool IsAdultChanged => Adult is { } adult && adult.Value != SettingsRegistry.AdultContent.Default;
-
-    private static AdultOption DefaultAdult => AdultOptions.First(option => option.Value == SettingsRegistry.AdultContent.Default);
-
-    public bool AreLocalFiltersPaused => Sort.Value == CatalogSort.MostDownloaded && !AllFilters(DateTimeOffset.UnixEpoch).IsRemote;
-
-    public bool HasChips => Chips.Count > 0;
 
     public string? FailureText => Failure is { } failure ? FailureTexts.Catalog(failure) : null;
 
     public string? FiguresText => IsSample ? null : Localized.Format(Strings.Explore_FiguresFrom, "GameBanana");
 
-    public string? PageText => Results?.Page is { } page
-        ? Localized.Format(Strings.Explore_PageOf, page.Query.Page, page.PageCount)
-        : null;
-
-    public string? TotalText => Results is { Page: { } page } results
-        ? results is { IsLocal: true, Coverage.State: not CoverageState.Complete }
-            ? Localized.Format(Strings.Explore_AmongSaved, Formats.Count(page.TotalCount), Noun(page.Query.Section, page.TotalCount))
-            : IsSample ? Localized.Format(Strings.Explore_Count, Formats.Count(page.TotalCount), Noun(page.Query.Section, page.TotalCount))
-            : Localized.Format(Strings.Explore_In, Formats.Count(page.TotalCount), Noun(page.Query.Section, page.TotalCount), "GameBanana")
-        : null;
-
     public string? SavedText => Results is { Page.Freshness: { Fallback: null, Revalidating: false } freshness } results
         ? Localized.Format(results.IsLocal ? Strings.Explore_CatalogFrom : Strings.Explore_RetrievedAt, Formats.Time(freshness.SavedAt))
         : null;
 
-    public string? HiddenText => Results is { HiddenAdult: > 0 } results
-        ? Localized.Format(Strings.Explore_DueToAdultContent, results.HiddenAdult, (results.HiddenAdult == 1 ? Strings.Explore_Hidden : Strings.Explore_Hidden2))
+    public string? HiddenText => _hiddenAdult > 0
+        ? Localized.Format(Strings.Explore_DueToAdultContent, _hiddenAdult, (_hiddenAdult == 1 ? Strings.Explore_Hidden : Strings.Explore_Hidden2))
         : null;
 
     public string? CorrectionText => Results is { Corrections.Count: > 0 } results
@@ -368,12 +250,18 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         : null;
 
     public string EmptyText => Results is { IsLocal: true, Coverage: { State: CoverageState.Partial } coverage }
-        ? Localized.Format(Strings.Explore_NothingMatchesAmongSaved, Formats.Count(coverage.Saved), Noun(Section.Value, coverage.Saved))
-        : Section.Value == CatalogSection.Sound ? Strings.Explore_NoSoundMatches : Strings.Explore_NoModMatchesTheSearch;
+        ? Localized.Format(Strings.Explore_NothingMatchesAmongSaved, Formats.Count(coverage.Saved), Noun(Section, coverage.Saved))
+        : Section switch
+        {
+            CatalogSection.Mod => Strings.Explore_NoModMatchesTheSearch,
+            CatalogSection.Sound => Strings.Explore_NoSoundMatches,
+            CatalogSection.Wip => Strings.Explore_NoWipMatches,
+            _ => Strings.Explore_NoCollectionMatches,
+        };
 
     public bool CanAskProvider => IsEmpty && Results is { IsLocal: true, Coverage.State: CoverageState.Partial } && Search.Length > 0;
 
-    public string ClearText => (Search.Length > 0, HasChips) switch
+    public string ClearText => (Search.Length > 0, Filters.HasFilters) switch
     {
         (true, true) => Strings.Explore_ClearSearchAndFilters,
         (true, false) => Strings.Explore_ClearSearch,
@@ -382,15 +270,9 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
 
     public bool IsPlainEmpty => IsEmpty && !CanAskProvider;
 
-    public string ZoneText => Localized.Format(Strings.Explore_LocalZone, _time.GetUtcNow().ToLocalTime().ToString("zzz", CultureInfo.InvariantCulture));
-
     internal Task Loading { get; private set; } = Task.CompletedTask;
 
-    internal Task Syncing => _syncs.GetValueOrDefault(Section.Value) ?? Task.CompletedTask;
-
-    private string AppliedAuthor { get; set; } = "";
-
-    private int ShownPage => Results?.Page.Query.Page ?? 1;
+    internal Task Syncing => _syncs.GetValueOrDefault(Section) ?? Task.CompletedTask;
 
     public void Dispose()
     {
@@ -405,26 +287,33 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         _inflight?.Dispose();
     }
 
+    protected override void OnSuspended()
+    {
+        _lifetime.Cancel();
+        _lifetime.Dispose();
+        _lifetime = new CancellationTokenSource();
+    }
+
     protected override void OnActivated(CancellationToken loads)
     {
         _loads = loads;
-        if (_settings.Get(SettingsRegistry.AdultContent) is var policy && Adult.Value != policy)
+        var nsfw = NsfwOf(_settings.Get(SettingsRegistry.AdultContent));
+        var policyChanged = _policyShown is { } shown && shown != _settings.Get(SettingsRegistry.AdultContent);
+        if (Filters.Nsfw != NsfwFilter.Only && Filters.Nsfw != nsfw)
         {
-            _applying = true;
-            Adult = AdultOptions.First(option => option.Value == policy);
-            _applying = false;
-            UpdateChips();
-            if (_requested is not null)
-            {
-                Load(_requested.Page);
-                StartSync(force: false);
-                return;
-            }
+            Filters.ShowNsfw(nsfw);
+        }
+
+        if (policyChanged && _requested is not null)
+        {
+            Load();
+            StartSync(force: false);
+            return;
         }
 
         if (Results is null || Phase != ExplorePhase.Ready)
         {
-            Load(_requested?.Page ?? 1);
+            Load();
         }
 
         StartSync(force: false);
@@ -436,6 +325,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         _inflight?.Cancel();
         Interlocked.Increment(ref _generation);
         IsUpdating = false;
+        IsLoadingMore = false;
         IsSkeletonVisible = false;
     }
 
@@ -444,39 +334,157 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
     {
         LastOpened = card;
         LastOpenedIndex = card.Index;
+        if (card.IsCollection)
+        {
+            OpenCollection(card);
+            return;
+        }
+
         _navigator.NavigateTo(new ModDetailRoute(card.Item.Id));
     }
 
-    [RelayCommand(CanExecute = nameof(CanGoNext))]
-    private void NextPage() => Load(ShownPage + 1);
-
-    private bool CanGoNext() => Phase == ExplorePhase.Ready && Results is { Page.IsLastPage: false };
-
-    [RelayCommand(CanExecute = nameof(CanGoPrevious))]
-    private void PreviousPage() => Load(ShownPage - 1);
-
-    private bool CanGoPrevious() => Phase == ExplorePhase.Ready && ShownPage > 1;
+    private void OpenCollection(CatalogCard card)
+    {
+        _navigator.NavigateTo(new CollectionRoute(card.Item.Id));
+        (_navigator.Current as CollectionViewModel)?.Introduce(card.Item);
+    }
 
     [RelayCommand]
-    private void Retry() => Load(_requested?.Page ?? 1);
+    private void Download(CatalogCard card)
+    {
+        LastOpened = card;
+        LastOpenedIndex = card.Index;
+        if (card.IsCollection)
+        {
+            OpenCollection(card);
+            (_navigator.Current as CollectionViewModel)?.StartWhenRead();
+            return;
+        }
+
+        if (_overlays is null)
+        {
+            _navigator.NavigateTo(new ModDetailRoute(card.Item.Id));
+            return;
+        }
+
+        _overlays.Open(new FilePickerRoute(card.Item.Id, null));
+    }
+
+    [RelayCommand]
+    private void LoadMore()
+    {
+        if (!CanKeepLooking && MoreFailure is null)
+        {
+            Continue();
+        }
+    }
+
+    [RelayCommand]
+    private void KeepLooking()
+    {
+        CanKeepLooking = false;
+        MoreFailure = null;
+        Continue();
+    }
+
+    private void Continue()
+    {
+        if (Phase == ExplorePhase.Ready && Results is not null && !_isEnd && !IsLoadingMore && Loading.IsCompleted && _inflight is { } inflight)
+        {
+            Loading = MoreAsync(Interlocked.Read(ref _generation), inflight.Token);
+        }
+    }
+
+    private async Task MoreAsync(long generation, CancellationToken cancellationToken)
+    {
+        if (Results is not { } results)
+        {
+            return;
+        }
+
+        IsLoadingMore = true;
+        try
+        {
+            var more = await _search.ContinueAsync(results, _bookmark, _shown, cancellationToken);
+            if (!IsCurrent(generation))
+            {
+                return;
+            }
+
+            _bookmark = more.Bookmark;
+            _isEnd = more.IsEnd;
+            _hiddenAdult += more.HiddenAdult;
+            OnPropertyChanged(nameof(HiddenText));
+            Append(more.Items, results.Policy, more.Categories.Count > 0 ? more.Categories : _tree);
+            CanKeepLooking = more.Items.Count == 0 && !more.IsEnd;
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+        }
+        catch (CatalogUnavailableException exception) when (IsCurrent(generation))
+        {
+            MoreFailure = Localized.Format(Strings.Explore_CouldNotLoadMore, FailureTexts.Catalog(exception.Failure));
+        }
+        catch (CatalogUnavailableException)
+        {
+        }
+        finally
+        {
+            if (IsCurrent(generation))
+            {
+                IsLoadingMore = false;
+                CardsChanged();
+            }
+        }
+    }
+
+    private async Task FillAsync(long generation, CancellationToken cancellationToken)
+    {
+        for (var tries = 0; tries < 2 && IsCurrent(generation) && Phase == ExplorePhase.Ready && !_isEnd && MoreFailure is null && Cards.Count < FewCards; tries++)
+        {
+            await MoreAsync(generation, cancellationToken);
+            CanKeepLooking = false;
+        }
+
+        if (IsCurrent(generation) && Phase == ExplorePhase.Ready)
+        {
+            CanKeepLooking = !_isEnd && MoreFailure is null && Cards.Count < FewCards;
+        }
+    }
+
+    private void Append(IReadOnlyList<CatalogItem> items, AdultContentPolicy policy, IReadOnlyList<CatalogCategory> tree)
+    {
+        var added = new List<CatalogCard>(items.Count);
+        foreach (var item in items.Where(item => _shown.Add(item.Id)))
+        {
+            added.Add(new CatalogCard(item, Cards.Count, policy == AdultContentPolicy.Blur && item.Rating == ContentRating.Adult, _thumbnails, tree, _covers));
+            Cards.Add(added[^1]);
+        }
+
+        ShowsImages = ImagesNotice is null && Cards.Any(card => card.HasMedia);
+        _ = ShowFactsAsync(added, tree, _factsGeneration);
+    }
+
+    [RelayCommand]
+    private void Retry() => Load();
 
     [RelayCommand(CanExecute = nameof(CanRefresh))]
     private async Task RefreshAsync()
     {
         StartSync(force: true);
         await Syncing;
-        Load(ShownPage);
+        Load();
         await Loading;
     }
 
-    private bool CanRefresh() => Phase != ExplorePhase.Blocked && !IsSyncing;
+    private bool CanRefresh() => Phase != ExplorePhase.Blocked && !IsSyncing && CanSync;
 
     [RelayCommand]
     private void AskProvider()
     {
         if (_requested is { } query)
         {
-            var generation = Interlocked.Increment(ref _generation);
+            var generation = NextGeneration();
             var inflight = Restart(ref _inflight);
             Loading = ComplementAsync(query, generation, inflight);
         }
@@ -486,7 +494,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
     private async Task AllowAsync(CancellationToken cancellationToken)
     {
         await _consent.ExecuteAsync(DataFlow.GameBananaCatalog, true, cancellationToken);
-        Load(1);
+        Load();
         StartSync(force: false);
     }
 
@@ -506,148 +514,15 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
     }
 
     [RelayCommand]
-    private void ToggleFilters() => OpenPanel = IsPanelOpen ? ExplorePanel.None : FilterSection.Panel;
-
-    [RelayCommand]
-    private void TogglePanel(ExplorePanel panel) => OpenPanel = OpenPanel == panel ? ExplorePanel.None : panel;
-
-    partial void OnOpenPanelChanged(ExplorePanel value)
-    {
-        if (value == ExplorePanel.None)
-        {
-            return;
-        }
-
-        FilterSection = FilterSections.First(option => option.Panel == value);
-        if (value == ExplorePanel.Author)
-        {
-            AuthorDraft = AppliedAuthor;
-        }
-    }
-
-    [RelayCommand]
-    private void Include(CategoryRow row) => Toggle(row, _include, _exclude);
-
-    [RelayCommand]
-    private void Exclude(CategoryRow row) => Toggle(row, _exclude, _include);
-
-    [RelayCommand]
-    private void Fold(CategoryRow row)
-    {
-        if (!_expanded.Remove(row.Category.Id))
-        {
-            _expanded.Add(row.Category.Id);
-        }
-
-        RefreshCategoryRows();
-    }
-
-    [RelayCommand]
-    private void ApplyAuthor()
-    {
-        AppliedAuthor = ProviderText.Line(AuthorDraft);
-        OpenPanel = ExplorePanel.None;
-        FiltersChanged();
-    }
-
-    [RelayCommand]
-    private void ApplyDates()
-    {
-        var from = Day(DateFromDraft);
-        var to = Day(DateToDraft);
-        DateError = (from, to) switch
-        {
-            (null, _) => Localized.Format(Strings.Explore_DateNotRecognized, DateFromDraft.Trim(), Strings.Explore_DateFormatHint),
-            (_, null) => Localized.Format(Strings.Explore_DateNotRecognized, DateToDraft.Trim(), Strings.Explore_DateFormatHint),
-            ({ Day: null }, { Day: null }) => Strings.Explore_DateNeedsOneSide,
-            ({ Day: { } first }, { Day: { } last }) when first > last => Strings.Explore_DateFromAfterTo,
-            _ => null,
-        };
-        if (DateError is not null)
-        {
-            return;
-        }
-
-        _days = (from!.Day, to!.Day);
-        _applying = true;
-        DatePreset = DatePresets.Single(option => option.Value == DatePresetKind.Between);
-        _applying = false;
-        OpenPanel = ExplorePanel.None;
-        FiltersChanged();
-    }
-
-    private static TypedDay? Day(string text)
-    {
-        var trimmed = text.Trim();
-        if (trimmed.Length == 0)
-        {
-            return new(null);
-        }
-
-        return DateOnly.TryParseExact(trimmed, [Strings.Format_DateInput, "yyyy-MM-dd"], CultureInfo.CurrentCulture, DateTimeStyles.None, out var day)
-            ? new(day)
-            : null;
-    }
-
-    [RelayCommand]
-    private void RemoveChip(ExploreChip chip)
-    {
-        if (chip.Kind == ExploreChipKind.Adult)
-        {
-            Adult = DefaultAdult;
-            return;
-        }
-
-        switch (chip.Kind)
-        {
-            case ExploreChipKind.Include:
-                _include.Remove(chip.CategoryId);
-                break;
-            case ExploreChipKind.Exclude:
-                _exclude.Remove(chip.CategoryId);
-                break;
-            case ExploreChipKind.Author:
-                AppliedAuthor = "";
-                AuthorDraft = "";
-                break;
-            case ExploreChipKind.Dates:
-                _applying = true;
-                DatePreset = DatePresets[0];
-                ForgetDays();
-                _applying = false;
-                break;
-        }
-
-        RefreshCategoryRows();
-        FiltersChanged();
-    }
-
-    [RelayCommand]
     private void ClearFilters()
     {
-        var resetAdult = IsAdultChanged;
         _applying = true;
         _typing?.Cancel();
         Search = "";
-        Adult = DefaultAdult;
-        _include.Clear();
-        _exclude.Clear();
-        AppliedAuthor = "";
-        AuthorDraft = "";
-        DatePreset = DatePresets[0];
-        ForgetDays();
-        ReplaceSorts(withText: false);
+        Filters.OfferRelevance(false);
+        Filters.Reset();
         _applying = false;
-        RefreshCategoryRows();
-        UpdateChips();
-        if (resetAdult)
-        {
-            Loading = SaveAdultThenReloadAsync(Adult.Value, page: 1);
-        }
-        else
-        {
-            Load(1);
-        }
+        OnFiltersChanged();
     }
 
     partial void OnSearchChanged(string value)
@@ -658,55 +533,38 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
             return;
         }
 
-        ReplaceSorts(withText: value.Trim().Length > 0);
+        Filters.OfferRelevance(Section != CatalogSection.Collection && value.Trim().Length > 0);
         var typing = Restart(ref _typing);
-        var generation = Interlocked.Increment(ref _generation);
+        var generation = NextGeneration();
         Loading = TypeAsync(generation, typing);
     }
 
-    partial void OnSortChanged(SortOption value)
-    {
-        OnPropertyChanged(nameof(AreLocalFiltersPaused));
-        if (value is not null)
-        {
-            LoadUnlessApplying(1);
-        }
-    }
-
-    partial void OnSectionChanged(SectionOption value)
+    partial void OnSelectedSectionChanged(SectionOption value)
     {
         if (_applying || value is null)
         {
             return;
         }
 
-        _include.Clear();
-        _exclude.Clear();
-        _tree = [];
+        Filters.Reset();
+        Filters.ShowNsfw(NsfwOf(_settings.Get(SettingsRegistry.AdultContent)));
+        _tree = Section == CatalogSection.Mod ? _modTree : [];
         LastSync = null;
-        RefreshCategoryRows();
-        UpdateChips();
-        Load(1);
+        SyncProgress = null;
+        IsSyncing = _syncs.TryGetValue(Section, out var running) && !running.IsCompleted;
+        ScrollOffset = 0;
+        ShowsFor(Section);
+        OfferFilters();
+        Load();
         StartSync(force: false);
     }
 
-    partial void OnCategorySearchChanged(string value) => RefreshCategoryRows();
-
-    partial void OnDateFieldChanged(DateFieldOption value)
+    private void ShowsFor(CatalogSection section)
     {
-        if (!_applying && value is not null && DatePreset.Value != DatePresetKind.Any)
-        {
-            FiltersChanged();
-        }
-    }
-
-    partial void OnDatePresetChanged(DatePresetOption value)
-    {
-        if (!_applying && value is not null)
-        {
-            DateError = null;
-            FiltersChanged();
-        }
+        Filters.ShowsHeroes = section == CatalogSection.Mod;
+        Filters.ShowsCategories = section != CatalogSection.Collection;
+        Filters.ShowsFilters = section != CatalogSection.Collection;
+        Filters.OfferLocalSorts(section != CatalogSection.Collection, Search.Trim().Length > 0);
     }
 
     private static HashSet<ProviderItemId> Held(AppSnapshot snapshot) =>
@@ -729,130 +587,86 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         }
     }
 
-    private void ForgetDays()
-    {
-        _days = null;
-        DateFromDraft = "";
-        DateToDraft = "";
-        DateError = null;
-    }
-
-    partial void OnAdultChanged(AdultOption value)
-    {
-        if (_applying || value is null)
-        {
-            return;
-        }
-
-        UpdateChips();
-        Loading = SaveAdultThenReloadAsync(value.Value);
-    }
-
-    partial void OnColumnsChanged(int value) => Arrange();
-
     partial void OnLastSyncChanged(CatalogSyncOutcome? value) => UpdateStatuses();
 
     partial void OnSyncProgressChanged(CatalogSyncProgress? value) => UpdateStatuses();
 
     partial void OnIsSyncingChanged(bool value) => UpdateStatuses();
 
-    private static IEnumerable<SortOption> Sorts(bool withText) =>
-        (withText ? new[] { new SortOption(CatalogSort.Relevance, Strings.Explore_Relevance) } : [])
-            .Concat([new(CatalogSort.Newest, Strings.Explore_Recent), new(CatalogSort.Updated, Strings.Explore_RecentlyUpdated),
-                new(CatalogSort.MostDownloaded, Strings.Explore_MostDownloaded)]);
-
     private static string Noun(CatalogSection section, long count) => (section, count == 1) switch
     {
         (CatalogSection.Sound, true) => Strings.Explore_Sound,
         (CatalogSection.Sound, false) => Strings.Explore_SoundsLower,
+        (CatalogSection.Wip, true) => Strings.Explore_WipOne,
+        (CatalogSection.Wip, false) => Strings.Explore_WipMany,
+        (CatalogSection.Collection, true) => Strings.Explore_CollectionOne,
+        (CatalogSection.Collection, false) => Strings.Explore_CollectionMany,
         (_, true) => Strings.Common_Mod,
         _ => Strings.Common_Mods,
     };
 
-    private void ReplaceSorts(bool withText)
+    private void OnFiltersChanged()
     {
-        if (withText == SortOptions.Any(option => option.Value == CatalogSort.Relevance))
+        OnPropertyChanged(nameof(ClearText));
+        if (PolicyWanted() is { } policy)
         {
+            Loading = SaveAdultThenReloadAsync(policy);
             return;
         }
 
-        var chosen = Sort.Value;
-        var applying = _applying;
-        _applying = true;
-        SortOptions.Clear();
-        foreach (var option in Sorts(withText))
-        {
-            SortOptions.Add(option);
-        }
-
-        Sort = SortOptions.First(option => option.Value == (withText && chosen == CatalogSort.Newest ? CatalogSort.Relevance
-            : !withText && chosen == CatalogSort.Relevance ? CatalogSort.Newest
-            : chosen));
-        _applying = applying;
+        LoadUnlessApplying();
     }
 
-    private void Toggle(CategoryRow row, HashSet<long> into, HashSet<long> other)
+    private void OnSortChanged() => LoadUnlessApplying();
+
+    private AdultContentPolicy? PolicyWanted() => (Filters.Nsfw, _settings.Get(SettingsRegistry.AdultContent)) switch
     {
-        if (!into.Remove(row.Category.Id))
-        {
-            into.Add(row.Category.Id);
-            other.Remove(row.Category.Id);
-        }
+        (NsfwFilter.Hide, not AdultContentPolicy.Hide) => AdultContentPolicy.Hide,
+        (NsfwFilter.Show, AdultContentPolicy.Hide) => AdultContentPolicy.Show,
+        _ => null,
+    };
 
-        RefreshCategoryRows();
-        FiltersChanged();
-    }
+    private static NsfwFilter NsfwOf(AdultContentPolicy policy) => policy == AdultContentPolicy.Hide ? NsfwFilter.Hide : NsfwFilter.Show;
 
-    private void FiltersChanged()
-    {
-        UpdateChips();
-        OnPropertyChanged(nameof(AreLocalFiltersPaused));
-        LoadUnlessApplying(1);
-    }
-
-    private void LoadUnlessApplying(int page)
+    private void LoadUnlessApplying()
     {
         if (!_applying)
         {
-            Load(page);
+            Load();
         }
     }
 
-    private CatalogFilters AllFilters(DateTimeOffset now) => new(_include, _exclude, AppliedAuthor, DateRange(now));
-
-    private CatalogFilters Filters(DateTimeOffset now)
+    private CatalogFilters AllFilters()
     {
-        var all = AllFilters(now);
-        return Sort.Value == CatalogSort.MostDownloaded && !all.IsRemote
-            ? new CatalogFilters(_include.Count == 1 ? _include : null)
-            : all;
-    }
-
-    private CatalogDateFilter? DateRange(DateTimeOffset now)
-    {
-        if (DatePreset.Value == DatePresetKind.Between)
+        var heroes = Filters.ChosenHeroes.Select(Id).ToList();
+        var categories = Filters.ChosenCategories.Select(Id).ToList();
+        var excludes = Filters.Match.Excludes;
+        if (!excludes && heroes.Count > 0 && SkinsRoot is { } skins)
         {
-            return _days is (var first, var last) ? CatalogDateFilter.Days(DateField.Value, first, last, TimeZoneInfo.Local) : null;
+            categories.Remove(skins.Id);
         }
 
-        var year = new DateTime(now.ToLocalTime().Year, 1, 1, 0, 0, 0, DateTimeKind.Unspecified);
-        DateTimeOffset? from = DatePreset.Value switch
-        {
-            DatePresetKind.Day => now.AddHours(-24),
-            DatePresetKind.Week => now.AddDays(-7),
-            DatePresetKind.TwoWeeks => now.AddDays(-14),
-            DatePresetKind.FourWeeks => now.AddDays(-28),
-            DatePresetKind.Year => new DateTimeOffset(year, TimeZoneInfo.Local.GetUtcOffset(year)).ToUniversalTime(),
-            _ => null,
-        };
-        return from is null ? null : new CatalogDateFilter(DateField.Value, from, null);
+        List<long> chosen = [.. heroes, .. categories];
+        return new(excludes ? null : chosen, excludes ? chosen : null, null, Filters.Nsfw == NsfwFilter.Only, Filters.HideOutdated,
+            Filters.AddedSince, Filters.UpdatedSince);
+
+        static long Id(string key) => long.Parse(key, CultureInfo.InvariantCulture);
     }
 
-    private CatalogQuery Query(int page) => new(Section.Value, Search, Sort.Value, Math.Max(page, 1), Filters(_time.GetUtcNow()));
+    private CatalogSort SortOf => Filters.Sort.Value switch
+    {
+        BarSort.Relevance => CatalogSort.Relevance,
+        BarSort.Trending => CatalogSort.Trending,
+        BarSort.Newest => CatalogSort.Newest,
+        BarSort.MostDownloaded => CatalogSort.MostDownloaded,
+        _ => CatalogSort.Updated,
+    };
+
+    private CatalogQuery Query() => new(Section, Search, SortOf, 1, AllFilters());
 
     private async Task TypeAsync(long generation, CancellationToken typing)
     {
-        var query = Query(1);
+        var query = Query();
         _requested = query;
         var inflight = Restart(ref _inflight);
         var local = await LoadAsync(query, generation, network: false, inflight);
@@ -878,25 +692,32 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         {
             await ComplementAsync(query, generation, inflight);
         }
+
+        await FillAsync(generation, inflight);
     }
 
-    private async Task SaveAdultThenReloadAsync(AdultContentPolicy policy, int? page = null)
+    private async Task SaveAdultThenReloadAsync(AdultContentPolicy policy)
     {
         await _update.ExecuteAsync(SettingsRegistry.AdultContent, policy, _loads);
-        if ((page ?? _requested?.Page) is { } reload)
-        {
-            Load(reload);
-            await Loading;
-        }
+        Load();
+        await Loading;
     }
 
-    private void Load(int page)
+    private void Load()
     {
-        var generation = Interlocked.Increment(ref _generation);
+        var generation = NextGeneration();
         _typing?.Cancel();
         var inflight = Restart(ref _inflight);
-        _requested = Query(page);
-        Loading = LoadAsync(_requested, generation, network: true, inflight);
+        _requested = Query();
+        Loading = LoadAndFillAsync(_requested, generation, inflight);
+    }
+
+    private async Task LoadAndFillAsync(CatalogQuery query, long generation, CancellationToken cancellationToken)
+    {
+        if (await LoadAsync(query, generation, network: true, cancellationToken) is not null)
+        {
+            await FillAsync(generation, cancellationToken);
+        }
     }
 
     private CancellationToken Restart(ref CancellationTokenSource? source)
@@ -905,6 +726,12 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         source?.Dispose();
         source = CancellationTokenSource.CreateLinkedTokenSource(_loads);
         return source.Token;
+    }
+
+    private long NextGeneration()
+    {
+        IsLoadingMore = false;
+        return Interlocked.Increment(ref _generation);
     }
 
     private bool IsCurrent(long generation) => Interlocked.Read(ref _generation) == generation;
@@ -948,7 +775,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         }
         catch (CatalogUnavailableException exception) when (IsCurrent(generation))
         {
-            Fail(exception.Failure, query, showing);
+            Fail(exception.Failure, showing);
             return null;
         }
         catch (CatalogUnavailableException)
@@ -1008,11 +835,11 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         }
     }
 
-    private void StartSync(bool force) => StartSync(Section.Value, force);
+    private void StartSync(bool force) => StartSync(Section, force);
 
     private void StartSync(CatalogSection section, bool force)
     {
-        if (_access.Blocked() is not null)
+        if (_access.Blocked() is not null || !SyncCatalog.Covers(section))
         {
             return;
         }
@@ -1054,22 +881,27 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
 
     private async Task SyncAsync(CatalogSection section, bool force)
     {
-        if (Section.Value == section)
+        if (Section == section)
         {
             IsSyncing = true;
         }
 
+        var lifetime = _lifetime.Token;
         var progress = new Progress<CatalogSyncProgress>(reported =>
         {
-            if (Section.Value == reported.Section)
+            if (reported.TreeChanged)
+            {
+                _ = AdoptSavedTreeAsync(section, lifetime);
+            }
+            else if (Section == reported.Section)
             {
                 SyncProgress = reported;
             }
         });
         try
         {
-            var outcome = await _sync.ExecuteAsync(section, force, progress, _lifetime.Token);
-            if (Section.Value == section)
+            var outcome = await _sync.ExecuteAsync(section, force, progress, lifetime);
+            if (Section == section)
             {
                 LastSync = outcome;
             }
@@ -1078,13 +910,15 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
             {
                 _ = ResumeAsync(section, resumeAt);
             }
+
+            await AdoptSavedTreeAsync(section, lifetime);
         }
         catch (OperationCanceledException)
         {
         }
         finally
         {
-            if (Section.Value == section)
+            if (Section == section)
             {
                 IsSyncing = false;
                 SyncProgress = null;
@@ -1092,11 +926,27 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         }
     }
 
+    private async Task AdoptSavedTreeAsync(CatalogSection section, CancellationToken cancellationToken)
+    {
+        if (section != CatalogSection.Mod || _categories is null)
+        {
+            return;
+        }
+
+        try
+        {
+            var saved = await _categories.ExecuteAsync(CatalogSection.Mod, cancellationToken);
+            AdoptModTree(saved.Tree, saved.Heroes);
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
     private void Show(CatalogResults results, bool renew = false)
     {
         var concealAdult = results.Policy == AdultContentPolicy.Blur;
-        renew |= _cardPixels != CardPixels;
-        _cardPixels = CardPixels;
+        _policyShown = _settings.Get(SettingsRegistry.AdultContent);
         var visible = results.Visible;
         for (var index = 0; index < visible.Count; index++)
         {
@@ -1107,7 +957,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
                 continue;
             }
 
-            var card = new CatalogCard(item, index, concealed, _thumbnails, CardPixels, results.Categories);
+            var card = new CatalogCard(item, index, concealed, _thumbnails, results.Categories, _covers);
             if (index < Cards.Count)
             {
                 Cards[index] = card;
@@ -1123,21 +973,35 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
             Cards.RemoveAt(Cards.Count - 1);
         }
 
-        ImagesNotice = Cards.Any(card => card.Thumbnail is not null) && _thumbnails?.Blocked() is { } blocked ? FailureTexts.Of(blocked) : null;
-        ShowsImages = ImagesNotice is null && Cards.Any(card => card.Thumbnail is not null);
-        HasLibraryCards = Cards.Any(card => card.IsInLibrary);
+        _shown.Clear();
+        _shown.UnionWith(visible.Select(item => item.Id));
+        _bookmark = results.Bookmark;
+        _hiddenAdult = results.HiddenAdult;
+        _isEnd = results.Page.IsLastPage && (!results.IsLocal || results.Coverage.State == CoverageState.Complete);
+        CanKeepLooking = false;
+        MoreFailure = null;
+        if (Results?.Page.Query != results.Page.Query)
+        {
+            Restarted?.Invoke();
+        }
+
+        ImagesNotice = Cards.Any(card => card.HasMedia) && _thumbnails?.Blocked() is { } blocked ? FailureTexts.Of(blocked) : null;
+        ShowsImages = ImagesNotice is null && Cards.Any(card => card.HasMedia);
         var tree = results.Categories.Count > 0 ? results.Categories : Seen(results.Visible, _tree);
         if (!ReferenceEquals(_tree, tree))
         {
             _tree = tree;
-            RefreshCategoryRows();
-            UpdateChips();
+            if (results.Page.Query.Section == CatalogSection.Mod)
+            {
+                AdoptModTree(tree, results.Heroes);
+            }
         }
 
-        Arrange();
+        CardsChanged();
         Failure = null;
         Results = results;
         Phase = ExplorePhase.Ready;
+        OfferFilters();
         if (LastOpened is not null && !Cards.Any(card => card.Item.Id == LastOpened.Item.Id))
         {
             LastOpened = null;
@@ -1151,18 +1015,17 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
             _ => ((string?)null, StatusTone.Warn),
         };
         UpdateStatuses();
-        _ = ShowFactsAsync(results.Categories);
+        _ = ShowFactsAsync([.. Cards], results.Categories, ++_factsGeneration);
     }
 
-    private async Task ShowFactsAsync(IReadOnlyCollection<CatalogCategory> tree)
+    private async Task ShowFactsAsync(IReadOnlyList<CatalogCard> added, IReadOnlyCollection<CatalogCategory> tree, long generation)
     {
-        var cards = Cards.Where(card => !card.IsConcealed).ToList();
+        var cards = added.Where(card => card.ShowsFigures).ToList();
         if (_facts is null || cards.Count == 0)
         {
             return;
         }
 
-        var generation = ++_factsGeneration;
         try
         {
             await Task.Delay(_factsDelay, _time, _lifetime.Token);
@@ -1200,12 +1063,11 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         return seen.Count == 0 ? known : [.. known, .. seen];
     }
 
-    private void Fail(CatalogFailure failure, CatalogQuery query, bool showing)
+    private void Fail(CatalogFailure failure, bool showing)
     {
         if (failure.Kind is CatalogFailureKind.ConsentDenied)
         {
             Cards.Clear();
-            Rows.Clear();
             Results = null;
             Notice = null;
             Failure = failure;
@@ -1214,12 +1076,10 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
             return;
         }
 
-        if (showing && Results is { } shown)
+        if (showing && Results is not null)
         {
             NoticeTone = StatusTone.Danger;
-            Notice = shown.Page.Query.WithPage(query.Page) == query && query.Page != shown.Page.Query.Page
-                ? Localized.Format(Strings.Explore_CouldNotLoadPageYou, query.Page, FailureTexts.Catalog(failure), shown.Page.Query.Page)
-                : Localized.Format(Strings.Explore_CouldNotCompleteTheSearch, FailureTexts.Catalog(failure));
+            Notice = Localized.Format(Strings.Explore_CouldNotCompleteTheSearch, FailureTexts.Catalog(failure));
             return;
         }
 
@@ -1247,19 +1107,12 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
             return;
         }
 
-        var noun = Section.Value == CatalogSection.Sound ? Strings.Explore_SoundsLower : Strings.Common_Mods;
+        var noun = Noun(Section, 2);
         SyncText = !IsSyncing ? null
             : SyncProgress is { Total: > 0 } progress ? Localized.Format(Strings.Explore_SyncingOf, Formats.Count(progress.Seen), Formats.Count(progress.Total), noun)
             : Strings.Explore_Syncing;
 
         var coverage = Results?.Coverage;
-        if (coverage is { State: CoverageState.Partial })
-        {
-            Statuses.Add(new(StatusKind.Prepared, coverage.ProviderTotal is { } total
-                ? Localized.Format(Strings.Explore_PartialCoverageOf, Formats.Count(coverage.Saved), Formats.Count(total), noun)
-                : Localized.Format(Strings.Explore_PartialCoverage, Formats.Count(coverage.Saved), noun)));
-        }
-
         var syncedAt = LastSync?.State.SyncedAt ?? coverage?.SyncedAt;
         if (syncedAt is { } at && _time.GetUtcNow() - at > StaleAfter)
         {
@@ -1286,147 +1139,44 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         {
             Statuses.Add(new(StatusKind.Failed, Strings.Explore_ReceivedNotSaved));
         }
-
-        if (!IsSyncing && LastSync is { Result: CatalogSyncResult.NeedsFullPass } needs)
-        {
-            Statuses.Add(new(StatusKind.Prepared, (needs.State.ProviderTotal ?? coverage?.ProviderTotal) is { } total
-                ? Localized.Format(Strings.Explore_FullPassOnRequestPages, Formats.Count((total + SyncCatalog.PerPage - 1) / SyncCatalog.PerPage))
-                : Strings.Explore_FullPassOnRequest));
-        }
     }
 
-    private void RefreshCategoryRows()
+    private void AdoptModTree(IReadOnlyList<CatalogCategory> tree, IReadOnlyList<CatalogCategory> heroes)
     {
-        CategoryRows.Clear();
-        var children = _tree.ToLookup(category => category.ParentId ?? 0);
-        var known = _tree.Select(category => category.Id).ToHashSet();
-        var filter = CategorySearch.Trim();
-        var compare = CultureInfo.CurrentCulture.CompareInfo;
-        void Add(CatalogCategory category, int depth, string path)
+        var sameHeroes = heroes.Count == 0 || heroes.SequenceEqual(_heroTree);
+        var sameTree = ReferenceEquals(_modTree, tree) || tree.Count < _modTree.Count;
+        if (sameHeroes && sameTree)
         {
-            var named = path.Length == 0 ? category.Name : $"{path} › {category.Name}";
-            var folds = filter.Length == 0 && depth < 8 && children[category.Id].Any();
-            if (filter.Length == 0 || compare.IndexOf(category.Name, filter, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) >= 0)
-            {
-                CategoryRows.Add(new CategoryRow(category, filter.Length == 0 ? depth : 0, filter.Length == 0 ? category.Name : named,
-                    _include.Contains(category.Id), _exclude.Contains(category.Id), folds, _expanded.Contains(category.Id)));
-            }
-
-            if (depth < 8 && (filter.Length > 0 || _expanded.Contains(category.Id)))
-            {
-                foreach (var child in children[category.Id].OrderBy(child => child.Name, StringComparer.CurrentCulture))
-                {
-                    Add(child, depth + 1, named);
-                }
-            }
+            return;
         }
 
-        foreach (var root in _tree.Where(category => category.ParentId is not { } parent || !known.Contains(parent)).OrderBy(root => root.Name, StringComparer.CurrentCulture))
+        _heroTree = sameHeroes ? _heroTree : heroes;
+        _modTree = sameTree ? _modTree : tree;
+        if (Section == CatalogSection.Mod && !sameTree)
         {
-            Add(root, 0, "");
+            _tree = tree;
         }
+
+        OfferFilters();
     }
 
-    private void UpdateChips()
+    private void OfferFilters()
     {
-        Chips.Clear();
-        string Name(long id) => _tree.FirstOrDefault(category => category.Id == id)?.Name ?? id.ToString(CultureInfo.CurrentCulture);
-        foreach (var id in _include)
-        {
-            Chips.Add(new ExploreChip(ExploreChipKind.Include, Localized.Format(Strings.Explore_IncludesChip, Name(id)), id));
-        }
+        static FilterChoice Choice(CatalogCategory category, string text) => new(category.Id.ToString(CultureInfo.InvariantCulture), text, category.Icon);
 
-        foreach (var id in _exclude)
-        {
-            Chips.Add(new ExploreChip(ExploreChipKind.Exclude, Localized.Format(Strings.Explore_ExcludesChip, Name(id)), id));
-        }
-
-        if (AppliedAuthor.Length > 0)
-        {
-            Chips.Add(new ExploreChip(ExploreChipKind.Author, Localized.Format(Strings.Explore_AuthorChip, AppliedAuthor), 0));
-        }
-
-        if (DateRange(_time.GetUtcNow()) is { } range)
-        {
-            var added = range.Field == CatalogDateField.Added;
-            var text = (range.From, range.To) switch
-            {
-                ({ } from, { } to) => Localized.Format(added ? Strings.Explore_PublishedBetweenChip : Strings.Explore_UpdatedBetweenChip,
-                    Formats.DateTimeWithZone(from), Formats.DateTimeWithZone(to)),
-                (null, { } to) => Localized.Format(added ? Strings.Explore_PublishedBeforeChip : Strings.Explore_UpdatedBeforeChip, Formats.DateTimeWithZone(to)),
-                ({ } from, null) => Localized.Format(added ? Strings.Explore_PublishedSinceChip : Strings.Explore_UpdatedSinceChip, Formats.DateTimeWithZone(from)),
-                _ => null,
-            };
-            if (text is not null)
-            {
-                Chips.Add(new ExploreChip(ExploreChipKind.Dates, text, 0));
-            }
-        }
-
-        if (IsAdultChanged)
-        {
-            Chips.Add(new ExploreChip(ExploreChipKind.Adult,
-                Adult.Value == AdultContentPolicy.Blur ? Strings.Explore_AdultBlurredChip : Strings.Explore_AdultShownChip, 0));
-        }
-
-        OnPropertyChanged(nameof(HasChips));
-        OnPropertyChanged(nameof(ClearText));
-        OnPropertyChanged(nameof(FiltersButtonText));
-        OnPropertyChanged(nameof(FiltersButtonName));
-        UpdateSectionTexts();
+        Filters.Offer(
+            Section == CatalogSection.Mod ? [.. _heroTree.Select(hero => Choice(hero, hero.Name))] : [],
+            [.. _tree.Where(category => category.ParentId is null).Select(root => Choice(root with { Icon = null }, CatalogCard.CategoryText(root)))]);
     }
 
-    private void UpdateSectionTexts()
+    private CatalogCategory? SkinsRoot => _modTree.FirstOrDefault(category => CatalogTag.IsRoot(category, CatalogKind.Skin));
+
+    private void CardsChanged()
     {
-        foreach (var option in FilterSections)
-        {
-            option.Text = option.Panel switch
-            {
-                ExplorePanel.Categories => Counted(Strings.Explore_CategoriesAndHeroes, _include.Count + _exclude.Count),
-                ExplorePanel.Author => Counted(Strings.Explore_Author, AppliedAuthor.Length > 0 ? 1 : 0),
-                ExplorePanel.Dates => Counted(Strings.Explore_Date, DateRange(_time.GetUtcNow()) is null ? 0 : 1),
-                _ => Counted(Strings.Explore_AdultContent, IsAdultChanged ? 1 : 0),
-            };
-        }
-    }
-
-    private static string Counted(string text, int count) => count == 0 ? text : Localized.Format(Strings.Explore_WithCount, text, count);
-
-    private void Arrange()
-    {
-        var columns = Math.Max(Columns, 1);
-        var count = 0;
-        foreach (var cards in Cards.Chunk(columns))
-        {
-            if (count < Rows.Count && Rows[count].Cards.SequenceEqual(cards))
-            {
-                count++;
-                continue;
-            }
-
-            if (count < Rows.Count)
-            {
-                Rows[count] = new CardRow(cards);
-            }
-            else
-            {
-                Rows.Add(new CardRow(cards));
-            }
-
-            count++;
-        }
-
-        while (Rows.Count > count)
-        {
-            Rows.RemoveAt(Rows.Count - 1);
-        }
-
         OnPropertyChanged(nameof(HasCards));
         OnPropertyChanged(nameof(IsEmpty));
         OnPropertyChanged(nameof(CanAskProvider));
         OnPropertyChanged(nameof(IsPlainEmpty));
         OnPropertyChanged(nameof(EmptyText));
     }
-
-    private sealed record TypedDay(DateOnly? Day);
 }

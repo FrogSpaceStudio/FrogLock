@@ -10,14 +10,17 @@ public sealed partial class CatalogCard : ObservableObject
 {
     private readonly string _named;
 
-    public CatalogCard(CatalogItem item, int index, bool concealed, RequestThumbnail? thumbnails = null, double pixelWidth = 220,
-        IReadOnlyCollection<CatalogCategory>? tree = null)
+    public CatalogCard(CatalogItem item, int index, bool concealed, RequestThumbnail? thumbnails = null,
+        IReadOnlyCollection<CatalogCategory>? tree = null, GetCollectionCover? covers = null)
     {
         Item = item;
         Index = index;
         IsConcealed = concealed;
         _thumbnails = thumbnails;
-        Thumbnail = thumbnails is not null && (pixelWidth <= 220 ? item.ImageFor(pixelWidth) : item.QuickImage) is { } image
+        Cover = IsCollection && !concealed && thumbnails is not null && covers is not null
+            ? new CoverSource(cancellationToken => TilesAsync(thumbnails, covers, cancellationToken))
+            : null;
+        Thumbnail = Cover is null && thumbnails is not null && item.QuickImage is { } image
             ? new ThumbnailSource(thumbnails, image, ThumbnailSpec.Card with { Blur = concealed })
             : null;
         Rating = item.Rating == ContentRating.Adult ? Strings.Explore_AdultContent : Strings.Common_Unrated;
@@ -26,33 +29,19 @@ public sealed partial class CatalogCard : ObservableObject
         if (concealed)
         {
             Name = Strings.Explore_UnrevealedAdultContent;
-            Byline = Strings.Explore_OpenTheModPageTo;
             Initials = "";
             Detail = Strings.Explore_AsDeclaredByGameBanana;
             Author = Strings.Explore_OpenTheModPageTo;
-            ShortDate = "";
             _named = Strings.Explore_UnrevealedAdultContentPressEnter;
             return;
         }
 
         Name = item.Name;
-        var category = item.Root is { } root && item.Category is { } leaf ? $"{root.Name} › {leaf.Name}" : item.Category?.Name;
-        Byline = string.Join(" · ", new[] { item.Author ?? Strings.Common_AuthorNotAvailable, category }.OfType<string>());
-        Category = category;
         Author = item.Author ?? Strings.Common_AuthorNotAvailable;
         Initials = Formats.Initials(item.Name);
-        ShortDate = updated is { } shown ? Formats.LongDate(shown) : Strings.Common_NotAvailable;
-        var sound = item.Id.Section == CatalogSection.Sound;
-        ShowsViews = sound;
-        var count = sound ? item.Metrics.Views : item.Metrics.Likes;
-        MetricCount = count;
         Downloads = item.Metrics.Downloads;
-        Tag = CatalogTag.Of(item, tree ?? []);
-        var day = updated is null ? Strings.Common_DateNotAvailable : ShortDate;
-        Detail = count is { } figure
-            ? string.Join(" · ", day, Localized.Format(sound ? Strings.Explore_ViewsCount : Strings.Explore_LikesCount, Formats.Count(figure)))
-            : day;
-        _named = Localized.Format(Strings.Explore_By, Name, item.Author ?? Strings.Explore_AuthorNotAvailable, item.Category?.Name ?? Strings.Explore_NoCategory, Rating, date);
+        Tag = IsWip || IsCollection ? null : CatalogTag.Of(item, tree ?? []);
+        _named = Localized.Format(Strings.Explore_By, Name, item.Author ?? Strings.Explore_AuthorNotAvailable, IsWip || IsCollection ? TagText : item.Category?.Name ?? Strings.Explore_NoCategory, Rating, date);
     }
 
     [ObservableProperty]
@@ -74,11 +63,7 @@ public sealed partial class CatalogCard : ObservableObject
     public partial long? Downloads { get; private set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Metric), nameof(MetricValue), nameof(HasMetric), nameof(AccessibleName))]
-    public partial long? MetricCount { get; private set; }
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(AccessibleName))]
+    [NotifyPropertyChangedFor(nameof(AccessibleName), nameof(ShowsDownload))]
     public partial bool IsInLibrary { get; set; }
 
     public string Rating { get; }
@@ -93,38 +78,48 @@ public sealed partial class CatalogCard : ObservableObject
 
     public string Name { get; }
 
-    public string Byline { get; }
+    public string? TagText => IsConcealed ? null
+        : IsCollection ? Strings.Explore_CollectionTag
+        : IsWip ? StageText(Item.Work?.Stage ?? WorkStage.Unknown)
+        : Tag is null ? null : Tag.Hero ?? KindText(Tag.Kind);
 
-    public string? Category { get; }
+    public bool HasTag => TagText is not null;
 
-    public bool HasCategory => Category is not null;
+    public bool IsCollection => Item.Id.Section == CatalogSection.Collection;
 
-    public string? TagText => Tag is null ? null : Tag.Hero ?? KindText(Tag.Kind);
+    public bool IsWip => Item.Id.Section == CatalogSection.Wip;
 
-    public bool HasTag => Tag is not null;
+    public CoverSource? Cover { get; }
+
+    public bool HasMedia => Thumbnail is not null || Cover is not null;
+
+    public bool ShowsFigures => !IsConcealed && !IsWip && !IsCollection;
+
+    public string? ProgressText => !IsConcealed && Item.Work?.Percent is { } percent ? Formats.Percent(percent / 100d) : null;
+
+    public string? AsideText => ProgressText ?? ItemCountText;
+
+    public string? ItemCountText => IsConcealed || Item.ItemCount is not { } count ? null
+        : count == 1 ? Strings.Explore_ItemCountOne
+        : Localized.Format(Strings.Explore_ItemCount, Formats.Count(count));
+
+    public string ByLine => IsConcealed || Item.Author is null ? Author : Localized.Format(Strings.Common_ByAuthor, Item.Author);
+
+    public bool ShowsDownload => !IsConcealed && !IsInLibrary && !IsWip;
 
     public bool IsHeroTag => Tag?.Hero is not null;
 
     public string DownloadsText => Downloads is { } count ? Formats.Count(count) : "";
 
-    public bool HasDownloads => Downloads is not null;
+    public bool HasDownloads => ShowsFigures && Downloads is not null;
+
+    public string Detail { get; } = "";
 
     public string Author { get; }
 
-    public bool ShowsViews { get; }
-
-    public bool HasMetric => MetricCount is > 0;
-
     public string Initials { get; }
 
-    public string Detail { get; }
-
-    public string ShortDate { get; }
-
-    public string? Metric => IsConcealed || MetricCount is not { } value ? null
-        : Localized.Format(ShowsViews ? Strings.Explore_ViewsOnGameBanana : Strings.Explore_LikesOnGameBanana, Formats.Count(value));
-
-    public string MetricValue => IsConcealed ? "" : MetricCount is { } number ? Formats.Count(number) : Strings.Common_NotAvailable;
+    public string DownloadName => Localized.Format(Strings.Explore_DownloadName, Name);
 
     public bool IsAdult => Item.Rating == ContentRating.Adult;
 
@@ -138,14 +133,19 @@ public sealed partial class CatalogCard : ObservableObject
                 parts.Add(Localized.Format(Strings.Explore_HeroSkin, hero) + ".");
             }
 
-            if (!IsConcealed && Downloads is { } downloads)
+            if (HasDownloads && Downloads is { } downloads)
             {
                 parts.Add(Localized.Format(Strings.Explore_DownloadsOnGameBanana, Formats.Count(downloads)) + ".");
             }
 
-            if (Metric is { } metric)
+            if (ProgressText is { } progress)
             {
-                parts.Add(metric + ".");
+                parts.Add(Localized.Format(Strings.Explore_WipProgressName, progress));
+            }
+
+            if (ItemCountText is { } items)
+            {
+                parts.Add(items + ".");
             }
 
             var named = string.Join(" ", parts);
@@ -162,9 +162,50 @@ public sealed partial class CatalogCard : ObservableObject
         }
 
         Downloads = facts.Metrics.Downloads ?? Downloads;
-        MetricCount = (ShowsViews ? facts.Metrics.Views : facts.Metrics.Likes) ?? MetricCount;
-        Tag = CatalogTag.Of(Item, tree, facts.Parent, facts.Category);
+        var item = Item.Root is null && facts is { Root: { } root, Category: { } leaf } && leaf.Id != root.Id
+            ? Item with { Root = root, Category = leaf }
+            : Item;
+        Tag = CatalogTag.Of(item, tree, facts.Parent, facts.Category);
     }
+
+    private static string StageText(WorkStage stage) => stage switch
+    {
+        WorkStage.InDevelopment => Strings.Explore_WipInDevelopment,
+        WorkStage.OnHold => Strings.Explore_WipOnHold,
+        WorkStage.Completed => Strings.Explore_WipCompleted,
+        _ => Strings.Explore_WipOne,
+    };
+
+    private async Task<IReadOnlyList<ThumbnailSource>?> TilesAsync(RequestThumbnail thumbnails, GetCollectionCover covers, CancellationToken cancellationToken)
+    {
+        if (thumbnails.Blocked() is not null)
+        {
+            return null;
+        }
+
+        try
+        {
+            var images = await covers.ExecuteAsync(Item, cancellationToken);
+            return [.. images.Select((image, at) => new ThumbnailSource(thumbnails,
+                at > 0 ? image.SmallImage : image.QuickImage, ThumbnailSpec.Card))];
+        }
+        catch (CatalogUnavailableException)
+        {
+            return null;
+        }
+    }
+
+    internal static string CategoryText(CatalogCategory root) => Enum.GetValues<CatalogKind>().FirstOrDefault(kind => CatalogTag.IsRoot(root, kind), (CatalogKind)(-1)) switch
+    {
+        (CatalogKind)(-1) => root.Name,
+        CatalogKind.Skin => Strings.Explore_TypeSkins,
+        CatalogKind.Fixes => Strings.Explore_TypeFixes,
+        CatalogKind.Animation => Strings.Explore_TypeAnimations,
+        CatalogKind.Model => Strings.Explore_TypeModels,
+        CatalogKind.Map => Strings.Explore_TypeMaps,
+        CatalogKind.Other => Strings.Explore_TypeOther,
+        var kind => KindText(kind),
+    };
 
     internal static string KindText(CatalogKind kind) => kind switch
     {
@@ -189,61 +230,6 @@ public sealed partial class CatalogCard : ObservableObject
     };
 }
 
-public sealed record CardRow(IReadOnlyList<CatalogCard> Cards);
-
-public enum ExploreLayout
-{
-    Cards,
-    List,
-}
-
-public sealed record LayoutOption(ExploreLayout Value, string Text);
-
-public sealed record SortOption(CatalogSort Value, string Text);
-
 public sealed record SectionOption(CatalogSection Value, string Text);
 
-public sealed record DateFieldOption(CatalogDateField Value, string Text);
-
-public enum DatePresetKind
-{
-    Any,
-    Day,
-    Week,
-    TwoWeeks,
-    FourWeeks,
-    Year,
-
-    Between,
-}
-
-public sealed record DatePresetOption(DatePresetKind Value, string Text);
-
-public sealed record CategoryRow(CatalogCategory Category, int Depth, string Text, bool IsIncluded, bool IsExcluded, bool HasChildren, bool IsExpanded)
-{
-    public Avalonia.Thickness Indent => new(Depth * 16, 0, 0, 0);
-
-    public string IncludeName => Localized.Format(Strings.Explore_IncludeCategory, Text);
-
-    public string ExcludeName => Localized.Format(Strings.Explore_ExcludeCategory, Text);
-
-    public string FoldName => Localized.Format(Strings.Explore_CategoryChildren, Text, IsExpanded ? Strings.Common_Expanded : Strings.Common_Collapsed);
-}
-
-public enum ExploreChipKind
-{
-    Include,
-    Exclude,
-    Author,
-    Dates,
-    Adult,
-}
-
-public sealed record ExploreChip(ExploreChipKind Kind, string Text, long CategoryId)
-{
-    public string AccessibleName => Localized.Format(Strings.Library_RemoveTheFilter, Text);
-}
-
 public sealed record ExploreStatus(StatusKind Kind, string Text);
-
-public sealed record AdultOption(FrogLock.Core.Settings.AdultContentPolicy Value, string Text);
