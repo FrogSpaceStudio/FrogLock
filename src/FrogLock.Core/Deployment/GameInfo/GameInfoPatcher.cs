@@ -167,6 +167,7 @@ public sealed class GameInfoPatcher(IReadOnlySet<string> verifiedShapes)
             block.Append(indent).Append("Game\tcitadel/").Append(folder).Append(eol);
         }
 
+        block.Append(indent).Append("Mod\tcitadel").Append(eol).Append(indent).Append("Write\tcitadel").Append(eol);
         block.Append(indent).Append("// ").Append(EndMarkerText).Append(eol).Append(indent);
         return Encoding.ASCII.GetBytes(block.ToString());
     }
