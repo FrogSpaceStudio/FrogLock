@@ -24,9 +24,9 @@ public sealed class LaunchGame(
         ArgumentNullException.ThrowIfNull(request);
         var withoutAddons = request.Mode == LaunchMode.WithoutManagedAddons;
         var capabilities = request.Capabilities;
-        if (!capabilities.Launch.IsAvailable || (withoutAddons && !capabilities.Apply.IsAvailable))
+        if (!capabilities.Launch.IsAvailable)
         {
-            return new LaunchUnavailable(capabilities.Launch.IsAvailable ? capabilities.Apply : capabilities.Launch);
+            return new LaunchUnavailable(capabilities.Launch);
         }
 
         var unfinished = journal.Scan().Where(entry => entry.Status != JournalStatus.Closed).ToList();
@@ -45,6 +45,11 @@ public sealed class LaunchGame(
         }
 
         var retire = planner.PlanMounts(report.Observed, mounted: false);
+        if (!retire.IsEmpty && !capabilities.Apply.IsAvailable)
+        {
+            return new LaunchUnavailable(capabilities.Apply);
+        }
+
         if (!request.Confirmed)
         {
             return new LaunchNeedsConfirmation([], retire);

@@ -10,7 +10,7 @@ public sealed record ProfileDraft(Guid ProfileId, IReadOnlyList<Guid> Entries)
         var position = IndexOf(order.EntryId);
         return order switch
         {
-            ActivateEntry when position < 0 => this with { Entries = [.. Entries, order.EntryId] },
+            ActivateEntry activate when position < 0 => this with { Entries = [.. Entries.Take(PlaceOf(activate)), order.EntryId, .. Entries.Skip(PlaceOf(activate))] },
             DeactivateEntry when position >= 0 => this with { Entries = [.. Entries.Where(entry => entry != order.EntryId)] },
             _ => this,
         };
@@ -24,6 +24,8 @@ public sealed record ProfileDraft(Guid ProfileId, IReadOnlyList<Guid> Entries)
         (_, { } found) when !approved(found) => ChoiceBlock.ReviewRequired,
         _ => null,
     };
+
+    private int PlaceOf(ActivateEntry order) => Entries.TakeWhile(entry => order.Before?.Contains(entry) != true).Count();
 
     private int IndexOf(Guid entryId)
     {
@@ -41,7 +43,7 @@ public sealed record ProfileDraft(Guid ProfileId, IReadOnlyList<Guid> Entries)
 
 public abstract record DraftOrder(Guid EntryId);
 
-public sealed record ActivateEntry(Guid EntryId) : DraftOrder(EntryId);
+public sealed record ActivateEntry(Guid EntryId, IReadOnlySet<Guid>? Before = null) : DraftOrder(EntryId);
 
 public sealed record DeactivateEntry(Guid EntryId) : DraftOrder(EntryId);
 

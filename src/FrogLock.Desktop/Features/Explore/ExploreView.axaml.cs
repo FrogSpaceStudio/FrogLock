@@ -1,6 +1,8 @@
+using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Threading;
+using FrogLock.Desktop.Theme;
 
 namespace FrogLock.Desktop.Features.Explore;
 
@@ -19,12 +21,14 @@ public sealed partial class ExploreView : UserControl
             if (_explore is not null)
             {
                 _explore.Restarted -= OnRestarted;
+                _explore.PropertyChanged -= OnExploreChanged;
             }
 
             _explore = DataContext as ExploreViewModel;
             if (_explore is not null)
             {
                 _explore.Restarted += OnRestarted;
+                _explore.PropertyChanged += OnExploreChanged;
             }
         };
         AttachedToVisualTree += (_, _) =>
@@ -66,5 +70,13 @@ public sealed partial class ExploreView : UserControl
         private set => SetValue(SkeletonColumnsProperty, value);
     }
 
-    private void OnRestarted() => Results.ScrollOffset = 0;
+    private void OnRestarted() => Results.Restart();
+
+    private void OnExploreChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(ExploreViewModel.IsSkeletonVisible) && _explore is { IsSkeletonVisible: true })
+        {
+            Motion.FadeIn(Skeleton);
+        }
+    }
 }

@@ -11,7 +11,7 @@ namespace FrogLock.Infrastructure.Downloads;
 internal sealed class SqliteDownloadStore(SqliteConnectionFactory database) : IDownloadStore
 {
     private const string Columns =
-        "id, provider, section, item_id, item_name, version, offer_hash, file_id, file_name, size, md5, state, retry_at, failure, restarted, content_sha256, created_at";
+        "id, provider, section, item_id, item_name, version, offer_hash, file_id, file_name, size, md5, state, retry_at, failure, restarted, content_sha256, created_at, picked";
 
     private static readonly Dictionary<DownloadState, string> _stateNames = new()
     {
@@ -31,10 +31,11 @@ internal sealed class SqliteDownloadStore(SqliteConnectionFactory database) : ID
         var source = job.Source;
         using var command = SqliteWriteQueue.Command(batch, $"""
             INSERT INTO download_job ({Columns})
-            VALUES ($id, $provider, $section, $item, $itemName, $version, $offer, $file, $fileName, $size, $md5, $state, $retryAt, $failure, $restarted, $content, $createdAt)
+            VALUES ($id, $provider, $section, $item, $itemName, $version, $offer, $file, $fileName, $size, $md5, $state, $retryAt, $failure, $restarted, $content, $createdAt, $picked)
             ON CONFLICT (id) DO UPDATE SET
-                state = excluded.state, retry_at = excluded.retry_at, failure = excluded.failure, restarted = excluded.restarted,
-                content_sha256 = excluded.content_sha256;
+                version = excluded.version, offer_hash = excluded.offer_hash, file_id = excluded.file_id, file_name = excluded.file_name,
+                size = excluded.size, md5 = excluded.md5, picked = excluded.picked, state = excluded.state, retry_at = excluded.retry_at,
+                failure = excluded.failure, restarted = excluded.restarted, content_sha256 = excluded.content_sha256;
             """);
         command.Parameters.AddWithValue("$id", job.Id.ToString());
         command.Parameters.AddWithValue("$provider", source.Item.Provider.ToString());
@@ -53,6 +54,7 @@ internal sealed class SqliteDownloadStore(SqliteConnectionFactory database) : ID
         command.Parameters.AddWithValue("$restarted", job.Restarted ? 1 : 0);
         command.Parameters.AddWithValue("$content", (object?)job.Content?.Hex ?? DBNull.Value);
         command.Parameters.AddWithValue("$createdAt", job.CreatedAt.ToUnixTimeMilliseconds());
+        command.Parameters.AddWithValue("$picked", source.PickedByFrogLock ? 1 : 0);
         command.ExecuteNonQuery();
     }
 
@@ -76,6 +78,24 @@ internal sealed class SqliteDownloadStore(SqliteConnectionFactory database) : ID
     public IReadOnlyList<DownloadJob> Active() =>
         Read($"SELECT {Columns} FROM download_job WHERE state NOT IN ('completed', 'cancelled') ORDER BY created_at, id;", _ => { });
 
+    public IReadOnlyList<DownloadJob> Paused() =>
+        Read($"""
+            WITH paused AS (SELECT job.*, (SELECT max(coalesce(stopped.finished_at, stopped.created_at)) FROM operation AS stopped
+                    WHERE stopped.kind = 'download' AND coalesce(stopped.installation_id, stopped.input) = job.id) AS paused_at
+                FROM download_job AS job WHERE job.state = 'paused')
+            SELECT {Columns} FROM paused
+            WHERE NOT EXISTS (SELECT 1 FROM download_job AS other
+                    WHERE other.provider = paused.provider AND other.section = paused.section AND other.item_id = paused.item_id
+                        AND other.id <> paused.id AND other.state <> 'cancelled' AND other.created_at >= paused.paused_at)
+                AND NOT EXISTS (SELECT 1 FROM installed_release AS installed
+                    WHERE installed.provider = paused.provider AND installed.section = paused.section AND installed.item_id = paused.item_id
+                        AND installed.installed_at >= paused.paused_at
+                        AND NOT EXISTS (SELECT 1 FROM download_job AS together
+                            WHERE together.provider = paused.provider AND together.section = paused.section AND together.item_id = paused.item_id
+                                AND together.id <> paused.id AND together.state = 'completed' AND together.created_at < paused.paused_at))
+            ORDER BY created_at DESC, id DESC;
+            """, _ => { });
+
     private List<DownloadJob> Read(string sql, Action<SqliteParameterCollection> bind)
     {
         using var connection = database.OpenRead();
@@ -95,7 +115,10 @@ internal sealed class SqliteDownloadStore(SqliteConnectionFactory database) : ID
                 new ProviderFileId(provider, reader.GetInt64(7)),
                 reader.GetString(8),
                 reader.GetInt64(9),
-                reader.IsDBNull(10) ? null : reader.GetString(10));
+                reader.IsDBNull(10) ? null : reader.GetString(10))
+            {
+                PickedByFrogLock = reader.GetInt64(17) == 1,
+            };
             jobs.Add(new DownloadJob(
                 Guid.Parse(reader.GetString(0)),
                 source,

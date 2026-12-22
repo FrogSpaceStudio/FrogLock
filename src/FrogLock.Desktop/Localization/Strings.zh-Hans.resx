@@ -12,9 +12,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Activity_ActivityTabs" xml:space="preserve">
-    <value>下载标签页</value>
-  </data>
   <data name="Activity_ApplyChangesToDeadlock" xml:space="preserve">
     <value>将更改应用到 Deadlock</value>
   </data>
@@ -29,9 +26,6 @@
   </data>
   <data name="Activity_CopyingToTheStore" xml:space="preserve">
     <value>正在复制到存储区</value>
-  </data>
-  <data name="Activity_Download" xml:space="preserve">
-    <value>下载“{0}”</value>
   </data>
   <data name="Activity_DownloadAMod" xml:space="preserve">
     <value>下载模组</value>
@@ -211,13 +205,16 @@
     <value>无法检查 FrogLock 能否写入游戏文件夹。你的更改保留在草稿中。请重试。</value>
   </data>
   <data name="Catalog_ConsentDenied" xml:space="preserve">
-    <value>你没有允许查询 GameBanana，因此“查找模组”不会搜索任何内容。你的库不会变化。</value>
+    <value>你没有允许查询 GameBanana，因此“探索”不会搜索任何内容。你的库不会变化。</value>
   </data>
   <data name="Catalog_ConsentRequired" xml:space="preserve">
-    <value>“查找模组”会查询 gamebanana.com 上的 GameBanana 目录：你搜索的内容和打开的模组页面会发送到该网站。你的库不会被发送。</value>
+    <value>“探索”会查询 gamebanana.com 上的 GameBanana 目录：你搜索的内容和打开的模组页面会发送到该网站。你的库不会被发送。</value>
+  </data>
+  <data name="Catalog_FileWithdrawn" xml:space="preserve">
+    <value>作者替换或移除了所选的文件。</value>
   </data>
   <data name="Catalog_InvalidResponse" xml:space="preserve">
-    <value>GameBanana 返回了 FrogLock 无法识别的内容。没有保存任何内容。</value>
+    <value>GameBanana 返回了 FrogLock 无法识别的内容。</value>
   </data>
   <data name="Catalog_Limited" xml:space="preserve">
     <value>GameBanana 要求你稍后再查询。</value>
@@ -301,7 +298,7 @@
     <value>日期不可用</value>
   </data>
   <data name="Common_Explore" xml:space="preserve">
-    <value>查找模组</value>
+    <value>探索</value>
   </data>
   <data name="Common_Failed" xml:space="preserve">
     <value>失败</value>
@@ -384,9 +381,6 @@
   <data name="Common_NotMoved" xml:space="preserve">
     <value>未移动</value>
   </data>
-  <data name="Common_Order" xml:space="preserve">
-    <value>顺序</value>
-  </data>
   <data name="Common_Overlaps" xml:space="preserve">
     <value>重叠</value>
   </data>
@@ -442,7 +436,7 @@
     <value>配置</value>
   </data>
   <data name="Common_Tools" xml:space="preserve">
-    <value>维护</value>
+    <value>工具</value>
   </data>
   <data name="Common_Unmounted" xml:space="preserve">
     <value>未挂载</value>
@@ -808,13 +802,16 @@
     <value>未找到文件或文件夹（{0}）</value>
   </data>
   <data name="Failure_OperationNotFound" xml:space="preserve">
-    <value>该操作已不存在。没有任何更改；请在“下载”或“维护 › 游戏变更”中查看当前操作。</value>
+    <value>该操作已不存在。没有任何更改；请在“下载”或“工具 › 游戏变更”中查看当前操作。</value>
   </data>
   <data name="Failure_OperationNotRetryable" xml:space="preserve">
     <value>只有失败、已取消或已中断的操作才能重试。没有任何更改。</value>
   </data>
   <data name="Failure_RarNotSupported" xml:space="preserve">
     <value>“{0}”是 RAR 文件，FrogLock 不会打开它。没有下载任何内容。请从 GameBanana 下载，用其他程序解压后导入其中的 .vpk，或将其内容压缩为 ZIP。</value>
+  </data>
+  <data name="Failure_OriginalsNotRemoved" xml:space="preserve">
+    <value>没有从游戏文件夹中移除任何内容。请关闭 Deadlock，等待其他更改完成后重试。</value>
   </data>
   <data name="Failure_RecoveryFileChanged" xml:space="preserve">
     <value>{0} 的哈希已不是 FrogLock 发布的哈希，因此不会移动</value>
@@ -980,6 +977,9 @@
   </data>
   <data name="FilePicker_MarkTheFilesOfThe" xml:space="preserve">
     <value>标记你要下载的新版本文件。</value>
+  </data>
+  <data name="FilePicker_MarkTheSetsOfThe" xml:space="preserve">
+    <value>标记你要使用的新版本 VPK 组。</value>
   </data>
   <data name="FilePicker_MarkTheFilesYouWant" xml:space="preserve">
     <value>标记你要下载的文件。每个文件进入你的库之前都会在隔离环境中检查。</value>
@@ -1260,8 +1260,8 @@
   <data name="Library_1Mod" xml:space="preserve">
     <value>1 个模组</value>
   </data>
-  <data name="Library_1VisibleSelected" xml:space="preserve">
-    <value>已选中 1 个可见项</value>
+  <data name="Library_OneSelected" xml:space="preserve">
+    <value>已选中 1 个</value>
   </data>
   <data name="Library_AddLocalFile" xml:space="preserve">
     <value>添加本地文件</value>
@@ -1272,11 +1272,11 @@
   <data name="Library_AdoptedOnItIsA" xml:space="preserve">
     <value>接管于 {0}：它是“{1}”的副本，原件保持原位。</value>
   </data>
-  <data name="Library_AllLibraryModsSelected" xml:space="preserve">
-    <value>已选中库中全部 {0} 个模组</value>
+  <data name="Library_SelectTheVisible" xml:space="preserve">
+    <value>选择可见的 {0} 个</value>
   </data>
-  <data name="Library_AllResultsSelected" xml:space="preserve">
-    <value>已选中全部 {0} 个结果</value>
+  <data name="Library_ExitSelection" xml:space="preserve">
+    <value>退出选择</value>
   </data>
   <data name="Library_AnotherMod" xml:space="preserve">
     <value>另一个模组</value>
@@ -1344,8 +1344,8 @@
   <data name="Library_Enable" xml:space="preserve">
     <value>启用</value>
   </data>
-  <data name="Library_EnableTheSelectedModsIn" xml:space="preserve">
-    <value>在配置中启用所选模组</value>
+  <data name="Library_ActivateIn" xml:space="preserve">
+    <value>在“{0}”中启用</value>
   </data>
   <data name="Library_ExecutableOrLibrary" xml:space="preserve">
     <value>可执行文件或库文件</value>
@@ -1491,6 +1491,9 @@
   <data name="Library_RemoveFromLibrary" xml:space="preserve">
     <value>从库中移除</value>
   </data>
+  <data name="Library_RemoveFromMyMods" xml:space="preserve">
+    <value>从“我的模组”移除…</value>
+  </data>
   <data name="Library_RemoveFromTheLibrary" xml:space="preserve">
     <value>从库中移除 {0}</value>
   </data>
@@ -1591,7 +1594,7 @@
     <value>没有当前检查的报告。它保持阻止；请重新导入文件以再次检查。</value>
   </data>
   <data name="Library_TheyAreInTheProfile" xml:space="preserve">
-    <value>它们在配置草稿中：当你从上下文栏应用时，它们会进入游戏。</value>
+    <value>它们已在配置中，一旦可以，会自动应用到游戏。</value>
   </data>
   <data name="Library_TheyCanNowBeChosen" xml:space="preserve">
     <value>现在可以选择它们了。此批准在当前检查下对这些文件有效。</value>
@@ -1618,10 +1621,10 @@
     <value>查看顺序</value>
   </data>
   <data name="Library_ViewTheLoadOrderIn" xml:space="preserve">
-    <value>在“顺序”视图中查看加载顺序</value>
+    <value>在“列表”视图中查看加载顺序</value>
   </data>
-  <data name="Library_VisibleSelected" xml:space="preserve">
-    <value>已选中 {0} 个可见项</value>
+  <data name="Library_CountSelected" xml:space="preserve">
+    <value>已选中 {0} 个</value>
   </data>
   <data name="Library_WinsItComesFirst" xml:space="preserve">
     <value>“{0}”优先：先加载。</value>
@@ -1641,8 +1644,23 @@
   <data name="Library_YouApproveWhatTheCurrent" xml:space="preserve">
     <value>你将批准当前检查在每个包中的发现，而无需逐一打开报告。只有拥有此次检查完整报告的包才会被批准；其余的保持阻止，你会看到原因。批准不会选择或应用任何内容。</value>
   </data>
-  <data name="Library_YourLibraryIsEmptyAdd" xml:space="preserve">
-    <value>你的库是空的。请添加 .zip、.7z 或 .vpk 文件。</value>
+  <data name="Library_NoModsYet" xml:space="preserve">
+    <value>你还没有模组</value>
+  </data>
+  <data name="Library_NoModsYetBody" xml:space="preserve">
+    <value>在目录中找到一个模组并点击下载：它会来到这里，并在配置“{0}”中自动启用。你也可以添加已有的文件。</value>
+  </data>
+  <data name="Library_NoModsYetBodyNoProfile" xml:space="preserve">
+    <value>在目录中找到一个模组并点击下载：它会来到这里。你也可以添加已有的文件。</value>
+  </data>
+  <data name="Library_AddAFile" xml:space="preserve">
+    <value>添加 .zip、.7z 或 .vpk 文件</value>
+  </data>
+  <data name="Library_SeeCollections" xml:space="preserve">
+    <value>查看合集</value>
+  </data>
+  <data name="Library_DropAnywhere" xml:space="preserve">
+    <value>或将文件拖到此屏幕的任意位置</value>
   </data>
   <data name="Library_YourSelectionWasNotChanged" xml:space="preserve">
     <value>你的选择没有更改：{0}</value>
@@ -1651,10 +1669,10 @@
     <value>成人内容，依据 GameBanana</value>
   </data>
   <data name="ModDetail_BackToExplore" xml:space="preserve">
-    <value>返回查找模组</value>
+    <value>返回“探索”</value>
   </data>
   <data name="ModDetail_BackToExploreAltLeft" xml:space="preserve">
-    <value>返回查找模组，Alt+Left</value>
+    <value>返回“探索”，Alt+Left</value>
   </data>
   <data name="ModDetail_CannotCheckLinkOutsideGameBanana" xml:space="preserve">
     <value>无法检查：链接在 GameBanana 之外</value>
@@ -1774,7 +1792,7 @@
     <value>未声明</value>
   </data>
   <data name="ModDetail_NothingWasSavedAndYour" xml:space="preserve">
-    <value>没有保存任何内容，你的库不会变化。你可以重试，或返回“查找模组”。</value>
+    <value>没有保存任何内容，你的库不会变化。你可以重试，或返回“探索”。</value>
   </data>
   <data name="ModDetail_Rating" xml:space="preserve">
     <value>评级：{0}</value>
@@ -1834,7 +1852,7 @@
     <value>上传于 {0}</value>
   </data>
   <data name="ModDetail_ViewInExplore" xml:space="preserve">
-    <value>在“查找模组”中查看</value>
+    <value>在“探索”中查看</value>
   </data>
   <data name="ModDetail_ViewInLibrary" xml:space="preserve">
     <value>在“我的模组”中查看</value>
@@ -1851,12 +1869,6 @@
   <data name="ModDetail_YouHaveVersionGameBananaOffers" xml:space="preserve">
     <value>你拥有版本 {0}；GameBanana 提供了其他文件。“更新”会下载它们，并由你在使用前审核：不会自动发生任何变化。</value>
   </data>
-  <data name="Onboarding_Back" xml:space="preserve">
-    <value>返回</value>
-  </data>
-  <data name="Onboarding_ChooseAnInstallationInStep" xml:space="preserve">
-    <value>请在第 1 步中选择一个安装以查看其状态。</value>
-  </data>
   <data name="Onboarding_ChooseAnotherFolder" xml:space="preserve">
     <value>选择其他文件夹…</value>
   </data>
@@ -1864,193 +1876,16 @@
     <value>选择 Deadlock 文件夹</value>
   </data>
   <data name="Onboarding_ChoosingItWritesNothingTo" xml:space="preserve">
-    <value>选择它不会向游戏写入任何内容。</value>
-  </data>
-  <data name="Onboarding_Continue" xml:space="preserve">
-    <value>继续</value>
+    <value>选择 FrogLock 放入模组的安装。选择它不会向游戏写入任何内容。</value>
   </data>
   <data name="Onboarding_DetectedInstallations" xml:space="preserve">
     <value>检测到的安装</value>
   </data>
-  <data name="Onboarding_Folder" xml:space="preserve">
-    <value>文件夹</value>
-  </data>
-  <data name="Onboarding_ForeignFiles" xml:space="preserve">
-    <value>{0} 个外部文件</value>
-  </data>
-  <data name="Onboarding_FrogLockDidNotPlaceThem" xml:space="preserve">
-    <value>它们不是由 FrogLock 放置的：不会处理它们，在你于“维护 › 外部文件”中决定如何处理之前，应用会保持阻止。设置会从这里继续。</value>
-  </data>
-  <data name="Onboarding_FrogLockFolders" xml:space="preserve">
-    <value>FrogLock 文件夹</value>
-  </data>
-  <data name="Onboarding_FrogLockOnlyTouchesItsOwn" xml:space="preserve">
-    <value>FrogLock 只修改它自己的 SearchPaths 块。其他行，包括其他管理器的行，都不会被修改。</value>
-  </data>
-  <data name="Onboarding_FrogLockPathsMissing" xml:space="preserve">
-    <value>缺少 FrogLock 路径</value>
-  </data>
-  <data name="Onboarding_ImportingIsTurnedOffUntil" xml:space="preserve">
-    <value>在检查通过之前，导入已关闭。</value>
-  </data>
-  <data name="Onboarding_ImportingWaitsUntilItIs" xml:space="preserve">
-    <value>导入会等到检查完成。</value>
-  </data>
-  <data name="Onboarding_Installation" xml:space="preserve">
-    <value>安装</value>
-  </data>
-  <data name="Onboarding_Isolation" xml:space="preserve">
-    <value>隔离</value>
-  </data>
-  <data name="Onboarding_ItWasOnlyReadNothing" xml:space="preserve">
-    <value>只进行了读取；没有任何变化。FrogLock 只会写入它的 froglock_ 文件夹和 gameinfo.gi 中它自己的块。</value>
-  </data>
-  <data name="Onboarding_ItWillBeAddedThe" xml:space="preserve">
-    <value>在你应用第一个配置时添加。</value>
-  </data>
-  <data name="Onboarding_LetsFindYourDeadlockInstallation" xml:space="preserve">
-    <value>我们来找到你的 Deadlock 安装。</value>
-  </data>
   <data name="Onboarding_LookingForSteamInstallations" xml:space="preserve">
     <value>正在查找 Steam 安装…</value>
   </data>
-  <data name="Onboarding_ModsFromAnotherLibrary" xml:space="preserve">
-    <value>来自另一个库的模组</value>
-  </data>
-  <data name="Onboarding_NoForeignFiles" xml:space="preserve">
-    <value>没有外部文件</value>
-  </data>
-  <data name="Onboarding_NotRecognized" xml:space="preserve">
-    <value>无法识别</value>
-  </data>
-  <data name="Onboarding_NothingHasBeenWrittenTo" xml:space="preserve">
-    <value>尚未向游戏写入任何内容：只有在你应用已审核的计划时才会写入。</value>
-  </data>
-  <data name="Onboarding_PackageIsolationDidNotPass" xml:space="preserve">
-    <value>此电脑上的包隔离未通过检查。你可以选择安装，但在检查通过之前导入会保持阻止。</value>
-  </data>
-  <data name="Onboarding_ReadingTheInstallationIfIt" xml:space="preserve">
-    <value>正在读取安装… 如果迟迟没有完成，请确认该文件夹仍然存在。</value>
-  </data>
-  <data name="Onboarding_RecognizedNoFrogLockBlock" xml:space="preserve">
-    <value>已识别，没有 FrogLock 块</value>
-  </data>
-  <data name="Onboarding_RecognizedWithTheFrogLockBlock" xml:space="preserve">
-    <value>已识别，有 FrogLock 块</value>
-  </data>
-  <data name="Onboarding_SampleDataExploreShowsSynthetic" xml:space="preserve">
-    <value>示例数据：“查找模组”显示合成的响应，不会连接任何地方。你在此处的决定会在 FrogLock 查询 GameBanana 时生效。</value>
-  </data>
-  <data name="Onboarding_SkipForNow" xml:space="preserve">
-    <value>暂时跳过</value>
-  </data>
-  <data name="Onboarding_Start" xml:space="preserve">
-    <value>开始</value>
-  </data>
-  <data name="Onboarding_SteamAndBuild" xml:space="preserve">
-    <value>Steam 和构建版本</value>
-  </data>
-  <data name="Onboarding_StepOf" xml:space="preserve">
-    <value>第 {0} 步，共 {1} 步</value>
-  </data>
-  <data name="Onboarding_SummaryOfYourSetup" xml:space="preserve">
-    <value>你的设置摘要。</value>
-  </data>
-  <data name="Onboarding_TelemetryNoneFrogLockDoesNot" xml:space="preserve">
-    <value>不收集也不发送任何使用数据或错误数据。</value>
-  </data>
-  <data name="Onboarding_TheBlockMountsFoldersThe" xml:space="preserve">
-    <value>该块挂载了 {0} 个文件夹，即记录为已应用的文件夹。</value>
-  </data>
-  <data name="Onboarding_TheFrogLockBlockDoesNot" xml:space="preserve">
-    <value>FrogLock 块没有挂载已应用的内容：Steam 可能在更新或验证文件时将其移除。你的文件仍在游戏中；应用配置即可恢复它。</value>
-  </data>
-  <data name="Onboarding_TheFroglockFoldersInGamecitadel" xml:space="preserve">
-    <value>game\citadel 中的 froglock_ 文件夹，是 FrogLock 唯一放置文件的位置。游戏的其他部分不会被修改。</value>
-  </data>
-  <data name="Onboarding_TheLibraryStaysReadonly" xml:space="preserve">
-    <value>库保持只读。</value>
-  </data>
-  <data name="Onboarding_TheyAreSavedWhenYou" xml:space="preserve">
-    <value>你可以随时在“设置”中更改它们。</value>
-  </data>
-  <data name="Onboarding_ThisInstallationHasModsFrom" xml:space="preserve">
-    <value>此安装中有来自另一个 FrogLock 库的模组，它们仍会被加载。不会处理它们：在移除它们之前，应用会保持阻止。</value>
-  </data>
-  <data name="Onboarding_ThisIsWhatIsIn" xml:space="preserve">
-    <value>这是你的安装目前的内容。</value>
-  </data>
   <data name="Onboarding_UseThisInstallation" xml:space="preserve">
     <value>使用此安装</value>
-  </data>
-  <data name="Onboarding_WeCouldNotFindDeadlock" xml:space="preserve">
-    <value>没有找到 Deadlock。请选择包含 game\citadel 的文件夹。</value>
-  </data>
-  <data name="Onboarding_WeDoNotRecognizeThe" xml:space="preserve">
-    <value>无法识别 gameinfo.gi 的结构。我们不会修改它。请在 Steam 中验证游戏文件，然后重试。</value>
-  </data>
-  <data name="Onboarding_WhatLeavesYourComputer" xml:space="preserve">
-    <value>哪些内容会离开你的电脑。</value>
-  </data>
-  <data name="Onboarding_YourLibraryYourProfilesApplying" xml:space="preserve">
-    <value>你的库、你的配置和开始游戏都可以离线使用。只有这些内容会离开你的电脑。</value>
-  </data>
-  <data name="Onboarding_YourPreferences" xml:space="preserve">
-    <value>你的偏好设置。</value>
-  </data>
-  <data name="Order_AppliedAt" xml:space="preserve">
-    <value>应用于 {0}</value>
-  </data>
-  <data name="Order_ChooseAModFromThe" xml:space="preserve">
-    <value>从列表中选择一个模组以移动它。Alt+↑ 和 Alt+↓ 可在列表中移动它；你也可以拖动手柄。</value>
-  </data>
-  <data name="Order_DoNotFitThePlan" xml:space="preserve">
-    <value>{0} 放不下：在你移除它们或将它们移到配置之前，计划会被阻止。</value>
-  </data>
-  <data name="Order_DoNotFitThePlanIs" xml:space="preserve">
-    <value>{0}{1} 放不下：在你移除它们之前，计划会被阻止。</value>
-  </data>
-  <data name="Order_EachProfileKeepsItsOwn" xml:space="preserve">
-    <value>{0}每个配置都保留自己的顺序。</value>
-  </data>
-  <data name="Order_EmptyChooseModsInThe" xml:space="preserve">
-    <value>{0}空。请在列表中选择模组，将它们添加到配置。</value>
-  </data>
-  <data name="Order_EmptyWhatYouMoveTo" xml:space="preserve">
-    <value>空。你移到“全局”的内容会与任何配置一起挂载，排在配置之前。</value>
-  </data>
-  <data name="Order_FolderOf" xml:space="preserve">
-    <value>文件夹 {0} / {1}</value>
-  </data>
-  <data name="Order_GlobalIsFullOfMove" xml:space="preserve">
-    <value>“全局”已满：{0} / {1}。请先将一个模组从“全局”移到配置。</value>
-  </data>
-  <data name="Order_GlobalOfFroglockglobal" xml:space="preserve">
-    <value>全局 · {0} / {1} · froglock_global</value>
-  </data>
-  <data name="Order_GoToTheList" xml:space="preserve">
-    <value>转到列表</value>
-  </data>
-  <data name="Order_LibraryViewListOrOrder" xml:space="preserve">
-    <value>库视图：模组或顺序</value>
-  </data>
-  <data name="Order_List" xml:space="preserve">
-    <value>模组</value>
-  </data>
-  <data name="Order_ListViewCurrent" xml:space="preserve">
-    <value>模组视图，当前</value>
-  </data>
-  <data name="Order_ListViewTheWholeLibrary" xml:space="preserve">
-    <value>模组视图：整个库</value>
-  </data>
-  <data name="Order_LoadOrderByLayer" xml:space="preserve">
-    <value>加载顺序，按层</value>
-  </data>
-  <data name="Order_LoadOrderIfTwoMods" xml:space="preserve">
-    <value>加载顺序：如果两个模组更改同一个文件，排在前面的优先。“全局”排在配置之前，切换配置时不会改变。你在此处移动的内容会保持待处理，直到你应用。</value>
-  </data>
-  <data name="Order_MountedWithAnyProfileBefore" xml:space="preserve">
-    <value>与任何配置一起挂载，排在配置之前。切换配置不会影响它。</value>
   </data>
   <data name="Order_MoveDown" xml:space="preserve">
     <value>下移</value>
@@ -2064,89 +1899,17 @@
   <data name="Order_MoveToProfile" xml:space="preserve">
     <value>移到配置</value>
   </data>
-  <data name="Order_MoveToThisPosition" xml:space="preserve">
-    <value>移到此位置</value>
-  </data>
   <data name="Order_MoveUp" xml:space="preserve">
     <value>上移</value>
   </data>
   <data name="Order_MoveUpOnePositionAltUp" xml:space="preserve">
     <value>上移一个位置，Alt+Up</value>
   </data>
-  <data name="Order_NoFolderInUse" xml:space="preserve">
-    <value>没有使用中的文件夹</value>
-  </data>
-  <data name="Order_NoRoom" xml:space="preserve">
-    <value>没有空间</value>
-  </data>
-  <data name="Order_NoRoomInTheLayer" xml:space="preserve">
-    <value>该层没有空间</value>
-  </data>
-  <data name="Order_NoSlot" xml:space="preserve">
-    <value>无槽位</value>
-  </data>
-  <data name="Order_NotApplied" xml:space="preserve">
-    <value>未应用</value>
-  </data>
-  <data name="Order_NotAppliedYet" xml:space="preserve">
-    <value>尚未应用</value>
-  </data>
-  <data name="Order_OrderViewChosenModsIn" xml:space="preserve">
-    <value>顺序视图：按加载顺序排列的已选择模组</value>
-  </data>
-  <data name="Order_OrderViewCurrent" xml:space="preserve">
-    <value>顺序视图，当前</value>
-  </data>
-  <data name="Order_Pos" xml:space="preserve">
-    <value>位置</value>
-  </data>
-  <data name="Order_PositionInTheLayer" xml:space="preserve">
-    <value>层中的位置</value>
-  </data>
-  <data name="Order_PositionInTheLayerFrom" xml:space="preserve">
-    <value>层中的位置，从 1 开始。按 Enter 移动</value>
-  </data>
-  <data name="Order_PositionOf" xml:space="preserve">
-    <value>{0} · {1}，位置 {2} / {3}</value>
-  </data>
-  <data name="Order_PositionOfInTheGame" xml:space="preserve">
-    <value>{0}。{1}，位置 {2} / {3}，{4}。游戏中：{5}。{6}</value>
-  </data>
-  <data name="Order_PositionOfWaitingToBe" xml:space="preserve">
-    <value>“{0}”，位置 {1} / {2} {3}。等待应用。</value>
-  </data>
-  <data name="Order_Profile" xml:space="preserve">
-    <value>配置</value>
-  </data>
-  <data name="Order_ProfileOf" xml:space="preserve">
-    <value>配置 · {0} / {1} · {2}</value>
-  </data>
-  <data name="Order_Slot" xml:space="preserve">
-    <value>槽位 {0}</value>
-  </data>
-  <data name="Order_Slot2" xml:space="preserve">
-    <value>槽位</value>
-  </data>
-  <data name="Order_SlotItWillTake" xml:space="preserve">
-    <value>将占用的槽位</value>
-  </data>
   <data name="Order_TheOrderDidNotChange" xml:space="preserve">
     <value>顺序没有改变：“全局”已满，{0} / {1}。请先将一个模组从“全局”移到配置。</value>
   </data>
   <data name="Order_TheOrderDidNotChange2" xml:space="preserve">
     <value>顺序没有改变：{0}</value>
-  </data>
-  <data name="Order_TooMany" xml:space="preserve">
-    <value>过多</value>
-  </data>
-  <data name="Order_TypeANumberFrom1" xml:space="preserve">
-    <value>请输入 1 到 {0} 之间的数字：{1} 有 {2} 个。顺序没有改变。</value>
-  </data>
-  <data name="Order_WithoutAnInstallationThereIs" xml:space="preserve">
-    <value>没有安装时，没有可排序的配置。请选择 Deadlock 文件夹以选择模组并排序。</value>
-  </data>
-  <data name="Order_YouHaveNotChosenAny" xml:space="preserve">
-    <value>你还没有选择任何模组。在列表中选择它们后，你会在这里看到它们的加载顺序。</value>
   </data>
   <data name="Package_AndMoreReasons" xml:space="preserve">
     <value>{0}，以及另外 {1} 个原因</value>
@@ -2199,6 +1962,24 @@
   <data name="PlanReview_ApplyNow" xml:space="preserve">
     <value>立即应用</value>
   </data>
+  <data name="PlanReview_AllowAndApply" xml:space="preserve">
+    <value>允许并应用</value>
+  </data>
+  <data name="PlanReview_PermissionMissing" xml:space="preserve">
+    <value>FrogLock 仍需要你授予写入游戏的权限。你选择的内容会保留。</value>
+  </data>
+  <data name="PlanReview_TechnicalDetails" xml:space="preserve">
+    <value>技术详情</value>
+  </data>
+  <data name="PlanReview_CouldNotPutMods" xml:space="preserve">
+    <value>未能将你的模组放入游戏</value>
+  </data>
+  <data name="PlanReview_KeptSafe" xml:space="preserve">
+    <value>你的模组和配置已保存。</value>
+  </data>
+  <data name="PlanReview_ProfileKept" xml:space="preserve">
+    <value>你的配置已保存，游戏没有变化。</value>
+  </data>
   <data name="PlanReview_BeatsOnItComesFirst" xml:space="preserve">
     <value>{0} 在 {2} 上优先于 {1}：它排在前面。</value>
   </data>
@@ -2207,12 +1988,6 @@
   </data>
   <data name="PlanReview_CalculatingThePlan2" xml:space="preserve">
     <value>正在计算计划。</value>
-  </data>
-  <data name="PlanReview_CannotApplyThereAreBlockers" xml:space="preserve">
-    <value>无法应用：有 {0} 个阻止项。</value>
-  </data>
-  <data name="PlanReview_CannotApplyThereIs1" xml:space="preserve">
-    <value>无法应用：有 1 个阻止项。</value>
   </data>
   <data name="PlanReview_Change" xml:space="preserve">
     <value>项更改</value>
@@ -2223,8 +1998,17 @@
   <data name="PlanReview_Changes" xml:space="preserve">
     <value>项更改</value>
   </data>
-  <data name="PlanReview_ChangesGameinfogi" xml:space="preserve">
-    <value>更改 gameinfo.gi</value>
+  <data name="PlanReview_GetsTheGameReady" xml:space="preserve">
+    <value>FrogLock 会让游戏做好加载你的模组的准备。</value>
+  </data>
+  <data name="PlanReview_OtherManagersStop" xml:space="preserve">
+    <value>其他管理器的模组将不再加载；它们的文件会留在原处。</value>
+  </data>
+  <data name="PlanReview_TakesOutUnused" xml:space="preserve">
+    <value>FrogLock 会从游戏中移除你不再使用的内容。</value>
+  </data>
+  <data name="PlanReview_PutsBackFiles" xml:space="preserve">
+    <value>FrogLock 会重新放入缺失或已被更改的模组文件。</value>
   </data>
   <data name="PlanReview_CheckIHaveClosedDeadlock" xml:space="preserve">
     <value>请勾选“我已关闭 Deadlock”以应用。</value>
@@ -2235,17 +2019,17 @@
   <data name="Common_Collapsed" xml:space="preserve">
     <value>已折叠</value>
   </data>
-  <data name="PlanReview_ContainsWhichFrogLockDidNot" xml:space="preserve">
-    <value>{0} 包含 {1}，它不是由 FrogLock 放置的。要应用，请在“维护 › 外部文件”中用“移出…”将它移出该文件夹；除非你要求，FrogLock 不会处理它。</value>
+  <data name="PlanReview_ForeignFileInItsFolder" xml:space="preserve">
+    <value>游戏内的 FrogLock 文件夹中有一个不是由 FrogLock 放置的文件。要应用，请在“工具 › 外部文件”中用“移出…”将它移出该文件夹；除非你要求，FrogLock 不会处理它。</value>
+  </data>
+  <data name="PlanReview_ForeignFilesInItsFolder" xml:space="preserve">
+    <value>游戏内的 FrogLock 文件夹中有 {0} 个不是由 FrogLock 放置的文件。要应用，请在“工具 › 外部文件”中用“移出…”将它们移出该文件夹；除非你要求，FrogLock 不会处理它们。</value>
   </data>
   <data name="PlanReview_ContentOfIsMissingFrom" xml:space="preserve">
     <value>FrogLock 存储区中缺少 {0} 的内容。请重新导入，或将它从配置中移除。</value>
   </data>
   <data name="PlanReview_CouldNotReadTheGame" xml:space="preserve">
     <value>无法读取游戏文件夹：{0}没有任何更改。请检查该文件夹，然后按“重新计算”。</value>
-  </data>
-  <data name="PlanReview_DeadlockBuild" xml:space="preserve">
-    <value>Deadlock · 构建 {0} · {1}</value>
   </data>
   <data name="PlanReview_EverythingIsApplied" xml:space="preserve">
     <value>全部已应用。</value>
@@ -2269,7 +2053,7 @@
     <value>游戏已关闭</value>
   </data>
   <data name="PlanReview_HasNoValidApprovalUnder" xml:space="preserve">
-    <value>{0} 在当前策略下没有有效批准。请在“检查”标签页中审核它以添加或移动它，或将它从配置中移除。</value>
+    <value>{0} 需要你批准它的文件。请在“我的模组”中打开它并点击“批准这些文件”，或将它停用。</value>
   </data>
   <data name="PlanReview_InFroglockglobal" xml:space="preserve">
     <value>{0} {1}，位于 froglock_global</value>
@@ -2299,7 +2083,7 @@
     <value>没有详细信息</value>
   </data>
   <data name="PlanReview_NoMoreThanSetsFit" xml:space="preserve">
-    <value>{1} 中最多只能放 {0} 个组：已选择 {2} 个。请移除 {3} 个，或在“顺序”视图中将它们移到另一层。</value>
+    <value>{1}中的模组太多：可容纳 {0} 组文件，现有 {2} 组。请移除 {3} 组，或在“我的模组”中打开它们的页面，将其移到另一层。</value>
   </data>
   <data name="PlanReview_NotAnalyzed" xml:space="preserve">
     <value>{0}：未分析。{1}</value>
@@ -2344,7 +2128,7 @@
     <value>未应用：该计划针对的是另一个安装。游戏没有变化，你的选择会保留。请打开“应用”审核所选安装的计划。</value>
   </data>
   <data name="PlanReview_NotAppliedThePlanWould" xml:space="preserve">
-    <value>未应用：该计划会移除属于另一个 FrogLock 库的 {0} 个文件，而此库无法恢复它们。游戏没有变化，没有删除任何内容。请在“维护 › 外部文件”中接管它们，或移除该块使它们不再加载。</value>
+    <value>未应用：该计划会移除属于另一个 FrogLock 库的 {0} 个文件，而此库无法恢复它们。游戏没有变化，没有删除任何内容。请在“工具 › 外部文件”中接管它们，或移除该块使它们不再加载。</value>
   </data>
   <data name="PlanReview_NotAppliedTheReviewedPlan" xml:space="preserve">
     <value>未应用：由于 FrogLock 在应用前关闭，已审核的计划已不在内存中。游戏没有变化，你的选择会保留。请打开“应用”重新审核。</value>
@@ -2403,12 +2187,6 @@
   <data name="PlanReview_RemovesMods" xml:space="preserve">
     <value>移除 {0} 个模组</value>
   </data>
-  <data name="PlanReview_ReordersFiles" xml:space="preserve">
-    <value>重新排序 {0} 个文件</value>
-  </data>
-  <data name="PlanReview_ResolveTheBlockersAboveTo" xml:space="preserve">
-    <value>请解决上方的阻止项以应用。</value>
-  </data>
   <data name="PlanReview_SearchPathsEntriesLoadBeforeYours" xml:space="preserve">
     <value>{0} 个 SearchPaths 条目在你的之前加载</value>
   </data>
@@ -2442,9 +2220,6 @@
   <data name="PlanReview_ThePlanIsOutOf" xml:space="preserve">
     <value>计划已过期：请按“重新计算”。</value>
   </data>
-  <data name="PlanReview_ThereAreFilesFrogLockDid" xml:space="preserve">
-    <value>FrogLock 的文件夹中有不是由它放置的文件。“移出…”会将它们移到你选择的文件夹，并解除对计划的阻止。</value>
-  </data>
   <data name="PlanReview_ThereIsNoPlan" xml:space="preserve">
     <value>没有计划。</value>
   </data>
@@ -2463,8 +2238,11 @@
   <data name="PlanReview_WeCannotTellWhetherDeadlock" xml:space="preserve">
     <value>无法判断 Deadlock 是否正在运行。</value>
   </data>
-  <data name="PlanReview_WeDoNotRecognizeThe" xml:space="preserve">
-    <value>无法识别 gameinfo.gi 的结构（{0}），因此不会修改它。请在 Steam 中验证游戏文件，然后重试。</value>
+  <data name="PlanReview_UnknownGameConfiguration" xml:space="preserve">
+    <value>Deadlock 的配置具有 FrogLock 无法识别的形式，因此它不会盲目改动。</value>
+  </data>
+  <data name="PlanReview_VerifyInSteam" xml:space="preserve">
+    <value>请在 Steam 中验证 Deadlock 的文件，然后再次检查。</value>
   </data>
   <data name="PlanReview_WithoutAnInstallationThereIs" xml:space="preserve">
     <value>没有安装时，没有可应用的计划。请在上下文栏中选择 Deadlock 文件夹。</value>
@@ -2835,9 +2613,6 @@
   <data name="Profiles_ThisProfileDoesNotChoose" xml:space="preserve">
     <value>此配置还没有选择任何模组。选中它，然后在“我的模组”中选择它的模组。</value>
   </data>
-  <data name="Profiles_ThisProfileHasNoUnapplied" xml:space="preserve">
-    <value>此配置没有未应用的更改。</value>
-  </data>
   <data name="Profiles_ThisProfileKeepsModsSelection" xml:space="preserve">
     <value>此配置保存模组、选择和顺序。“全局”和生成的设置属于安装本身，切换配置时不会变化。</value>
   </data>
@@ -3097,7 +2872,7 @@
     <value>立即生效。开启系统高对比度时，FrogLock 在任何主题下都会遵循它。</value>
   </data>
   <data name="Settings_AppliesToWhatGameBananaMarks" xml:space="preserve">
-    <value>适用于 GameBanana 在“查找模组”和模组页面中标记为成人的内容。任何选项都不会删除或停用你已安装的内容。</value>
+    <value>适用于 GameBanana 在“探索”和模组页面中标记为成人的内容。任何选项都不会删除或停用你已安装的内容。</value>
   </data>
   <data name="Settings_BrowseTheGameBananaCatalog" xml:space="preserve">
     <value>浏览 GameBanana 目录</value>
@@ -3144,9 +2919,6 @@
   <data name="Settings_ClearVPKIndex" xml:space="preserve">
     <value>清除 VPK 索引</value>
   </data>
-  <data name="Settings_ContinueInitialSetup" xml:space="preserve">
-    <value>继续初始设置</value>
-  </data>
   <data name="Settings_CopyrightThirdpartyTrademarksAndThe" xml:space="preserve">
     <value>版权、第三方商标和 IBM Plex 字体许可证。</value>
   </data>
@@ -3190,16 +2962,13 @@
     <value>explore search network internet permission consent 探索 搜索 网络 互联网 权限 同意</value>
   </data>
   <data name="Settings_ExploreShowsSyntheticResponsesWritten" xml:space="preserve">
-    <value>“查找模组”显示为测试 FrogLock 编写的合成响应。它不会连接任何地方。</value>
+    <value>“探索”显示为测试 FrogLock 编写的合成响应。它不会连接任何地方。</value>
   </data>
   <data name="Settings_FailedTheCheckOnAt" xml:space="preserve">
     <value>于 {0} {1} 未通过检查（{2}）：{3}。导入已关闭；你的库和游戏不会变化。</value>
   </data>
   <data name="Settings_FilesAreNoLongerUsed" xml:space="preserve">
     <value>{0} 个文件（{1}）已不被任何条目、配置或操作使用。它们会在未使用状态下至少保留 7 天；之后 FrogLock 会在启动时删除它们。</value>
-  </data>
-  <data name="Settings_Finished" xml:space="preserve">
-    <value>已完成</value>
   </data>
   <data name="Settings_FreeSoftwareUnderTheGNU" xml:space="preserve">
     <value>由 FrogSpace Studio 开发。采用 GNU GPL 许可证第 3 版或更高版本的自由软件。</value>
@@ -3279,9 +3048,6 @@
   <data name="Settings_NotCheckedOnThisComputer" xml:space="preserve">
     <value>此电脑上尚未检查。导入会等待该检查；你的库不会变化。</value>
   </data>
-  <data name="Settings_NotStarted" xml:space="preserve">
-    <value>未开始</value>
-  </data>
   <data name="Settings_AllowedFromTheStart" xml:space="preserve">
     <value>从一开始即已允许。如果你撤销权限，FrogLock 会停止这些请求，并保留已经收到的内容。</value>
   </data>
@@ -3337,7 +3103,7 @@
     <value>重新进行初始设置</value>
   </data>
   <data name="Settings_RepeatingItDoesNotDelete" xml:space="preserve">
-    <value>重新进行不会删除你的库或配置，也不会向游戏写入任何内容。</value>
+    <value>重新询问目前仍适用的内容：Deadlock 在哪里、FrogLock 能否写入以及要带入哪些模组。不会删除你的库或配置。</value>
   </data>
   <data name="Settings_RequestCatalogImages" xml:space="preserve">
     <value>请求目录图片</value>
@@ -3396,9 +3162,6 @@
   <data name="Settings_SpaceDiskStoreCollectorUnused" xml:space="preserve">
     <value>space disk store collector unused files 空间 磁盘 存储区 清理 未使用 文件</value>
   </data>
-  <data name="Settings_StartInitialSetup" xml:space="preserve">
-    <value>开始初始设置</value>
-  </data>
   <data name="Settings_StatisticsUsageAnalyticsErrorsData" xml:space="preserve">
     <value>statistics usage analytics errors data privacy telemetry 统计 使用 分析 错误 数据 隐私 遥测</value>
   </data>
@@ -3418,10 +3181,10 @@
     <value>缩放 FrogLock 的所有文字。立即生效；行和控件保持原有高度。</value>
   </data>
   <data name="Settings_TheAddressOfEachImage" xml:space="preserve">
-    <value>“查找模组”和模组页面中显示的每张图片的地址。图片在隔离进程中打开。</value>
+    <value>“探索”和模组页面中显示的每张图片的地址。图片在隔离进程中打开。</value>
   </data>
   <data name="Settings_TheCatalogExploreSearchesAnd" xml:space="preserve">
-    <value>“查找模组”从中搜索和下载模组的目录。没有它，库仍可照常使用本地文件。</value>
+    <value>“探索”从中搜索和下载模组的目录。没有它，库仍可照常使用本地文件。</value>
   </data>
   <data name="Settings_TheLibraryWorksReadonlyUntil" xml:space="preserve">
     <value>在你选择一个之前，库以只读方式工作。</value>
@@ -3447,9 +3210,6 @@
   <data name="Settings_ThumbnailsImagesNetworkInternetPermission" xml:space="preserve">
     <value>thumbnails images network internet permission consent 缩略图 图片 网络 互联网 权限 同意</value>
   </data>
-  <data name="Settings_UnfinishedStepOf" xml:space="preserve">
-    <value>未完成：第 {0} 步，共 {1} 步</value>
-  </data>
   <data name="Settings_VPKIndex" xml:space="preserve">
     <value>VPK 索引</value>
   </data>
@@ -3472,10 +3232,10 @@
     <value>哪些内容会离开你的电脑：目前只有向 GameBanana 发出的请求，且每项功能单独决定。你的库、配置和文件不会被发送。与任何连接一样，该网站能看到你的 IP 地址，每个请求都带有 FrogLock 的名称和版本。</value>
   </data>
   <data name="Settings_WhatYouSearchForThe" xml:space="preserve">
-    <value>你搜索的内容、筛选条件，以及你打开的每个模组页面的编号。用于“查找模组”和每个模组的页面。</value>
+    <value>你搜索的内容、筛选条件，以及你打开的每个模组页面的编号。用于“探索”和每个模组的页面。</value>
   </data>
   <data name="Settings_WhereFrogLockAppliesYourProfiles" xml:space="preserve">
-    <value>FrogLock 应用你的配置的位置。它只写入 game\citadel 中它的 froglock_ 文件夹，以及 gameinfo.gi 中它的块。</value>
+    <value>FrogLock 应用你的配置的位置。它只写入 game\citadel 中它的 froglock_ 文件夹，以及 gameinfo.gi 的 SearchPaths。</value>
   </data>
   <data name="Settings_YouCanStillUseIt" xml:space="preserve">
     <value>你仍然可以使用它：你的库、配置和草稿都能正常工作，FrogLock 不会向此文件夹写入任何内容。</value>
@@ -3498,23 +3258,11 @@
   <data name="Shell_ActivityNeedAttentionControl5" xml:space="preserve">
     <value>下载，{0} 项需要处理，Control+5</value>
   </data>
-  <data name="Shell_AllApplied" xml:space="preserve">
-    <value>全部已应用</value>
-  </data>
   <data name="Shell_AnOperationWasLeftHalffinished" xml:space="preserve">
     <value>有一个操作未完成。在你恢复它之前，应用会暂停。</value>
   </data>
   <data name="Shell_AnOperationWasLeftHalffinishedApply" xml:space="preserve">
     <value>有一个操作未完成。应用已暂停。如果你在恢复之前从 Steam 打开 Deadlock，它会加载应用了一半的模组。</value>
-  </data>
-  <data name="Shell_Apply" xml:space="preserve">
-    <value>应用。{0}</value>
-  </data>
-  <data name="Shell_ApplyNotAvailable" xml:space="preserve">
-    <value>应用，不可用。{0}。{1}</value>
-  </data>
-  <data name="Shell_ApplyingChanges" xml:space="preserve">
-    <value>正在应用更改</value>
   </data>
   <data name="Shell_CannotTell" xml:space="preserve">
     <value>无法判断</value>
@@ -3527,9 +3275,6 @@
   </data>
   <data name="Shell_ChooseTheDeadlockInstallationTo" xml:space="preserve">
     <value>请选择 Deadlock 安装以应用。</value>
-  </data>
-  <data name="Shell_Closed" xml:space="preserve">
-    <value>已关闭</value>
   </data>
   <data name="Shell_Destinations" xml:space="preserve">
     <value>目标</value>
@@ -3550,7 +3295,7 @@
     <value>目标菜单</value>
   </data>
   <data name="Shell_ExploreControl2" xml:space="preserve">
-    <value>查找模组，Control+2</value>
+    <value>探索，Control+2</value>
   </data>
   <data name="Shell_FrogLockClosedWhilePreparingChanges" xml:space="preserve">
     <value>FrogLock 在准备更改时关闭，尚未改动游戏。游戏没有变化，已准备的内容已丢弃。你的选择仍已保存。</value>
@@ -3588,15 +3333,6 @@
   <data name="Shell_NoProfile" xml:space="preserve">
     <value>没有配置</value>
   </data>
-  <data name="Shell_NotApplied" xml:space="preserve">
-    <value>{0} 项未应用</value>
-  </data>
-  <data name="Shell_Open" xml:space="preserve">
-    <value>运行中</value>
-  </data>
-  <data name="Shell_Opening" xml:space="preserve">
-    <value>正在打开</value>
-  </data>
   <data name="Shell_PausedUntilYouRecoverThe" xml:space="preserve">
     <value>已暂停，直到你恢复未完成的操作。</value>
   </data>
@@ -3604,7 +3340,7 @@
     <value>配置，Control+4</value>
   </data>
   <data name="Shell_ProgressIsInActivity" xml:space="preserve">
-    <value>进度显示在“维护 › 游戏变更”中。</value>
+    <value>进度显示在“工具 › 游戏变更”中。</value>
   </data>
   <data name="Shell_ReadingProfiles" xml:space="preserve">
     <value>正在读取配置</value>
@@ -3618,11 +3354,14 @@
   <data name="Shell_SettingsControlcomma" xml:space="preserve">
     <value>设置，Control+逗号</value>
   </data>
-  <data name="Shell_SteamIsUpdating" xml:space="preserve">
-    <value>Steam 正在更新</value>
+  <data name="Shell_ModsNotLoading" xml:space="preserve">
+    <value>gameinfo.gi 中缺少你的模组的行，因此它们不会加载。你的文件仍在游戏中。</value>
   </data>
-  <data name="Shell_SteamUpdatedDeadlockAndRemoved" xml:space="preserve">
-    <value>Steam 更新了 Deadlock，并从 gameinfo.gi 中移除了你的模组路径：它们不会加载。你的文件仍在游戏中。请审核计划并应用以恢复它们。</value>
+  <data name="Shell_PutThemBack" xml:space="preserve">
+    <value>重新添加</value>
+  </data>
+  <data name="Shell_ModsPutBack" xml:space="preserve">
+    <value>游戏中缺少你的模组的行，FrogLock 已将它们重新添加。</value>
   </data>
   <data name="Shell_TheHalffinishedOperationWasClosed" xml:space="preserve">
     <value>未完成的操作已关闭。</value>
@@ -3886,7 +3625,7 @@
     <value>因未知原因没有移动任何内容。游戏没有变化。</value>
   </data>
   <data name="Tools_NothingWasMovedFrogLockClosed" xml:space="preserve">
-    <value>没有移动任何内容：FrogLock 在开始前关闭了。游戏没有变化。请打开“维护 › 外部文件”重新请求。</value>
+    <value>没有移动任何内容：FrogLock 在开始前关闭了。游戏没有变化。请打开“工具 › 外部文件”重新请求。</value>
   </data>
   <data name="Tools_NothingWasMovedGameinfogiCannot" xml:space="preserve">
     <value>没有移动任何内容：无法读取 gameinfo.gi，FrogLock 无法检查结果。游戏没有变化。</value>
@@ -3901,7 +3640,7 @@
     <value>没有移动任何内容。游戏没有变化。{0}</value>
   </data>
   <data name="Tools_NothingWasMovedTheSelected" xml:space="preserve">
-    <value>没有移动任何内容：所选安装已不是你审核的那个。游戏没有变化。请在“维护 › 外部文件”中重新请求。</value>
+    <value>没有移动任何内容：所选安装已不是你审核的那个。游戏没有变化。请在“工具 › 外部文件”中重新请求。</value>
   </data>
   <data name="Tools_NothingWasMovedThereIs" xml:space="preserve">
     <value>没有移动任何内容：此安装中有一个未完成的操作。游戏没有变化。{0}请先恢复它。</value>
@@ -4056,14 +3795,26 @@
   <data name="Explore_SearchGameBanana" xml:space="preserve">
     <value>搜索 GameBanana</value>
   </data>
-  <data name="Explore_InYourLibraryName" xml:space="preserve">
-    <value>{0}在你的库中。</value>
+  <data name="Explore_StateQueued" xml:space="preserve">
+    <value>排队中</value>
+  </data>
+  <data name="Explore_StateChecking" xml:space="preserve">
+    <value>检查中</value>
+  </data>
+  <data name="Explore_StateInLibrary" xml:space="preserve">
+    <value>已在我的模组</value>
+  </data>
+  <data name="Explore_StateActive" xml:space="preserve">
+    <value>已启用</value>
+  </data>
+  <data name="Explore_StateNeedsReview" xml:space="preserve">
+    <value>需要审核</value>
+  </data>
+  <data name="Explore_StateUnavailable" xml:space="preserve">
+    <value>没有文件</value>
   </data>
   <data name="Startup_GameBananaDownloadsAreNotAuthorized" xml:space="preserve">
-    <value>无法下载：此版本无法从 GameBanana 下载。没有添加任何内容；请从“查找模组”重新下载。</value>
-  </data>
-  <data name="Onboarding_GameBananaCatalogAndImages" xml:space="preserve">
-    <value>“下载”会获取模组的文件：它们会在隔离环境中检查，并以未选择状态进入“我的模组”。</value>
+    <value>无法下载：此版本无法从 GameBanana 下载。没有添加任何内容；请从“探索”重新下载。</value>
   </data>
   <data name="Settings_CatalogAndImages" xml:space="preserve">
     <value>目录和缩略图</value>
@@ -4101,14 +3852,8 @@
   <data name="Profiles_InGameLine" xml:space="preserve">
     <value>游戏中：{0}</value>
   </data>
-  <data name="Onboarding_InstallationChosenNow" xml:space="preserve">
-    <value>刚选择的安装</value>
-  </data>
   <data name="Shell_ChangesCaption" xml:space="preserve">
     <value>更改</value>
-  </data>
-  <data name="Shell_ReviewAndApply" xml:space="preserve">
-    <value>审核并应用</value>
   </data>
   <data name="Shell_PendingToAdd" xml:space="preserve">
     <value>{0} 个待添加</value>
@@ -4155,12 +3900,6 @@
   <data name="PlanReview_TargetInstallation" xml:space="preserve">
     <value>目标安装</value>
   </data>
-  <data name="PlanReview_InstallationShort" xml:space="preserve">
-    <value>Deadlock · {0}</value>
-  </data>
-  <data name="PlanReview_InstallationDetails" xml:space="preserve">
-    <value>安装详细信息</value>
-  </data>
   <data name="PlanReview_Checks" xml:space="preserve">
     <value>检查项</value>
   </data>
@@ -4181,12 +3920,6 @@
   </data>
   <data name="Profiles_ChosenAndInGame" xml:space="preserve">
     <value>已选择并已在游戏中应用 · {0} · 修订 {1}</value>
-  </data>
-  <data name="Order_WhatTheOrderMeans" xml:space="preserve">
-    <value>如果两个模组更改同一个文件，排在前面的优先；你在此处移动的内容会保持待处理，直到你应用。</value>
-  </data>
-  <data name="Activity_InProgressHint" xml:space="preserve">
-    <value>下载和导入在进行期间会显示在这里，附带当前阶段和取消方式。</value>
   </data>
   <data name="Activity_AttentionHint" xml:space="preserve">
     <value>失败或等待你决定的事项会显示在这里，附带原因以及你可以采取的操作。</value>
@@ -4209,12 +3942,6 @@
   <data name="Profiles_ChooseARevision" xml:space="preserve">
     <value>从列表中选择一个修订以回到它。</value>
   </data>
-  <data name="Shell_InGameStatus" xml:space="preserve">
-    <value>游戏中：{0}</value>
-  </data>
-  <data name="Order_LayerPosition" xml:space="preserve">
-    <value>{0} 层，位置 {1}</value>
-  </data>
   <data name="Profiles_ChosenNotApplied" xml:space="preserve">
     <value>已选择 · 未应用</value>
   </data>
@@ -4236,32 +3963,11 @@
   <data name="Shell_Play" xml:space="preserve">
     <value>开始游戏</value>
   </data>
-  <data name="Shell_PlayWithModsOf" xml:space="preserve">
-    <value>使用 {0} 中的模组</value>
-  </data>
-  <data name="Shell_PlayWithWhatIsInGame" xml:space="preserve">
-    <value>使用游戏中的内容：{0}</value>
-  </data>
   <data name="Shell_PlayWithoutAddons" xml:space="preserve">
     <value>不带模组开始游戏</value>
   </data>
-  <data name="Shell_PlayNamed" xml:space="preserve">
-    <value>开始游戏，{0}。Deadlock 已关闭。</value>
-  </data>
-  <data name="Shell_OpenWith" xml:space="preserve">
-    <value>运行中，使用 {0}</value>
-  </data>
   <data name="Shell_CloseItToPlay" xml:space="preserve">
     <value>请先关闭它才能开始游戏</value>
-  </data>
-  <data name="Shell_CountChangesWaitForClose" xml:space="preserve">
-    <value>{0} 项更改会等到你关闭它</value>
-  </data>
-  <data name="Shell_OneChangeWaitsForClose" xml:space="preserve">
-    <value>该更改会等到你关闭它</value>
-  </data>
-  <data name="Shell_ChangesWaitForClose" xml:space="preserve">
-    <value>这些更改会等到你关闭它</value>
   </data>
   <data name="Shell_PlayingWithoutAddons" xml:space="preserve">
     <value>你正在不带插件进行游戏。关闭 Deadlock 时，如果没有任何变化，插件会被恢复。</value>
@@ -4280,33 +3986,6 @@
   </data>
   <data name="Launch_NotNow" xml:space="preserve">
     <value>现在无法进行</value>
-  </data>
-  <data name="Launch_Removed" xml:space="preserve">
-    <value>移除</value>
-  </data>
-  <data name="Launch_RemovesBlock" xml:space="preserve">
-    <value>gameinfo.gi 中的 FrogLock 块：你的模组不会在本次游戏中加载。它们的文件不会被移动或删除。</value>
-  </data>
-  <data name="Launch_NothingToRemove" xml:space="preserve">
-    <value>无：没有挂载任何 FrogLock 插件，因此游戏会按原样打开。</value>
-  </data>
-  <data name="Launch_Restored" xml:space="preserve">
-    <value>恢复</value>
-  </data>
-  <data name="Launch_RestoredWhenClosed" xml:space="preserve">
-    <value>该块会在你关闭 Deadlock 时恢复，前提是没有任何变化。如果有变化，例如 Steam 更新，你会在恢复前看到它。</value>
-  </data>
-  <data name="Launch_MayStillLoad" xml:space="preserve">
-    <value>可能仍会加载</value>
-  </data>
-  <data name="Launch_OneForeignFolder" xml:space="preserve">
-    <value>仍有 1 个来自其他管理器的文件夹。它会继续加载。</value>
-  </data>
-  <data name="Launch_ForeignFolders" xml:space="preserve">
-    <value>仍有 {0} 个来自其他管理器的文件夹。它们会继续加载。</value>
-  </data>
-  <data name="Launch_LooseFilesNotChecked" xml:space="preserve">
-    <value>未检查：FrogLock 管理的路径之外的散装文件。</value>
   </data>
   <data name="Launch_CannotRemove" xml:space="preserve">
     <value>无法移除</value>
@@ -4398,9 +4077,6 @@
   <data name="Shell_AppliesWhenDeadlockCloses" xml:space="preserve">
     <value>Deadlock 关闭时应用</value>
   </data>
-  <data name="Shell_ApplyNow" xml:space="preserve">
-    <value>应用</value>
-  </data>
   <data name="PlanReview_LineOfGameinfogiLoadsAfter" xml:space="preserve">
     <value>gameinfo.gi 第 {0} 行，来自其他程序：在 FrogLock 文件夹之后加载。FrogLock 不会处理它；两者更改同一内容时，你的优先。</value>
   </data>
@@ -4409,18 +4085,6 @@
   </data>
   <data name="PlanReview_SearchPathsEntriesBeforeAndAfterYours" xml:space="preserve">
     <value>{0} 个 SearchPaths 条目在你的之前加载，另有 {1} 个来自其他程序的条目在之后加载</value>
-  </data>
-  <data name="Onboarding_WhatTheSiteSees" xml:space="preserve">
-    <value>你的文件和配置不会被发送。与任何连接一样，该网站能看到你的 IP 地址，每个请求都带有 FrogLock 的名称和版本。</value>
-  </data>
-  <data name="Onboarding_WhatIsSent" xml:space="preserve">
-    <value>发送的内容</value>
-  </data>
-  <data name="Onboarding_NoTelemetry" xml:space="preserve">
-    <value>无遥测</value>
-  </data>
-  <data name="Onboarding_WhyItCannotBeApplied" xml:space="preserve">
-    <value>无法应用的原因</value>
   </data>
   <data name="Library_NotImportedOne" xml:space="preserve">
     <value>“{0}”未导入：只导入 .zip、.7z 和 .vpk 文件；FrogLock 不会打开 .rar 文件。</value>
@@ -4455,6 +4119,9 @@
   <data name="ModDetail_DownloadedNeedsReview" xml:space="preserve">
     <value>它有需要审核的内容。在你于“我的模组”中批准之前，它保持停用。</value>
   </data>
+  <data name="ModDetail_ActiveNeedsReview" xml:space="preserve">
+    <value>它有需要审核的内容。它仍保持启用，但在你于“我的模组”中批准之前不会进入游戏。</value>
+  </data>
   <data name="ModDetail_ImageCounter" xml:space="preserve">
     <value>{0} / {1}</value>
   </data>
@@ -4470,9 +4137,6 @@
   <data name="ModDetail_Gallery" xml:space="preserve">
     <value>模组图片</value>
   </data>
-  <data name="Onboarding_WritePermissionTitle" xml:space="preserve">
-    <value>写入你的 Deadlock 安装的权限</value>
-  </data>
   <data name="Onboarding_WritePermissionWhat" xml:space="preserve">
     <value>为了应用模组，FrogLock 只会向游戏文件夹写入以下内容：</value>
   </data>
@@ -4480,22 +4144,19 @@
     <value>· game\citadel 中它的文件夹 froglock_global、froglock_addons01 至 froglock_addons10 以及 froglock_state；</value>
   </data>
   <data name="Onboarding_WritePermissionGameInfo" xml:space="preserve">
-    <value>· gameinfo.gi 的 SearchPaths 中它自己的几行，并在 froglock_state 中保存原文件的副本。</value>
+    <value>· gameinfo.gi：几行内容，告诉 Deadlock 要加载哪些文件夹。每次更改前，它都会在 froglock_state 中保存文件原样的副本（保留最近 10 份）。</value>
   </data>
   <data name="Onboarding_WritePermissionRespects" xml:space="preserve">
-    <value>它绝不会删除或更改不是它放置的任何内容。此权限适用于你选择的任何安装，即使 Steam 移动了它或你重新安装了它；你可以在“设置 › 游戏”中撤销此权限。</value>
+    <value>在你回答“把你的模组带到 FrogLock”之前，其他管理器的模组会继续加载。之后，无论你是带入它们还是选择“从零开始”，FrogLock 在将模组放入游戏时，都会把 gameinfo.gi 中加载其他管理器模组的行改为注释，这些模组将不再加载。它们的文件会留在原处。即使你移除 FrogLock 的模组，FrogLock 也不会重新启用这些行。</value>
   </data>
-  <data name="Onboarding_UseAndAllowWrites" xml:space="preserve">
-    <value>使用并允许写入</value>
-  </data>
-  <data name="Onboarding_UseForBrowsingOnly" xml:space="preserve">
-    <value>仅用于浏览</value>
+  <data name="Onboarding_WritePermissionScope" xml:space="preserve">
+    <value>此权限适用于你选择的任何安装，即使 Steam 移动了它或你重新安装了它。</value>
   </data>
   <data name="Settings_WriteToYourInstallations" xml:space="preserve">
     <value>写入你的 Deadlock 安装</value>
   </data>
   <data name="Settings_WriteToYourInstallationsConsequence" xml:space="preserve">
-    <value>FrogLock 只写入 game\citadel 中它的 froglock_* 文件夹，以及 gameinfo.gi 的 SearchPaths 中它自己的块。适用于你选择的任何安装。</value>
+    <value>FrogLock 只写入 game\citadel 中它的 froglock_* 文件夹，以及 gameinfo.gi 的 SearchPaths：它自己的块；当它的模组在游戏中时，还有加载其他管理器模组的行。那些模组的文件不会被改动。适用于你选择的任何安装。</value>
   </data>
   <data name="Settings_WriteToYourInstallationsKeywords" xml:space="preserve">
     <value>permission write apply installation steam gameinfo searchpaths game folder 权限 写入 应用 安装 游戏 文件夹</value>
@@ -4515,9 +4176,6 @@
   <data name="Shell_Home" xml:space="preserve">
     <value>主页</value>
   </data>
-  <data name="Shell_Locker" xml:space="preserve">
-    <value>衣橱</value>
-  </data>
   <data name="Shell_Stats" xml:space="preserve">
     <value>统计</value>
   </data>
@@ -4527,9 +4185,6 @@
   <data name="Shell_Autoexec" xml:space="preserve">
     <value>Autoexec</value>
   </data>
-  <data name="Shell_Performance" xml:space="preserve">
-    <value>性能</value>
-  </data>
   <data name="Shell_Soon" xml:space="preserve">
     <value>即将推出</value>
   </data>
@@ -4537,7 +4192,7 @@
     <value>即将推出：目前尚不可用。</value>
   </data>
   <data name="Shell_ToolsNeedAttention" xml:space="preserve">
-    <value>维护，{0} 项需要处理</value>
+    <value>工具，{0} 项需要处理</value>
   </data>
   <data name="Tools_GameChanges" xml:space="preserve">
     <value>游戏变更</value>
@@ -4608,17 +4263,11 @@
   <data name="Library_ReviewExplanation" xml:space="preserve">
     <value>{0}。其中的任何内容都不会运行，在你决定之前 FrogLock 不会把它复制到游戏中。批准这些文件即可使用，或保持阻止。</value>
   </data>
-  <data name="Library_Select" xml:space="preserve">
-    <value>选择</value>
-  </data>
-  <data name="Library_SelectSeveral" xml:space="preserve">
-    <value>选择多个模组，一次性启用、停用或移除</value>
-  </data>
   <data name="Library_Show" xml:space="preserve">
     <value>显示</value>
   </data>
   <data name="Library_StopSelecting" xml:space="preserve">
-    <value>停止选择</value>
+    <value>退出选择</value>
   </data>
   <data name="Library_StopUsingUpdates" xml:space="preserve">
     <value>取消更新：正在下载的内容会在“下载”中继续，已安装的内容不会改变</value>
@@ -4667,6 +4316,9 @@
   </data>
   <data name="Explore_TypeOther" xml:space="preserve">
     <value>其他</value>
+  </data>
+  <data name="Explore_Recommended" xml:space="preserve">
+    <value>推荐</value>
   </data>
   <data name="Explore_Trending" xml:space="preserve">
     <value>热门趋势</value>
@@ -4923,11 +4575,65 @@
   <data name="Collection_Ready" xml:space="preserve">
     <value>配置已就绪</value>
   </data>
+  <data name="Collection_Kicker" xml:space="preserve">
+    <value>合集 · 作者：{0}</value>
+  </data>
+  <data name="Collection_DownloadAll" xml:space="preserve">
+    <value>下载全部 {0} 个模组</value>
+  </data>
+  <data name="Collection_OfTotal" xml:space="preserve">
+    <value>{0}/{1}</value>
+  </data>
+  <data name="Collection_AddedToQueue" xml:space="preserve">
+    <value>已加入队列</value>
+  </data>
+  <data name="Collection_InYourProfile" xml:space="preserve">
+    <value>已在你的配置中</value>
+  </data>
+  <data name="Collection_WaitingTurn" xml:space="preserve">
+    <value>等待中</value>
+  </data>
+  <data name="Collection_NotActive" xml:space="preserve">
+    <value>在我的模组中，未启用</value>
+  </data>
+  <data name="Collection_WithFailure" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Collection_CannotDownloadOne" xml:space="preserve">
+    <value>无法下载</value>
+  </data>
+  <data name="Collection_CannotDownload" xml:space="preserve">
+    <value>无法下载</value>
+  </data>
+  <data name="Collection_InMyModsCount" xml:space="preserve">
+    <value>我的模组中有 {0} 个</value>
+  </data>
+  <data name="Collection_ViewQueue" xml:space="preserve">
+    <value>查看队列</value>
+  </data>
+  <data name="Collection_OpenProfile" xml:space="preserve">
+    <value>打开配置“{0}”</value>
+  </data>
+  <data name="Collection_ModsHere" xml:space="preserve">
+    <value>此合集中的模组</value>
+  </data>
+  <data name="Collection_SearchHere" xml:space="preserve">
+    <value>在此合集中搜索</value>
+  </data>
+  <data name="Collection_NotDownloaded" xml:space="preserve">
+    <value>未下载</value>
+  </data>
+  <data name="Collection_NotAvailable" xml:space="preserve">
+    <value>不可用</value>
+  </data>
+  <data name="Collection_NothingMatches" xml:space="preserve">
+    <value>此合集中没有匹配的内容。</value>
+  </data>
   <data name="Collection_Reading" xml:space="preserve">
     <value>正在读取合集：{0}/{1}</value>
   </data>
   <data name="Collection_Downloading" xml:space="preserve">
-    <value>正在下载 {0}/{1}</value>
+    <value>正在下载：已收到 {0}/{1}</value>
   </data>
   <data name="Collection_Explains" xml:space="preserve">
     <value>下载后会创建配置“{0}”并选中它，这些模组只在其中启用。你的其他配置不会改变。</value>
@@ -4935,23 +4641,23 @@
   <data name="Collection_ActiveIn" xml:space="preserve">
     <value>“{2}”中已启用 {0}/{1}。你的其他配置不会改变。</value>
   </data>
-  <data name="Collection_NeedsChoiceOne" xml:space="preserve">
-    <value>1 个模组有多个文件：请在下方打开并选择要使用的文件。</value>
-  </data>
-  <data name="Collection_NeedsChoice" xml:space="preserve">
-    <value>{0} 个模组有多个文件：请在下方打开并选择要使用的文件。</value>
-  </data>
   <data name="Collection_NeedsReviewOne" xml:space="preserve">
-    <value>1 个模组在“我的模组”中但未启用：那里会说明需要检查或选择什么。</value>
+    <value>1 个模组在“我的模组”中等待你的决定：那里会说明需要检查或选择什么。</value>
   </data>
   <data name="Collection_NeedsReview" xml:space="preserve">
-    <value>{0} 个模组在“我的模组”中但未启用：那里会说明需要检查或选择什么。</value>
+    <value>{0} 个模组在“我的模组”中等待你的决定：那里会说明需要检查或选择什么。</value>
   </data>
   <data name="Collection_FailedOne" xml:space="preserve">
-    <value>有 1 个模组未能从 GameBanana 获取。请用“下载剩余内容”重试。</value>
+    <value>有 1 个模组未能下载。请用“下载剩余内容”重试。</value>
   </data>
   <data name="Collection_Failed" xml:space="preserve">
-    <value>有 {0} 个模组未能从 GameBanana 获取。请用“下载剩余内容”重试。</value>
+    <value>有 {0} 个模组未能下载。请用“下载剩余内容”重试。</value>
+  </data>
+  <data name="Collection_PausedOne" xml:space="preserve">
+    <value>有 1 个模组已暂停。请在“下载”中继续。</value>
+  </data>
+  <data name="Collection_Paused" xml:space="preserve">
+    <value>有 {0} 个模组已暂停。请在“下载”中继续。</value>
   </data>
   <data name="Collection_NothingToInstallOne" xml:space="preserve">
     <value>1 个模组没有 FrogLock 能打开的文件，因此不会下载。</value>
@@ -5093,5 +4799,1241 @@
   </data>
   <data name="Shell_TrayQuit" xml:space="preserve">
     <value>退出</value>
+  </data>
+  <data name="Shell_StatusPlaying" xml:space="preserve">
+    <value>游戏中</value>
+  </data>
+  <data name="Shell_StatusOnClose" xml:space="preserve">
+    <value>关闭后应用</value>
+  </data>
+  <data name="Shell_StatusSteamUpdating" xml:space="preserve">
+    <value>Steam 更新中</value>
+  </data>
+  <data name="Onboarding_AllowTitle" xml:space="preserve">
+    <value>允许 FrogLock 将你的模组放入 Deadlock 吗？</value>
+  </data>
+  <data name="Onboarding_AllowBody" xml:space="preserve">
+    <value>FrogLock 会将你的模组放入游戏内它自己的文件夹，并将它们写入 gameinfo.gi，也就是 Deadlock 用来查看要加载什么的文件。它绝不会自行删除不是它放置的文件。</value>
+  </data>
+  <data name="Onboarding_WhatItWrites" xml:space="preserve">
+    <value>具体会写入什么</value>
+  </data>
+  <data name="Onboarding_AllowWithdraw" xml:space="preserve">
+    <value>你可以随时在“设置 › 游戏”中撤销此权限。</value>
+  </data>
+  <data name="Onboarding_AllowNotNow" xml:space="preserve">
+    <value>暂不</value>
+  </data>
+  <data name="Launch_ChangesDidNotArrive" xml:space="preserve">
+    <value>你最近的更改尚未进入游戏</value>
+  </data>
+  <data name="Launch_SolveIt" xml:space="preserve">
+    <value>解决</value>
+  </data>
+  <data name="CollectionDownload_Title" xml:space="preserve">
+    <value>下载 {0}？</value>
+  </data>
+  <data name="CollectionDownload_Reading" xml:space="preserve">
+    <value>正在读取此合集的模组…</value>
+  </data>
+  <data name="CollectionDownload_Summary" xml:space="preserve">
+    <value>{0} 个模组将加入配置“{1}”，共 {2}。你的其他配置不会改变。</value>
+  </data>
+  <data name="CollectionDownload_Recommended" xml:space="preserve">
+    <value>有多个版本的模组：{0}。每个都使用下载次数最多的版本。</value>
+  </data>
+  <data name="CollectionDownload_AlreadyHave" xml:space="preserve">
+    <value>已在我的模组中、不会再次下载的模组：{0}。</value>
+  </data>
+  <data name="CollectionDownload_CannotOpen" xml:space="preserve">
+    <value>FrogLock 无法打开、不会下载的模组：{0}。</value>
+  </data>
+  <data name="CollectionDownload_Unreadable" xml:space="preserve">
+    <value>GameBanana 暂未返回的模组：{0}。稍后用“下载剩余内容”再试。</value>
+  </data>
+  <data name="CollectionDownload_Stale" xml:space="preserve">
+    <value>6 个月未更新、可能无法使用的模组：{0}。</value>
+  </data>
+  <data name="CollectionDownload_ChooseVersions" xml:space="preserve">
+    <value>选择版本</value>
+  </data>
+  <data name="CollectionDownload_Confirm" xml:space="preserve">
+    <value>下载 {0} 个模组</value>
+  </data>
+  <data name="CollectionDownload_File" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="CollectionDownload_FileWithDownloads" xml:space="preserve">
+    <value>{0} · {1} · {2} 次下载</value>
+  </data>
+  <data name="CollectionDownload_VersionOf" xml:space="preserve">
+    <value>{0} 的版本</value>
+  </data>
+  <data name="Downloads_FromCollection" xml:space="preserve">
+    <value>合集“{0}”</value>
+  </data>
+  <data name="Downloads_Queue" xml:space="preserve">
+    <value>接下来</value>
+  </data>
+  <data name="Downloads_Completed" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="Downloads_Speed" xml:space="preserve">
+    <value>速度</value>
+  </data>
+  <data name="Downloads_PeakLabel" xml:space="preserve">
+    <value>峰值</value>
+  </data>
+  <data name="Downloads_Remaining" xml:space="preserve">
+    <value>剩余</value>
+  </data>
+  <data name="Downloads_PerSecond" xml:space="preserve">
+    <value>{0}/s</value>
+  </data>
+  <data name="Downloads_ThenCheck" xml:space="preserve">
+    <value>随后：检查模组并添加到“我的模组”</value>
+  </data>
+  <data name="Downloads_NeedsYou" xml:space="preserve">
+    <value>需要你处理</value>
+  </data>
+  <data name="Downloads_NeedAttention" xml:space="preserve">
+    <value>{0} 项需要你处理</value>
+  </data>
+  <data name="Downloads_NeedsAttentionOne" xml:space="preserve">
+    <value>1 项需要你处理</value>
+  </data>
+  <data name="Downloads_AllUpToDate" xml:space="preserve">
+    <value>全部完成</value>
+  </data>
+  <data name="Downloads_AllUpToDateBody" xml:space="preserve">
+    <value>没有正在下载或排队的内容。你在“探索”中请求的内容会显示在此处顶部，并附带进度。</value>
+  </data>
+  <data name="Downloads_ClearHistory" xml:space="preserve">
+    <value>清除历史记录</value>
+  </data>
+  <data name="Downloads_OpenCollection" xml:space="preserve">
+    <value>打开合集</value>
+  </data>
+  <data name="Downloads_CollectionProgress" xml:space="preserve">
+    <value>{0} / {1} 个模组</value>
+  </data>
+  <data name="Downloads_Arrived" xml:space="preserve">
+    <value>就绪</value>
+  </data>
+  <data name="Downloads_NotQueued" xml:space="preserve">
+    <value>未加入队列</value>
+  </data>
+  <data name="Downloads_Paused" xml:space="preserve">
+    <value>已暂停</value>
+  </data>
+  <data name="Downloads_PausedDetail" xml:space="preserve">
+    <value>已暂停：已下载的部分会保留，继续时从那里接着下载。</value>
+  </data>
+  <data name="Downloads_Resume" xml:space="preserve">
+    <value>继续</value>
+  </data>
+  <data name="Downloads_Pause" xml:space="preserve">
+    <value>暂停</value>
+  </data>
+  <data name="Downloads_Downloaded" xml:space="preserve">
+    <value>已下载</value>
+  </data>
+  <data name="Downloads_ShowMods" xml:space="preserve">
+    <value>查看 {0} 的模组</value>
+  </data>
+  <data name="Downloads_ChooseFile" xml:space="preserve">
+    <value>选择文件</value>
+  </data>
+  <data name="Downloads_RemoveFromList" xml:space="preserve">
+    <value>从列表中移除</value>
+  </data>
+  <data name="Downloads_RemoveFromListNamed" xml:space="preserve">
+    <value>从列表中移除 {0}</value>
+  </data>
+  <data name="Library_SortName" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Library_SortAdded" xml:space="preserve">
+    <value>最近添加</value>
+  </data>
+  <data name="Library_SortUpdated" xml:space="preserve">
+    <value>最近更新</value>
+  </data>
+  <data name="Library_Cards" xml:space="preserve">
+    <value>卡片</value>
+  </data>
+  <data name="Library_List" xml:space="preserve">
+    <value>列表</value>
+  </data>
+  <data name="Library_View" xml:space="preserve">
+    <value>视图</value>
+  </data>
+  <data name="Library_SortedByMoveHint" xml:space="preserve">
+    <value>当前按{0}排序：要移动模组，请按加载顺序排序。</value>
+  </data>
+  <data name="Library_SortByLoadOrder" xml:space="preserve">
+    <value>按加载顺序排序</value>
+  </data>
+  <data name="Library_CoveredBy" xml:space="preserve">
+    <value>被 {0} 覆盖</value>
+  </data>
+  <data name="Library_ShownOver" xml:space="preserve">
+    <value>覆盖了 {0}</value>
+  </data>
+  <data name="Library_ShownOverMods" xml:space="preserve">
+    <value>覆盖了 {0} 个模组</value>
+  </data>
+  <data name="Library_Conflicts" xml:space="preserve">
+    <value>重叠</value>
+  </data>
+  <data name="Library_OverlapsIntro" xml:space="preserve">
+    <value>这里只列出可能改变你在比赛中所见内容的项目。FrogLock 预计会显示排在前面的模组。</value>
+  </data>
+  <data name="Library_PortraitsTitle" xml:space="preserve">
+    <value>英雄头像</value>
+  </data>
+  <data name="Library_PortraitsBody" xml:space="preserve">
+    <value>你的 HUD“{0}”带有自己的英雄头像，{1} 个皮肤也各自带有头像。每个英雄只会显示一个。皮肤的模型不会改变。</value>
+  </data>
+  <data name="Library_PortraitsBodyOne" xml:space="preserve">
+    <value>你的 HUD“{0}”带有自己的英雄头像，“{1}”也带有自己的头像。每个英雄只会显示一个。皮肤的模型不会改变。</value>
+  </data>
+  <data name="Library_PortraitsBodyHuds" xml:space="preserve">
+    <value>你的 {0} 个 HUD 带有自己的英雄头像，{1} 个皮肤也各自带有头像。每个英雄只会显示一个。皮肤的模型不会改变。</value>
+  </data>
+  <data name="Library_PortraitsBodyHudsOne" xml:space="preserve">
+    <value>你的 {0} 个 HUD 带有自己的英雄头像，“{1}”也带有自己的头像。每个英雄只会显示一个。皮肤的模型不会改变。</value>
+  </data>
+  <data name="Library_PortraitsCount" xml:space="preserve">
+    <value>图片：{0} · 模组：{1}</value>
+  </data>
+  <data name="Library_PortraitsAsk" xml:space="preserve">
+    <value>你想看到哪些头像？</value>
+  </data>
+  <data name="Library_PortraitsHud" xml:space="preserve">
+    <value>HUD 的</value>
+  </data>
+  <data name="Library_PortraitsHuds" xml:space="preserve">
+    <value>这些 HUD 的</value>
+  </data>
+  <data name="Library_PortraitsSkins" xml:space="preserve">
+    <value>各皮肤自己的</value>
+  </data>
+  <data name="Library_PortraitsSkinsNote" xml:space="preserve">
+    <value>其他英雄不变</value>
+  </data>
+  <data name="Library_PortraitsMixed" xml:space="preserve">
+    <value>目前部分英雄显示 HUD 的头像，其他英雄显示皮肤的头像。</value>
+  </data>
+  <data name="Library_PortraitsWholeHud" xml:space="preserve">
+    <value>两个选项都会移动整个 HUD，因此它共享的其他文件也会随之改变。</value>
+  </data>
+  <data name="Library_PortraitsWholeHuds" xml:space="preserve">
+    <value>两个选项都会移动这些 HUD 的全部内容，因此它们共享的其他文件也会随之改变。</value>
+  </data>
+  <data name="Library_PortraitsGlobal" xml:space="preserve">
+    <value>这个 HUD 在全局中，全局总是排在前面。把它移到配置中才能选择。</value>
+  </data>
+  <data name="Library_GoesFirstInGlobal" xml:space="preserve">
+    <value>“{0}”在全局中，全局总是排在前面。把它移到配置中才能选择。</value>
+  </data>
+  <data name="Library_MoveNamedToProfile" xml:space="preserve">
+    <value>把“{0}”移到配置</value>
+  </data>
+  <data name="Library_PortraitsFromHud" xml:space="preserve">
+    <value>头像：显示 HUD 的</value>
+  </data>
+  <data name="Library_PortraitsFromSkin" xml:space="preserve">
+    <value>头像：显示此皮肤的</value>
+  </data>
+  <data name="Library_PortraitsFromSkins" xml:space="preserve">
+    <value>头像：显示各皮肤的</value>
+  </data>
+  <data name="Library_PortraitsNowHud" xml:space="preserve">
+    <value>HUD 的头像现在排在前面。一旦可以，会自动应用到游戏。</value>
+  </data>
+  <data name="Library_PortraitsNowHuds" xml:space="preserve">
+    <value>这些 HUD 的头像现在排在前面。一旦可以，会自动应用到游戏。</value>
+  </data>
+  <data name="Library_PortraitsNowSkins" xml:space="preserve">
+    <value>各皮肤的头像现在排在前面。一旦可以，会自动应用到游戏。</value>
+  </data>
+  <data name="Library_SharedPair" xml:space="preserve">
+    <value>“{0}”和“{1}”带有 {2} 个同名文件。使用“{0}”的，因为它排在前面。</value>
+  </data>
+  <data name="Library_SharedPairOne" xml:space="preserve">
+    <value>“{0}”和“{1}”带有一个同名文件。使用“{0}”的，因为它排在前面。</value>
+  </data>
+  <data name="Library_UseThoseOf" xml:space="preserve">
+    <value>使用“{0}”的</value>
+  </data>
+  <data name="Library_FilesNowFirst" xml:space="preserve">
+    <value>“{0}”的文件现在排在前面。一旦可以，会自动应用到游戏。</value>
+  </data>
+  <data name="Library_MovedOnly" xml:space="preserve">
+    <value>{1} 个模组中移动了 {0} 个；其余保持原位。{2}</value>
+  </data>
+  <data name="Library_MovedOnlyOne" xml:space="preserve">
+    <value>{1} 个模组中移动了 {0} 个；其余保持原位。{2}</value>
+  </data>
+  <data name="Library_IdenticalNotCounted" xml:space="preserve">
+    <value>不计入 {0} 处不改变任何内容的重名：相同或空的文件。</value>
+  </data>
+  <data name="Library_IdenticalNotCountedOne" xml:space="preserve">
+    <value>不计入 1 处不改变任何内容的重名：相同或空的文件。</value>
+  </data>
+  <data name="Library_NothingOverlaps" xml:space="preserve">
+    <value>你启用的内容没有任何重叠。</value>
+  </data>
+  <data name="Library_NothingAnalyzedOverlaps" xml:space="preserve">
+    <value>已分析的内容没有任何重叠。</value>
+  </data>
+  <data name="Library_OverlapsUnknown" xml:space="preserve">
+    <value>尚未分析：{0}。FrogLock 不知道是否还有其他重叠。</value>
+  </data>
+  <data name="Library_NoNewVersions" xml:space="preserve">
+    <value>没有模组有新版本。没有任何变化。</value>
+  </data>
+  <data name="Library_OneNewVersion" xml:space="preserve">
+    <value>1 个模组有新版本：请在它的卡片上更新。</value>
+  </data>
+  <data name="Library_NewVersions" xml:space="preserve">
+    <value>{0} 个模组有新版本：请在卡片上或用“全部更新”更新。</value>
+  </data>
+  <data name="Library_MovedTo" xml:space="preserve">
+    <value>{0} 已移到第 {1} 位。一旦可以，会自动应用到游戏。</value>
+  </data>
+  <data name="Library_MoveUpNamed" xml:space="preserve">
+    <value>上移 {0}</value>
+  </data>
+  <data name="Library_MoveDownNamed" xml:space="preserve">
+    <value>下移 {0}</value>
+  </data>
+  <data name="Library_AddMods" xml:space="preserve">
+    <value>添加模组</value>
+  </data>
+  <data name="Library_FromExplore" xml:space="preserve">
+    <value>从“探索”</value>
+  </data>
+  <data name="Library_MoreOptions" xml:space="preserve">
+    <value>更多选项</value>
+  </data>
+  <data name="Library_SelectMods" xml:space="preserve">
+    <value>选择模组</value>
+  </data>
+  <data name="Library_EnableAll" xml:space="preserve">
+    <value>全部启用</value>
+  </data>
+  <data name="Library_DisableAll" xml:space="preserve">
+    <value>全部停用</value>
+  </data>
+  <data name="Library_ChangeLoadOrder" xml:space="preserve">
+    <value>更改加载顺序</value>
+  </data>
+  <data name="Library_CheckingUpdates" xml:space="preserve">
+    <value>正在检查更新</value>
+  </data>
+  <data name="Library_MovedIntoGlobal" xml:space="preserve">
+    <value>{0} 已移到全局，第 {1} 位：现在所有配置都会使用它。一旦可以，会自动应用到游戏。</value>
+  </data>
+  <data name="Library_MovedOutOfGlobal" xml:space="preserve">
+    <value>{0} 已移出全局，到第 {1} 位：现在只有此配置使用它。一旦可以，会自动应用到游戏。</value>
+  </data>
+  <data name="Migration_Title" xml:space="preserve">
+    <value>把你的模组带到 FrogLock</value>
+  </data>
+  <data name="Migration_Lede" xml:space="preserve">
+    <value>我们在你的电脑上找到了其他管理器的模组。它们会按现有状态带过来，无需重新下载。</value>
+  </data>
+  <data name="Migration_Looking" xml:space="preserve">
+    <value>正在查找其他管理器的模组…</value>
+  </data>
+  <data name="Migration_LookingLede" xml:space="preserve">
+    <value>我们只是查看：游戏和其他管理器都不会有任何变化。</value>
+  </data>
+  <data name="Migration_Sources" xml:space="preserve">
+    <value>模组来源</value>
+  </data>
+  <data name="Migration_OtherMods" xml:space="preserve">
+    <value>游戏中的其他模组</value>
+  </data>
+  <data name="Migration_OneLooseMod" xml:space="preserve">
+    <value>1 个手动或由其他程序添加的模组</value>
+  </data>
+  <data name="Migration_LooseMods" xml:space="preserve">
+    <value>{0} 个手动或由其他程序添加的模组</value>
+  </data>
+  <data name="Migration_OneProfile" xml:space="preserve">
+    <value>1 个配置</value>
+  </data>
+  <data name="Migration_Profiles" xml:space="preserve">
+    <value>{0} 个配置</value>
+  </data>
+  <data name="Migration_NotRead" xml:space="preserve">
+    <value>我们无法识别 {0} 的数据。如果它在游戏中有模组，会显示在“游戏中的其他模组”下，但没有名称。</value>
+  </data>
+  <data name="Migration_OneMissing" xml:space="preserve">
+    <value>{1} 有 1 个模组在这台电脑上没有文件，因此不会带过来。</value>
+  </data>
+  <data name="Migration_Missing" xml:space="preserve">
+    <value>{1} 有 {0} 个模组在这台电脑上没有文件，因此不会带过来。</value>
+  </data>
+  <data name="Migration_OneRefused" xml:space="preserve">
+    <value>1 个模组被拆分成多个文件，暂时无法带过来：{1}。</value>
+  </data>
+  <data name="Migration_Refused" xml:space="preserve">
+    <value>{0} 个模组被拆分成多个文件，暂时无法带过来：{1}。</value>
+  </data>
+  <data name="Migration_NamesAndMore" xml:space="preserve">
+    <value>{0} 以及另外 {1} 个</value>
+  </data>
+  <data name="Migration_LoadsAlone" xml:space="preserve">
+    <value>从 FrogLock 启动游戏时，只会加载 FrogLock 的模组，以免冲突。其他管理器的模组仍保留在你的电脑上。</value>
+  </data>
+  <data name="Migration_ChooseSources" xml:space="preserve">
+    <value>选择来源</value>
+  </data>
+  <data name="Migration_BringOne" xml:space="preserve">
+    <value>带入 1 个模组</value>
+  </data>
+  <data name="Migration_Bring" xml:space="preserve">
+    <value>带入 {0} 个模组</value>
+  </data>
+  <data name="Migration_StartFresh" xml:space="preserve">
+    <value>从零开始</value>
+  </data>
+  <data name="Migration_Arriving" xml:space="preserve">
+    <value>将进入“我的模组”的内容</value>
+  </data>
+  <data name="Migration_Arrived" xml:space="preserve">
+    <value>已进入“我的模组”的内容</value>
+  </data>
+  <data name="Migration_OneRepeated" xml:space="preserve">
+    <value>{0} · 1 个重复项只带入一次</value>
+  </data>
+  <data name="Migration_Repeated" xml:space="preserve">
+    <value>{0} · {1} 个重复项只带入一次</value>
+  </data>
+  <data name="Migration_NothingChosen" xml:space="preserve">
+    <value>未选择任何内容</value>
+  </data>
+  <data name="Migration_LooseFile" xml:space="preserve">
+    <value>单独文件</value>
+  </data>
+  <data name="Migration_AndMore" xml:space="preserve">
+    <value>以及另外 {0} 个</value>
+  </data>
+  <data name="Migration_ImportingTitle" xml:space="preserve">
+    <value>正在带入你的模组</value>
+  </data>
+  <data name="Migration_ImportingLede" xml:space="preserve">
+    <value>请勿关闭 FrogLock。原文件不会被改动。</value>
+  </data>
+  <data name="Migration_StepCopy" xml:space="preserve">
+    <value>复制并检查</value>
+  </data>
+  <data name="Migration_StepOneProfile" xml:space="preserve">
+    <value>保存你的配置</value>
+  </data>
+  <data name="Migration_StepProfiles" xml:space="preserve">
+    <value>保存你的 {0} 个配置</value>
+  </data>
+  <data name="Migration_StepLoadsAlone" xml:space="preserve">
+    <value>停止加载其他管理器的模组</value>
+  </data>
+  <data name="Migration_DoneTitleOne" xml:space="preserve">
+    <value>你的模组已在 FrogLock 中</value>
+  </data>
+  <data name="Migration_DoneTitle" xml:space="preserve">
+    <value>你的 {0} 个模组已在 FrogLock 中</value>
+  </data>
+  <data name="Migration_DoneNoneTitle" xml:space="preserve">
+    <value>没有带入任何模组</value>
+  </data>
+  <data name="Migration_DoneLede" xml:space="preserve">
+    <value>顺序和配置也一并带入。之前启用的仍保持启用。</value>
+  </data>
+  <data name="Migration_DoneNoneLede" xml:space="preserve">
+    <value>原文件仍在原来的位置。</value>
+  </data>
+  <data name="Migration_OneAlready" xml:space="preserve">
+    <value>1 个已在“我的模组”中，不会重复。</value>
+  </data>
+  <data name="Migration_Already" xml:space="preserve">
+    <value>{0} 个已在“我的模组”中，不会重复。</value>
+  </data>
+  <data name="Migration_OneToReview" xml:space="preserve">
+    <value>1 个需要你先在“我的模组”中检查，然后才能启用。</value>
+  </data>
+  <data name="Migration_ToReview" xml:space="preserve">
+    <value>{0} 个需要你先在“我的模组”中检查，然后才能启用。</value>
+  </data>
+  <data name="Migration_OneFailed" xml:space="preserve">
+    <value>1 个模组未能带入</value>
+  </data>
+  <data name="Migration_Failed" xml:space="preserve">
+    <value>{0} 个模组未能带入</value>
+  </data>
+  <data name="Migration_FailedKept" xml:space="preserve">
+    <value>它们的原文件仍在原来的位置。你可以从“添加模组”重试。</value>
+  </data>
+  <data name="Migration_OriginalsTitle" xml:space="preserve">
+    <value>其他管理器仍在游戏文件夹中占用 {0}</value>
+  </data>
+  <data name="Migration_OriginalsLede" xml:space="preserve">
+    <value>FrogLock 在游戏之外已有自己的副本，只会把你启用的模组放进游戏。移除后，这些文件会进入回收站，其他管理器将不再看到它们。</value>
+  </data>
+  <data name="Migration_RemoveOriginals" xml:space="preserve">
+    <value>从游戏中移除</value>
+  </data>
+  <data name="Migration_Removing" xml:space="preserve">
+    <value>正在移除原文件</value>
+  </data>
+  <data name="Migration_RemovedTitle" xml:space="preserve">
+    <value>游戏文件夹少占用 {0}</value>
+  </data>
+  <data name="Migration_RemovedLede" xml:space="preserve">
+    <value>文件在回收站里，需要时可以还原。清空回收站后才会释放空间。</value>
+  </data>
+  <data name="Migration_NoneRemoved" xml:space="preserve">
+    <value>没有移除任何文件</value>
+  </data>
+  <data name="Migration_OneOriginalKept" xml:space="preserve">
+    <value>1 个文件仍在原来的位置：它正在使用、回收站放不下，或与 FrogLock 中的文件不同。</value>
+  </data>
+  <data name="Migration_OriginalsKept" xml:space="preserve">
+    <value>{0} 个文件仍在原来的位置：它们正在使用、回收站放不下，或与 FrogLock 中的文件不同。</value>
+  </data>
+  <data name="Migration_Enter" xml:space="preserve">
+    <value>进入 FrogLock</value>
+  </data>
+  <data name="Migration_Cancelled" xml:space="preserve">
+    <value>你停止了导入。已带入的在“我的模组”中，其余仍在原来的位置。</value>
+  </data>
+  <data name="Migration_Stopped" xml:space="preserve">
+    <value>未能全部带入。{0} 已带入的在“我的模组”中，其余仍在原来的位置。</value>
+  </data>
+  <data name="Migration_NothingTitle" xml:space="preserve">
+    <value>没有可带入的模组</value>
+  </data>
+  <data name="Migration_NothingLede" xml:space="preserve">
+    <value>我们查看了 Deadlock 文件夹，没有其他管理器的模组，也没有手动添加的模组。</value>
+  </data>
+  <data name="Migration_NothingUsableLede" xml:space="preserve">
+    <value>Deadlock 文件夹中的模组暂时无法带入。它们会留在原处。</value>
+  </data>
+  <data name="Migration_CouldNotLook" xml:space="preserve">
+    <value>无法查看其他管理器的模组。{0} 没有任何更改。</value>
+  </data>
+  <data name="Library_FromOtherManager" xml:space="preserve">
+    <value>从其他管理器</value>
+  </data>
+  <data name="Activity_BringMods" xml:space="preserve">
+    <value>从其他管理器带入模组</value>
+  </data>
+  <data name="Activity_CancelBringMods" xml:space="preserve">
+    <value>取消后，已带入的模组仍保留在“我的模组”中。原文件不会被改动。</value>
+  </data>
+  <data name="Activity_RemoveOriginals" xml:space="preserve">
+    <value>从游戏中移除其他管理器的模组</value>
+  </data>
+  <data name="Activity_CancelRemoveOriginals" xml:space="preserve">
+    <value>取消后，其余文件留在原处。已移除的文件仍在回收站里。</value>
+  </data>
+  <data name="PlanReview_LineStopsLoading" xml:space="preserve">
+    <value>gameinfo.gi 第 {0} 行，来自其他管理器：不再加载，以便只加载 FrogLock 的模组。其文件不会被改动。</value>
+  </data>
+  <data name="PlanReview_OtherManagersStopLoading" xml:space="preserve">
+    <value>不再加载其他管理器的模组：{0}</value>
+  </data>
+  <data name="Onboarding_WhereIsDeadlock" xml:space="preserve">
+    <value>Deadlock 在哪里？</value>
+  </data>
+  <data name="Onboarding_NotInYourLibraries" xml:space="preserve">
+    <value>我们查看了你的 Steam 库，但没有找到。请选择它的安装文件夹。</value>
+  </data>
+  <data name="Onboarding_StillLooking" xml:space="preserve">
+    <value>我们会继续查找。找到后，此窗口会自动关闭。</value>
+  </data>
+  <data name="Onboarding_ChooseFolder" xml:space="preserve">
+    <value>选择文件夹…</value>
+  </data>
+  <data name="Onboarding_Later" xml:space="preserve">
+    <value>稍后</value>
+  </data>
+  <data name="Onboarding_FolderWeLookFor" xml:space="preserve">
+    <value>我们要找的文件夹</value>
+  </data>
+  <data name="Onboarding_ThisOne" xml:space="preserve">
+    <value>就是它</value>
+  </data>
+  <data name="Settings_NothingLeftToSetUp" xml:space="preserve">
+    <value>没有需要询问的内容了：已选择 Deadlock，FrogLock 可以写入，也没有可带入的模组。</value>
+  </data>
+  <data name="Stats_AccountNumber" xml:space="preserve">
+    <value>账号 {0}</value>
+  </data>
+  <data name="Stats_Accuracy" xml:space="preserve">
+    <value>命中率</value>
+  </data>
+  <data name="Stats_AgainstEachRival" xml:space="preserve">
+    <value>对阵每个对手</value>
+  </data>
+  <data name="Stats_AgainstEachRivalHint" xml:space="preserve">
+    <value>你击杀对方的次数向上；对方击杀你的次数向下。</value>
+  </data>
+  <data name="Stats_AgainstHeroes" xml:space="preserve">
+    <value>对阵英雄</value>
+  </data>
+  <data name="Stats_AllTimeTracked" xml:space="preserve">
+    <value>全部记录</value>
+  </data>
+  <data name="Stats_Allow" xml:space="preserve">
+    <value>允许</value>
+  </data>
+  <data name="Stats_BackToMatches" xml:space="preserve">
+    <value>返回比赛</value>
+  </data>
+  <data name="Stats_BackToMine" xml:space="preserve">
+    <value>返回你的资料</value>
+  </data>
+  <data name="Stats_BannerMeta" xml:space="preserve">
+    <value>Steam · 上一场比赛 {0}，{1}</value>
+  </data>
+  <data name="Stats_BannerMetaNoMatches" xml:space="preserve">
+    <value>Steam · 没有比赛记录</value>
+  </data>
+  <data name="Stats_BestKda" xml:space="preserve">
+    <value>你的最佳 KDA</value>
+  </data>
+  <data name="Stats_BestStreak" xml:space="preserve">
+    <value>最长连胜：{0} 场</value>
+  </data>
+  <data name="Stats_BuildOrder" xml:space="preserve">
+    <value>购买顺序</value>
+  </data>
+  <data name="Stats_BuildSummary" xml:space="preserve">
+    <value>买入 {0} · 卖出 {1} · 终局 {2}</value>
+  </data>
+  <data name="Stats_ChangeAccount" xml:space="preserve">
+    <value>更换账号</value>
+  </data>
+  <data name="Stats_ConsentKeywords" xml:space="preserve">
+    <value>统计 数据 stats statistics deadlock-api steam 账号 比赛 网络 互联网 权限</value>
+  </data>
+  <data name="Stats_ConsentSends" xml:space="preserve">
+    <value>这台电脑上玩过 Deadlock 的 Steam 账号编号、你搜索或打开的玩家、你打开的比赛和你查看的英雄。对于这些账号，FrogLock 只读取文件夹名称，绝不读取其中的内容。不包含你的库或配置文件中的任何内容。</value>
+  </data>
+  <data name="Stats_ConsentTitle" xml:space="preserve">
+    <value>向 deadlock-api.com 请求统计数据</value>
+  </data>
+  <data name="Stats_CritRate" xml:space="preserve">
+    <value>暴击</value>
+  </data>
+  <data name="Stats_CritShare" xml:space="preserve">
+    <value>{0} 的命中为暴击</value>
+  </data>
+  <data name="Stats_DamageMitigated" xml:space="preserve">
+    <value>减免伤害</value>
+  </data>
+  <data name="Stats_DamagePerMinute" xml:space="preserve">
+    <value>每分钟伤害</value>
+  </data>
+  <data name="Stats_DamagePerMinuteShort" xml:space="preserve">
+    <value>伤害/分</value>
+  </data>
+  <data name="Stats_DamageTaken" xml:space="preserve">
+    <value>承受伤害</value>
+  </data>
+  <data name="Stats_DaySummary" xml:space="preserve">
+    <value>{0} 胜 {1} 负</value>
+  </data>
+  <data name="Stats_Deaths" xml:space="preserve">
+    <value>死亡</value>
+  </data>
+  <data name="Stats_DifferencePoints" xml:space="preserve">
+    <value>{0} 个百分点</value>
+  </data>
+  <data name="Stats_Duel" xml:space="preserve">
+    <value>击杀 {0} · 死亡 {1}</value>
+  </data>
+  <data name="Stats_FailedTitle" xml:space="preserve">
+    <value>统计数据没有送达</value>
+  </data>
+  <data name="Stats_FailureBusy" xml:space="preserve">
+    <value>deadlock-api.com 请 FrogLock 稍等。没有任何损失；请一分钟后再试。</value>
+  </data>
+  <data name="Stats_FailureNotFound" xml:space="preserve">
+    <value>deadlock-api.com 暂时没有这方面的比赛。新比赛最多可能需要一天才会出现。</value>
+  </data>
+  <data name="Stats_FailureOffline" xml:space="preserve">
+    <value>无法连接到 deadlock-api.com。你的账号和库均已保留；请检查网络后重试。</value>
+  </data>
+  <data name="Stats_FailureRejected" xml:space="preserve">
+    <value>deadlock-api.com 返回了 FrogLock 无法读取的内容，已将其丢弃。请稍后再试。</value>
+  </data>
+  <data name="Stats_FailureWithdrawn" xml:space="preserve">
+    <value>你已撤回向 deadlock-api.com 请求统计数据的权限，因此没有发送任何内容。可在此处或在设置 › 隐私中允许。</value>
+  </data>
+  <data name="Stats_FewMatches" xml:space="preserve">
+    <value>比赛较少</value>
+  </data>
+  <data name="Stats_FilterAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Stats_FilterLosses" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Stats_FilterWins" xml:space="preserve">
+    <value>胜利</value>
+  </data>
+  <data name="Stats_FindSkins" xml:space="preserve">
+    <value>查找 {0} 的皮肤</value>
+  </data>
+  <data name="Stats_Form" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="Stats_FormDown" xml:space="preserve">
+    <value>你的状态在下滑：最近 {1} 场赢了 {0} 场。60 场之前是 {2}。</value>
+  </data>
+  <data name="Stats_FormFewMatches" xml:space="preserve">
+    <value>再玩几场比赛，就能看到你的状态。</value>
+  </data>
+  <data name="Stats_FormSteady" xml:space="preserve">
+    <value>状态平稳：最近 {1} 场赢了 {0} 场，与 60 场之前（{2}）相近。</value>
+  </data>
+  <data name="Stats_FormSubtitle" xml:space="preserve">
+    <value>每 {0} 场比赛的胜率 · 最近 {1} 场</value>
+  </data>
+  <data name="Stats_FormUp" xml:space="preserve">
+    <value>你的状态在上升：最近 {1} 场赢了 {0} 场。60 场之前是 {2}。</value>
+  </data>
+  <data name="Stats_GoodAgainst" xml:space="preserve">
+    <value>克制</value>
+  </data>
+  <data name="Stats_GroupNoteBetter" xml:space="preserve">
+    <value>组队时你的胜率比单排高 {0} 个百分点。</value>
+  </data>
+  <data name="Stats_GroupNoteOneSided" xml:space="preserve">
+    <value>这段时间的所有比赛都是组队，或都是单排：无法比较。</value>
+  </data>
+  <data name="Stats_GroupNoteWorse" xml:space="preserve">
+    <value>组队时你的胜率比单排低 {0} 个百分点。</value>
+  </data>
+  <data name="Stats_HardAgainst" xml:space="preserve">
+    <value>被克制</value>
+  </data>
+  <data name="Stats_Healing" xml:space="preserve">
+    <value>治疗</value>
+  </data>
+  <data name="Stats_Hero" xml:space="preserve">
+    <value>英雄</value>
+  </data>
+  <data name="Stats_HeroAndLevel" xml:space="preserve">
+    <value>{0} · {1} 级</value>
+  </data>
+  <data name="Stats_HeroDamagePlace" xml:space="preserve">
+    <value>对英雄伤害 · 本场第 {0}</value>
+  </data>
+  <data name="Stats_HeroMatchesPlayed" xml:space="preserve">
+    <value>{0} 场 · {1}</value>
+  </data>
+  <data name="Stats_HeroSpoken" xml:space="preserve">
+    <value>{0}：{1} 场，{2} 胜率，KDA {3}</value>
+  </data>
+  <data name="Stats_HeroSummary" xml:space="preserve">
+    <value>{0} 场 · {1} 胜 · {2}</value>
+  </data>
+  <data name="Stats_HeroVersusNote" xml:space="preserve">
+    <value>使用 {0} 时，你在{1}方面表现突出。</value>
+  </data>
+  <data name="Stats_Heroes" xml:space="preserve">
+    <value>英雄</value>
+  </data>
+  <data name="Stats_HeroesNote" xml:space="preserve">
+    <value>使用 {0} 时你在 {2} 场比赛中胜率为 {1}：这是场次足够的英雄中你最强的。你更常玩 {3}。</value>
+  </data>
+  <data name="Stats_HeroesNoteFew" xml:space="preserve">
+    <value>这段时间还没有英雄达到 5 场比赛：数据参考价值不大。</value>
+  </data>
+  <data name="Stats_HeroesNoteSame" xml:space="preserve">
+    <value>{0} 既是你玩得最多的英雄，也是你最强的英雄：{2} 场比赛胜率 {1}。</value>
+  </data>
+  <data name="Stats_HeroesPlayed" xml:space="preserve">
+    <value>玩过 {0} 个英雄</value>
+  </data>
+  <data name="Stats_HiddenPlayer" xml:space="preserve">
+    <value>隐藏的玩家</value>
+  </data>
+  <data name="Stats_Hours" xml:space="preserve">
+    <value>{0} 小时</value>
+  </data>
+  <data name="Stats_InGroup" xml:space="preserve">
+    <value>组队</value>
+  </data>
+  <data name="Stats_InMatches" xml:space="preserve">
+    <value>共 {0}</value>
+  </data>
+  <data name="Stats_ItemsNote" xml:space="preserve">
+    <value>你买得最多的物品出现在 {1} 场比赛中的 {0} 场。</value>
+  </data>
+  <data name="Stats_Kda" xml:space="preserve">
+    <value>KDA</value>
+  </data>
+  <data name="Stats_KdaFigure" xml:space="preserve">
+    <value>K / D / A · KDA {0}</value>
+  </data>
+  <data name="Stats_KdaPerMatch" xml:space="preserve">
+    <value>每场 {0} / {1} / {2}</value>
+  </data>
+  <data name="Stats_KdaRatio" xml:space="preserve">
+    <value>KDA {0}</value>
+  </data>
+  <data name="Stats_KdaTriple" xml:space="preserve">
+    <value>{0}/{1}/{2}</value>
+  </data>
+  <data name="Stats_KillShare" xml:space="preserve">
+    <value>击杀参与率</value>
+  </data>
+  <data name="Stats_Last20" xml:space="preserve">
+    <value>最近 20 场 · {0} 胜 {1} 负</value>
+  </data>
+  <data name="Stats_Last60Name" xml:space="preserve">
+    <value>最近 60 场比赛：胜利在线上方，失败在线下方</value>
+  </data>
+  <data name="Stats_LastHits" xml:space="preserve">
+    <value>补刀</value>
+  </data>
+  <data name="Stats_LastHitsAndDenies" xml:space="preserve">
+    <value>补刀 / 反补</value>
+  </data>
+  <data name="Stats_LastHitsDenies" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Stats_Latest" xml:space="preserve">
+    <value>最近一场</value>
+  </data>
+  <data name="Stats_LeadLegend" xml:space="preserve">
+    <value>薄荷色线：你的队伍的灵魂领先 · 阴影：你死亡期间 · 圆环：你的死亡 · 方块：占领（薄荷色）和丢失（橙色）的目标</value>
+  </data>
+  <data name="Stats_LeadNoteAhead" xml:space="preserve">
+    <value>你的队伍从未落后，最终领先 {0} 灵魂。</value>
+  </data>
+  <data name="Stats_LeadNoteBehind" xml:space="preserve">
+    <value>你的队伍最终落后 {0} 灵魂。</value>
+  </data>
+  <data name="Stats_LeadNoteComeback" xml:space="preserve">
+    <value>你的队伍一直落后到 {0}；从那时起，领先在 {2} 内扩大到 {1} 灵魂。</value>
+  </data>
+  <data name="Stats_LeadSummary" xml:space="preserve">
+    <value>领先时间占比 {0} · 击杀 {1} – {2} · 目标 {3} – {4} · 最大落后 {5}（{6}）</value>
+  </data>
+  <data name="Stats_LeadUnavailable" xml:space="preserve">
+    <value>deadlock-api.com 没有提供这场比赛随时间变化的灵魂数据。</value>
+  </data>
+  <data name="Stats_LessThan" xml:space="preserve">
+    <value>少于 {0}% 的玩家</value>
+  </data>
+  <data name="Stats_Level" xml:space="preserve">
+    <value>{0} 级</value>
+  </data>
+  <data name="Stats_Loading" xml:space="preserve">
+    <value>正在向 deadlock-api.com 请求…</value>
+  </data>
+  <data name="Stats_LongestLife" xml:space="preserve">
+    <value>最长存活</value>
+  </data>
+  <data name="Stats_Loss" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Stats_Losses" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Stats_MatchBreadcrumb" xml:space="preserve">
+    <value>{0}，{1}</value>
+  </data>
+  <data name="Stats_MatchContext" xml:space="preserve">
+    <value>{0} · {1} 级</value>
+  </data>
+  <data name="Stats_MatchFailedTitle" xml:space="preserve">
+    <value>比赛没有送达</value>
+  </data>
+  <data name="Stats_MatchHeaderContext" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Stats_MatchSpoken" xml:space="preserve">
+    <value>{0}，{1}，{2}，{3}，{4}</value>
+  </data>
+  <data name="Stats_Matches" xml:space="preserve">
+    <value>比赛</value>
+  </data>
+  <data name="Stats_MatchesLast30" xml:space="preserve">
+    <value>最近 30 天 {0} 场比赛</value>
+  </data>
+  <data name="Stats_MatchesShort" xml:space="preserve">
+    <value>{0} 场</value>
+  </data>
+  <data name="Stats_MatesLegend" xml:space="preserve">
+    <value>薄荷色圆点：与此人同队时的胜率 · 灰色标记：不同队时</value>
+  </data>
+  <data name="Stats_MatesNoteBest" xml:space="preserve">
+    <value>与 {0} 同队时你的胜率（{1}）高于平均水平。</value>
+  </data>
+  <data name="Stats_MatesNoteNone" xml:space="preserve">
+    <value>还没有队友与你打满 5 场比赛，或没有人高于你的平均水平。</value>
+  </data>
+  <data name="Stats_MedianShort" xml:space="preserve">
+    <value>中位数 {0}</value>
+  </data>
+  <data name="Stats_Met" xml:space="preserve">
+    <value>比赛 {0}</value>
+  </data>
+  <data name="Stats_MetMost" xml:space="preserve">
+    <value>你最常遇到的玩家</value>
+  </data>
+  <data name="Stats_Minutes" xml:space="preserve">
+    <value>{0} 分钟</value>
+  </data>
+  <data name="Stats_ModeAll" xml:space="preserve">
+    <value>所有模式</value>
+  </data>
+  <data name="Stats_ModeNormal" xml:space="preserve">
+    <value>普通</value>
+  </data>
+  <data name="Stats_ModeRanked" xml:space="preserve">
+    <value>排位</value>
+  </data>
+  <data name="Stats_ModesName" xml:space="preserve">
+    <value>模式</value>
+  </data>
+  <data name="Stats_MoreThan" xml:space="preserve">
+    <value>超过 {0}% 的玩家</value>
+  </data>
+  <data name="Stats_MostPlayed" xml:space="preserve">
+    <value>玩得最多</value>
+  </data>
+  <data name="Stats_MostlyHero" xml:space="preserve">
+    <value>主要玩 {0}</value>
+  </data>
+  <data name="Stats_NoAccountOnThisPc" xml:space="preserve">
+    <value>这台电脑上没有 Steam 账号玩过 Deadlock。请在上方通过名称、资料链接或 Steam ID 查找你的账号。</value>
+  </data>
+  <data name="Stats_NoMatchesInPeriod" xml:space="preserve">
+    <value>这段时间没有比赛。</value>
+  </data>
+  <data name="Stats_NoMates" xml:space="preserve">
+    <value>这段时间没有队友。</value>
+  </data>
+  <data name="Stats_NoPurchases" xml:space="preserve">
+    <value>deadlock-api.com 没有这段时间内该英雄的购买记录。</value>
+  </data>
+  <data name="Stats_NoRivals" xml:space="preserve">
+    <value>这段时间没有对手。</value>
+  </data>
+  <data name="Stats_NobodyFound" xml:space="preserve">
+    <value>没有找到任何人。请尝试其他名称、资料链接或 Steam ID。</value>
+  </data>
+  <data name="Stats_ObjectiveDamage" xml:space="preserve">
+    <value>对目标伤害</value>
+  </data>
+  <data name="Stats_ObjectiveDamagePerMinute" xml:space="preserve">
+    <value>每分钟对目标伤害</value>
+  </data>
+  <data name="Stats_Pair" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Stats_PeersNote" xml:space="preserve">
+    <value>与 {0} 同队时你的胜率为 {1}：这是你最好的搭档。你最常一起玩的是 {2}（{3} 场）；你的平均胜率是 {4}。</value>
+  </data>
+  <data name="Stats_Period30" xml:space="preserve">
+    <value>最近 30 天</value>
+  </data>
+  <data name="Stats_Period7" xml:space="preserve">
+    <value>最近 7 天</value>
+  </data>
+  <data name="Stats_Period90" xml:space="preserve">
+    <value>最近 90 天</value>
+  </data>
+  <data name="Stats_PeriodAll" xml:space="preserve">
+    <value>全部时间</value>
+  </data>
+  <data name="Stats_PeriodAtAGlance" xml:space="preserve">
+    <value>这段时间一览</value>
+  </data>
+  <data name="Stats_PeriodName" xml:space="preserve">
+    <value>时间段</value>
+  </data>
+  <data name="Stats_PeriodStart" xml:space="preserve">
+    <value>时间段开始</value>
+  </data>
+  <data name="Stats_PeriodSummary" xml:space="preserve">
+    <value>{0} 场 · {1} 胜 {2} 负 · {3}</value>
+  </data>
+  <data name="Stats_PeriodSummaryShort" xml:space="preserve">
+    <value>{0} 场 · {1} 胜 {2} 负</value>
+  </data>
+  <data name="Stats_Place" xml:space="preserve">
+    <value>#{0}</value>
+  </data>
+  <data name="Stats_Played" xml:space="preserve">
+    <value>已玩</value>
+  </data>
+  <data name="Stats_PlayedOnThisPc" xml:space="preserve">
+    <value>在这台电脑上玩过 Deadlock</value>
+  </data>
+  <data name="Stats_PlayedTime" xml:space="preserve">
+    <value>已玩 {0}</value>
+  </data>
+  <data name="Stats_PlayersMedian" xml:space="preserve">
+    <value>玩家中位数：{0}</value>
+  </data>
+  <data name="Stats_Points" xml:space="preserve">
+    <value>{0} 个百分点</value>
+  </data>
+  <data name="Stats_Position" xml:space="preserve">
+    <value>#{0}</value>
+  </data>
+  <data name="Stats_PositionAndLater" xml:space="preserve">
+    <value>#{0} 及以后</value>
+  </data>
+  <data name="Stats_Rank" xml:space="preserve">
+    <value>段位</value>
+  </data>
+  <data name="Stats_RankHighest" xml:space="preserve">
+    <value>最高</value>
+  </data>
+  <data name="Stats_RankLowest" xml:space="preserve">
+    <value>最低</value>
+  </data>
+  <data name="Stats_RankNote" xml:space="preserve">
+    <value>你最近一场排位赛后的段位：{0}。</value>
+  </data>
+  <data name="Stats_RankNoteUnranked" xml:space="preserve">
+    <value>还没有排位赛。完成定位赛后，你可以在这里看到自己的位置。</value>
+  </data>
+  <data name="Stats_RankWithSubrank" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="Stats_RankedAndNormal" xml:space="preserve">
+    <value>排位和普通</value>
+  </data>
+  <data name="Stats_RankedNote" xml:space="preserve">
+    <value>在 {2} 名玩家中，你在 {0} 方面表现突出，在 {1} 方面落后。</value>
+  </data>
+  <data name="Stats_RecentMatches" xml:space="preserve">
+    <value>最近的比赛</value>
+  </data>
+  <data name="Stats_ResultFilterName" xml:space="preserve">
+    <value>结果</value>
+  </data>
+  <data name="Stats_Rivals" xml:space="preserve">
+    <value>对手</value>
+  </data>
+  <data name="Stats_RivalsNote" xml:space="preserve">
+    <value>对阵某人不足 5 场比赛时，数据参考价值不大。</value>
+  </data>
+  <data name="Stats_SameTeam" xml:space="preserve">
+    <value>与你同队</value>
+  </data>
+  <data name="Stats_SampleNote" xml:space="preserve">
+    <value>数据来自 deadlock-api.com：依据那里已记录的比赛，而不是你打过的全部比赛。你的最新一场比赛最多可能需要一天才会出现。</value>
+  </data>
+  <data name="Stats_Scoreboard" xml:space="preserve">
+    <value>计分板</value>
+  </data>
+  <data name="Stats_SearchName" xml:space="preserve">
+    <value>搜索其他玩家或比赛</value>
+  </data>
+  <data name="Stats_SearchPlaceholder" xml:space="preserve">
+    <value>搜索其他玩家或比赛</value>
+  </data>
+  <data name="Stats_SectionUnavailable" xml:space="preserve">
+    <value>deadlock-api.com 没有提供此部分。</value>
+  </data>
+  <data name="Stats_Sessions" xml:space="preserve">
+    <value>逐场比赛</value>
+  </data>
+  <data name="Stats_SessionsBest" xml:space="preserve">
+    <value>你的最佳状态出现在一次游戏连战的第 {0} 场比赛。</value>
+  </data>
+  <data name="Stats_SessionsBestAndDrop" xml:space="preserve">
+    <value>你的最佳状态出现在一次游戏连战的第 {0} 场比赛。从连续第 {1} 场起，你的胜率不到一半。</value>
+  </data>
+  <data name="Stats_SessionsFewMatches" xml:space="preserve">
+    <value>多玩几次连战，就能看到你什么时候状态最好。</value>
+  </data>
+  <data name="Stats_SessionsSubtitle" xml:space="preserve">
+    <value>按一次游戏连战中的场次统计的胜率</value>
+  </data>
+  <data name="Stats_ShowOlder" xml:space="preserve">
+    <value>显示更早的</value>
+  </data>
+  <data name="Stats_Showing" xml:space="preserve">
+    <value>显示 {0} / {1}</value>
+  </data>
+  <data name="Stats_SixtyAgo" xml:space="preserve">
+    <value>60 场之前</value>
+  </data>
+  <data name="Stats_Solo" xml:space="preserve">
+    <value>单排</value>
+  </data>
+  <data name="Stats_SoulLead" xml:space="preserve">
+    <value>灵魂领先</value>
+  </data>
+  <data name="Stats_Souls" xml:space="preserve">
+    <value>灵魂</value>
+  </data>
+  <data name="Stats_SoulsPerMatch" xml:space="preserve">
+    <value>每场 {0}</value>
+  </data>
+  <data name="Stats_SoulsPerMinute" xml:space="preserve">
+    <value>每分钟灵魂</value>
+  </data>
+  <data name="Stats_SoulsPerMinuteShort" xml:space="preserve">
+    <value>灵魂/分</value>
+  </data>
+  <data name="Stats_SoulsPerMinuteValue" xml:space="preserve">
+    <value>{0} 灵魂/分</value>
+  </data>
+  <data name="Stats_StripLegend" xml:space="preserve">
+    <value>胜利向上 · 失败向下</value>
+  </data>
+  <data name="Stats_StripNote" xml:space="preserve">
+    <value>你最好的一天是 {0}：{2} 场赢了 {1} 场。这段时间最长连胜：{3} 场。</value>
+  </data>
+  <data name="Stats_StripNoteStreak" xml:space="preserve">
+    <value>这段时间最长连胜：{0} 场。</value>
+  </data>
+  <data name="Stats_TabHeroes" xml:space="preserve">
+    <value>英雄</value>
+  </data>
+  <data name="Stats_TabMatches" xml:space="preserve">
+    <value>比赛</value>
+  </data>
+  <data name="Stats_TabOverview" xml:space="preserve">
+    <value>概览</value>
+  </data>
+  <data name="Stats_TabPeers" xml:space="preserve">
+    <value>队友</value>
+  </data>
+  <data name="Stats_TabsName" xml:space="preserve">
+    <value>统计视图</value>
+  </data>
+  <data name="Stats_TeamLost" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Stats_TeamSummary" xml:space="preserve">
+    <value>{0} 击杀 · {1} 灵魂</value>
+  </data>
+  <data name="Stats_TeamWon" xml:space="preserve">
+    <value>胜利</value>
+  </data>
+  <data name="Stats_Thousands" xml:space="preserve">
+    <value>{0} k</value>
+  </data>
+  <data name="Stats_TimeDead" xml:space="preserve">
+    <value>死亡时间</value>
+  </data>
+  <data name="Stats_Today" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="Stats_Together" xml:space="preserve">
+    <value>一起 {0} 场</value>
+  </data>
+  <data name="Stats_TrackedSince" xml:space="preserve">
+    <value>记录始于 {0}</value>
+  </data>
+  <data name="Stats_Unranked" xml:space="preserve">
+    <value>未定级</value>
+  </data>
+  <data name="Stats_UsualBuild" xml:space="preserve">
+    <value>你的常用出装</value>
+  </data>
+  <data name="Stats_VersusLegend" xml:space="preserve">
+    <value>薄荷色圆点：你 · 灰色标记：中位数 · 色带：中间一半的玩家</value>
+  </data>
+  <data name="Stats_VersusLoading" xml:space="preserve">
+    <value>正在与最近 3 天的玩家比较…需要几秒钟。</value>
+  </data>
+  <data name="Stats_VersusNote" xml:space="preserve">
+    <value>你在{0}方面表现突出，在{1}方面落后。</value>
+  </data>
+  <data name="Stats_VersusSubtitle" xml:space="preserve">
+    <value>你的典型比赛，与最近 3 天的玩家相比</value>
+  </data>
+  <data name="Stats_VersusTitle" xml:space="preserve">
+    <value>与所有人相比</value>
+  </data>
+  <data name="Stats_VersusUnavailable" xml:space="preserve">
+    <value>deadlock-api.com 没有提供与其他玩家的比较。请稍后再试。</value>
+  </data>
+  <data name="Stats_VersusWithHero" xml:space="preserve">
+    <value>与使用此英雄的所有人相比</value>
+  </data>
+  <data name="Stats_Win" xml:space="preserve">
+    <value>胜利</value>
+  </data>
+  <data name="Stats_WinRate" xml:space="preserve">
+    <value>胜率</value>
+  </data>
+  <data name="Stats_Wins" xml:space="preserve">
+    <value>胜利</value>
+  </data>
+  <data name="Stats_WinsLosses" xml:space="preserve">
+    <value>{0} 胜 · {1} 负</value>
+  </data>
+  <data name="Stats_WithdrawnTitle" xml:space="preserve">
+    <value>已撤回统计数据权限</value>
+  </data>
+  <data name="Stats_WonOf" xml:space="preserve">
+    <value>{1} 场中 {0} 场</value>
+  </data>
+  <data name="Stats_YourFigures" xml:space="preserve">
+    <value>你在本场比赛中的数据</value>
+  </data>
+  <data name="Stats_YourHeroes" xml:space="preserve">
+    <value>你的英雄</value>
+  </data>
+  <data name="Stats_YourTeam" xml:space="preserve">
+    <value>你的队伍</value>
+  </data>
+  <data name="Stats_FormLegend" xml:space="preserve">
+    <value>虚线：你的平均值 {0}</value>
+  </data>
+  <data name="Stats_KdaLetters" xml:space="preserve">
+    <value>K / D / A</value>
+  </data>
+  <data name="Stats_Player" xml:space="preserve">
+    <value>玩家</value>
+  </data>
+  <data name="Stats_HeroDamage" xml:space="preserve">
+    <value>对英雄伤害</value>
+  </data>
+  <data name="Stats_VersusYourAverage" xml:space="preserve">
+    <value>与你的平均值相比</value>
+  </data>
+  <data name="Stats_Time" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="Stats_MatchNumber" xml:space="preserve">
+    <value>比赛 {0}</value>
+  </data>
+  <data name="Stats_OpenThisMatch" xml:space="preserve">
+    <value>打开此编号的比赛</value>
+  </data>
+  <data name="Stats_LeadLegendWinner" xml:space="preserve">
+    <value>薄荷色线：获胜队伍的灵魂领先 · 方块：占领（薄荷色）和丢失（橙色）的目标</value>
+  </data>
+  <data name="Stats_TeamNumber" xml:space="preserve">
+    <value>队伍 {0}</value>
+  </data>
+  <data name="Stats_Refresh" xml:space="preserve">
+    <value>重新请求数据</value>
+  </data>
+  <data name="Stats_CurrentAccount" xml:space="preserve">
+    <value>正在查看</value>
+  </data>
+  <data name="Stats_ThisIsMe" xml:space="preserve">
+    <value>这是我</value>
   </data>
 </root>

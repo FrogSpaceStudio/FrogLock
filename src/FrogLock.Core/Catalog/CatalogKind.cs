@@ -52,6 +52,12 @@ public sealed record CatalogTag(CatalogKind Kind, string? Hero, Uri? HeroIcon = 
         return category.ParentId is null && _roots.TryGetValue(category.Name, out var known) && known == kind;
     }
 
+    public static bool IsRoot(CatalogCategory category)
+    {
+        ArgumentNullException.ThrowIfNull(category);
+        return category.ParentId is null && _roots.ContainsKey(category.Name);
+    }
+
     public static CatalogTag Of(CatalogItem item, IReadOnlyCollection<CatalogCategory> tree, CatalogCategory? parent = null, CatalogCategory? leaf = null)
     {
         ArgumentNullException.ThrowIfNull(item);
@@ -77,7 +83,7 @@ public sealed record CatalogTag(CatalogKind Kind, string? Hero, Uri? HeroIcon = 
         var byId = tree.GroupBy(category => category.Id).ToDictionary(group => group.Key, group => group.First());
         if (!byId.TryGetValue(leaf.Id, out var current))
         {
-            return null;
+            current = leaf;
         }
 
         for (var steps = 0; steps <= byId.Count; steps++)

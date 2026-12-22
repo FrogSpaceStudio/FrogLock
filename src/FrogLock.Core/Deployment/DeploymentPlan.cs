@@ -14,6 +14,8 @@ public sealed record DeploymentPlan(
 {
     public IReadOnlyList<SearchPathEntry> EntriesAfterBlock { get; init; } = [];
 
+    public IReadOnlyList<SearchPathEntry> Unmounted { get; init; } = [];
+
     public bool CanApply => Blockers.Count == 0;
 
     public bool IsEmpty => Steps.Count == 0 && GameInfo is null && Blockers.Count == 0;

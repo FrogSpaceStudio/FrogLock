@@ -49,6 +49,28 @@ internal sealed class SqliteOperationLog(SqliteConnectionFactory database) : IOp
     public IReadOnlyList<Operation> Recent(int count) =>
         Read($"SELECT {Columns} FROM operation ORDER BY rowid DESC LIMIT $count;", parameters => parameters.AddWithValue("$count", count));
 
+    public IReadOnlyList<Operation> Unresolved() =>
+        Read($"""
+            SELECT {Columns} FROM operation AS failed
+            WHERE state IN ('failed', 'interrupted') AND removed_at IS NULL
+                AND NOT EXISTS (SELECT 1 FROM operation AS later
+                    WHERE later.kind = failed.kind AND coalesce(later.installation_id, later.input) = coalesce(failed.installation_id, failed.input)
+                        AND later.rowid > failed.rowid)
+                AND NOT EXISTS (SELECT 1 FROM download_job AS job
+                    CROSS JOIN download_job AS other ON other.provider = job.provider AND other.section = job.section AND other.item_id = job.item_id
+                    WHERE failed.kind = 'download' AND job.id = failed.input AND other.id <> job.id
+                        AND other.created_at >= coalesce(failed.finished_at, failed.created_at))
+            ORDER BY failed.rowid DESC;
+            """, _ => { });
+
+    public void RemoveFromList(WriteTransaction batch, Guid id, DateTimeOffset at)
+    {
+        using var command = SqliteWriteQueue.Command(batch, "UPDATE operation SET removed_at = $at WHERE id = $id;");
+        command.Parameters.AddWithValue("$at", at.ToUnixTimeMilliseconds());
+        command.Parameters.AddWithValue("$id", id.ToString());
+        command.ExecuteNonQuery();
+    }
+
     public Operation? Find(Guid id) =>
         Read($"SELECT {Columns} FROM operation WHERE id = $id;", parameters => parameters.AddWithValue("$id", id.ToString())).SingleOrDefault();
 

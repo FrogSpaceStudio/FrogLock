@@ -16,6 +16,7 @@ public sealed record ProviderPage
             CatalogSection.Mod => "mods",
             CatalogSection.Sound => "sounds",
             CatalogSection.Wip => "wips",
+            CatalogSection.Collection => "collections",
             _ => throw new ArgumentOutOfRangeException(nameof(item), item.Section, "Sección sin página en GameBanana."),
         };
         return new(new Uri(string.Create(CultureInfo.InvariantCulture, $"https://gamebanana.com/{section}/{item.Id}")));

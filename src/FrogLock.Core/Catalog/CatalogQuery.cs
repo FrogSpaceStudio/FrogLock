@@ -12,6 +12,39 @@ public enum CatalogSort
     Trending,
 
     MostLiked,
+
+    Recommended,
+}
+
+public sealed class OwnedItems : IEquatable<OwnedItems>
+{
+    private readonly long[] _ids;
+    private readonly HashSet<long> _known;
+
+    public OwnedItems(IEnumerable<long> ids)
+    {
+        _ids = [.. ids.Distinct().Order()];
+        _known = [.. _ids];
+    }
+
+    public static OwnedItems None { get; } = new([]);
+
+    public bool Contains(long id) => _known.Contains(id);
+
+    public bool Equals(OwnedItems? other) => other is not null && _ids.AsSpan().SequenceEqual(other._ids);
+
+    public override bool Equals(object? obj) => Equals(obj as OwnedItems);
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        foreach (var id in _ids)
+        {
+            hash.Add(id);
+        }
+
+        return hash.ToHashCode();
+    }
 }
 
 public sealed record CatalogQuery
@@ -50,6 +83,8 @@ public sealed record CatalogQuery
     public long? Submitter { get; init; }
 
     public CatalogFilters Filters { get; }
+
+    public OwnedItems Owned { get; init; } = OwnedItems.None;
 
     public long? RemoteCategory => Filters.IsRemote && Filters.Include.Count == 1 ? Filters.Include[0] : null;
 

@@ -1,0 +1,133 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:FrogLock.Desktop.Controls"
+        xmlns:charts="using:FrogLock.Desktop.Controls.Charts">
+  <Style Selector="Border.card">
+    <Setter Property="Padding" Value="{DynamicResource SectionCardPadding}" />
+  </Style>
+  <Style Selector="TextBlock.muted">
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="TextBlock.stat.big">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeDisplay}" />
+    <Setter Property="LineHeight" Value="NaN" />
+  </Style>
+  <Style Selector="TextBlock.on-media">
+    <Setter Property="Foreground" Value="{DynamicResource OnMediaBrush}" />
+  </Style>
+  <Style Selector="TextBlock.on-media-muted">
+    <Setter Property="Foreground" Value="{DynamicResource OnMediaBrush}" />
+    <Setter Property="Opacity" Value="0.78" />
+  </Style>
+  <Style Selector="Button.on-media">
+    <Setter Property="Theme" Value="{DynamicResource FlatButton}" />
+    <Setter Property="Background" Value="{DynamicResource MediaPlateBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnMediaBrush}" />
+    <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
+  </Style>
+  <Style Selector="controls|Dropdown.on-media">
+    <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
+  </Style>
+  <Style Selector="controls|Dropdown.on-media /template/ ToggleButton#PART_Toggle">
+    <Setter Property="Background" Value="{DynamicResource MediaPlateBrush}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource OnMediaBrush}" />
+  </Style>
+  <Style Selector="controls|Dropdown.on-media /template/ ToggleButton#PART_Toggle:checked /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource IslandBrush}" />
+  </Style>
+  <Style Selector="controls|Dropdown.on-media /template/ Path#PART_Arrow">
+    <Setter Property="Stroke" Value="{DynamicResource OnMediaBrush}" />
+  </Style>
+  <Style Selector="Button.on-media:pointerover /template/ ContentPresenter#PART_ContentPresenter, controls|Dropdown.on-media /template/ ToggleButton#PART_Toggle:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+  </Style>
+  <Style Selector="Button.on-media:pointerover Viewbox.glyph > Path, controls|Dropdown.on-media /template/ ToggleButton#PART_Toggle:pointerover Path#PART_Arrow">
+    <Setter Property="Stroke" Value="{DynamicResource OnAccentBrush}" />
+  </Style>
+  <Style Selector="Button.person">
+    <Setter Property="Theme" Value="{DynamicResource FlatButton}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="Button.person.you">
+    <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+  </Style>
+  <Style Selector="DockPanel.note">
+    <Setter Property="Margin" Value="{DynamicResource StatsNoteGap}" />
+  </Style>
+  <Style Selector="DockPanel.note > Viewbox">
+    <Setter Property="Margin" Value="{DynamicResource IconGap}" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+  </Style>
+  <Style Selector="DockPanel.note > TextBlock">
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="TextBlock.win">
+    <Setter Property="Foreground" Value="{DynamicResource TextGreenBrush}" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector="TextBlock.loss">
+    <Setter Property="Foreground" Value="{DynamicResource TextRedBrush}" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector="Border.media-plate TextBlock.win">
+    <Setter Property="Foreground" Value="{DynamicResource OnMediaGreenBrush}" />
+  </Style>
+  <Style Selector="Border.media-plate TextBlock.loss">
+    <Setter Property="Foreground" Value="{DynamicResource OnMediaRedBrush}" />
+  </Style>
+  <Style Selector="Border.media-plate charts|ResultStrip">
+    <Setter Property="WinBrush" Value="{DynamicResource OnMediaGreenBrush}" />
+    <Setter Property="LossBrush" Value="{DynamicResource OnMediaRedBrush}" />
+  </Style>
+  <Style Selector="Button.stats-row">
+    <Setter Property="Theme" Value="{DynamicResource FlatButton}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="MinHeight" Value="{DynamicResource StatsMatchRowHeight}" />
+    <Setter Property="Padding" Value="{DynamicResource CellPadding}" />
+  </Style>
+  <Style Selector="ListBox.segments TextBlock">
+    <Setter Property="Margin" Value="{DynamicResource Pad3H}" />
+  </Style>
+  <Style Selector="Border.head">
+    <Setter Property="Width" Value="{DynamicResource StatsHeadSize}" />
+    <Setter Property="Height" Value="{DynamicResource StatsHeadSize}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.head.small">
+    <Setter Property="Width" Value="{DynamicResource StatsSmallHeadSize}" />
+    <Setter Property="Height" Value="{DynamicResource StatsSmallHeadSize}" />
+  </Style>
+  <Style Selector="Border.item">
+    <Setter Property="Width" Value="{DynamicResource StatsItemSize}" />
+    <Setter Property="Height" Value="{DynamicResource StatsItemSize}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusMark}" />
+    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector="Border.item.build">
+    <Setter Property="Width" Value="{DynamicResource StatsBuildItemSize}" />
+    <Setter Property="Height" Value="{DynamicResource StatsBuildItemSize}" />
+  </Style>
+  <Style Selector="ProgressBar.damage">
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="ProgressBar.damage.rival">
+    <Setter Property="Foreground" Value="{DynamicResource TextOrangeBrush}" />
+  </Style>
+  <Style Selector="ProgressBar.damage.you">
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+  </Style>
+  <Style Selector="Border.bar">
+    <Setter Property="Height" Value="{DynamicResource StatsBarHeight}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusProgress}" />
+    <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+</Styles>

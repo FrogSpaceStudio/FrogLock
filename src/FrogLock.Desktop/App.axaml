@@ -1,9 +1,9 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:library="using:FrogLock.Desktop.Features.Library"
-             xmlns:order="using:FrogLock.Desktop.Features.Order"
              xmlns:activity="using:FrogLock.Desktop.Features.Activity"
              xmlns:onboarding="using:FrogLock.Desktop.Features.Onboarding"
+             xmlns:migration="using:FrogLock.Desktop.Features.Migration"
              xmlns:review="using:FrogLock.Desktop.Features.PlanReview"
              xmlns:recovery="using:FrogLock.Desktop.Features.Recovery"
              xmlns:explore="using:FrogLock.Desktop.Features.Explore"
@@ -12,6 +12,7 @@
              xmlns:profiles="using:FrogLock.Desktop.Features.Profiles"
              xmlns:tools="using:FrogLock.Desktop.Features.Tools"
              xmlns:settings="using:FrogLock.Desktop.Features.Settings"
+             xmlns:stats="using:FrogLock.Desktop.Features.Stats"
              xmlns:launch="using:FrogLock.Desktop.Features.Launch"
              x:Class="FrogLock.Desktop.App"
              RequestedThemeVariant="Default">
@@ -19,14 +20,14 @@
     <DataTemplate DataType="library:LibraryViewModel">
       <library:LibraryView />
     </DataTemplate>
-    <DataTemplate DataType="order:OrderViewModel">
-      <order:OrderView />
-    </DataTemplate>
     <DataTemplate DataType="explore:ExploreViewModel">
       <explore:ExploreView />
     </DataTemplate>
     <DataTemplate DataType="explore:CollectionViewModel">
       <explore:CollectionView />
+    </DataTemplate>
+    <DataTemplate DataType="explore:CollectionDownloadViewModel">
+      <explore:CollectionDownloadView />
     </DataTemplate>
     <DataTemplate DataType="detail:ModDetailViewModel">
       <detail:ModDetailView />
@@ -46,8 +47,14 @@
     <DataTemplate DataType="activity:ActivityViewModel">
       <activity:ActivityView />
     </DataTemplate>
+    <DataTemplate DataType="onboarding:WritePermissionViewModel">
+      <onboarding:WritePermissionView />
+    </DataTemplate>
     <DataTemplate DataType="onboarding:OnboardingViewModel">
       <onboarding:OnboardingView />
+    </DataTemplate>
+    <DataTemplate DataType="migration:ImportModsViewModel">
+      <migration:ImportModsView />
     </DataTemplate>
     <DataTemplate DataType="review:PlanReviewViewModel">
       <review:PlanReviewView />
@@ -64,6 +71,12 @@
     <DataTemplate DataType="settings:SettingsViewModel">
       <settings:SettingsView />
     </DataTemplate>
+    <DataTemplate DataType="stats:StatsViewModel">
+      <stats:StatsView />
+    </DataTemplate>
+    <DataTemplate DataType="stats:StatsMatchViewModel">
+      <stats:StatsMatchView />
+    </DataTemplate>
     <DataTemplate DataType="launch:LaunchConfirmViewModel">
       <launch:LaunchConfirmView />
     </DataTemplate>
@@ -76,10 +89,12 @@
         <ResourceInclude Source="/Theme/Icons.axaml" />
         <ResourceInclude Source="/Theme/Brand.axaml" />
         <ResourceInclude Source="/Theme/ControlThemes/Buttons.axaml" />
+        <ResourceInclude Source="/Theme/ControlThemes/Charts.axaml" />
         <ResourceInclude Source="/Theme/ControlThemes/Dropdowns.axaml" />
         <ResourceInclude Source="/Theme/ControlThemes/Lists.axaml" />
         <ResourceInclude Source="/Theme/ControlThemes/Marks.axaml" />
         <ResourceInclude Source="/Theme/ControlThemes/Notices.axaml" />
+        <ResourceInclude Source="/Theme/ControlThemes/SetupPage.axaml" />
         <ResourceInclude Source="/Theme/ControlThemes/Window.axaml" />
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>

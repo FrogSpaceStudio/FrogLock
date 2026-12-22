@@ -1,7 +1,7 @@
 using FrogLock.Core.Common;
-using FrogLock.Core.Deployment.ForeignContent;
 using FrogLock.Core.Installations;
 using FrogLock.Core.Launch;
+using FrogLock.Core.Library;
 using FrogLock.Core.Operations;
 using FrogLock.Core.Profiles;
 using FrogLock.Desktop.Features.PlanReview;
@@ -9,7 +9,8 @@ using FrogLock.Desktop.Shell;
 
 namespace FrogLock.Desktop.Features.Launch;
 
-public sealed class LaunchWork(InstallationState installations, ReadEntryFacts readFacts, ProbeGameState probe, LaunchQuestions questions, LaunchRequests requests)
+public sealed class LaunchWork(InstallationState installations, ReadEntryFacts readFacts, PlanProfile planner, ILibraryStore library,
+    ProbeGameState probe, LaunchQuestions questions, LaunchRequests requests)
 {
     public const string Play = "play";
 
@@ -36,8 +37,9 @@ public sealed class LaunchWork(InstallationState installations, ReadEntryFacts r
         }
 
         var observed = await Task.Run(() => ports.Tree.Observe(installations.ReadBuild()), cancellationToken).ConfigureAwait(false);
-        var unapplied = (await Task.Run(() => readFacts.Execute(observed), cancellationToken).ConfigureAwait(false))
-            .Count(facts => facts.Pending is PendingChange.Add or PendingChange.Remove or PendingChange.Move);
+        var plan = await Task.Run(() => planner.Execute(selected.Id.ToString(), observed), cancellationToken).ConfigureAwait(false);
+        var unapplied = plan.Plan.IsEmpty ? 0 : Math.Max(1, (await Task.Run(() => readFacts.Execute(observed), cancellationToken).ConfigureAwait(false))
+            .Count(facts => facts.Pending is PendingChange.Add or PendingChange.Remove or PendingChange.Move));
 
         GameRunState Probe()
         {
@@ -54,13 +56,20 @@ public sealed class LaunchWork(InstallationState installations, ReadEntryFacts r
         }
 
         var outcome = await ports.Launch.ExecuteAsync(Request(confirmed: false), cancellationToken).ConfigureAwait(false);
-        if (outcome is LaunchNeedsConfirmation needs)
+        if (outcome is LaunchNeedsConfirmation { Retire: { CanApply: true } })
+        {
+            progress.Report(OperationProgress.In(OperationPhase.Launching));
+            outcome = await ports.Launch.ExecuteAsync(Request(confirmed: true), cancellationToken).ConfigureAwait(false);
+        }
+        else if (outcome is LaunchNeedsConfirmation needs)
         {
             var question = new LaunchQuestion(launching)
             {
                 Warnings = needs.Warnings,
                 Retire = needs.Retire,
-                ForeignMounts = ScanForeignContent.Mounts(observed)?.Count ?? 0,
+                Unapplied = unapplied > 0 ? plan : null,
+                Apply = installations.EvaluateNow().Apply,
+                Names = library.Entries().ToDictionary(entry => entry.Id, entry => entry.Name),
             };
             if (!await questions.AskAsync(question, cancellationToken).ConfigureAwait(false) || !question.CanConfirm)
             {

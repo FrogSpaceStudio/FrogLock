@@ -9,7 +9,7 @@ public interface IMediaWorker
 
 public interface IImageSource
 {
-    Task<byte[]> FetchAsync(Uri image, CancellationToken cancellationToken);
+    Task<byte[]> FetchAsync(Uri image, CancellationToken cancellationToken, long place = 0);
 
     bool Accepts(Uri image);
 }

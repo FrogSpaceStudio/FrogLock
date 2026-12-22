@@ -17,9 +17,7 @@ public sealed partial class CatalogCard : ObservableObject
         Index = index;
         IsConcealed = concealed;
         _thumbnails = thumbnails;
-        Cover = IsCollection && !concealed && thumbnails is not null && covers is not null
-            ? new CoverSource(cancellationToken => TilesAsync(thumbnails, covers, cancellationToken))
-            : null;
+        Cover = concealed ? null : CoverOf(item, thumbnails, covers);
         Thumbnail = Cover is null && thumbnails is not null && item.QuickImage is { } image
             ? new ThumbnailSource(thumbnails, image, ThumbnailSpec.Card with { Blur = concealed })
             : null;
@@ -63,8 +61,46 @@ public sealed partial class CatalogCard : ObservableObject
     public partial long? Downloads { get; private set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(AccessibleName), nameof(ShowsDownload))]
-    public partial bool IsInLibrary { get; set; }
+    [NotifyPropertyChangedFor(nameof(StateText), nameof(StateKind), nameof(ShowsState), nameof(IsActive), nameof(ShowsDownload), nameof(AccessibleName))]
+    public partial CardState State { get; set; }
+
+    internal Guid? Operation { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(StateText), nameof(ShowsProgress))]
+    public partial double? DownloadFraction { get; set; }
+
+    public string? StateText => State switch
+    {
+        CardState.Queued => Strings.Explore_StateQueued,
+        CardState.Paused => Strings.Downloads_Paused,
+        CardState.Downloading => DownloadFraction is { } fraction ? Formats.Percent(Math.Floor(fraction * 100) / 100) : Strings.Activity_Downloading,
+        CardState.Waiting => Strings.Activity_Waiting,
+        CardState.Checking => Strings.Explore_StateChecking,
+        CardState.InLibrary => Strings.Explore_StateInLibrary,
+        CardState.Active => Strings.Explore_StateActive,
+        CardState.NeedsReview => Strings.Explore_StateNeedsReview,
+        CardState.Failed => Strings.Common_Failed,
+        CardState.Unavailable => Strings.Explore_StateUnavailable,
+        _ => null,
+    };
+
+    public StatusKind StateKind => State switch
+    {
+        CardState.Queued or CardState.Paused or CardState.Waiting => StatusKind.Pending,
+        CardState.Downloading or CardState.Checking => StatusKind.InProgress,
+        CardState.InLibrary => StatusKind.Prepared,
+        CardState.Active => StatusKind.Prepared,
+        CardState.NeedsReview => StatusKind.ReviewRequired,
+        CardState.Failed => StatusKind.Failed,
+        _ => StatusKind.Unchecked,
+    };
+
+    public bool ShowsState => !IsConcealed && State != CardState.None;
+
+    public bool IsActive => State == CardState.Active;
+
+    public bool ShowsProgress => !IsConcealed && DownloadFraction is not null;
 
     public string Rating { get; }
 
@@ -89,6 +125,8 @@ public sealed partial class CatalogCard : ObservableObject
 
     public bool IsWip => Item.Id.Section == CatalogSection.Wip;
 
+    public bool IsSound => Item.Id.Section == CatalogSection.Sound;
+
     public CoverSource? Cover { get; }
 
     public bool HasMedia => Thumbnail is not null || Cover is not null;
@@ -105,7 +143,7 @@ public sealed partial class CatalogCard : ObservableObject
 
     public string ByLine => IsConcealed || Item.Author is null ? Author : Localized.Format(Strings.Common_ByAuthor, Item.Author);
 
-    public bool ShowsDownload => !IsConcealed && !IsInLibrary && !IsWip;
+    public bool ShowsDownload => !IsConcealed && State == CardState.None && !IsWip;
 
     public bool IsHeroTag => Tag?.Hero is not null;
 
@@ -148,8 +186,12 @@ public sealed partial class CatalogCard : ObservableObject
                 parts.Add(items + ".");
             }
 
-            var named = string.Join(" ", parts);
-            return IsInLibrary ? Localized.Format(Strings.Explore_InYourLibraryName, named) : named;
+            if (StateText is { } state)
+            {
+                parts.Add((State == CardState.Downloading ? Strings.Activity_Downloading : state) + ".");
+            }
+
+            return string.Join(" ", parts);
         }
     }
 
@@ -168,6 +210,14 @@ public sealed partial class CatalogCard : ObservableObject
         Tag = CatalogTag.Of(item, tree, facts.Parent, facts.Category);
     }
 
+    public static CoverSource? CoverOf(CatalogItem collection, RequestThumbnail? thumbnails, GetCollectionCover? covers)
+    {
+        ArgumentNullException.ThrowIfNull(collection);
+        return collection.Id.Section == CatalogSection.Collection && thumbnails is not null && covers is not null
+            ? new CoverSource(cancellationToken => TilesAsync(collection, thumbnails, covers, cancellationToken))
+            : null;
+    }
+
     private static string StageText(WorkStage stage) => stage switch
     {
         WorkStage.InDevelopment => Strings.Explore_WipInDevelopment,
@@ -176,7 +226,8 @@ public sealed partial class CatalogCard : ObservableObject
         _ => Strings.Explore_WipOne,
     };
 
-    private async Task<IReadOnlyList<ThumbnailSource>?> TilesAsync(RequestThumbnail thumbnails, GetCollectionCover covers, CancellationToken cancellationToken)
+    private static async Task<IReadOnlyList<ThumbnailSource>?> TilesAsync(CatalogItem collection, RequestThumbnail thumbnails, GetCollectionCover covers,
+        CancellationToken cancellationToken)
     {
         if (thumbnails.Blocked() is not null)
         {
@@ -185,7 +236,7 @@ public sealed partial class CatalogCard : ObservableObject
 
         try
         {
-            var images = await covers.ExecuteAsync(Item, cancellationToken);
+            var images = await covers.ExecuteAsync(collection, cancellationToken);
             return [.. images.Select((image, at) => new ThumbnailSource(thumbnails,
                 at > 0 ? image.SmallImage : image.QuickImage, ThumbnailSpec.Card))];
         }

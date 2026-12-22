@@ -12,9 +12,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Activity_ActivityTabs" xml:space="preserve">
-    <value>Вкладки загрузок</value>
-  </data>
   <data name="Activity_ApplyChangesToDeadlock" xml:space="preserve">
     <value>Применить изменения в Deadlock</value>
   </data>
@@ -29,9 +26,6 @@
   </data>
   <data name="Activity_CopyingToTheStore" xml:space="preserve">
     <value>Копирование в хранилище</value>
-  </data>
-  <data name="Activity_Download" xml:space="preserve">
-    <value>Загрузка «{0}»</value>
   </data>
   <data name="Activity_DownloadAMod" xml:space="preserve">
     <value>Загрузка мода</value>
@@ -211,13 +205,16 @@
     <value>Не удалось проверить, может ли FrogLock записывать в папку игры. Ваши изменения сохранены в черновике. Повторите попытку.</value>
   </data>
   <data name="Catalog_ConsentDenied" xml:space="preserve">
-    <value>Вы не разрешили запросы к GameBanana, поэтому «Поиск модов» ничего не ищет. Библиотека не изменится.</value>
+    <value>Вы не разрешили запросы к GameBanana, поэтому «Обзор» ничего не ищет. Библиотека не изменится.</value>
   </data>
   <data name="Catalog_ConsentRequired" xml:space="preserve">
-    <value>«Поиск модов» обращается к каталогу GameBanana на gamebanana.com: ваши поисковые запросы и открытые страницы модов передаются этому сайту. Ваша библиотека не передаётся.</value>
+    <value>«Обзор» обращается к каталогу GameBanana на gamebanana.com: ваши поисковые запросы и открытые страницы модов передаются этому сайту. Ваша библиотека не передаётся.</value>
+  </data>
+  <data name="Catalog_FileWithdrawn" xml:space="preserve">
+    <value>Автор заменил или удалил выбранный файл.</value>
   </data>
   <data name="Catalog_InvalidResponse" xml:space="preserve">
-    <value>GameBanana ответил тем, что FrogLock не распознаёт. Ничего не сохранено.</value>
+    <value>GameBanana ответил тем, что FrogLock не распознаёт.</value>
   </data>
   <data name="Catalog_Limited" xml:space="preserve">
     <value>GameBanana просит подождать перед следующим запросом.</value>
@@ -301,7 +298,7 @@
     <value>Дата неизвестна</value>
   </data>
   <data name="Common_Explore" xml:space="preserve">
-    <value>Поиск модов</value>
+    <value>Обзор</value>
   </data>
   <data name="Common_Failed" xml:space="preserve">
     <value>Ошибка</value>
@@ -384,9 +381,6 @@
   <data name="Common_NotMoved" xml:space="preserve">
     <value>Не перемещено</value>
   </data>
-  <data name="Common_Order" xml:space="preserve">
-    <value>Порядок</value>
-  </data>
   <data name="Common_Overlaps" xml:space="preserve">
     <value>Пересечения</value>
   </data>
@@ -442,7 +436,7 @@
     <value>профиль</value>
   </data>
   <data name="Common_Tools" xml:space="preserve">
-    <value>Обслуживание</value>
+    <value>Инструменты</value>
   </data>
   <data name="Common_Unmounted" xml:space="preserve">
     <value>Не подключено</value>
@@ -808,13 +802,16 @@
     <value>файл или папка не найдены ({0})</value>
   </data>
   <data name="Failure_OperationNotFound" xml:space="preserve">
-    <value>Этой операции больше нет. Ничего не изменилось; текущие операции — в разделе «Загрузки» или в разделе Обслуживание › Изменения игры.</value>
+    <value>Этой операции больше нет. Ничего не изменилось; текущие операции — в разделе «Загрузки» или в разделе Инструменты › Изменения игры.</value>
   </data>
   <data name="Failure_OperationNotRetryable" xml:space="preserve">
     <value>Повторить можно только операцию, которая завершилась ошибкой, была отменена или прервана. Ничего не изменилось.</value>
   </data>
   <data name="Failure_RarNotSupported" xml:space="preserve">
     <value>«{0}» — это RAR, и FrogLock его не открывает. Ничего не загружено. Загрузите его с GameBanana, распакуйте другой программой и импортируйте его .vpk или упакуйте содержимое в ZIP.</value>
+  </data>
+  <data name="Failure_OriginalsNotRemoved" xml:space="preserve">
+    <value>Из папки игры ничего не убрано. Закройте Deadlock, дождитесь завершения других изменений и попробуйте ещё раз.</value>
   </data>
   <data name="Failure_RecoveryFileChanged" xml:space="preserve">
     <value>у {0} больше нет хеша, который опубликовал FrogLock, и он не перемещён</value>
@@ -980,6 +977,9 @@
   </data>
   <data name="FilePicker_MarkTheFilesOfThe" xml:space="preserve">
     <value>Отметьте файлы новой версии, которые хотите загрузить.</value>
+  </data>
+  <data name="FilePicker_MarkTheSetsOfThe" xml:space="preserve">
+    <value>Отметьте наборы VPK новой версии, которые хотите использовать.</value>
   </data>
   <data name="FilePicker_MarkTheFilesYouWant" xml:space="preserve">
     <value>Отметьте файлы, которые хотите загрузить. Каждый проверяется в изоляции, прежде чем попасть в библиотеку.</value>
@@ -1260,8 +1260,8 @@
   <data name="Library_1Mod" xml:space="preserve">
     <value>1 мод</value>
   </data>
-  <data name="Library_1VisibleSelected" xml:space="preserve">
-    <value>Выбран 1 видимый</value>
+  <data name="Library_OneSelected" xml:space="preserve">
+    <value>Выбрано: 1</value>
   </data>
   <data name="Library_AddLocalFile" xml:space="preserve">
     <value>Добавить локальный файл</value>
@@ -1272,11 +1272,11 @@
   <data name="Library_AdoptedOnItIsA" xml:space="preserve">
     <value>Принят {0}: это копия «{1}», оригинал остался на месте.</value>
   </data>
-  <data name="Library_AllLibraryModsSelected" xml:space="preserve">
-    <value>Выбраны все моды библиотеки: {0}</value>
+  <data name="Library_SelectTheVisible" xml:space="preserve">
+    <value>Выбрать видимые ({0})</value>
   </data>
-  <data name="Library_AllResultsSelected" xml:space="preserve">
-    <value>Выбраны все результаты: {0}</value>
+  <data name="Library_ExitSelection" xml:space="preserve">
+    <value>Выйти из выбора</value>
   </data>
   <data name="Library_AnotherMod" xml:space="preserve">
     <value>Другой мод</value>
@@ -1344,8 +1344,8 @@
   <data name="Library_Enable" xml:space="preserve">
     <value>Включить</value>
   </data>
-  <data name="Library_EnableTheSelectedModsIn" xml:space="preserve">
-    <value>Включить выбранные моды в профиле</value>
+  <data name="Library_ActivateIn" xml:space="preserve">
+    <value>Включить в «{0}»</value>
   </data>
   <data name="Library_ExecutableOrLibrary" xml:space="preserve">
     <value>Исполняемый файл или библиотека</value>
@@ -1491,6 +1491,9 @@
   <data name="Library_RemoveFromLibrary" xml:space="preserve">
     <value>Удалить из библиотеки</value>
   </data>
+  <data name="Library_RemoveFromMyMods" xml:space="preserve">
+    <value>Удалить из «Мои моды»…</value>
+  </data>
   <data name="Library_RemoveFromTheLibrary" xml:space="preserve">
     <value>Удалить {0} из библиотеки</value>
   </data>
@@ -1591,7 +1594,7 @@
     <value>Нет отчёта текущей проверки. Он остаётся заблокированным; импортируйте файл снова, чтобы проверить его заново.</value>
   </data>
   <data name="Library_TheyAreInTheProfile" xml:space="preserve">
-    <value>Они в черновике профиля: попадут в игру, когда вы примените изменения на контекстной панели.</value>
+    <value>Они в профиле и сами попадут в игру, как только будет можно.</value>
   </data>
   <data name="Library_TheyCanNowBeChosen" xml:space="preserve">
     <value>Теперь их можно выбрать. Одобрение действует для этих файлов при текущей проверке.</value>
@@ -1618,10 +1621,10 @@
     <value>Порядок</value>
   </data>
   <data name="Library_ViewTheLoadOrderIn" xml:space="preserve">
-    <value>Посмотреть порядок загрузки в виде «Порядок»</value>
+    <value>Посмотреть порядок загрузки в виде «Список»</value>
   </data>
-  <data name="Library_VisibleSelected" xml:space="preserve">
-    <value>Выбрано видимых: {0}</value>
+  <data name="Library_CountSelected" xml:space="preserve">
+    <value>Выбрано: {0}</value>
   </data>
   <data name="Library_WinsItComesFirst" xml:space="preserve">
     <value>«{0}» побеждает: загружается первым.</value>
@@ -1641,8 +1644,23 @@
   <data name="Library_YouApproveWhatTheCurrent" xml:space="preserve">
     <value>Вы одобряете то, что текущая проверка нашла в каждом пакете, не открывая каждый отчёт. Одобряется только пакет с полным отчётом этой проверки; остальные остаются заблокированными, и вы увидите причину. Одобрение ничего не выбирает и не применяет.</value>
   </data>
-  <data name="Library_YourLibraryIsEmptyAdd" xml:space="preserve">
-    <value>Ваша библиотека пуста. Добавьте файл .zip, .7z или .vpk.</value>
+  <data name="Library_NoModsYet" xml:space="preserve">
+    <value>У вас пока нет модов</value>
+  </data>
+  <data name="Library_NoModsYetBody" xml:space="preserve">
+    <value>Найдите мод в каталоге и нажмите «Загрузить»: он появится здесь и сам включится в профиле «{0}». Можно также добавить файл, который у вас уже есть.</value>
+  </data>
+  <data name="Library_NoModsYetBodyNoProfile" xml:space="preserve">
+    <value>Найдите мод в каталоге и нажмите «Загрузить»: он появится здесь. Можно также добавить файл, который у вас уже есть.</value>
+  </data>
+  <data name="Library_AddAFile" xml:space="preserve">
+    <value>Добавить файл .zip, .7z или .vpk</value>
+  </data>
+  <data name="Library_SeeCollections" xml:space="preserve">
+    <value>Посмотреть коллекции</value>
+  </data>
+  <data name="Library_DropAnywhere" xml:space="preserve">
+    <value>Или перетащите файл в любое место этого экрана</value>
   </data>
   <data name="Library_YourSelectionWasNotChanged" xml:space="preserve">
     <value>Ваш выбор не изменился: {0}</value>
@@ -1651,10 +1669,10 @@
     <value>Контент 18+ по данным GameBanana</value>
   </data>
   <data name="ModDetail_BackToExplore" xml:space="preserve">
-    <value>Назад к поиску модов</value>
+    <value>Назад в «Обзор»</value>
   </data>
   <data name="ModDetail_BackToExploreAltLeft" xml:space="preserve">
-    <value>Назад к поиску модов, Alt+Left</value>
+    <value>Назад в «Обзор», Alt+Left</value>
   </data>
   <data name="ModDetail_CannotCheckLinkOutsideGameBanana" xml:space="preserve">
     <value>Нельзя проверить: ссылка вне GameBanana</value>
@@ -1774,7 +1792,7 @@
     <value>Не указано</value>
   </data>
   <data name="ModDetail_NothingWasSavedAndYour" xml:space="preserve">
-    <value>Ничего не сохранено, библиотека не изменится. Можно повторить попытку или вернуться к поиску модов.</value>
+    <value>Ничего не сохранено, библиотека не изменится. Можно повторить попытку или вернуться в «Обзор».</value>
   </data>
   <data name="ModDetail_Rating" xml:space="preserve">
     <value>Рейтинг: {0}</value>
@@ -1834,7 +1852,7 @@
     <value>Загружено {0}</value>
   </data>
   <data name="ModDetail_ViewInExplore" xml:space="preserve">
-    <value>Открыть в поиске модов</value>
+    <value>Открыть в «Обзоре»</value>
   </data>
   <data name="ModDetail_ViewInLibrary" xml:space="preserve">
     <value>Открыть в «Моих модах»</value>
@@ -1851,12 +1869,6 @@
   <data name="ModDetail_YouHaveVersionGameBananaOffers" xml:space="preserve">
     <value>У вас версия {0}; GameBanana предлагает другие файлы. «Обновить» загрузит их, и вы рассмотрите их до использования: само по себе ничего не изменится.</value>
   </data>
-  <data name="Onboarding_Back" xml:space="preserve">
-    <value>Назад</value>
-  </data>
-  <data name="Onboarding_ChooseAnInstallationInStep" xml:space="preserve">
-    <value>Выберите установку на шаге 1, чтобы увидеть её состояние.</value>
-  </data>
   <data name="Onboarding_ChooseAnotherFolder" xml:space="preserve">
     <value>Выбрать другую папку…</value>
   </data>
@@ -1864,193 +1876,16 @@
     <value>Выберите папку Deadlock</value>
   </data>
   <data name="Onboarding_ChoosingItWritesNothingTo" xml:space="preserve">
-    <value>Выбор ничего не записывает в игру.</value>
-  </data>
-  <data name="Onboarding_Continue" xml:space="preserve">
-    <value>Далее</value>
+    <value>Выберите установку, в которую FrogLock добавляет ваши моды. Выбор ничего не записывает в игру.</value>
   </data>
   <data name="Onboarding_DetectedInstallations" xml:space="preserve">
     <value>Найденные установки</value>
   </data>
-  <data name="Onboarding_Folder" xml:space="preserve">
-    <value>Папка</value>
-  </data>
-  <data name="Onboarding_ForeignFiles" xml:space="preserve">
-    <value>Чужих файлов: {0}</value>
-  </data>
-  <data name="Onboarding_FrogLockDidNotPlaceThem" xml:space="preserve">
-    <value>FrogLock их не размещал: они не затрагиваются, а применение заблокировано, пока вы не решите, что с ними делать, в разделе Обслуживание › Чужие файлы. Настройка продолжится здесь.</value>
-  </data>
-  <data name="Onboarding_FrogLockFolders" xml:space="preserve">
-    <value>Папки FrogLock</value>
-  </data>
-  <data name="Onboarding_FrogLockOnlyTouchesItsOwn" xml:space="preserve">
-    <value>FrogLock затрагивает только свой блок в SearchPaths. Остальные строки, включая строки других менеджеров, не затрагиваются.</value>
-  </data>
-  <data name="Onboarding_FrogLockPathsMissing" xml:space="preserve">
-    <value>Нет путей FrogLock</value>
-  </data>
-  <data name="Onboarding_ImportingIsTurnedOffUntil" xml:space="preserve">
-    <value>Импорт отключён, пока проверка не пройдёт.</value>
-  </data>
-  <data name="Onboarding_ImportingWaitsUntilItIs" xml:space="preserve">
-    <value>Импорт ждёт проверки.</value>
-  </data>
-  <data name="Onboarding_Installation" xml:space="preserve">
-    <value>Установка</value>
-  </data>
-  <data name="Onboarding_Isolation" xml:space="preserve">
-    <value>Изоляция</value>
-  </data>
-  <data name="Onboarding_ItWasOnlyReadNothing" xml:space="preserve">
-    <value>Только чтение; ничего не изменилось. FrogLock будет записывать только в свои папки froglock_ и свой блок в gameinfo.gi.</value>
-  </data>
-  <data name="Onboarding_ItWillBeAddedThe" xml:space="preserve">
-    <value>Добавится, когда вы примените первый профиль.</value>
-  </data>
-  <data name="Onboarding_LetsFindYourDeadlockInstallation" xml:space="preserve">
-    <value>Найдём вашу установку Deadlock.</value>
-  </data>
   <data name="Onboarding_LookingForSteamInstallations" xml:space="preserve">
     <value>Поиск установок Steam…</value>
   </data>
-  <data name="Onboarding_ModsFromAnotherLibrary" xml:space="preserve">
-    <value>Моды из другой библиотеки</value>
-  </data>
-  <data name="Onboarding_NoForeignFiles" xml:space="preserve">
-    <value>Чужих файлов нет</value>
-  </data>
-  <data name="Onboarding_NotRecognized" xml:space="preserve">
-    <value>Не распознано</value>
-  </data>
-  <data name="Onboarding_NothingHasBeenWrittenTo" xml:space="preserve">
-    <value>В игру ничего не записано: запись происходит только при применении просмотренного вами плана.</value>
-  </data>
-  <data name="Onboarding_PackageIsolationDidNotPass" xml:space="preserve">
-    <value>Изоляция пакетов на этом компьютере не прошла проверку. Установку выбрать можно, но импорт будет заблокирован, пока проверка не пройдёт.</value>
-  </data>
-  <data name="Onboarding_ReadingTheInstallationIfIt" xml:space="preserve">
-    <value>Чтение установки… Если оно не завершается, убедитесь, что папка всё ещё на месте.</value>
-  </data>
-  <data name="Onboarding_RecognizedNoFrogLockBlock" xml:space="preserve">
-    <value>Распознано, без блока FrogLock</value>
-  </data>
-  <data name="Onboarding_RecognizedWithTheFrogLockBlock" xml:space="preserve">
-    <value>Распознано, с блоком FrogLock</value>
-  </data>
-  <data name="Onboarding_SampleDataExploreShowsSynthetic" xml:space="preserve">
-    <value>Демонстрационные данные: «Поиск модов» показывает синтетические ответы и никуда не подключается. Решение, принятое здесь, будет действовать, когда FrogLock начнёт обращаться к GameBanana.</value>
-  </data>
-  <data name="Onboarding_SkipForNow" xml:space="preserve">
-    <value>Пропустить</value>
-  </data>
-  <data name="Onboarding_Start" xml:space="preserve">
-    <value>Начать</value>
-  </data>
-  <data name="Onboarding_SteamAndBuild" xml:space="preserve">
-    <value>Steam и сборка</value>
-  </data>
-  <data name="Onboarding_StepOf" xml:space="preserve">
-    <value>Шаг {0} из {1}</value>
-  </data>
-  <data name="Onboarding_SummaryOfYourSetup" xml:space="preserve">
-    <value>Сводка вашей настройки.</value>
-  </data>
-  <data name="Onboarding_TelemetryNoneFrogLockDoesNot" xml:space="preserve">
-    <value>Данные об использовании и ошибках не собираются и не отправляются.</value>
-  </data>
-  <data name="Onboarding_TheBlockMountsFoldersThe" xml:space="preserve">
-    <value>Блок подключает папки ({0}), записанные как применённые.</value>
-  </data>
-  <data name="Onboarding_TheFrogLockBlockDoesNot" xml:space="preserve">
-    <value>Блок FrogLock не подключает применённое: возможно, Steam удалил его при обновлении или проверке файлов. Ваши файлы по-прежнему в игре; применение профиля восстановит блок.</value>
-  </data>
-  <data name="Onboarding_TheFroglockFoldersInGamecitadel" xml:space="preserve">
-    <value>Папки froglock_ в game\citadel — единственные, куда FrogLock помещает файлы. Остальная игра не затрагивается.</value>
-  </data>
-  <data name="Onboarding_TheLibraryStaysReadonly" xml:space="preserve">
-    <value>Библиотека остаётся только для чтения.</value>
-  </data>
-  <data name="Onboarding_TheyAreSavedWhenYou" xml:space="preserve">
-    <value>Их можно изменить в любой момент в настройках.</value>
-  </data>
-  <data name="Onboarding_ThisInstallationHasModsFrom" xml:space="preserve">
-    <value>В этой установке есть моды из другой библиотеки FrogLock, и они всё ещё загружаются. Они не затрагиваются: применение заблокировано, пока их не удалят.</value>
-  </data>
-  <data name="Onboarding_ThisIsWhatIsIn" xml:space="preserve">
-    <value>Вот что сейчас в вашей установке.</value>
-  </data>
   <data name="Onboarding_UseThisInstallation" xml:space="preserve">
     <value>Использовать эту установку</value>
-  </data>
-  <data name="Onboarding_WeCouldNotFindDeadlock" xml:space="preserve">
-    <value>Мы не нашли Deadlock. Выберите папку, в которой есть game\citadel.</value>
-  </data>
-  <data name="Onboarding_WeDoNotRecognizeThe" xml:space="preserve">
-    <value>Мы не распознаём структуру gameinfo.gi. Мы не будем его изменять. Проверьте целостность файлов игры в Steam и повторите попытку.</value>
-  </data>
-  <data name="Onboarding_WhatLeavesYourComputer" xml:space="preserve">
-    <value>Что покидает ваш компьютер.</value>
-  </data>
-  <data name="Onboarding_YourLibraryYourProfilesApplying" xml:space="preserve">
-    <value>Библиотека, профили и игра работают без сети. Ваш компьютер покидает только это.</value>
-  </data>
-  <data name="Onboarding_YourPreferences" xml:space="preserve">
-    <value>Ваши предпочтения.</value>
-  </data>
-  <data name="Order_AppliedAt" xml:space="preserve">
-    <value>применено в {0}</value>
-  </data>
-  <data name="Order_ChooseAModFromThe" xml:space="preserve">
-    <value>Выберите мод в списке, чтобы переместить его. Alt+↑ и Alt+↓ перемещают его из списка; можно также перетащить его за маркер.</value>
-  </data>
-  <data name="Order_DoNotFitThePlan" xml:space="preserve">
-    <value>{0} не помещаются: план заблокирован, пока вы не удалите их или не переместите в профиль.</value>
-  </data>
-  <data name="Order_DoNotFitThePlanIs" xml:space="preserve">
-    <value>{0}{1} не помещаются: план заблокирован, пока вы их не удалите.</value>
-  </data>
-  <data name="Order_EachProfileKeepsItsOwn" xml:space="preserve">
-    <value>{0}У каждого профиля свой порядок.</value>
-  </data>
-  <data name="Order_EmptyChooseModsInThe" xml:space="preserve">
-    <value>{0}Пусто. Выберите моды в списке, чтобы добавить их в профиль.</value>
-  </data>
-  <data name="Order_EmptyWhatYouMoveTo" xml:space="preserve">
-    <value>Пусто. То, что вы переместите в «Общий», подключается с любым профилем, перед профилем.</value>
-  </data>
-  <data name="Order_FolderOf" xml:space="preserve">
-    <value>папка {0} из {1}</value>
-  </data>
-  <data name="Order_GlobalIsFullOfMove" xml:space="preserve">
-    <value>«Общий» заполнен: {0} из {1}. Сначала переместите один мод из «Общего» в профиль.</value>
-  </data>
-  <data name="Order_GlobalOfFroglockglobal" xml:space="preserve">
-    <value>Общий · {0} из {1} · froglock_global</value>
-  </data>
-  <data name="Order_GoToTheList" xml:space="preserve">
-    <value>Перейти к списку</value>
-  </data>
-  <data name="Order_LibraryViewListOrOrder" xml:space="preserve">
-    <value>Вид библиотеки: Моды или Порядок</value>
-  </data>
-  <data name="Order_List" xml:space="preserve">
-    <value>Моды</value>
-  </data>
-  <data name="Order_ListViewCurrent" xml:space="preserve">
-    <value>Вид «Моды», текущий</value>
-  </data>
-  <data name="Order_ListViewTheWholeLibrary" xml:space="preserve">
-    <value>Вид «Моды»: вся библиотека</value>
-  </data>
-  <data name="Order_LoadOrderByLayer" xml:space="preserve">
-    <value>Порядок загрузки по слоям</value>
-  </data>
-  <data name="Order_LoadOrderIfTwoMods" xml:space="preserve">
-    <value>Порядок загрузки: если два мода меняют один файл, побеждает тот, что выше в списке. «Общий» идёт перед профилем и не меняется при смене профиля. Перемещённое здесь ожидает, пока вы его не примените.</value>
-  </data>
-  <data name="Order_MountedWithAnyProfileBefore" xml:space="preserve">
-    <value>Подключается с любым профилем, перед профилем. Смена профиля его не затрагивает.</value>
   </data>
   <data name="Order_MoveDown" xml:space="preserve">
     <value>Ниже</value>
@@ -2064,89 +1899,17 @@
   <data name="Order_MoveToProfile" xml:space="preserve">
     <value>В профиль</value>
   </data>
-  <data name="Order_MoveToThisPosition" xml:space="preserve">
-    <value>Переместить на эту позицию</value>
-  </data>
   <data name="Order_MoveUp" xml:space="preserve">
     <value>Выше</value>
   </data>
   <data name="Order_MoveUpOnePositionAltUp" xml:space="preserve">
     <value>На одну позицию выше, Alt+Up</value>
   </data>
-  <data name="Order_NoFolderInUse" xml:space="preserve">
-    <value>папка не используется</value>
-  </data>
-  <data name="Order_NoRoom" xml:space="preserve">
-    <value>Нет места</value>
-  </data>
-  <data name="Order_NoRoomInTheLayer" xml:space="preserve">
-    <value>в слое нет места</value>
-  </data>
-  <data name="Order_NoSlot" xml:space="preserve">
-    <value>нет слота</value>
-  </data>
-  <data name="Order_NotApplied" xml:space="preserve">
-    <value>Не применено</value>
-  </data>
-  <data name="Order_NotAppliedYet" xml:space="preserve">
-    <value>ещё не применено</value>
-  </data>
-  <data name="Order_OrderViewChosenModsIn" xml:space="preserve">
-    <value>Вид «Порядок»: выбранные моды в порядке загрузки</value>
-  </data>
-  <data name="Order_OrderViewCurrent" xml:space="preserve">
-    <value>Вид «Порядок», текущий</value>
-  </data>
-  <data name="Order_Pos" xml:space="preserve">
-    <value>Поз.</value>
-  </data>
-  <data name="Order_PositionInTheLayer" xml:space="preserve">
-    <value>Позиция в слое</value>
-  </data>
-  <data name="Order_PositionInTheLayerFrom" xml:space="preserve">
-    <value>Позиция в слое, от 1. Enter перемещает</value>
-  </data>
-  <data name="Order_PositionOf" xml:space="preserve">
-    <value>{0} · {1}, позиция {2} из {3}</value>
-  </data>
-  <data name="Order_PositionOfInTheGame" xml:space="preserve">
-    <value>{0}. {1}, позиция {2} из {3}, {4}. В игре: {5}. {6}</value>
-  </data>
-  <data name="Order_PositionOfWaitingToBe" xml:space="preserve">
-    <value>«{0}», позиция {1} из {2} {3}. Ожидает применения.</value>
-  </data>
-  <data name="Order_Profile" xml:space="preserve">
-    <value>Профиль</value>
-  </data>
-  <data name="Order_ProfileOf" xml:space="preserve">
-    <value>Профиль · {0} из {1} · {2}</value>
-  </data>
-  <data name="Order_Slot" xml:space="preserve">
-    <value>слот {0}</value>
-  </data>
-  <data name="Order_Slot2" xml:space="preserve">
-    <value>Слот</value>
-  </data>
-  <data name="Order_SlotItWillTake" xml:space="preserve">
-    <value>Слот, который он займёт</value>
-  </data>
   <data name="Order_TheOrderDidNotChange" xml:space="preserve">
     <value>Порядок не изменился: «Общий» заполнен, {0} из {1}. Сначала переместите один мод из «Общего» в профиль.</value>
   </data>
   <data name="Order_TheOrderDidNotChange2" xml:space="preserve">
     <value>Порядок не изменился: {0}</value>
-  </data>
-  <data name="Order_TooMany" xml:space="preserve">
-    <value>Слишком много</value>
-  </data>
-  <data name="Order_TypeANumberFrom1" xml:space="preserve">
-    <value>Введите число от 1 до {0}: в {1} их {2}. Порядок не изменился.</value>
-  </data>
-  <data name="Order_WithoutAnInstallationThereIs" xml:space="preserve">
-    <value>Без установки нет профиля для упорядочивания. Выберите папку Deadlock, чтобы выбирать и упорядочивать моды.</value>
-  </data>
-  <data name="Order_YouHaveNotChosenAny" xml:space="preserve">
-    <value>Вы ещё не выбрали ни одного мода. Выберите их в списке, и здесь появится порядок их загрузки.</value>
   </data>
   <data name="Package_AndMoreReasons" xml:space="preserve">
     <value>{0} и другие причины: {1}</value>
@@ -2199,6 +1962,24 @@
   <data name="PlanReview_ApplyNow" xml:space="preserve">
     <value>Применить</value>
   </data>
+  <data name="PlanReview_AllowAndApply" xml:space="preserve">
+    <value>Разрешить и применить</value>
+  </data>
+  <data name="PlanReview_PermissionMissing" xml:space="preserve">
+    <value>Не хватает вашего разрешения, чтобы FrogLock записывал в игру. То, что вы выбрали, сохраняется.</value>
+  </data>
+  <data name="PlanReview_TechnicalDetails" xml:space="preserve">
+    <value>Технические подробности</value>
+  </data>
+  <data name="PlanReview_CouldNotPutMods" xml:space="preserve">
+    <value>Не удалось добавить ваши моды в игру</value>
+  </data>
+  <data name="PlanReview_KeptSafe" xml:space="preserve">
+    <value>Ваши моды и профиль сохранены.</value>
+  </data>
+  <data name="PlanReview_ProfileKept" xml:space="preserve">
+    <value>Ваш профиль сохранён, а игра не изменилась.</value>
+  </data>
   <data name="PlanReview_BeatsOnItComesFirst" xml:space="preserve">
     <value>{0} побеждает {1} в {2}: идёт первым.</value>
   </data>
@@ -2207,12 +1988,6 @@
   </data>
   <data name="PlanReview_CalculatingThePlan2" xml:space="preserve">
     <value>Расчёт плана.</value>
-  </data>
-  <data name="PlanReview_CannotApplyThereAreBlockers" xml:space="preserve">
-    <value>Нельзя применить: блокировок — {0}.</value>
-  </data>
-  <data name="PlanReview_CannotApplyThereIs1" xml:space="preserve">
-    <value>Нельзя применить: есть 1 блокировка.</value>
   </data>
   <data name="PlanReview_Change" xml:space="preserve">
     <value>изменение</value>
@@ -2223,8 +1998,17 @@
   <data name="PlanReview_Changes" xml:space="preserve">
     <value>изменения</value>
   </data>
-  <data name="PlanReview_ChangesGameinfogi" xml:space="preserve">
-    <value>изменяет gameinfo.gi</value>
+  <data name="PlanReview_GetsTheGameReady" xml:space="preserve">
+    <value>FrogLock подготовит игру к загрузке ваших модов.</value>
+  </data>
+  <data name="PlanReview_OtherManagersStop" xml:space="preserve">
+    <value>Моды других менеджеров перестают загружаться; их файлы остаются на своих местах.</value>
+  </data>
+  <data name="PlanReview_TakesOutUnused" xml:space="preserve">
+    <value>FrogLock уберёт из игры то, чем вы больше не пользуетесь.</value>
+  </data>
+  <data name="PlanReview_PutsBackFiles" xml:space="preserve">
+    <value>FrogLock вернёт файлы ваших модов, которые пропали или изменились.</value>
   </data>
   <data name="PlanReview_CheckIHaveClosedDeadlock" xml:space="preserve">
     <value>Отметьте «Я закрыл Deadlock», чтобы применить.</value>
@@ -2235,17 +2019,17 @@
   <data name="Common_Collapsed" xml:space="preserve">
     <value>Свёрнуто</value>
   </data>
-  <data name="PlanReview_ContainsWhichFrogLockDidNot" xml:space="preserve">
-    <value>{0} содержит {1}, который FrogLock не размещал. Чтобы применить, уберите его из папки через «Переместить…» в разделе Обслуживание › Чужие файлы; FrogLock не трогает его без вашей просьбы.</value>
+  <data name="PlanReview_ForeignFileInItsFolder" xml:space="preserve">
+    <value>В папке FrogLock внутри игры есть файл, который FrogLock не размещал. Чтобы применить, уберите его из папки через «Переместить…» в разделе Инструменты › Чужие файлы; FrogLock не трогает его без вашей просьбы.</value>
+  </data>
+  <data name="PlanReview_ForeignFilesInItsFolder" xml:space="preserve">
+    <value>В папке FrogLock внутри игры есть файлы, которые FrogLock не размещал: {0}. Чтобы применить, уберите их из папки через «Переместить…» в разделе Инструменты › Чужие файлы; FrogLock не трогает их без вашей просьбы.</value>
   </data>
   <data name="PlanReview_ContentOfIsMissingFrom" xml:space="preserve">
     <value>Содержимое {0} отсутствует в хранилище FrogLock. Импортируйте его снова или удалите из профиля.</value>
   </data>
   <data name="PlanReview_CouldNotReadTheGame" xml:space="preserve">
     <value>Не удалось прочитать папку игры: {0} Ничего не изменилось. Проверьте папку и нажмите «Пересчитать».</value>
-  </data>
-  <data name="PlanReview_DeadlockBuild" xml:space="preserve">
-    <value>Deadlock · сборка {0} · {1}</value>
   </data>
   <data name="PlanReview_EverythingIsApplied" xml:space="preserve">
     <value>Всё применено.</value>
@@ -2269,7 +2053,7 @@
     <value>Игра закрыта</value>
   </data>
   <data name="PlanReview_HasNoValidApprovalUnder" xml:space="preserve">
-    <value>У {0} нет действующего одобрения по текущей политике. Рассмотрите его на вкладке «Проверка», чтобы добавить или переместить, или удалите из профиля.</value>
+    <value>{0} ждёт одобрения своих файлов. Откройте его в разделе «Мои моды» и нажмите «Одобрить эти файлы» или отключите его.</value>
   </data>
   <data name="PlanReview_InFroglockglobal" xml:space="preserve">
     <value>{0} {1} в froglock_global</value>
@@ -2299,7 +2083,7 @@
     <value>Нет подробностей</value>
   </data>
   <data name="PlanReview_NoMoreThanSetsFit" xml:space="preserve">
-    <value>В {1} помещается не больше {0} наборов: выбрано {2}. Удалите {3} или переместите их в другой слой в виде «Порядок».</value>
+    <value>Слишком много модов в слое «{1}»: помещается наборов файлов: {0}, а их {2}. Удалите {3} или откройте их страницу в разделе «Мои моды» и переместите в другой слой.</value>
   </data>
   <data name="PlanReview_NotAnalyzed" xml:space="preserve">
     <value>{0}: не изучено. {1}</value>
@@ -2344,7 +2128,7 @@
     <value>Не применено: план был для другой установки. Игра не изменилась, ваш выбор сохранён. Откройте «Применить», чтобы просмотреть план для выбранной установки.</value>
   </data>
   <data name="PlanReview_NotAppliedThePlanWould" xml:space="preserve">
-    <value>Не применено: план удалил бы файлы ({0}), принадлежащие другой библиотеке FrogLock, а эта не смогла бы их восстановить. Игра не изменилась, ничего не удалено. Примите их в разделе Обслуживание › Чужие файлы или удалите блок, чтобы они не загружались.</value>
+    <value>Не применено: план удалил бы файлы ({0}), принадлежащие другой библиотеке FrogLock, а эта не смогла бы их восстановить. Игра не изменилась, ничего не удалено. Примите их в разделе Инструменты › Чужие файлы или удалите блок, чтобы они не загружались.</value>
   </data>
   <data name="PlanReview_NotAppliedTheReviewedPlan" xml:space="preserve">
     <value>Не применено: просмотренного плана больше нет в памяти, потому что FrogLock закрылся до применения. Игра не изменилась, ваш выбор сохранён. Откройте «Применить», чтобы просмотреть план снова.</value>
@@ -2403,12 +2187,6 @@
   <data name="PlanReview_RemovesMods" xml:space="preserve">
     <value>удаляет модов: {0}</value>
   </data>
-  <data name="PlanReview_ReordersFiles" xml:space="preserve">
-    <value>меняет порядок файлов: {0}</value>
-  </data>
-  <data name="PlanReview_ResolveTheBlockersAboveTo" xml:space="preserve">
-    <value>Устраните блокировки выше, чтобы применить.</value>
-  </data>
   <data name="PlanReview_SearchPathsEntriesLoadBeforeYours" xml:space="preserve">
     <value>Записей SearchPaths, загружаемых перед вашими: {0}</value>
   </data>
@@ -2442,9 +2220,6 @@
   <data name="PlanReview_ThePlanIsOutOf" xml:space="preserve">
     <value>План устарел: нажмите «Пересчитать».</value>
   </data>
-  <data name="PlanReview_ThereAreFilesFrogLockDid" xml:space="preserve">
-    <value>В папках FrogLock есть файлы, которые он не размещал. «Переместить…» перенесёт их в выбранную вами папку и разблокирует план.</value>
-  </data>
   <data name="PlanReview_ThereIsNoPlan" xml:space="preserve">
     <value>Плана нет.</value>
   </data>
@@ -2463,8 +2238,11 @@
   <data name="PlanReview_WeCannotTellWhetherDeadlock" xml:space="preserve">
     <value>Мы не можем определить, открыт ли Deadlock.</value>
   </data>
-  <data name="PlanReview_WeDoNotRecognizeThe" xml:space="preserve">
-    <value>Мы не распознаём структуру gameinfo.gi ({0}), поэтому не будем его изменять. Проверьте целостность файлов игры в Steam и повторите попытку.</value>
+  <data name="PlanReview_UnknownGameConfiguration" xml:space="preserve">
+    <value>Конфигурация Deadlock имеет вид, который FrogLock не распознаёт, и он не меняет её вслепую.</value>
+  </data>
+  <data name="PlanReview_VerifyInSteam" xml:space="preserve">
+    <value>Проверьте целостность файлов Deadlock в Steam и проверьте снова здесь.</value>
   </data>
   <data name="PlanReview_WithoutAnInstallationThereIs" xml:space="preserve">
     <value>Без установки нет плана для применения. Выберите папку Deadlock на контекстной панели.</value>
@@ -2835,9 +2613,6 @@
   <data name="Profiles_ThisProfileDoesNotChoose" xml:space="preserve">
     <value>Этот профиль ещё не выбирает ни одного мода. Выберите его и отметьте моды в разделе «Мои моды».</value>
   </data>
-  <data name="Profiles_ThisProfileHasNoUnapplied" xml:space="preserve">
-    <value>В этом профиле нет неприменённых изменений.</value>
-  </data>
   <data name="Profiles_ThisProfileKeepsModsSelection" xml:space="preserve">
     <value>Этот профиль хранит моды, выбор и порядок. «Общий» и созданные настройки относятся к установке и не меняются при смене профиля.</value>
   </data>
@@ -3097,7 +2872,7 @@
     <value>Применяется сразу. Когда включена высокая контрастность системы, FrogLock учитывает её с любой темой.</value>
   </data>
   <data name="Settings_AppliesToWhatGameBananaMarks" xml:space="preserve">
-    <value>Относится к тому, что GameBanana помечает как контент для взрослых, в разделе «Поиск модов» и на страницах модов. Ни один вариант не удаляет и не выключает уже установленное.</value>
+    <value>Относится к тому, что GameBanana помечает как контент для взрослых, в разделе «Обзор» и на страницах модов. Ни один вариант не удаляет и не выключает уже установленное.</value>
   </data>
   <data name="Settings_BrowseTheGameBananaCatalog" xml:space="preserve">
     <value>Просмотр каталога GameBanana</value>
@@ -3144,9 +2919,6 @@
   <data name="Settings_ClearVPKIndex" xml:space="preserve">
     <value>Очистить индекс VPK</value>
   </data>
-  <data name="Settings_ContinueInitialSetup" xml:space="preserve">
-    <value>Продолжить настройку</value>
-  </data>
   <data name="Settings_CopyrightThirdpartyTrademarksAndThe" xml:space="preserve">
     <value>Авторские права, сторонние товарные знаки и лицензия шрифта IBM Plex.</value>
   </data>
@@ -3190,16 +2962,13 @@
     <value>обзор поиск сеть интернет разрешение согласие explore search network internet permission consent</value>
   </data>
   <data name="Settings_ExploreShowsSyntheticResponsesWritten" xml:space="preserve">
-    <value>«Поиск модов» показывает синтетические ответы, созданные для тестирования FrogLock. Он никуда не подключается.</value>
+    <value>«Обзор» показывает синтетические ответы, созданные для тестирования FrogLock. Он никуда не подключается.</value>
   </data>
   <data name="Settings_FailedTheCheckOnAt" xml:space="preserve">
     <value>Проверка не пройдена {0} в {1} ({2}): {3}. Импорт отключён; библиотека и игра не меняются.</value>
   </data>
   <data name="Settings_FilesAreNoLongerUsed" xml:space="preserve">
     <value>Файлы ({0}, {1}) больше не используются ни записью, ни профилем, ни операцией. Они хранятся не меньше 7 дней без использования; после этого FrogLock удаляет их при запуске.</value>
-  </data>
-  <data name="Settings_Finished" xml:space="preserve">
-    <value>Завершена</value>
   </data>
   <data name="Settings_FreeSoftwareUnderTheGNU" xml:space="preserve">
     <value>Разработано FrogSpace Studio. Свободное ПО под лицензией GNU GPL версии 3 или более поздней.</value>
@@ -3279,9 +3048,6 @@
   <data name="Settings_NotCheckedOnThisComputer" xml:space="preserve">
     <value>На этом компьютере ещё не проверено. Импорт ждёт этой проверки; библиотека не изменится.</value>
   </data>
-  <data name="Settings_NotStarted" xml:space="preserve">
-    <value>Не начата</value>
-  </data>
   <data name="Settings_AllowedFromTheStart" xml:space="preserve">
     <value>Разрешено с самого начала. Если вы отзовёте разрешение, FrogLock прекратит эти запросы и сохранит уже полученное.</value>
   </data>
@@ -3337,7 +3103,7 @@
     <value>Повторить настройку</value>
   </data>
   <data name="Settings_RepeatingItDoesNotDelete" xml:space="preserve">
-    <value>Повтор не удаляет библиотеку и профили и ничего не записывает в игру.</value>
+    <value>Снова спрашивает то, что ещё актуально: где находится Deadlock, может ли FrogLock в него записывать и какие моды перенести. Библиотека и профили не удаляются.</value>
   </data>
   <data name="Settings_RequestCatalogImages" xml:space="preserve">
     <value>Запрос изображений каталога</value>
@@ -3396,9 +3162,6 @@
   <data name="Settings_SpaceDiskStoreCollectorUnused" xml:space="preserve">
     <value>место диск хранилище сборщик неиспользуемые файлы space disk store collector unused files</value>
   </data>
-  <data name="Settings_StartInitialSetup" xml:space="preserve">
-    <value>Начать настройку</value>
-  </data>
   <data name="Settings_StatisticsUsageAnalyticsErrorsData" xml:space="preserve">
     <value>статистика использование аналитика ошибки данные конфиденциальность телеметрия statistics usage analytics errors data privacy telemetry</value>
   </data>
@@ -3418,10 +3181,10 @@
     <value>Масштабирует весь текст FrogLock. Применяется сразу; строки и элементы управления сохраняют высоту.</value>
   </data>
   <data name="Settings_TheAddressOfEachImage" xml:space="preserve">
-    <value>Адрес каждого изображения, показанного в разделе «Поиск модов» и на страницах модов. Изображения открываются в изолированном процессе.</value>
+    <value>Адрес каждого изображения, показанного в разделе «Обзор» и на страницах модов. Изображения открываются в изолированном процессе.</value>
   </data>
   <data name="Settings_TheCatalogExploreSearchesAnd" xml:space="preserve">
-    <value>Каталог, в котором «Поиск модов» ищет и загружает моды. Без него библиотека так же работает с локальными файлами.</value>
+    <value>Каталог, в котором «Обзор» ищет и загружает моды. Без него библиотека так же работает с локальными файлами.</value>
   </data>
   <data name="Settings_TheLibraryWorksReadonlyUntil" xml:space="preserve">
     <value>Библиотека работает только для чтения, пока вы не выберете установку.</value>
@@ -3447,9 +3210,6 @@
   <data name="Settings_ThumbnailsImagesNetworkInternetPermission" xml:space="preserve">
     <value>миниатюры изображения сеть интернет разрешение согласие thumbnails images network internet permission consent</value>
   </data>
-  <data name="Settings_UnfinishedStepOf" xml:space="preserve">
-    <value>Не завершена: шаг {0} из {1}</value>
-  </data>
   <data name="Settings_VPKIndex" xml:space="preserve">
     <value>Индекс VPK</value>
   </data>
@@ -3472,10 +3232,10 @@
     <value>Что покидает ваш компьютер: сейчас только запросы к GameBanana, и каждая функция разрешается отдельно. Библиотека, профили и файлы не отправляются. Как при любом подключении, сайт видит ваш IP-адрес, а каждый запрос содержит название и версию FrogLock.</value>
   </data>
   <data name="Settings_WhatYouSearchForThe" xml:space="preserve">
-    <value>Ваши поисковые запросы, фильтры и номер каждой открытой страницы мода. Используется для раздела «Поиск модов» и страниц модов.</value>
+    <value>Ваши поисковые запросы, фильтры и номер каждой открытой страницы мода. Используется для раздела «Обзор» и страниц модов.</value>
   </data>
   <data name="Settings_WhereFrogLockAppliesYourProfiles" xml:space="preserve">
-    <value>Куда FrogLock применяет ваши профили. Он записывает только в свои папки froglock_ в game\citadel и в свой блок в gameinfo.gi.</value>
+    <value>Куда FrogLock применяет ваши профили. Он записывает только в свои папки froglock_ в game\citadel и в SearchPaths файла gameinfo.gi.</value>
   </data>
   <data name="Settings_YouCanStillUseIt" xml:space="preserve">
     <value>Её по-прежнему можно использовать: библиотека, профили и черновик работают, а FrogLock ничего не запишет в эту папку.</value>
@@ -3498,23 +3258,11 @@
   <data name="Shell_ActivityNeedAttentionControl5" xml:space="preserve">
     <value>Загрузки, требуют внимания: {0}, Control+5</value>
   </data>
-  <data name="Shell_AllApplied" xml:space="preserve">
-    <value>Всё применено</value>
-  </data>
   <data name="Shell_AnOperationWasLeftHalffinished" xml:space="preserve">
     <value>Осталась незавершённая операция. Применение приостановлено, пока вы её не восстановите.</value>
   </data>
   <data name="Shell_AnOperationWasLeftHalffinishedApply" xml:space="preserve">
     <value>Осталась незавершённая операция. Применение приостановлено. Если вы откроете Deadlock из Steam до восстановления, загрузятся частично применённые моды.</value>
-  </data>
-  <data name="Shell_Apply" xml:space="preserve">
-    <value>Применить. {0}</value>
-  </data>
-  <data name="Shell_ApplyNotAvailable" xml:space="preserve">
-    <value>Применить, недоступно. {0}. {1}</value>
-  </data>
-  <data name="Shell_ApplyingChanges" xml:space="preserve">
-    <value>Применение изменений</value>
   </data>
   <data name="Shell_CannotTell" xml:space="preserve">
     <value>Неизвестно</value>
@@ -3527,9 +3275,6 @@
   </data>
   <data name="Shell_ChooseTheDeadlockInstallationTo" xml:space="preserve">
     <value>Выберите установку Deadlock, чтобы применять.</value>
-  </data>
-  <data name="Shell_Closed" xml:space="preserve">
-    <value>Закрыт</value>
   </data>
   <data name="Shell_Destinations" xml:space="preserve">
     <value>Разделы</value>
@@ -3550,7 +3295,7 @@
     <value>Меню разделов</value>
   </data>
   <data name="Shell_ExploreControl2" xml:space="preserve">
-    <value>Поиск модов, Control+2</value>
+    <value>Обзор, Control+2</value>
   </data>
   <data name="Shell_FrogLockClosedWhilePreparingChanges" xml:space="preserve">
     <value>FrogLock закрылся во время подготовки изменений, до того как затронуть игру. Игра не изменилась, подготовленное удалено. Ваш выбор по-прежнему сохранён.</value>
@@ -3588,15 +3333,6 @@
   <data name="Shell_NoProfile" xml:space="preserve">
     <value>Нет профиля</value>
   </data>
-  <data name="Shell_NotApplied" xml:space="preserve">
-    <value>Не применено: {0}</value>
-  </data>
-  <data name="Shell_Open" xml:space="preserve">
-    <value>Открыт</value>
-  </data>
-  <data name="Shell_Opening" xml:space="preserve">
-    <value>Открывается</value>
-  </data>
   <data name="Shell_PausedUntilYouRecoverThe" xml:space="preserve">
     <value>Приостановлено, пока вы не восстановите незавершённую операцию.</value>
   </data>
@@ -3604,7 +3340,7 @@
     <value>Профили, Control+4</value>
   </data>
   <data name="Shell_ProgressIsInActivity" xml:space="preserve">
-    <value>Ход выполнения — в разделе Обслуживание › Изменения игры.</value>
+    <value>Ход выполнения — в разделе Инструменты › Изменения игры.</value>
   </data>
   <data name="Shell_ReadingProfiles" xml:space="preserve">
     <value>Чтение профилей</value>
@@ -3618,11 +3354,14 @@
   <data name="Shell_SettingsControlcomma" xml:space="preserve">
     <value>Настройки, Control+запятая</value>
   </data>
-  <data name="Shell_SteamIsUpdating" xml:space="preserve">
-    <value>Steam обновляет</value>
+  <data name="Shell_ModsNotLoading" xml:space="preserve">
+    <value>В gameinfo.gi нет строк ваших модов, поэтому они не загружаются. Ваши файлы по-прежнему в игре.</value>
   </data>
-  <data name="Shell_SteamUpdatedDeadlockAndRemoved" xml:space="preserve">
-    <value>Steam обновил Deadlock и удалил пути ваших модов из gameinfo.gi: они не загружаются. Ваши файлы по-прежнему в игре. Просмотрите план и примените его, чтобы их восстановить.</value>
+  <data name="Shell_PutThemBack" xml:space="preserve">
+    <value>Вернуть их</value>
+  </data>
+  <data name="Shell_ModsPutBack" xml:space="preserve">
+    <value>В игре не было строк ваших модов, и FrogLock вернул их.</value>
   </data>
   <data name="Shell_TheHalffinishedOperationWasClosed" xml:space="preserve">
     <value>Незавершённая операция закрыта.</value>
@@ -3883,7 +3622,7 @@
     <value>Ничего не перемещено по неизвестной причине. Игра не изменилась.</value>
   </data>
   <data name="Tools_NothingWasMovedFrogLockClosed" xml:space="preserve">
-    <value>Ничего не перемещено: FrogLock закрылся до начала. Игра не изменилась. Откройте Обслуживание › Чужие файлы и запросите снова.</value>
+    <value>Ничего не перемещено: FrogLock закрылся до начала. Игра не изменилась. Откройте Инструменты › Чужие файлы и запросите снова.</value>
   </data>
   <data name="Tools_NothingWasMovedGameinfogiCannot" xml:space="preserve">
     <value>Ничего не перемещено: gameinfo.gi не читается, и FrogLock не может проверить результат. Игра не изменилась.</value>
@@ -3898,7 +3637,7 @@
     <value>Ничего не перемещено. Игра не изменилась.{0}</value>
   </data>
   <data name="Tools_NothingWasMovedTheSelected" xml:space="preserve">
-    <value>Ничего не перемещено: выбранная установка уже не та, что вы просматривали. Игра не изменилась. Запросите снова в разделе Обслуживание › Чужие файлы.</value>
+    <value>Ничего не перемещено: выбранная установка уже не та, что вы просматривали. Игра не изменилась. Запросите снова в разделе Инструменты › Чужие файлы.</value>
   </data>
   <data name="Tools_NothingWasMovedThereIs" xml:space="preserve">
     <value>Ничего не перемещено: в этой установке есть незавершённая операция. Игра не изменилась.{0} Сначала восстановите её.</value>
@@ -4053,14 +3792,26 @@
   <data name="Explore_SearchGameBanana" xml:space="preserve">
     <value>Искать на GameBanana</value>
   </data>
-  <data name="Explore_InYourLibraryName" xml:space="preserve">
-    <value>{0} В вашей библиотеке.</value>
+  <data name="Explore_StateQueued" xml:space="preserve">
+    <value>В очереди</value>
+  </data>
+  <data name="Explore_StateChecking" xml:space="preserve">
+    <value>Проверка</value>
+  </data>
+  <data name="Explore_StateInLibrary" xml:space="preserve">
+    <value>В моих модах</value>
+  </data>
+  <data name="Explore_StateActive" xml:space="preserve">
+    <value>Включён</value>
+  </data>
+  <data name="Explore_StateNeedsReview" xml:space="preserve">
+    <value>Нужно решение</value>
+  </data>
+  <data name="Explore_StateUnavailable" xml:space="preserve">
+    <value>Нет файла</value>
   </data>
   <data name="Startup_GameBananaDownloadsAreNotAuthorized" xml:space="preserve">
-    <value>Не удалось загрузить: в этой версии не было способа загружать с GameBanana. Ничего не добавлено; загрузите снова из раздела «Поиск модов».</value>
-  </data>
-  <data name="Onboarding_GameBananaCatalogAndImages" xml:space="preserve">
-    <value>«Загрузить» получает файлы мода: они проверяются в изоляции и попадают в раздел «Мои моды» невыбранными.</value>
+    <value>Не удалось загрузить: в этой версии не было способа загружать с GameBanana. Ничего не добавлено; загрузите снова из раздела «Обзор».</value>
   </data>
   <data name="Settings_CatalogAndImages" xml:space="preserve">
     <value>Каталог и миниатюры</value>
@@ -4098,14 +3849,8 @@
   <data name="Profiles_InGameLine" xml:space="preserve">
     <value>В игре: {0}</value>
   </data>
-  <data name="Onboarding_InstallationChosenNow" xml:space="preserve">
-    <value>Установка выбрана</value>
-  </data>
   <data name="Shell_ChangesCaption" xml:space="preserve">
     <value>Изменения</value>
-  </data>
-  <data name="Shell_ReviewAndApply" xml:space="preserve">
-    <value>Просмотреть и применить</value>
   </data>
   <data name="Shell_PendingToAdd" xml:space="preserve">
     <value>Добавить: {0}</value>
@@ -4152,12 +3897,6 @@
   <data name="PlanReview_TargetInstallation" xml:space="preserve">
     <value>Целевая установка</value>
   </data>
-  <data name="PlanReview_InstallationShort" xml:space="preserve">
-    <value>Deadlock · {0}</value>
-  </data>
-  <data name="PlanReview_InstallationDetails" xml:space="preserve">
-    <value>Сведения об установке</value>
-  </data>
   <data name="PlanReview_Checks" xml:space="preserve">
     <value>Проверки</value>
   </data>
@@ -4178,12 +3917,6 @@
   </data>
   <data name="Profiles_ChosenAndInGame" xml:space="preserve">
     <value>Выбран и применён в игре · {0} · ред. {1}</value>
-  </data>
-  <data name="Order_WhatTheOrderMeans" xml:space="preserve">
-    <value>Если два мода меняют один файл, побеждает тот, что выше в списке; перемещённое здесь ожидает, пока вы его не примените.</value>
-  </data>
-  <data name="Activity_InProgressHint" xml:space="preserve">
-    <value>Здесь, пока выполняются, показываются загрузки и импорты — с их этапом и возможностью отмены.</value>
   </data>
   <data name="Activity_AttentionHint" xml:space="preserve">
     <value>Здесь показывается то, что завершилось ошибкой или ждёт вашего решения, — с причиной и тем, что можно сделать.</value>
@@ -4206,12 +3939,6 @@
   <data name="Profiles_ChooseARevision" xml:space="preserve">
     <value>Выберите редакцию в списке, чтобы вернуться к ней.</value>
   </data>
-  <data name="Shell_InGameStatus" xml:space="preserve">
-    <value>В игре: {0}</value>
-  </data>
-  <data name="Order_LayerPosition" xml:space="preserve">
-    <value>Слой {0}, позиция {1}</value>
-  </data>
   <data name="Profiles_ChosenNotApplied" xml:space="preserve">
     <value>Выбран · не применён</value>
   </data>
@@ -4233,32 +3960,11 @@
   <data name="Shell_Play" xml:space="preserve">
     <value>Играть</value>
   </data>
-  <data name="Shell_PlayWithModsOf" xml:space="preserve">
-    <value>с модами из {0}</value>
-  </data>
-  <data name="Shell_PlayWithWhatIsInGame" xml:space="preserve">
-    <value>с тем, что в игре: {0}</value>
-  </data>
   <data name="Shell_PlayWithoutAddons" xml:space="preserve">
     <value>Играть без модов</value>
   </data>
-  <data name="Shell_PlayNamed" xml:space="preserve">
-    <value>Играть, {0}. Deadlock закрыт.</value>
-  </data>
-  <data name="Shell_OpenWith" xml:space="preserve">
-    <value>Открыт с {0}</value>
-  </data>
   <data name="Shell_CloseItToPlay" xml:space="preserve">
     <value>Закройте его, чтобы играть</value>
-  </data>
-  <data name="Shell_CountChangesWaitForClose" xml:space="preserve">
-    <value>Изменения ({0}) ждут, пока вы его закроете</value>
-  </data>
-  <data name="Shell_OneChangeWaitsForClose" xml:space="preserve">
-    <value>Изменение ждёт, пока вы его закроете</value>
-  </data>
-  <data name="Shell_ChangesWaitForClose" xml:space="preserve">
-    <value>Изменения ждут, пока вы его закроете</value>
   </data>
   <data name="Shell_PlayingWithoutAddons" xml:space="preserve">
     <value>Вы играете без дополнений. Они восстановятся, когда вы закроете Deadlock, если ничего не изменится.</value>
@@ -4277,33 +3983,6 @@
   </data>
   <data name="Launch_NotNow" xml:space="preserve">
     <value>Сейчас невозможно</value>
-  </data>
-  <data name="Launch_Removed" xml:space="preserve">
-    <value>Убирается</value>
-  </data>
-  <data name="Launch_RemovesBlock" xml:space="preserve">
-    <value>Блок FrogLock в gameinfo.gi: ваши моды не загружаются в этой игре. Их файлы не перемещаются и не удаляются.</value>
-  </data>
-  <data name="Launch_NothingToRemove" xml:space="preserve">
-    <value>Ничего: дополнения FrogLock не подключены, поэтому игра откроется как есть.</value>
-  </data>
-  <data name="Launch_Restored" xml:space="preserve">
-    <value>Восстанавливается</value>
-  </data>
-  <data name="Launch_RestoredWhenClosed" xml:space="preserve">
-    <value>Блок — когда вы закроете Deadlock, если ничего не изменится. Если что-то изменилось, например после обновления Steam, вы увидите это до восстановления.</value>
-  </data>
-  <data name="Launch_MayStillLoad" xml:space="preserve">
-    <value>Может загрузиться</value>
-  </data>
-  <data name="Launch_OneForeignFolder" xml:space="preserve">
-    <value>Остаётся 1 папка другого менеджера. Она продолжает загружаться.</value>
-  </data>
-  <data name="Launch_ForeignFolders" xml:space="preserve">
-    <value>Остаются папки другого менеджера ({0}). Они продолжают загружаться.</value>
-  </data>
-  <data name="Launch_LooseFilesNotChecked" xml:space="preserve">
-    <value>Не проверено: отдельные файлы вне путей, которыми управляет FrogLock.</value>
   </data>
   <data name="Launch_CannotRemove" xml:space="preserve">
     <value>Нельзя убрать</value>
@@ -4395,9 +4074,6 @@
   <data name="Shell_AppliesWhenDeadlockCloses" xml:space="preserve">
     <value>Применится, когда Deadlock закроется</value>
   </data>
-  <data name="Shell_ApplyNow" xml:space="preserve">
-    <value>Применить</value>
-  </data>
   <data name="PlanReview_LineOfGameinfogiLoadsAfter" xml:space="preserve">
     <value>Строка {0} в gameinfo.gi, от другой программы: загружается после папок FrogLock. FrogLock её не трогает; где оба меняют одно и то же, побеждает ваше.</value>
   </data>
@@ -4406,18 +4082,6 @@
   </data>
   <data name="PlanReview_SearchPathsEntriesBeforeAndAfterYours" xml:space="preserve">
     <value>Записей SearchPaths перед вашими: {0}; от другой программы после: {1}</value>
-  </data>
-  <data name="Onboarding_WhatTheSiteSees" xml:space="preserve">
-    <value>Ваши файлы и профили не отправляются. Как при любом подключении, сайт видит ваш IP-адрес, а каждый запрос содержит название и версию FrogLock.</value>
-  </data>
-  <data name="Onboarding_WhatIsSent" xml:space="preserve">
-    <value>Что отправляется</value>
-  </data>
-  <data name="Onboarding_NoTelemetry" xml:space="preserve">
-    <value>Без телеметрии</value>
-  </data>
-  <data name="Onboarding_WhyItCannotBeApplied" xml:space="preserve">
-    <value>Почему нельзя применить</value>
   </data>
   <data name="Library_NotImportedOne" xml:space="preserve">
     <value>«{0}» не импортирован: импортируются только файлы .zip, .7z и .vpk; FrogLock не открывает файлы .rar.</value>
@@ -4452,6 +4116,9 @@
   <data name="ModDetail_DownloadedNeedsReview" xml:space="preserve">
     <value>Есть что рассмотреть. Мод останется выключенным, пока вы не одобрите его в разделе «Мои моды».</value>
   </data>
+  <data name="ModDetail_ActiveNeedsReview" xml:space="preserve">
+    <value>Есть что рассмотреть. Мод остаётся включённым, но не попадёт в игру, пока вы не одобрите его в разделе «Мои моды».</value>
+  </data>
   <data name="ModDetail_ImageCounter" xml:space="preserve">
     <value>{0} из {1}</value>
   </data>
@@ -4467,9 +4134,6 @@
   <data name="ModDetail_Gallery" xml:space="preserve">
     <value>Изображения мода</value>
   </data>
-  <data name="Onboarding_WritePermissionTitle" xml:space="preserve">
-    <value>Разрешение на запись в установки Deadlock</value>
-  </data>
   <data name="Onboarding_WritePermissionWhat" xml:space="preserve">
     <value>Чтобы применять моды, FrogLock записывает в папку игры только это:</value>
   </data>
@@ -4477,22 +4141,19 @@
     <value>· свои папки froglock_global, с froglock_addons01 по froglock_addons10 и froglock_state внутри game\citadel;</value>
   </data>
   <data name="Onboarding_WritePermissionGameInfo" xml:space="preserve">
-    <value>· свой блок строк в SearchPaths файла gameinfo.gi, с копией оригинала в froglock_state.</value>
+    <value>· gameinfo.gi: несколько строк, которые сообщают Deadlock, какие папки загружать. Перед каждым изменением он сохраняет в froglock_state копию файла в прежнем виде, последние 10.</value>
   </data>
   <data name="Onboarding_WritePermissionRespects" xml:space="preserve">
-    <value>Он никогда не удаляет и не меняет то, что разместил не он. Разрешение действует для любой выбранной вами установки, даже если Steam её переместит или вы её переустановите, и его можно отозвать в разделе Настройки › Игра.</value>
+    <value>Моды других менеджеров продолжают загружаться, пока вы не ответите на «Перенесите свои моды в FrogLock». После этого, перенесёте ли вы их или выберете «Начать с нуля», FrogLock, добавляя моды в игру, превращает в комментарии строки gameinfo.gi, которые загружают моды других менеджеров, и они перестают загружаться. Их файлы остаются на своих местах. FrogLock не включает эти строки обратно, даже если вы уберёте его моды.</value>
   </data>
-  <data name="Onboarding_UseAndAllowWrites" xml:space="preserve">
-    <value>Использовать и разрешить запись</value>
-  </data>
-  <data name="Onboarding_UseForBrowsingOnly" xml:space="preserve">
-    <value>Только для просмотра</value>
+  <data name="Onboarding_WritePermissionScope" xml:space="preserve">
+    <value>Разрешение действует для любой выбранной вами установки, даже если Steam её переместит или вы её переустановите.</value>
   </data>
   <data name="Settings_WriteToYourInstallations" xml:space="preserve">
     <value>Запись в установки Deadlock</value>
   </data>
   <data name="Settings_WriteToYourInstallationsConsequence" xml:space="preserve">
-    <value>FrogLock записывает только в свои папки froglock_* в game\citadel и в свой блок в SearchPaths файла gameinfo.gi. Действует для любой выбранной вами установки.</value>
+    <value>FrogLock записывает только в свои папки froglock_* в game\citadel и в SearchPaths файла gameinfo.gi: свой блок и, пока его моды в игре, строки, которые загружают моды других менеджеров. Файлы этих модов остаются нетронутыми. Действует для любой выбранной вами установки.</value>
   </data>
   <data name="Settings_WriteToYourInstallationsKeywords" xml:space="preserve">
     <value>разрешение запись применить установка игра папка permission write apply installation steam gameinfo searchpaths game folder</value>
@@ -4512,20 +4173,14 @@
   <data name="Shell_Home" xml:space="preserve">
     <value>Главная</value>
   </data>
-  <data name="Shell_Locker" xml:space="preserve">
-    <value>Гардероб</value>
-  </data>
   <data name="Shell_Stats" xml:space="preserve">
     <value>Статистика</value>
   </data>
   <data name="Shell_Crosshairs" xml:space="preserve">
-    <value>Прицел</value>
+    <value>Прицелы</value>
   </data>
   <data name="Shell_Autoexec" xml:space="preserve">
     <value>Autoexec</value>
-  </data>
-  <data name="Shell_Performance" xml:space="preserve">
-    <value>Оптимизация</value>
   </data>
   <data name="Shell_Soon" xml:space="preserve">
     <value>Скоро</value>
@@ -4534,7 +4189,7 @@
     <value>Скоро: пока недоступно.</value>
   </data>
   <data name="Shell_ToolsNeedAttention" xml:space="preserve">
-    <value>Обслуживание, требуют внимания: {0}</value>
+    <value>Инструменты, требуют внимания: {0}</value>
   </data>
   <data name="Tools_GameChanges" xml:space="preserve">
     <value>Изменения игры</value>
@@ -4605,17 +4260,11 @@
   <data name="Library_ReviewExplanation" xml:space="preserve">
     <value>{0}. Ничего из него не запускается, и FrogLock не копирует его в игру, пока вы не решите. Одобрите эти файлы, чтобы использовать его, или оставьте заблокированным.</value>
   </data>
-  <data name="Library_Select" xml:space="preserve">
-    <value>Выбрать</value>
-  </data>
-  <data name="Library_SelectSeveral" xml:space="preserve">
-    <value>Выбрать несколько модов, чтобы включить, выключить или удалить их сразу</value>
-  </data>
   <data name="Library_Show" xml:space="preserve">
     <value>Показать</value>
   </data>
   <data name="Library_StopSelecting" xml:space="preserve">
-    <value>Закончить выбор</value>
+    <value>Выйти из выбора</value>
   </data>
   <data name="Library_StopUsingUpdates" xml:space="preserve">
     <value>Отменить обновления: загрузки продолжатся в разделе «Загрузки», установленное не изменится</value>
@@ -4664,6 +4313,9 @@
   </data>
   <data name="Explore_TypeOther" xml:space="preserve">
     <value>Другое</value>
+  </data>
+  <data name="Explore_Recommended" xml:space="preserve">
+    <value>Рекомендуемые</value>
   </data>
   <data name="Explore_Trending" xml:space="preserve">
     <value>В тренде</value>
@@ -4920,11 +4572,65 @@
   <data name="Collection_Ready" xml:space="preserve">
     <value>Профиль готов</value>
   </data>
+  <data name="Collection_Kicker" xml:space="preserve">
+    <value>Коллекция · автор: {0}</value>
+  </data>
+  <data name="Collection_DownloadAll" xml:space="preserve">
+    <value>Скачать моды ({0})</value>
+  </data>
+  <data name="Collection_OfTotal" xml:space="preserve">
+    <value>{0} из {1}</value>
+  </data>
+  <data name="Collection_AddedToQueue" xml:space="preserve">
+    <value>добавлено в очередь</value>
+  </data>
+  <data name="Collection_InYourProfile" xml:space="preserve">
+    <value>уже в вашем профиле</value>
+  </data>
+  <data name="Collection_WaitingTurn" xml:space="preserve">
+    <value>ждут своей очереди</value>
+  </data>
+  <data name="Collection_NotActive" xml:space="preserve">
+    <value>в моих модах, не включены</value>
+  </data>
+  <data name="Collection_WithFailure" xml:space="preserve">
+    <value>с ошибкой</value>
+  </data>
+  <data name="Collection_CannotDownloadOne" xml:space="preserve">
+    <value>нельзя скачать</value>
+  </data>
+  <data name="Collection_CannotDownload" xml:space="preserve">
+    <value>нельзя скачать</value>
+  </data>
+  <data name="Collection_InMyModsCount" xml:space="preserve">
+    <value>В моих модах: {0}</value>
+  </data>
+  <data name="Collection_ViewQueue" xml:space="preserve">
+    <value>Открыть очередь</value>
+  </data>
+  <data name="Collection_OpenProfile" xml:space="preserve">
+    <value>Открыть профиль «{0}»</value>
+  </data>
+  <data name="Collection_ModsHere" xml:space="preserve">
+    <value>Моды этой коллекции</value>
+  </data>
+  <data name="Collection_SearchHere" xml:space="preserve">
+    <value>Поиск в этой коллекции</value>
+  </data>
+  <data name="Collection_NotDownloaded" xml:space="preserve">
+    <value>Не скачаны</value>
+  </data>
+  <data name="Collection_NotAvailable" xml:space="preserve">
+    <value>Недоступны</value>
+  </data>
+  <data name="Collection_NothingMatches" xml:space="preserve">
+    <value>В этой коллекции ничего не найдено.</value>
+  </data>
   <data name="Collection_Reading" xml:space="preserve">
     <value>Чтение коллекции: {0} из {1}</value>
   </data>
   <data name="Collection_Downloading" xml:space="preserve">
-    <value>Скачивание: {0} из {1}</value>
+    <value>Скачивание: получено {0} из {1}</value>
   </data>
   <data name="Collection_Explains" xml:space="preserve">
     <value>При скачивании создаётся и выбирается профиль «{0}», и эти моды включаются только в нём. Другие профили не меняются.</value>
@@ -4932,23 +4638,23 @@
   <data name="Collection_ActiveIn" xml:space="preserve">
     <value>Включено {0} из {1} в профиле «{2}». Другие профили не меняются.</value>
   </data>
-  <data name="Collection_NeedsChoiceOne" xml:space="preserve">
-    <value>У 1 мода несколько файлов: откройте его ниже и выберите нужный.</value>
-  </data>
-  <data name="Collection_NeedsChoice" xml:space="preserve">
-    <value>Модов с несколькими файлами: {0}. Откройте их ниже и выберите нужные.</value>
-  </data>
   <data name="Collection_NeedsReviewOne" xml:space="preserve">
-    <value>1 мод находится в «Мои моды», но не включён: там сказано, что проверить или выбрать.</value>
+    <value>1 мод ждёт вашего решения в «Мои моды»: там сказано, что проверить или выбрать.</value>
   </data>
   <data name="Collection_NeedsReview" xml:space="preserve">
-    <value>Модов в «Мои моды», но не включённых: {0}. Там сказано, что проверить или выбрать.</value>
+    <value>Модов, ждущих вашего решения в «Мои моды»: {0}. Там сказано, что проверить или выбрать.</value>
   </data>
   <data name="Collection_FailedOne" xml:space="preserve">
-    <value>Не удалось запросить 1 мод с GameBanana. Повторите с помощью «Скачать остальное».</value>
+    <value>Не удалось скачать 1 мод. Повторите с помощью «Скачать остальное».</value>
   </data>
   <data name="Collection_Failed" xml:space="preserve">
-    <value>Не удалось запросить модов с GameBanana: {0}. Повторите с помощью «Скачать остальное».</value>
+    <value>Не удалось скачать модов: {0}. Повторите с помощью «Скачать остальное».</value>
+  </data>
+  <data name="Collection_PausedOne" xml:space="preserve">
+    <value>1 мод на паузе. Продолжите его в «Загрузках».</value>
+  </data>
+  <data name="Collection_Paused" xml:space="preserve">
+    <value>Модов на паузе: {0}. Продолжите их в «Загрузках».</value>
   </data>
   <data name="Collection_NothingToInstallOne" xml:space="preserve">
     <value>У 1 мода нет файла, который FrogLock может открыть, поэтому он не скачивается.</value>
@@ -5090,5 +4796,1241 @@
   </data>
   <data name="Shell_TrayQuit" xml:space="preserve">
     <value>Выйти</value>
+  </data>
+  <data name="Shell_StatusPlaying" xml:space="preserve">
+    <value>В игре</value>
+  </data>
+  <data name="Shell_StatusOnClose" xml:space="preserve">
+    <value>После выхода</value>
+  </data>
+  <data name="Shell_StatusSteamUpdating" xml:space="preserve">
+    <value>Steam обновляет</value>
+  </data>
+  <data name="Onboarding_AllowTitle" xml:space="preserve">
+    <value>Разрешаете FrogLock добавлять ваши моды в Deadlock?</value>
+  </data>
+  <data name="Onboarding_AllowBody" xml:space="preserve">
+    <value>FrogLock размещает ваши моды в своих папках внутри игры и записывает их в gameinfo.gi, файл, в котором Deadlock смотрит, что загружать. Сам он никогда не удаляет файлы, которые разместил не он.</value>
+  </data>
+  <data name="Onboarding_WhatItWrites" xml:space="preserve">
+    <value>Что именно он записывает</value>
+  </data>
+  <data name="Onboarding_AllowWithdraw" xml:space="preserve">
+    <value>Разрешение можно отозвать в любой момент в разделе Настройки › Игра.</value>
+  </data>
+  <data name="Onboarding_AllowNotNow" xml:space="preserve">
+    <value>Не сейчас</value>
+  </data>
+  <data name="Launch_ChangesDidNotArrive" xml:space="preserve">
+    <value>Последние изменения не попали в игру</value>
+  </data>
+  <data name="Launch_SolveIt" xml:space="preserve">
+    <value>Исправить</value>
+  </data>
+  <data name="CollectionDownload_Title" xml:space="preserve">
+    <value>Скачать {0}?</value>
+  </data>
+  <data name="CollectionDownload_Reading" xml:space="preserve">
+    <value>Читаем моды этой коллекции…</value>
+  </data>
+  <data name="CollectionDownload_Summary" xml:space="preserve">
+    <value>Модов попадёт в профиль «{1}»: {0}, {2}. Другие профили не изменятся.</value>
+  </data>
+  <data name="CollectionDownload_Recommended" xml:space="preserve">
+    <value>Модов с несколькими версиями: {0}. Для каждого берётся самая скачиваемая.</value>
+  </data>
+  <data name="CollectionDownload_AlreadyHave" xml:space="preserve">
+    <value>Модов, которые уже есть в моих модах и не будут скачаны снова: {0}.</value>
+  </data>
+  <data name="CollectionDownload_CannotOpen" xml:space="preserve">
+    <value>Модов, которые FrogLock не может открыть и не скачает: {0}.</value>
+  </data>
+  <data name="CollectionDownload_Unreadable" xml:space="preserve">
+    <value>Модов, которые GameBanana сейчас не вернул: {0}. Попробуйте позже кнопкой «Скачать оставшееся».</value>
+  </data>
+  <data name="CollectionDownload_Stale" xml:space="preserve">
+    <value>Модов без обновлений 6 месяцев, которые могут не работать: {0}.</value>
+  </data>
+  <data name="CollectionDownload_ChooseVersions" xml:space="preserve">
+    <value>Выбрать версии</value>
+  </data>
+  <data name="CollectionDownload_Confirm" xml:space="preserve">
+    <value>Скачать модов: {0}</value>
+  </data>
+  <data name="CollectionDownload_File" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="CollectionDownload_FileWithDownloads" xml:space="preserve">
+    <value>{0} · {1} · скачиваний: {2}</value>
+  </data>
+  <data name="CollectionDownload_VersionOf" xml:space="preserve">
+    <value>Версия {0}</value>
+  </data>
+  <data name="Downloads_FromCollection" xml:space="preserve">
+    <value>Коллекция «{0}»</value>
+  </data>
+  <data name="Downloads_Queue" xml:space="preserve">
+    <value>Далее</value>
+  </data>
+  <data name="Downloads_Completed" xml:space="preserve">
+    <value>Завершено</value>
+  </data>
+  <data name="Downloads_Speed" xml:space="preserve">
+    <value>Скорость</value>
+  </data>
+  <data name="Downloads_PeakLabel" xml:space="preserve">
+    <value>Пик</value>
+  </data>
+  <data name="Downloads_Remaining" xml:space="preserve">
+    <value>Осталось</value>
+  </data>
+  <data name="Downloads_PerSecond" xml:space="preserve">
+    <value>{0}/с</value>
+  </data>
+  <data name="Downloads_ThenCheck" xml:space="preserve">
+    <value>Затем: проверить мод и добавить в «Мои моды»</value>
+  </data>
+  <data name="Downloads_NeedsYou" xml:space="preserve">
+    <value>Требует вашего внимания</value>
+  </data>
+  <data name="Downloads_NeedAttention" xml:space="preserve">
+    <value>Требуют вашего внимания: {0}</value>
+  </data>
+  <data name="Downloads_NeedsAttentionOne" xml:space="preserve">
+    <value>1 требует вашего внимания</value>
+  </data>
+  <data name="Downloads_AllUpToDate" xml:space="preserve">
+    <value>Всё готово</value>
+  </data>
+  <data name="Downloads_AllUpToDateBody" xml:space="preserve">
+    <value>Ничего не загружается и не стоит в очереди. То, что вы запросите в «Обзоре», появится здесь, наверху, с ходом загрузки.</value>
+  </data>
+  <data name="Downloads_ClearHistory" xml:space="preserve">
+    <value>Очистить историю</value>
+  </data>
+  <data name="Downloads_OpenCollection" xml:space="preserve">
+    <value>Открыть коллекцию</value>
+  </data>
+  <data name="Downloads_CollectionProgress" xml:space="preserve">
+    <value>{0} из {1} модов</value>
+  </data>
+  <data name="Downloads_Arrived" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="Downloads_NotQueued" xml:space="preserve">
+    <value>Не в очереди</value>
+  </data>
+  <data name="Downloads_Paused" xml:space="preserve">
+    <value>Пауза</value>
+  </data>
+  <data name="Downloads_PausedDetail" xml:space="preserve">
+    <value>На паузе: скачанное сохраняется, и загрузка продолжится с этого места.</value>
+  </data>
+  <data name="Downloads_Resume" xml:space="preserve">
+    <value>Продолжить</value>
+  </data>
+  <data name="Downloads_Pause" xml:space="preserve">
+    <value>Пауза</value>
+  </data>
+  <data name="Downloads_Downloaded" xml:space="preserve">
+    <value>Скачано</value>
+  </data>
+  <data name="Downloads_ShowMods" xml:space="preserve">
+    <value>Показать моды {0}</value>
+  </data>
+  <data name="Downloads_ChooseFile" xml:space="preserve">
+    <value>Выбрать файл</value>
+  </data>
+  <data name="Downloads_RemoveFromList" xml:space="preserve">
+    <value>Убрать из списка</value>
+  </data>
+  <data name="Downloads_RemoveFromListNamed" xml:space="preserve">
+    <value>Убрать {0} из списка</value>
+  </data>
+  <data name="Library_SortName" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="Library_SortAdded" xml:space="preserve">
+    <value>Добавленные</value>
+  </data>
+  <data name="Library_SortUpdated" xml:space="preserve">
+    <value>Обновлённые</value>
+  </data>
+  <data name="Library_Cards" xml:space="preserve">
+    <value>Карточки</value>
+  </data>
+  <data name="Library_List" xml:space="preserve">
+    <value>Список</value>
+  </data>
+  <data name="Library_View" xml:space="preserve">
+    <value>Вид</value>
+  </data>
+  <data name="Library_SortedByMoveHint" xml:space="preserve">
+    <value>Сортировка: {0}. Чтобы перемещать моды, отсортируйте их по порядку загрузки.</value>
+  </data>
+  <data name="Library_SortByLoadOrder" xml:space="preserve">
+    <value>Сортировать по порядку загрузки</value>
+  </data>
+  <data name="Library_CoveredBy" xml:space="preserve">
+    <value>Перекрыт: {0}</value>
+  </data>
+  <data name="Library_ShownOver" xml:space="preserve">
+    <value>Перекрывает: {0}</value>
+  </data>
+  <data name="Library_ShownOverMods" xml:space="preserve">
+    <value>Перекрывает модов: {0}</value>
+  </data>
+  <data name="Library_Conflicts" xml:space="preserve">
+    <value>Перекрытия</value>
+  </data>
+  <data name="Library_OverlapsIntro" xml:space="preserve">
+    <value>Здесь только то, что может изменить то, что вы видите в матче. FrogLock ожидает, что будет виден мод, который идёт раньше.</value>
+  </data>
+  <data name="Library_PortraitsTitle" xml:space="preserve">
+    <value>Портреты героев</value>
+  </data>
+  <data name="Library_PortraitsBody" xml:space="preserve">
+    <value>Ваш HUD «{0}» содержит свои портреты героев, а скины ({1}) — свои. Для каждого героя виден только один. Модели скинов не меняются.</value>
+  </data>
+  <data name="Library_PortraitsBodyOne" xml:space="preserve">
+    <value>Ваш HUD «{0}» содержит свои портреты героев, а «{1}» — свой. Для каждого героя виден только один. Модель скина не меняется.</value>
+  </data>
+  <data name="Library_PortraitsBodyHuds" xml:space="preserve">
+    <value>Ваши HUD ({0}) содержат свои портреты героев, а скины ({1}) — свои. Для каждого героя виден только один. Модели скинов не меняются.</value>
+  </data>
+  <data name="Library_PortraitsBodyHudsOne" xml:space="preserve">
+    <value>Ваши HUD ({0}) содержат свои портреты героев, а «{1}» — свой. Для каждого героя виден только один. Модель скина не меняется.</value>
+  </data>
+  <data name="Library_PortraitsCount" xml:space="preserve">
+    <value>Изображений: {0} · Модов: {1}</value>
+  </data>
+  <data name="Library_PortraitsAsk" xml:space="preserve">
+    <value>Какие портреты вы хотите видеть?</value>
+  </data>
+  <data name="Library_PortraitsHud" xml:space="preserve">
+    <value>Из HUD</value>
+  </data>
+  <data name="Library_PortraitsHuds" xml:space="preserve">
+    <value>Из этих HUD</value>
+  </data>
+  <data name="Library_PortraitsSkins" xml:space="preserve">
+    <value>Каждого скина</value>
+  </data>
+  <data name="Library_PortraitsSkinsNote" xml:space="preserve">
+    <value>У остальных героев ничего не меняется</value>
+  </data>
+  <data name="Library_PortraitsMixed" xml:space="preserve">
+    <value>Сейчас у одних героев видны портреты из HUD, а у других — из скинов.</value>
+  </data>
+  <data name="Library_PortraitsWholeHud" xml:space="preserve">
+    <value>Оба варианта перемещают весь HUD, поэтому меняются и остальные общие с ним файлы.</value>
+  </data>
+  <data name="Library_PortraitsWholeHuds" xml:space="preserve">
+    <value>Оба варианта перемещают эти HUD целиком, поэтому меняются и остальные общие с ними файлы.</value>
+  </data>
+  <data name="Library_PortraitsGlobal" xml:space="preserve">
+    <value>Этот HUD в Общем, который всегда идёт раньше. Перенесите его в профиль, чтобы выбрать.</value>
+  </data>
+  <data name="Library_GoesFirstInGlobal" xml:space="preserve">
+    <value>«{0}» в Общем, который всегда идёт раньше. Перенесите его в профиль, чтобы выбрать.</value>
+  </data>
+  <data name="Library_MoveNamedToProfile" xml:space="preserve">
+    <value>Перенести «{0}» в профиль</value>
+  </data>
+  <data name="Library_PortraitsFromHud" xml:space="preserve">
+    <value>Портреты: из HUD</value>
+  </data>
+  <data name="Library_PortraitsFromSkin" xml:space="preserve">
+    <value>Портреты: этого скина</value>
+  </data>
+  <data name="Library_PortraitsFromSkins" xml:space="preserve">
+    <value>Портреты: каждого скина</value>
+  </data>
+  <data name="Library_PortraitsNowHud" xml:space="preserve">
+    <value>Портреты из HUD теперь идут первыми. Изменение попадёт в игру само, как только будет можно.</value>
+  </data>
+  <data name="Library_PortraitsNowHuds" xml:space="preserve">
+    <value>Портреты из этих HUD теперь идут первыми. Изменение попадёт в игру само, как только будет можно.</value>
+  </data>
+  <data name="Library_PortraitsNowSkins" xml:space="preserve">
+    <value>Портреты скинов теперь идут первыми. Изменение попадёт в игру само, как только будет можно.</value>
+  </data>
+  <data name="Library_SharedPair" xml:space="preserve">
+    <value>У «{0}» и «{1}» есть файлы с одинаковыми именами ({2}). Используются файлы «{0}»: он идёт раньше.</value>
+  </data>
+  <data name="Library_SharedPairOne" xml:space="preserve">
+    <value>У «{0}» и «{1}» есть файл с одинаковым именем. Используется файл «{0}»: он идёт раньше.</value>
+  </data>
+  <data name="Library_UseThoseOf" xml:space="preserve">
+    <value>Использовать файлы «{0}»</value>
+  </data>
+  <data name="Library_FilesNowFirst" xml:space="preserve">
+    <value>Файлы «{0}» теперь идут первыми. Изменение попадёт в игру само, как только будет можно.</value>
+  </data>
+  <data name="Library_MovedOnly" xml:space="preserve">
+    <value>Перемещено {0} из {1} модов; остальные на своих местах. {2}</value>
+  </data>
+  <data name="Library_MovedOnlyOne" xml:space="preserve">
+    <value>Перемещён {0} из {1} модов; остальные на своих местах. {2}</value>
+  </data>
+  <data name="Library_IdenticalNotCounted" xml:space="preserve">
+    <value>Не учитываются совпадения, которые ничего не меняют ({0}): одинаковые или пустые файлы.</value>
+  </data>
+  <data name="Library_IdenticalNotCountedOne" xml:space="preserve">
+    <value>Не учитывается одно совпадение, которое ничего не меняет: одинаковый или пустой файл.</value>
+  </data>
+  <data name="Library_NothingOverlaps" xml:space="preserve">
+    <value>Среди включённого ничего не перекрывается.</value>
+  </data>
+  <data name="Library_NothingAnalyzedOverlaps" xml:space="preserve">
+    <value>Среди изученного ничего не перекрывается.</value>
+  </data>
+  <data name="Library_OverlapsUnknown" xml:space="preserve">
+    <value>Ещё не изучено: {0}. FrogLock не знает, перекрывается ли что-то ещё.</value>
+  </data>
+  <data name="Library_NoNewVersions" xml:space="preserve">
+    <value>Новых версий нет ни у одного мода. Ничего не изменилось.</value>
+  </data>
+  <data name="Library_OneNewVersion" xml:space="preserve">
+    <value>У 1 мода есть новая версия: обновите его с его карточки.</value>
+  </data>
+  <data name="Library_NewVersions" xml:space="preserve">
+    <value>Модов с новой версией: {0}. Обновите их с карточек или кнопкой «Обновить все».</value>
+  </data>
+  <data name="Library_MovedTo" xml:space="preserve">
+    <value>{0} теперь на месте {1}. Изменение попадёт в игру само, как только будет можно.</value>
+  </data>
+  <data name="Library_MoveUpNamed" xml:space="preserve">
+    <value>Поднять {0}</value>
+  </data>
+  <data name="Library_MoveDownNamed" xml:space="preserve">
+    <value>Опустить {0}</value>
+  </data>
+  <data name="Library_AddMods" xml:space="preserve">
+    <value>Добавить моды</value>
+  </data>
+  <data name="Library_FromExplore" xml:space="preserve">
+    <value>Из «Обзора»</value>
+  </data>
+  <data name="Library_MoreOptions" xml:space="preserve">
+    <value>Другие действия</value>
+  </data>
+  <data name="Library_SelectMods" xml:space="preserve">
+    <value>Выбрать моды</value>
+  </data>
+  <data name="Library_EnableAll" xml:space="preserve">
+    <value>Включить все</value>
+  </data>
+  <data name="Library_DisableAll" xml:space="preserve">
+    <value>Выключить все</value>
+  </data>
+  <data name="Library_ChangeLoadOrder" xml:space="preserve">
+    <value>Изменить порядок загрузки</value>
+  </data>
+  <data name="Library_CheckingUpdates" xml:space="preserve">
+    <value>Поиск обновлений</value>
+  </data>
+  <data name="Library_MovedIntoGlobal" xml:space="preserve">
+    <value>{0} теперь на месте {1}, в «Общем»: он во всех профилях. Изменение попадёт в игру само, как только будет можно.</value>
+  </data>
+  <data name="Library_MovedOutOfGlobal" xml:space="preserve">
+    <value>{0} теперь на месте {1} и вне «Общего»: он только в этом профиле. Изменение попадёт в игру само, как только будет можно.</value>
+  </data>
+  <data name="Migration_Title" xml:space="preserve">
+    <value>Перенесите свои моды в FrogLock</value>
+  </data>
+  <data name="Migration_Lede" xml:space="preserve">
+    <value>Мы нашли на вашем компьютере моды других менеджеров. Они появятся здесь такими, какие есть, без повторной загрузки.</value>
+  </data>
+  <data name="Migration_Looking" xml:space="preserve">
+    <value>Поиск модов других менеджеров…</value>
+  </data>
+  <data name="Migration_LookingLede" xml:space="preserve">
+    <value>Мы только смотрим: ни в игре, ни в других менеджерах ничего не меняется.</value>
+  </data>
+  <data name="Migration_Sources" xml:space="preserve">
+    <value>Откуда перенести моды</value>
+  </data>
+  <data name="Migration_OtherMods" xml:space="preserve">
+    <value>Другие моды в игре</value>
+  </data>
+  <data name="Migration_OneLooseMod" xml:space="preserve">
+    <value>1 мод, добавленный вручную или другой программой</value>
+  </data>
+  <data name="Migration_LooseMods" xml:space="preserve">
+    <value>Модов, добавленных вручную или другой программой: {0}</value>
+  </data>
+  <data name="Migration_OneProfile" xml:space="preserve">
+    <value>1 профиль</value>
+  </data>
+  <data name="Migration_Profiles" xml:space="preserve">
+    <value>Профилей: {0}</value>
+  </data>
+  <data name="Migration_NotRead" xml:space="preserve">
+    <value>Мы не понимаем данные {0}. Если у него есть моды в игре, они показаны в разделе «Другие моды в игре» без названий.</value>
+  </data>
+  <data name="Migration_OneMissing" xml:space="preserve">
+    <value>У 1 мода из {1} нет файлов на этом компьютере, поэтому он не переносится.</value>
+  </data>
+  <data name="Migration_Missing" xml:space="preserve">
+    <value>Модов из {1}, у которых нет файлов на этом компьютере: {0}. Они не переносятся.</value>
+  </data>
+  <data name="Migration_OneRefused" xml:space="preserve">
+    <value>1 мод разбит на несколько файлов, и его пока нельзя перенести: {1}.</value>
+  </data>
+  <data name="Migration_Refused" xml:space="preserve">
+    <value>Моды, разбитые на несколько файлов, которые пока нельзя перенести ({0}): {1}.</value>
+  </data>
+  <data name="Migration_NamesAndMore" xml:space="preserve">
+    <value>{0} и ещё {1}</value>
+  </data>
+  <data name="Migration_LoadsAlone" xml:space="preserve">
+    <value>Когда вы играете через FrogLock, загружаются только моды FrogLock, чтобы не было конфликтов. Моды другого менеджера остаются на вашем компьютере.</value>
+  </data>
+  <data name="Migration_ChooseSources" xml:space="preserve">
+    <value>Выберите откуда</value>
+  </data>
+  <data name="Migration_BringOne" xml:space="preserve">
+    <value>Перенести 1 мод</value>
+  </data>
+  <data name="Migration_Bring" xml:space="preserve">
+    <value>Перенести моды: {0}</value>
+  </data>
+  <data name="Migration_StartFresh" xml:space="preserve">
+    <value>Начать с нуля</value>
+  </data>
+  <data name="Migration_Arriving" xml:space="preserve">
+    <value>Что появится в «Мои моды»</value>
+  </data>
+  <data name="Migration_Arrived" xml:space="preserve">
+    <value>Что появилось в «Мои моды»</value>
+  </data>
+  <data name="Migration_OneRepeated" xml:space="preserve">
+    <value>{0} · 1 повтор появится один раз</value>
+  </data>
+  <data name="Migration_Repeated" xml:space="preserve">
+    <value>{0} · повторы появятся один раз: {1}</value>
+  </data>
+  <data name="Migration_NothingChosen" xml:space="preserve">
+    <value>Ничего не выбрано</value>
+  </data>
+  <data name="Migration_LooseFile" xml:space="preserve">
+    <value>Отдельный файл</value>
+  </data>
+  <data name="Migration_AndMore" xml:space="preserve">
+    <value>и ещё {0}</value>
+  </data>
+  <data name="Migration_ImportingTitle" xml:space="preserve">
+    <value>Переносим ваши моды</value>
+  </data>
+  <data name="Migration_ImportingLede" xml:space="preserve">
+    <value>Не закрывайте FrogLock. Оригиналы остаются нетронутыми.</value>
+  </data>
+  <data name="Migration_StepCopy" xml:space="preserve">
+    <value>Копирование и проверка</value>
+  </data>
+  <data name="Migration_StepOneProfile" xml:space="preserve">
+    <value>Сохранить ваш профиль</value>
+  </data>
+  <data name="Migration_StepProfiles" xml:space="preserve">
+    <value>Сохранить ваши профили: {0}</value>
+  </data>
+  <data name="Migration_StepLoadsAlone" xml:space="preserve">
+    <value>Перестать загружать моды других менеджеров</value>
+  </data>
+  <data name="Migration_DoneTitleOne" xml:space="preserve">
+    <value>Ваш мод в FrogLock</value>
+  </data>
+  <data name="Migration_DoneTitle" xml:space="preserve">
+    <value>Ваши моды в FrogLock: {0}</value>
+  </data>
+  <data name="Migration_DoneNoneTitle" xml:space="preserve">
+    <value>Ни один мод не перенесён</value>
+  </data>
+  <data name="Migration_DoneLede" xml:space="preserve">
+    <value>С их порядком и профилями. То, что было включено, осталось включённым.</value>
+  </data>
+  <data name="Migration_DoneNoneLede" xml:space="preserve">
+    <value>Оригиналы остались на своих местах.</value>
+  </data>
+  <data name="Migration_OneAlready" xml:space="preserve">
+    <value>1 уже был в «Мои моды» и не повторяется.</value>
+  </data>
+  <data name="Migration_Already" xml:space="preserve">
+    <value>Уже были в «Мои моды» и не повторяются: {0}.</value>
+  </data>
+  <data name="Migration_OneToReview" xml:space="preserve">
+    <value>1 ждёт вашей проверки в «Мои моды», прежде чем его можно будет включить.</value>
+  </data>
+  <data name="Migration_ToReview" xml:space="preserve">
+    <value>Ждут вашей проверки в «Мои моды», прежде чем их можно будет включить: {0}.</value>
+  </data>
+  <data name="Migration_OneFailed" xml:space="preserve">
+    <value>1 мод не перенесён</value>
+  </data>
+  <data name="Migration_Failed" xml:space="preserve">
+    <value>Модов не перенесено: {0}</value>
+  </data>
+  <data name="Migration_FailedKept" xml:space="preserve">
+    <value>Их оригиналы остались на своих местах. Можно попробовать ещё раз через «Добавить моды».</value>
+  </data>
+  <data name="Migration_OriginalsTitle" xml:space="preserve">
+    <value>Другие менеджеры всё ещё занимают {0} в папке игры</value>
+  </data>
+  <data name="Migration_OriginalsLede" xml:space="preserve">
+    <value>У FrogLock уже есть своя копия вне игры, и туда попадает только то, что вы включаете. Если убрать эти файлы, они окажутся в Корзине, и другой менеджер перестанет их видеть.</value>
+  </data>
+  <data name="Migration_RemoveOriginals" xml:space="preserve">
+    <value>Убрать из игры</value>
+  </data>
+  <data name="Migration_Removing" xml:space="preserve">
+    <value>Убираем оригиналы</value>
+  </data>
+  <data name="Migration_RemovedTitle" xml:space="preserve">
+    <value>Папка игры занимает на {0} меньше</value>
+  </data>
+  <data name="Migration_RemovedLede" xml:space="preserve">
+    <value>Файлы лежат в Корзине на случай, если они понадобятся. Место освободится, когда вы её очистите.</value>
+  </data>
+  <data name="Migration_NoneRemoved" xml:space="preserve">
+    <value>Ни один файл не убран</value>
+  </data>
+  <data name="Migration_OneOriginalKept" xml:space="preserve">
+    <value>1 файл остался на своём месте: он используется, не помещается в Корзину или отличается от файла во FrogLock.</value>
+  </data>
+  <data name="Migration_OriginalsKept" xml:space="preserve">
+    <value>Файлов осталось на своих местах: {0}. Они используются, не помещаются в Корзину или отличаются от файлов во FrogLock.</value>
+  </data>
+  <data name="Migration_Enter" xml:space="preserve">
+    <value>Перейти в FrogLock</value>
+  </data>
+  <data name="Migration_Cancelled" xml:space="preserve">
+    <value>Вы остановили перенос. То, что уже появилось, находится в «Мои моды»; остальное осталось на месте.</value>
+  </data>
+  <data name="Migration_Stopped" xml:space="preserve">
+    <value>Перенесены не все. {0} То, что уже появилось, находится в «Мои моды»; остальное осталось на месте.</value>
+  </data>
+  <data name="Migration_NothingTitle" xml:space="preserve">
+    <value>Нет модов для переноса</value>
+  </data>
+  <data name="Migration_NothingLede" xml:space="preserve">
+    <value>Мы посмотрели в папке Deadlock: модов других менеджеров и добавленных вручную там нет.</value>
+  </data>
+  <data name="Migration_NothingUsableLede" xml:space="preserve">
+    <value>Те, что есть в папке Deadlock, пока нельзя перенести. Они остаются на своих местах.</value>
+  </data>
+  <data name="Migration_CouldNotLook" xml:space="preserve">
+    <value>Не удалось посмотреть моды других менеджеров. {0} Ничего не изменилось.</value>
+  </data>
+  <data name="Library_FromOtherManager" xml:space="preserve">
+    <value>Из другого менеджера</value>
+  </data>
+  <data name="Activity_BringMods" xml:space="preserve">
+    <value>Перенос модов из других менеджеров</value>
+  </data>
+  <data name="Activity_CancelBringMods" xml:space="preserve">
+    <value>При отмене уже перенесённые моды остаются в «Мои моды». Оригиналы остаются нетронутыми.</value>
+  </data>
+  <data name="Activity_RemoveOriginals" xml:space="preserve">
+    <value>Убрать из игры моды других менеджеров</value>
+  </data>
+  <data name="Activity_CancelRemoveOriginals" xml:space="preserve">
+    <value>При отмене оставшиеся файлы остаются на своих местах. Уже убранные остаются в Корзине.</value>
+  </data>
+  <data name="PlanReview_LineStopsLoading" xml:space="preserve">
+    <value>Строка {0} в gameinfo.gi, от другого менеджера: больше не загружается, чтобы загружались только моды FrogLock. Её файлы остаются нетронутыми.</value>
+  </data>
+  <data name="PlanReview_OtherManagersStopLoading" xml:space="preserve">
+    <value>моды других менеджеров больше не загружаются: {0}</value>
+  </data>
+  <data name="Onboarding_WhereIsDeadlock" xml:space="preserve">
+    <value>Где находится Deadlock?</value>
+  </data>
+  <data name="Onboarding_NotInYourLibraries" xml:space="preserve">
+    <value>Мы посмотрели в ваших библиотеках Steam и не нашли его. Выберите папку, в которой он установлен.</value>
+  </data>
+  <data name="Onboarding_StillLooking" xml:space="preserve">
+    <value>Мы продолжаем искать. Если он найдётся, это окно закроется само.</value>
+  </data>
+  <data name="Onboarding_ChooseFolder" xml:space="preserve">
+    <value>Выбрать папку…</value>
+  </data>
+  <data name="Onboarding_Later" xml:space="preserve">
+    <value>Позже</value>
+  </data>
+  <data name="Onboarding_FolderWeLookFor" xml:space="preserve">
+    <value>Папка, которую мы ищем</value>
+  </data>
+  <data name="Onboarding_ThisOne" xml:space="preserve">
+    <value>эта</value>
+  </data>
+  <data name="Settings_NothingLeftToSetUp" xml:space="preserve">
+    <value>Спрашивать больше нечего: Deadlock выбран, FrogLock может в него записывать, и нет модов для переноса.</value>
+  </data>
+  <data name="Stats_AccountNumber" xml:space="preserve">
+    <value>Аккаунт {0}</value>
+  </data>
+  <data name="Stats_Accuracy" xml:space="preserve">
+    <value>Точность</value>
+  </data>
+  <data name="Stats_AgainstEachRival" xml:space="preserve">
+    <value>Против каждого соперника</value>
+  </data>
+  <data name="Stats_AgainstEachRivalHint" xml:space="preserve">
+    <value>Ваши убийства соперника идут вверх, его убийства вас висят вниз.</value>
+  </data>
+  <data name="Stats_AgainstHeroes" xml:space="preserve">
+    <value>Против героев</value>
+  </data>
+  <data name="Stats_AllTimeTracked" xml:space="preserve">
+    <value>Всё записанное</value>
+  </data>
+  <data name="Stats_Allow" xml:space="preserve">
+    <value>Разрешить</value>
+  </data>
+  <data name="Stats_BackToMatches" xml:space="preserve">
+    <value>Назад к матчам</value>
+  </data>
+  <data name="Stats_BackToMine" xml:space="preserve">
+    <value>Назад к вашему профилю</value>
+  </data>
+  <data name="Stats_BannerMeta" xml:space="preserve">
+    <value>Steam · Последний матч {0}, {1}</value>
+  </data>
+  <data name="Stats_BannerMetaNoMatches" xml:space="preserve">
+    <value>Steam · Матчей не записано</value>
+  </data>
+  <data name="Stats_BestKda" xml:space="preserve">
+    <value>Ваш лучший KDA</value>
+  </data>
+  <data name="Stats_BestStreak" xml:space="preserve">
+    <value>Лучшая серия: {0} побед</value>
+  </data>
+  <data name="Stats_BuildOrder" xml:space="preserve">
+    <value>Порядок покупок</value>
+  </data>
+  <data name="Stats_BuildSummary" xml:space="preserve">
+    <value>Куплено {0} · продано {1} · в конце {2}</value>
+  </data>
+  <data name="Stats_ChangeAccount" xml:space="preserve">
+    <value>Сменить аккаунт</value>
+  </data>
+  <data name="Stats_ConsentKeywords" xml:space="preserve">
+    <value>статистика stats statistics deadlock-api steam аккаунт матчи сеть интернет разрешение</value>
+  </data>
+  <data name="Stats_ConsentSends" xml:space="preserve">
+    <value>Номера аккаунтов Steam на этом ПК, которые играли в Deadlock, игроки, которых вы ищете или открываете, матчи, которые вы открываете, и герои, которых вы смотрите. У этих аккаунтов FrogLock читает только имена папок, но не их содержимое. Ничего из вашей библиотеки и профилей.</value>
+  </data>
+  <data name="Stats_ConsentTitle" xml:space="preserve">
+    <value>Запрашивать статистику у deadlock-api.com</value>
+  </data>
+  <data name="Stats_CritRate" xml:space="preserve">
+    <value>Криты</value>
+  </data>
+  <data name="Stats_CritShare" xml:space="preserve">
+    <value>Криты в {0} попаданий</value>
+  </data>
+  <data name="Stats_DamageMitigated" xml:space="preserve">
+    <value>Поглощённый урон</value>
+  </data>
+  <data name="Stats_DamagePerMinute" xml:space="preserve">
+    <value>Урон в минуту</value>
+  </data>
+  <data name="Stats_DamagePerMinuteShort" xml:space="preserve">
+    <value>Урон/мин</value>
+  </data>
+  <data name="Stats_DamageTaken" xml:space="preserve">
+    <value>Полученный урон</value>
+  </data>
+  <data name="Stats_DaySummary" xml:space="preserve">
+    <value>{0} В {1} П</value>
+  </data>
+  <data name="Stats_Deaths" xml:space="preserve">
+    <value>Смерти</value>
+  </data>
+  <data name="Stats_DifferencePoints" xml:space="preserve">
+    <value>{0} п. п.</value>
+  </data>
+  <data name="Stats_Duel" xml:space="preserve">
+    <value>Убийства: {0} · Смерти: {1}</value>
+  </data>
+  <data name="Stats_FailedTitle" xml:space="preserve">
+    <value>Статистика не пришла</value>
+  </data>
+  <data name="Stats_FailureBusy" xml:space="preserve">
+    <value>deadlock-api.com попросил FrogLock подождать. Ничего не потеряно; повторите через минуту.</value>
+  </data>
+  <data name="Stats_FailureNotFound" xml:space="preserve">
+    <value>У deadlock-api.com пока нет матчей по этому запросу. Новый матч может появиться до суток.</value>
+  </data>
+  <data name="Stats_FailureOffline" xml:space="preserve">
+    <value>Не удалось связаться с deadlock-api.com. Ваш аккаунт и библиотека сохранены; проверьте подключение и повторите попытку.</value>
+  </data>
+  <data name="Stats_FailureRejected" xml:space="preserve">
+    <value>deadlock-api.com ответил так, что FrogLock не смог прочитать, и ответ отброшен. Повторите позже.</value>
+  </data>
+  <data name="Stats_FailureWithdrawn" xml:space="preserve">
+    <value>Вы отозвали разрешение запрашивать статистику у deadlock-api.com, поэтому ничего не отправлено. Разрешите здесь или в Настройки › Конфиденциальность.</value>
+  </data>
+  <data name="Stats_FewMatches" xml:space="preserve">
+    <value>мало матчей</value>
+  </data>
+  <data name="Stats_FilterAll" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="Stats_FilterLosses" xml:space="preserve">
+    <value>Поражения</value>
+  </data>
+  <data name="Stats_FilterWins" xml:space="preserve">
+    <value>Победы</value>
+  </data>
+  <data name="Stats_FindSkins" xml:space="preserve">
+    <value>Найти скины для {0}</value>
+  </data>
+  <data name="Stats_Form" xml:space="preserve">
+    <value>Форма</value>
+  </data>
+  <data name="Stats_FormDown" xml:space="preserve">
+    <value>Вы сдаёте: выиграно {0} из последних {1}. 60 матчей назад было {2}.</value>
+  </data>
+  <data name="Stats_FormFewMatches" xml:space="preserve">
+    <value>Сыграйте ещё несколько матчей, чтобы увидеть свою форму.</value>
+  </data>
+  <data name="Stats_FormSteady" xml:space="preserve">
+    <value>Стабильно: выиграно {0} из последних {1}, почти как 60 матчей назад ({2}).</value>
+  </data>
+  <data name="Stats_FormSubtitle" xml:space="preserve">
+    <value>Процент побед в каждой серии из {0} матчей · последние {1}</value>
+  </data>
+  <data name="Stats_FormUp" xml:space="preserve">
+    <value>Вы на подъёме: выиграно {0} из последних {1}. 60 матчей назад было {2}.</value>
+  </data>
+  <data name="Stats_GoodAgainst" xml:space="preserve">
+    <value>Хорошо против</value>
+  </data>
+  <data name="Stats_GroupNoteBetter" xml:space="preserve">
+    <value>В группе вы выигрываете на {0} п. п. чаще, чем в одиночку.</value>
+  </data>
+  <data name="Stats_GroupNoteOneSided" xml:space="preserve">
+    <value>Все матчи периода были в группе или все в одиночку: сравнивать не с чем.</value>
+  </data>
+  <data name="Stats_GroupNoteWorse" xml:space="preserve">
+    <value>В группе вы выигрываете на {0} п. п. реже, чем в одиночку.</value>
+  </data>
+  <data name="Stats_HardAgainst" xml:space="preserve">
+    <value>Трудно против</value>
+  </data>
+  <data name="Stats_Healing" xml:space="preserve">
+    <value>Лечение</value>
+  </data>
+  <data name="Stats_Hero" xml:space="preserve">
+    <value>Герой</value>
+  </data>
+  <data name="Stats_HeroAndLevel" xml:space="preserve">
+    <value>{0} · Ур. {1}</value>
+  </data>
+  <data name="Stats_HeroDamagePlace" xml:space="preserve">
+    <value>Урон героям · #{0} в матче</value>
+  </data>
+  <data name="Stats_HeroMatchesPlayed" xml:space="preserve">
+    <value>{0} матчей · {1}</value>
+  </data>
+  <data name="Stats_HeroSpoken" xml:space="preserve">
+    <value>{0}: {1} матчей, {2} побед, KDA {3}</value>
+  </data>
+  <data name="Stats_HeroSummary" xml:space="preserve">
+    <value>{0} матчей · {1} побед · {2}</value>
+  </data>
+  <data name="Stats_HeroVersusNote" xml:space="preserve">
+    <value>С героем {0} вы выделяетесь по показателю «{1}».</value>
+  </data>
+  <data name="Stats_Heroes" xml:space="preserve">
+    <value>Герои</value>
+  </data>
+  <data name="Stats_HeroesNote" xml:space="preserve">
+    <value>С {0} вы выигрываете {1} в {2} матчах: это ваш лучший герой с достаточным числом матчей. С {3} вы играете чаще.</value>
+  </data>
+  <data name="Stats_HeroesNoteFew" xml:space="preserve">
+    <value>Ни у одного героя в этом периоде ещё нет 5 матчей: цифры мало о чём говорят.</value>
+  </data>
+  <data name="Stats_HeroesNoteSame" xml:space="preserve">
+    <value>{0} — и ваш самый частый герой, и лучший: {1} в {2} матчах.</value>
+  </data>
+  <data name="Stats_HeroesPlayed" xml:space="preserve">
+    <value>Героев сыграно: {0}</value>
+  </data>
+  <data name="Stats_HiddenPlayer" xml:space="preserve">
+    <value>Скрытый игрок</value>
+  </data>
+  <data name="Stats_Hours" xml:space="preserve">
+    <value>{0} ч</value>
+  </data>
+  <data name="Stats_InGroup" xml:space="preserve">
+    <value>В группе</value>
+  </data>
+  <data name="Stats_InMatches" xml:space="preserve">
+    <value>в {0}</value>
+  </data>
+  <data name="Stats_ItemsNote" xml:space="preserve">
+    <value>Ваш самый покупаемый предмет был в {0} из {1} матчей.</value>
+  </data>
+  <data name="Stats_Kda" xml:space="preserve">
+    <value>KDA</value>
+  </data>
+  <data name="Stats_KdaFigure" xml:space="preserve">
+    <value>У / С / П · KDA {0}</value>
+  </data>
+  <data name="Stats_KdaPerMatch" xml:space="preserve">
+    <value>{0} / {1} / {2} за матч</value>
+  </data>
+  <data name="Stats_KdaRatio" xml:space="preserve">
+    <value>KDA {0}</value>
+  </data>
+  <data name="Stats_KdaTriple" xml:space="preserve">
+    <value>{0}/{1}/{2}</value>
+  </data>
+  <data name="Stats_KillShare" xml:space="preserve">
+    <value>Участие в убийствах</value>
+  </data>
+  <data name="Stats_Last20" xml:space="preserve">
+    <value>Последние 20 · {0} В {1} П</value>
+  </data>
+  <data name="Stats_Last60Name" xml:space="preserve">
+    <value>Последние 60 матчей: победы поднимаются над линией, поражения висят под ней</value>
+  </data>
+  <data name="Stats_LastHits" xml:space="preserve">
+    <value>Добивания</value>
+  </data>
+  <data name="Stats_LastHitsAndDenies" xml:space="preserve">
+    <value>Добивания / отказы</value>
+  </data>
+  <data name="Stats_LastHitsDenies" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Stats_Latest" xml:space="preserve">
+    <value>Последний</value>
+  </data>
+  <data name="Stats_LeadLegend" xml:space="preserve">
+    <value>Мятная линия: преимущество вашей команды по душам · Заливка: пока вы были мертвы · Кольца: ваши смерти · Квадраты: захваченные (мятные) и потерянные (оранжевые) цели</value>
+  </data>
+  <data name="Stats_LeadNoteAhead" xml:space="preserve">
+    <value>Ваша команда ни разу не отставала и закончила с преимуществом в {0} душ.</value>
+  </data>
+  <data name="Stats_LeadNoteBehind" xml:space="preserve">
+    <value>Ваша команда закончила с отставанием в {0} душ.</value>
+  </data>
+  <data name="Stats_LeadNoteComeback" xml:space="preserve">
+    <value>Ваша команда отставала до {0}; с этого момента преимущество выросло до {1} душ за {2}.</value>
+  </data>
+  <data name="Stats_LeadSummary" xml:space="preserve">
+    <value>Впереди {0} матча · Убийства {1} – {2} · Цели {3} – {4} · Максимальное отставание {5} на {6}</value>
+  </data>
+  <data name="Stats_LeadUnavailable" xml:space="preserve">
+    <value>deadlock-api.com не дал данных о душах по ходу этого матча.</value>
+  </data>
+  <data name="Stats_LessThan" xml:space="preserve">
+    <value>Меньше, чем у {0}% игроков</value>
+  </data>
+  <data name="Stats_Level" xml:space="preserve">
+    <value>Уровень {0}</value>
+  </data>
+  <data name="Stats_Loading" xml:space="preserve">
+    <value>Запрос к deadlock-api.com…</value>
+  </data>
+  <data name="Stats_LongestLife" xml:space="preserve">
+    <value>Самая долгая жизнь</value>
+  </data>
+  <data name="Stats_Loss" xml:space="preserve">
+    <value>Поражение</value>
+  </data>
+  <data name="Stats_Losses" xml:space="preserve">
+    <value>Поражения</value>
+  </data>
+  <data name="Stats_MatchBreadcrumb" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Stats_MatchContext" xml:space="preserve">
+    <value>{0} · Уровень {1}</value>
+  </data>
+  <data name="Stats_MatchFailedTitle" xml:space="preserve">
+    <value>Матч не пришёл</value>
+  </data>
+  <data name="Stats_MatchHeaderContext" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Stats_MatchSpoken" xml:space="preserve">
+    <value>{0}, {1}, {2}, {3}, {4}</value>
+  </data>
+  <data name="Stats_Matches" xml:space="preserve">
+    <value>Матчи</value>
+  </data>
+  <data name="Stats_MatchesLast30" xml:space="preserve">
+    <value>Матчей за последние 30 дней: {0}</value>
+  </data>
+  <data name="Stats_MatchesShort" xml:space="preserve">
+    <value>Матчей: {0}</value>
+  </data>
+  <data name="Stats_MatesLegend" xml:space="preserve">
+    <value>Мятная точка: ваш процент побед с ним · Серая отметка: без него</value>
+  </data>
+  <data name="Stats_MatesNoteBest" xml:space="preserve">
+    <value>С {0} вы выигрываете чаще ({1}), чем в среднем.</value>
+  </data>
+  <data name="Stats_MatesNoteNone" xml:space="preserve">
+    <value>Пока ни у кого из союзников нет с тобой 5 матчей, или никто не превосходит ваш средний показатель.</value>
+  </data>
+  <data name="Stats_MedianShort" xml:space="preserve">
+    <value>Медиана {0}</value>
+  </data>
+  <data name="Stats_Met" xml:space="preserve">
+    <value>Матчи: {0}</value>
+  </data>
+  <data name="Stats_MetMost" xml:space="preserve">
+    <value>Игроки, с которыми вы встречаетесь чаще всего</value>
+  </data>
+  <data name="Stats_Minutes" xml:space="preserve">
+    <value>{0} мин</value>
+  </data>
+  <data name="Stats_ModeAll" xml:space="preserve">
+    <value>Все режимы</value>
+  </data>
+  <data name="Stats_ModeNormal" xml:space="preserve">
+    <value>Обычный</value>
+  </data>
+  <data name="Stats_ModeRanked" xml:space="preserve">
+    <value>Рейтинговый</value>
+  </data>
+  <data name="Stats_ModesName" xml:space="preserve">
+    <value>Режимы</value>
+  </data>
+  <data name="Stats_MoreThan" xml:space="preserve">
+    <value>Больше, чем у {0}% игроков</value>
+  </data>
+  <data name="Stats_MostPlayed" xml:space="preserve">
+    <value>Чаще всего</value>
+  </data>
+  <data name="Stats_MostlyHero" xml:space="preserve">
+    <value>В основном {0}</value>
+  </data>
+  <data name="Stats_NoAccountOnThisPc" xml:space="preserve">
+    <value>Ни один аккаунт Steam на этом ПК не играл в Deadlock. Найдите свой в поиске вверху по имени, ссылке на профиль или Steam ID.</value>
+  </data>
+  <data name="Stats_NoMatchesInPeriod" xml:space="preserve">
+    <value>В этом периоде нет матчей.</value>
+  </data>
+  <data name="Stats_NoMates" xml:space="preserve">
+    <value>В этом периоде нет союзников.</value>
+  </data>
+  <data name="Stats_NoPurchases" xml:space="preserve">
+    <value>У deadlock-api.com нет покупок за этого героя в этом периоде.</value>
+  </data>
+  <data name="Stats_NoRivals" xml:space="preserve">
+    <value>В этом периоде нет соперников.</value>
+  </data>
+  <data name="Stats_NobodyFound" xml:space="preserve">
+    <value>Никого не найдено. Попробуйте другое имя, ссылку на профиль или Steam ID.</value>
+  </data>
+  <data name="Stats_ObjectiveDamage" xml:space="preserve">
+    <value>Урон по целям</value>
+  </data>
+  <data name="Stats_ObjectiveDamagePerMinute" xml:space="preserve">
+    <value>Урон по целям в минуту</value>
+  </data>
+  <data name="Stats_Pair" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Stats_PeersNote" xml:space="preserve">
+    <value>С {0} вы выигрываете {1}: это ваша лучшая компания. Чаще всего вы играете с {2} ({3} матчей); ваш средний показатель {4}.</value>
+  </data>
+  <data name="Stats_Period30" xml:space="preserve">
+    <value>Последние 30 дней</value>
+  </data>
+  <data name="Stats_Period7" xml:space="preserve">
+    <value>Последние 7 дней</value>
+  </data>
+  <data name="Stats_Period90" xml:space="preserve">
+    <value>Последние 90 дней</value>
+  </data>
+  <data name="Stats_PeriodAll" xml:space="preserve">
+    <value>Всё время</value>
+  </data>
+  <data name="Stats_PeriodAtAGlance" xml:space="preserve">
+    <value>Период с первого взгляда</value>
+  </data>
+  <data name="Stats_PeriodName" xml:space="preserve">
+    <value>Период</value>
+  </data>
+  <data name="Stats_PeriodStart" xml:space="preserve">
+    <value>Начало периода</value>
+  </data>
+  <data name="Stats_PeriodSummary" xml:space="preserve">
+    <value>{0} матчей · {1} В {2} П · {3}</value>
+  </data>
+  <data name="Stats_PeriodSummaryShort" xml:space="preserve">
+    <value>{0} матчей · {1} В {2} П</value>
+  </data>
+  <data name="Stats_Place" xml:space="preserve">
+    <value>#{0}</value>
+  </data>
+  <data name="Stats_Played" xml:space="preserve">
+    <value>Сыграно</value>
+  </data>
+  <data name="Stats_PlayedOnThisPc" xml:space="preserve">
+    <value>Играл в Deadlock на этом ПК</value>
+  </data>
+  <data name="Stats_PlayedTime" xml:space="preserve">
+    <value>Сыграно: {0}</value>
+  </data>
+  <data name="Stats_PlayersMedian" xml:space="preserve">
+    <value>Медиана игроков: {0}</value>
+  </data>
+  <data name="Stats_Points" xml:space="preserve">
+    <value>{0} п. п.</value>
+  </data>
+  <data name="Stats_Position" xml:space="preserve">
+    <value>#{0}</value>
+  </data>
+  <data name="Stats_PositionAndLater" xml:space="preserve">
+    <value>#{0}+</value>
+  </data>
+  <data name="Stats_Rank" xml:space="preserve">
+    <value>Ранг</value>
+  </data>
+  <data name="Stats_RankHighest" xml:space="preserve">
+    <value>Самый высокий</value>
+  </data>
+  <data name="Stats_RankLowest" xml:space="preserve">
+    <value>Самый низкий</value>
+  </data>
+  <data name="Stats_RankNote" xml:space="preserve">
+    <value>Ваш ранг после последнего рейтингового матча: {0}.</value>
+  </data>
+  <data name="Stats_RankNoteUnranked" xml:space="preserve">
+    <value>Рейтинговых матчей пока нет. Когда вы закончите калибровочные, здесь появится ваше место.</value>
+  </data>
+  <data name="Stats_RankWithSubrank" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="Stats_RankedAndNormal" xml:space="preserve">
+    <value>Рейтинговые и обычные</value>
+  </data>
+  <data name="Stats_RankedNote" xml:space="preserve">
+    <value>Среди {2} игроков вы выделились по показателю «{0}» и отстали по показателю «{1}».</value>
+  </data>
+  <data name="Stats_RecentMatches" xml:space="preserve">
+    <value>Недавние матчи</value>
+  </data>
+  <data name="Stats_ResultFilterName" xml:space="preserve">
+    <value>Результат</value>
+  </data>
+  <data name="Stats_Rivals" xml:space="preserve">
+    <value>Соперники</value>
+  </data>
+  <data name="Stats_RivalsNote" xml:space="preserve">
+    <value>Если против кого-то меньше 5 матчей, цифра мало о чём говорит.</value>
+  </data>
+  <data name="Stats_SameTeam" xml:space="preserve">
+    <value>В вашей команде</value>
+  </data>
+  <data name="Stats_SampleNote" xml:space="preserve">
+    <value>Данные с deadlock-api.com: они берутся из записанных там матчей, а не из всех, что вы сыграли. Ваш последний матч может появиться в течение суток.</value>
+  </data>
+  <data name="Stats_Scoreboard" xml:space="preserve">
+    <value>Таблица результатов</value>
+  </data>
+  <data name="Stats_SearchName" xml:space="preserve">
+    <value>Найти другого игрока или матч</value>
+  </data>
+  <data name="Stats_SearchPlaceholder" xml:space="preserve">
+    <value>Найти другого игрока или матч</value>
+  </data>
+  <data name="Stats_SectionUnavailable" xml:space="preserve">
+    <value>deadlock-api.com не дал этот раздел.</value>
+  </data>
+  <data name="Stats_Sessions" xml:space="preserve">
+    <value>Матч за матчем</value>
+  </data>
+  <data name="Stats_SessionsBest" xml:space="preserve">
+    <value>Вы играете лучше всего в {0}-м матче сессии.</value>
+  </data>
+  <data name="Stats_SessionsBestAndDrop" xml:space="preserve">
+    <value>Вы играете лучше всего в {0}-м матче сессии. Начиная с {1}-го подряд вы выигрываете меньше половины.</value>
+  </data>
+  <data name="Stats_SessionsFewMatches" xml:space="preserve">
+    <value>Сыграйте больше сессий, чтобы увидеть, когда вы играете лучше всего.</value>
+  </data>
+  <data name="Stats_SessionsSubtitle" xml:space="preserve">
+    <value>Процент побед по номеру матча в игровой сессии</value>
+  </data>
+  <data name="Stats_ShowOlder" xml:space="preserve">
+    <value>Показать более старые</value>
+  </data>
+  <data name="Stats_Showing" xml:space="preserve">
+    <value>Показано {0} из {1}</value>
+  </data>
+  <data name="Stats_SixtyAgo" xml:space="preserve">
+    <value>60 матчей назад</value>
+  </data>
+  <data name="Stats_Solo" xml:space="preserve">
+    <value>В одиночку</value>
+  </data>
+  <data name="Stats_SoulLead" xml:space="preserve">
+    <value>Преимущество по душам</value>
+  </data>
+  <data name="Stats_Souls" xml:space="preserve">
+    <value>Души</value>
+  </data>
+  <data name="Stats_SoulsPerMatch" xml:space="preserve">
+    <value>{0} за матч</value>
+  </data>
+  <data name="Stats_SoulsPerMinute" xml:space="preserve">
+    <value>Души в минуту</value>
+  </data>
+  <data name="Stats_SoulsPerMinuteShort" xml:space="preserve">
+    <value>Души/мин</value>
+  </data>
+  <data name="Stats_SoulsPerMinuteValue" xml:space="preserve">
+    <value>{0} душ/мин</value>
+  </data>
+  <data name="Stats_StripLegend" xml:space="preserve">
+    <value>Победа идёт вверх · Поражение висит вниз</value>
+  </data>
+  <data name="Stats_StripNote" xml:space="preserve">
+    <value>Ваш лучший день: {0}, выиграно {1} из {2}. Самая длинная серия периода: {3} побед.</value>
+  </data>
+  <data name="Stats_StripNoteStreak" xml:space="preserve">
+    <value>Самая длинная серия периода: {0} побед.</value>
+  </data>
+  <data name="Stats_TabHeroes" xml:space="preserve">
+    <value>Герои</value>
+  </data>
+  <data name="Stats_TabMatches" xml:space="preserve">
+    <value>Матчи</value>
+  </data>
+  <data name="Stats_TabOverview" xml:space="preserve">
+    <value>Обзор</value>
+  </data>
+  <data name="Stats_TabPeers" xml:space="preserve">
+    <value>Союзники</value>
+  </data>
+  <data name="Stats_TabsName" xml:space="preserve">
+    <value>Разделы статистики</value>
+  </data>
+  <data name="Stats_TeamLost" xml:space="preserve">
+    <value>Проиграла</value>
+  </data>
+  <data name="Stats_TeamSummary" xml:space="preserve">
+    <value>{0} убийств · {1} душ</value>
+  </data>
+  <data name="Stats_TeamWon" xml:space="preserve">
+    <value>Победила</value>
+  </data>
+  <data name="Stats_Thousands" xml:space="preserve">
+    <value>{0} к</value>
+  </data>
+  <data name="Stats_TimeDead" xml:space="preserve">
+    <value>Время в смерти</value>
+  </data>
+  <data name="Stats_Today" xml:space="preserve">
+    <value>Сегодня</value>
+  </data>
+  <data name="Stats_Together" xml:space="preserve">
+    <value>Вместе: {0}</value>
+  </data>
+  <data name="Stats_TrackedSince" xml:space="preserve">
+    <value>Записано с {0}</value>
+  </data>
+  <data name="Stats_Unranked" xml:space="preserve">
+    <value>Без ранга</value>
+  </data>
+  <data name="Stats_UsualBuild" xml:space="preserve">
+    <value>Ваша обычная сборка</value>
+  </data>
+  <data name="Stats_VersusLegend" xml:space="preserve">
+    <value>Мятная точка: вы · Серая отметка: медиана · Полоса: средняя половина игроков</value>
+  </data>
+  <data name="Stats_VersusLoading" xml:space="preserve">
+    <value>Сравнение с игроками за последние 3 дня… это займёт несколько секунд.</value>
+  </data>
+  <data name="Stats_VersusNote" xml:space="preserve">
+    <value>Вы выделяетесь по показателю «{0}» и отстаёте по показателю «{1}».</value>
+  </data>
+  <data name="Stats_VersusSubtitle" xml:space="preserve">
+    <value>Ваш типичный матч среди игроков за последние 3 дня</value>
+  </data>
+  <data name="Stats_VersusTitle" xml:space="preserve">
+    <value>Против всех</value>
+  </data>
+  <data name="Stats_VersusUnavailable" xml:space="preserve">
+    <value>deadlock-api.com не дал сравнение с другими игроками. Повторите позже.</value>
+  </data>
+  <data name="Stats_VersusWithHero" xml:space="preserve">
+    <value>Против всех на этом герое</value>
+  </data>
+  <data name="Stats_Win" xml:space="preserve">
+    <value>Победа</value>
+  </data>
+  <data name="Stats_WinRate" xml:space="preserve">
+    <value>Победы</value>
+  </data>
+  <data name="Stats_Wins" xml:space="preserve">
+    <value>Победы</value>
+  </data>
+  <data name="Stats_WinsLosses" xml:space="preserve">
+    <value>{0} В · {1} П</value>
+  </data>
+  <data name="Stats_WithdrawnTitle" xml:space="preserve">
+    <value>Разрешение для статистики отозвано</value>
+  </data>
+  <data name="Stats_WonOf" xml:space="preserve">
+    <value>{0} из {1}</value>
+  </data>
+  <data name="Stats_YourFigures" xml:space="preserve">
+    <value>Ваши показатели в матче</value>
+  </data>
+  <data name="Stats_YourHeroes" xml:space="preserve">
+    <value>Ваши герои</value>
+  </data>
+  <data name="Stats_YourTeam" xml:space="preserve">
+    <value>Ваша команда</value>
+  </data>
+  <data name="Stats_FormLegend" xml:space="preserve">
+    <value>Пунктир: ваше среднее, {0}</value>
+  </data>
+  <data name="Stats_KdaLetters" xml:space="preserve">
+    <value>У / С / П</value>
+  </data>
+  <data name="Stats_Player" xml:space="preserve">
+    <value>Игрок</value>
+  </data>
+  <data name="Stats_HeroDamage" xml:space="preserve">
+    <value>Урон героям</value>
+  </data>
+  <data name="Stats_VersusYourAverage" xml:space="preserve">
+    <value>Против вашего среднего</value>
+  </data>
+  <data name="Stats_Time" xml:space="preserve">
+    <value>Время</value>
+  </data>
+  <data name="Stats_MatchNumber" xml:space="preserve">
+    <value>Матч {0}</value>
+  </data>
+  <data name="Stats_OpenThisMatch" xml:space="preserve">
+    <value>Открыть матч с этим номером</value>
+  </data>
+  <data name="Stats_LeadLegendWinner" xml:space="preserve">
+    <value>Мятная линия: преимущество победившей команды по душам · Квадраты: захваченные (мятные) и потерянные (оранжевые) цели</value>
+  </data>
+  <data name="Stats_TeamNumber" xml:space="preserve">
+    <value>Команда {0}</value>
+  </data>
+  <data name="Stats_Refresh" xml:space="preserve">
+    <value>Запросить данные снова</value>
+  </data>
+  <data name="Stats_CurrentAccount" xml:space="preserve">
+    <value>Показан сейчас</value>
+  </data>
+  <data name="Stats_ThisIsMe" xml:space="preserve">
+    <value>Это я</value>
   </data>
 </root>

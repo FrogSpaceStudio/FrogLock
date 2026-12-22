@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using FrogLock.Core.Catalog;
+using FrogLock.Core.Deployment;
 using FrogLock.Core.Profiles;
 using FrogLock.Desktop.Controls;
 using FrogLock.Desktop.Features.Explore;
@@ -45,6 +46,8 @@ public sealed partial class LibraryRow : ObservableObject
 
     public EntryOrigin Origin { get; init; }
 
+    public bool IsSound { get; init; }
+
     public bool HasUpdate => UpdateText is not null || Stage is UpdateStage.NeedsChoice or UpdateStage.NeedsReview;
 
     [ObservableProperty]
@@ -65,6 +68,8 @@ public sealed partial class LibraryRow : ObservableObject
     [NotifyPropertyChangedFor(nameof(Tag), nameof(HasTag), nameof(ShowsTag), nameof(KindKey))]
     public partial CatalogKind? Kind { get; set; }
 
+    public bool IsHud => Kind == CatalogKind.Hud;
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ByLine))]
     public partial string? Author { get; set; }
@@ -72,13 +77,46 @@ public sealed partial class LibraryRow : ObservableObject
     [ObservableProperty]
     public partial CatalogItem? Published { get; set; }
 
+    public DateTimeOffset ChangedAt { get; set; }
+
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(DownloadsText), nameof(HasDownloads))]
-    public partial long? Downloads { get; set; }
+    [NotifyPropertyChangedFor(nameof(HasConflict), nameof(ConflictText), nameof(IsCovered), nameof(IsOnTop), nameof(AccessibleName))]
+    public partial ModConflict? Conflict { get; set; }
 
-    public string DownloadsText => Downloads is { } count ? Formats.Count(count) : "";
+    public bool HasConflict => Conflict is not null;
 
-    public bool HasDownloads => Downloads is not null;
+    public bool IsCovered => Conflict is { IsCovered: true };
+
+    public bool IsOnTop => Conflict is { IsCovered: false };
+
+    public string? ConflictText => Conflict?.Text;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(LoadNumberText))]
+    public partial int? LoadNumber { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(LoadNumberText))]
+    public partial int? ShownNumber { get; set; }
+
+    public string LoadNumberText => (ShownNumber ?? LoadNumber)?.ToString(System.Globalization.CultureInfo.CurrentCulture) ?? "";
+
+    [ObservableProperty]
+    public partial bool StartsDeactivated { get; set; }
+
+    [ObservableProperty]
+    public partial bool CanGoUp { get; set; }
+
+    [ObservableProperty]
+    public partial bool CanGoDown { get; set; }
+
+    [ObservableProperty]
+    public partial bool CanReorder { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsDragged { get; set; }
+
+    public bool IsInGlobal => ChosenAt?.Layer == Layer.Global;
 
     public string? Tag => Hero ?? (Kind is { } kind ? CatalogCard.KindText(kind) : Origin == EntryOrigin.Local ? Strings.Library_LocalFile : null);
 
@@ -100,7 +138,9 @@ public sealed partial class LibraryRow : ObservableObject
 
     public bool ShowsSwitch => !ShowsReview && !ShowsPick;
 
-    public bool ShowsReview => !IsChosen && CannotChoose == ChoiceBlock.ReviewRequired;
+    public bool ShowsReview => CannotChoose == ChoiceBlock.ReviewRequired;
+
+    public bool NeedsApproval => CannotChoose == ChoiceBlock.ReviewRequired;
 
     public bool ShowsPick => !IsChosen && CannotChoose == ChoiceBlock.WaitingForSelection;
 
@@ -128,7 +168,7 @@ public sealed partial class LibraryRow : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanChoose), nameof(Status), nameof(ChooseReason), nameof(AccessibleName), nameof(ShowsCardStatus), nameof(ShowsTag))]
-    [NotifyPropertyChangedFor(nameof(ShowsSwitch), nameof(ShowsReview), nameof(ShowsPick))]
+    [NotifyPropertyChangedFor(nameof(ShowsSwitch), nameof(ShowsReview), nameof(ShowsPick), nameof(NeedsApproval))]
     public partial ChoiceBlock? CannotChoose { get; private set; }
 
     [ObservableProperty]
@@ -169,6 +209,7 @@ public sealed partial class LibraryRow : ObservableObject
     };
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsInGlobal), nameof(AccessibleName))]
     public partial Placement? ChosenAt { get; private set; }
 
     [ObservableProperty]
@@ -211,9 +252,11 @@ public sealed partial class LibraryRow : ObservableObject
         : Strings.Common_PendAdd;
 
     public string AccessibleName =>
-        Localized.Format(Strings.Library_Of2, Name, DualMark.Describe(IsChosen, Applied, Observed, CheckedAt), Position, Total, (ChooseReason is { } reason && !IsChosen ? ". " + reason : ""), (UpdateText is { } update ? ". " + update : UpdatePlateText is { } plate ? ". " + plate : ""));
+        Localized.Format(Strings.Library_Of2, Name, DualMark.Describe(IsChosen, Applied, Observed, CheckedAt), Position, Total, (ChooseReason is { } reason && !IsChosen ? ". " + reason : ""), (UpdateText is { } update ? ". " + update : UpdatePlateText is { } plate ? ". " + plate : ""))
+        + (IsInGlobal ? ". " + Strings.Common_Global : "")
+        + (ConflictText is { } conflict ? ". " + conflict : "");
 
-    internal void Update(EntryFacts? facts, DateTimeOffset? observedAt)
+    internal void Update(EntryFacts? facts, DateTimeOffset? observedAt, bool writing = false)
     {
         _updating = true;
         try
@@ -222,7 +265,7 @@ public sealed partial class LibraryRow : ObservableObject
             ChosenAt = facts?.Chosen;
             Pending = facts?.Pending;
             CannotChoose = facts?.CannotChoose;
-            (Applied, Observed) = facts?.Game switch
+            (Applied, var observed) = facts?.Game switch
             {
                 InGame.Applied { Disk: DiskState.Matches } => (AppliedMark.Applied, DiskObservation.Matches),
                 InGame.Applied { Disk: DiskState.ChangedOutside } => (AppliedMark.Applied, DiskObservation.ChangedOutside),
@@ -230,7 +273,11 @@ public sealed partial class LibraryRow : ObservableObject
                 InGame.NotApplied => (AppliedMark.NotApplied, DiskObservation.Matches),
                 _ => (AppliedMark.NotApplied, DiskObservation.Unchecked),
             };
-            CheckedAt = Observed == DiskObservation.Unchecked ? null : observedAt;
+            if (!writing || observed is not (DiskObservation.ChangedOutside or DiskObservation.MissingFromGame))
+            {
+                Observed = observed;
+                CheckedAt = observed == DiskObservation.Unchecked ? null : observedAt;
+            }
         }
         finally
         {

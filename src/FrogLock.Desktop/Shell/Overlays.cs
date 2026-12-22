@@ -57,6 +57,24 @@ public sealed partial class Overlays(Func<Route, ScreenViewModel> create) : Obse
         }
     }
 
+    public async Task ShowAsync(Route route, CancellationToken cancellationToken)
+    {
+        var opened = await OpenWhenFreeAsync(route, cancellationToken);
+        var closed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        void OnChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (!ReferenceEquals(Current, opened))
+            {
+                PropertyChanged -= OnChanged;
+                closed.TrySetResult();
+            }
+        }
+
+        PropertyChanged += OnChanged;
+        OnChanged(this, new PropertyChangedEventArgs(nameof(Current)));
+        await closed.Task.WaitAsync(cancellationToken);
+    }
+
     public void Close()
     {
         if (Current is not { } screen)

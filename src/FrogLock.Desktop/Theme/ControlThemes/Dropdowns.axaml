@@ -18,13 +18,13 @@
                         IsChecked="{Binding IsOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
                         AutomationProperties.Name="{TemplateBinding SpokenName}">
             <Grid ColumnDefinitions="Auto,*,Auto">
-              <Panel Width="{DynamicResource IconRow}" Height="{DynamicResource IconRow}" Margin="{DynamicResource DropdownIconGap}"
+              <Panel Name="PART_Icon" Width="{DynamicResource IconRow}" Height="{DynamicResource IconRow}" Margin="{DynamicResource DropdownIconGap}"
                      IsVisible="{TemplateBinding Icon, Converter={x:Static ObjectConverters.IsNotNull}}">
                 <Viewbox Classes="glyph" IsVisible="{Binding !#PART_Image.HasImage}"><Path Data="{TemplateBinding Icon}" /></Viewbox>
                 <controls:ImageSlot Name="PART_Image" Source="{TemplateBinding Image}" />
               </Panel>
-              <TextBlock Grid.Column="1" Text="{TemplateBinding Text}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="{DynamicResource DropdownTextMaxWidth}" HorizontalAlignment="Left" />
-              <Path Grid.Column="2" Classes="disclosure" Margin="{DynamicResource DropdownArrowGap}" />
+              <TextBlock Name="PART_Text" Grid.Column="1" Text="{TemplateBinding Text}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="{DynamicResource DropdownTextMaxWidth}" HorizontalAlignment="Left" />
+              <Path Name="PART_Arrow" Grid.Column="2" Classes="disclosure" Margin="{DynamicResource DropdownArrowGap}" />
             </Grid>
           </ToggleButton>
           <Popup Name="PART_Popup"
@@ -48,6 +48,12 @@
     </Setter>
     <Style Selector="^[IsMarked=True] /template/ ToggleButton#PART_Toggle">
       <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="^.more /template/ Panel#PART_Icon">
+      <Setter Property="Margin" Value="0" />
+    </Style>
+    <Style Selector="^.more /template/ TextBlock#PART_Text, ^.more /template/ Path#PART_Arrow">
+      <Setter Property="IsVisible" Value="False" />
     </Style>
   </ControlTheme>
 
@@ -101,6 +107,7 @@
       <ControlTemplate>
         <Panel>
           <Border Name="PART_Segment"
+                  Background="Transparent"
                   BorderBrush="Transparent"
                   BorderThickness="{DynamicResource BorderThin}"
                   CornerRadius="{DynamicResource RadiusControl}">
@@ -124,6 +131,16 @@
     </Style>
     <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
       <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+      <Setter Property="Cursor" Value="Arrow" />
+    </Style>
+    <Style Selector="^:disabled:selected">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="^:disabled:selected /template/ Border#PART_Segment">
+      <Setter Property="BorderBrush" Value="Transparent" />
     </Style>
   </ControlTheme>
 

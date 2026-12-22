@@ -8,12 +8,12 @@ namespace FrogLock.Core.Profiles;
 
 public sealed class ApplyModUpdate(IProfileStore profiles, ILibraryStore library, AcceptUpdate accept, IBlobStore blobs, IWriteBatch writes, TimeProvider time)
 {
-    public Task<ModUpdateApplied> ExecuteAsync(Guid entryId, Guid? setId, CancellationToken cancellationToken)
+    public Task<ModUpdateApplied> ExecuteAsync(Guid entryId, IReadOnlyList<Guid>? setIds, CancellationToken cancellationToken)
     {
-        accept.Prepare(library.Find(entryId), setId);
+        accept.Prepare(library.Find(entryId), setIds);
         return writes.ExecuteAsync(batch =>
         {
-            var update = accept.Prepare(library.Find(batch, entryId), setId);
+            var update = accept.Prepare(library.Find(batch, entryId), setIds);
             accept.Write(batch, update);
 
             var entries = library.Entries();

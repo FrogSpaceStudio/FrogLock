@@ -1,8 +1,18 @@
 <Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:FrogLock.Desktop.Controls">
   <Styles.Resources>
     <ResourceDictionary>
       <x:Boolean x:Key="ScrollBarsAutoHide">True</x:Boolean>
+      <Transitions x:Key="FadeTransitions">
+        <DoubleTransition Property="{x:Static Visual.OpacityProperty}" Duration="0:0:0.14" Easing="CubicEaseOut" />
+      </Transitions>
+      <Transitions x:Key="MoveTransitions">
+        <TransformOperationsTransition Property="{x:Static Visual.RenderTransformProperty}" Duration="0:0:0.22" Easing="CubicEaseOut" />
+      </Transitions>
+      <Transitions x:Key="IslandTransitions">
+        <DoubleTransition Property="{x:Static controls:Island.OpennessProperty}" Duration="0:0:0.32" Easing="CubicEaseInOut" />
+      </Transitions>
     </ResourceDictionary>
   </Styles.Resources>
 
@@ -11,5 +21,13 @@
   </Style>
   <Style Selector="ListBox, TextBox">
     <Setter Property="ScrollViewer.AllowAutoHide" Value="{DynamicResource ScrollBarsAutoHide}" />
+  </Style>
+
+  <Style Selector=":is(Control).slides, controls|DenseList.slides ListBoxItem">
+    <Setter Property="Transitions" Value="{DynamicResource MoveTransitions}" />
+  </Style>
+
+  <Style Selector=":is(Control).fades, controls|ImageSlot">
+    <Setter Property="Transitions" Value="{DynamicResource FadeTransitions}" />
   </Style>
 </Styles>

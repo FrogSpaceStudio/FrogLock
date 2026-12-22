@@ -433,8 +433,12 @@ public sealed partial class ModDetailViewModel(
         DownloadStage.Installed => Strings.ModDetail_ViewInLibrary,
         DownloadStage.UpdateAvailable => Strings.ModDetail_Update,
         DownloadStage.InProgress => ProgressLabel ?? Strings.ModDetail_Download,
-        _ => Detail?.Profile.Release.Files.Count > 1 ? Strings.ModDetail_ChooseFiles : Strings.ModDetail_Download,
+        _ when Detail?.Profile.Release.Files.Count > 1 => Strings.ModDetail_ChooseFiles,
+        DownloadStage.Ready when IsPaused(state.Snapshot) => Strings.Downloads_Resume,
+        _ => Strings.ModDetail_Download,
     };
+
+    private bool IsPaused(AppSnapshot snapshot) => snapshot.PausedDownloads.Any(job => job.Source.Item == item);
 
     public bool CanDownload => Stage is DownloadStage.Ready or DownloadStage.Installed or DownloadStage.UpdateAvailable;
 
@@ -537,14 +541,16 @@ public sealed partial class ModDetailViewModel(
             }
 
             var snapshot = state.Snapshot;
-            if (Installed(snapshot) is { } entry && entry.ImportedAt >= _visitedAt)
+            var installed = Installed(snapshot);
+            if (installed is not null && snapshot.ReviewRequired.Any(pending => pending.Id == installed.Id))
             {
-                if (snapshot.ReviewRequired.Any(pending => pending.Id == entry.Id))
-                {
-                    return new(Strings.ModDetail_DownloadedNeedsReview, StatusKind.ReviewRequired);
-                }
+                return new(snapshot.Facts.GetValueOrDefault(installed.Id)?.Chosen is not null ? Strings.ModDetail_ActiveNeedsReview : Strings.ModDetail_DownloadedNeedsReview,
+                    StatusKind.ReviewRequired);
+            }
 
-                return snapshot.Facts.TryGetValue(entry.Id, out var facts) && facts.Chosen is not null && snapshot.Chosen is { } profile
+            if (installed is not null && installed.ImportedAt >= _visitedAt)
+            {
+                return snapshot.Facts.TryGetValue(installed.Id, out var facts) && facts.Chosen is not null && snapshot.Chosen is { } profile
                     ? new(Localized.Format(Strings.ModDetail_DownloadedAndActive, profile.Name), StatusKind.Prepared)
                     : new(Strings.ModDetail_DownloadedNotActive, StatusKind.Prepared);
             }
@@ -554,11 +560,17 @@ public sealed partial class ModDetailViewModel(
                 return null;
             }
 
-            var latest = snapshot.Recent
-                .Where(operation => operation.CreatedAt >= _visitedAt && snapshot.DownloadOf(operation)?.Source.Item == item)
+            if (installed is null && IsPaused(snapshot))
+            {
+                return new(Strings.Downloads_PausedDetail, StatusKind.Pending);
+            }
+
+            var failed = snapshot.FailedOperations
+                .Where(operation => operation.State == OperationState.Failed && (installed is null || operation.CreatedAt >= _visitedAt)
+                    && snapshot.DownloadOf(operation)?.Source.Item == item)
                 .MaxBy(operation => operation.CreatedAt);
-            return latest?.State == OperationState.Failed
-                ? new(latest.Failure is { } failure ? FailureTexts.Of(failure)
+            return failed is not null
+                ? new(failed.Failure is { } failure ? FailureTexts.Of(failure)
                     : Localized.Format(Strings.ModDetail_CouldNotInstallYourLibrary, Detail?.Profile.Item.Name ?? Strings.ModDetail_TheMod),
                     StatusKind.Failed)
                 : null;

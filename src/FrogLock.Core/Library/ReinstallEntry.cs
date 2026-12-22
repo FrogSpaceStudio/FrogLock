@@ -46,7 +46,7 @@ public sealed class ReinstallEntry(
 
         if (entry.Packages.Where(broken.Contains).ToList() is { Count: > 0 } packages)
         {
-            if (entry.Release is not { } release)
+            if (entry.Release is not { CameFromAnotherManager: false } release)
             {
                 return new(ReinstallOutcome.MissingOriginal, artifacts.Count, broken.Count, []);
             }

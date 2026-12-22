@@ -324,6 +324,24 @@ internal sealed class GbFile
 
     [JsonPropertyName("_sDownloadUrl")]
     public string? DownloadUrl { get; init; }
+
+    [JsonPropertyName("_nDownloadCount")]
+    public long? DownloadCount { get; init; }
+
+    [JsonPropertyName("_sDescription")]
+    public string? Description { get; init; }
+}
+
+internal sealed class GbRelease
+{
+    [JsonPropertyName("_idRow")]
+    public long? Id { get; init; }
+
+    [JsonPropertyName("_sVersion")]
+    public string? Version { get; init; }
+
+    [JsonPropertyName("_aFiles")]
+    public IReadOnlyList<GbFile>? Files { get; init; }
 }
 
 internal sealed class GbDownloadPage
@@ -347,6 +365,7 @@ internal sealed class GbDownloadPage
 [JsonSerializable(typeof(List<GbCategoryRow>))]
 [JsonSerializable(typeof(List<GbStatus>))]
 [JsonSerializable(typeof(List<GbCardFacts>))]
+[JsonSerializable(typeof(List<GbRelease>))]
 [JsonSerializable(typeof(GbUpdates))]
 internal sealed partial class GameBananaJsonContext : JsonSerializerContext
 {

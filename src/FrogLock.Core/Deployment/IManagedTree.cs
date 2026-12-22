@@ -1,3 +1,5 @@
+using FrogLock.Core.Common;
+
 namespace FrogLock.Core.Deployment;
 
 public interface IManagedTree
@@ -24,6 +26,8 @@ public interface IManagedTree
 
     ForeignContent.CopiedOut CopyOut(StepPath from, string destinationFolder, FileIdentity expected);
 
+    Task<RecycledOriginal> RecycleOriginalAsync(string path, Func<Sha256, Task<bool>> isStored, CancellationToken cancellationToken);
+
     ManagedManifest? ReadManifest();
 
     byte[]? Read(Guid operation, StepPath path);
@@ -41,6 +45,17 @@ public interface IManagedTree
     bool DeleteIfUnchanged(Guid operation, StepPath path, FileIdentity identity);
 
     void RemoveEmptyFolders(Guid operation);
+}
+
+public sealed record RecycledOriginal(OriginalFate Fate, long Size);
+
+public enum OriginalFate
+{
+    Recycled,
+
+    Gone,
+
+    Kept,
 }
 
 public sealed record DisplacedGameInfo(string Sha256, FileIdentity Identity, bool AsExpected);

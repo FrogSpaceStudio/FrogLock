@@ -1,0 +1,305 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:stats="using:FrogLock.Desktop.Features.Stats"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             xmlns:shell="using:FrogLock.Desktop.Shell"
+             x:Class="FrogLock.Desktop.Features.Stats.StatsView"
+             x:DataType="stats:StatsViewModel"
+             AutomationProperties.Name="{x:Static loc:Strings.Shell_Stats}">
+  <UserControl.Styles>
+    <StyleInclude Source="avares://FrogLock.Desktop/Features/Stats/StatsStyles.axaml" />
+    <Style Selector="Panel#HeaderRow">
+      <Setter Property="Margin" Value="{DynamicResource StatsHeaderReserve}" />
+    </Style>
+    <Style Selector="Panel#HeaderRow[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Margin" Value="0" />
+    </Style>
+    <Style Selector="TextBlock#AllTimeLabel">
+      <Setter Property="DockPanel.Dock" Value="Left" />
+      <Setter Property="Margin" Value="{DynamicResource StatsStripPadding}" />
+    </Style>
+    <Style Selector="TextBlock#AllTimeLabel[(shell|WindowLayout.Mode)=Medium], TextBlock#AllTimeLabel[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="DockPanel.Dock" Value="Top" />
+      <Setter Property="Margin" Value="{DynamicResource StatsStripTopPadding}" />
+    </Style>
+    <Style Selector="controls|ImageSlot#BannerHero[(shell|WindowLayout.Mode)=Medium], controls|ImageSlot#BannerHero[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Border.avatar">
+      <Setter Property="Width" Value="{DynamicResource StatsAvatarSize}" />
+      <Setter Property="Height" Value="{DynamicResource StatsAvatarSize}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusStatsAvatar}" />
+      <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+      <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <Style Selector="Button.player">
+      <Setter Property="Theme" Value="{DynamicResource FlatButton}" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="MinHeight" Value="{DynamicResource StatsHeroRowHeight}" />
+    </Style>
+  </UserControl.Styles>
+
+  <UserControl.Resources>
+    <DataTemplate x:Key="PlayerTemplate" x:DataType="stats:PlayerChoice">
+      <Button Classes="player" Command="{Binding Choose}" AutomationProperties.Name="{Binding Spoken}">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space3}">
+          <Border Width="{DynamicResource StatsSmallHeadSize}" Height="{DynamicResource StatsSmallHeadSize}" CornerRadius="{DynamicResource RadiusAvatar}"
+                  Background="{DynamicResource SelectionBrush}" ClipToBounds="True">
+            <controls:ImageSlot Source="{Binding Avatar}">
+              <TextBlock Classes="meta" Text="{Binding Initials}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </controls:ImageSlot>
+          </Border>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <TextBlock Classes="label" Text="{Binding Name}" />
+            <TextBlock Classes="meta" Foreground="{DynamicResource TextMutedBrush}" Text="{Binding Detail}" />
+          </StackPanel>
+          <Viewbox Grid.Column="2" Classes="glyph brand" IsVisible="{Binding IsCurrent}"><Path Data="{DynamicResource IconCheck}" /></Viewbox>
+        </Grid>
+      </Button>
+    </DataTemplate>
+    <DataTemplate x:Key="PlayerSkeletonTemplate" x:DataType="x:Int32">
+      <Border MinHeight="{DynamicResource StatsHeroRowHeight}" Padding="{DynamicResource CellPadding}">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+          <Border Width="{DynamicResource StatsSmallHeadSize}" Height="{DynamicResource StatsSmallHeadSize}" CornerRadius="{DynamicResource RadiusAvatar}"
+                  Background="{DynamicResource SelectionBrush}" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <Panel Height="{DynamicResource LineHeightBody}">
+              <Border Classes="skeleton-line" />
+            </Panel>
+            <Panel Height="{DynamicResource LineHeightMeta}">
+              <Border Classes="skeleton-line" Margin="{DynamicResource SkeletonShortLine}" />
+            </Panel>
+          </StackPanel>
+        </Grid>
+      </Border>
+    </DataTemplate>
+    <DataTemplate x:Key="AccountsTemplate" x:DataType="stats:StatsViewModel">
+      <ScrollViewer MaxHeight="{DynamicResource StatsResultsMaxHeight}" MinWidth="{DynamicResource StatsAccountsMinWidth}">
+        <ItemsControl ItemsSource="{Binding Accounts}" ItemTemplate="{StaticResource PlayerTemplate}" />
+      </ScrollViewer>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Padding="{DynamicResource ScrollbarRoom}" Margin="{DynamicResource StatsHeaderGap}">
+      <Panel Name="HeaderRow" MinHeight="{DynamicResource BarHeight}">
+        <TextBox Name="QueryBox"
+                 HorizontalAlignment="Stretch"
+                 MaxWidth="{DynamicResource BarSearchMaxWidth}"
+                 MinHeight="{DynamicResource BarHeight}"
+                 VerticalContentAlignment="Center"
+                 Text="{Binding Query}"
+                 PlaceholderText="{x:Static loc:Strings.Stats_SearchPlaceholder}"
+                 AutomationProperties.Name="{x:Static loc:Strings.Stats_SearchName}"
+                 IsVisible="{Binding !IsWithdrawn}">
+          <TextBox.KeyBindings>
+            <KeyBinding Gesture="Enter" Command="{Binding SearchCommand}" />
+            <KeyBinding Gesture="Escape" Command="{Binding CloseSearchCommand}" />
+          </TextBox.KeyBindings>
+          <TextBox.InnerLeftContent>
+            <Viewbox Classes="glyph small" Margin="{DynamicResource CellPadding}">
+              <Path Data="{DynamicResource IconExplore}" />
+            </Viewbox>
+          </TextBox.InnerLeftContent>
+        </TextBox>
+      </Panel>
+    </Border>
+
+  <Panel>
+    <Panel ZIndex="1" Margin="{DynamicResource ScrollbarRoom}">
+      <Border Name="Results" Classes="tray" HorizontalAlignment="Stretch" VerticalAlignment="Top" Margin="{DynamicResource StatsResultsInset}"
+              BorderBrush="{DynamicResource BorderBrush}" BorderThickness="{DynamicResource BorderThin}"
+              MaxWidth="{DynamicResource BarSearchMaxWidth}" IsVisible="{Binding ShowsSearchTray}">
+        <StackPanel Spacing="{DynamicResource Space1}">
+          <Panel>
+            <ScrollViewer MaxHeight="{DynamicResource StatsResultsMaxHeight}">
+              <ItemsControl Name="ResultList" ItemsSource="{Binding QueryResults}" ItemTemplate="{StaticResource PlayerTemplate}" />
+            </ScrollViewer>
+            <ItemsControl ItemsSource="{x:Static stats:StatsViewModel.SkeletonRows}" ItemTemplate="{StaticResource PlayerSkeletonTemplate}"
+                          IsVisible="{Binding ShowsSearchWait}"
+                          AutomationProperties.Name="{x:Static loc:Strings.Stats_Loading}" AutomationProperties.LiveSetting="Polite" />
+          </Panel>
+          <TextBlock Classes="meta" TextWrapping="Wrap" Text="{Binding QueryNote}" IsVisible="{Binding QueryNote, Converter={x:Static ObjectConverters.IsNotNull}}"
+                     AutomationProperties.LiveSetting="Polite" />
+          <Button Theme="{DynamicResource FlatButton}" HorizontalAlignment="Right" Content="{x:Static loc:Strings.Common_Close}" Click="OnCloseClick" />
+        </StackPanel>
+      </Border>
+      <controls:Island Margin="{DynamicResource IslandInset}" IsActive="{Binding IsAsking}" Text="{x:Static loc:Strings.Stats_Loading}" />
+    </Panel>
+
+  <ScrollViewer Name="PageScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="{DynamicResource ScrollbarRoom}">
+    <StackPanel Spacing="{DynamicResource Space4}">
+
+      <Border Classes="card" IsVisible="{Binding HasNoAccount}" MaxWidth="{DynamicResource OverlayMaxWidth}" HorizontalAlignment="Center">
+        <TextBlock Classes="body" TextWrapping="Wrap" Text="{x:Static loc:Strings.Stats_NoAccountOnThisPc}" />
+      </Border>
+
+      <Border Classes="card" IsVisible="{Binding IsWithdrawn}" MaxWidth="{DynamicResource OverlayMaxWidth}" HorizontalAlignment="Center">
+        <StackPanel Spacing="{DynamicResource Space3}">
+          <controls:StatusPill Kind="Offline" Text="{x:Static loc:Strings.Stats_WithdrawnTitle}" />
+          <TextBlock Classes="body" TextWrapping="Wrap" Text="{x:Static loc:Strings.Stats_FailureWithdrawn}" />
+          <Button HorizontalAlignment="Left" Content="{x:Static loc:Strings.Stats_Allow}" Command="{Binding AllowCommand}" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card" IsVisible="{Binding IsFailed}" MaxWidth="{DynamicResource OverlayMaxWidth}" HorizontalAlignment="Center">
+        <StackPanel Spacing="{DynamicResource Space3}">
+          <controls:StatusPill Kind="Failed" Text="{x:Static loc:Strings.Stats_FailedTitle}" />
+          <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding FailureText}" />
+          <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+            <Button Content="{x:Static loc:Strings.Common_Retry}" Command="{Binding RetryCommand}" />
+            <Button Theme="{DynamicResource FlatButton}" Content="{x:Static loc:Strings.Stats_BackToMine}" Command="{Binding BackToMineCommand}"
+                    IsVisible="{Binding IsViewingOther}" />
+            <controls:Dropdown Text="{x:Static loc:Strings.Stats_ChangeAccount}" SpokenName="{x:Static loc:Strings.Stats_ChangeAccount}" ClosesOnPick="True"
+                               IsVisible="{Binding CanChangeAccount}" Content="{Binding}" ContentTemplate="{StaticResource AccountsTemplate}" />
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <StackPanel Spacing="{DynamicResource Space4}" IsVisible="{Binding IsFirstLoad}" AutomationProperties.AccessibilityView="Raw">
+        <Border Classes="card" Height="{DynamicResource StatsBannerHeight}" />
+        <controls:BalancedColumns Weights="2.1,1" MinColumnWidth="{DynamicResource StatsAsideMinWidth}" Spacing="{DynamicResource Space3}">
+          <Border Classes="card" Height="{DynamicResource StatsWaitingCardHeight}" />
+          <Border Classes="card" Height="{DynamicResource StatsWaitingCardHeight}" />
+        </controls:BalancedColumns>
+      </StackPanel>
+
+      <StackPanel Spacing="{DynamicResource Space4}" IsVisible="{Binding HasProfile}">
+        <Border Name="Banner" MinHeight="{DynamicResource StatsBannerHeight}" CornerRadius="{DynamicResource RadiusCard}"
+                Background="{DynamicResource StatsBannerBrush}" ClipToBounds="True">
+          <Panel>
+            <controls:ImageSlot Source="{Binding Overview.Backdrop}" HorizontalAlignment="Right" Width="{DynamicResource StatsBannerArtWidth}"
+                                AutomationProperties.AccessibilityView="Raw">
+              <Panel />
+            </controls:ImageSlot>
+            <Border Background="{DynamicResource StatsHeroVeilBrush}" />
+            <Grid RowDefinitions="*,Auto">
+              <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="{DynamicResource Space4}">
+                <controls:ImageSlot Name="BannerHero" Grid.Column="2" Source="{Binding Overview.Portrait}" KeepsShape="True" VerticalAlignment="Bottom"
+                                    MaxHeight="{DynamicResource StatsBannerHeroHeight}" Margin="{DynamicResource StatsBannerHeroInset}"
+                                    OpacityMask="{DynamicResource StatsBannerHeroMask}"
+                                    AutomationProperties.AccessibilityView="Raw">
+                  <Panel />
+                </controls:ImageSlot>
+                <Border Classes="avatar" VerticalAlignment="Center" Margin="{DynamicResource StatsBannerTextInset}">
+                  <controls:ImageSlot Source="{Binding Overview.Avatar}">
+                    <TextBlock Classes="panel-title" Text="{Binding Overview.Initials}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                  </controls:ImageSlot>
+                </Border>
+                <StackPanel Grid.Column="1" Spacing="{DynamicResource Space1}" VerticalAlignment="Center">
+                  <TextBlock Classes="display on-media" Text="{Binding Overview.Name}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Classes="meta on-media-muted" Text="{Binding Overview.Meta}" TextTrimming="CharacterEllipsis" />
+                  <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space1}" Margin="{DynamicResource StatsNoteGap}">
+                    <Border Classes="media-plate" IsVisible="{Binding Overview.MostPlayed, Converter={x:Static ObjectConverters.IsNotNull}}">
+                      <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                        <Border Width="{DynamicResource HeroHeadSize}" Height="{DynamicResource HeroHeadSize}">
+                          <controls:ImageSlot Source="{Binding Overview.MostPlayedHead}"><Panel /></controls:ImageSlot>
+                        </Border>
+                        <TextBlock Text="{Binding Overview.MostPlayed}" />
+                      </StackPanel>
+                    </Border>
+                    <Border Classes="media-plate" IsVisible="{Binding Overview.TrackedSince, Converter={x:Static ObjectConverters.IsNotNull}}">
+                      <TextBlock Text="{Binding Overview.TrackedSince}" />
+                    </Border>
+                    <Border Classes="media-plate" IsVisible="{Binding Overview.BestStreak, Converter={x:Static ObjectConverters.IsNotNull}}">
+                      <TextBlock Text="{Binding Overview.BestStreak}" />
+                    </Border>
+                  </WrapPanel>
+                </StackPanel>
+                <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="{DynamicResource Space1}" VerticalAlignment="Top" Margin="{DynamicResource StatsBannerActionsInset}">
+                  <Button Classes="on-media" Command="{Binding RefreshCommand}" AutomationProperties.Name="{x:Static loc:Strings.Stats_Refresh}">
+                    <Viewbox Classes="glyph on-media"><Path Data="{DynamicResource IconUpdated}" /></Viewbox>
+                  </Button>
+                  <Button Classes="on-media" Content="{x:Static loc:Strings.Stats_BackToMine}" Command="{Binding BackToMineCommand}"
+                          IsVisible="{Binding IsViewingOther}" />
+                  <Button Classes="on-media" Content="{x:Static loc:Strings.Stats_ThisIsMe}" Command="{Binding ClaimCommand}" IsVisible="{Binding CanClaim}" />
+                  <controls:Dropdown Name="AccountsMenu" Classes="on-media" Text="{x:Static loc:Strings.Stats_ChangeAccount}" SpokenName="{x:Static loc:Strings.Stats_ChangeAccount}"
+                                     AlignsRight="True" ClosesOnPick="True" IsVisible="{Binding CanChangeAccount}"
+                                     Content="{Binding}" ContentTemplate="{StaticResource AccountsTemplate}" />
+                </StackPanel>
+              </Grid>
+              <Border Grid.Row="1" MinHeight="{DynamicResource StatsBannerStripHeight}" Background="{DynamicResource StatsBannerStripBrush}">
+                <DockPanel>
+                  <TextBlock Name="AllTimeLabel" Classes="meta on-media-muted" VerticalAlignment="Center" Text="{x:Static loc:Strings.Stats_AllTimeTracked}" />
+                  <ItemsControl ItemsSource="{Binding Overview.AllTime}" VerticalAlignment="Center" Margin="{DynamicResource StatsStripFiguresGap}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <controls:BalancedColumns MinColumnWidth="{DynamicResource StatsStripMinWidth}" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="stats:StatsFigure">
+                        <Border BorderBrush="{DynamicResource StatsBannerStripBrush}" BorderThickness="{DynamicResource HairlineLeft}" Padding="{DynamicResource CellPadding}">
+                          <StackPanel>
+                            <TextBlock Classes="stat on-media" Text="{Binding Value}" />
+                            <TextBlock Classes="meta on-media-muted" Text="{Binding Label}" />
+                          </StackPanel>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </DockPanel>
+              </Border>
+            </Grid>
+          </Panel>
+        </Border>
+
+        <controls:BalancedColumns Weights="1,1.7" MinColumnWidth="{DynamicResource StatsTabsMinWidth}" Spacing="{DynamicResource Space3}">
+          <ListBox Theme="{DynamicResource ChoiceList}" VerticalAlignment="Center" ItemsSource="{Binding Tabs}" SelectedItem="{Binding SelectedTab}"
+                   AutomationProperties.Name="{x:Static loc:Strings.Stats_TabsName}">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="stats:StatsOption">
+                <TextBlock Text="{Binding Text}" />
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <ListBox Classes="segments" Theme="{DynamicResource SegmentList}" ItemsSource="{Binding Modes}" SelectedItem="{Binding SelectedMode}"
+                     AutomationProperties.Name="{x:Static loc:Strings.Stats_ModesName}">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="stats:StatsOption">
+                  <TextBlock Text="{Binding Text}" />
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <controls:Dropdown Name="PeriodMenu" Icon="{StaticResource IconCalendar}" Text="{Binding SelectedPeriod.Text}" SpokenName="{Binding SelectedPeriod.Text}"
+                               AlignsRight="True" ClosesOnPick="True">
+              <ListBox Name="PeriodList" Theme="{DynamicResource RadioList}" MinWidth="{DynamicResource SortMenuMinWidth}" ItemsSource="{Binding Periods}"
+                       SelectedItem="{Binding SelectedPeriod}" AutomationProperties.Name="{x:Static loc:Strings.Stats_PeriodName}">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="stats:StatsOption">
+                    <TextBlock Text="{Binding Text}" />
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </controls:Dropdown>
+          </WrapPanel>
+        </controls:BalancedColumns>
+
+        <Panel Classes="fades" Opacity="{Binding IsLoading, Converter={x:Static stats:StatsConverters.FadedOpacity}}">
+          <Panel IsVisible="{Binding IsOverviewTab}">
+            <stats:StatsOverviewView DataContext="{Binding Overview}" />
+          </Panel>
+          <Panel IsVisible="{Binding IsMatchesTab}">
+            <stats:StatsMatchesView DataContext="{Binding Matches}" />
+          </Panel>
+          <Panel IsVisible="{Binding IsHeroesTab}">
+            <stats:StatsHeroesView DataContext="{Binding Heroes}" />
+          </Panel>
+          <Panel IsVisible="{Binding IsPeersTab}">
+            <stats:StatsPeersView DataContext="{Binding Peers}" />
+          </Panel>
+        </Panel>
+
+        <DockPanel Classes="note">
+          <Viewbox Classes="glyph small"><Path Data="{DynamicResource IconClock}" /></Viewbox>
+          <TextBlock Text="{x:Static loc:Strings.Stats_SampleNote}" />
+        </DockPanel>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+  </Panel>
+  </DockPanel>
+</UserControl>

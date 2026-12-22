@@ -30,6 +30,14 @@ internal sealed class Texts(CultureInfo culture)
 
     public string NoPackageNote => Get(nameof(NoPackageNote));
 
+    public string ConsentHeading => Get(nameof(ConsentHeading));
+
+    public string ConsentGame => Get(nameof(ConsentGame));
+
+    public string ConsentNetwork => Get(nameof(ConsentNetwork));
+
+    public string ConsentSettings => Get(nameof(ConsentSettings));
+
     public string Cancel => Get(nameof(Cancel));
 
     public string OpenFrogLock => Get(nameof(OpenFrogLock));

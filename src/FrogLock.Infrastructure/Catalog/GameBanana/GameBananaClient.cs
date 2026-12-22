@@ -25,6 +25,8 @@ internal sealed partial class GameBananaClient(BoundedHttpClient http, TimeProvi
 
     private readonly SemaphoreSlim _queue = new(2, 2);
 
+    private readonly SemaphoreSlim _background = new(1, 1);
+
     private readonly SharedRequests<byte[]> _shared = new();
 
     public async Task<CatalogPage> SearchAsync(CatalogQuery query, CancellationToken cancellationToken)
@@ -74,12 +76,61 @@ internal sealed partial class GameBananaClient(BoundedHttpClient http, TimeProvi
         return page;
     }
 
-    public async Task<ModProfile> GetProfileAsync(ProviderItemId item, CancellationToken cancellationToken)
+    public const int ReleasesPerRequest = 25;
+
+    public async Task<IReadOnlyDictionary<long, ModRelease>> GetReleasesAsync(CatalogSection section, IReadOnlyList<long> ids, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(ids);
+        var found = new Dictionary<long, ModRelease>();
+        foreach (var batch in ids.Distinct().Chunk(ReleasesPerRequest))
+        {
+            var endpoint = section + "/Multi";
+            var query = "?_csvRowIds=" + string.Join(',', batch.Select(id => id.ToString(CultureInfo.InvariantCulture)))
+                + "&_csvProperties=_idRow,_sVersion,_aFiles";
+            Dictionary<long, ModRelease> releases;
+            try
+            {
+                var body = await GetAsync(new Uri(Api, endpoint + query), endpoint, cancellationToken);
+                releases = GameBananaMapping.Releases(ParseList(body, GameBananaJsonContext.Default.ListGbRelease, endpoint), section, endpoint);
+            }
+            catch (CatalogUnavailableException exception) when (exception.Failure.Kind == CatalogFailureKind.InvalidResponse)
+            {
+                releases = new Dictionary<long, ModRelease>();
+            }
+
+            foreach (var id in batch)
+            {
+                if (releases.TryGetValue(id, out var release))
+                {
+                    found[id] = release;
+                    continue;
+                }
+
+                try
+                {
+                    found[id] = (await GetProfileAsync(new ProviderItemId(CatalogProvider.GameBanana, section, id), cancellationToken)).Release;
+                }
+                catch (CatalogUnavailableException)
+                {
+                }
+            }
+        }
+
+        return found;
+    }
+
+    public Task<ModProfile> GetProfileAsync(ProviderItemId item, CancellationToken cancellationToken) =>
+        ProfileAsync(item, RequestPriority.Interactive, cancellationToken);
+
+    public Task<ModProfile> PreviewProfileAsync(ProviderItemId item, CancellationToken cancellationToken) =>
+        ProfileAsync(item, RequestPriority.Background, cancellationToken);
+
+    private async Task<ModProfile> ProfileAsync(ProviderItemId item, RequestPriority priority, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(item);
         ThrowIfNotGameBanana(item);
         var endpoint = string.Create(CultureInfo.InvariantCulture, $"{item.Section}/{item.Id}/ProfilePage");
-        var body = await GetAsync(new Uri(Api, endpoint), endpoint, cancellationToken);
+        var body = await GetAsync(new Uri(Api, endpoint), endpoint, cancellationToken, priority);
         return GameBananaMapping.Profile(Parse(body, GameBananaJsonContext.Default.GbProfile, endpoint), item, time.GetUtcNow());
     }
 
@@ -170,7 +221,11 @@ internal sealed partial class GameBananaClient(BoundedHttpClient http, TimeProvi
             .ToDictionary(pair => pair.Key, pair => pair.Value);
     }
 
-    public void Dispose() => _queue.Dispose();
+    public void Dispose()
+    {
+        _queue.Dispose();
+        _background.Dispose();
+    }
 
     internal static Uri IndexUri(CatalogSection section, CatalogSort sort, int page, int perPage, string text, long? category, long? submitter = null)
     {
@@ -226,18 +281,20 @@ internal sealed partial class GameBananaClient(BoundedHttpClient http, TimeProvi
     {
         try
         {
-            return await _shared.GetAsync(uri.AbsoluteUri, async shared =>
-            {
-                await _queue.WaitAsync(shared);
-                try
+            return priority == RequestPriority.Background
+                ? await _shared.GetAsync("Background " + uri.AbsoluteUri, async shared =>
                 {
-                    return await http.GetBytesAsync(uri, shared, priority);
-                }
-                finally
-                {
-                    _queue.Release();
-                }
-            }, cancellationToken);
+                    await _background.WaitAsync(shared);
+                    try
+                    {
+                        return await QueuedAsync(uri, priority, shared);
+                    }
+                    finally
+                    {
+                        _background.Release();
+                    }
+                }, cancellationToken)
+                : await _shared.GetAsync(uri.AbsoluteUri, shared => QueuedAsync(uri, priority, shared), cancellationToken);
         }
         catch (HttpFailureException exception)
         {
@@ -248,6 +305,19 @@ internal sealed partial class GameBananaClient(BoundedHttpClient http, TimeProvi
                 : Failure(exception, endpoint);
             ProviderFailedLog(logger, exception, endpoint, failure.Kind);
             throw new CatalogUnavailableException(failure, exception);
+        }
+    }
+
+    private async Task<byte[]> QueuedAsync(Uri uri, RequestPriority priority, CancellationToken cancellationToken)
+    {
+        await _queue.WaitAsync(cancellationToken);
+        try
+        {
+            return await http.GetBytesAsync(uri, cancellationToken, priority);
+        }
+        finally
+        {
+            _queue.Release();
         }
     }
 

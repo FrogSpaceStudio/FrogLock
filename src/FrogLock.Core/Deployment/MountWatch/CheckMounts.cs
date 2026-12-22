@@ -27,6 +27,7 @@ public sealed class CheckMounts(DeploymentPlanner planner, IBlobStore store)
 
         return applied.Blockers.OfType<GameInfoRejected>().Any() ? new MountCheck(MountStatus.Unreadable, mounted, [], applied)
             : applied.GameInfo is null ? new MountCheck(MountStatus.InPlace, mounted, [], null)
+            : applied.Unmounted.Count > 0 && mounted.SequenceEqual(DeploymentPlanner.FoldersOf(observed.Manifest)) ? new MountCheck(MountStatus.Shared, mounted, [], applied)
             : new MountCheck(MountStatus.Lost, mounted, [], applied);
     }
 }
@@ -38,6 +39,8 @@ public enum MountStatus
     InPlace,
 
     Lost,
+
+    Shared,
 
     OtherLibrary,
 

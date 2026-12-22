@@ -128,7 +128,9 @@ internal sealed class SetupViewModel : INotifyPropertyChanged
 
     public bool CanProceed => _selected is not null;
 
-    public string ProceedLabel => _selected?.Title ?? "";
+    public bool AsksForConsent => _selected?.Action == SetupAction.Install;
+
+    public string ProceedLabel => AsksForConsent ? T.Get("ActionAcceptInstall") : _selected?.Title ?? "";
 
     public string ConfirmBody => T.Format("ConfirmBody", _context.DataRoot);
 
@@ -297,6 +299,10 @@ internal sealed class SetupViewModel : INotifyPropertyChanged
                 {
                     var folder = package.Prepare((done, total) => progress.Report((true, done, total)));
                     Installer.Install(folder, installation, _context.PackageVersion, (done, total) => progress.Report((false, done, total)));
+                    if (action == SetupAction.Install)
+                    {
+                        SetupConsent.Save(_context.DataRoot);
+                    }
                 });
             }
 

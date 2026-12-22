@@ -1,0 +1,176 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:library="using:FrogLock.Desktop.Features.Library"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             xmlns:shell="using:FrogLock.Desktop.Shell"
+             x:Class="FrogLock.Desktop.Features.Library.OverlapsPanel"
+             x:DataType="library:LibraryViewModel">
+  <UserControl.Styles>
+    <Style Selector="Border.option-thumb">
+      <Setter Property="Width" Value="{DynamicResource ListThumbWidth}" />
+      <Setter Property="Height" Value="{DynamicResource ListThumbHeight}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
+      <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+      <Setter Property="ClipToBounds" Value="True" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.option-thumb TextBlock">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="TextBlock.secondary">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="RadioButton:disabled TextBlock.label">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="Border.overlap-foot">
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+      <Setter Property="BorderThickness" Value="{DynamicResource BorderThin}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusCard}" />
+      <Setter Property="Padding" Value="{DynamicResource OverlapFootPadding}" />
+    </Style>
+    <Style Selector="Grid.pair-row > Panel.pair-action">
+      <Setter Property="Grid.Column" Value="1" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Grid.pair-row[(shell|WindowLayout.Mode)=Narrow] > Panel.pair-action, Grid.pair-row[(shell|WindowLayout.Mode)=Medium] > Panel.pair-action">
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Margin" Value="{DynamicResource StackedRowMargin}" />
+    </Style>
+    <Style Selector="Grid.pair-row[(shell|WindowLayout.Mode)=Narrow] > TextBlock, Grid.pair-row[(shell|WindowLayout.Mode)=Medium] > TextBlock">
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+  </UserControl.Styles>
+
+  <ScrollViewer Name="OverlapsScroll" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Spacing="{DynamicResource Space4}" Margin="{DynamicResource CardGridRoom}">
+      <TextBlock Classes="body secondary" Text="{x:Static loc:Strings.Library_OverlapsIntro}" />
+
+      <TextBlock Classes="body" Text="{Binding OverlapsUnknown}" IsVisible="{Binding OverlapsUnknown, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <TextBlock Name="NothingText" Classes="body" Text="{Binding Overlapping.NothingText, FallbackValue={x:Null}}"
+                 IsVisible="{Binding Overlapping.ShowsNothing, FallbackValue=False}" />
+      <controls:EmptyState IsVisible="{Binding ShowsNoOverlapMatch}"
+                           Text="{x:Static loc:Strings.Library_NoModMatches}"
+                           ActionText="{x:Static loc:Strings.Common_ClearFilters}"
+                           ActionCommand="{Binding ClearFiltersCommand}" />
+
+      <Border Name="PortraitsCard" Classes="card section" IsVisible="{Binding Overlapping.HasPortraits, FallbackValue=False}">
+        <StackPanel Spacing="{DynamicResource Space3}">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space3}">
+            <StackPanel Spacing="{DynamicResource Space1}">
+              <TextBlock Classes="panel-title" Text="{x:Static loc:Strings.Library_PortraitsTitle}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="2" />
+              <TextBlock Classes="body secondary" Text="{Binding Overlapping.Portraits.Body, FallbackValue={x:Null}}" />
+            </StackPanel>
+            <TextBlock Grid.Column="1" Classes="meta secondary" Text="{Binding Overlapping.Portraits.CountText, FallbackValue={x:Null}}" VerticalAlignment="Top" />
+          </Grid>
+          <TextBlock Name="PortraitsAsk" Classes="label" Text="{x:Static loc:Strings.Library_PortraitsAsk}" TextWrapping="Wrap" />
+          <controls:BalancedColumns Name="PortraitOptions" MinColumnWidth="{DynamicResource PortraitOptionMinWidth}" Spacing="{DynamicResource Space2}"
+                                    AutomationProperties.Name="{x:Static loc:Strings.Library_PortraitsAsk}" AutomationProperties.LabeledBy="{Binding #PortraitsAsk}"
+                                    AutomationProperties.ControlTypeOverride="Group" AutomationProperties.AccessibilityView="Control">
+            <RadioButton Name="HudPortraits" Theme="{DynamicResource OptionCard}" GroupName="portraits"
+                         IsEnabled="{Binding Overlapping.Portraits.CanChange, FallbackValue=False}"
+                         Command="{Binding ShowHudPortraitsCommand}"
+                         AutomationProperties.Name="{Binding Overlapping.Portraits.HudOption, FallbackValue={x:Null}}"
+                         AutomationProperties.HelpText="{Binding Overlapping.Portraits.HudNames, FallbackValue={x:Null}}">
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+                <Border Classes="option-thumb" AutomationProperties.AccessibilityView="Raw">
+                  <controls:ImageSlot Source="{Binding Overlapping.Portraits.HudRow.Thumbnail, FallbackValue={x:Null}}" Ratio="{StaticResource CardMediaRatio}">
+                    <TextBlock Classes="meta" Text="{Binding Overlapping.Portraits.HudRow.Initials, FallbackValue={x:Null}}" />
+                  </controls:ImageSlot>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                  <TextBlock Classes="label" Text="{Binding Overlapping.Portraits.HudOption, FallbackValue={x:Null}}" TextWrapping="Wrap" />
+                  <TextBlock Classes="meta secondary" Text="{Binding Overlapping.Portraits.HudNames, FallbackValue={x:Null}}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+              </Grid>
+            </RadioButton>
+            <RadioButton Name="SkinPortraits" Theme="{DynamicResource OptionCard}" GroupName="portraits"
+                         IsEnabled="{Binding Overlapping.Portraits.CanChange, FallbackValue=False}"
+                         Command="{Binding ShowSkinPortraitsCommand}"
+                         AutomationProperties.Name="{x:Static loc:Strings.Library_PortraitsSkins}"
+                         AutomationProperties.HelpText="{Binding Overlapping.Portraits.SkinsNote, FallbackValue={x:Null}}">
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+                <Border Classes="option-thumb" AutomationProperties.AccessibilityView="Raw">
+                  <Panel>
+                    <controls:ImageSlot Source="{Binding Overlapping.Portraits.SkinRow.Thumbnail, FallbackValue={x:Null}}" Ratio="{StaticResource CardMediaRatio}"
+                                        IsVisible="{Binding Overlapping.Portraits.HasSkinRow, FallbackValue=False}">
+                      <TextBlock Classes="meta" Text="{Binding Overlapping.Portraits.SkinRow.Initials, FallbackValue={x:Null}}" />
+                    </controls:ImageSlot>
+                    <TextBlock Classes="mono" Text="{Binding Overlapping.Portraits.SkinsFigure, FallbackValue={x:Null}}"
+                               IsVisible="{Binding !Overlapping.Portraits.HasSkinRow, FallbackValue=False}" />
+                  </Panel>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                  <TextBlock Classes="label" Text="{x:Static loc:Strings.Library_PortraitsSkins}" TextWrapping="Wrap" />
+                  <TextBlock Classes="meta secondary" Text="{Binding Overlapping.Portraits.SkinsNote, FallbackValue={x:Null}}" TextWrapping="Wrap"
+                             IsVisible="{Binding Overlapping.Portraits.SkinsNote, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue=False}" />
+                </StackPanel>
+              </Grid>
+            </RadioButton>
+          </controls:BalancedColumns>
+          <TextBlock Classes="body" Text="{x:Static loc:Strings.Library_PortraitsMixed}" IsVisible="{Binding Overlapping.Portraits.IsMixed, FallbackValue=False}" />
+          <TextBlock Classes="meta secondary" Text="{Binding Overlapping.Portraits.WholeHudText, FallbackValue={x:Null}}" TextWrapping="Wrap"
+                     IsVisible="{Binding Overlapping.Portraits.MovesMore, FallbackValue=False}" />
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}"
+                IsVisible="{Binding Overlapping.Portraits.BlockedText, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue=False}">
+            <Viewbox Classes="glyph first-line"><Path Data="{DynamicResource IconInfo}" /></Viewbox>
+            <StackPanel Grid.Column="1" Spacing="{DynamicResource Space2}">
+              <TextBlock Classes="body" Text="{Binding Overlapping.Portraits.BlockedText, FallbackValue={x:Null}}" />
+              <Button HorizontalAlignment="Left" Content="{x:Static loc:Strings.Order_MoveToProfile}"
+                      Command="{Binding MoveToProfileCommand}" CommandParameter="{Binding Overlapping.Portraits.InGlobal, FallbackValue={x:Null}}"
+                      AutomationProperties.Name="{Binding Overlapping.Portraits.MoveToProfileName, FallbackValue={x:Null}}" />
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <ItemsControl Name="PairsList" ItemsSource="{Binding Overlapping.Pairs, FallbackValue={x:Null}}" KeyboardNavigation.TabNavigation="Once">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <VirtualizingStackPanel />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="library:SharedPair">
+            <Border Classes="card section" Margin="{DynamicResource PairGap}">
+              <Grid Classes="pair-row" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource Space3}">
+                <TextBlock Classes="body" Text="{Binding Text}" VerticalAlignment="Center" />
+                <Panel Classes="pair-action">
+                  <Button Command="{Binding $parent[library:OverlapsPanel].((library:LibraryViewModel)DataContext).UseThoseOfCommand}" CommandParameter="{Binding}"
+                          IsVisible="{Binding CanSwap}" HorizontalAlignment="Left" AutomationProperties.Name="{Binding ActionText}"
+                          AutomationProperties.HelpText="{Binding Text}">
+                    <TextBlock Text="{Binding ActionText}" MaxWidth="{DynamicResource PairActionMaxWidth}" TextTrimming="CharacterEllipsis" />
+                  </Button>
+                  <StackPanel Spacing="{DynamicResource Space2}" IsVisible="{Binding IsBlocked}" MaxWidth="{DynamicResource PairActionMaxWidth}" HorizontalAlignment="Left">
+                    <TextBlock Classes="meta secondary" Text="{Binding BlockedText}" TextWrapping="Wrap" />
+                    <Button HorizontalAlignment="Left" Content="{x:Static loc:Strings.Order_MoveToProfile}"
+                            Command="{Binding $parent[library:OverlapsPanel].((library:LibraryViewModel)DataContext).MoveToProfileCommand}" CommandParameter="{Binding Shown}"
+                            AutomationProperties.Name="{Binding MoveToProfileName}" />
+                  </StackPanel>
+                </Panel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <Border Classes="overlap-foot" IsVisible="{Binding Overlapping.HasIdentical, FallbackValue=False}">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
+          <Viewbox Classes="glyph first-line"><Path Data="{DynamicResource IconCheck}" /></Viewbox>
+          <TextBlock Grid.Column="1" Classes="body secondary" Text="{Binding Overlapping.IdenticalText, FallbackValue={x:Null}}" />
+        </Grid>
+      </Border>
+      <Border Classes="overlap-foot" IsVisible="{Binding Overlapping.HasNotAnalyzed, FallbackValue=False}">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
+          <Viewbox Classes="glyph first-line"><Path Data="{DynamicResource IconInfo}" /></Viewbox>
+          <TextBlock Grid.Column="1" Classes="body secondary" Text="{Binding Overlapping.NotAnalyzedText, FallbackValue={x:Null}}" />
+        </Grid>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

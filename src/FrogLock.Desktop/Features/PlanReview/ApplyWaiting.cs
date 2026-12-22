@@ -8,6 +8,6 @@ public sealed class ApplyWaiting(AppState state, ApplyChosen apply)
     {
         state.Refresh();
         await state.Refreshing;
-        return state.Snapshot.Plan is { Plan.IsEmpty: false } && await apply.RequestAsync();
+        return state.Snapshot.Plan is { Plan.IsEmpty: false } && await apply.RequestAsync(automatic: true);
     }
 }

@@ -87,21 +87,33 @@
       <Setter Property="FontSize" Value="{DynamicResource FontSizeLabel}" />
       <Setter Property="FontWeight" Value="Medium" />
     </Style>
-    <Style Selector="Path.plaque-icon">
-      <Setter Property="Data" Value="{DynamicResource IconQuestion}" />
+    <Style Selector="Path.profile-status">
+      <Setter Property="Data" Value="{DynamicResource IconCheck}" />
+      <Setter Property="Stroke" Value="{DynamicResource OkBrush}" />
+    </Style>
+    <Style Selector="Path.profile-status.playing">
+      <Setter Property="Data" Value="{DynamicResource IconPlay}" />
+      <Setter Property="Fill" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="Stroke" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="Path.profile-status.on-close">
+      <Setter Property="Data" Value="{DynamicResource IconClock}" />
       <Setter Property="Stroke" Value="{DynamicResource TextSecondaryBrush}" />
     </Style>
-    <Style Selector="Path.plaque-icon.open, Path.plaque-icon.recovery">
-      <Setter Property="Data" Value="{DynamicResource IconTriangle}" />
-      <Setter Property="Stroke" Value="{DynamicResource WarnBrush}" />
-    </Style>
-    <Style Selector="Path.plaque-icon.updating">
+    <Style Selector="Path.profile-status.updating">
       <Setter Property="Data" Value="{DynamicResource IconArc}" />
       <Setter Property="Stroke" Value="{DynamicResource InfoBrush}" />
+    </Style>
+    <Style Selector="Path.profile-status.unknown">
+      <Setter Property="Data" Value="{DynamicResource IconQuestion}" />
+      <Setter Property="Stroke" Value="{DynamicResource TextSecondaryBrush}" />
     </Style>
     <Style Selector="Button#PlayWithoutAddonsButton">
       <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
       <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="Button#PlayWithoutAddonsButton:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
     </Style>
     <Style Selector="Button#PlayWithoutAddonsButton:pointerover">
       <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
@@ -157,7 +169,7 @@
                  AutomationProperties.Name="{x:Static loc:Strings.Shell_Destinations}">
           <ListBox.ItemsPanel>
             <ItemsPanelTemplate>
-              <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*,Auto,Auto" RowSpacing="{DynamicResource RailRowSpacing}" />
+              <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*,Auto,Auto" RowSpacing="{DynamicResource RailRowSpacing}" />
             </ItemsPanelTemplate>
           </ListBox.ItemsPanel>
           <ListBoxItem Grid.Row="0" Classes="soon" IsEnabled="False"
@@ -188,19 +200,7 @@
               <TextBlock Text="{x:Static loc:Strings.Common_Library}" />
             </StackPanel>
           </ListBoxItem>
-          <ListBoxItem Grid.Row="3" Classes="soon" IsEnabled="False"
-                       AutomationProperties.Name="{x:Static loc:Strings.Shell_Locker}" AutomationProperties.HelpText="{x:Static loc:Strings.Shell_SoonHelp}">
-            <DockPanel>
-              <TextBlock Classes="nav-soon" Text="{x:Static loc:Strings.Shell_Soon}" />
-              <StackPanel Classes="nav-entry">
-                <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
-                  <Path Classes="nav-icon" Data="{DynamicResource IconLocker}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
-                </Viewbox>
-                <TextBlock Text="{x:Static loc:Strings.Shell_Locker}" />
-              </StackPanel>
-            </DockPanel>
-          </ListBoxItem>
-          <ListBoxItem Grid.Row="4" AutomationProperties.Name="{x:Static loc:Strings.Shell_ProfilesControl4}">
+          <ListBoxItem Grid.Row="3" AutomationProperties.Name="{x:Static loc:Strings.Shell_ProfilesControl4}">
             <StackPanel Classes="nav-entry">
               <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
                 <Path Classes="nav-icon" Data="{DynamicResource IconProfiles}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
@@ -208,7 +208,7 @@
               <TextBlock Text="{x:Static loc:Strings.Common_Profiles}" />
             </StackPanel>
           </ListBoxItem>
-          <ListBoxItem Grid.Row="5" AutomationProperties.Name="{Binding ActivityName}">
+          <ListBoxItem Grid.Row="4" AutomationProperties.Name="{Binding ActivityName}">
             <DockPanel>
               <TextBlock Classes="mono nav-count" Text="{Binding AttentionCount}" IsVisible="{Binding HasAttention}" />
               <StackPanel Classes="nav-entry">
@@ -219,19 +219,15 @@
               </StackPanel>
             </DockPanel>
           </ListBoxItem>
-          <ListBoxItem Grid.Row="6" Classes="soon group-start" IsEnabled="False"
-                       AutomationProperties.Name="{x:Static loc:Strings.Shell_Stats}" AutomationProperties.HelpText="{x:Static loc:Strings.Shell_SoonHelp}">
-            <DockPanel>
-              <TextBlock Classes="nav-soon" Text="{x:Static loc:Strings.Shell_Soon}" />
-              <StackPanel Classes="nav-entry">
+          <ListBoxItem Grid.Row="5" Classes="group-start" AutomationProperties.Name="{x:Static loc:Strings.Shell_Stats}">
+            <StackPanel Classes="nav-entry">
                 <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
                   <Path Classes="nav-icon" Data="{DynamicResource IconStats}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
                 </Viewbox>
                 <TextBlock Text="{x:Static loc:Strings.Shell_Stats}" />
               </StackPanel>
-            </DockPanel>
           </ListBoxItem>
-          <ListBoxItem Grid.Row="7" Classes="soon" IsEnabled="False"
+          <ListBoxItem Grid.Row="6" Classes="soon" IsEnabled="False"
                        AutomationProperties.Name="{x:Static loc:Strings.Shell_Crosshairs}" AutomationProperties.HelpText="{x:Static loc:Strings.Shell_SoonHelp}">
             <DockPanel>
               <TextBlock Classes="nav-soon" Text="{x:Static loc:Strings.Shell_Soon}" />
@@ -243,7 +239,7 @@
               </StackPanel>
             </DockPanel>
           </ListBoxItem>
-          <ListBoxItem Grid.Row="8" Classes="soon" IsEnabled="False"
+          <ListBoxItem Grid.Row="7" Classes="soon" IsEnabled="False"
                        AutomationProperties.Name="{x:Static loc:Strings.Shell_Autoexec}" AutomationProperties.HelpText="{x:Static loc:Strings.Shell_SoonHelp}">
             <DockPanel>
               <TextBlock Classes="nav-soon" Text="{x:Static loc:Strings.Shell_Soon}" />
@@ -255,19 +251,7 @@
               </StackPanel>
             </DockPanel>
           </ListBoxItem>
-          <ListBoxItem Grid.Row="9" Classes="soon" IsEnabled="False"
-                       AutomationProperties.Name="{x:Static loc:Strings.Shell_Performance}" AutomationProperties.HelpText="{x:Static loc:Strings.Shell_SoonHelp}">
-            <DockPanel>
-              <TextBlock Classes="nav-soon" Text="{x:Static loc:Strings.Shell_Soon}" />
-              <StackPanel Classes="nav-entry">
-                <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
-                  <Path Classes="nav-icon" Data="{DynamicResource IconPerformance}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
-                </Viewbox>
-                <TextBlock Text="{x:Static loc:Strings.Shell_Performance}" />
-              </StackPanel>
-            </DockPanel>
-          </ListBoxItem>
-          <ListBoxItem Grid.Row="11" AutomationProperties.Name="{Binding ToolsName}">
+          <ListBoxItem Grid.Row="9" AutomationProperties.Name="{Binding ToolsName}">
             <DockPanel>
               <TextBlock Classes="mono nav-count" Text="{Binding ToolsAttentionCount}" IsVisible="{Binding HasToolsAttention}" />
               <StackPanel Classes="nav-entry">
@@ -278,7 +262,7 @@
               </StackPanel>
             </DockPanel>
           </ListBoxItem>
-          <ListBoxItem Grid.Row="12" AutomationProperties.Name="{x:Static loc:Strings.Shell_SettingsControlcomma}">
+          <ListBoxItem Grid.Row="10" AutomationProperties.Name="{x:Static loc:Strings.Shell_SettingsControlcomma}">
             <StackPanel Classes="nav-entry">
               <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
                 <Path Classes="nav-icon" Data="{DynamicResource IconSettings}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
@@ -331,10 +315,17 @@
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space2}">
                   <StackPanel VerticalAlignment="Center">
                     <TextBlock Classes="label" Text="{Binding ProfileText}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
-                    <TextBlock Classes="meta-line"
-
-                               controls:Figures.Text="{Binding ProfileMeta}"
-                               IsVisible="{Binding ProfileMeta, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding ProfileLine, Converter={x:Static ObjectConverters.IsNotNull}}">
+                      <Viewbox Width="{DynamicResource IconMark}" Height="{DynamicResource IconMark}" Margin="{DynamicResource ProfileStatusGap}"
+                               VerticalAlignment="Center" IsVisible="{Binding HasChosenStatus}">
+                        <Path Classes="icon profile-status"
+                              Classes.playing="{Binding ChosenStatus, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:ProfileStatus.Playing}}"
+                              Classes.on-close="{Binding ChosenStatus, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:ProfileStatus.AppliesOnClose}}"
+                              Classes.updating="{Binding ChosenStatus, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:ProfileStatus.SteamUpdating}}"
+                              Classes.unknown="{Binding ChosenStatus, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:ProfileStatus.Unknown}}" />
+                      </Viewbox>
+                      <TextBlock Name="ProfileLine" Grid.Column="1" Classes="meta-line" controls:Figures.Text="{Binding ProfileLine}" />
+                    </Grid>
                   </StackPanel>
                   <Viewbox Grid.Column="1" Width="{DynamicResource IconMark}" Height="{DynamicResource IconMark}" VerticalAlignment="Center">
                     <Path Classes="icon chevron" />
@@ -351,13 +342,18 @@
                             AutomationProperties.Name="{Binding AccessibleName}">
                       <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="{DynamicResource Space2}">
                         <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
-                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="{DynamicResource Space1}" IsVisible="{Binding IsInGame}">
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="{DynamicResource Space1}" IsVisible="{Binding HasStatus}">
                           <Viewbox Width="{DynamicResource IconMark}" Height="{DynamicResource IconMark}" VerticalAlignment="Center">
-                            <Path Classes="icon" Data="{DynamicResource IconCheck}" Stroke="{DynamicResource OkBrush}" />
+                            <Path Classes="icon profile-status"
+                                  Classes.playing="{Binding Status, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:ProfileStatus.Playing}}"
+                                  Classes.on-close="{Binding Status, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:ProfileStatus.AppliesOnClose}}"
+                                  Classes.updating="{Binding Status, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:ProfileStatus.SteamUpdating}}"
+                                  Classes.unknown="{Binding Status, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:ProfileStatus.Unknown}}" />
                           </Viewbox>
-                          <TextBlock Classes="meta" Text="{x:Static loc:Strings.Common_InGame}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" />
+                          <TextBlock Classes="meta" Text="{Binding StatusText}" FontWeight="Normal" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" />
                         </StackPanel>
-                        <TextBlock Grid.Column="2" Classes="mono" Text="{Binding ModsText}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="2" Classes="mono" Text="{Binding ModsText}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"
+                                   IsVisible="{Binding !HasStatus}" />
                       </Grid>
                     </Button>
                   </DataTemplate>
@@ -373,69 +369,27 @@
 
             </StackPanel>
 
-            <Grid Name="ApplyStatus" Classes="status-row" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space2}" Margin="{DynamicResource CellPadding}"
-                  IsVisible="{Binding ShowsApplyStatus}">
-              <Viewbox Width="{DynamicResource IconRow}" Height="{DynamicResource IconRow}">
-                <Path Classes="icon pending" Classes.unchecked="{Binding IsApplying}" />
-              </Viewbox>
-              <TextBlock Grid.Column="1" Classes="status-line" Text="{Binding ApplyStatusText}" />
-              <Button Name="ApplyStatusButton"
-                      Grid.Column="2"
+            <StackPanel Name="PlayGroup" Spacing="{DynamicResource Space3}">
+              <Button Name="PlayButton"
+                      Theme="{DynamicResource PlayButton}"
+                      HorizontalAlignment="Stretch"
+                      Command="{Binding PlayCommand}"
+                      AutomationProperties.Name="{x:Static loc:Strings.Shell_PlayWithMods}"
+                      AutomationProperties.HelpText="{Binding PlayReason}">
+                <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource Space2}">
+                  <Viewbox Width="{DynamicResource IconRow}" Height="{DynamicResource IconRow}" VerticalAlignment="Center">
+                    <Path Data="{DynamicResource IconPlay}" Fill="{Binding $parent[Button].Foreground}" />
+                  </Viewbox>
+                  <TextBlock Grid.Column="1" Text="{x:Static loc:Strings.Shell_PlayWithMods}" VerticalAlignment="Center" />
+                </Grid>
+              </Button>
+              <Button Name="PlayWithoutAddonsButton"
                       Theme="{DynamicResource FlatButton}"
                       Classes="text-button"
-                      Content="{Binding ApplyStatusAction}"
-                      Command="{Binding ApplyNowCommand}"
-                      IsVisible="{Binding ApplyStatusAction, Converter={x:Static ObjectConverters.IsNotNull}}"
-                      AutomationProperties.Name="{Binding ApplyName}" />
-            </Grid>
-
-            <Grid Name="PlayZone" IsVisible="{Binding ShowsPlayZone}">
-              <StackPanel Spacing="{DynamicResource Space3}" Opacity="0" IsHitTestVisible="False" Focusable="False" IsEnabled="False"
-                          AutomationProperties.AccessibilityView="Raw">
-                <Border MinHeight="{DynamicResource PlayButtonHeight}" />
-                <Border MinHeight="{DynamicResource ControlHeight}" />
-              </StackPanel>
-
-              <StackPanel Name="PlayGroup" Spacing="{DynamicResource Space3}" IsVisible="{Binding ShowsPlay}">
-                <Button Name="PlayButton"
-                        Theme="{DynamicResource PlayButton}"
-                        HorizontalAlignment="Stretch"
-                        Command="{Binding PlayCommand}"
-                        AutomationProperties.Name="{Binding PlayName}">
-                  <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource Space2}">
-                    <Viewbox Width="{DynamicResource IconRow}" Height="{DynamicResource IconRow}" VerticalAlignment="Center">
-                      <Path Data="{DynamicResource IconPlay}" Fill="{Binding $parent[Button].Foreground}" />
-                    </Viewbox>
-                    <TextBlock Grid.Column="1" Text="{x:Static loc:Strings.Shell_PlayWithMods}" VerticalAlignment="Center" />
-                  </Grid>
-                </Button>
-                <Button Name="PlayWithoutAddonsButton"
-                        Theme="{DynamicResource FlatButton}"
-                        Classes="text-button"
-                        Content="{x:Static loc:Strings.Shell_PlayWithoutAddons}"
-                        Command="{Binding PlayWithoutAddonsCommand}" />
-              </StackPanel>
-
-              <ContentControl Name="Plaque"
-                              Theme="{DynamicResource PlayPlaque}"
-                              IsVisible="{Binding ShowsPlaque}"
-                              AutomationProperties.Name="{Binding PlaqueName}">
-                <StackPanel Spacing="{DynamicResource Space1}">
-                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}" HorizontalAlignment="Center">
-                    <Viewbox Width="{DynamicResource IconRow}" Height="{DynamicResource IconRow}" VerticalAlignment="Top">
-                      <Path Classes="icon plaque-icon"
-                            Classes.open="{Binding Plaque, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:PlaqueState.Open}}"
-                            Classes.recovery="{Binding Plaque, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:PlaqueState.Recovery}}"
-                            Classes.updating="{Binding Plaque, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:PlaqueState.SteamUpdating}}" />
-                    </Viewbox>
-                    <TextBlock Grid.Column="1" Classes="label" Text="{Binding PlaqueTitle}" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" />
-                  </Grid>
-                  <TextBlock Classes="meta" Text="{Binding PlaqueDetail}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"
-                             TextAlignment="Center" HorizontalAlignment="Center"
-                             IsVisible="{Binding PlaqueDetail, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                </StackPanel>
-              </ContentControl>
-            </Grid>
+                      Content="{x:Static loc:Strings.Shell_PlayWithoutAddons}"
+                      Command="{Binding PlayWithoutAddonsCommand}"
+                      AutomationProperties.HelpText="{Binding PlayReason}" />
+            </StackPanel>
 
             <StackPanel Spacing="{DynamicResource Space2}" IsVisible="{Binding NeedsInstallation}" controls:StatusPill.IsOnStrongTone="True">
               <controls:StatusPill Classes="wrap" HorizontalAlignment="Left" Margin="{DynamicResource CellPadding}" Kind="{Binding StatusKind}" Text="{Binding StatusText}" />

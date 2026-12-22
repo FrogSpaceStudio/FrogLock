@@ -33,23 +33,31 @@ public sealed class DownloadRate
         }
     }
 
+    public double? Speed(Guid operation) =>
+        _samples.TryGetValue(operation, out var samples) && samples.Count > 1
+        && Stopwatch.GetElapsedTime(samples.Peek().Timestamp, samples.Last().Timestamp) is { TotalSeconds: >= 0.5 } elapsed
+            ? (samples.Last().Bytes - samples.Peek().Bytes) / elapsed.TotalSeconds
+            : null;
+
+    public TimeSpan? Remaining(Guid operation, OperationProgress progress) =>
+        Speed(operation) is { } speed && speed > 0 && progress.Total > progress.Completed
+            ? TimeSpan.FromSeconds((progress.Total - progress.Completed) / speed)
+            : null;
+
     public string Figures(Guid operation, OperationProgress progress)
     {
         var received = Localized.Format(Strings.Activity_Of, Formats.Size(progress.Completed), Formats.Size(progress.Total));
-        if (!(_samples.TryGetValue(operation, out var samples) && samples.Count > 1
-            && Stopwatch.GetElapsedTime(samples.Peek().Timestamp, samples.Last().Timestamp) is { TotalSeconds: >= 0.5 } elapsed))
+        if (Speed(operation) is not { } speed)
         {
             return received;
         }
 
-        var speed = (samples.Last().Bytes - samples.Peek().Bytes) / elapsed.TotalSeconds;
         var figures = Localized.Format(Strings.Activity_S, received, Formats.Size((long)speed));
-        if (speed <= 0 || progress.Total <= progress.Completed)
+        if (Remaining(operation, progress) is not { } left)
         {
             return figures;
         }
 
-        var left = TimeSpan.FromSeconds((progress.Total - progress.Completed) / speed);
         var remaining = left.TotalSeconds < 60
             ? Localized.Format(Strings.Activity_SecondsLeft, Math.Max(1, (int)Math.Ceiling(left.TotalSeconds)))
             : Localized.Format(Strings.Activity_MinutesLeft, (int)Math.Ceiling(left.TotalMinutes));

@@ -11,6 +11,7 @@ using FrogLock.Core.Inspection.Media;
 using FrogLock.Core.Library;
 using FrogLock.Core.Operations;
 using FrogLock.Desktop.Controls;
+using FrogLock.Desktop.Features.Explore;
 using FrogLock.Desktop.Features.Launch;
 using FrogLock.Desktop.Features.Library;
 using FrogLock.Desktop.Localization;
@@ -18,33 +19,6 @@ using FrogLock.Desktop.Navigation;
 using FrogLock.Desktop.Shell;
 
 namespace FrogLock.Desktop.Features.Activity;
-
-public sealed record ActivityRow(Guid Id, string Title, StatusKind Kind, string Phase, string Detail, string? ActionText, IRelayCommand? Action)
-{
-    public string? Figures { get; init; }
-
-    public string? Subtitle { get; init; }
-
-    public double? Progress { get; init; }
-
-    public ThumbnailSource? Thumbnail { get; init; }
-
-    public bool IsDownload { get; init; }
-
-    public bool HasAction => Action is not null;
-
-    public bool HasFigures => Figures is not null;
-
-    public bool HasSubtitle => Subtitle is not null;
-
-    public bool HasProgress => Progress is not null;
-
-    public double ProgressValue => Progress ?? 0;
-
-    public string AccessibleName => $"{Title}. {Phase}. {(Figures is null ? "" : Figures + ". ")}{Detail}".TrimEnd(' ', '.') + ".";
-
-    public bool Shows(ActivityRow other) => other is not null && (this with { Action = other.Action }).Equals(other);
-}
 
 public enum ActivityScope
 {
@@ -62,18 +36,29 @@ public sealed partial class ActivityViewModel(
     CancelOperation cancel,
     CancelDownload cancelDownload,
     RetryOperation retry,
+    RemoveFailure remove,
     INavigator navigator,
     Overlays overlays,
     GetModDetail? details = null,
     RequestThumbnail? thumbnails = null,
-    ActivityScope scope = ActivityScope.Downloads) : ScreenViewModel
+    ActivityScope scope = ActivityScope.Downloads,
+    PauseDownload? pause = null,
+    ResumeDownload? resume = null,
+    CollectionInstalls? collections = null,
+    TimeProvider? time = null) : ScreenViewModel
 {
     private static string[] ImportPhases => [Strings.Activity_CopyingToTheStore, Strings.Activity_Inspecting, Strings.Activity_Extracting, Strings.Activity_SavingToTheLibrary];
 
     private readonly Dictionary<Guid, OperationProgress> _progress = [];
-    private readonly DownloadRate _rate = new();
+    private DownloadRate _rate = new();
+
+    private readonly Dictionary<Guid, OperationProgress> _received = [];
+
+    internal bool Remembers(Guid operation) => _received.ContainsKey(operation);
 
     private readonly Dictionary<ProviderItemId, ThumbnailSource?> _art = [];
+
+    private readonly HashSet<ProviderItemId> _unread = [];
     private CancellationToken _loads;
 
     private int? _pickedTab;
@@ -82,11 +67,9 @@ public sealed partial class ActivityViewModel(
 
     public ActivityScope Scope => scope;
 
-    public bool ShowsTitle => scope == ActivityScope.Downloads;
+    public bool IsDownloads => scope == ActivityScope.Downloads;
 
-    public string TabsName => scope == ActivityScope.Downloads ? Strings.Activity_ActivityTabs : Strings.Tools_GameChangesTabs;
-
-    public string InProgressHint => scope == ActivityScope.Downloads ? Strings.Activity_InProgressHint : Strings.Tools_GameChangesInProgressHint;
+    public bool ShowsTabs => !IsDownloads;
 
     internal Action? ShowForeignFiles { get; set; }
 
@@ -122,11 +105,18 @@ public sealed partial class ActivityViewModel(
 
     public ActivityRow? SelectedRow => IsAttentionTab ? SelectedAttention : SelectedInProgress;
 
-    public bool ShowsRowHint => SelectedRow is null && !(IsAttentionTab ? IsAttentionEmpty : IsEmpty);
+    public bool ShowsRowHint => ShowsTabs && SelectedRow is null && (IsAttentionTab ? !IsAttentionEmpty : !IsEmpty);
 
     protected override void OnActivated(CancellationToken loads)
     {
         _loads = loads;
+        foreach (var item in _unread)
+        {
+            _art.Remove(item);
+        }
+
+        _unread.Clear();
+        _rate = new DownloadRate();
         _pickedTab = null;
         state.PropertyChanged += OnStateChanged;
         recovery.PropertyChanged += OnStateChanged;
@@ -153,21 +143,59 @@ public sealed partial class ActivityViewModel(
     private void OnProgress(Guid operation, OperationProgress progress) =>
         Dispatcher.UIThread.Post(() =>
         {
+            var starts = progress.Phase == OperationPhase.Downloading && _progress.GetValueOrDefault(operation).Phase != OperationPhase.Downloading;
             _progress[operation] = progress;
             _rate.Sample(operation, progress);
+            if (progress is { Phase: OperationPhase.Downloading, Total: > 0 })
+            {
+                _received[operation] = progress;
+            }
+
             if (IsActive)
             {
-                Show(state.Snapshot);
+                if (IsDownloads)
+                {
+                    ShowProgress(operation);
+                }
+                else
+                {
+                    Show(state.Snapshot);
+                }
+
+                if (starts && state.Snapshot.Unfinished.FirstOrDefault(moving => moving.Id == operation) is { } download
+                    && state.Snapshot.DownloadOf(download) is { Source.PickedByFrogLock: true })
+                {
+                    state.Refresh();
+                }
             }
         });
 
     private void Show(AppSnapshot snapshot)
     {
+        foreach (var finished in _received.Keys.Where(id => !snapshot.Unfinished.Any(operation => operation.Id == id)).ToList())
+        {
+            _received.Remove(finished);
+        }
+
+        if (IsDownloads)
+        {
+            ReadCollections(snapshot);
+        }
+
         Replace(InProgress, [.. snapshot.Unfinished.Where(Lists).Select(operation => RowOf(operation, snapshot))], SelectedInProgress, row => SelectedInProgress = row);
-        var attention = snapshot.FailedOperations.Where(Lists).Select(operation => FailedRowOf(operation, snapshot))
-            .Concat(scope == ActivityScope.Downloads ? snapshot.ReviewRequired.Select(ReviewRowOf) : [])
-            .ToList();
-        Replace(Attention, attention, SelectedAttention, row => SelectedAttention = row);
+        Replace(Attention,
+        [
+            .. snapshot.FailedOperations.Where(Lists).Select(operation => FailedRowOf(operation, snapshot)),
+            .. IsDownloads ? snapshot.ReviewRequired.Select(ReviewRowOf) : [],
+        ], SelectedAttention, row => SelectedAttention = row);
+        OnPropertyChanged(nameof(IsEmpty));
+        OnPropertyChanged(nameof(IsAttentionEmpty));
+        if (IsDownloads)
+        {
+            ShowDownloads(snapshot);
+            return;
+        }
+
         _showing = true;
         try
         {
@@ -184,8 +212,6 @@ public sealed partial class ActivityViewModel(
             _showing = false;
         }
 
-        OnPropertyChanged(nameof(IsEmpty));
-        OnPropertyChanged(nameof(IsAttentionEmpty));
         OnPropertyChanged(nameof(ShowsRowHint));
     }
 
@@ -201,28 +227,44 @@ public sealed partial class ActivityViewModel(
 
     private static string Count(string text, int count) => count == 0 ? text : string.Create(CultureInfo.InvariantCulture, $"{text} {count}");
 
-    private static void Replace(ObservableCollection<ActivityRow> rows, List<ActivityRow> updated, ActivityRow? selected, Action<ActivityRow?> select)
+    private static void Replace(ObservableCollection<ActivityRow> rows, IReadOnlyList<ActivityRow> now, ActivityRow? selected, Action<ActivityRow?> select)
     {
-        if (rows.Select(row => row.Id).SequenceEqual(updated.Select(row => row.Id)))
+        Sync(rows, now, row => row.Id, (row, other) => row.Take(other));
+        select(rows.FirstOrDefault(row => row.Id == selected?.Id));
+    }
+
+    private static void Sync<T>(ObservableCollection<T> rows, IReadOnlyList<T> now, Func<T, object> idOf, Action<T, T> take)
+    {
+        var ids = now.Select(idOf).ToHashSet();
+        for (var at = rows.Count - 1; at >= 0; at--)
         {
-            for (var index = 0; index < updated.Count; index++)
+            if (!ids.Contains(idOf(rows[at])))
             {
-                if (!rows[index].Shows(updated[index]))
-                {
-                    rows[index] = updated[index];
-                }
-            }
-        }
-        else
-        {
-            rows.Clear();
-            foreach (var row in updated)
-            {
-                rows.Add(row);
+                rows.RemoveAt(at);
             }
         }
 
-        select(rows.FirstOrDefault(row => row.Id == selected?.Id));
+        for (var at = 0; at < now.Count; at++)
+        {
+            var from = at;
+            while (from < rows.Count && !idOf(rows[from]).Equals(idOf(now[at])))
+            {
+                from++;
+            }
+
+            if (from == rows.Count)
+            {
+                rows.Insert(at, now[at]);
+                continue;
+            }
+
+            if (from != at)
+            {
+                rows.Move(from, at);
+            }
+
+            take(rows[at], now[at]);
+        }
     }
 
     private ActivityRow RowOf(Operation operation, AppSnapshot snapshot)
@@ -246,6 +288,19 @@ public sealed partial class ActivityViewModel(
                 Strings.Activity_LaunchResultIsRecorded, null, null);
         }
 
+        if (operation.Kind == OperationKind.Migration || operation.Kind == OperationKind.RemoveOriginals)
+        {
+            var stops = operation.Kind == OperationKind.Migration ? Strings.Activity_CancelBringMods : Strings.Activity_CancelRemoveOriginals;
+            var counted = running && progress is { Total: > 0 };
+            return new ActivityRow(operation.Id, TitleOf(operation, snapshot), running ? StatusKind.InProgress : StatusKind.Unchecked,
+                running ? Strings.Common_InProgress : Strings.Activity_Queued, running ? stops : Strings.Activity_ItIsQueuedCancelingIt,
+                Strings.Common_Cancel, new AsyncRelayCommand(() => CancelAsync(operation.Id)))
+            {
+                Figures = counted ? Localized.Format(Strings.Activity_Of, progress.Completed, progress.Total) : null,
+                Progress = counted ? Math.Clamp((double)progress.Completed / progress.Total, 0, 1) : null,
+            };
+        }
+
         var deploying = operation.Kind.WritesGame;
         var phase = !running ? Strings.Activity_Queued
             : deploying ? progress is { Total: > 0 } ? Localized.Format(Strings.Activity_ApplyingStepOf, progress.Completed, progress.Total) : Strings.Activity_Preparing
@@ -266,7 +321,7 @@ public sealed partial class ActivityViewModel(
         var progress = _progress.GetValueOrDefault(operation.Id);
         var (kind, phase, figures) = operation.State != OperationState.Running
             ? (StatusKind.Unchecked, Strings.Activity_Queued, (string?)null)
-            : progress.Phase switch
+            : PhaseOf(job, progress) switch
             {
                 OperationPhase.Downloading => (StatusKind.InProgress, Strings.Activity_Downloading, _rate.Figures(operation.Id, progress)),
                 OperationPhase.Waiting => (StatusKind.Unchecked, Strings.Activity_Waiting,
@@ -280,15 +335,16 @@ public sealed partial class ActivityViewModel(
                 _ => (StatusKind.InProgress, Strings.Activity_RequestingTheLink, null),
             };
         var detail = Localized.Format(Strings.Activity_FromItArrivesInYour, source.FileName, Formats.Size(source.Size), source.Item.Provider, (job.Restarted ? Strings.Activity_TheDownloadStartedOverBecause : ""));
-        var downloading = operation.State == OperationState.Running && progress is { Phase: OperationPhase.Downloading, Total: > 0 };
-        return new ActivityRow(operation.Id, DownloadTitle(job), kind, phase, detail, Strings.Common_Cancel,
+        var known = operation.State == OperationState.Running ? ReceivedOf(operation.Id, PhaseOf(job, progress), progress) : default;
+        return new ActivityRow(operation.Id, source.ItemName, kind, phase, detail, Strings.Common_Cancel,
             new AsyncRelayCommand(() => CancelDownloadAsync(job.Id)))
         {
             Figures = figures,
-            Subtitle = string.Join(" · ", source.FileName, Formats.Size(source.Size)),
-            Progress = downloading ? Math.Clamp((double)progress.Completed / progress.Total, 0, 1) : null,
+            Subtitle = FileText(source),
+            Progress = known.Total > 0 ? Math.Clamp((double)known.Completed / known.Total, 0, 1) : null,
             Thumbnail = Art(source.Item),
             IsDownload = true,
+            IsSound = source.Item.Section == CatalogSection.Sound,
         };
     }
 
@@ -308,18 +364,25 @@ public sealed partial class ActivityViewModel(
     {
         try
         {
-            var detail = await details!.ExecuteAsync(item, _loads);
-            if (detail.Profile.Item is { QuickImage: { } image } shown && shown.Rating != ContentRating.Adult)
+            var detail = await details!.ExecuteAsync(item, _loads, preview: true);
+            var several = detail.Profile.Release.Files.Count > 1 && _withVersions.Add(item);
+            var image = detail.Profile.Item.Rating == ContentRating.Adult ? null : detail.Profile.Item.QuickImage;
+            if (image is not null)
             {
                 _art[item] = new ThumbnailSource(thumbnails!, image, ThumbnailSpec.Card);
-                if (IsActive)
-                {
-                    Show(state.Snapshot);
-                }
+            }
+
+            if (IsActive && (several || image is not null))
+            {
+                Show(state.Snapshot);
             }
         }
-        catch (CatalogUnavailableException)
+        catch (CatalogUnavailableException exception)
         {
+            if (exception.Failure.Kind is not (CatalogFailureKind.NotFound or CatalogFailureKind.Retired))
+            {
+                _unread.Add(item);
+            }
         }
         catch (OperationCanceledException)
         {
@@ -328,6 +391,31 @@ public sealed partial class ActivityViewModel(
     }
 
     private ActivityRow FailedRowOf(Operation operation, AppSnapshot snapshot)
+    {
+        var row = FailureRowOf(operation, snapshot);
+        if (RemoveFailure.Allows(operation))
+        {
+            row.Remove = new AsyncRelayCommand(() => RemoveAsync(operation.Id));
+            row.RemoveName = Localized.Format(Strings.Downloads_RemoveFromListNamed, Localized.Format(Strings.Common_Quoted, SubjectOf(operation, snapshot)));
+        }
+
+        if (IsDownloads)
+        {
+            row.Subtitle = row.Detail;
+        }
+
+        if (snapshot.DownloadOf(operation) is { } job)
+        {
+            row.Figures = _several.Contains(job.Source.Item) ? FileText(job.Source) : null;
+            row.Thumbnail = Art(job.Source.Item);
+            row.IsDownload = true;
+            row.IsSound = job.Source.Item.Section == CatalogSection.Sound;
+        }
+
+        return row;
+    }
+
+    private ActivityRow FailureRowOf(Operation operation, AppSnapshot snapshot)
     {
         var reason = operation.Failure is { } failure ? FailureTexts.Of(failure)
             : operation.State == OperationState.Interrupted ? Strings.Activity_ItWasInterruptedBecauseFrogLock : Strings.Activity_FailedWithNoRecordedReason;
@@ -357,16 +445,28 @@ public sealed partial class ActivityViewModel(
             ? new ActivityRow(operation.Id, TitleOf(operation, snapshot), StatusKind.Failed, Strings.Activity_NotRestored, reason, Strings.Common_ReviewThePlan,
                 new RelayCommand(() => overlays.Open(new PlanReviewRoute())))
             : new ActivityRow(operation.Id, TitleOf(operation, snapshot), StatusKind.Failed, operation.State == OperationState.Interrupted ? Strings.Activity_Interrupted : Strings.Common_Failed, reason,
-                Strings.Common_Retry, new AsyncRelayCommand(() => RetryAsync(operation.Id)));
+                AgainText(operation, snapshot), Again(operation, snapshot));
     }
 
+    private static string AgainText(Operation operation, AppSnapshot snapshot) =>
+        WithdrawnFrom(operation, snapshot) is null ? Strings.Common_Retry : Strings.Downloads_ChooseFile;
+
+    private IRelayCommand Again(Operation operation, AppSnapshot snapshot) => WithdrawnFrom(operation, snapshot) is { } item
+        ? new RelayCommand(() => overlays.Open(new FilePickerRoute(item, null)))
+        : new AsyncRelayCommand(() => RetryAsync(operation.Id));
+
+    private static ProviderItemId? WithdrawnFrom(Operation operation, AppSnapshot snapshot) =>
+        RunDownload.IsNoLongerOffered(operation.Failure) ? snapshot.DownloadOf(operation)?.Source.Item : null;
+
     private ActivityRow ReviewRowOf(LibraryEntry entry) =>
-        new(entry.Id, Localized.Format(Strings.Common_Quoted, entry.Name), StatusKind.ReviewRequired, Strings.Common_ReviewRequired,
+        new(entry.Id, entry.Name, StatusKind.ReviewRequired, Strings.Common_ReviewRequired,
             Strings.Activity_ItHasNoCurrentApproval,
             Strings.Common_Review, new RelayCommand(() => Review(entry.Id)))
         {
+            Subtitle = Strings.Activity_ItHasNoCurrentApproval,
             Thumbnail = entry.Release is { } release ? Art(release.Item) : null,
             IsDownload = entry.Release is not null,
+            IsSound = entry.Release?.Item.Section == CatalogSection.Sound,
         };
 
     private static string TitleOf(Operation operation, AppSnapshot snapshot)
@@ -378,7 +478,17 @@ public sealed partial class ActivityViewModel(
 
         if (operation.Kind == OperationKind.Download)
         {
-            return snapshot.DownloadOf(operation) is { } job ? DownloadTitle(job) : Strings.Activity_DownloadAMod;
+            return snapshot.DownloadOf(operation) is { } job ? job.Source.ItemName : Strings.Activity_DownloadAMod;
+        }
+
+        if (operation.Kind == OperationKind.Migration)
+        {
+            return Strings.Activity_BringMods;
+        }
+
+        if (operation.Kind == OperationKind.RemoveOriginals)
+        {
+            return Strings.Activity_RemoveOriginals;
         }
 
         if (operation.Kind == OperationKind.MoveOut)
@@ -407,7 +517,22 @@ public sealed partial class ActivityViewModel(
         }
     }
 
-    private static string DownloadTitle(DownloadJob job) => Localized.Format(Strings.Activity_Download, job.Source.ItemName);
+    private static string SubjectOf(Operation operation, AppSnapshot snapshot)
+    {
+        if (snapshot.DownloadOf(operation) is { } job)
+        {
+            return job.Source.ItemName;
+        }
+
+        try
+        {
+            return operation.Kind == OperationKind.Import ? Path.GetFileName(LocalModImport.Parse(operation.Input).SourcePath) : TitleOf(operation, snapshot);
+        }
+        catch (FormatException)
+        {
+            return TitleOf(operation, snapshot);
+        }
+    }
 
     private async Task CancelDownloadAsync(Guid job)
     {
@@ -433,6 +558,12 @@ public sealed partial class ActivityViewModel(
             Notice = FailureTexts.Of(exception);
         }
 
+        state.Refresh();
+    }
+
+    private async Task RemoveAsync(Guid operation)
+    {
+        await remove.ExecuteAsync(operation, _loads);
         state.Refresh();
     }
 

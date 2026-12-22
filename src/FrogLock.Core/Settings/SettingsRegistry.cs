@@ -38,11 +38,11 @@ public static class SettingsRegistry
         "closing", CloseBehavior.KeepInBackground, requiresRestart: false,
         (CloseBehavior.KeepInBackground, "background"), (CloseBehavior.Quit, "quit"));
 
-    public static Setting<SetupProgress> Setup { get; } = Choice(
-        "setup", SetupProgress.NotStarted, requiresRestart: false,
-        (SetupProgress.NotStarted, "not-started"), (SetupProgress.Game, "game"), (SetupProgress.CurrentState, "current-state"),
-        (SetupProgress.Network, "network"), (SetupProgress.Preferences, "preferences"), (SetupProgress.Summary, "summary"),
-        (SetupProgress.Finished, "finished"));
+    public static Setting<bool> WritePermissionAnswered { get; } = new(
+        "writePermissionAnswered", false, requiresRestart: false, parse: text => text == "yes", format: answered => answered ? "yes" : "no");
+
+    public static Setting<bool> LoadsAlone { get; } = new(
+        "loadsAlone", false, requiresRestart: false, parse: text => text == "yes", format: alone => alone ? "yes" : "no");
 
     public static Setting<long> AppUpdateSequence { get; } = new(
         "appUpdateSequence", 0L, requiresRestart: false,
@@ -51,6 +51,11 @@ public static class SettingsRegistry
 
     public static Setting<string> AppUpdateRevokedKeys { get; } = new(
         "appUpdateRevokedKeys", "", requiresRestart: false, parse: text => text, format: text => text);
+
+    public static Setting<long> StatsAccount { get; } = new(
+        "statsAccount", 0L, requiresRestart: false,
+        parse: text => long.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out var account) && account <= uint.MaxValue ? account : 0L,
+        format: account => account is >= 0 and <= uint.MaxValue ? account.ToString(CultureInfo.InvariantCulture) : null);
 
     private static Setting<T> Choice<T>(string key, T defaultValue, bool requiresRestart, params (T Value, string Text)[] choices)
         where T : struct, Enum =>
@@ -113,17 +118,6 @@ public enum CloseBehavior
     KeepInBackground,
 
     Quit,
-}
-
-public enum SetupProgress
-{
-    NotStarted,
-    Game,
-    CurrentState,
-    Network,
-    Preferences,
-    Summary,
-    Finished,
 }
 
 public enum AdultContentPolicy

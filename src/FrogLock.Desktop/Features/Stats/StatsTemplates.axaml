@@ -1,0 +1,139 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:loc="using:FrogLock.Desktop.Localization"
+                    xmlns:stats="using:FrogLock.Desktop.Features.Stats"
+                    xmlns:controls="using:FrogLock.Desktop.Controls"
+                    xmlns:charts="using:FrogLock.Desktop.Controls.Charts">
+  <DataTemplate x:Key="MatchRowCompact" x:DataType="stats:MatchRow">
+    <Button Classes="stats-row" Command="{Binding Open}" AutomationProperties.Name="{Binding Spoken}">
+      <Grid ColumnDefinitions="Auto,Auto,1.5*,1.1*,1.4*,0.9*" ColumnSpacing="{DynamicResource Space3}">
+        <charts:ResultStrip Width="{DynamicResource StatsMarkWidth}" Height="{DynamicResource StatsHeadSize}" Results="{Binding Mark}" Gap="0" />
+        <Border Grid.Column="1" Classes="head">
+          <controls:ImageSlot Source="{Binding Head}"><Panel /></controls:ImageSlot>
+        </Border>
+        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+          <TextBlock Classes="label" Text="{Binding Hero}" TextTrimming="CharacterEllipsis" />
+          <TextBlock Classes="meta muted" Text="{Binding Stamp}" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+        <StackPanel Grid.Column="3" VerticalAlignment="Center">
+          <TextBlock Classes="label win" Text="{Binding Result}" IsVisible="{Binding Won}" />
+          <TextBlock Classes="label loss" Text="{Binding Result}" IsVisible="{Binding Lost}" />
+          <TextBlock Classes="mono muted" Text="{Binding Duration}" />
+        </StackPanel>
+        <StackPanel Grid.Column="4" VerticalAlignment="Center">
+          <TextBlock Classes="mono" Text="{Binding Kda}" />
+          <TextBlock Classes="meta muted" Text="{Binding KdaRatio}" />
+        </StackPanel>
+        <StackPanel Grid.Column="5" VerticalAlignment="Center">
+          <TextBlock Classes="mono" Text="{Binding Souls}" />
+          <TextBlock Classes="meta muted" Text="{x:Static loc:Strings.Stats_Souls}" />
+        </StackPanel>
+
+      </Grid>
+    </Button>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MatchRowFull" x:DataType="stats:MatchRow">
+    <Button Classes="stats-row" Command="{Binding Open}" AutomationProperties.Name="{Binding Spoken}">
+      <Grid ColumnDefinitions="Auto,Auto,1.35*,0.8*,0.9*,0.7*,1.35*,Auto,Auto" ColumnSpacing="{DynamicResource Space3}">
+        <charts:ResultStrip Width="{DynamicResource StatsMarkWidth}" Height="{DynamicResource StatsHeadSize}" Results="{Binding Mark}" Gap="0" />
+        <Border Grid.Column="1" Classes="head">
+          <controls:ImageSlot Source="{Binding Head}"><Panel /></controls:ImageSlot>
+        </Border>
+        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+          <TextBlock Classes="label" Text="{Binding Hero}" TextTrimming="CharacterEllipsis" />
+          <TextBlock Classes="meta muted" Text="{Binding Context}" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+        <StackPanel Grid.Column="3" VerticalAlignment="Center">
+          <TextBlock Classes="label win" Text="{Binding Result}" IsVisible="{Binding Won}" />
+          <TextBlock Classes="label loss" Text="{Binding Result}" IsVisible="{Binding Lost}" />
+          <TextBlock Classes="mono muted" Text="{Binding Duration}" />
+        </StackPanel>
+        <StackPanel Grid.Column="4" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+            <TextBlock Classes="mono" Text="{Binding Kda}" />
+            <Border Classes="card-tag" IsVisible="{Binding IsBest}">
+              <TextBlock Text="{x:Static loc:Strings.Stats_BestKda}" />
+            </Border>
+          </StackPanel>
+          <TextBlock Classes="meta muted" Text="{Binding KdaRatio}" />
+        </StackPanel>
+        <TextBlock Grid.Column="5" Classes="mono" VerticalAlignment="Center" Text="{Binding Souls}" />
+        <TextBlock Grid.Column="6" Classes="mono" VerticalAlignment="Center" Text="{Binding LastHits}" />
+        <StackPanel Grid.Column="7" VerticalAlignment="Center" Width="{DynamicResource StatsTrackWidth}">
+          <charts:RangeTrack Height="{DynamicResource StatsTrackHeight}" Value="{Binding VersusAverage}" Reference="50" ShowSegment="True"
+                             AutomationProperties.Name="{Binding VersusText}" />
+          <TextBlock Classes="meta muted" Text="{Binding VersusText}" />
+        </StackPanel>
+        <TextBlock Grid.Column="8" Classes="mono muted" Width="{DynamicResource StatsTimeWidth}" VerticalAlignment="Center" Text="{Binding When}" />
+      </Grid>
+    </Button>
+  </DataTemplate>
+
+  <DataTemplate x:Key="HeroMiniRow" x:DataType="stats:HeroRow">
+    <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="{DynamicResource Space3}" MinHeight="{DynamicResource StatsHeroRowHeight}"
+          AutomationProperties.Name="{Binding Spoken}">
+      <Border Classes="head small">
+        <controls:ImageSlot Source="{Binding Head}"><Panel /></controls:ImageSlot>
+      </Border>
+      <StackPanel Grid.Column="1" VerticalAlignment="Center">
+        <TextBlock Classes="label" Text="{Binding Name}" />
+        <TextBlock Classes="meta muted" Text="{Binding Played}" />
+      </StackPanel>
+      <charts:DivergingBar Grid.Column="2" Width="{DynamicResource StatsHeroBarWidth}" Height="{DynamicResource StatsTrackHeight}" Value="{Binding WinRate}"
+                           Dimmed="{Binding FewMatches}" AutomationProperties.AccessibilityView="Raw" />
+      <TextBlock Grid.Column="3" Classes="mono" VerticalAlignment="Center" Text="{Binding WinRateText}" />
+    </Grid>
+  </DataTemplate>
+
+  <DataTemplate x:Key="VersusRowTemplate" x:DataType="stats:VersusRow">
+    <Grid ColumnDefinitions="1.5*,0.8*,1.6*,1.3*" ColumnSpacing="{DynamicResource Space3}" MinHeight="{DynamicResource StatsHeroRowHeight}">
+      <StackPanel VerticalAlignment="Center">
+        <TextBlock Classes="label" TextWrapping="Wrap" Text="{Binding Label}" />
+        <TextBlock Classes="meta muted" Text="{Binding Median}" />
+      </StackPanel>
+      <TextBlock Grid.Column="1" Classes="stat" HorizontalAlignment="Right" VerticalAlignment="Center" Text="{Binding Value}" />
+      <charts:RangeTrack Grid.Column="2" Height="{DynamicResource StatsTrackHeight}" VerticalAlignment="Center" Value="{Binding Position}"
+                         Reference="{Binding Reference}" BandLow="{Binding BandLow}" BandHigh="{Binding BandHigh}" ShowSegment="True"
+                         AutomationProperties.Name="{Binding Place}" />
+      <TextBlock Grid.Column="3" Classes="meta muted" HorizontalAlignment="Right" TextAlignment="Right" TextWrapping="Wrap" VerticalAlignment="Center" Text="{Binding Place}" />
+    </Grid>
+  </DataTemplate>
+
+  <DataTemplate x:Key="PeerMiniRow" x:DataType="stats:PeerRow">
+    <Button Classes="person" Command="{Binding Open}" AutomationProperties.Name="{Binding Spoken}">
+    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space3}" MinHeight="{DynamicResource StatsHeroRowHeight}">
+      <Border Width="{DynamicResource AvatarSize}" Height="{DynamicResource AvatarSize}" CornerRadius="{DynamicResource RadiusAvatar}"
+              Background="{DynamicResource SelectionBrush}" ClipToBounds="True">
+        <controls:ImageSlot Source="{Binding Avatar}">
+          <TextBlock Classes="meta" Text="{Binding Initials}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </controls:ImageSlot>
+      </Border>
+      <StackPanel Grid.Column="1" VerticalAlignment="Center">
+        <TextBlock Classes="label" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+        <TextBlock Classes="meta muted" Text="{Binding Detail}" />
+      </StackPanel>
+      <TextBlock Grid.Column="2" Classes="mono" VerticalAlignment="Center" Text="{Binding WinRate}" />
+    </Grid>
+    </Button>
+  </DataTemplate>
+
+  <DataTemplate x:Key="ItemChipTemplate" x:DataType="stats:ItemChip">
+    <StackPanel Spacing="{DynamicResource Space1}" AutomationProperties.Name="{Binding Name}">
+      <Border Classes="item build" Opacity="{Binding Faded, Converter={x:Static stats:StatsConverters.FadedOpacity}}">
+        <controls:ImageSlot Source="{Binding Image}"><Panel /></controls:ImageSlot>
+      </Border>
+      <TextBlock Classes="mono muted" HorizontalAlignment="Center" Text="{Binding Caption}" />
+    </StackPanel>
+  </DataTemplate>
+
+  <DataTemplate x:Key="MatchupTemplate" x:DataType="stats:MatchupRow">
+    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space2}" MinHeight="{DynamicResource StatsHeroRowHeight}">
+      <Border Classes="head small">
+        <controls:ImageSlot Source="{Binding Head}"><Panel /></controls:ImageSlot>
+      </Border>
+      <TextBlock Grid.Column="1" Classes="label" VerticalAlignment="Center" Text="{Binding Name}" />
+      <TextBlock Grid.Column="2" Classes="mono muted" VerticalAlignment="Center" Text="{Binding Record}" />
+    </Grid>
+  </DataTemplate>
+</ResourceDictionary>

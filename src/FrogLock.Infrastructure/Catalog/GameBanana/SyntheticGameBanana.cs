@@ -223,9 +223,11 @@ internal sealed class SyntheticGameBanana(string directory, long bytesPerSecond 
     {
         byte[]? profile;
         JsonObject? record;
+        JsonObject? parent;
         lock (_gate)
         {
             record = Records(section).FirstOrDefault(candidate => (long?)candidate["_idRow"] == id) is { } found ? (JsonObject)found.DeepClone() : null;
+            parent = record is null ? null : SuperCategory(section, record);
         }
 
         var path = PathOf(section, id);
@@ -274,6 +276,7 @@ internal sealed class SyntheticGameBanana(string directory, long bytesPerSecond 
                     ["_sName"] = leaf["_sName"]?.DeepClone(),
                     ["_sProfileUrl"] = leaf["_sProfileUrl"]?.DeepClone(),
                 },
+                ["_aSuperCategory"] = parent,
                 ["_aFiles"] = new JsonArray(),
             }.ToJsonString());
         }
@@ -534,6 +537,15 @@ internal sealed class SyntheticGameBanana(string directory, long bytesPerSecond 
 
                 row["_aCategory"] = (record["_aSubCategory"] ?? record["_aRootCategory"])?.DeepClone();
                 row["_aRootCategory"] = record["_aRootCategory"]?.DeepClone();
+            }
+
+            if (query.GetValueOrDefault("_csvProperties", "").Contains("_aFiles", StringComparison.Ordinal))
+            {
+                var path = PathOf(section, id);
+                var profile = File.Exists(path) ? JsonNode.Parse(WithArchives(File.ReadAllBytes(path)), documentOptions: _reading) : null;
+                var files = profile?["_aFiles"]?.AsArray();
+                row["_sVersion"] = profile?["_sVersion"]?.DeepClone();
+                row["_aFiles"] = files is { Count: > 0 } ? files.DeepClone() : null;
             }
 
             rows.Add(row);

@@ -107,6 +107,7 @@
       <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style Selector="Panel.tag-head">
+      <Setter Property="Margin" Value="{DynamicResource CardTagHeadGap}" />
       <Setter Property="Width" Value="{DynamicResource IconRow}" />
       <Setter Property="Height" Value="{DynamicResource IconRow}" />
       <Setter Property="VerticalAlignment" Value="Center" />
@@ -114,6 +115,30 @@
     <Style Selector="Grid.card-foot">
       <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
       <Setter Property="Margin" Value="{DynamicResource CardFootGap}" />
+    </Style>
+    <Style Selector="Border.card-state">
+      <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusCardState}" />
+      <Setter Property="Padding" Value="{DynamicResource CardTagPadding}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.card-state.active">
+      <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+    </Style>
+    <Style Selector="Border.card-state > controls|StatusPill">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+    </Style>
+    <Style Selector="Border.card-state > controls|StatusPill /template/ Grid#PART_Root">
+      <Setter Property="ColumnSpacing" Value="{DynamicResource Space1}" />
+    </Style>
+    <Style Selector="Border.card-state.active > controls|StatusPill /template/ Path#PART_Icon">
+      <Setter Property="Stroke" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="ProgressBar.media-line">
+      <Setter Property="Height" Value="{DynamicResource MediaProgressHeight}" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+      <Setter Property="Background" Value="{DynamicResource MediaPlateBrush}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusNone}" />
     </Style>
     <Style Selector="Button.card-download">
       <Setter Property="Width" Value="{DynamicResource ControlHeight}" />
@@ -135,12 +160,20 @@
     <Style Selector="Button.card-download:pointerover Viewbox.glyph > Path">
       <Setter Property="Stroke" Value="{DynamicResource OnAccentBrush}" />
     </Style>
+    <Style Selector="ListBox#CardList.switching">
+      <Setter Property="Opacity" Value="{DynamicResource DimmedOpacity}" />
+    </Style>
+    <Style Selector="ListBox#CardList.leaving">
+      <Setter Property="Opacity" Value="0" />
+    </Style>
     <Style Selector="Panel.card-host.compact Panel.media">
       <Setter Property="IsVisible" Value="False" />
     </Style>
   </UserControl.Styles>
 
   <ListBox Name="CardList"
+           Classes="fades"
+           Classes.switching="{Binding IsSwitching, RelativeSource={RelativeSource AncestorType=explore:CatalogGrid}}"
            Theme="{StaticResource CardGrid}"
            AutomationProperties.Name="{x:Static loc:Strings.Explore_CatalogResults}">
     <ListBox.ItemTemplate>
@@ -164,18 +197,23 @@
                       <Panel Classes="media" AutomationProperties.AccessibilityView="Raw">
                         <controls:ImageSlot Source="{Binding Thumbnail}" Ratio="{StaticResource CardMediaRatio}">
                           <Panel Classes="media-wait">
-                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="{DynamicResource Space2}">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="{DynamicResource Space2}" IsVisible="{Binding !IsSound}">
                               <Viewbox Classes="glyph" HorizontalAlignment="Center">
                                 <Path Data="{DynamicResource IconPicture}" />
                               </Viewbox>
                               <TextBlock Classes="initials" Text="{Binding Initials}" />
                             </StackPanel>
+                            <Viewbox Classes="glyph large" HorizontalAlignment="Center" IsVisible="{Binding IsSound}">
+                              <Path Data="{DynamicResource IconNote}" />
+                            </Viewbox>
                           </Panel>
                         </controls:ImageSlot>
                         <controls:CoverMosaic Source="{Binding Cover}" Ratio="{StaticResource CardMediaRatio}" Gap="{StaticResource CoverGap}" IsVisible="{Binding IsCollection}" />
                         <Border Classes="media-plate centered" IsVisible="{Binding IsAdult}">
                           <TextBlock Text="{x:Static loc:Strings.Explore_AdultContent}" />
                         </Border>
+                        <ProgressBar Classes="media-line" Theme="{StaticResource LineProgress}" Value="{Binding DownloadFraction, TargetNullValue=0}" Maximum="1"
+                                     IsVisible="{Binding ShowsProgress}" />
                       </Panel>
                       <StackPanel Margin="{DynamicResource CardBodyPadding}">
                         <TextBlock Classes="card-title" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
@@ -192,20 +230,21 @@
                         <TextBlock Classes="meta card-line" Text="{Binding Detail}" IsVisible="{Binding IsConcealed}" />
                         <Grid Classes="card-foot" ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space2}" IsVisible="{Binding !IsConcealed}">
                           <Border Classes="card-tag" IsVisible="{Binding HasTag}">
-                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
-                              <Panel Classes="tag-head" IsVisible="{Binding IsHeroTag}">
+                            <DockPanel>
+                              <Panel Classes="tag-head" DockPanel.Dock="Left" IsVisible="{Binding IsHeroTag}">
                                 <Viewbox Classes="glyph small" IsVisible="{Binding !#TagHead.HasImage}">
                                   <Path Data="{DynamicResource IconPerson}" />
                                 </Viewbox>
                                 <controls:ImageSlot Name="TagHead" Source="{Binding HeroIcon}" />
                               </Panel>
                               <TextBlock Text="{Binding TagText}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
-                            </StackPanel>
+                            </DockPanel>
                           </Border>
-                          <Panel Grid.Column="1" Width="{DynamicResource ControlHeight}">
-                            <Viewbox Classes="glyph brand" IsVisible="{Binding IsInLibrary}" HorizontalAlignment="Center" VerticalAlignment="Center">
-                              <Path Data="{DynamicResource IconCheck}" />
-                            </Viewbox>
+                          <Panel Grid.Column="1">
+                            <Panel Width="{DynamicResource ControlHeight}" IsVisible="{Binding ShowsDownload}" />
+                            <Border Classes="card-state" Classes.active="{Binding IsActive}" IsVisible="{Binding ShowsState}">
+                              <controls:StatusPill Kind="{Binding StateKind}" Text="{Binding StateText}" />
+                            </Border>
                           </Panel>
                         </Grid>
                       </StackPanel>

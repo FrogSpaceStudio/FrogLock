@@ -31,6 +31,8 @@ public sealed class LibraryUpdates
 
     private readonly HashSet<Guid> _looked = [];
 
+    private readonly HashSet<Guid> _unread = [];
+
     private bool _finishing;
 
     public LibraryUpdates(AppState state, UpdateChecks checks, InstallFromProvider install, ApplyModUpdate accept, ApplyChosen apply,
@@ -139,7 +141,12 @@ public sealed class LibraryUpdates
 
     public void OpenReview(Guid entryId) => _overlays.Open(new UpdateReviewRoute(entryId));
 
-    public void ForgetDone() => _done.Clear();
+    public void ForgetDone()
+    {
+        _done.Clear();
+        _looked.ExceptWith(_unread);
+        _unread.Clear();
+    }
 
     public async Task FinishAsync()
     {
@@ -184,24 +191,78 @@ public sealed class LibraryUpdates
     public async Task LookForChangesAsync(IReadOnlyList<LibraryEntry> entries, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(entries);
-        foreach (var entry in entries)
+        var pending = entries.Where(entry => entry.Release is not null && _looked.Add(entry.Id) && _checks.For(entry.Id) is null && entry.Staged is null).ToList();
+        var left = pending.Select(entry => entry.Id).ToHashSet();
+        var changed = new List<LibraryEntry>();
+        var unknown = new List<LibraryEntry>();
+        try
         {
-            if (entry.Release is not { } release || !_looked.Add(entry.Id) || _checks.For(entry.Id) is not null || entry.Staged is not null)
+            await EachAsync(pending, async entry =>
             {
-                continue;
-            }
-
-            try
+                var known = await _images.KnownPublicationAsync(entry.Release, cancellationToken);
+                (known is null ? unknown : HasChanged(entry, known) ? changed : null)?.Add(entry);
+            });
+            left = [.. changed.Concat(unknown).Select(entry => entry.Id)];
+            await EachAsync(changed, async entry =>
             {
-                if (await _images.PublicationAsync(release, cancellationToken) is { Item.Updated: { } updated } && updated > release.InstalledAt)
+                await _checks.CheckAsync(entry.Id, cancellationToken);
+                left.Remove(entry.Id);
+            });
+            await EachAsync(unknown, async entry =>
+            {
+                var read = await _images.PublicationAsync(entry.Release, cancellationToken);
+                if (read is null)
+                {
+                    _unread.Add(entry.Id);
+                }
+                else if (HasChanged(entry, read))
                 {
                     await _checks.CheckAsync(entry.Id, cancellationToken);
+                }
+
+                left.Remove(entry.Id);
+            });
+        }
+        catch (OperationCanceledException)
+        {
+            _looked.ExceptWith(left);
+        }
+    }
+
+    private static bool HasChanged(LibraryEntry entry, LibraryPublication publication) => publication.Item.Updated > entry.Release!.InstalledAt;
+
+    private static async Task EachAsync(IEnumerable<LibraryEntry> entries, Func<LibraryEntry, Task> look)
+    {
+        foreach (var entry in entries)
+        {
+            try
+            {
+                await look(entry);
+            }
+#pragma warning disable CA1031
+            catch (Exception exception) when (exception is not OperationCanceledException)
+#pragma warning restore CA1031
+            {
+            }
+        }
+    }
+
+    public async Task<int> CheckAllAsync(IReadOnlyList<LibraryEntry> entries, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(entries);
+        var found = entries.Count(entry => entry.Staged is not null);
+        foreach (var entry in entries.Where(entry => entry.Release is not null && entry.Staged is null))
+        {
+            try
+            {
+                if (await _checks.CheckAsync(entry.Id, cancellationToken) is { IsAvailable: true })
+                {
+                    found++;
                 }
             }
             catch (OperationCanceledException)
             {
-                _looked.Remove(entry.Id);
-                return;
+                throw;
             }
 #pragma warning disable CA1031
             catch (Exception)
@@ -209,6 +270,9 @@ public sealed class LibraryUpdates
             {
             }
         }
+
+        Changed?.Invoke();
+        return found;
     }
 
     internal static IReadOnlyList<DownloadableFile>? FilesFor(InstalledRelease installed, ModRelease current)
@@ -271,7 +335,7 @@ public sealed class LibraryUpdates
             _done.Add(entry.Id);
             Finished(entry.Id);
             _state.Refresh();
-            await _apply.RequestAsync();
+            await _apply.RequestAsync(automatic: true);
         }
         catch (UpdateChoiceRequiredException)
         {

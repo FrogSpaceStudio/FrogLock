@@ -19,6 +19,7 @@ public sealed partial class RecoveryState : ObservableObject
     private readonly IOperationLog _log;
     private readonly ILogger<RecoveryState> _logger;
     private readonly SemaphoreSlim _gate = new(1, 1);
+    private int _checks;
 
     public RecoveryState(InstallationState installations, ProbeGameState probe, IOperationLog log, OperationQueue queue, ILogger<RecoveryState> logger)
     {
@@ -53,6 +54,9 @@ public sealed partial class RecoveryState : ObservableObject
     public partial RecoveryStatus? Status { get; private set; }
 
     [ObservableProperty]
+    public partial bool IsChecking { get; private set; }
+
+    [ObservableProperty]
     public partial string? Result { get; private set; }
 
     public bool IsPending => Status is { PausesApplyAndPlay: true };
@@ -69,7 +73,17 @@ public sealed partial class RecoveryState : ObservableObject
 
     public async Task RunAsync(RecoveryDirection? choice, bool gameClosedDeclared, CancellationToken cancellationToken)
     {
-        await _gate.WaitAsync(cancellationToken);
+        IsChecking = ++_checks > 0;
+        try
+        {
+            await _gate.WaitAsync(cancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            IsChecking = --_checks > 0;
+            throw;
+        }
+
         try
         {
             if (_installations.Selected is not { } selected || _installations.Ports is not { } ports || IsDeploying(selected))
@@ -95,6 +109,7 @@ public sealed partial class RecoveryState : ObservableObject
         finally
         {
             _gate.Release();
+            IsChecking = --_checks > 0;
         }
     }
 

@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Animation;
 using FrogLock.Core.Settings;
 
 namespace FrogLock.Desktop.Theme;
@@ -11,7 +12,10 @@ public sealed record Appearance(ThemePreference Theme, ContrastPreference Contra
         "FontSizeMeta", "FontSizeNav", "FontSizeMono", "LineHeightScreenTitle", "LineHeightPanelTitle", "LineHeightBody", "LineHeightRow", "LineHeightMeta",
         "RowHeightComfortable", "NavItemHeight", "IconRow", "IconBar", "IconMark", "IconPlate", "BrandMarkSize", "BrandWordmarkHeight",
         "FontSizeDisplay", "FontSizeCardTitle", "FontSizeStat", "LineHeightDisplay", "LineHeightCardTitle", "LineHeightStat", "ActivityCardHeight",
-        "LibraryCardHeight",
+        "DownloadsHistoryMinWidth", "DownloadsSizeWidth",
+        "LibraryCardHeight", "LibraryListRowHeight", "FontSizeRank",
+        "StatsMatchRowHeight", "StatsHeroRowHeight", "StatsTimeWidth", "StatsCountWidth", "StatsDifferenceWidth", "StatsPairMinWidth", "StatsAsideMinWidth",
+        "StatsTabsMinWidth", "StatsTrioMinWidth", "StatsFigureMinWidth", "StatsRivalMinWidth", "StatsStripMinWidth", "StatsRankedMinWidth",
     ];
 
     private const string ScrollBarsAutoHide = "ScrollBarsAutoHide";
@@ -50,10 +54,14 @@ public sealed record Appearance(ThemePreference Theme, ContrastPreference Contra
         if (Motion == MotionPreference.Reduced)
         {
             application.Resources[ScrollBarsAutoHide] = false;
+            application.Resources[Desktop.Theme.Motion.FadeTransitions] = new Transitions();
+            application.Resources[Desktop.Theme.Motion.MoveTransitions] = new Transitions();
         }
         else
         {
             application.Resources.Remove(ScrollBarsAutoHide);
+            application.Resources.Remove(Desktop.Theme.Motion.FadeTransitions);
+            application.Resources.Remove(Desktop.Theme.Motion.MoveTransitions);
         }
     }
 

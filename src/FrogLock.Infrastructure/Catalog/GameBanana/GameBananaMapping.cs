@@ -152,7 +152,13 @@ internal static class GameBananaMapping
             throw Invalid(endpoint, refusal);
         }
 
-        var item = Item(profile, requested.Section, profile.Category, null);
+        var parent = Category(profile.SuperCategory);
+        var item = Item(profile, requested.Section, profile.Category, parent is not null && CatalogTag.IsRoot(parent) ? profile.SuperCategory : null);
+        if (parent is not null && item.Category is { } leaf && leaf.Id != parent.Id)
+        {
+            item = item with { Category = leaf with { ParentId = parent.Id } };
+        }
+
         if (item.Id != requested)
         {
             throw Invalid(endpoint, string.Create(CultureInfo.InvariantCulture, $"la ficha es de {item.Id}, no de {requested}"));
@@ -184,7 +190,7 @@ internal static class GameBananaMapping
             Submitter = ProviderText.Line(profile.Submitter?.Name) is { Length: > 0 } name
                 ? new ProviderAuthor(name, Picture(profile.Submitter?.AvatarUrl))
                 : null,
-            Parent = Category(profile.SuperCategory),
+            Parent = parent,
             Gallery = Gallery(profile.PreviewMedia),
         };
     }
@@ -241,7 +247,8 @@ internal static class GameBananaMapping
         var position = files.ToList().FindIndex(candidate => candidate.Id == file.Id);
         if (position < 0)
         {
-            throw Invalid(endpoint, string.Create(CultureInfo.InvariantCulture, $"el archivo {file.Id} ya no está en la oferta"));
+            throw new CatalogUnavailableException(new CatalogFailure(CatalogFailureKind.FileWithdrawn,
+                string.Create(CultureInfo.InvariantCulture, $"{endpoint}: el archivo {file.Id} ya no está en la oferta.")));
         }
 
         var where = string.Create(CultureInfo.InvariantCulture, $"{endpoint}, _aFiles[{position}]");
@@ -366,7 +373,35 @@ internal static class GameBananaMapping
             Date(file.DateAdded),
             md5 is { Length: 32 } && md5.All(char.IsAsciiHexDigitLower) ? md5 : null,
             NullIfEmpty(ProviderText.Line(file.AnalysisResult, MaxDetailLength)),
-            NullIfEmpty(ProviderText.Line(file.AvResult, MaxDetailLength)));
+            NullIfEmpty(ProviderText.Line(file.AvResult, MaxDetailLength)))
+        {
+            Downloads = Count(file.DownloadCount),
+            Description = NullIfEmpty(ProviderText.Line(file.Description, MaxDetailLength)),
+        };
+    }
+
+    public static Dictionary<long, ModRelease> Releases(IReadOnlyList<GbRelease> rows, CatalogSection section, string endpoint)
+    {
+        var releases = new Dictionary<long, ModRelease>();
+        foreach (var row in rows)
+        {
+            if (row.Id is not ({ } id and > 0))
+            {
+                continue;
+            }
+
+            try
+            {
+                var files = (row.Files ?? []).Select((file, position) => File(file,
+                    string.Create(CultureInfo.InvariantCulture, $"{endpoint}, {id}, _aFiles[{position}]"))).ToList();
+                releases[id] = new ModRelease(new ProviderItemId(CatalogProvider.GameBanana, section, id), NullIfEmpty(ProviderText.Line(row.Version, 40)), files);
+            }
+            catch (CatalogUnavailableException)
+            {
+            }
+        }
+
+        return releases;
     }
 
     private static DateTimeOffset? Date(long? unixSeconds) =>

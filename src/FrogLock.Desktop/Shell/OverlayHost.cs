@@ -1,12 +1,15 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using FrogLock.Desktop.Navigation;
 
 namespace FrogLock.Desktop.Shell;
 
+[PseudoClasses(":fills-window")]
 public sealed class OverlayHost : TemplatedControl
 {
     public static readonly StyledProperty<object?> ContentProperty =
@@ -40,6 +43,7 @@ public sealed class OverlayHost : TemplatedControl
         }
 
         _returnFocus = TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement();
+        PseudoClasses.Set(":fills-window", content is ScreenViewModel { FillsWindow: true });
         Content = content;
         IsVisible = true;
         Dispatcher.UIThread.Post(() => FocusOrder.FocusFirst(this), DispatcherPriority.Loaded);
@@ -54,7 +58,11 @@ public sealed class OverlayHost : TemplatedControl
 
         Content = null;
         IsVisible = false;
-        _returnFocus?.Focus(NavigationMethod.Tab);
+        if (_returnFocus is { } opener && !opener.Focus(NavigationMethod.Tab) && opener is Visual gone)
+        {
+            FocusOrder.FocusNear(gone);
+        }
+
         _returnFocus = null;
         Closed?.Invoke(this, EventArgs.Empty);
     }
@@ -88,4 +96,6 @@ internal static class FocusOrder
             .FirstOrDefault(element => element.Focusable && element.IsTabStop && element.IsEffectivelyEnabled && element.IsEffectivelyVisible);
         return target?.Focus(NavigationMethod.Tab) ?? false;
     }
+
+    public static bool FocusNear(Visual gone) => gone.IsAttachedToVisualTree() && gone.GetVisualAncestors().Any(FocusFirst);
 }

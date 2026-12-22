@@ -63,7 +63,8 @@ public sealed class LibraryDetails(ILibraryStore library, IInspectionStore inspe
     IProfileStore profiles, IReceiptStore receipts, ComputeOverlaps overlaps, OverlapState indexing, IsolationState isolation)
 {
     private const int ListedRevisions = 20;
-    public EntryDetails? Read(Guid entryId)
+
+    public EntryDetails? Read(Guid entryId, ActivateEntry? activate = null)
     {
         if (library.Find(entryId) is not { } entry)
         {
@@ -116,7 +117,7 @@ public sealed class LibraryDetails(ILibraryStore library, IInspectionStore inspe
                 : Localized.Format(Strings.Library_ImportedOnFromTheLocal, Formats.LongDate(entry.ImportedAt), Path.GetFileName(entry.Origin)),
             UsedBy = UsedByOf(entry.Id),
             Revisions = RevisionsOf(entry.Id),
-            Overlaps = OverlapsOf(entry),
+            Overlaps = OverlapsOf(entry, activate),
         };
     }
 
@@ -142,11 +143,23 @@ public sealed class LibraryDetails(ILibraryStore library, IInspectionStore inspe
     public Task DecideAsync(InspectionReport report, TrustVerdict verdict, CancellationToken cancellationToken) =>
         decide.ExecuteAsync(report, verdict, cancellationToken);
 
-    private OverlapDetails OverlapsOf(LibraryEntry entry)
+    public (OverlapReport Report, ChosenLayers Layers)? ChosenOverlaps()
+    {
+        if (profiles.Current() is not { } profile)
+        {
+            return null;
+        }
+
+        var layers = new ChosenLayers(profiles.GlobalLayer(), profiles.Draft(profile.Id));
+        return (overlaps.Execute([.. ProfileRevision.Freeze([.. layers.EntriesOf(Layer.Global), .. layers.EntriesOf(Layer.Profile)], library.Entries())
+            .Select(item => new LoadedSet(item.EntryId, item.Set))]), layers);
+    }
+
+    private OverlapDetails OverlapsOf(LibraryEntry entry, ActivateEntry? activate)
     {
         var profile = profiles.Current();
         var layers = profile is null ? null : new ChosenLayers(profiles.GlobalLayer(), profiles.Draft(profile.Id));
-        return OverlapDetails.Of(entry, library.Entries(), profile, layers, overlaps, indexing, isolation.IsAvailable);
+        return OverlapDetails.Of(entry, library.Entries(), profile, layers, activate, overlaps, indexing, isolation.IsAvailable);
     }
 
     private string UsedByOf(Guid entryId)

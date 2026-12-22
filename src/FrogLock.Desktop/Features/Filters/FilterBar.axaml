@@ -90,7 +90,7 @@
              PlaceholderText="{Binding SearchPlaceholder, RelativeSource={RelativeSource AncestorType=filters:FilterBar}}"
              VerticalAlignment="Top"
              AutomationProperties.Name="{Binding SearchName, RelativeSource={RelativeSource AncestorType=filters:FilterBar}}" />
-    <WrapPanel Name="Menus" ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}" VerticalAlignment="Top">
+    <WrapPanel Name="Menus" Classes="fades" ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}" VerticalAlignment="Top">
       <controls:Dropdown Name="HeroesMenu" Icon="{StaticResource IconPerson}" Image="{Binding HeroesIcon}" Text="{Binding HeroesText}" SpokenName="{Binding HeroesName}"
                          IsMarked="{Binding HasHeroes}" IsVisible="{Binding ShowsHeroes}">
         <StackPanel Classes="menu">
@@ -218,7 +218,7 @@
       </controls:Dropdown>
     </WrapPanel>
 
-    <Panel Name="Order" VerticalAlignment="Top">
+    <Panel Name="Order" Classes="fades" VerticalAlignment="Top" IsVisible="{Binding ShowsSort, RelativeSource={RelativeSource AncestorType=filters:FilterBar}}">
       <ListBox Name="SortTabs" Theme="{DynamicResource ChoiceList}" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding Sort}"
                Margin="{DynamicResource SortTabsMargin}"
                IsVisible="{Binding !IsCompact, RelativeSource={RelativeSource AncestorType=filters:FilterBar}}"

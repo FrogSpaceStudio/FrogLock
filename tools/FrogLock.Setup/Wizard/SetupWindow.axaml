@@ -153,6 +153,12 @@
               </DataTemplate>
             </ListBox.ItemTemplate>
           </ListBox>
+          <StackPanel Name="Consent" IsVisible="{Binding AsksForConsent}" Spacing="{DynamicResource Space2}">
+            <TextBlock Text="{Binding T.ConsentHeading}" FontWeight="Medium" />
+            <TextBlock Classes="body" Text="{Binding T.ConsentGame}" FontSize="{DynamicResource FontSizeMeta}" />
+            <TextBlock Classes="body" Text="{Binding T.ConsentNetwork}" FontSize="{DynamicResource FontSizeMeta}" />
+            <TextBlock Classes="meta" Text="{Binding T.ConsentSettings}" />
+          </StackPanel>
           <TextBlock Classes="meta" Text="{Binding T.NoPackageNote}" IsVisible="{Binding ShowNoPackageNote}" />
         </StackPanel>
 

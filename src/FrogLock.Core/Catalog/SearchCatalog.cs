@@ -52,18 +52,18 @@ public sealed class SearchCatalog(ICatalogProvider provider, CatalogSnapshots sn
             ? snapshots.CurrentAsync(query.Section, fresh: false, cancellationToken)
             : snapshots.AvailableAsync(query.Section, cancellationToken)).ConfigureAwait(false);
         var bookmark = CatalogBookmark.Start;
-        CatalogFailure? failure = null;
-        if (network && query is { Sort: CatalogSort.Trending, Text: "" } && snapshot.Coverage.State != CoverageState.Complete)
+        CatalogFreshness? trouble = null;
+        if (network && query.Text.Length == 0 && snapshot.Coverage.State != CoverageState.Complete
+            && (query.Sort == CatalogSort.Trending || (query.Sort == CatalogSort.Recommended && !IsHalfRead(query, snapshot.State))))
         {
-            (bookmark, failure) = await ReadNewestAsync(query, snapshot.Index.Count > 0, cancellationToken).ConfigureAwait(false);
+            (bookmark, trouble) = await ReadAheadAsync(query, snapshot, cancellationToken).ConfigureAwait(false);
             snapshot = await snapshots.CurrentAsync(query.Section, fresh: true, cancellationToken).ConfigureAwait(false);
         }
 
         if (IsLocal(query, snapshot.Coverage) && !IsHalfRead(query, snapshot.State))
         {
             var local = Local(query, snapshot, policy, cancellationToken) with { Bookmark = bookmark };
-            return failure is null ? local
-                : local with { Page = local.Page with { Freshness = new CatalogFreshness(local.Page.Freshness.SavedAt, failure) } };
+            return trouble is null ? local : local with { Page = local.Page with { Freshness = trouble } };
         }
 
         if (!network)
@@ -97,9 +97,21 @@ public sealed class SearchCatalog(ICatalogProvider provider, CatalogSnapshots sn
         var found = new List<CatalogItem>();
         var hidden = 0;
         var requests = 0;
+        var ahead = results.IsLocal && query.Sort == CatalogSort.Recommended
+            && (shown.Count + CatalogQuery.PageSize) * 2 <= bookmark.Round * sources.Count * ProviderListing.MaxPerPage;
         while (true)
         {
             var exhausted = bookmark.Finished.Count >= sources.Count;
+            if (ahead)
+            {
+                ahead = false;
+                (found, _) = Unseen(snapshot!.Index, query, policy, shown, cancellationToken);
+                if (found.Count == CatalogQuery.PageSize && found.TrueForAll(item => !query.Owned.Contains(item.Id.Id)))
+                {
+                    return new CatalogContinuation(found, hidden, bookmark, false, snapshot.Index.Categories);
+                }
+            }
+
             if (!exhausted)
             {
                 var asked = results.IsLocal ? Deepening(query) : query;
@@ -155,7 +167,7 @@ public sealed class SearchCatalog(ICatalogProvider provider, CatalogSnapshots sn
         query.Sort != CatalogSort.MostDownloaded && coverage.State switch
         {
             CoverageState.Complete => true,
-            CoverageState.Partial => query.Sort == CatalogSort.Trending || query.Text.Length > 0,
+            CoverageState.Partial => query.Sort is CatalogSort.Trending or CatalogSort.Recommended || query.Text.Length > 0,
             _ => false,
         };
 
@@ -163,7 +175,10 @@ public sealed class SearchCatalog(ICatalogProvider provider, CatalogSnapshots sn
         query.RemoteCategory is { } category && state.UnreadCategories?.Contains(category) == true;
 
     private static CatalogQuery Deepening(CatalogQuery query) =>
-        new(query.Section, query.Text, CatalogSort.Newest, 1, query.Filters) { PerPage = ProviderListing.MaxPerPage };
+        new(query.Section, query.Text, query is { Sort: CatalogSort.Recommended, Text: "" } ? CatalogSort.Recommended : CatalogSort.Newest, 1, query.Filters)
+        {
+            PerPage = ProviderListing.MaxPerPage,
+        };
 
     private static CatalogResults Visible(CatalogPage page, IReadOnlyList<CatalogItem> accepted, AdultContentPolicy policy)
     {
@@ -171,11 +186,12 @@ public sealed class SearchCatalog(ICatalogProvider provider, CatalogSnapshots sn
         return new CatalogResults(page, visible, accepted.Count - visible.Count, policy);
     }
 
+    private static DateTimeOffset SavedAt(CatalogSnapshot snapshot) => snapshot.State.SyncedAt ?? snapshot.BuiltAt;
+
     private static CatalogResults Local(CatalogQuery query, CatalogSnapshot snapshot, AdultContentPolicy policy, CancellationToken cancellationToken)
     {
         var found = snapshot.Index.Search(query, policy, cancellationToken);
-        var savedAt = snapshot.State.SyncedAt ?? snapshot.BuiltAt;
-        var page = new CatalogPage(query, found.Visible, found.Total, query.Page * CatalogQuery.PageSize >= found.Total, new CatalogFreshness(savedAt));
+        var page = new CatalogPage(query, found.Visible, found.Total, query.Page * CatalogQuery.PageSize >= found.Total, new CatalogFreshness(SavedAt(snapshot)));
         return new CatalogResults(page, found.Visible, found.HiddenAdult, policy)
         {
             IsLocal = true,
@@ -228,6 +244,12 @@ public sealed class SearchCatalog(ICatalogProvider provider, CatalogSnapshots sn
             lists.AddRange(authors.Select(author => new CatalogQuery(query.Section, "", query.Sort, 1) { PerPage = query.PerPage, Submitter = author.Id }));
         }
 
+        if (query.Sort == CatalogSort.Recommended)
+        {
+            lists = [.. lists.SelectMany(list => new[] { CatalogSort.MostLiked, CatalogSort.Updated }.Select(sort =>
+                new CatalogQuery(list.Section, list.Text, sort, 1) { PerPage = list.PerPage, Submitter = list.Submitter }))];
+        }
+
         return query.Filters.Include.Count == 0 ? lists
             : [.. lists.SelectMany(list => query.Filters.Include.Select(id =>
                 new CatalogQuery(list.Section, list.Text, list.Sort, 1, new CatalogFilters([id])) { PerPage = list.PerPage, Submitter = list.Submitter }))];
@@ -263,8 +285,14 @@ public sealed class SearchCatalog(ICatalogProvider provider, CatalogSnapshots sn
         }
 
         var items = Merge(pages, query.Sort);
+        if (query.Sort == CatalogSort.Recommended && index is not null)
+        {
+            items = [.. CatalogIndex.Build(query.Section, items, index.Categories, cancellationToken: cancellationToken).Recommended(query.Owned)];
+        }
+
         IReadOnlyList<CatalogItem> accepted = index is null ? items : [.. items.Where(item => Accepts(index, item, query))];
-        var freshness = pages.Select(page => page.Freshness).OrderByDescending(one => one.IsFallback).ThenBy(one => one.SavedAt).First();
+        var freshness = pages.Select(page => page.Freshness).OrderByDescending(one => one.IsFallback).ThenBy(one => one.SavedAt).First()
+            with { NotSaved = pages.Exists(page => page.Freshness.NotSaved) };
         var merged = new CatalogPage(query, items, pages.Sum(page => page.TotalCount), finished.Count >= sources.Count, freshness) { Discarded = pages.Sum(page => page.Discarded) };
         return (merged, accepted, new CatalogBookmark(round, finished));
     }
@@ -294,25 +322,27 @@ public sealed class SearchCatalog(ICatalogProvider provider, CatalogSnapshots sn
         return [.. all.DistinctBy(item => item.Id)];
     }
 
-    private async Task<(CatalogBookmark Bookmark, CatalogFailure? Failure)> ReadNewestAsync(CatalogQuery query, bool hasSaved, CancellationToken cancellationToken)
+    private async Task<(CatalogBookmark Bookmark, CatalogFreshness? Trouble)> ReadAheadAsync(CatalogQuery query, CatalogSnapshot snapshot, CancellationToken cancellationToken)
     {
         var bookmark = CatalogBookmark.Start;
+        CatalogFreshness? trouble = null;
         try
         {
             var asked = Deepening(query);
             var sources = await SourcesAsync(asked, cancellationToken).ConfigureAwait(false);
-            var rounds = Math.Max(1, TrendRounds / sources.Count);
+            var rounds = query.Sort == CatalogSort.Trending ? Math.Max(1, TrendRounds / sources.Count) : 1;
             while (bookmark.Round < rounds && bookmark.Finished.Count < sources.Count)
             {
-                (_, _, bookmark) = await ReadAsync(asked, sources, bookmark, null, cancellationToken).ConfigureAwait(false);
+                (var page, _, bookmark) = await ReadAsync(asked, sources, bookmark, null, cancellationToken).ConfigureAwait(false);
+                trouble ??= page.Freshness is { IsFallback: true } or { NotSaved: true } ? page.Freshness : null;
             }
         }
-        catch (CatalogUnavailableException exception) when (hasSaved)
+        catch (CatalogUnavailableException exception) when (snapshot.Index.Count > 0)
         {
-            return (bookmark, exception.Failure);
+            return (bookmark, new CatalogFreshness(SavedAt(snapshot), exception.Failure));
         }
 
-        return (bookmark, null);
+        return (bookmark, trouble);
     }
 }
 

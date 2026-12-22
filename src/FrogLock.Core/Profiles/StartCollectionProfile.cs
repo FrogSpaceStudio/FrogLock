@@ -16,7 +16,7 @@ public sealed class StartCollectionProfile(IProfileStore profiles, IWriteBatch w
             var profile = profiles.OfCollection(batch, collection);
             if (profile is null)
             {
-                profile = CreateProfile.Add(profiles, batch, Free(batch, name), now);
+                profile = CreateProfile.Add(profiles, batch, FreeName(profiles, batch, name), now);
                 profiles.LinkCollection(batch, profile.Id, collection);
             }
 
@@ -26,7 +26,7 @@ public sealed class StartCollectionProfile(IProfileStore profiles, IWriteBatch w
         }, cancellationToken);
     }
 
-    private string Free(WriteTransaction batch, string name)
+    internal static string FreeName(IProfileStore profiles, WriteTransaction batch, string name)
     {
         var wanted = Cut(name.Trim(), Profile.MaxNameLength);
         for (var number = 2; ; number++)

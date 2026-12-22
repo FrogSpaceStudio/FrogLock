@@ -5,26 +5,43 @@ using FrogLock.Core.Library;
 using FrogLock.Core.Operations;
 using FrogLock.Core.Profiles;
 using FrogLock.Desktop.Controls;
+using FrogLock.Desktop.Features.Library;
 using FrogLock.Desktop.Features.PlanReview;
 using FrogLock.Desktop.Shell;
 
 namespace FrogLock.Desktop.Features.Explore;
 
+public sealed record CollectionBatch(CatalogItem Collection, IReadOnlyList<CatalogItem> Items)
+{
+    public IReadOnlyList<ProviderItemId> WithVersions { get; init; } = [];
+}
+
 public enum CollectionHold
 {
-    NeedsChoice,
-
     NothingToInstall,
 
     Failed,
 }
 
-public sealed class CollectionInstalls(StartCollectionProfile start, GetModDetail detail, InstallFromProvider install, ILibraryStore library,
-    IProfileStore profiles, IDownloadStore downloads, IOperationLog log, IWriteBatch writes, EditDraft edit, ApplyChosen apply, AppState state)
+public sealed class CollectionInstalls(StartCollectionProfile start, ICatalogProvider catalog, InstallFromProvider install, ILibraryStore library,
+    IProfileStore profiles, IDownloadStore downloads, IOperationLog log, IWriteBatch writes, EditDraft edit, ApplyChosen apply, AppState state,
+    LibraryImages images, ReadLoadRanks ranks, TimeProvider time)
 {
     private readonly Lock _gate = new();
     private readonly Dictionary<ProviderItemId, Dictionary<ProviderItemId, CollectionHold>> _holds = [];
     private readonly HashSet<ProviderItemId> _running = [];
+    private readonly List<CollectionBatch> _batches = [];
+
+    public IReadOnlyList<CollectionBatch> Batches
+    {
+        get
+        {
+            lock (_gate)
+            {
+                return [.. _batches];
+            }
+        }
+    }
 
     public event Action? Changed;
 
@@ -44,30 +61,73 @@ public sealed class CollectionInstalls(StartCollectionProfile start, GetModDetai
         }
     }
 
-    public async Task<string?> ExecuteAsync(CatalogItem collection, IReadOnlyList<CatalogItem> items, CancellationToken cancellationToken)
+    public async Task<CollectionPlan> PlanAsync(IReadOnlyList<CatalogItem> items, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(items);
+        var held = await Task.Run(() => items.Where(item => library.FindInstalled(item.Id) is not null).Select(item => item.Id).ToHashSet(), cancellationToken);
+        var releases = new Dictionary<ProviderItemId, ModRelease>();
+        foreach (var section in items.Where(item => !held.Contains(item.Id)).GroupBy(item => item.Id.Section))
+        {
+            var read = await catalog.GetReleasesAsync(section.Key, [.. section.Select(item => item.Id.Id)], cancellationToken);
+            foreach (var release in read.Values)
+            {
+                releases[release.Item] = release;
+            }
+        }
+
+        return CollectionPlan.Of(items, releases, held.Contains, time.GetUtcNow());
+    }
+
+    public async Task<string?> ExecuteAsync(CatalogItem collection, CollectionPlan plan, IReadOnlyDictionary<ProviderItemId, DownloadableFile> chosen,
+        CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(collection);
-        ArgumentNullException.ThrowIfNull(items);
+        ArgumentNullException.ThrowIfNull(plan);
+        ArgumentNullException.ThrowIfNull(chosen);
+        var wanted = plan.Wanted.ToList();
         lock (_gate)
         {
-            if (items.Count == 0 || !_running.Add(collection.Id))
+            if (!_running.Add(collection.Id))
             {
                 return null;
             }
 
             _holds.Remove(collection.Id);
+            foreach (var mod in plan.Mods)
+            {
+                if (mod.State is CollectionModState.NothingToOpen or CollectionModState.Unreadable)
+                {
+                    Hold(collection.Id, mod.Item.Id, mod.State == CollectionModState.NothingToOpen ? CollectionHold.NothingToInstall : CollectionHold.Failed);
+                }
+            }
         }
 
         try
         {
-            var profile = await start.ExecuteAsync(collection.Id, collection.Name, [.. items.Select(item => item.Id)], cancellationToken);
-            state.Refresh();
-            foreach (var item in items)
+            if (wanted.Count == 0)
             {
-                await StartAsync(collection.Id, profile.Id, item, cancellationToken);
-                Changed?.Invoke();
+                return null;
             }
 
+            var profile = await start.ExecuteAsync(collection.Id, collection.Name, [.. wanted.Select(mod => mod.Item.Id)], cancellationToken);
+            lock (_gate)
+            {
+                _batches.RemoveAll(batch => batch.Collection.Id == collection.Id);
+                _batches.Add(new CollectionBatch(collection, [.. wanted.Select(mod => mod.Item)])
+                {
+                    WithVersions = [.. wanted.Where(mod => mod.Options.Count > 1).Select(mod => mod.Item.Id)],
+                });
+            }
+
+            state.Refresh();
+            images.Listed(collection.Id, [.. wanted.Select(mod => mod.Item)]);
+            var read = await ranks.ExecuteAsync(cancellationToken);
+            foreach (var mod in wanted)
+            {
+                await StartAsync(collection.Id, profile.Id, mod, read, chosen.GetValueOrDefault(mod.Item.Id), cancellationToken);
+            }
+
+            Changed?.Invoke();
             return null;
         }
         catch (Exception exception) when (exception is InvalidOperationException or ArgumentException)
@@ -95,14 +155,20 @@ public sealed class CollectionInstalls(StartCollectionProfile start, GetModDetai
             return false;
         }
 
+        if (approved)
+        {
+            await images.LearnAsync(entry.Release, cancellationToken).ConfigureAwait(false);
+        }
+
+        var order = approved ? (await ranks.ExecuteAsync(CancellationToken.None).ConfigureAwait(false)).Activate(entry.Id) : null;
         foreach (var profile in waiting)
         {
-            if (approved)
+            if (order is not null)
             {
-                await ActivateAsync(entry.Id, profile, cancellationToken).ConfigureAwait(false);
+                await ActivateAsync(order, profile, CancellationToken.None).ConfigureAwait(false);
             }
 
-            await writes.ExecuteAsync(batch => profiles.StopAwaiting(batch, profile, item), cancellationToken).ConfigureAwait(false);
+            await writes.ExecuteAsync(batch => profiles.StopAwaiting(batch, profile, item), CancellationToken.None).ConfigureAwait(false);
         }
 
         if (profiles.Current() is { } chosen && waiting.Contains(chosen.Id))
@@ -131,10 +197,10 @@ public sealed class CollectionInstalls(StartCollectionProfile start, GetModDetai
             return;
         }
 
-        var moving = profiles.AwaitedBy(chosen.Id).Any(item => item != finished && IsMoving(item));
-        if (!moving)
+        var onTheirWay = OnTheirWay();
+        if (!profiles.AwaitedBy(chosen.Id).Any(item => item != finished && onTheirWay.Contains(item)))
         {
-            await apply.RequestAsync().ConfigureAwait(false);
+            await apply.RequestAsync(automatic: true).ConfigureAwait(false);
         }
     }
 
@@ -146,40 +212,42 @@ public sealed class CollectionInstalls(StartCollectionProfile start, GetModDetai
         }
     }
 
-    public bool IsMoving(ProviderItemId item)
+    public IReadOnlySet<ProviderItemId> OnTheirWay()
     {
-        var jobs = downloads.ForItem(item).Select(job => job.Input).ToHashSet(StringComparer.Ordinal);
-        return jobs.Count > 0 && log.Unfinished().Any(operation => operation.Kind == OperationKind.Download && jobs.Contains(operation.Input));
+        var inputs = log.Unfinished().Where(operation => operation.Kind == OperationKind.Download).Select(operation => operation.Input).ToList();
+        if (inputs.Count == 0)
+        {
+            return new HashSet<ProviderItemId>();
+        }
+
+        var active = downloads.Active().ToDictionary(job => job.Input, job => job.Source.Item, StringComparer.Ordinal);
+        return inputs.Select(input => active.GetValueOrDefault(input) ?? downloads.Find(DownloadJob.ParseInput(input))?.Source.Item)
+            .OfType<ProviderItemId>().ToHashSet();
     }
 
-    private async Task StartAsync(ProviderItemId collection, Guid profile, CatalogItem item, CancellationToken cancellationToken)
+    private async Task StartAsync(ProviderItemId collection, Guid profile, CollectionMod mod, LoadRanks read, DownloadableFile? chosen, CancellationToken cancellationToken)
     {
+        var item = mod.Item;
         if (library.FindInstalled(item.Id) is { } present)
         {
-            await ActivateAsync(present.Id, profile, cancellationToken);
+            await ActivateAsync(read.Activate(present.Id), profile, cancellationToken);
             await writes.ExecuteAsync(batch => profiles.StopAwaiting(batch, profile, item.Id), cancellationToken);
+            return;
+        }
+
+        var picked = chosen is null || !mod.Options.Contains(chosen) || chosen == mod.Recommended;
+        var file = picked ? mod.Recommended : chosen;
+        if (mod.Release is not { } release || file is null)
+        {
+            Hold(collection, item.Id, CollectionHold.Failed);
             return;
         }
 
         try
         {
-            var shown = await detail.ExecuteAsync(item.Id, cancellationToken);
-            var files = shown.Profile.Release.Files.Where(file => !file.IsRar).ToList();
-            switch (files.Count)
-            {
-                case 0:
-                    Hold(collection, item.Id, CollectionHold.NothingToInstall);
-                    await writes.ExecuteAsync(batch => profiles.StopAwaiting(batch, profile, item.Id), cancellationToken);
-                    break;
-                case 1:
-                    await install.ExecuteAsync(shown.Profile.Release, shown.Profile.Item.Name, files, cancellationToken);
-                    break;
-                default:
-                    Hold(collection, item.Id, CollectionHold.NeedsChoice);
-                    break;
-            }
+            await install.ExecuteAsync(release, item.Name, [file], cancellationToken, picked);
         }
-        catch (Exception exception) when (exception is CatalogUnavailableException or InvalidOperationException)
+        catch (InvalidOperationException)
         {
             Hold(collection, item.Id, CollectionHold.Failed);
         }
@@ -198,11 +266,11 @@ public sealed class CollectionInstalls(StartCollectionProfile start, GetModDetai
         }
     }
 
-    private async Task ActivateAsync(Guid entryId, Guid profile, CancellationToken cancellationToken)
+    private async Task ActivateAsync(ActivateEntry order, Guid profile, CancellationToken cancellationToken)
     {
         try
         {
-            await edit.ExecuteAsync(new ActivateEntry(entryId), profile, cancellationToken).ConfigureAwait(false);
+            await edit.ExecuteAsync(order, profile, cancellationToken).ConfigureAwait(false);
         }
         catch (InvalidOperationException)
         {

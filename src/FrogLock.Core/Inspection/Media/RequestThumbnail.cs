@@ -17,7 +17,7 @@ public sealed class RequestThumbnail(IImageSource source, IMediaWorker worker, I
             ? null
             : new Failure(FailureCode.ImagesNeedIsolation));
 
-    public async Task<Thumbnail?> ExecuteAsync(Uri image, ThumbnailSpec spec, CancellationToken cancellationToken)
+    public async Task<Thumbnail?> ExecuteAsync(Uri image, ThumbnailSpec spec, CancellationToken cancellationToken, long place = 0)
     {
         ArgumentNullException.ThrowIfNull(image);
         ArgumentNullException.ThrowIfNull(spec);
@@ -44,7 +44,7 @@ public sealed class RequestThumbnail(IImageSource source, IMediaWorker worker, I
 
         if (started)
         {
-            _ = RunAsync(key, flight);
+            _ = RunAsync(key, flight, place);
         }
 
         try
@@ -62,14 +62,14 @@ public sealed class RequestThumbnail(IImageSource source, IMediaWorker worker, I
         }
     }
 
-    private async Task RunAsync(ThumbnailKey key, Flight flight)
+    private async Task RunAsync(ThumbnailKey key, Flight flight, long place)
     {
         try
         {
             var thumbnail = await cache.GetAsync(key, flight.Cancel.Token).ConfigureAwait(false);
             if (thumbnail is null)
             {
-                var encoded = await source.FetchAsync(key.Source,flight.Cancel.Token).ConfigureAwait(false);
+                var encoded = await source.FetchAsync(key.Source, flight.Cancel.Token, place).ConfigureAwait(false);
                 lock (_gate)
                 {
                     flight.Arrived = true;

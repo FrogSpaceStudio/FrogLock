@@ -12,9 +12,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Activity_ActivityTabs" xml:space="preserve">
-    <value>ダウンロードのタブ</value>
-  </data>
   <data name="Activity_ApplyChangesToDeadlock" xml:space="preserve">
     <value>変更を Deadlock に適用</value>
   </data>
@@ -29,9 +26,6 @@
   </data>
   <data name="Activity_CopyingToTheStore" xml:space="preserve">
     <value>ストアにコピー中</value>
-  </data>
-  <data name="Activity_Download" xml:space="preserve">
-    <value>「{0}」をダウンロード</value>
   </data>
   <data name="Activity_DownloadAMod" xml:space="preserve">
     <value>MOD をダウンロード</value>
@@ -211,13 +205,16 @@
     <value>FrogLock がゲームフォルダーに書き込めるかどうか確認できませんでした。変更は下書きに保持されています。もう一度お試しください。</value>
   </data>
   <data name="Catalog_ConsentDenied" xml:space="preserve">
-    <value>GameBanana への問い合わせを許可していないため、「MOD を探す」では何も検索しません。ライブラリは変わりません。</value>
+    <value>GameBanana への問い合わせを許可していないため、「探す」では何も検索しません。ライブラリは変わりません。</value>
   </data>
   <data name="Catalog_ConsentRequired" xml:space="preserve">
-    <value>「MOD を探す」は gamebanana.com の GameBanana カタログに問い合わせます。検索内容と開いた MOD ページはそのサイトに送られます。ライブラリは送信されません。</value>
+    <value>「探す」は gamebanana.com の GameBanana カタログに問い合わせます。検索内容と開いた MOD ページはそのサイトに送られます。ライブラリは送信されません。</value>
+  </data>
+  <data name="Catalog_FileWithdrawn" xml:space="preserve">
+    <value>選択されていたファイルは、作者によって差し替えられたか削除されました。</value>
   </data>
   <data name="Catalog_InvalidResponse" xml:space="preserve">
-    <value>GameBanana から FrogLock が認識できない応答が返されました。何も保存されていません。</value>
+    <value>GameBanana から FrogLock が認識できない応答が返されました。</value>
   </data>
   <data name="Catalog_Limited" xml:space="preserve">
     <value>GameBanana から、次の問い合わせまで待つよう求められています。</value>
@@ -301,7 +298,7 @@
     <value>日付なし</value>
   </data>
   <data name="Common_Explore" xml:space="preserve">
-    <value>MOD を探す</value>
+    <value>探す</value>
   </data>
   <data name="Common_Failed" xml:space="preserve">
     <value>失敗</value>
@@ -384,9 +381,6 @@
   <data name="Common_NotMoved" xml:space="preserve">
     <value>未移動</value>
   </data>
-  <data name="Common_Order" xml:space="preserve">
-    <value>順序</value>
-  </data>
   <data name="Common_Overlaps" xml:space="preserve">
     <value>重複</value>
   </data>
@@ -442,7 +436,7 @@
     <value>プロファイル</value>
   </data>
   <data name="Common_Tools" xml:space="preserve">
-    <value>メンテナンス</value>
+    <value>ツール</value>
   </data>
   <data name="Common_Unmounted" xml:space="preserve">
     <value>未マウント</value>
@@ -808,13 +802,16 @@
     <value>ファイルまたはフォルダーが見つかりませんでした ({0})</value>
   </data>
   <data name="Failure_OperationNotFound" xml:space="preserve">
-    <value>その操作はもう存在しません。何も変更されていません。現在の操作は「ダウンロード」または メンテナンス › ゲームへの変更 で確認できます。</value>
+    <value>その操作はもう存在しません。何も変更されていません。現在の操作は「ダウンロード」または ツール › ゲームへの変更 で確認できます。</value>
   </data>
   <data name="Failure_OperationNotRetryable" xml:space="preserve">
     <value>再試行できるのは、失敗、キャンセル、または中断された操作だけです。何も変更されていません。</value>
   </data>
   <data name="Failure_RarNotSupported" xml:space="preserve">
     <value>「{0}」は RAR で、FrogLock は開きません。何もダウンロードされていません。GameBanana からダウンロードして別のプログラムで展開し、.vpk をインポートするか、内容を ZIP に圧縮してください。</value>
+  </data>
+  <data name="Failure_OriginalsNotRemoved" xml:space="preserve">
+    <value>ゲームフォルダーからは何も取り除いていません。Deadlock を終了し、他の変更が終わるのを待ってから、もう一度試してください。</value>
   </data>
   <data name="Failure_RecoveryFileChanged" xml:space="preserve">
     <value>{0} は FrogLock が公開したハッシュではなくなったため、移動されません</value>
@@ -980,6 +977,9 @@
   </data>
   <data name="FilePicker_MarkTheFilesOfThe" xml:space="preserve">
     <value>ダウンロードする新しいバージョンのファイルにチェックを付けてください。</value>
+  </data>
+  <data name="FilePicker_MarkTheSetsOfThe" xml:space="preserve">
+    <value>使用する新しいバージョンの VPK セットにチェックを付けてください。</value>
   </data>
   <data name="FilePicker_MarkTheFilesYouWant" xml:space="preserve">
     <value>ダウンロードするファイルにチェックを付けてください。各ファイルはライブラリに追加される前に分離環境で検査されます。</value>
@@ -1260,8 +1260,8 @@
   <data name="Library_1Mod" xml:space="preserve">
     <value>1 MOD</value>
   </data>
-  <data name="Library_1VisibleSelected" xml:space="preserve">
-    <value>表示中の 1 件を選択</value>
+  <data name="Library_OneSelected" xml:space="preserve">
+    <value>1 件を選択中</value>
   </data>
   <data name="Library_AddLocalFile" xml:space="preserve">
     <value>ローカルファイルを追加</value>
@@ -1272,11 +1272,11 @@
   <data name="Library_AdoptedOnItIsA" xml:space="preserve">
     <value>{0} に取り込み: 「{1}」のコピーです。元のファイルはそのままです。</value>
   </data>
-  <data name="Library_AllLibraryModsSelected" xml:space="preserve">
-    <value>ライブラリの MOD {0} 件をすべて選択</value>
+  <data name="Library_SelectTheVisible" xml:space="preserve">
+    <value>表示中の {0} 件を選択</value>
   </data>
-  <data name="Library_AllResultsSelected" xml:space="preserve">
-    <value>結果 {0} 件をすべて選択</value>
+  <data name="Library_ExitSelection" xml:space="preserve">
+    <value>選択を終了</value>
   </data>
   <data name="Library_AnotherMod" xml:space="preserve">
     <value>別の MOD</value>
@@ -1344,8 +1344,8 @@
   <data name="Library_Enable" xml:space="preserve">
     <value>有効にする</value>
   </data>
-  <data name="Library_EnableTheSelectedModsIn" xml:space="preserve">
-    <value>選択した MOD をプロファイルで有効にする</value>
+  <data name="Library_ActivateIn" xml:space="preserve">
+    <value>「{0}」で有効にする</value>
   </data>
   <data name="Library_ExecutableOrLibrary" xml:space="preserve">
     <value>実行ファイルまたはライブラリ</value>
@@ -1491,6 +1491,9 @@
   <data name="Library_RemoveFromLibrary" xml:space="preserve">
     <value>ライブラリから削除</value>
   </data>
+  <data name="Library_RemoveFromMyMods" xml:space="preserve">
+    <value>マイ MOD から削除…</value>
+  </data>
   <data name="Library_RemoveFromTheLibrary" xml:space="preserve">
     <value>{0} をライブラリから削除</value>
   </data>
@@ -1591,7 +1594,7 @@
     <value>現在の検査のレポートがありません。ブロックされたままです。もう一度検査するには、ファイルを再度インポートしてください。</value>
   </data>
   <data name="Library_TheyAreInTheProfile" xml:space="preserve">
-    <value>プロファイルの下書きに入っています。コンテキストバーから適用するとゲームに反映されます。</value>
+    <value>プロファイルに入りました。可能になりしだいゲームに反映されます。</value>
   </data>
   <data name="Library_TheyCanNowBeChosen" xml:space="preserve">
     <value>選択できるようになりました。承認は現在の検査でのこれらのファイルに対して有効です。</value>
@@ -1618,10 +1621,10 @@
     <value>順序を表示</value>
   </data>
   <data name="Library_ViewTheLoadOrderIn" xml:space="preserve">
-    <value>順序ビューで読み込み順を表示</value>
+    <value>リストビューで読み込み順を表示</value>
   </data>
-  <data name="Library_VisibleSelected" xml:space="preserve">
-    <value>表示中の {0} 件を選択</value>
+  <data name="Library_CountSelected" xml:space="preserve">
+    <value>{0} 件を選択中</value>
   </data>
   <data name="Library_WinsItComesFirst" xml:space="preserve">
     <value>「{0}」が優先: 先に読み込まれます。</value>
@@ -1641,8 +1644,23 @@
   <data name="Library_YouApproveWhatTheCurrent" xml:space="preserve">
     <value>各レポートを開かずに、現在の検査で各パッケージに見つかった内容を承認します。承認されるのは、この検査の完全なレポートがあるパッケージだけです。それ以外はブロックされたままで、理由が表示されます。承認しても、何も選択・適用されません。</value>
   </data>
-  <data name="Library_YourLibraryIsEmptyAdd" xml:space="preserve">
-    <value>ライブラリは空です。.zip、.7z、.vpk ファイルを追加してください。</value>
+  <data name="Library_NoModsYet" xml:space="preserve">
+    <value>MOD はまだありません</value>
+  </data>
+  <data name="Library_NoModsYetBody" xml:space="preserve">
+    <value>カタログで MOD を探してダウンロードを押すと、ここに届き、プロファイル「{0}」で自動的に有効になります。すでに持っているファイルを追加することもできます。</value>
+  </data>
+  <data name="Library_NoModsYetBodyNoProfile" xml:space="preserve">
+    <value>カタログで MOD を探してダウンロードを押すと、ここに届きます。すでに持っているファイルを追加することもできます。</value>
+  </data>
+  <data name="Library_AddAFile" xml:space="preserve">
+    <value>.zip、.7z、.vpk ファイルを追加</value>
+  </data>
+  <data name="Library_SeeCollections" xml:space="preserve">
+    <value>コレクションを見る</value>
+  </data>
+  <data name="Library_DropAnywhere" xml:space="preserve">
+    <value>または、この画面のどこにでもファイルをドラッグしてください</value>
   </data>
   <data name="Library_YourSelectionWasNotChanged" xml:space="preserve">
     <value>選択内容は変更されていません: {0}</value>
@@ -1651,10 +1669,10 @@
     <value>成人向けコンテンツ (GameBanana による)</value>
   </data>
   <data name="ModDetail_BackToExplore" xml:space="preserve">
-    <value>「MOD を探す」に戻る</value>
+    <value>「探す」に戻る</value>
   </data>
   <data name="ModDetail_BackToExploreAltLeft" xml:space="preserve">
-    <value>「MOD を探す」に戻る、Alt+Left</value>
+    <value>「探す」に戻る、Alt+Left</value>
   </data>
   <data name="ModDetail_CannotCheckLinkOutsideGameBanana" xml:space="preserve">
     <value>確認不可: GameBanana 外のリンク</value>
@@ -1774,7 +1792,7 @@
     <value>申告なし</value>
   </data>
   <data name="ModDetail_NothingWasSavedAndYour" xml:space="preserve">
-    <value>何も保存されておらず、ライブラリは変わりません。もう一度試すか、「MOD を探す」に戻ってください。</value>
+    <value>何も保存されておらず、ライブラリは変わりません。もう一度試すか、「探す」に戻ってください。</value>
   </data>
   <data name="ModDetail_Rating" xml:space="preserve">
     <value>評価: {0}</value>
@@ -1834,7 +1852,7 @@
     <value>{0} にアップロード</value>
   </data>
   <data name="ModDetail_ViewInExplore" xml:space="preserve">
-    <value>「MOD を探す」で表示</value>
+    <value>「探す」で表示</value>
   </data>
   <data name="ModDetail_ViewInLibrary" xml:space="preserve">
     <value>「マイ MOD」で表示</value>
@@ -1851,12 +1869,6 @@
   <data name="ModDetail_YouHaveVersionGameBananaOffers" xml:space="preserve">
     <value>バージョン {0} をお持ちです。GameBanana は別のファイルを提供しています。「更新」でダウンロードし、使用前に確認します。自動的には何も変わりません。</value>
   </data>
-  <data name="Onboarding_Back" xml:space="preserve">
-    <value>戻る</value>
-  </data>
-  <data name="Onboarding_ChooseAnInstallationInStep" xml:space="preserve">
-    <value>状態を見るには、ステップ 1 でインストール先を選んでください。</value>
-  </data>
   <data name="Onboarding_ChooseAnotherFolder" xml:space="preserve">
     <value>別のフォルダーを選択…</value>
   </data>
@@ -1864,193 +1876,16 @@
     <value>Deadlock のフォルダーを選択</value>
   </data>
   <data name="Onboarding_ChoosingItWritesNothingTo" xml:space="preserve">
-    <value>選択してもゲームには何も書き込みません。</value>
-  </data>
-  <data name="Onboarding_Continue" xml:space="preserve">
-    <value>続行</value>
+    <value>FrogLock が MOD を入れるインストール先を選んでください。選んでもゲームには何も書き込みません。</value>
   </data>
   <data name="Onboarding_DetectedInstallations" xml:space="preserve">
     <value>検出されたインストール先</value>
   </data>
-  <data name="Onboarding_Folder" xml:space="preserve">
-    <value>フォルダー</value>
-  </data>
-  <data name="Onboarding_ForeignFiles" xml:space="preserve">
-    <value>外部ファイル {0} 個</value>
-  </data>
-  <data name="Onboarding_FrogLockDidNotPlaceThem" xml:space="preserve">
-    <value>FrogLock が配置したものではありません。触れずに残し、メンテナンス › 外部ファイル で対処を決めるまで適用はブロックされます。セットアップはここから再開します。</value>
-  </data>
-  <data name="Onboarding_FrogLockFolders" xml:space="preserve">
-    <value>FrogLock のフォルダー</value>
-  </data>
-  <data name="Onboarding_FrogLockOnlyTouchesItsOwn" xml:space="preserve">
-    <value>FrogLock は SearchPaths 内の自身のブロックにのみ触れます。他の行 (他のマネージャーのものを含む) には触れません。</value>
-  </data>
-  <data name="Onboarding_FrogLockPathsMissing" xml:space="preserve">
-    <value>FrogLock のパスがありません</value>
-  </data>
-  <data name="Onboarding_ImportingIsTurnedOffUntil" xml:space="preserve">
-    <value>チェックに合格するまで、インポートはオフです。</value>
-  </data>
-  <data name="Onboarding_ImportingWaitsUntilItIs" xml:space="preserve">
-    <value>チェックされるまで、インポートは待機します。</value>
-  </data>
-  <data name="Onboarding_Installation" xml:space="preserve">
-    <value>インストール先</value>
-  </data>
-  <data name="Onboarding_Isolation" xml:space="preserve">
-    <value>分離</value>
-  </data>
-  <data name="Onboarding_ItWasOnlyReadNothing" xml:space="preserve">
-    <value>読み取っただけで、何も変更していません。FrogLock が書き込むのは froglock_ フォルダーと gameinfo.gi 内の自身のブロックだけです。</value>
-  </data>
-  <data name="Onboarding_ItWillBeAddedThe" xml:space="preserve">
-    <value>最初のプロファイルを適用したときに追加されます。</value>
-  </data>
-  <data name="Onboarding_LetsFindYourDeadlockInstallation" xml:space="preserve">
-    <value>Deadlock のインストール先を探しましょう。</value>
-  </data>
   <data name="Onboarding_LookingForSteamInstallations" xml:space="preserve">
     <value>Steam のインストールを探しています…</value>
   </data>
-  <data name="Onboarding_ModsFromAnotherLibrary" xml:space="preserve">
-    <value>別のライブラリの MOD</value>
-  </data>
-  <data name="Onboarding_NoForeignFiles" xml:space="preserve">
-    <value>外部ファイルなし</value>
-  </data>
-  <data name="Onboarding_NotRecognized" xml:space="preserve">
-    <value>認識できません</value>
-  </data>
-  <data name="Onboarding_NothingHasBeenWrittenTo" xml:space="preserve">
-    <value>ゲームには何も書き込まれていません。書き込むのは、確認した計画を適用したときだけです。</value>
-  </data>
-  <data name="Onboarding_PackageIsolationDidNotPass" xml:space="preserve">
-    <value>このコンピューターでは、パッケージの分離がチェックに合格しませんでした。インストール先は選べますが、合格するまでインポートはブロックされたままです。</value>
-  </data>
-  <data name="Onboarding_ReadingTheInstallationIfIt" xml:space="preserve">
-    <value>インストール先を読み取り中… 終わらない場合は、フォルダーがまだ存在するか確認してください。</value>
-  </data>
-  <data name="Onboarding_RecognizedNoFrogLockBlock" xml:space="preserve">
-    <value>認識済み、FrogLock のブロックなし</value>
-  </data>
-  <data name="Onboarding_RecognizedWithTheFrogLockBlock" xml:space="preserve">
-    <value>認識済み、FrogLock のブロックあり</value>
-  </data>
-  <data name="Onboarding_SampleDataExploreShowsSynthetic" xml:space="preserve">
-    <value>サンプルデータ: 「MOD を探す」には架空の応答が表示され、どこにも接続しません。ここで決めた内容は、FrogLock が GameBanana に問い合わせるときに適用されます。</value>
-  </data>
-  <data name="Onboarding_SkipForNow" xml:space="preserve">
-    <value>今はスキップ</value>
-  </data>
-  <data name="Onboarding_Start" xml:space="preserve">
-    <value>開始</value>
-  </data>
-  <data name="Onboarding_SteamAndBuild" xml:space="preserve">
-    <value>Steam とビルド</value>
-  </data>
-  <data name="Onboarding_StepOf" xml:space="preserve">
-    <value>ステップ {0}/{1}</value>
-  </data>
-  <data name="Onboarding_SummaryOfYourSetup" xml:space="preserve">
-    <value>セットアップの概要。</value>
-  </data>
-  <data name="Onboarding_TelemetryNoneFrogLockDoesNot" xml:space="preserve">
-    <value>利用状況やエラーのデータは収集も送信もされません。</value>
-  </data>
-  <data name="Onboarding_TheBlockMountsFoldersThe" xml:space="preserve">
-    <value>ブロックは、適用済みとして記録された {0} 個のフォルダーをマウントしています。</value>
-  </data>
-  <data name="Onboarding_TheFrogLockBlockDoesNot" xml:space="preserve">
-    <value>FrogLock のブロックが適用済みのものをマウントしていません。Steam がファイルの更新や検証中に削除した可能性があります。ファイルはゲーム内に残っています。プロファイルを適用すると元に戻ります。</value>
-  </data>
-  <data name="Onboarding_TheFroglockFoldersInGamecitadel" xml:space="preserve">
-    <value>game\citadel 内の froglock_ フォルダー。FrogLock がファイルを配置するのはここだけです。ゲームのその他の部分には触れません。</value>
-  </data>
-  <data name="Onboarding_TheLibraryStaysReadonly" xml:space="preserve">
-    <value>ライブラリは読み取り専用のままです。</value>
-  </data>
-  <data name="Onboarding_TheyAreSavedWhenYou" xml:space="preserve">
-    <value>設定でいつでも変更できます。</value>
-  </data>
-  <data name="Onboarding_ThisInstallationHasModsFrom" xml:space="preserve">
-    <value>このインストール先には、別の FrogLock ライブラリの MOD があり、まだ読み込まれています。これらには触れません。削除されるまで適用はブロックされます。</value>
-  </data>
-  <data name="Onboarding_ThisIsWhatIsIn" xml:space="preserve">
-    <value>これが現在のインストール先の内容です。</value>
-  </data>
   <data name="Onboarding_UseThisInstallation" xml:space="preserve">
     <value>このインストール先を使用</value>
-  </data>
-  <data name="Onboarding_WeCouldNotFindDeadlock" xml:space="preserve">
-    <value>Deadlock が見つかりませんでした。game\citadel を含むフォルダーを選んでください。</value>
-  </data>
-  <data name="Onboarding_WeDoNotRecognizeThe" xml:space="preserve">
-    <value>gameinfo.gi の構造を認識できません。変更はしません。Steam でゲームファイルを検証してから、もう一度お試しください。</value>
-  </data>
-  <data name="Onboarding_WhatLeavesYourComputer" xml:space="preserve">
-    <value>コンピューターの外に送られるもの。</value>
-  </data>
-  <data name="Onboarding_YourLibraryYourProfilesApplying" xml:space="preserve">
-    <value>ライブラリ、プロファイル、プレイはオフラインで動作します。コンピューターの外に送られるのはこれだけです。</value>
-  </data>
-  <data name="Onboarding_YourPreferences" xml:space="preserve">
-    <value>お好みの設定。</value>
-  </data>
-  <data name="Order_AppliedAt" xml:space="preserve">
-    <value>{0} に適用</value>
-  </data>
-  <data name="Order_ChooseAModFromThe" xml:space="preserve">
-    <value>移動する MOD を一覧から選んでください。一覧では Alt+↑ と Alt+↓ で移動できます。ハンドルをドラッグして移動することもできます。</value>
-  </data>
-  <data name="Order_DoNotFitThePlan" xml:space="preserve">
-    <value>{0} が収まりません。削除するかプロファイルに移動するまで、計画はブロックされます。</value>
-  </data>
-  <data name="Order_DoNotFitThePlanIs" xml:space="preserve">
-    <value>{0}{1} が収まりません。削除するまで、計画はブロックされます。</value>
-  </data>
-  <data name="Order_EachProfileKeepsItsOwn" xml:space="preserve">
-    <value>{0}プロファイルごとに独自の順序を保持します。</value>
-  </data>
-  <data name="Order_EmptyChooseModsInThe" xml:space="preserve">
-    <value>{0}空です。プロファイルに追加するには、一覧で MOD を選択してください。</value>
-  </data>
-  <data name="Order_EmptyWhatYouMoveTo" xml:space="preserve">
-    <value>空です。グローバルに移動したものは、どのプロファイルでもプロファイルより先にマウントされます。</value>
-  </data>
-  <data name="Order_FolderOf" xml:space="preserve">
-    <value>フォルダー {0}/{1}</value>
-  </data>
-  <data name="Order_GlobalIsFullOfMove" xml:space="preserve">
-    <value>グローバルがいっぱいです ({0}/{1})。先にグローバルから 1 つをプロファイルに移動してください。</value>
-  </data>
-  <data name="Order_GlobalOfFroglockglobal" xml:space="preserve">
-    <value>グローバル · {0}/{1} · froglock_global</value>
-  </data>
-  <data name="Order_GoToTheList" xml:space="preserve">
-    <value>一覧へ移動</value>
-  </data>
-  <data name="Order_LibraryViewListOrOrder" xml:space="preserve">
-    <value>ライブラリのビュー: MOD または順序</value>
-  </data>
-  <data name="Order_List" xml:space="preserve">
-    <value>MOD</value>
-  </data>
-  <data name="Order_ListViewCurrent" xml:space="preserve">
-    <value>MOD ビュー、現在</value>
-  </data>
-  <data name="Order_ListViewTheWholeLibrary" xml:space="preserve">
-    <value>MOD ビュー: ライブラリ全体</value>
-  </data>
-  <data name="Order_LoadOrderByLayer" xml:space="preserve">
-    <value>読み込み順 (レイヤー別)</value>
-  </data>
-  <data name="Order_LoadOrderIfTwoMods" xml:space="preserve">
-    <value>読み込み順: 2 つの MOD が同じファイルを変更する場合、上にあるものが優先されます。グローバルはプロファイルより先で、プロファイルを切り替えても変わりません。ここで移動したものは、適用するまで保留されます。</value>
-  </data>
-  <data name="Order_MountedWithAnyProfileBefore" xml:space="preserve">
-    <value>どのプロファイルでも、プロファイルより先にマウントされます。プロファイルを切り替えても影響しません。</value>
   </data>
   <data name="Order_MoveDown" xml:space="preserve">
     <value>下へ移動</value>
@@ -2064,89 +1899,17 @@
   <data name="Order_MoveToProfile" xml:space="preserve">
     <value>プロファイルに移動</value>
   </data>
-  <data name="Order_MoveToThisPosition" xml:space="preserve">
-    <value>この位置に移動</value>
-  </data>
   <data name="Order_MoveUp" xml:space="preserve">
     <value>上へ移動</value>
   </data>
   <data name="Order_MoveUpOnePositionAltUp" xml:space="preserve">
     <value>1 つ上へ移動、Alt+Up</value>
   </data>
-  <data name="Order_NoFolderInUse" xml:space="preserve">
-    <value>使用中のフォルダーなし</value>
-  </data>
-  <data name="Order_NoRoom" xml:space="preserve">
-    <value>空きなし</value>
-  </data>
-  <data name="Order_NoRoomInTheLayer" xml:space="preserve">
-    <value>レイヤーに空きなし</value>
-  </data>
-  <data name="Order_NoSlot" xml:space="preserve">
-    <value>スロットなし</value>
-  </data>
-  <data name="Order_NotApplied" xml:space="preserve">
-    <value>未適用</value>
-  </data>
-  <data name="Order_NotAppliedYet" xml:space="preserve">
-    <value>まだ適用されていません</value>
-  </data>
-  <data name="Order_OrderViewChosenModsIn" xml:space="preserve">
-    <value>順序ビュー: 選択した MOD を読み込み順で表示</value>
-  </data>
-  <data name="Order_OrderViewCurrent" xml:space="preserve">
-    <value>順序ビュー、現在</value>
-  </data>
-  <data name="Order_Pos" xml:space="preserve">
-    <value>位置</value>
-  </data>
-  <data name="Order_PositionInTheLayer" xml:space="preserve">
-    <value>レイヤー内の位置</value>
-  </data>
-  <data name="Order_PositionInTheLayerFrom" xml:space="preserve">
-    <value>レイヤー内の位置 (1 から)。Enter キーで移動</value>
-  </data>
-  <data name="Order_PositionOf" xml:space="preserve">
-    <value>{0} · {1}、位置 {2}/{3}</value>
-  </data>
-  <data name="Order_PositionOfInTheGame" xml:space="preserve">
-    <value>{0}。{1}、位置 {2}/{3}、{4}。ゲーム内: {5}。{6}</value>
-  </data>
-  <data name="Order_PositionOfWaitingToBe" xml:space="preserve">
-    <value>「{0}」、位置 {1}/{2} {3}。適用待ちです。</value>
-  </data>
-  <data name="Order_Profile" xml:space="preserve">
-    <value>プロファイル</value>
-  </data>
-  <data name="Order_ProfileOf" xml:space="preserve">
-    <value>プロファイル · {0}/{1} · {2}</value>
-  </data>
-  <data name="Order_Slot" xml:space="preserve">
-    <value>スロット {0}</value>
-  </data>
-  <data name="Order_Slot2" xml:space="preserve">
-    <value>スロット</value>
-  </data>
-  <data name="Order_SlotItWillTake" xml:space="preserve">
-    <value>使用予定のスロット</value>
-  </data>
   <data name="Order_TheOrderDidNotChange" xml:space="preserve">
     <value>順序は変更されていません。グローバルがいっぱいです ({0}/{1})。先にグローバルから 1 つをプロファイルに移動してください。</value>
   </data>
   <data name="Order_TheOrderDidNotChange2" xml:space="preserve">
     <value>順序は変更されていません: {0}</value>
-  </data>
-  <data name="Order_TooMany" xml:space="preserve">
-    <value>多すぎます</value>
-  </data>
-  <data name="Order_TypeANumberFrom1" xml:space="preserve">
-    <value>1 から {0} までの数字を入力してください ({1} には {2} 個あります)。順序は変更されていません。</value>
-  </data>
-  <data name="Order_WithoutAnInstallationThereIs" xml:space="preserve">
-    <value>インストール先がないため、並べ替えるプロファイルがありません。MOD を選択して並べ替えるには、Deadlock のフォルダーを選んでください。</value>
-  </data>
-  <data name="Order_YouHaveNotChosenAny" xml:space="preserve">
-    <value>まだ MOD を選択していません。一覧で選択すると、ここに読み込み順が表示されます。</value>
   </data>
   <data name="Package_AndMoreReasons" xml:space="preserve">
     <value>{0}、ほか {1} 件の理由</value>
@@ -2199,6 +1962,24 @@
   <data name="PlanReview_ApplyNow" xml:space="preserve">
     <value>今すぐ適用</value>
   </data>
+  <data name="PlanReview_AllowAndApply" xml:space="preserve">
+    <value>許可して適用</value>
+  </data>
+  <data name="PlanReview_PermissionMissing" xml:space="preserve">
+    <value>FrogLock がゲームに書き込むための許可がまだありません。選んだ内容は保持されます。</value>
+  </data>
+  <data name="PlanReview_TechnicalDetails" xml:space="preserve">
+    <value>技術的な詳細</value>
+  </data>
+  <data name="PlanReview_CouldNotPutMods" xml:space="preserve">
+    <value>MOD をゲームに入れられませんでした</value>
+  </data>
+  <data name="PlanReview_KeptSafe" xml:space="preserve">
+    <value>MOD とプロファイルは保存されています。</value>
+  </data>
+  <data name="PlanReview_ProfileKept" xml:space="preserve">
+    <value>プロファイルは保存されており、ゲームは変更されていません。</value>
+  </data>
   <data name="PlanReview_BeatsOnItComesFirst" xml:space="preserve">
     <value>{2} で {0} が {1} より優先されます (先に来るため)。</value>
   </data>
@@ -2207,12 +1988,6 @@
   </data>
   <data name="PlanReview_CalculatingThePlan2" xml:space="preserve">
     <value>計画を計算中です。</value>
-  </data>
-  <data name="PlanReview_CannotApplyThereAreBlockers" xml:space="preserve">
-    <value>適用できません。ブロック要因が {0} 件あります。</value>
-  </data>
-  <data name="PlanReview_CannotApplyThereIs1" xml:space="preserve">
-    <value>適用できません。ブロック要因が 1 件あります。</value>
   </data>
   <data name="PlanReview_Change" xml:space="preserve">
     <value>変更</value>
@@ -2223,8 +1998,17 @@
   <data name="PlanReview_Changes" xml:space="preserve">
     <value>変更</value>
   </data>
-  <data name="PlanReview_ChangesGameinfogi" xml:space="preserve">
-    <value>gameinfo.gi を変更</value>
+  <data name="PlanReview_GetsTheGameReady" xml:space="preserve">
+    <value>FrogLock が、MOD を読み込めるようにゲームを準備します。</value>
+  </data>
+  <data name="PlanReview_OtherManagersStop" xml:space="preserve">
+    <value>他のマネージャーの MOD は読み込まれなくなります。ファイルは元の場所に残ります。</value>
+  </data>
+  <data name="PlanReview_TakesOutUnused" xml:space="preserve">
+    <value>FrogLock が、もう使っていないものをゲームから取り除きます。</value>
+  </data>
+  <data name="PlanReview_PutsBackFiles" xml:space="preserve">
+    <value>FrogLock が、なくなっていた、または変更されていた MOD のファイルを元に戻します。</value>
   </data>
   <data name="PlanReview_CheckIHaveClosedDeadlock" xml:space="preserve">
     <value>適用するには「Deadlock を閉じました」にチェックを入れてください。</value>
@@ -2235,17 +2019,17 @@
   <data name="Common_Collapsed" xml:space="preserve">
     <value>折りたたみ</value>
   </data>
-  <data name="PlanReview_ContainsWhichFrogLockDidNot" xml:space="preserve">
-    <value>{0} には、FrogLock が配置していない {1} が含まれています。適用するには、メンテナンス › 外部ファイル の「外に移動…」でフォルダーの外に移動してください。指示がない限り、FrogLock はこれに触れません。</value>
+  <data name="PlanReview_ForeignFileInItsFolder" xml:space="preserve">
+    <value>ゲーム内の FrogLock のフォルダーに、FrogLock が配置していないファイルがあります。適用するには、ツール › 外部ファイル の「外に移動…」でフォルダーの外に移動してください。指示がない限り、FrogLock はこれに触れません。</value>
+  </data>
+  <data name="PlanReview_ForeignFilesInItsFolder" xml:space="preserve">
+    <value>ゲーム内の FrogLock のフォルダーに、FrogLock が配置していないファイルが {0} 件あります。適用するには、ツール › 外部ファイル の「外に移動…」でフォルダーの外に移動してください。指示がない限り、FrogLock はこれらに触れません。</value>
   </data>
   <data name="PlanReview_ContentOfIsMissingFrom" xml:space="preserve">
     <value>{0} の内容が FrogLock のストアにありません。もう一度インポートするか、プロファイルから削除してください。</value>
   </data>
   <data name="PlanReview_CouldNotReadTheGame" xml:space="preserve">
     <value>ゲームフォルダーを読み取れませんでした: {0} 何も変更されていません。フォルダーを確認して「再計算」を押してください。</value>
-  </data>
-  <data name="PlanReview_DeadlockBuild" xml:space="preserve">
-    <value>Deadlock · ビルド {0} · {1}</value>
   </data>
   <data name="PlanReview_EverythingIsApplied" xml:space="preserve">
     <value>すべて適用済みです。</value>
@@ -2269,7 +2053,7 @@
     <value>ゲーム終了済み</value>
   </data>
   <data name="PlanReview_HasNoValidApprovalUnder" xml:space="preserve">
-    <value>{0} には現在のポリシーでの有効な承認がありません。追加または移動するには検査タブで確認するか、プロファイルから削除してください。</value>
+    <value>{0} はファイルの承認が必要です。マイ MOD で開いて「これらのファイルを承認」を押すか、無効にしてください。</value>
   </data>
   <data name="PlanReview_InFroglockglobal" xml:space="preserve">
     <value>froglock_global に {0} {1}</value>
@@ -2299,7 +2083,7 @@
     <value>詳細なし</value>
   </data>
   <data name="PlanReview_NoMoreThanSetsFit" xml:space="preserve">
-    <value>{1} に収まるのは {0} セットまでですが、{2} セットが選択されています。{3} セットを削除するか、順序ビューで別のレイヤーに移動してください。</value>
+    <value>{1} の MOD が多すぎます。入るのは {0} 組のファイルまでですが、{2} 組あります。{3} 組を外すか、マイ MOD で MOD のページを開いて別のレイヤーに移動してください。</value>
   </data>
   <data name="PlanReview_NotAnalyzed" xml:space="preserve">
     <value>{0}: 未分析。{1}</value>
@@ -2344,7 +2128,7 @@
     <value>適用されていません。計画は別のインストール先のものでした。ゲームは変更されておらず、選択内容は保持されます。「適用」を開いて、選択したインストール先の計画を確認してください。</value>
   </data>
   <data name="PlanReview_NotAppliedThePlanWould" xml:space="preserve">
-    <value>適用されていません。計画では別の FrogLock ライブラリに属するファイル {0} 個が削除されることになり、このライブラリでは復元できません。ゲームは変更されておらず、何も削除されていません。メンテナンス › 外部ファイル で取り込むか、読み込まれないようにブロックを削除してください。</value>
+    <value>適用されていません。計画では別の FrogLock ライブラリに属するファイル {0} 個が削除されることになり、このライブラリでは復元できません。ゲームは変更されておらず、何も削除されていません。ツール › 外部ファイル で取り込むか、読み込まれないようにブロックを削除してください。</value>
   </data>
   <data name="PlanReview_NotAppliedTheReviewedPlan" xml:space="preserve">
     <value>適用されていません。適用前に FrogLock が終了したため、確認済みの計画はもうメモリにありません。ゲームは変更されておらず、選択内容は保持されます。「適用」を開いて、もう一度確認してください。</value>
@@ -2403,12 +2187,6 @@
   <data name="PlanReview_RemovesMods" xml:space="preserve">
     <value>{0} MOD を削除</value>
   </data>
-  <data name="PlanReview_ReordersFiles" xml:space="preserve">
-    <value>{0} ファイルの順序を変更</value>
-  </data>
-  <data name="PlanReview_ResolveTheBlockersAboveTo" xml:space="preserve">
-    <value>適用するには、上記のブロック要因を解決してください。</value>
-  </data>
   <data name="PlanReview_SearchPathsEntriesLoadBeforeYours" xml:space="preserve">
     <value>SearchPaths の {0} 個のエントリがお使いのものより先に読み込まれます</value>
   </data>
@@ -2442,9 +2220,6 @@
   <data name="PlanReview_ThePlanIsOutOf" xml:space="preserve">
     <value>計画が古くなっています。「再計算」を押してください。</value>
   </data>
-  <data name="PlanReview_ThereAreFilesFrogLockDid" xml:space="preserve">
-    <value>FrogLock のフォルダーに、FrogLock が配置していないファイルがあります。「外に移動…」で選んだフォルダーに移すと、計画のブロックが解除されます。</value>
-  </data>
   <data name="PlanReview_ThereIsNoPlan" xml:space="preserve">
     <value>計画はありません。</value>
   </data>
@@ -2463,8 +2238,11 @@
   <data name="PlanReview_WeCannotTellWhetherDeadlock" xml:space="preserve">
     <value>Deadlock が起動しているか判断できません。</value>
   </data>
-  <data name="PlanReview_WeDoNotRecognizeThe" xml:space="preserve">
-    <value>gameinfo.gi の構造 ({0}) を認識できないため、変更しません。Steam でゲームファイルを検証してから、もう一度お試しください。</value>
+  <data name="PlanReview_UnknownGameConfiguration" xml:space="preserve">
+    <value>Deadlock の設定が FrogLock の認識できない形になっているため、むやみに変更しません。</value>
+  </data>
+  <data name="PlanReview_VerifyInSteam" xml:space="preserve">
+    <value>Steam で Deadlock のファイルを検証してから、再確認してください。</value>
   </data>
   <data name="PlanReview_WithoutAnInstallationThereIs" xml:space="preserve">
     <value>インストール先がないため、適用する計画がありません。コンテキストバーで Deadlock のフォルダーを選んでください。</value>
@@ -2835,9 +2613,6 @@
   <data name="Profiles_ThisProfileDoesNotChoose" xml:space="preserve">
     <value>このプロファイルではまだ MOD が選択されていません。プロファイルを選んで、「マイ MOD」で MOD を選択してください。</value>
   </data>
-  <data name="Profiles_ThisProfileHasNoUnapplied" xml:space="preserve">
-    <value>このプロファイルに未適用の変更はありません。</value>
-  </data>
   <data name="Profiles_ThisProfileKeepsModsSelection" xml:space="preserve">
     <value>このプロファイルは MOD、選択、順序を保持します。グローバルと生成された設定はインストール先に属し、プロファイルを切り替えても変わりません。</value>
   </data>
@@ -3097,7 +2872,7 @@
     <value>すぐに適用されます。システムのハイコントラストがオンの場合、FrogLock はどのテーマでもそれに従います。</value>
   </data>
   <data name="Settings_AppliesToWhatGameBananaMarks" xml:space="preserve">
-    <value>「MOD を探す」と MOD ページで GameBanana が成人向けとしているものに適用されます。どのオプションも、インストール済みのものを削除したり無効にしたりはしません。</value>
+    <value>「探す」と MOD ページで GameBanana が成人向けとしているものに適用されます。どのオプションも、インストール済みのものを削除したり無効にしたりはしません。</value>
   </data>
   <data name="Settings_BrowseTheGameBananaCatalog" xml:space="preserve">
     <value>GameBanana カタログを閲覧</value>
@@ -3144,9 +2919,6 @@
   <data name="Settings_ClearVPKIndex" xml:space="preserve">
     <value>VPK インデックスをクリア</value>
   </data>
-  <data name="Settings_ContinueInitialSetup" xml:space="preserve">
-    <value>初期セットアップを続行</value>
-  </data>
   <data name="Settings_CopyrightThirdpartyTrademarksAndThe" xml:space="preserve">
     <value>著作権、第三者の商標、IBM Plex フォントのライセンス。</value>
   </data>
@@ -3190,16 +2962,13 @@
     <value>explore search network internet permission consent 探索 検索 ネットワーク インターネット 許可 同意</value>
   </data>
   <data name="Settings_ExploreShowsSyntheticResponsesWritten" xml:space="preserve">
-    <value>「MOD を探す」には、FrogLock のテスト用に作成された架空の応答が表示されます。どこにも接続しません。</value>
+    <value>「探す」には、FrogLock のテスト用に作成された架空の応答が表示されます。どこにも接続しません。</value>
   </data>
   <data name="Settings_FailedTheCheckOnAt" xml:space="preserve">
     <value>{0} {1} のチェックで不合格 ({2}): {3}。インポートはオフです。ライブラリとゲームは変わりません。</value>
   </data>
   <data name="Settings_FilesAreNoLongerUsed" xml:space="preserve">
     <value>{0} ファイル ({1}) は、どの項目、プロファイル、操作でも使用されなくなりました。未使用のまま少なくとも 7 日間保持され、その後 FrogLock が起動時に削除します。</value>
-  </data>
-  <data name="Settings_Finished" xml:space="preserve">
-    <value>完了</value>
   </data>
   <data name="Settings_FreeSoftwareUnderTheGNU" xml:space="preserve">
     <value>FrogSpace Studio が開発しています。GNU GPL ライセンス (バージョン 3 以降) のフリーソフトウェアです。</value>
@@ -3279,9 +3048,6 @@
   <data name="Settings_NotCheckedOnThisComputer" xml:space="preserve">
     <value>このコンピューターではまだチェックされていません。インポートはそのチェックを待っています。ライブラリは変わりません。</value>
   </data>
-  <data name="Settings_NotStarted" xml:space="preserve">
-    <value>未開始</value>
-  </data>
   <data name="Settings_AllowedFromTheStart" xml:space="preserve">
     <value>最初から許可されています。取り消すと、FrogLock はこれらのリクエストを停止し、すでに受信したものは保持します。</value>
   </data>
@@ -3337,7 +3103,7 @@
     <value>初期セットアップをやり直す</value>
   </data>
   <data name="Settings_RepeatingItDoesNotDelete" xml:space="preserve">
-    <value>やり直してもライブラリやプロファイルは削除されず、ゲームには何も書き込みません。</value>
+    <value>今も当てはまることをもう一度確認します。Deadlock の場所、FrogLock が書き込めるか、取り込む MOD です。ライブラリやプロファイルは削除しません。</value>
   </data>
   <data name="Settings_RequestCatalogImages" xml:space="preserve">
     <value>カタログ画像をリクエスト</value>
@@ -3396,9 +3162,6 @@
   <data name="Settings_SpaceDiskStoreCollectorUnused" xml:space="preserve">
     <value>space disk store collector unused files 容量 ディスク ストア コレクター 未使用 ファイル</value>
   </data>
-  <data name="Settings_StartInitialSetup" xml:space="preserve">
-    <value>初期セットアップを開始</value>
-  </data>
   <data name="Settings_StatisticsUsageAnalyticsErrorsData" xml:space="preserve">
     <value>statistics usage analytics errors data privacy telemetry 統計 利用状況 分析 エラー データ プライバシー テレメトリ</value>
   </data>
@@ -3418,10 +3181,10 @@
     <value>FrogLock のすべてのテキストを拡大縮小します。すぐに適用されます。行とコントロールの高さは変わりません。</value>
   </data>
   <data name="Settings_TheAddressOfEachImage" xml:space="preserve">
-    <value>「MOD を探す」と MOD ページに表示される各画像のアドレス。画像は分離されたプロセスで開かれます。</value>
+    <value>「探す」と MOD ページに表示される各画像のアドレス。画像は分離されたプロセスで開かれます。</value>
   </data>
   <data name="Settings_TheCatalogExploreSearchesAnd" xml:space="preserve">
-    <value>「MOD を探す」で検索し、MOD をダウンロードするカタログ。これがなくても、ライブラリはローカルファイルで同じように動作します。</value>
+    <value>「探す」で検索し、MOD をダウンロードするカタログ。これがなくても、ライブラリはローカルファイルで同じように動作します。</value>
   </data>
   <data name="Settings_TheLibraryWorksReadonlyUntil" xml:space="preserve">
     <value>インストール先を選ぶまで、ライブラリは読み取り専用で動作します。</value>
@@ -3447,9 +3210,6 @@
   <data name="Settings_ThumbnailsImagesNetworkInternetPermission" xml:space="preserve">
     <value>thumbnails images network internet permission consent サムネイル 画像 ネットワーク インターネット 許可 同意</value>
   </data>
-  <data name="Settings_UnfinishedStepOf" xml:space="preserve">
-    <value>未完了: ステップ {0}/{1}</value>
-  </data>
   <data name="Settings_VPKIndex" xml:space="preserve">
     <value>VPK インデックス</value>
   </data>
@@ -3472,10 +3232,10 @@
     <value>コンピューターの外に送られるもの: 現時点では GameBanana へのリクエストのみで、機能ごとに個別に判断されます。ライブラリ、プロファイル、ファイルは送信されません。他の接続と同様に、サイトには IP アドレスが見え、各リクエストには FrogLock の名前とバージョンが含まれます。</value>
   </data>
   <data name="Settings_WhatYouSearchForThe" xml:space="preserve">
-    <value>検索内容、フィルター、開いた各 MOD ページの番号。「MOD を探す」と各 MOD のページに使用されます。</value>
+    <value>検索内容、フィルター、開いた各 MOD ページの番号。「探す」と各 MOD のページに使用されます。</value>
   </data>
   <data name="Settings_WhereFrogLockAppliesYourProfiles" xml:space="preserve">
-    <value>FrogLock がプロファイルを適用する場所。書き込むのは game\citadel 内の froglock_ フォルダーと gameinfo.gi 内の自身のブロックだけです。</value>
+    <value>FrogLock がプロファイルを適用する場所。書き込むのは game\citadel 内の froglock_ フォルダーと gameinfo.gi の SearchPaths だけです。</value>
   </data>
   <data name="Settings_YouCanStillUseIt" xml:space="preserve">
     <value>引き続き使用できます。ライブラリ、プロファイル、下書きは動作し、FrogLock はこのフォルダーに何も書き込みません。</value>
@@ -3498,23 +3258,11 @@
   <data name="Shell_ActivityNeedAttentionControl5" xml:space="preserve">
     <value>ダウンロード、要確認 {0} 件、Control+5</value>
   </data>
-  <data name="Shell_AllApplied" xml:space="preserve">
-    <value>すべて適用済み</value>
-  </data>
   <data name="Shell_AnOperationWasLeftHalffinished" xml:space="preserve">
     <value>操作が途中のまま残っています。復旧するまで適用は一時停止されます。</value>
   </data>
   <data name="Shell_AnOperationWasLeftHalffinishedApply" xml:space="preserve">
     <value>操作が途中のまま残っています。適用は一時停止されています。復旧する前に Steam から Deadlock を起動すると、適用途中の MOD が読み込まれます。</value>
-  </data>
-  <data name="Shell_Apply" xml:space="preserve">
-    <value>適用。{0}</value>
-  </data>
-  <data name="Shell_ApplyNotAvailable" xml:space="preserve">
-    <value>適用、利用不可。{0}。{1}</value>
-  </data>
-  <data name="Shell_ApplyingChanges" xml:space="preserve">
-    <value>変更を適用中</value>
   </data>
   <data name="Shell_CannotTell" xml:space="preserve">
     <value>判断不可</value>
@@ -3527,9 +3275,6 @@
   </data>
   <data name="Shell_ChooseTheDeadlockInstallationTo" xml:space="preserve">
     <value>適用するには、Deadlock のインストール先を選んでください。</value>
-  </data>
-  <data name="Shell_Closed" xml:space="preserve">
-    <value>終了済み</value>
   </data>
   <data name="Shell_Destinations" xml:space="preserve">
     <value>ナビゲーション</value>
@@ -3550,7 +3295,7 @@
     <value>ナビゲーションメニュー</value>
   </data>
   <data name="Shell_ExploreControl2" xml:space="preserve">
-    <value>MOD を探す、Control+2</value>
+    <value>探す、Control+2</value>
   </data>
   <data name="Shell_FrogLockClosedWhilePreparingChanges" xml:space="preserve">
     <value>ゲームに触れる前、変更の準備中に FrogLock が終了しました。ゲームは変更されておらず、準備した内容は破棄されました。選択内容は保存されたままです。</value>
@@ -3588,15 +3333,6 @@
   <data name="Shell_NoProfile" xml:space="preserve">
     <value>プロファイルなし</value>
   </data>
-  <data name="Shell_NotApplied" xml:space="preserve">
-    <value>{0} 件未適用</value>
-  </data>
-  <data name="Shell_Open" xml:space="preserve">
-    <value>起動中</value>
-  </data>
-  <data name="Shell_Opening" xml:space="preserve">
-    <value>起動しています</value>
-  </data>
   <data name="Shell_PausedUntilYouRecoverThe" xml:space="preserve">
     <value>途中のままの操作を復旧するまで一時停止しています。</value>
   </data>
@@ -3604,7 +3340,7 @@
     <value>プロファイル、Control+4</value>
   </data>
   <data name="Shell_ProgressIsInActivity" xml:space="preserve">
-    <value>進行状況はメンテナンス › ゲームへの変更 で確認できます。</value>
+    <value>進行状況はツール › ゲームへの変更 で確認できます。</value>
   </data>
   <data name="Shell_ReadingProfiles" xml:space="preserve">
     <value>プロファイルを読み取り中</value>
@@ -3618,11 +3354,14 @@
   <data name="Shell_SettingsControlcomma" xml:space="preserve">
     <value>設定、Control+カンマ</value>
   </data>
-  <data name="Shell_SteamIsUpdating" xml:space="preserve">
-    <value>Steam が更新中</value>
+  <data name="Shell_ModsNotLoading" xml:space="preserve">
+    <value>gameinfo.gi に MOD の行がないため、MOD は読み込まれません。ファイルはゲーム内に残っています。</value>
   </data>
-  <data name="Shell_SteamUpdatedDeadlockAndRemoved" xml:space="preserve">
-    <value>Steam が Deadlock を更新し、gameinfo.gi から MOD のパスを削除したため、MOD は読み込まれません。ファイルはゲーム内に残っています。計画を確認して適用すると元に戻ります。</value>
+  <data name="Shell_PutThemBack" xml:space="preserve">
+    <value>元に戻す</value>
+  </data>
+  <data name="Shell_ModsPutBack" xml:space="preserve">
+    <value>ゲームに MOD の行がなかったため、FrogLock が元に戻しました。</value>
   </data>
   <data name="Shell_TheHalffinishedOperationWasClosed" xml:space="preserve">
     <value>途中のままの操作を終了しました。</value>
@@ -3886,7 +3625,7 @@
     <value>不明な理由で何も移動されていません。ゲームは変更されていません。</value>
   </data>
   <data name="Tools_NothingWasMovedFrogLockClosed" xml:space="preserve">
-    <value>何も移動されていません。開始前に FrogLock が終了しました。ゲームは変更されていません。メンテナンス › 外部ファイル を開いて、もう一度実行してください。</value>
+    <value>何も移動されていません。開始前に FrogLock が終了しました。ゲームは変更されていません。ツール › 外部ファイル を開いて、もう一度実行してください。</value>
   </data>
   <data name="Tools_NothingWasMovedGameinfogiCannot" xml:space="preserve">
     <value>何も移動されていません。gameinfo.gi を読み取れず、FrogLock は結果を確認できません。ゲームは変更されていません。</value>
@@ -3901,7 +3640,7 @@
     <value>何も移動されていません。ゲームは変更されていません。{0}</value>
   </data>
   <data name="Tools_NothingWasMovedTheSelected" xml:space="preserve">
-    <value>何も移動されていません。選択中のインストール先が、確認したものと異なります。ゲームは変更されていません。メンテナンス › 外部ファイル でもう一度実行してください。</value>
+    <value>何も移動されていません。選択中のインストール先が、確認したものと異なります。ゲームは変更されていません。ツール › 外部ファイル でもう一度実行してください。</value>
   </data>
   <data name="Tools_NothingWasMovedThereIs" xml:space="preserve">
     <value>何も移動されていません。このインストール先に途中のままの操作があります。ゲームは変更されていません。{0} 先に復旧してください。</value>
@@ -4056,14 +3795,26 @@
   <data name="Explore_SearchGameBanana" xml:space="preserve">
     <value>GameBanana を検索</value>
   </data>
-  <data name="Explore_InYourLibraryName" xml:space="preserve">
-    <value>{0} ライブラリにあります。</value>
+  <data name="Explore_StateQueued" xml:space="preserve">
+    <value>待機中</value>
+  </data>
+  <data name="Explore_StateChecking" xml:space="preserve">
+    <value>確認中</value>
+  </data>
+  <data name="Explore_StateInLibrary" xml:space="preserve">
+    <value>マイ MOD にあり</value>
+  </data>
+  <data name="Explore_StateActive" xml:space="preserve">
+    <value>有効</value>
+  </data>
+  <data name="Explore_StateNeedsReview" xml:space="preserve">
+    <value>確認が必要</value>
+  </data>
+  <data name="Explore_StateUnavailable" xml:space="preserve">
+    <value>ファイルなし</value>
   </data>
   <data name="Startup_GameBananaDownloadsAreNotAuthorized" xml:space="preserve">
-    <value>ダウンロードできませんでした。このバージョンには GameBanana からダウンロードする手段がありませんでした。何も追加されていません。「MOD を探す」からもう一度ダウンロードしてください。</value>
-  </data>
-  <data name="Onboarding_GameBananaCatalogAndImages" xml:space="preserve">
-    <value>ダウンロードすると MOD のファイルを取得します。ファイルは分離環境で検査され、未選択の状態で「マイ MOD」に追加されます。</value>
+    <value>ダウンロードできませんでした。このバージョンには GameBanana からダウンロードする手段がありませんでした。何も追加されていません。「探す」からもう一度ダウンロードしてください。</value>
   </data>
   <data name="Settings_CatalogAndImages" xml:space="preserve">
     <value>カタログとサムネイル</value>
@@ -4101,14 +3852,8 @@
   <data name="Profiles_InGameLine" xml:space="preserve">
     <value>ゲーム内: {0}</value>
   </data>
-  <data name="Onboarding_InstallationChosenNow" xml:space="preserve">
-    <value>現在選択中のインストール先</value>
-  </data>
   <data name="Shell_ChangesCaption" xml:space="preserve">
     <value>変更</value>
-  </data>
-  <data name="Shell_ReviewAndApply" xml:space="preserve">
-    <value>確認して適用</value>
   </data>
   <data name="Shell_PendingToAdd" xml:space="preserve">
     <value>追加予定 {0}</value>
@@ -4155,12 +3900,6 @@
   <data name="PlanReview_TargetInstallation" xml:space="preserve">
     <value>対象のインストール先</value>
   </data>
-  <data name="PlanReview_InstallationShort" xml:space="preserve">
-    <value>Deadlock · {0}</value>
-  </data>
-  <data name="PlanReview_InstallationDetails" xml:space="preserve">
-    <value>インストール先の詳細</value>
-  </data>
   <data name="PlanReview_Checks" xml:space="preserve">
     <value>チェック</value>
   </data>
@@ -4181,12 +3920,6 @@
   </data>
   <data name="Profiles_ChosenAndInGame" xml:space="preserve">
     <value>選択中でゲームに適用済み · {0} · リビジョン {1}</value>
-  </data>
-  <data name="Order_WhatTheOrderMeans" xml:space="preserve">
-    <value>2 つの MOD が同じファイルを変更する場合、上にあるものが優先されます。ここで移動したものは、適用するまで保留されます。</value>
-  </data>
-  <data name="Activity_InProgressHint" xml:space="preserve">
-    <value>ダウンロードとインポートは、その間ここに表示されます。段階とキャンセル方法も表示されます。</value>
   </data>
   <data name="Activity_AttentionHint" xml:space="preserve">
     <value>失敗したものや判断を待っているものは、理由と対処方法とともにここに表示されます。</value>
@@ -4209,12 +3942,6 @@
   <data name="Profiles_ChooseARevision" xml:space="preserve">
     <value>戻すリビジョンを一覧から選んでください。</value>
   </data>
-  <data name="Shell_InGameStatus" xml:space="preserve">
-    <value>ゲーム内: {0}</value>
-  </data>
-  <data name="Order_LayerPosition" xml:space="preserve">
-    <value>{0} レイヤー、位置 {1}</value>
-  </data>
   <data name="Profiles_ChosenNotApplied" xml:space="preserve">
     <value>選択中 · 未適用</value>
   </data>
@@ -4236,32 +3963,11 @@
   <data name="Shell_Play" xml:space="preserve">
     <value>プレイ</value>
   </data>
-  <data name="Shell_PlayWithModsOf" xml:space="preserve">
-    <value>{0} の MOD で</value>
-  </data>
-  <data name="Shell_PlayWithWhatIsInGame" xml:space="preserve">
-    <value>ゲーム内の内容で: {0}</value>
-  </data>
   <data name="Shell_PlayWithoutAddons" xml:space="preserve">
     <value>MOD なしでプレイ</value>
   </data>
-  <data name="Shell_PlayNamed" xml:space="preserve">
-    <value>プレイ、{0}。Deadlock は終了しています。</value>
-  </data>
-  <data name="Shell_OpenWith" xml:space="preserve">
-    <value>{0} で起動中</value>
-  </data>
   <data name="Shell_CloseItToPlay" xml:space="preserve">
     <value>プレイするには先に閉じてください</value>
-  </data>
-  <data name="Shell_CountChangesWaitForClose" xml:space="preserve">
-    <value>{0} 件の変更は、閉じるまで待機します</value>
-  </data>
-  <data name="Shell_OneChangeWaitsForClose" xml:space="preserve">
-    <value>変更は、閉じるまで待機します</value>
-  </data>
-  <data name="Shell_ChangesWaitForClose" xml:space="preserve">
-    <value>変更は、閉じるまで待機します</value>
   </data>
   <data name="Shell_PlayingWithoutAddons" xml:space="preserve">
     <value>アドオンなしでプレイしています。何も変更がなければ、Deadlock を閉じたときにアドオンが元に戻ります。</value>
@@ -4280,33 +3986,6 @@
   </data>
   <data name="Launch_NotNow" xml:space="preserve">
     <value>今はできません</value>
-  </data>
-  <data name="Launch_Removed" xml:space="preserve">
-    <value>外されるもの</value>
-  </data>
-  <data name="Launch_RemovesBlock" xml:space="preserve">
-    <value>gameinfo.gi 内の FrogLock のブロック。このプレイでは MOD が読み込まれません。ファイルは移動も削除もされません。</value>
-  </data>
-  <data name="Launch_NothingToRemove" xml:space="preserve">
-    <value>なし: FrogLock のアドオンはマウントされていないため、ゲームはそのまま起動します。</value>
-  </data>
-  <data name="Launch_Restored" xml:space="preserve">
-    <value>元に戻るもの</value>
-  </data>
-  <data name="Launch_RestoredWhenClosed" xml:space="preserve">
-    <value>何も変更がなければ、Deadlock を閉じたときにブロックが元に戻ります。Steam の更新などで変更があった場合は、元に戻す前に表示されます。</value>
-  </data>
-  <data name="Launch_MayStillLoad" xml:space="preserve">
-    <value>読み込まれる可能性があるもの</value>
-  </data>
-  <data name="Launch_OneForeignFolder" xml:space="preserve">
-    <value>他のマネージャーのフォルダーが 1 個残っています。引き続き読み込まれます。</value>
-  </data>
-  <data name="Launch_ForeignFolders" xml:space="preserve">
-    <value>他のマネージャーのフォルダーが {0} 個残っています。引き続き読み込まれます。</value>
-  </data>
-  <data name="Launch_LooseFilesNotChecked" xml:space="preserve">
-    <value>未チェック: FrogLock が管理するパス以外にある個別のファイル。</value>
   </data>
   <data name="Launch_CannotRemove" xml:space="preserve">
     <value>外せないもの</value>
@@ -4398,9 +4077,6 @@
   <data name="Shell_AppliesWhenDeadlockCloses" xml:space="preserve">
     <value>Deadlock の終了時に適用</value>
   </data>
-  <data name="Shell_ApplyNow" xml:space="preserve">
-    <value>適用</value>
-  </data>
   <data name="PlanReview_LineOfGameinfogiLoadsAfter" xml:space="preserve">
     <value>gameinfo.gi の {0} 行目 (別のプログラムによるもの): FrogLock のフォルダーより後に読み込まれます。FrogLock はこれに触れません。両方が同じものを変更する場合は、お使いのものが優先されます。</value>
   </data>
@@ -4409,18 +4085,6 @@
   </data>
   <data name="PlanReview_SearchPathsEntriesBeforeAndAfterYours" xml:space="preserve">
     <value>SearchPaths の {0} 個のエントリがお使いのものより先に、別のプログラムによる {1} 個が後に読み込まれます</value>
-  </data>
-  <data name="Onboarding_WhatTheSiteSees" xml:space="preserve">
-    <value>ファイルとプロファイルは送信されません。他の接続と同様に、サイトには IP アドレスが見え、各リクエストには FrogLock の名前とバージョンが含まれます。</value>
-  </data>
-  <data name="Onboarding_WhatIsSent" xml:space="preserve">
-    <value>送信されるもの</value>
-  </data>
-  <data name="Onboarding_NoTelemetry" xml:space="preserve">
-    <value>テレメトリなし</value>
-  </data>
-  <data name="Onboarding_WhyItCannotBeApplied" xml:space="preserve">
-    <value>適用できない理由</value>
   </data>
   <data name="Library_NotImportedOne" xml:space="preserve">
     <value>「{0}」はインポートされませんでした。インポートできるのは .zip、.7z、.vpk ファイルだけです。FrogLock は .rar ファイルを開きません。</value>
@@ -4455,6 +4119,9 @@
   <data name="ModDetail_DownloadedNeedsReview" xml:space="preserve">
     <value>確認が必要な点があります。「マイ MOD」で承認するまで無効のままです。</value>
   </data>
+  <data name="ModDetail_ActiveNeedsReview" xml:space="preserve">
+    <value>確認が必要な点があります。有効のままですが、「マイ MOD」で承認するまでゲームには反映されません。</value>
+  </data>
   <data name="ModDetail_ImageCounter" xml:space="preserve">
     <value>{0}/{1}</value>
   </data>
@@ -4470,9 +4137,6 @@
   <data name="ModDetail_Gallery" xml:space="preserve">
     <value>MOD の画像</value>
   </data>
-  <data name="Onboarding_WritePermissionTitle" xml:space="preserve">
-    <value>Deadlock のインストール先への書き込み許可</value>
-  </data>
   <data name="Onboarding_WritePermissionWhat" xml:space="preserve">
     <value>MOD を適用するために、FrogLock がゲームフォルダーに書き込むのは次のものだけです:</value>
   </data>
@@ -4480,22 +4144,19 @@
     <value>· game\citadel 内の自身のフォルダー froglock_global、froglock_addons01 ～ froglock_addons10、froglock_state</value>
   </data>
   <data name="Onboarding_WritePermissionGameInfo" xml:space="preserve">
-    <value>· gameinfo.gi の SearchPaths 内の自身のブロック (元のファイルのコピーを froglock_state に保存)</value>
+    <value>· gameinfo.gi: どのフォルダーを読み込むかを Deadlock に伝える数行。変更のたびに、変更前のファイルのコピーを froglock_state に保存します (直近の 10 件)</value>
   </data>
   <data name="Onboarding_WritePermissionRespects" xml:space="preserve">
-    <value>自身が置いたもの以外は、削除も変更もしません。この許可は選んだどのインストール先にも適用され、Steam が移動したり再インストールしたりしても有効です。設定 › ゲーム で取り消せます。</value>
+    <value>他のマネージャーの MOD は、「MOD を FrogLock に取り込む」に答えるまで読み込まれ続けます。答えた後は、取り込んだ場合も「最初から始める」を選んだ場合も、FrogLock が MOD をゲームに入れるときに、gameinfo.gi の中で他のマネージャーの MOD を読み込む行をコメントに変え、それらは読み込まれなくなります。ファイルは元の場所に残ります。FrogLock の MOD を外しても、FrogLock がこれらの行を元に戻すことはありません。</value>
   </data>
-  <data name="Onboarding_UseAndAllowWrites" xml:space="preserve">
-    <value>使用して書き込みを許可</value>
-  </data>
-  <data name="Onboarding_UseForBrowsingOnly" xml:space="preserve">
-    <value>閲覧のみに使用</value>
+  <data name="Onboarding_WritePermissionScope" xml:space="preserve">
+    <value>この許可は選んだどのインストール先にも適用され、Steam が移動したり再インストールしたりしても有効です。</value>
   </data>
   <data name="Settings_WriteToYourInstallations" xml:space="preserve">
     <value>Deadlock のインストール先への書き込み</value>
   </data>
   <data name="Settings_WriteToYourInstallationsConsequence" xml:space="preserve">
-    <value>FrogLock が書き込むのは、game\citadel 内の froglock_* フォルダーと、gameinfo.gi の SearchPaths 内の自身のブロックだけです。選んだどのインストール先にも適用されます。</value>
+    <value>FrogLock が書き込むのは、game\citadel 内の froglock_* フォルダーと、gameinfo.gi の SearchPaths (自身のブロックと、FrogLock の MOD がゲームに入っている間は他のマネージャーの MOD を読み込む行) だけです。他のマネージャーのファイルには触れません。選んだどのインストール先にも適用されます。</value>
   </data>
   <data name="Settings_WriteToYourInstallationsKeywords" xml:space="preserve">
     <value>permission write apply installation steam gameinfo searchpaths game folder 許可 書き込み 適用 インストール先 ゲーム フォルダー</value>
@@ -4515,9 +4176,6 @@
   <data name="Shell_Home" xml:space="preserve">
     <value>ホーム</value>
   </data>
-  <data name="Shell_Locker" xml:space="preserve">
-    <value>ロッカー</value>
-  </data>
   <data name="Shell_Stats" xml:space="preserve">
     <value>統計</value>
   </data>
@@ -4527,9 +4185,6 @@
   <data name="Shell_Autoexec" xml:space="preserve">
     <value>Autoexec</value>
   </data>
-  <data name="Shell_Performance" xml:space="preserve">
-    <value>パフォーマンス</value>
-  </data>
   <data name="Shell_Soon" xml:space="preserve">
     <value>近日公開</value>
   </data>
@@ -4537,7 +4192,7 @@
     <value>近日公開: まだ利用できません。</value>
   </data>
   <data name="Shell_ToolsNeedAttention" xml:space="preserve">
-    <value>メンテナンス、要確認 {0} 件</value>
+    <value>ツール、要確認 {0} 件</value>
   </data>
   <data name="Tools_GameChanges" xml:space="preserve">
     <value>ゲームへの変更</value>
@@ -4608,12 +4263,6 @@
   <data name="Library_ReviewExplanation" xml:space="preserve">
     <value>{0}。中身が実行されることはなく、判断するまで FrogLock はゲームにコピーしません。使う場合はこれらのファイルを承認し、使わない場合はブロックしたままにしてください。</value>
   </data>
-  <data name="Library_Select" xml:space="preserve">
-    <value>選択</value>
-  </data>
-  <data name="Library_SelectSeveral" xml:space="preserve">
-    <value>複数の MOD を選んで、まとめて有効化・無効化・削除する</value>
-  </data>
   <data name="Library_Show" xml:space="preserve">
     <value>表示</value>
   </data>
@@ -4667,6 +4316,9 @@
   </data>
   <data name="Explore_TypeOther" xml:space="preserve">
     <value>その他</value>
+  </data>
+  <data name="Explore_Recommended" xml:space="preserve">
+    <value>おすすめ</value>
   </data>
   <data name="Explore_Trending" xml:space="preserve">
     <value>トレンド</value>
@@ -4923,11 +4575,65 @@
   <data name="Collection_Ready" xml:space="preserve">
     <value>プロファイルの準備完了</value>
   </data>
+  <data name="Collection_Kicker" xml:space="preserve">
+    <value>コレクション · 作者: {0}</value>
+  </data>
+  <data name="Collection_DownloadAll" xml:space="preserve">
+    <value>{0} 件の MOD をダウンロード</value>
+  </data>
+  <data name="Collection_OfTotal" xml:space="preserve">
+    <value>{1} 件中 {0} 件</value>
+  </data>
+  <data name="Collection_AddedToQueue" xml:space="preserve">
+    <value>キューに追加済み</value>
+  </data>
+  <data name="Collection_InYourProfile" xml:space="preserve">
+    <value>プロファイルで有効</value>
+  </data>
+  <data name="Collection_WaitingTurn" xml:space="preserve">
+    <value>順番待ち</value>
+  </data>
+  <data name="Collection_NotActive" xml:space="preserve">
+    <value>マイ MOD にあり、無効</value>
+  </data>
+  <data name="Collection_WithFailure" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="Collection_CannotDownloadOne" xml:space="preserve">
+    <value>ダウンロード不可</value>
+  </data>
+  <data name="Collection_CannotDownload" xml:space="preserve">
+    <value>ダウンロード不可</value>
+  </data>
+  <data name="Collection_InMyModsCount" xml:space="preserve">
+    <value>マイ MOD に {0} 件</value>
+  </data>
+  <data name="Collection_ViewQueue" xml:space="preserve">
+    <value>キューを見る</value>
+  </data>
+  <data name="Collection_OpenProfile" xml:space="preserve">
+    <value>プロファイル「{0}」を開く</value>
+  </data>
+  <data name="Collection_ModsHere" xml:space="preserve">
+    <value>このコレクションの MOD</value>
+  </data>
+  <data name="Collection_SearchHere" xml:space="preserve">
+    <value>このコレクション内を検索</value>
+  </data>
+  <data name="Collection_NotDownloaded" xml:space="preserve">
+    <value>未ダウンロード</value>
+  </data>
+  <data name="Collection_NotAvailable" xml:space="preserve">
+    <value>利用不可</value>
+  </data>
+  <data name="Collection_NothingMatches" xml:space="preserve">
+    <value>このコレクションに一致するものはありません。</value>
+  </data>
   <data name="Collection_Reading" xml:space="preserve">
     <value>コレクションを読み込み中: {0}/{1}</value>
   </data>
   <data name="Collection_Downloading" xml:space="preserve">
-    <value>ダウンロード中 {0}/{1}</value>
+    <value>ダウンロード中: {1} 件中 {0} 件が届きました</value>
   </data>
   <data name="Collection_Explains" xml:space="preserve">
     <value>ダウンロードするとプロファイル「{0}」が作成・選択され、これらの MOD はそこでのみ有効になります。他のプロファイルは変わりません。</value>
@@ -4935,23 +4641,23 @@
   <data name="Collection_ActiveIn" xml:space="preserve">
     <value>「{2}」で {1} 件中 {0} 件が有効です。他のプロファイルは変わりません。</value>
   </data>
-  <data name="Collection_NeedsChoiceOne" xml:space="preserve">
-    <value>1 件の MOD に複数のファイルがあります。下で開いて使うものを選んでください。</value>
-  </data>
-  <data name="Collection_NeedsChoice" xml:space="preserve">
-    <value>{0} 件の MOD に複数のファイルがあります。下で開いて使うものを選んでください。</value>
-  </data>
   <data name="Collection_NeedsReviewOne" xml:space="preserve">
-    <value>1 件の MOD は「マイ MOD」にありますが有効ではありません。確認や選択が必要な内容はそこに表示されます。</value>
+    <value>1 件の MOD が「マイ MOD」であなたの判断を待っています。確認や選択が必要な内容はそこに表示されます。</value>
   </data>
   <data name="Collection_NeedsReview" xml:space="preserve">
-    <value>{0} 件の MOD は「マイ MOD」にありますが有効ではありません。確認や選択が必要な内容はそこに表示されます。</value>
+    <value>{0} 件の MOD が「マイ MOD」であなたの判断を待っています。確認や選択が必要な内容はそこに表示されます。</value>
   </data>
   <data name="Collection_FailedOne" xml:space="preserve">
-    <value>1 件の MOD を GameBanana から取得できませんでした。「残りをダウンロード」でもう一度お試しください。</value>
+    <value>1 件の MOD をダウンロードできませんでした。「残りをダウンロード」でもう一度お試しください。</value>
   </data>
   <data name="Collection_Failed" xml:space="preserve">
-    <value>{0} 件の MOD を GameBanana から取得できませんでした。「残りをダウンロード」でもう一度お試しください。</value>
+    <value>{0} 件の MOD をダウンロードできませんでした。「残りをダウンロード」でもう一度お試しください。</value>
+  </data>
+  <data name="Collection_PausedOne" xml:space="preserve">
+    <value>1 件の MOD が一時停止中です。「ダウンロード」で再開してください。</value>
+  </data>
+  <data name="Collection_Paused" xml:space="preserve">
+    <value>{0} 件の MOD が一時停止中です。「ダウンロード」で再開してください。</value>
   </data>
   <data name="Collection_NothingToInstallOne" xml:space="preserve">
     <value>1 件の MOD には FrogLock で開けるファイルがないため、ダウンロードされません。</value>
@@ -5093,5 +4799,1241 @@
   </data>
   <data name="Shell_TrayQuit" xml:space="preserve">
     <value>終了</value>
+  </data>
+  <data name="Shell_StatusPlaying" xml:space="preserve">
+    <value>プレイ中</value>
+  </data>
+  <data name="Shell_StatusOnClose" xml:space="preserve">
+    <value>終了後</value>
+  </data>
+  <data name="Shell_StatusSteamUpdating" xml:space="preserve">
+    <value>Steam 更新中</value>
+  </data>
+  <data name="Onboarding_AllowTitle" xml:space="preserve">
+    <value>FrogLock が MOD を Deadlock に入れることを許可しますか？</value>
+  </data>
+  <data name="Onboarding_AllowBody" xml:space="preserve">
+    <value>FrogLock は MOD をゲーム内の自身のフォルダーに入れ、Deadlock が何を読み込むかを確認するファイル gameinfo.gi に記載します。自身が置いたもの以外のファイルを勝手に削除することはありません。</value>
+  </data>
+  <data name="Onboarding_WhatItWrites" xml:space="preserve">
+    <value>書き込む内容の詳細</value>
+  </data>
+  <data name="Onboarding_AllowWithdraw" xml:space="preserve">
+    <value>許可は 設定 › ゲーム でいつでも取り消せます。</value>
+  </data>
+  <data name="Onboarding_AllowNotNow" xml:space="preserve">
+    <value>今はしない</value>
+  </data>
+  <data name="Launch_ChangesDidNotArrive" xml:space="preserve">
+    <value>最新の変更はゲームに入っていません</value>
+  </data>
+  <data name="Launch_SolveIt" xml:space="preserve">
+    <value>解決する</value>
+  </data>
+  <data name="CollectionDownload_Title" xml:space="preserve">
+    <value>{0} をダウンロードしますか？</value>
+  </data>
+  <data name="CollectionDownload_Reading" xml:space="preserve">
+    <value>このコレクションの MOD を読み込んでいます…</value>
+  </data>
+  <data name="CollectionDownload_Summary" xml:space="preserve">
+    <value>{0} 個の MOD がプロファイル「{1}」に入ります（{2}）。ほかのプロファイルは変わりません。</value>
+  </data>
+  <data name="CollectionDownload_Recommended" xml:space="preserve">
+    <value>複数のバージョンがある MOD: {0}。それぞれ最もダウンロードされたバージョンを使います。</value>
+  </data>
+  <data name="CollectionDownload_AlreadyHave" xml:space="preserve">
+    <value>すでにマイ MOD にあり、再ダウンロードしない MOD: {0}。</value>
+  </data>
+  <data name="CollectionDownload_CannotOpen" xml:space="preserve">
+    <value>FrogLock が開けず、ダウンロードされない MOD: {0}。</value>
+  </data>
+  <data name="CollectionDownload_Unreadable" xml:space="preserve">
+    <value>GameBanana から今は取得できなかった MOD: {0}。あとで「残りをダウンロード」で試してください。</value>
+  </data>
+  <data name="CollectionDownload_Stale" xml:space="preserve">
+    <value>6 か月更新がなく、動かない可能性がある MOD: {0}。</value>
+  </data>
+  <data name="CollectionDownload_ChooseVersions" xml:space="preserve">
+    <value>バージョンを選ぶ</value>
+  </data>
+  <data name="CollectionDownload_Confirm" xml:space="preserve">
+    <value>{0} 個の MOD をダウンロード</value>
+  </data>
+  <data name="CollectionDownload_File" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="CollectionDownload_FileWithDownloads" xml:space="preserve">
+    <value>{0} · {1} · {2} 回ダウンロード</value>
+  </data>
+  <data name="CollectionDownload_VersionOf" xml:space="preserve">
+    <value>{0} のバージョン</value>
+  </data>
+  <data name="Downloads_FromCollection" xml:space="preserve">
+    <value>コレクション「{0}」</value>
+  </data>
+  <data name="Downloads_Queue" xml:space="preserve">
+    <value>次の項目</value>
+  </data>
+  <data name="Downloads_Completed" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="Downloads_Speed" xml:space="preserve">
+    <value>速度</value>
+  </data>
+  <data name="Downloads_PeakLabel" xml:space="preserve">
+    <value>最大</value>
+  </data>
+  <data name="Downloads_Remaining" xml:space="preserve">
+    <value>残り</value>
+  </data>
+  <data name="Downloads_PerSecond" xml:space="preserve">
+    <value>{0}/秒</value>
+  </data>
+  <data name="Downloads_ThenCheck" xml:space="preserve">
+    <value>次: MOD を確認してマイ MOD に追加</value>
+  </data>
+  <data name="Downloads_NeedsYou" xml:space="preserve">
+    <value>要確認</value>
+  </data>
+  <data name="Downloads_NeedAttention" xml:space="preserve">
+    <value>要確認 {0} 件</value>
+  </data>
+  <data name="Downloads_NeedsAttentionOne" xml:space="preserve">
+    <value>要確認 1 件</value>
+  </data>
+  <data name="Downloads_AllUpToDate" xml:space="preserve">
+    <value>すべて完了</value>
+  </data>
+  <data name="Downloads_AllUpToDateBody" xml:space="preserve">
+    <value>ダウンロード中や待機中のものはありません。「探す」で選んだものは、進行状況とともにここの一番上に表示されます。</value>
+  </data>
+  <data name="Downloads_ClearHistory" xml:space="preserve">
+    <value>履歴を消去</value>
+  </data>
+  <data name="Downloads_OpenCollection" xml:space="preserve">
+    <value>コレクションを開く</value>
+  </data>
+  <data name="Downloads_CollectionProgress" xml:space="preserve">
+    <value>{1} 個中 {0} 個の MOD</value>
+  </data>
+  <data name="Downloads_Arrived" xml:space="preserve">
+    <value>準備完了</value>
+  </data>
+  <data name="Downloads_NotQueued" xml:space="preserve">
+    <value>キューにありません</value>
+  </data>
+  <data name="Downloads_Paused" xml:space="preserve">
+    <value>一時停止中</value>
+  </data>
+  <data name="Downloads_PausedDetail" xml:space="preserve">
+    <value>一時停止中: ダウンロード済みの部分は残り、再開するとそこから続きます。</value>
+  </data>
+  <data name="Downloads_Resume" xml:space="preserve">
+    <value>再開</value>
+  </data>
+  <data name="Downloads_Pause" xml:space="preserve">
+    <value>一時停止</value>
+  </data>
+  <data name="Downloads_Downloaded" xml:space="preserve">
+    <value>ダウンロード済み</value>
+  </data>
+  <data name="Downloads_ShowMods" xml:space="preserve">
+    <value>{0} の MOD を表示</value>
+  </data>
+  <data name="Downloads_ChooseFile" xml:space="preserve">
+    <value>ファイルを選択</value>
+  </data>
+  <data name="Downloads_RemoveFromList" xml:space="preserve">
+    <value>リストから削除</value>
+  </data>
+  <data name="Downloads_RemoveFromListNamed" xml:space="preserve">
+    <value>{0} をリストから削除</value>
+  </data>
+  <data name="Library_SortName" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Library_SortAdded" xml:space="preserve">
+    <value>追加日</value>
+  </data>
+  <data name="Library_SortUpdated" xml:space="preserve">
+    <value>更新日</value>
+  </data>
+  <data name="Library_Cards" xml:space="preserve">
+    <value>カード</value>
+  </data>
+  <data name="Library_List" xml:space="preserve">
+    <value>リスト</value>
+  </data>
+  <data name="Library_View" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="Library_SortedByMoveHint" xml:space="preserve">
+    <value>{0}で並べ替え中です。MOD を移動するには読み込み順で並べ替えてください。</value>
+  </data>
+  <data name="Library_SortByLoadOrder" xml:space="preserve">
+    <value>読み込み順で並べ替え</value>
+  </data>
+  <data name="Library_CoveredBy" xml:space="preserve">
+    <value>{0} に隠れています</value>
+  </data>
+  <data name="Library_ShownOver" xml:space="preserve">
+    <value>{0} を隠しています</value>
+  </data>
+  <data name="Library_ShownOverMods" xml:space="preserve">
+    <value>{0} 個の MOD を隠しています</value>
+  </data>
+  <data name="Library_Conflicts" xml:space="preserve">
+    <value>重複</value>
+  </data>
+  <data name="Library_OverlapsIntro" xml:space="preserve">
+    <value>ここには、試合で見えるものを変えうるものだけが表示されます。FrogLock は、先に来る MOD が表示されると見込んでいます。</value>
+  </data>
+  <data name="Library_PortraitsTitle" xml:space="preserve">
+    <value>ヒーローの肖像</value>
+  </data>
+  <data name="Library_PortraitsBody" xml:space="preserve">
+    <value>HUD「{0}」は独自のヒーロー肖像を含み、{1} 個のスキンもそれぞれ自分の肖像を含みます。ヒーローごとに表示されるのは 1 つだけです。スキンのモデルは変わりません。</value>
+  </data>
+  <data name="Library_PortraitsBodyOne" xml:space="preserve">
+    <value>HUD「{0}」は独自のヒーロー肖像を含み、「{1}」も自分の肖像を含みます。ヒーローごとに表示されるのは 1 つだけです。スキンのモデルは変わりません。</value>
+  </data>
+  <data name="Library_PortraitsBodyHuds" xml:space="preserve">
+    <value>{0} 個の HUD は独自のヒーロー肖像を含み、{1} 個のスキンもそれぞれ自分の肖像を含みます。ヒーローごとに表示されるのは 1 つだけです。スキンのモデルは変わりません。</value>
+  </data>
+  <data name="Library_PortraitsBodyHudsOne" xml:space="preserve">
+    <value>{0} 個の HUD は独自のヒーロー肖像を含み、「{1}」も自分の肖像を含みます。ヒーローごとに表示されるのは 1 つだけです。スキンのモデルは変わりません。</value>
+  </data>
+  <data name="Library_PortraitsCount" xml:space="preserve">
+    <value>画像: {0} · MOD: {1}</value>
+  </data>
+  <data name="Library_PortraitsAsk" xml:space="preserve">
+    <value>どの肖像を表示しますか?</value>
+  </data>
+  <data name="Library_PortraitsHud" xml:space="preserve">
+    <value>HUD の肖像</value>
+  </data>
+  <data name="Library_PortraitsHuds" xml:space="preserve">
+    <value>各 HUD の肖像</value>
+  </data>
+  <data name="Library_PortraitsSkins" xml:space="preserve">
+    <value>各スキンの肖像</value>
+  </data>
+  <data name="Library_PortraitsSkinsNote" xml:space="preserve">
+    <value>ほかのヒーローは変わりません</value>
+  </data>
+  <data name="Library_PortraitsMixed" xml:space="preserve">
+    <value>現在、一部のヒーローには HUD の肖像、ほかのヒーローにはスキンの肖像が表示されます。</value>
+  </data>
+  <data name="Library_PortraitsWholeHud" xml:space="preserve">
+    <value>どちらを選んでも HUD 全体が移動するため、共有しているほかのファイルも変わります。</value>
+  </data>
+  <data name="Library_PortraitsWholeHuds" xml:space="preserve">
+    <value>どちらを選んでも各 HUD 全体が移動するため、共有しているほかのファイルも変わります。</value>
+  </data>
+  <data name="Library_PortraitsGlobal" xml:space="preserve">
+    <value>この HUD はグローバルにあり、グローバルは常に先に来ます。選ぶにはプロファイルに移動してください。</value>
+  </data>
+  <data name="Library_GoesFirstInGlobal" xml:space="preserve">
+    <value>「{0}」はグローバルにあり、グローバルは常に先に来ます。選ぶにはプロファイルに移動してください。</value>
+  </data>
+  <data name="Library_MoveNamedToProfile" xml:space="preserve">
+    <value>「{0}」をプロファイルに移動</value>
+  </data>
+  <data name="Library_PortraitsFromHud" xml:space="preserve">
+    <value>肖像: HUD のものを表示</value>
+  </data>
+  <data name="Library_PortraitsFromSkin" xml:space="preserve">
+    <value>肖像: このスキンのものを表示</value>
+  </data>
+  <data name="Library_PortraitsFromSkins" xml:space="preserve">
+    <value>肖像: 各スキンのものを表示</value>
+  </data>
+  <data name="Library_PortraitsNowHud" xml:space="preserve">
+    <value>HUD の肖像が先になりました。可能になりしだいゲームに反映されます。</value>
+  </data>
+  <data name="Library_PortraitsNowHuds" xml:space="preserve">
+    <value>各 HUD の肖像が先になりました。可能になりしだいゲームに反映されます。</value>
+  </data>
+  <data name="Library_PortraitsNowSkins" xml:space="preserve">
+    <value>各スキンの肖像が先になりました。可能になりしだいゲームに反映されます。</value>
+  </data>
+  <data name="Library_SharedPair" xml:space="preserve">
+    <value>「{0}」と「{1}」には同じ名前のファイルが {2} 個あります。先に来る「{0}」のものが使われます。</value>
+  </data>
+  <data name="Library_SharedPairOne" xml:space="preserve">
+    <value>「{0}」と「{1}」には同じ名前のファイルが 1 個あります。先に来る「{0}」のものが使われます。</value>
+  </data>
+  <data name="Library_UseThoseOf" xml:space="preserve">
+    <value>「{0}」のものを使う</value>
+  </data>
+  <data name="Library_FilesNowFirst" xml:space="preserve">
+    <value>「{0}」のファイルが先になりました。可能になりしだいゲームに反映されます。</value>
+  </data>
+  <data name="Library_MovedOnly" xml:space="preserve">
+    <value>{1} 個中 {0} 個の MOD を移動しました。残りは元の位置のままです。{2}</value>
+  </data>
+  <data name="Library_MovedOnlyOne" xml:space="preserve">
+    <value>{1} 個中 {0} 個の MOD を移動しました。残りは元の位置のままです。{2}</value>
+  </data>
+  <data name="Library_IdenticalNotCounted" xml:space="preserve">
+    <value>何も変えない一致 {0} 件は数えていません: 同一または空のファイルです。</value>
+  </data>
+  <data name="Library_IdenticalNotCountedOne" xml:space="preserve">
+    <value>何も変えない一致 1 件は数えていません: 同一または空のファイルです。</value>
+  </data>
+  <data name="Library_NothingOverlaps" xml:space="preserve">
+    <value>有効にしたものに重なりはありません。</value>
+  </data>
+  <data name="Library_NothingAnalyzedOverlaps" xml:space="preserve">
+    <value>分析したものに重なりはありません。</value>
+  </data>
+  <data name="Library_OverlapsUnknown" xml:space="preserve">
+    <value>未分析: {0}。ほかに重なりがあるかどうか FrogLock にはわかりません。</value>
+  </data>
+  <data name="Library_NoNewVersions" xml:space="preserve">
+    <value>新しいバージョンのある MOD はありません。何も変わっていません。</value>
+  </data>
+  <data name="Library_OneNewVersion" xml:space="preserve">
+    <value>1 個の MOD に新しいバージョンがあります。カードから更新してください。</value>
+  </data>
+  <data name="Library_NewVersions" xml:space="preserve">
+    <value>{0} 個の MOD に新しいバージョンがあります。カードか「すべて更新」で更新してください。</value>
+  </data>
+  <data name="Library_MovedTo" xml:space="preserve">
+    <value>{0} を {1} 番目に移動しました。可能になりしだいゲームに反映されます。</value>
+  </data>
+  <data name="Library_MoveUpNamed" xml:space="preserve">
+    <value>{0} を上へ</value>
+  </data>
+  <data name="Library_MoveDownNamed" xml:space="preserve">
+    <value>{0} を下へ</value>
+  </data>
+  <data name="Library_AddMods" xml:space="preserve">
+    <value>MOD を追加</value>
+  </data>
+  <data name="Library_FromExplore" xml:space="preserve">
+    <value>「探す」から</value>
+  </data>
+  <data name="Library_MoreOptions" xml:space="preserve">
+    <value>その他のオプション</value>
+  </data>
+  <data name="Library_SelectMods" xml:space="preserve">
+    <value>MOD を選択</value>
+  </data>
+  <data name="Library_EnableAll" xml:space="preserve">
+    <value>すべて有効にする</value>
+  </data>
+  <data name="Library_DisableAll" xml:space="preserve">
+    <value>すべて無効にする</value>
+  </data>
+  <data name="Library_ChangeLoadOrder" xml:space="preserve">
+    <value>読み込み順を変更</value>
+  </data>
+  <data name="Library_CheckingUpdates" xml:space="preserve">
+    <value>更新を確認中</value>
+  </data>
+  <data name="Library_MovedIntoGlobal" xml:space="preserve">
+    <value>{0} をグローバルの {1} 番目に移動しました。すべてのプロファイルで使われます。可能になりしだいゲームに反映されます。</value>
+  </data>
+  <data name="Library_MovedOutOfGlobal" xml:space="preserve">
+    <value>{0} を {1} 番目に移動し、グローバルから外しました。このプロファイルでのみ使われます。可能になりしだいゲームに反映されます。</value>
+  </data>
+  <data name="Migration_Title" xml:space="preserve">
+    <value>MOD を FrogLock に取り込む</value>
+  </data>
+  <data name="Migration_Lede" xml:space="preserve">
+    <value>お使いの PC に他のマネージャーの MOD が見つかりました。再ダウンロードせず、今の状態のまま取り込みます。</value>
+  </data>
+  <data name="Migration_Looking" xml:space="preserve">
+    <value>他のマネージャーの MOD を探しています…</value>
+  </data>
+  <data name="Migration_LookingLede" xml:space="preserve">
+    <value>確認するだけです。ゲームも他のマネージャーも変更しません。</value>
+  </data>
+  <data name="Migration_Sources" xml:space="preserve">
+    <value>MOD の取り込み元</value>
+  </data>
+  <data name="Migration_OtherMods" xml:space="preserve">
+    <value>ゲーム内のその他の MOD</value>
+  </data>
+  <data name="Migration_OneLooseMod" xml:space="preserve">
+    <value>手動または他のプログラムで追加された 1 MOD</value>
+  </data>
+  <data name="Migration_LooseMods" xml:space="preserve">
+    <value>手動または他のプログラムで追加された {0} MOD</value>
+  </data>
+  <data name="Migration_OneProfile" xml:space="preserve">
+    <value>1 プロファイル</value>
+  </data>
+  <data name="Migration_Profiles" xml:space="preserve">
+    <value>{0} プロファイル</value>
+  </data>
+  <data name="Migration_NotRead" xml:space="preserve">
+    <value>{0} のデータを読み取れません。ゲーム内に MOD がある場合は「ゲーム内のその他の MOD」に名前なしで表示されます。</value>
+  </data>
+  <data name="Migration_OneMissing" xml:space="preserve">
+    <value>{1} の 1 MOD はこの PC にファイルがないため取り込めません。</value>
+  </data>
+  <data name="Migration_Missing" xml:space="preserve">
+    <value>{1} の {0} MOD はこの PC にファイルがないため取り込めません。</value>
+  </data>
+  <data name="Migration_OneRefused" xml:space="preserve">
+    <value>1 MOD は複数のファイルに分割されているため、まだ取り込めません: {1}。</value>
+  </data>
+  <data name="Migration_Refused" xml:space="preserve">
+    <value>{0} MOD は複数のファイルに分割されているため、まだ取り込めません: {1}。</value>
+  </data>
+  <data name="Migration_NamesAndMore" xml:space="preserve">
+    <value>{0}、他 {1} 件</value>
+  </data>
+  <data name="Migration_LoadsAlone" xml:space="preserve">
+    <value>FrogLock からプレイすると、競合しないように FrogLock の MOD だけが読み込まれます。他のマネージャーの MOD は PC に残ります。</value>
+  </data>
+  <data name="Migration_ChooseSources" xml:space="preserve">
+    <value>取り込み元を選択</value>
+  </data>
+  <data name="Migration_BringOne" xml:space="preserve">
+    <value>1 MOD を取り込む</value>
+  </data>
+  <data name="Migration_Bring" xml:space="preserve">
+    <value>{0} MOD を取り込む</value>
+  </data>
+  <data name="Migration_StartFresh" xml:space="preserve">
+    <value>最初から始める</value>
+  </data>
+  <data name="Migration_Arriving" xml:space="preserve">
+    <value>マイ MOD に入るもの</value>
+  </data>
+  <data name="Migration_Arrived" xml:space="preserve">
+    <value>マイ MOD に入ったもの</value>
+  </data>
+  <data name="Migration_OneRepeated" xml:space="preserve">
+    <value>{0} · 重複 1 件は 1 回だけ</value>
+  </data>
+  <data name="Migration_Repeated" xml:space="preserve">
+    <value>{0} · 重複 {1} 件は 1 回だけ</value>
+  </data>
+  <data name="Migration_NothingChosen" xml:space="preserve">
+    <value>何も選択されていません</value>
+  </data>
+  <data name="Migration_LooseFile" xml:space="preserve">
+    <value>単体ファイル</value>
+  </data>
+  <data name="Migration_AndMore" xml:space="preserve">
+    <value>他 {0} 件</value>
+  </data>
+  <data name="Migration_ImportingTitle" xml:space="preserve">
+    <value>MOD を取り込んでいます</value>
+  </data>
+  <data name="Migration_ImportingLede" xml:space="preserve">
+    <value>FrogLock を閉じないでください。元のファイルには触れません。</value>
+  </data>
+  <data name="Migration_StepCopy" xml:space="preserve">
+    <value>コピーして確認</value>
+  </data>
+  <data name="Migration_StepOneProfile" xml:space="preserve">
+    <value>プロファイルを保存</value>
+  </data>
+  <data name="Migration_StepProfiles" xml:space="preserve">
+    <value>{0} プロファイルを保存</value>
+  </data>
+  <data name="Migration_StepLoadsAlone" xml:space="preserve">
+    <value>他のマネージャーの MOD の読み込みを停止</value>
+  </data>
+  <data name="Migration_DoneTitleOne" xml:space="preserve">
+    <value>MOD が FrogLock に入りました</value>
+  </data>
+  <data name="Migration_DoneTitle" xml:space="preserve">
+    <value>{0} MOD が FrogLock に入りました</value>
+  </data>
+  <data name="Migration_DoneNoneTitle" xml:space="preserve">
+    <value>MOD を取り込めませんでした</value>
+  </data>
+  <data name="Migration_DoneLede" xml:space="preserve">
+    <value>順序とプロファイルもそのままです。有効だったものは引き続き有効です。</value>
+  </data>
+  <data name="Migration_DoneNoneLede" xml:space="preserve">
+    <value>元のファイルは元の場所にあります。</value>
+  </data>
+  <data name="Migration_OneAlready" xml:space="preserve">
+    <value>1 件はすでにマイ MOD にあったため、重複していません。</value>
+  </data>
+  <data name="Migration_Already" xml:space="preserve">
+    <value>{0} 件はすでにマイ MOD にあったため、重複していません。</value>
+  </data>
+  <data name="Migration_OneToReview" xml:space="preserve">
+    <value>1 件は有効にする前に、マイ MOD での確認が必要です。</value>
+  </data>
+  <data name="Migration_ToReview" xml:space="preserve">
+    <value>{0} 件は有効にする前に、マイ MOD での確認が必要です。</value>
+  </data>
+  <data name="Migration_OneFailed" xml:space="preserve">
+    <value>1 MOD を取り込めませんでした</value>
+  </data>
+  <data name="Migration_Failed" xml:space="preserve">
+    <value>{0} MOD を取り込めませんでした</value>
+  </data>
+  <data name="Migration_FailedKept" xml:space="preserve">
+    <value>元のファイルは元の場所にあります。「MOD を追加」からもう一度試せます。</value>
+  </data>
+  <data name="Migration_OriginalsTitle" xml:space="preserve">
+    <value>他のマネージャーがゲームフォルダーでまだ {0} を使っています</value>
+  </data>
+  <data name="Migration_OriginalsLede" xml:space="preserve">
+    <value>FrogLock はゲームの外に自分のコピーを持っていて、有効にしたものだけをゲームに置きます。取り除くとごみ箱に移動し、他のマネージャーからは見えなくなります。</value>
+  </data>
+  <data name="Migration_RemoveOriginals" xml:space="preserve">
+    <value>ゲームから取り除く</value>
+  </data>
+  <data name="Migration_Removing" xml:space="preserve">
+    <value>元のファイルを取り除いています</value>
+  </data>
+  <data name="Migration_RemovedTitle" xml:space="preserve">
+    <value>ゲームフォルダーが {0} 小さくなりました</value>
+  </data>
+  <data name="Migration_RemovedLede" xml:space="preserve">
+    <value>戻したいときのために、ファイルはごみ箱にあります。ごみ箱を空にすると空き容量が増えます。</value>
+  </data>
+  <data name="Migration_NoneRemoved" xml:space="preserve">
+    <value>取り除いたファイルはありません</value>
+  </data>
+  <data name="Migration_OneOriginalKept" xml:space="preserve">
+    <value>1 ファイルは元の場所にあります。使用中か、ごみ箱に入りきらないか、FrogLock のものと同じではありません。</value>
+  </data>
+  <data name="Migration_OriginalsKept" xml:space="preserve">
+    <value>{0} ファイルは元の場所にあります。使用中か、ごみ箱に入りきらないか、FrogLock のものと同じではありません。</value>
+  </data>
+  <data name="Migration_Enter" xml:space="preserve">
+    <value>FrogLock を開く</value>
+  </data>
+  <data name="Migration_Cancelled" xml:space="preserve">
+    <value>取り込みを中止しました。すでに入ったものはマイ MOD にあり、残りは元の場所にあります。</value>
+  </data>
+  <data name="Migration_Stopped" xml:space="preserve">
+    <value>すべては取り込めませんでした。{0} すでに入ったものはマイ MOD にあり、残りは元の場所にあります。</value>
+  </data>
+  <data name="Migration_NothingTitle" xml:space="preserve">
+    <value>取り込む MOD はありません</value>
+  </data>
+  <data name="Migration_NothingLede" xml:space="preserve">
+    <value>Deadlock のフォルダーを確認しましたが、他のマネージャーや手動で追加された MOD はありません。</value>
+  </data>
+  <data name="Migration_NothingUsableLede" xml:space="preserve">
+    <value>Deadlock のフォルダーにある MOD はまだ取り込めません。そのままの場所に残ります。</value>
+  </data>
+  <data name="Migration_CouldNotLook" xml:space="preserve">
+    <value>他のマネージャーの MOD を確認できませんでした。{0} 何も変更していません。</value>
+  </data>
+  <data name="Library_FromOtherManager" xml:space="preserve">
+    <value>他のマネージャーから</value>
+  </data>
+  <data name="Activity_BringMods" xml:space="preserve">
+    <value>他のマネージャーから MOD を取り込む</value>
+  </data>
+  <data name="Activity_CancelBringMods" xml:space="preserve">
+    <value>キャンセルしても、すでに入った MOD はマイ MOD に残ります。元のファイルには触れません。</value>
+  </data>
+  <data name="Activity_RemoveOriginals" xml:space="preserve">
+    <value>他のマネージャーの MOD をゲームから取り除く</value>
+  </data>
+  <data name="Activity_CancelRemoveOriginals" xml:space="preserve">
+    <value>キャンセルすると、残りは元の場所のままです。すでに取り除いたものはごみ箱に残ります。</value>
+  </data>
+  <data name="PlanReview_LineStopsLoading" xml:space="preserve">
+    <value>gameinfo.gi の {0} 行目 (他のマネージャー): FrogLock の MOD だけが読み込まれるように、読み込みを停止します。ファイルには触れません。</value>
+  </data>
+  <data name="PlanReview_OtherManagersStopLoading" xml:space="preserve">
+    <value>他のマネージャーの MOD の読み込みを停止: {0}</value>
+  </data>
+  <data name="Onboarding_WhereIsDeadlock" xml:space="preserve">
+    <value>Deadlock はどこですか？</value>
+  </data>
+  <data name="Onboarding_NotInYourLibraries" xml:space="preserve">
+    <value>Steam ライブラリを確認しましたが、見つかりませんでした。インストールされているフォルダーを選んでください。</value>
+  </data>
+  <data name="Onboarding_StillLooking" xml:space="preserve">
+    <value>引き続き探しています。見つかると、この画面は自動的に閉じます。</value>
+  </data>
+  <data name="Onboarding_ChooseFolder" xml:space="preserve">
+    <value>フォルダーを選択…</value>
+  </data>
+  <data name="Onboarding_Later" xml:space="preserve">
+    <value>後で</value>
+  </data>
+  <data name="Onboarding_FolderWeLookFor" xml:space="preserve">
+    <value>探しているフォルダー</value>
+  </data>
+  <data name="Onboarding_ThisOne" xml:space="preserve">
+    <value>これ</value>
+  </data>
+  <data name="Settings_NothingLeftToSetUp" xml:space="preserve">
+    <value>確認することはもうありません。Deadlock は選択済みで、FrogLock は書き込め、取り込む MOD もありません。</value>
+  </data>
+  <data name="Stats_AccountNumber" xml:space="preserve">
+    <value>アカウント {0}</value>
+  </data>
+  <data name="Stats_Accuracy" xml:space="preserve">
+    <value>命中率</value>
+  </data>
+  <data name="Stats_AgainstEachRival" xml:space="preserve">
+    <value>対戦相手ごと</value>
+  </data>
+  <data name="Stats_AgainstEachRivalHint" xml:space="preserve">
+    <value>相手へのキルは上に、相手からのキルは下に伸びます。</value>
+  </data>
+  <data name="Stats_AgainstHeroes" xml:space="preserve">
+    <value>ヒーロー別</value>
+  </data>
+  <data name="Stats_AllTimeTracked" xml:space="preserve">
+    <value>記録されたすべて</value>
+  </data>
+  <data name="Stats_Allow" xml:space="preserve">
+    <value>許可</value>
+  </data>
+  <data name="Stats_BackToMatches" xml:space="preserve">
+    <value>試合に戻る</value>
+  </data>
+  <data name="Stats_BackToMine" xml:space="preserve">
+    <value>自分のプロフィールに戻る</value>
+  </data>
+  <data name="Stats_BannerMeta" xml:space="preserve">
+    <value>Steam · 最後の試合 {0}、{1}</value>
+  </data>
+  <data name="Stats_BannerMetaNoMatches" xml:space="preserve">
+    <value>Steam · 記録された試合なし</value>
+  </data>
+  <data name="Stats_BestKda" xml:space="preserve">
+    <value>自己ベスト KDA</value>
+  </data>
+  <data name="Stats_BestStreak" xml:space="preserve">
+    <value>最長連勝: {0} 勝</value>
+  </data>
+  <data name="Stats_BuildOrder" xml:space="preserve">
+    <value>購入順</value>
+  </data>
+  <data name="Stats_BuildSummary" xml:space="preserve">
+    <value>購入 {0} · 売却 {1} · 最終 {2}</value>
+  </data>
+  <data name="Stats_ChangeAccount" xml:space="preserve">
+    <value>アカウントを変更</value>
+  </data>
+  <data name="Stats_ConsentKeywords" xml:space="preserve">
+    <value>統計 スタッツ stats statistics deadlock-api steam アカウント 試合 ネットワーク インターネット 許可</value>
+  </data>
+  <data name="Stats_ConsentSends" xml:space="preserve">
+    <value>この PC で Deadlock をプレイした Steam アカウントの番号、検索したり開いたりしたプレイヤー、開いた試合、見たヒーロー。FrogLock が読み取るのはアカウントのフォルダー名だけで、中身は読み取りません。ライブラリやプロファイルの内容は送信されません。</value>
+  </data>
+  <data name="Stats_ConsentTitle" xml:space="preserve">
+    <value>deadlock-api.com に統計を問い合わせる</value>
+  </data>
+  <data name="Stats_CritRate" xml:space="preserve">
+    <value>クリティカル</value>
+  </data>
+  <data name="Stats_CritShare" xml:space="preserve">
+    <value>ヒットの {0} がクリティカル</value>
+  </data>
+  <data name="Stats_DamageMitigated" xml:space="preserve">
+    <value>軽減ダメージ</value>
+  </data>
+  <data name="Stats_DamagePerMinute" xml:space="preserve">
+    <value>毎分ダメージ</value>
+  </data>
+  <data name="Stats_DamagePerMinuteShort" xml:space="preserve">
+    <value>ダメージ/分</value>
+  </data>
+  <data name="Stats_DamageTaken" xml:space="preserve">
+    <value>被ダメージ</value>
+  </data>
+  <data name="Stats_DaySummary" xml:space="preserve">
+    <value>{0} 勝 {1} 敗</value>
+  </data>
+  <data name="Stats_Deaths" xml:space="preserve">
+    <value>デス</value>
+  </data>
+  <data name="Stats_DifferencePoints" xml:space="preserve">
+    <value>{0} ポイント</value>
+  </data>
+  <data name="Stats_Duel" xml:space="preserve">
+    <value>キル {0} · デス {1}</value>
+  </data>
+  <data name="Stats_FailedTitle" xml:space="preserve">
+    <value>統計を取得できませんでした</value>
+  </data>
+  <data name="Stats_FailureBusy" xml:space="preserve">
+    <value>deadlock-api.com から FrogLock に待つよう要求がありました。何も失われていません。1 分後にもう一度お試しください。</value>
+  </data>
+  <data name="Stats_FailureNotFound" xml:space="preserve">
+    <value>deadlock-api.com には、これに関する試合がまだありません。新しい試合が表示されるまで最大 1 日かかることがあります。</value>
+  </data>
+  <data name="Stats_FailureOffline" xml:space="preserve">
+    <value>deadlock-api.com に接続できませんでした。アカウントとライブラリは保持されています。接続を確認して、もう一度お試しください。</value>
+  </data>
+  <data name="Stats_FailureRejected" xml:space="preserve">
+    <value>deadlock-api.com から FrogLock が読み取れない応答があったため、破棄しました。しばらくしてからもう一度お試しください。</value>
+  </data>
+  <data name="Stats_FailureWithdrawn" xml:space="preserve">
+    <value>deadlock-api.com に統計を問い合わせる許可を取り消したため、何も送信していません。ここ、または 設定 › プライバシー で許可してください。</value>
+  </data>
+  <data name="Stats_FewMatches" xml:space="preserve">
+    <value>試合数が少ない</value>
+  </data>
+  <data name="Stats_FilterAll" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="Stats_FilterLosses" xml:space="preserve">
+    <value>敗北</value>
+  </data>
+  <data name="Stats_FilterWins" xml:space="preserve">
+    <value>勝利</value>
+  </data>
+  <data name="Stats_FindSkins" xml:space="preserve">
+    <value>{0} のスキンを探す</value>
+  </data>
+  <data name="Stats_Form" xml:space="preserve">
+    <value>調子</value>
+  </data>
+  <data name="Stats_FormDown" xml:space="preserve">
+    <value>調子が下がっています。直近 {1} 試合で {0} 勝。60 試合前は {2} でした。</value>
+  </data>
+  <data name="Stats_FormFewMatches" xml:space="preserve">
+    <value>あと数試合プレイすると、調子が表示されます。</value>
+  </data>
+  <data name="Stats_FormSteady" xml:space="preserve">
+    <value>安定しています。直近 {1} 試合で {0} 勝。60 試合前 ({2}) とほぼ同じです。</value>
+  </data>
+  <data name="Stats_FormSubtitle" xml:space="preserve">
+    <value>{0} 試合ごとの勝率 · 直近 {1}</value>
+  </data>
+  <data name="Stats_FormUp" xml:space="preserve">
+    <value>調子が上がっています。直近 {1} 試合で {0} 勝。60 試合前は {2} でした。</value>
+  </data>
+  <data name="Stats_GoodAgainst" xml:space="preserve">
+    <value>得意な相手</value>
+  </data>
+  <data name="Stats_GroupNoteBetter" xml:space="preserve">
+    <value>グループでは、ソロより勝率が {0} ポイント高くなっています。</value>
+  </data>
+  <data name="Stats_GroupNoteOneSided" xml:space="preserve">
+    <value>この期間の試合はすべてグループ、またはすべてソロだったため、比較できません。</value>
+  </data>
+  <data name="Stats_GroupNoteWorse" xml:space="preserve">
+    <value>グループでは、ソロより勝率が {0} ポイント低くなっています。</value>
+  </data>
+  <data name="Stats_HardAgainst" xml:space="preserve">
+    <value>苦手な相手</value>
+  </data>
+  <data name="Stats_Healing" xml:space="preserve">
+    <value>回復</value>
+  </data>
+  <data name="Stats_Hero" xml:space="preserve">
+    <value>ヒーロー</value>
+  </data>
+  <data name="Stats_HeroAndLevel" xml:space="preserve">
+    <value>{0} · Lv {1}</value>
+  </data>
+  <data name="Stats_HeroDamagePlace" xml:space="preserve">
+    <value>ヒーローへのダメージ · 試合で {0} 位</value>
+  </data>
+  <data name="Stats_HeroMatchesPlayed" xml:space="preserve">
+    <value>{0} 試合 · {1}</value>
+  </data>
+  <data name="Stats_HeroSpoken" xml:space="preserve">
+    <value>{0}：{1} 試合、勝率 {2}、KDA {3}</value>
+  </data>
+  <data name="Stats_HeroSummary" xml:space="preserve">
+    <value>{0} 試合 · {1} 勝 · {2}</value>
+  </data>
+  <data name="Stats_HeroVersusNote" xml:space="preserve">
+    <value>{0} では {1} が際立っています。</value>
+  </data>
+  <data name="Stats_Heroes" xml:space="preserve">
+    <value>ヒーロー</value>
+  </data>
+  <data name="Stats_HeroesNote" xml:space="preserve">
+    <value>{0} では {2} 試合で勝率 {1}。試合数が十分あるヒーローの中で最高です。最もよく使うのは {3} です。</value>
+  </data>
+  <data name="Stats_HeroesNoteFew" xml:space="preserve">
+    <value>この期間に 5 試合以上のヒーローはまだいません。数字だけではあまりわかりません。</value>
+  </data>
+  <data name="Stats_HeroesNoteSame" xml:space="preserve">
+    <value>{0} は最もよく使うヒーローであり、最も成績の良いヒーローでもあります。{2} 試合で {1}。</value>
+  </data>
+  <data name="Stats_HeroesPlayed" xml:space="preserve">
+    <value>使用ヒーロー {0} 人</value>
+  </data>
+  <data name="Stats_HiddenPlayer" xml:space="preserve">
+    <value>非公開のプレイヤー</value>
+  </data>
+  <data name="Stats_Hours" xml:space="preserve">
+    <value>{0} 時間</value>
+  </data>
+  <data name="Stats_InGroup" xml:space="preserve">
+    <value>グループ</value>
+  </data>
+  <data name="Stats_InMatches" xml:space="preserve">
+    <value>{0} 中</value>
+  </data>
+  <data name="Stats_ItemsNote" xml:space="preserve">
+    <value>最もよく購入したアイテムは、{1} 試合中 {0} 試合に登場しました。</value>
+  </data>
+  <data name="Stats_Kda" xml:space="preserve">
+    <value>KDA</value>
+  </data>
+  <data name="Stats_KdaFigure" xml:space="preserve">
+    <value>K / D / A · KDA {0}</value>
+  </data>
+  <data name="Stats_KdaPerMatch" xml:space="preserve">
+    <value>1 試合あたり {0} / {1} / {2}</value>
+  </data>
+  <data name="Stats_KdaRatio" xml:space="preserve">
+    <value>KDA {0}</value>
+  </data>
+  <data name="Stats_KdaTriple" xml:space="preserve">
+    <value>{0}/{1}/{2}</value>
+  </data>
+  <data name="Stats_KillShare" xml:space="preserve">
+    <value>キル関与率</value>
+  </data>
+  <data name="Stats_Last20" xml:space="preserve">
+    <value>直近 20 試合 · {0} 勝 {1} 敗</value>
+  </data>
+  <data name="Stats_Last60Name" xml:space="preserve">
+    <value>直近 60 試合：勝利は線の上へ、敗北は線の下へ伸びます</value>
+  </data>
+  <data name="Stats_LastHits" xml:space="preserve">
+    <value>ラストヒット</value>
+  </data>
+  <data name="Stats_LastHitsAndDenies" xml:space="preserve">
+    <value>ラストヒット / デナイ</value>
+  </data>
+  <data name="Stats_LastHitsDenies" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Stats_Latest" xml:space="preserve">
+    <value>最新</value>
+  </data>
+  <data name="Stats_LeadLegend" xml:space="preserve">
+    <value>ミント色の線：チームのソウル差 · 影：自分がデス中 · リング：自分のデス · 四角：獲得 (ミント) と失った (オレンジ) オブジェクティブ</value>
+  </data>
+  <data name="Stats_LeadNoteAhead" xml:space="preserve">
+    <value>チームは一度も劣勢にならず、{0} ソウル差で勝ち越して終えました。</value>
+  </data>
+  <data name="Stats_LeadNoteBehind" xml:space="preserve">
+    <value>チームは {0} ソウル差で負け越して終えました。</value>
+  </data>
+  <data name="Stats_LeadNoteComeback" xml:space="preserve">
+    <value>チームは {0} まで劣勢でしたが、そこから {2} で差が {1} ソウルに広がりました。</value>
+  </data>
+  <data name="Stats_LeadSummary" xml:space="preserve">
+    <value>試合の {0} でリード · キル {1} – {2} · オブジェクティブ {3} – {4} · 最大劣勢 {5} ({6})</value>
+  </data>
+  <data name="Stats_LeadUnavailable" xml:space="preserve">
+    <value>deadlock-api.com から、この試合のソウルの推移が提供されませんでした。</value>
+  </data>
+  <data name="Stats_LessThan" xml:space="preserve">
+    <value>プレイヤーの {0}% 未満</value>
+  </data>
+  <data name="Stats_Level" xml:space="preserve">
+    <value>レベル {0}</value>
+  </data>
+  <data name="Stats_Loading" xml:space="preserve">
+    <value>deadlock-api.com に問い合わせています…</value>
+  </data>
+  <data name="Stats_LongestLife" xml:space="preserve">
+    <value>最長生存</value>
+  </data>
+  <data name="Stats_Loss" xml:space="preserve">
+    <value>敗北</value>
+  </data>
+  <data name="Stats_Losses" xml:space="preserve">
+    <value>敗北</value>
+  </data>
+  <data name="Stats_MatchBreadcrumb" xml:space="preserve">
+    <value>{0}、{1}</value>
+  </data>
+  <data name="Stats_MatchContext" xml:space="preserve">
+    <value>{0} · レベル {1}</value>
+  </data>
+  <data name="Stats_MatchFailedTitle" xml:space="preserve">
+    <value>試合を取得できませんでした</value>
+  </data>
+  <data name="Stats_MatchHeaderContext" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Stats_MatchSpoken" xml:space="preserve">
+    <value>{0}、{1}、{2}、{3}、{4}</value>
+  </data>
+  <data name="Stats_Matches" xml:space="preserve">
+    <value>試合</value>
+  </data>
+  <data name="Stats_MatchesLast30" xml:space="preserve">
+    <value>過去 30 日間で {0} 試合</value>
+  </data>
+  <data name="Stats_MatchesShort" xml:space="preserve">
+    <value>{0} 試合</value>
+  </data>
+  <data name="Stats_MatesLegend" xml:space="preserve">
+    <value>ミント色の点：その人と組んだときの勝率 · グレーの印：組まなかったとき</value>
+  </data>
+  <data name="Stats_MatesNoteBest" xml:space="preserve">
+    <value>{0} と組むと、平均より勝率が高くなります ({1})。</value>
+  </data>
+  <data name="Stats_MatesNoteNone" xml:space="preserve">
+    <value>一緒に 5 試合以上プレイしたチームメイトがまだいないか、平均を上回る人がいません。</value>
+  </data>
+  <data name="Stats_MedianShort" xml:space="preserve">
+    <value>中央値 {0}</value>
+  </data>
+  <data name="Stats_Met" xml:space="preserve">
+    <value>試合数: {0}</value>
+  </data>
+  <data name="Stats_MetMost" xml:space="preserve">
+    <value>よく会うプレイヤー</value>
+  </data>
+  <data name="Stats_Minutes" xml:space="preserve">
+    <value>{0} 分</value>
+  </data>
+  <data name="Stats_ModeAll" xml:space="preserve">
+    <value>すべてのモード</value>
+  </data>
+  <data name="Stats_ModeNormal" xml:space="preserve">
+    <value>ノーマル</value>
+  </data>
+  <data name="Stats_ModeRanked" xml:space="preserve">
+    <value>ランク</value>
+  </data>
+  <data name="Stats_ModesName" xml:space="preserve">
+    <value>モード</value>
+  </data>
+  <data name="Stats_MoreThan" xml:space="preserve">
+    <value>プレイヤーの {0}% 超</value>
+  </data>
+  <data name="Stats_MostPlayed" xml:space="preserve">
+    <value>最多プレイ</value>
+  </data>
+  <data name="Stats_MostlyHero" xml:space="preserve">
+    <value>主に {0}</value>
+  </data>
+  <data name="Stats_NoAccountOnThisPc" xml:space="preserve">
+    <value>この PC の Steam アカウントで Deadlock をプレイしたものはありません。上の検索欄で、名前、プロフィールのリンク、または Steam ID から自分のアカウントを検索してください。</value>
+  </data>
+  <data name="Stats_NoMatchesInPeriod" xml:space="preserve">
+    <value>この期間の試合はありません。</value>
+  </data>
+  <data name="Stats_NoMates" xml:space="preserve">
+    <value>この期間のチームメイトはいません。</value>
+  </data>
+  <data name="Stats_NoPurchases" xml:space="preserve">
+    <value>deadlock-api.com には、この期間のこのヒーローの購入記録がありません。</value>
+  </data>
+  <data name="Stats_NoRivals" xml:space="preserve">
+    <value>この期間の対戦相手はいません。</value>
+  </data>
+  <data name="Stats_NobodyFound" xml:space="preserve">
+    <value>見つかりませんでした。別の名前、プロフィールのリンク、または Steam ID をお試しください。</value>
+  </data>
+  <data name="Stats_ObjectiveDamage" xml:space="preserve">
+    <value>オブジェクティブへのダメージ</value>
+  </data>
+  <data name="Stats_ObjectiveDamagePerMinute" xml:space="preserve">
+    <value>毎分オブジェクティブダメージ</value>
+  </data>
+  <data name="Stats_Pair" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Stats_PeersNote" xml:space="preserve">
+    <value>{0} と組むと勝率は {1} で、最高の相棒です。最もよく組むのは {2} ({3} 試合) で、あなたの平均は {4} です。</value>
+  </data>
+  <data name="Stats_Period30" xml:space="preserve">
+    <value>直近 30 日</value>
+  </data>
+  <data name="Stats_Period7" xml:space="preserve">
+    <value>直近 7 日</value>
+  </data>
+  <data name="Stats_Period90" xml:space="preserve">
+    <value>直近 90 日</value>
+  </data>
+  <data name="Stats_PeriodAll" xml:space="preserve">
+    <value>全期間</value>
+  </data>
+  <data name="Stats_PeriodAtAGlance" xml:space="preserve">
+    <value>期間のまとめ</value>
+  </data>
+  <data name="Stats_PeriodName" xml:space="preserve">
+    <value>期間</value>
+  </data>
+  <data name="Stats_PeriodStart" xml:space="preserve">
+    <value>期間の開始</value>
+  </data>
+  <data name="Stats_PeriodSummary" xml:space="preserve">
+    <value>{0} 試合 · {1} 勝 {2} 敗 · {3}</value>
+  </data>
+  <data name="Stats_PeriodSummaryShort" xml:space="preserve">
+    <value>{0} 試合 · {1} 勝 {2} 敗</value>
+  </data>
+  <data name="Stats_Place" xml:space="preserve">
+    <value>#{0}</value>
+  </data>
+  <data name="Stats_Played" xml:space="preserve">
+    <value>プレイ数</value>
+  </data>
+  <data name="Stats_PlayedOnThisPc" xml:space="preserve">
+    <value>この PC で Deadlock をプレイ済み</value>
+  </data>
+  <data name="Stats_PlayedTime" xml:space="preserve">
+    <value>{0} プレイ</value>
+  </data>
+  <data name="Stats_PlayersMedian" xml:space="preserve">
+    <value>プレイヤーの中央値：{0}</value>
+  </data>
+  <data name="Stats_Points" xml:space="preserve">
+    <value>{0} ポイント</value>
+  </data>
+  <data name="Stats_Position" xml:space="preserve">
+    <value>#{0}</value>
+  </data>
+  <data name="Stats_PositionAndLater" xml:space="preserve">
+    <value>#{0} 以降</value>
+  </data>
+  <data name="Stats_Rank" xml:space="preserve">
+    <value>ランク</value>
+  </data>
+  <data name="Stats_RankHighest" xml:space="preserve">
+    <value>最高</value>
+  </data>
+  <data name="Stats_RankLowest" xml:space="preserve">
+    <value>最低</value>
+  </data>
+  <data name="Stats_RankNote" xml:space="preserve">
+    <value>最後のランク戦後のランク：{0}。</value>
+  </data>
+  <data name="Stats_RankNoteUnranked" xml:space="preserve">
+    <value>ランク戦はまだありません。配置試合を終えると、ここに現在地が表示されます。</value>
+  </data>
+  <data name="Stats_RankWithSubrank" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="Stats_RankedAndNormal" xml:space="preserve">
+    <value>ランクとノーマル</value>
+  </data>
+  <data name="Stats_RankedNote" xml:space="preserve">
+    <value>{2} 人のプレイヤーの中で、{0} が際立ち、{1} が見劣りしました。</value>
+  </data>
+  <data name="Stats_RecentMatches" xml:space="preserve">
+    <value>最近の試合</value>
+  </data>
+  <data name="Stats_ResultFilterName" xml:space="preserve">
+    <value>結果</value>
+  </data>
+  <data name="Stats_Rivals" xml:space="preserve">
+    <value>対戦相手</value>
+  </data>
+  <data name="Stats_RivalsNote" xml:space="preserve">
+    <value>ある相手との対戦が 5 試合未満の場合、数字だけではあまりわかりません。</value>
+  </data>
+  <data name="Stats_SameTeam" xml:space="preserve">
+    <value>同じチーム</value>
+  </data>
+  <data name="Stats_SampleNote" xml:space="preserve">
+    <value>データ提供: deadlock-api.com。あなたがプレイしたすべての試合ではなく、そこに記録された試合に基づいています。最新の試合が表示されるまで最大 1 日かかることがあります。</value>
+  </data>
+  <data name="Stats_Scoreboard" xml:space="preserve">
+    <value>スコアボード</value>
+  </data>
+  <data name="Stats_SearchName" xml:space="preserve">
+    <value>ほかのプレイヤーまたは試合を検索</value>
+  </data>
+  <data name="Stats_SearchPlaceholder" xml:space="preserve">
+    <value>ほかのプレイヤーまたは試合を検索</value>
+  </data>
+  <data name="Stats_SectionUnavailable" xml:space="preserve">
+    <value>deadlock-api.com から、このセクションが提供されませんでした。</value>
+  </data>
+  <data name="Stats_Sessions" xml:space="preserve">
+    <value>試合ごと</value>
+  </data>
+  <data name="Stats_SessionsBest" xml:space="preserve">
+    <value>調子が最も良いのは、セッションの {0} 試合目です。</value>
+  </data>
+  <data name="Stats_SessionsBestAndDrop" xml:space="preserve">
+    <value>調子が最も良いのは、セッションの {0} 試合目です。連続 {1} 試合目からは勝率が半分を下回ります。</value>
+  </data>
+  <data name="Stats_SessionsFewMatches" xml:space="preserve">
+    <value>セッションをもう少しプレイすると、いつ調子が良いかがわかります。</value>
+  </data>
+  <data name="Stats_SessionsSubtitle" xml:space="preserve">
+    <value>プレイセッション内の順番ごとの勝率</value>
+  </data>
+  <data name="Stats_ShowOlder" xml:space="preserve">
+    <value>以前のものを表示</value>
+  </data>
+  <data name="Stats_Showing" xml:space="preserve">
+    <value>{1} 件中 {0} 件を表示</value>
+  </data>
+  <data name="Stats_SixtyAgo" xml:space="preserve">
+    <value>60 試合前</value>
+  </data>
+  <data name="Stats_Solo" xml:space="preserve">
+    <value>ソロ</value>
+  </data>
+  <data name="Stats_SoulLead" xml:space="preserve">
+    <value>ソウル差</value>
+  </data>
+  <data name="Stats_Souls" xml:space="preserve">
+    <value>ソウル</value>
+  </data>
+  <data name="Stats_SoulsPerMatch" xml:space="preserve">
+    <value>1 試合あたり {0}</value>
+  </data>
+  <data name="Stats_SoulsPerMinute" xml:space="preserve">
+    <value>毎分ソウル</value>
+  </data>
+  <data name="Stats_SoulsPerMinuteShort" xml:space="preserve">
+    <value>ソウル/分</value>
+  </data>
+  <data name="Stats_SoulsPerMinuteValue" xml:space="preserve">
+    <value>{0} ソウル/分</value>
+  </data>
+  <data name="Stats_StripLegend" xml:space="preserve">
+    <value>勝利は上へ · 敗北は下へ</value>
+  </data>
+  <data name="Stats_StripNote" xml:space="preserve">
+    <value>最も良かった日は {0} で、{2} 試合中 {1} 勝でした。期間中の最長連勝は {3} 勝です。</value>
+  </data>
+  <data name="Stats_StripNoteStreak" xml:space="preserve">
+    <value>期間中の最長連勝：{0} 勝。</value>
+  </data>
+  <data name="Stats_TabHeroes" xml:space="preserve">
+    <value>ヒーロー</value>
+  </data>
+  <data name="Stats_TabMatches" xml:space="preserve">
+    <value>試合</value>
+  </data>
+  <data name="Stats_TabOverview" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="Stats_TabPeers" xml:space="preserve">
+    <value>チームメイト</value>
+  </data>
+  <data name="Stats_TabsName" xml:space="preserve">
+    <value>統計の表示</value>
+  </data>
+  <data name="Stats_TeamLost" xml:space="preserve">
+    <value>敗北</value>
+  </data>
+  <data name="Stats_TeamSummary" xml:space="preserve">
+    <value>{0} キル · {1} ソウル</value>
+  </data>
+  <data name="Stats_TeamWon" xml:space="preserve">
+    <value>勝利</value>
+  </data>
+  <data name="Stats_Thousands" xml:space="preserve">
+    <value>{0} k</value>
+  </data>
+  <data name="Stats_TimeDead" xml:space="preserve">
+    <value>デス中の時間</value>
+  </data>
+  <data name="Stats_Today" xml:space="preserve">
+    <value>今日</value>
+  </data>
+  <data name="Stats_Together" xml:space="preserve">
+    <value>{0} 一緒</value>
+  </data>
+  <data name="Stats_TrackedSince" xml:space="preserve">
+    <value>{0} から記録</value>
+  </data>
+  <data name="Stats_Unranked" xml:space="preserve">
+    <value>ランクなし</value>
+  </data>
+  <data name="Stats_UsualBuild" xml:space="preserve">
+    <value>いつものビルド</value>
+  </data>
+  <data name="Stats_VersusLegend" xml:space="preserve">
+    <value>ミント色の点：あなた · グレーの印：中央値 · 帯：プレイヤーの中央の半分</value>
+  </data>
+  <data name="Stats_VersusLoading" xml:space="preserve">
+    <value>過去 3 日間のプレイヤーと比較しています… 数秒かかります。</value>
+  </data>
+  <data name="Stats_VersusNote" xml:space="preserve">
+    <value>{0} が際立ち、{1} が見劣りします。</value>
+  </data>
+  <data name="Stats_VersusSubtitle" xml:space="preserve">
+    <value>過去 3 日間のプレイヤーの中での、あなたの標準的な試合</value>
+  </data>
+  <data name="Stats_VersusTitle" xml:space="preserve">
+    <value>全体との比較</value>
+  </data>
+  <data name="Stats_VersusUnavailable" xml:space="preserve">
+    <value>deadlock-api.com から、ほかのプレイヤーとの比較が提供されませんでした。しばらくしてからもう一度お試しください。</value>
+  </data>
+  <data name="Stats_VersusWithHero" xml:space="preserve">
+    <value>このヒーローを使う全体との比較</value>
+  </data>
+  <data name="Stats_Win" xml:space="preserve">
+    <value>勝利</value>
+  </data>
+  <data name="Stats_WinRate" xml:space="preserve">
+    <value>勝率</value>
+  </data>
+  <data name="Stats_Wins" xml:space="preserve">
+    <value>勝利</value>
+  </data>
+  <data name="Stats_WinsLosses" xml:space="preserve">
+    <value>{0} 勝 · {1} 敗</value>
+  </data>
+  <data name="Stats_WithdrawnTitle" xml:space="preserve">
+    <value>統計の許可を取り消しました</value>
+  </data>
+  <data name="Stats_WonOf" xml:space="preserve">
+    <value>{1} 中 {0}</value>
+  </data>
+  <data name="Stats_YourFigures" xml:space="preserve">
+    <value>この試合のあなたの数字</value>
+  </data>
+  <data name="Stats_YourHeroes" xml:space="preserve">
+    <value>あなたのヒーロー</value>
+  </data>
+  <data name="Stats_YourTeam" xml:space="preserve">
+    <value>あなたのチーム</value>
+  </data>
+  <data name="Stats_FormLegend" xml:space="preserve">
+    <value>破線：平均 {0}</value>
+  </data>
+  <data name="Stats_KdaLetters" xml:space="preserve">
+    <value>K / D / A</value>
+  </data>
+  <data name="Stats_Player" xml:space="preserve">
+    <value>プレイヤー</value>
+  </data>
+  <data name="Stats_HeroDamage" xml:space="preserve">
+    <value>ヒーローへのダメージ</value>
+  </data>
+  <data name="Stats_VersusYourAverage" xml:space="preserve">
+    <value>自分の平均との差</value>
+  </data>
+  <data name="Stats_Time" xml:space="preserve">
+    <value>時刻</value>
+  </data>
+  <data name="Stats_MatchNumber" xml:space="preserve">
+    <value>試合 {0}</value>
+  </data>
+  <data name="Stats_OpenThisMatch" xml:space="preserve">
+    <value>この番号の試合を開く</value>
+  </data>
+  <data name="Stats_LeadLegendWinner" xml:space="preserve">
+    <value>ミント色の線：勝ったチームのソウル差 · 四角：獲得 (ミント) と失った (オレンジ) オブジェクティブ</value>
+  </data>
+  <data name="Stats_TeamNumber" xml:space="preserve">
+    <value>チーム {0}</value>
+  </data>
+  <data name="Stats_Refresh" xml:space="preserve">
+    <value>データを再取得</value>
+  </data>
+  <data name="Stats_CurrentAccount" xml:space="preserve">
+    <value>表示中</value>
+  </data>
+  <data name="Stats_ThisIsMe" xml:space="preserve">
+    <value>これは自分です</value>
   </data>
 </root>

@@ -220,6 +220,62 @@ internal sealed class WorkerSupervisor(WorkerSupervisorOptions options, BlobStor
         }, cancellationToken);
     }
 
+    public async Task<ManagerReport> ReadManagerAsync(ManagerFormat format, string gameRoot, IReadOnlyList<(string Role, string File)> inputs,
+        CancellationToken cancellationToken)
+    {
+        await _oneWorker.WaitAsync(cancellationToken).ConfigureAwait(false);
+        try
+        {
+            return await RunJobAloneAsync(options.InspectionTimeout, async job =>
+            {
+                var copies = new List<ManagerInput>();
+                foreach (var (role, file) in inputs)
+                {
+                    var copy = Path.Join(job.Input, string.Create(CultureInfo.InvariantCulture, $"{copies.Count + 1:D5}.bin"));
+                    if (!await CopyBoundedAsync(file, copy, ManagerLimits.MaxInputBytes, cancellationToken).ConfigureAwait(false))
+                    {
+                        throw new IOException($"{Path.GetFileName(file)} pasa del tope de {ManagerLimits.MaxInputBytes} bytes.");
+                    }
+
+                    copies.Add(new ManagerInput { Role = role, File = copy });
+                }
+
+                return new ReadManagerRequest { Protocol = IpcProtocol.Version, Format = format, GameRoot = gameRoot, Inputs = copies, OutputDirectory = job.Output };
+            }, (run, job) => Task.FromResult(WorkerOutputValidator.ReadManager(run, job.Output)), cancellationToken).ConfigureAwait(false);
+        }
+        finally
+        {
+            _oneWorker.Release();
+        }
+    }
+
+    private static async Task<bool> CopyBoundedAsync(string source, string destination, long maxBytes, CancellationToken cancellationToken)
+    {
+        var input = new FileStream(source, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, CopyBufferBytes, FileOptions.Asynchronous | FileOptions.SequentialScan);
+        await using (input.ConfigureAwait(false))
+        {
+            var output = new FileStream(destination, FileMode.CreateNew, FileAccess.Write, FileShare.None, CopyBufferBytes, FileOptions.Asynchronous);
+            await using (output.ConfigureAwait(false))
+            {
+                var buffer = new byte[CopyBufferBytes];
+                var total = 0L;
+                int read;
+                while ((read = await input.ReadAsync(buffer, cancellationToken).ConfigureAwait(false)) > 0)
+                {
+                    total += read;
+                    if (total > maxBytes)
+                    {
+                        return false;
+                    }
+
+                    await output.WriteAsync(buffer.AsMemory(0, read), cancellationToken).ConfigureAwait(false);
+                }
+            }
+        }
+
+        return true;
+    }
+
     internal static async Task<WorkerRun> RunAsync(WorkerLaunch launch, WorkerRequest request, TimeSpan timeout, CancellationToken cancellationToken)
     {
         if (!AppContainerLauncher.TryStart(launch, out var worker, out var failure))
@@ -269,7 +325,19 @@ internal sealed class WorkerSupervisor(WorkerSupervisorOptions options, BlobStor
 
     public void Dispose() => _oneWorker.Dispose();
 
-    private async Task<T> RunPackageJobAloneAsync<T>(Sha256 artifact, PackageJobKind kind, Func<WorkerRun, JobFolder, Task<T>> accept,
+    private Task<T> RunPackageJobAloneAsync<T>(Sha256 artifact, PackageJobKind kind, Func<WorkerRun, JobFolder, Task<T>> accept, CancellationToken cancellationToken) =>
+        RunJobAloneAsync(kind == PackageJobKind.Extract ? options.ExtractionTimeout : options.InspectionTimeout, async job =>
+        {
+            await CopyInputAsync(artifact, job.InputFile, cancellationToken).ConfigureAwait(false);
+            return kind switch
+            {
+                PackageJobKind.Extract => new ExtractRequest { Protocol = IpcProtocol.Version, InputFile = job.InputFile, OutputDirectory = job.Output, Limits = JobLimits.Default },
+                PackageJobKind.Index => new IndexVpkRequest { Protocol = IpcProtocol.Version, InputFile = job.InputFile, OutputDirectory = job.Output, Limits = JobLimits.Default },
+                _ => new InspectRequest { Protocol = IpcProtocol.Version, InputFile = job.InputFile, OutputDirectory = job.Output, Limits = JobLimits.Default },
+            };
+        }, accept, cancellationToken);
+
+    private async Task<T> RunJobAloneAsync<T>(TimeSpan timeout, Func<JobFolder, Task<WorkerRequest>> prepare, Func<WorkerRun, JobFolder, Task<T>> accept,
         CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -279,13 +347,7 @@ internal sealed class WorkerSupervisor(WorkerSupervisorOptions options, BlobStor
         }
 
         using var job = JobFolder.Create(options.JobsRoot);
-        await CopyInputAsync(artifact, job.InputFile, cancellationToken).ConfigureAwait(false);
-        PackageRequest request = kind switch
-        {
-            PackageJobKind.Extract => new ExtractRequest { Protocol = IpcProtocol.Version, InputFile = job.InputFile, OutputDirectory = job.Output, Limits = JobLimits.Default },
-            PackageJobKind.Index => new IndexVpkRequest { Protocol = IpcProtocol.Version, InputFile = job.InputFile, OutputDirectory = job.Output, Limits = JobLimits.Default },
-            _ => new InspectRequest { Protocol = IpcProtocol.Version, InputFile = job.InputFile, OutputDirectory = job.Output, Limits = JobLimits.Default },
-        };
+        var request = await prepare(job).ConfigureAwait(false);
 
         WorkerRun run;
         ContainerFolderAccess.GrantWorker(job.Input, container, ContainerFolderAccess.Read);
@@ -293,7 +355,7 @@ internal sealed class WorkerSupervisor(WorkerSupervisorOptions options, BlobStor
         try
         {
             var launch = new WorkerLaunch(Path.Combine(options.WorkerDirectory, ExecutableName), container, options.LessPrivileged, options.MemoryLimitBytes);
-            run = await RunAsync(launch, request, kind == PackageJobKind.Extract ? options.ExtractionTimeout : options.InspectionTimeout, cancellationToken).ConfigureAwait(false);
+            run = await RunAsync(launch, request, timeout, cancellationToken).ConfigureAwait(false);
         }
         finally
         {

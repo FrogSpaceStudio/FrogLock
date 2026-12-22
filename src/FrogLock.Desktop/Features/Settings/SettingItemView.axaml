@@ -39,12 +39,6 @@
       <Setter Property="TextWrapping" Value="Wrap" />
       <Setter Property="Margin" Value="{DynamicResource ChoiceLabelRoom}" />
     </Style>
-    <Style Selector="settings|SettingItemView.compact TextBlock.consequence">
-      <Setter Property="IsVisible" Value="False" />
-    </Style>
-    <Style Selector="settings|SettingItemView.compact TextBlock.consequence.restart">
-      <Setter Property="IsVisible" Value="True" />
-    </Style>
   </UserControl.Styles>
 
   <UserControl.DataTemplates>
@@ -52,7 +46,7 @@
       <StackPanel Spacing="{DynamicResource Space2}">
         <StackPanel Spacing="{DynamicResource Space1}">
           <TextBlock Classes="body setting-title" Text="{Binding Title}" />
-          <TextBlock Classes="body consequence" Classes.restart="{Binding RequiresRestart}" Text="{Binding Consequence}" />
+          <TextBlock Classes="body consequence" Text="{Binding Consequence}" />
         </StackPanel>
         <ListBox Classes="choices"
                  Classes.tiled="{Binding IsTiled}"

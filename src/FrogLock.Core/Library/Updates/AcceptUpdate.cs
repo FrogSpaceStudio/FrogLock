@@ -19,18 +19,18 @@ public sealed class AcceptUpdate(
     IWriteBatch writes,
     TimeProvider time)
 {
-    public Task<LibraryEntry> ExecuteAsync(Guid entryId, Guid? setId, CancellationToken cancellationToken)
+    public Task<LibraryEntry> ExecuteAsync(Guid entryId, IReadOnlyList<Guid>? setIds, CancellationToken cancellationToken)
     {
-        Prepare(library.Find(entryId), setId);
+        Prepare(library.Find(entryId), setIds);
         return writes.ExecuteAsync(batch =>
         {
-            var update = Prepare(library.Find(batch, entryId), setId);
+            var update = Prepare(library.Find(batch, entryId), setIds);
             Write(batch, update);
             return update.After;
         }, cancellationToken);
     }
 
-    public PreparedUpdate Prepare(LibraryEntry? entry, Guid? setId)
+    public PreparedUpdate Prepare(LibraryEntry? entry, IReadOnlyList<Guid>? setIds)
     {
         if (entry is not { Release: { } installed })
         {
@@ -52,8 +52,10 @@ public sealed class AcceptUpdate(
         var sets = staged.Sets;
         var from = entry.Selection?.Sets ?? [];
         var paired = from.Select(used => sets.FirstOrDefault(set => SameLayout(set, used))).ToList();
-        IReadOnlyList<VpkSet>? to = setId is { } id
-            ? [sets.FirstOrDefault(set => set.Id == id) ?? throw new FailureException(new Failure(FailureCode.UpdateSetGone))]
+        IReadOnlyList<VpkSet>? to = setIds is { Count: > 0 } ids
+            ? [.. ids.Distinct()
+                .Select(id => sets.FirstOrDefault(set => set.Id == id) ?? throw new FailureException(new Failure(FailureCode.UpdateSetGone)))
+                .OrderBy(set => paired.IndexOf(set) is var at and >= 0 ? at : int.MaxValue)]
             : from.Count > 0 && paired.All(set => set is not null) && paired.Distinct().Count() == paired.Count ? [.. paired.OfType<VpkSet>()]
             : sets.Count == 1 ? [sets[0]]
             : from.Count == 0 ? null

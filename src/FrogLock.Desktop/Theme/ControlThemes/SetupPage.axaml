@@ -1,0 +1,131 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:FrogLock.Desktop.Controls"
+                    xmlns:shell="using:FrogLock.Desktop.Shell">
+  <ControlTheme x:Key="{x:Type controls:SetupPage}" TargetType="controls:SetupPage">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid ColumnDefinitions="Auto,*">
+          <Border Name="PART_Main"
+                  Background="{DynamicResource ShellBrush}"
+                  BorderBrush="{DynamicResource BorderBrush}"
+                  BorderThickness="{DynamicResource HairlineRight}"
+                  Width="{DynamicResource SetupMainWidth}">
+            <Grid RowDefinitions="Auto,*,Auto">
+              <Border Name="PART_Brand" Background="Transparent" Height="{DynamicResource BrandZoneHeight}"
+                      WindowDecorationProperties.ElementRole="TitleBar" AutomationProperties.AccessibilityView="Raw">
+                <Border MaxWidth="{DynamicResource SetupMainWidth}">
+                  <StackPanel Name="PART_BrandRow" Orientation="Horizontal" Spacing="{DynamicResource Space2}" Margin="{DynamicResource SetupBrandInset}">
+                    <Viewbox Width="{DynamicResource BrandMarkSize}" Height="{DynamicResource BrandMarkSize}" VerticalAlignment="Center">
+                      <Canvas Width="{StaticResource BrandFrogExtent}" Height="{StaticResource BrandFrogExtent}">
+                        <Path Data="{StaticResource BrandFrogInk}" Fill="{DynamicResource BrandInkBrush}" />
+                        <Path Data="{StaticResource BrandFrogPaper}" Fill="{DynamicResource BrandPaperBrush}" />
+                      </Canvas>
+                    </Viewbox>
+                    <Viewbox Height="{DynamicResource BrandWordmarkHeight}" VerticalAlignment="Center">
+                      <Canvas Width="{StaticResource BrandWordmarkExtentWidth}" Height="{StaticResource BrandWordmarkExtentHeight}">
+                        <Path Data="{StaticResource BrandWordmarkFrog}" Fill="{DynamicResource AccentBrush}" />
+                        <Path Data="{StaticResource BrandWordmarkLock}" Fill="{DynamicResource TextBrush}" />
+                      </Canvas>
+                    </Viewbox>
+                  </StackPanel>
+                </Border>
+              </Border>
+              <ScrollViewer Name="PART_Scroll" Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+                <Border MaxWidth="{DynamicResource SetupMainWidth}">
+                  <StackPanel Name="PART_Stack" Spacing="{DynamicResource Space6}" Margin="{DynamicResource SetupBodyMargin}">
+                    <StackPanel Spacing="{DynamicResource Space3}">
+                      <ContentControl Name="PART_Heading" Focusable="True" IsTabStop="False" AutomationProperties.AccessibilityView="Content"
+                                      AutomationProperties.Name="{TemplateBinding Heading}">
+                        <TextBlock Classes="display" Text="{TemplateBinding Heading}" TextWrapping="Wrap" />
+                      </ContentControl>
+                      <TextBlock Classes="body" Text="{TemplateBinding Lede}" Foreground="{DynamicResource TextSecondaryBrush}"
+                                 AutomationProperties.LiveSetting="Polite" />
+                    </StackPanel>
+                    <ContentPresenter Content="{TemplateBinding Body}" />
+                  </StackPanel>
+                </Border>
+              </ScrollViewer>
+              <Border Name="PART_FootRule" Grid.Row="2" BorderBrush="{DynamicResource BorderBrush}">
+                <Border MaxWidth="{DynamicResource SetupMainWidth}">
+                  <ContentPresenter Name="PART_Foot" Content="{TemplateBinding Foot}" Margin="{DynamicResource SetupFootMargin}" />
+                </Border>
+              </Border>
+            </Grid>
+          </Border>
+          <Grid Name="PART_AsideColumn" Grid.Column="1" RowDefinitions="Auto,*" Background="{DynamicResource BgBrush}">
+            <Border Background="Transparent" Height="{DynamicResource WindowButtonStrip}" WindowDecorationProperties.ElementRole="TitleBar" />
+            <ContentPresenter Grid.Row="1" Content="{TemplateBinding Aside}" />
+          </Grid>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^[(shell|WindowLayout.Mode)=Medium] /template/ Border#PART_Main, ^[(shell|WindowLayout.Mode)=Narrow] /template/ Border#PART_Main">
+      <Setter Property="Width" Value="NaN" />
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="^[(shell|WindowLayout.Mode)=Medium] /template/ Grid#PART_AsideColumn, ^[(shell|WindowLayout.Mode)=Narrow] /template/ Grid#PART_AsideColumn">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="^[(shell|WindowLayout.Mode)=Narrow] /template/ Border#PART_Brand">
+      <Setter Property="Height" Value="{DynamicResource BrandZoneHeightNarrow}" />
+    </Style>
+    <Style Selector="^[(shell|WindowLayout.IsShort)=True] /template/ StackPanel#PART_Stack">
+      <Setter Property="Margin" Value="{DynamicResource SetupBodyMarginShort}" />
+      <Setter Property="Spacing" Value="{DynamicResource Space4}" />
+    </Style>
+    <Style Selector="^[(shell|WindowLayout.IsShort)=True] /template/ ContentPresenter#PART_Foot">
+      <Setter Property="Margin" Value="{DynamicResource SetupFootMarginShort}" />
+    </Style>
+    <Style Selector="^:overflows /template/ Border#PART_FootRule">
+      <Setter Property="BorderThickness" Value="{DynamicResource HairlineTop}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="SourceRow" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="MinHeight" Value="{DynamicResource SourceRowMinHeight}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Border Name="PART_Card" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource DialogEdgeBrush}" BorderThickness="{DynamicResource BorderThin}"
+                  CornerRadius="{DynamicResource RadiusPanel}" Padding="{DynamicResource SourceRowPadding}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space4}">
+              <Border Name="PART_Box"
+                      Width="{DynamicResource IconRow}"
+                      Height="{DynamicResource IconRow}"
+                      VerticalAlignment="Center"
+                      Background="{TemplateBinding Background}"
+                      BorderBrush="{TemplateBinding BorderBrush}"
+                      BorderThickness="{DynamicResource BorderThin}"
+                      CornerRadius="{DynamicResource RadiusMark}">
+                <Panel>
+                  <Path Name="PART_Check"
+                        Data="{DynamicResource IconCheck}"
+                        Stroke="{DynamicResource OnAccentBrush}"
+                        StrokeThickness="{DynamicResource IconStroke}"
+                        Stretch="Uniform"
+                        Margin="{DynamicResource Pad1}"
+                        IsVisible="False" />
+                  <Border Name="PART_Dash" IsVisible="False" />
+                </Panel>
+              </Border>
+              <ContentPresenter Grid.Column="1" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" />
+            </Grid>
+          </Border>
+          <Border Name="PART_FocusRing"
+                  Margin="{DynamicResource FocusRingOutset}"
+                  BorderThickness="{DynamicResource FocusRingThickness}"
+                  BorderBrush="{DynamicResource FocusBrush}"
+                  CornerRadius="{DynamicResource RadiusCard}"
+                  IsVisible="False" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ Border#PART_Card">
+      <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

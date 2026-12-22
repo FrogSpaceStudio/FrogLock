@@ -6,6 +6,7 @@ using CommunityToolkit.Mvvm.Input;
 using FrogLock.Core.Common;
 using FrogLock.Core.Deployment;
 using FrogLock.Core.Deployment.Drift;
+using FrogLock.Core.Deployment.GameInfo;
 using FrogLock.Core.Installations;
 using FrogLock.Core.Library;
 using FrogLock.Core.Library.Overlaps;
@@ -26,13 +27,11 @@ public sealed record PlanLine(string Text, string? Path = null)
     public bool HasPath => Path is not null;
 }
 
-public sealed partial class PlanGroup(string title, StatusKind kind, bool isDecision, IReadOnlyList<PlanLine> lines, string? summary = null) : ObservableObject
+public sealed partial class PlanGroup(string title, StatusKind kind, IReadOnlyList<PlanLine> lines, string? summary = null) : ObservableObject
 {
     public string Title { get; } = title;
 
     public StatusKind Kind { get; } = kind;
-
-    public bool IsDecision { get; } = isDecision;
 
     public IReadOnlyList<PlanLine> Lines { get; } = lines;
 
@@ -42,7 +41,7 @@ public sealed partial class PlanGroup(string title, StatusKind kind, bool isDeci
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(AccessibleName))]
-    public partial bool IsExpanded { get; set; } = isDecision;
+    public partial bool IsExpanded { get; set; }
 
     public string AccessibleName => $"{Title}: {Summary}. {(CanExpand ? IsExpanded ? Strings.Common_Expanded : Strings.Common_Collapsed : Strings.PlanReview_NoDetails)}.";
 
@@ -61,6 +60,7 @@ public sealed partial class PlanReviewViewModel(
     ReadEntryFacts readFacts,
     ReviewedPlans plans,
     OperationQueue queue,
+    ApplyChosen apply,
     Overlays overlays,
     TimeProvider time,
     ComputeOverlaps overlaps,
@@ -79,6 +79,8 @@ public sealed partial class PlanReviewViewModel(
 
     private const string BlockMarker = "froglock-gameinfo/1 begin";
 
+    private const string ManagedLine = "citadel/froglock_";
+
     private CancellationToken _loads;
     private Calculation? _calculation;
 
@@ -88,26 +90,27 @@ public sealed partial class PlanReviewViewModel(
 
     public ObservableCollection<PlanGroup> Groups { get; } = [];
 
+    public ObservableCollection<PlanLine> OtherBlockers { get; } = [];
+
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsReady), nameof(ConfirmReason), nameof(CanConfirm))]
-    [NotifyCanExecuteChangedFor(nameof(ConfirmCommand), nameof(NotifyCommand), nameof(RecalculateCommand))]
+    public partial bool IsTechnicalOpen { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsReady), nameof(ConfirmReason), nameof(CanConfirm), nameof(Notice))]
+    [NotifyCanExecuteChangedFor(nameof(ConfirmCommand), nameof(NotifyCommand), nameof(AllowAndApplyCommand), nameof(RecalculateCommand))]
     public partial bool IsCalculating { get; private set; } = true;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsReady), nameof(ConfirmReason), nameof(CanConfirm))]
-    [NotifyCanExecuteChangedFor(nameof(ConfirmCommand), nameof(NotifyCommand))]
+    [NotifyPropertyChangedFor(nameof(IsReady), nameof(ConfirmReason), nameof(CanConfirm), nameof(Notice))]
+    [NotifyCanExecuteChangedFor(nameof(ConfirmCommand), nameof(NotifyCommand), nameof(AllowAndApplyCommand))]
     public partial string? Unavailable { get; private set; }
 
     public bool IsReady => !IsCalculating && Unavailable is null && _calculation is not null;
 
-    public string Title => Localized.Format(Strings.PlanReview_ApplyChangesProfile, profiles.Current()?.Name ?? Strings.Profile_InitialName);
+    public bool IsBlocked => Unavailable is null && _calculation is { Plan.Plan.CanApply: false };
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasInstallation))]
-    public partial string Installation { get; private set; } = "";
-
-    [ObservableProperty]
-    public partial string InstallationShort { get; private set; } = "";
+    public string Title => IsBlocked ? Strings.PlanReview_CouldNotPutMods
+        : Localized.Format(Strings.PlanReview_ApplyChangesProfile, profiles.Current()?.Name ?? Strings.Profile_InitialName);
 
     [ObservableProperty]
     public partial string InstallationBuild { get; private set; } = "";
@@ -115,48 +118,69 @@ public sealed partial class PlanReviewViewModel(
     [ObservableProperty]
     public partial string InstallationPath { get; private set; } = "";
 
-    public bool HasInstallation => Installation.Length > 0;
-
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Notice))]
     public partial string Summary { get; private set; } = Strings.PlanReview_CalculatingThePlan;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ConfirmReason), nameof(CanConfirm))]
-    [NotifyCanExecuteChangedFor(nameof(ConfirmCommand), nameof(NotifyCommand))]
+    [NotifyPropertyChangedFor(nameof(ConfirmReason), nameof(CanConfirm), nameof(Notice))]
+    [NotifyCanExecuteChangedFor(nameof(ConfirmCommand), nameof(NotifyCommand), nameof(AllowAndApplyCommand))]
     public partial bool IsStale { get; private set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ConfirmReason), nameof(CanConfirm))]
+    [NotifyPropertyChangedFor(nameof(ConfirmReason), nameof(CanConfirm), nameof(Notice))]
     [NotifyCanExecuteChangedFor(nameof(ConfirmCommand), nameof(NotifyCommand))]
     public partial bool GameClosedDeclared { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ConfirmReason), nameof(CanConfirm), nameof(RequiresClosedDeclaration), nameof(WaitsForGameClose), nameof(ConfirmText))]
-    [NotifyCanExecuteChangedFor(nameof(ConfirmCommand), nameof(NotifyCommand))]
+    [NotifyPropertyChangedFor(nameof(ConfirmReason), nameof(CanConfirm), nameof(Notice), nameof(RequiresClosedDeclaration), nameof(WaitsForGameClose),
+        nameof(NeedsWritePermission), nameof(ConfirmText), nameof(MainCommand), nameof(ShowsNotify), nameof(AsksIfClosed))]
+    [NotifyCanExecuteChangedFor(nameof(ConfirmCommand), nameof(NotifyCommand), nameof(AllowAndApplyCommand))]
     public partial InstallationCapabilities? Capabilities { get; private set; }
 
     public bool RequiresClosedDeclaration => Capabilities?.RequiresClosedDeclaration ?? false;
 
-    [ObservableProperty]
-    public partial bool HasForeignFiles { get; private set; }
+    public bool AsksIfClosed => RequiresClosedDeclaration && !IsBlocked;
 
+    public bool NeedsWritePermission => Capabilities?.Apply.Reason is CapabilityReason.RealInstallationPending or CapabilityReason.SteamLibrariesUnknown;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ConfirmText), nameof(MainCommand))]
+    public partial bool HasForeignFiles { get; private set; }
 
     public string? ConfirmReason => IsCalculating ? Strings.PlanReview_CalculatingThePlan2
         : Unavailable is not null ? Unavailable
         : _calculation is not { } calculation ? Strings.PlanReview_ThereIsNoPlan
+        : IsBlocked ? null
         : calculation.Plan.Plan.IsEmpty ? Strings.PlanReview_EverythingIsApplied
-        : !calculation.Plan.Plan.CanApply ? Strings.PlanReview_ResolveTheBlockersAboveTo
         : IsStale ? Strings.PlanReview_ThePlanIsOutOf
-        : Capabilities is { Apply.IsAvailable: false } capabilities && !WaitsForGameClose ? CapabilityTexts.Reason(capabilities.Apply)
+        : Capabilities is { Apply.IsAvailable: false } capabilities && !WaitsForGameClose && !NeedsWritePermission ? CapabilityTexts.Reason(capabilities.Apply)
         : calculation.Missing > 0 ? Localized.Format(Strings.PlanReview_TheGameDiskNeedsMore, Formats.Size(calculation.Missing))
         : RequiresClosedDeclaration && !GameClosedDeclared ? Strings.PlanReview_CheckIHaveClosedDeadlock
         : null;
 
-    public bool CanConfirm => ConfirmReason is null;
+    public bool CanConfirm => ConfirmReason is null && !IsBlocked && !NeedsWritePermission;
+
+    public string? Notice => IsStale || ConfirmReason == Summary || (IsCalculating && _calculation is null) ? null
+        : IsBlocked ? RejectionOf(_calculation!) is null ? null : Strings.PlanReview_VerifyInSteam
+        : ConfirmReason ?? (NeedsWritePermission ? Strings.PlanReview_PermissionMissing : WaitsForGameClose ? CapabilityTexts.Reason(Capabilities!.Apply) : null);
 
     public bool WaitsForGameClose => Capabilities is { Apply.Reason: CapabilityReason.GameRunning };
 
-    public string ConfirmText => WaitsForGameClose ? Strings.Shell_ApplyWhenGameCloses : Strings.PlanReview_ApplyNow;
+    public bool ShowsNotify => WaitsForGameClose && !IsBlocked;
+
+    public string ConfirmText => HasForeignFiles ? Strings.Common_ViewForeignFiles
+        : IsBlocked ? Strings.Recovery_CheckAgain
+        : NeedsWritePermission ? Strings.PlanReview_AllowAndApply
+        : WaitsForGameClose ? Strings.Shell_ApplyWhenGameCloses
+        : Strings.PlanReview_ApplyNow;
+
+    public IRelayCommand MainCommand => HasForeignFiles ? OpenForeignFilesCommand
+        : IsBlocked ? RecalculateCommand
+        : NeedsWritePermission ? AllowAndApplyCommand
+        : ConfirmCommand;
+
+    public string CancelText => IsBlocked ? Strings.Common_Close : Strings.Common_Cancel;
 
     internal ProfilePlan? Plan => _calculation?.Plan;
 
@@ -233,6 +257,28 @@ public sealed partial class PlanReviewViewModel(
         state.Refresh();
     }
 
+    [RelayCommand(CanExecute = nameof(CanAllow), AllowConcurrentExecutions = false)]
+    private async Task AllowAndApplyAsync()
+    {
+        var answer = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        overlays.Close();
+        overlays.Open(new WritePermissionRoute(answer));
+        if (!await answer.Task)
+        {
+            return;
+        }
+
+        if (!installations.Capabilities.RequiresClosedDeclaration && await apply.RequestAsync())
+        {
+            state.Refresh();
+            return;
+        }
+
+        await overlays.OpenWhenFreeAsync(new PlanReviewRoute(), CancellationToken.None);
+    }
+
+    private bool CanAllow() => NeedsWritePermission && !IsBlocked && ConfirmReason is null;
+
     [RelayCommand(CanExecute = nameof(CanRecalculate))]
     private Task RecalculateAsync() => Loading = CalculateAsync(_loads);
 
@@ -290,8 +336,6 @@ public sealed partial class PlanReviewViewModel(
             Unavailable = null;
             IsStale = false;
             Capabilities = calculation.Capabilities;
-            Installation = Localized.Format(Strings.PlanReview_DeadlockBuild, calculation.Plan.Base.Build, selected.Installation.Root);
-            InstallationShort = Localized.Format(Strings.PlanReview_InstallationShort, ShortPath(selected.Installation.Root));
             InstallationBuild = Localized.Format(Strings.Common_NativeSteamBuild, calculation.Plan.Base.Build);
             InstallationPath = selected.Installation.Root;
             Show(calculation);
@@ -299,10 +343,15 @@ public sealed partial class PlanReviewViewModel(
         finally
         {
             IsCalculating = false;
-            OnPropertyChanged(nameof(ConfirmReason));
-            OnPropertyChanged(nameof(CanConfirm));
+            foreach (var property in (string[])[nameof(ConfirmReason), nameof(CanConfirm), nameof(Notice), nameof(IsBlocked), nameof(Title), nameof(ConfirmText), nameof(MainCommand), nameof(CancelText),
+                nameof(ShowsNotify), nameof(AsksIfClosed)])
+            {
+                OnPropertyChanged(property);
+            }
+
             ConfirmCommand.NotifyCanExecuteChanged();
             NotifyCommand.NotifyCanExecuteChanged();
+            AllowAndApplyCommand.NotifyCanExecuteChanged();
         }
     }
 
@@ -343,11 +392,15 @@ public sealed partial class PlanReviewViewModel(
     {
         var observed = ports.Tree.Observe(installations.ReadBuild());
         var plan = planner.Execute(installationId, observed);
-        var names = library.Entries().ToDictionary(entry => entry.Id, entry => entry.Name);
+        var entries = library.Entries();
+        var names = entries.ToDictionary(entry => entry.Id, entry => entry.Name);
         var facts = readFacts.Execute(observed);
+        var removed = facts.Where(fact => fact.Pending == PendingChange.Remove).Select(fact => fact.EntryId).ToHashSet();
+        var leaving = entries.Where(entry => removed.Contains(entry.Id))
+            .SelectMany(entry => entry.Selection?.Sets ?? []).SelectMany(set => set.Members).Select(member => member.Sha256.Hex).ToHashSet(StringComparer.Ordinal);
         var required = plan.Plan.RequiredBytes + (plan.Plan.GameInfo is null ? 0 : observed.GameInfo.Length);
         var available = ports.Tree.AvailableBytes();
-        return new Calculation(plan, facts, names, required, available, installations.EvaluateNow());
+        return new Calculation(plan, facts, names, required, available, installations.EvaluateNow(), leaving);
     }
 
     private void Show(Calculation calculation)
@@ -355,6 +408,13 @@ public sealed partial class PlanReviewViewModel(
         var plan = calculation.Plan.Plan;
         ShowPreconditions(calculation);
         HasForeignFiles = plan.Blockers.OfType<ForeignFile>().Any();
+        OtherBlockers.Clear();
+        var blockers = LinesOf(plan.Blockers, calculation.Plan.LoadOrder, calculation.Names);
+        foreach (var line in blockers.Skip(SeveralForeignFiles(plan.Blockers) ? 0 : 1))
+        {
+            OtherBlockers.Add(line.Path is { } path && line.Text == blockers[0].Text ? new PlanLine(path) : line);
+        }
+
         Groups.Clear();
         foreach (var group in GroupsOf(calculation))
         {
@@ -449,7 +509,7 @@ public sealed partial class PlanReviewViewModel(
         var summary = report.Overlaps.Count == 0
             ? Localized.Format(Strings.PlanReview_NotAnalyzed2, OverlapTexts.Mods(report.NotAnalyzed.Count))
             : Localized.Format(Strings.PlanReview_Across, OverlapTexts.Files(report.SharedPaths), OverlapTexts.Mods(report.Involved.Count), (report.NotAnalyzed.Count > 0 ? Localized.Format(Strings.PlanReview_NotAnalyzed3, report.NotAnalyzed.Count) : ""));
-        return new PlanGroup(OverlapsTitle, report.Overlaps.Count > 0 ? StatusKind.Prepared : StatusKind.Unchecked, isDecision: false, lines, summary);
+        return new PlanGroup(OverlapsTitle, report.Overlaps.Count > 0 ? StatusKind.Prepared : StatusKind.Unchecked, lines, summary);
     }
 
     private string NotAnalyzedReason(Calculation calculation, NotAnalyzedSet set) =>
@@ -458,10 +518,11 @@ public sealed partial class PlanReviewViewModel(
             : "";
 
     private static PlanPrecondition GameLine(InstallationCapabilities capabilities) =>
-        !capabilities.Apply.IsAvailable ? new PlanPrecondition(StatusKind.Failed, CapabilityTexts.Reason(capabilities.Apply))
-        : capabilities.Game switch
+        capabilities.Game switch
         {
             GameRunState.Closed => new PlanPrecondition(StatusKind.Applied, Strings.PlanReview_GameClosed),
+            GameRunState.Running or GameRunState.Starting => new PlanPrecondition(StatusKind.Failed, Strings.Capability_LaunchGameRunning),
+            GameRunState.SteamUpdating => new PlanPrecondition(StatusKind.Failed, Strings.Capability_LaunchSteamUpdating),
             _ => new PlanPrecondition(StatusKind.ReviewRequired, Strings.PlanReview_WeCannotTellWhetherDeadlock),
         };
 
@@ -469,21 +530,16 @@ public sealed partial class PlanReviewViewModel(
     {
         var plan = calculation.Plan.Plan;
         var groups = new List<PlanGroup>();
-        if (plan.Blockers.Count > 0)
-        {
-            groups.Add(new PlanGroup(Strings.Common_CannotApply, StatusKind.Failed, isDecision: true,
-                [.. plan.Blockers.Select(blocker => LineOf(blocker, calculation))]));
-        }
 
         var named = calculation.Facts.Where(facts => calculation.Names.ContainsKey(facts.EntryId)).ToList();
         string Name(EntryFacts facts) => calculation.Names[facts.EntryId];
-        groups.Add(new PlanGroup(Strings.PlanReview_ToAdd, StatusKind.Pending, isDecision: false,
+        groups.Add(new PlanGroup(Strings.PlanReview_ToAdd, StatusKind.Pending,
             [.. named.Where(facts => facts.Pending == PendingChange.Add).OrderBy(facts => Order(facts.Chosen!.Value))
                 .Select(facts => new PlanLine($"{Name(facts)} · {Where(facts.Chosen!.Value)}"))]));
-        groups.Add(new PlanGroup(Strings.PlanReview_ToRemove, StatusKind.Pending, isDecision: false,
+        groups.Add(new PlanGroup(Strings.PlanReview_ToRemove, StatusKind.Pending,
             [.. named.Where(facts => facts.Pending == PendingChange.Remove).OrderBy(facts => Order(((InGame.Applied)facts.Game).At))
                 .Select(facts => new PlanLine($"{Name(facts)} · {Where(((InGame.Applied)facts.Game).At)}"))]));
-        groups.Add(new PlanGroup(Strings.PlanReview_ToMove, StatusKind.Pending, isDecision: false,
+        groups.Add(new PlanGroup(Strings.PlanReview_ToMove, StatusKind.Pending,
             [.. named.Where(facts => facts.Pending == PendingChange.Move).OrderBy(facts => Order(facts.Chosen!.Value))
                 .Select(facts => new PlanLine(Localized.Format(Strings.PlanReview_FromTo, Name(facts), Where(((InGame.Applied)facts.Game).At), Where(facts.Chosen!.Value))))]));
         if (GlobalGroup(calculation) is { } global)
@@ -494,27 +550,33 @@ public sealed partial class PlanReviewViewModel(
         var setAside = plan.Steps.Where(step => step.Kind == StepKind.SetAside).ToList();
         if (setAside.Count > 0)
         {
-            groups.Add(new PlanGroup(Strings.Common_ChangedOutside, StatusKind.ChangedOutside, isDecision: false,
+            groups.Add(new PlanGroup(Strings.Common_ChangedOutside, StatusKind.ChangedOutside,
                 [.. setAside.Select(step => new PlanLine(Strings.PlanReview_ChangedOutsideFrogLockSetAside, step.From.Path))]));
         }
 
         if (plan.GameInfo is { } gameInfo)
         {
             var diff = DiffOf(calculation.Plan.Base.GameInfo.Span, gameInfo.Bytes);
-            bool Marker(PlanLine line, string text) => line.Text == text && line.Path?.Contains(BlockMarker, StringComparison.Ordinal) == true;
-            var change = diff.Any(line => Marker(line, Added)) ? Strings.PlanReview_TheFrogLockBlockIsAdded
-                : diff.Any(line => Marker(line, Removed)) ? Strings.PlanReview_TheFrogLockBlockIsRemoved
+            var unmounted = plan.Unmounted.Select(entry => entry.Value).ToHashSet(StringComparer.Ordinal);
+            var change = diff.Any(line => IsMarker(line, Added)) ? Strings.PlanReview_TheFrogLockBlockIsAdded
+                : diff.Any(line => IsMarker(line, Removed)) ? Strings.PlanReview_TheFrogLockBlockIsRemoved
+                : unmounted.Count > 0 && diff.All(line => unmounted.Any(folder => line.Path?.EndsWith(folder, StringComparison.Ordinal) == true))
+                    ? Localized.Format(Strings.PlanReview_OtherManagersStopLoading, string.Join(", ", unmounted))
                 : Strings.PlanReview_TheFrogLockBlockInSearchPaths;
-            groups.Add(new PlanGroup("gameinfo.gi", StatusKind.Pending, isDecision: false, diff, change));
+            groups.Add(new PlanGroup("gameinfo.gi", StatusKind.Pending, diff, change));
+        }
+        else if (RejectionOf(calculation) is { } rejection)
+        {
+            groups.Add(new PlanGroup("gameinfo.gi", StatusKind.Failed, [], FailureTexts.Cause(rejection.Detail)));
         }
         else
         {
-            groups.Add(new PlanGroup("gameinfo.gi", StatusKind.Prepared, isDecision: false, [], Strings.PlanReview_NoChanges));
+            groups.Add(new PlanGroup("gameinfo.gi", StatusKind.Prepared, [], Strings.PlanReview_NoChanges));
         }
 
         if (plan.EntriesBeforeBlock.Count + plan.EntriesAfterBlock.Count > 0)
         {
-            groups.Add(new PlanGroup(Strings.PlanReview_Foreign, StatusKind.Unchecked, isDecision: false,
+            groups.Add(new PlanGroup(Strings.PlanReview_Foreign, StatusKind.Unchecked,
                 [
                     .. plan.EntriesBeforeBlock.Select(entry => new PlanLine(
                         Localized.Format(Strings.PlanReview_LineOfGameinfogiLoadsBefore, entry.Line), $"{entry.Key} {entry.Value}")),
@@ -529,8 +591,13 @@ public sealed partial class PlanReviewViewModel(
                 }));
         }
 
-        return [.. groups.Where(group => group.IsDecision || group.Lines.Count > 0 || group.Title == "gameinfo.gi" || group.Title == Strings.PlanReview_Foreign || group.Title == GlobalTitle)
-            .OrderByDescending(group => group.IsDecision)];
+        if (plan.Unmounted.Count > 0)
+        {
+            groups.Add(new PlanGroup(Strings.Tools_OtherManagersFolders, StatusKind.Pending,
+                [.. plan.Unmounted.Select(entry => new PlanLine(Localized.Format(Strings.PlanReview_LineStopsLoading, entry.Line), $"{entry.Key} {entry.Value}"))]));
+        }
+
+        return [.. groups.Where(group => group.Lines.Count > 0 || group.Title == "gameinfo.gi" || group.Title == Strings.PlanReview_Foreign || group.Title == GlobalTitle)];
     }
 
     private static PlanGroup? GlobalGroup(Calculation calculation)
@@ -547,8 +614,8 @@ public sealed partial class PlanReviewViewModel(
 
         var count = Localized.Format(Strings.PlanReview_InFroglockglobal, sets, (sets == 1 ? Strings.PlanReview_Set : Strings.PlanReview_Sets));
         return changes == 0
-            ? new PlanGroup(GlobalTitle, StatusKind.Prepared, isDecision: false, [], Localized.Format(Strings.PlanReview_NoChangesTheSameWith, count))
-            : new PlanGroup(GlobalTitle, StatusKind.Pending, isDecision: false, [],
+            ? new PlanGroup(GlobalTitle, StatusKind.Prepared, [], Localized.Format(Strings.PlanReview_NoChangesTheSameWith, count))
+            : new PlanGroup(GlobalTitle, StatusKind.Pending, [],
                 string.Create(CultureInfo.InvariantCulture, $"{changes} {(changes == 1 ? Strings.PlanReview_Change : Strings.PlanReview_Changes)} · {count}"));
     }
 
@@ -557,15 +624,26 @@ public sealed partial class PlanReviewViewModel(
 
     private static (int, int) Order(Placement at) => ((int)at.Layer, at.Position);
 
-    private static PlanLine LineOf(PlanBlocker blocker, Calculation calculation)
+    private static GameInfoRejection? RejectionOf(Calculation calculation) =>
+        calculation.Plan.Plan.Blockers.OfType<GameInfoRejected>().FirstOrDefault()?.Rejection;
+
+    internal static List<PlanLine> LinesOf(IReadOnlyList<PlanBlocker> blockers, IReadOnlyList<RevisionItem> loadOrder, IReadOnlyDictionary<Guid, string> names)
     {
-        string NameOf(string setId) => calculation.Plan.LoadOrder.FirstOrDefault(item => item.Set.Id.ToString() == setId) is { } item
-            && calculation.Names.TryGetValue(item.EntryId, out var name) ? Localized.Format(Strings.Common_Quoted, name) : Strings.PlanReview_ASet;
+        var foreign = blockers.OfType<ForeignFile>().Count();
+        return [.. blockers.Select(blocker => blocker is ForeignFile file && foreign > 1
+            ? new PlanLine(Localized.Format(Strings.PlanReview_ForeignFilesInItsFolder, foreign), file.Path)
+            : LineOf(blocker, loadOrder, names)).Distinct()];
+    }
+
+    private static bool SeveralForeignFiles(IReadOnlyList<PlanBlocker> blockers) => blockers.OfType<ForeignFile>().Skip(1).Any();
+
+    private static PlanLine LineOf(PlanBlocker blocker, IReadOnlyList<RevisionItem> loadOrder, IReadOnlyDictionary<Guid, string> names)
+    {
+        string NameOf(string setId) => loadOrder.FirstOrDefault(item => item.Set.Id.ToString() == setId) is { } item
+            && names.TryGetValue(item.EntryId, out var name) ? Localized.Format(Strings.Common_Quoted, name) : Strings.PlanReview_ASet;
         return blocker switch
         {
-            ForeignFile foreign => new PlanLine(
-                Localized.Format(Strings.PlanReview_ContainsWhichFrogLockDidNot, FolderOf(foreign.Path), Path.GetFileName(foreign.Path)),
-                foreign.Path),
+            ForeignFile foreign => new PlanLine(Strings.PlanReview_ForeignFileInItsFolder, foreign.Path),
             ApprovalRequired approval => new PlanLine(
                 Localized.Format(Strings.PlanReview_HasNoValidApprovalUnder, NameOf(approval.SetId))),
             MissingFromStore missing => new PlanLine(
@@ -576,19 +654,9 @@ public sealed partial class PlanReviewViewModel(
                     ? Strings.PlanReview_FrogLockHadPlacedThisFile
                     : Strings.PlanReview_ThisFileChangedOutsideFrogLock,
                 drift.Path),
-            GameInfoRejected rejected => new PlanLine(
-                Localized.Format(Strings.PlanReview_WeDoNotRecognizeThe, FailureTexts.Cause(rejected.Rejection.Detail))),
+            GameInfoRejected => new PlanLine(Strings.PlanReview_UnknownGameConfiguration),
             _ => new PlanLine(Strings.PlanReview_ABlockerPreventsApplyingThis),
         };
-    }
-
-    private static string FolderOf(string path) => path.Split('/')[0];
-
-    private static string ShortPath(string root)
-    {
-        var start = Path.GetPathRoot(root) ?? "";
-        var parts = root[start.Length..].Split([Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar], StringSplitOptions.RemoveEmptyEntries);
-        return parts.Length <= 2 ? root : $"{start}…{Path.DirectorySeparatorChar}{parts[^2]}{Path.DirectorySeparatorChar}{parts[^1]}";
     }
 
     private static List<PlanLine> DiffOf(ReadOnlySpan<byte> before, byte[] after)
@@ -602,6 +670,13 @@ public sealed partial class PlanReviewViewModel(
         static string[] Lines(ReadOnlySpan<byte> text) => Encoding.UTF8.GetString(text).Split('\n').Select(line => line.TrimEnd('\r')).ToArray();
     }
 
+    internal static string BlockedSummary(IReadOnlyList<PlanBlocker> blockers, IReadOnlyList<RevisionItem> loadOrder, IReadOnlyDictionary<Guid, string> names)
+    {
+        var first = LinesOf(blockers, loadOrder, names)[0];
+        var kept = blockers.OfType<MissingFromStore>().Any() ? Strings.PlanReview_ProfileKept : Strings.PlanReview_KeptSafe;
+        return string.Join('\n', new[] { first.Text, SeveralForeignFiles(blockers) ? null : first.Path, kept }.OfType<string>());
+    }
+
     private static string SummaryOf(Calculation calculation)
     {
         var plan = calculation.Plan.Plan;
@@ -612,7 +687,7 @@ public sealed partial class PlanReviewViewModel(
 
         if (!plan.CanApply)
         {
-            return plan.Blockers.Count == 1 ? Strings.PlanReview_CannotApplyThereIs1 : Localized.Format(Strings.PlanReview_CannotApplyThereAreBlockers, plan.Blockers.Count);
+            return BlockedSummary(plan.Blockers, calculation.Plan.LoadOrder, calculation.Names);
         }
 
         int Count(PendingChange change) => calculation.Facts.Count(facts => facts.Pending == change);
@@ -632,19 +707,49 @@ public sealed partial class PlanReviewViewModel(
             parts.Add(move == 1 ? Strings.PlanReview_Moves1Mod : Localized.Format(Strings.PlanReview_MovesMods, move));
         }
 
-        if (plan.GameInfo is not null)
+        List<string> sentences = parts.Count == 0 ? [] : [Sentence(parts)];
+        var gameInfo = plan.GameInfo is { } step ? DiffOf(calculation.Plan.Base.GameInfo.Span, step.Bytes) : [];
+        if (TakesOutUnlisted(calculation)
+            || (Count(PendingChange.Remove) == 0 && gameInfo.Any(line => IsMarker(line, Removed)) && !gameInfo.Any(line => IsMarker(line, Added))))
         {
-            parts.Add(Strings.PlanReview_ChangesGameinfogi);
+            sentences.Add(Strings.PlanReview_TakesOutUnused);
         }
 
-        if (parts.Count == 0)
+        if (calculation.Facts.Any(facts => facts is { Pending: PendingChange.None, Game: InGame.Applied { Disk: not DiskState.Matches } }))
         {
-            parts.Add(Localized.Format(Strings.PlanReview_ReordersFiles, plan.Steps.Count));
+            sentences.Add(Strings.PlanReview_PutsBackFiles);
         }
 
+        if (sentences.Count == 0 && gameInfo.Any(line => line.Text == Added
+            && (line.Path!.Contains(ManagedLine, StringComparison.Ordinal) || line.Path.Contains(BlockMarker, StringComparison.Ordinal))))
+        {
+            sentences.Add(Strings.PlanReview_GetsTheGameReady);
+        }
+
+        if (plan.Unmounted.Count > 0)
+        {
+            sentences.Add(Strings.PlanReview_OtherManagersStop);
+        }
+
+        return string.Join('\n', sentences);
+    }
+
+    private static string Sentence(List<string> parts)
+    {
         var sentence = parts.Count == 1 ? parts[0] : Localized.Format(Strings.PlanReview_And, string.Join(", ", parts[..^1]), parts[^1]);
         return char.ToUpperInvariant(sentence[0]) + sentence[1..] + ".";
     }
+
+    private static bool TakesOutUnlisted(Calculation calculation)
+    {
+        var steps = calculation.Plan.Plan.Steps;
+        var published = (calculation.Plan.Base.Manifest?.Files ?? []).ToDictionary(file => file.Path, file => file.Sha256, StringComparer.Ordinal);
+        var placed = steps.Where(step => step.Kind == StepKind.Place).Select(step => step.Sha256).ToHashSet(StringComparer.Ordinal);
+        return steps.Any(step => step.Kind is StepKind.Retire or StepKind.SetAside && published.TryGetValue(step.From.Path, out var sha256)
+            && !placed.Contains(sha256) && !calculation.Leaving.Contains(sha256));
+    }
+
+    private static bool IsMarker(PlanLine line, string text) => line.Text == text && line.Path?.Contains(BlockMarker, StringComparison.Ordinal) == true;
 
     private sealed record Calculation(
         ProfilePlan Plan,
@@ -652,7 +757,8 @@ public sealed partial class PlanReviewViewModel(
         IReadOnlyDictionary<Guid, string> Names,
         long Required,
         long Available,
-        InstallationCapabilities Capabilities)
+        InstallationCapabilities Capabilities,
+        IReadOnlySet<string> Leaving)
     {
         public long Missing => Math.Max(0, Required - Available);
     }

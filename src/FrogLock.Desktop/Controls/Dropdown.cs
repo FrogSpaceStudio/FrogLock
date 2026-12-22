@@ -101,6 +101,7 @@ public sealed class Dropdown : ContentControl
             _popup.Placement = AlignsRight ? PlacementMode.BottomEdgeAlignedRight : PlacementMode.BottomEdgeAlignedLeft;
             _popup.Child?.AddHandler(KeyDownEvent, OnContentKeyDown, RoutingStrategies.Bubble, handledEventsToo: true);
             _popup.Child?.AddHandler(InputElement.TappedEvent, OnContentTapped, RoutingStrategies.Bubble, handledEventsToo: true);
+            _popup.Child?.AddHandler(Button.ClickEvent, OnContentClicked, RoutingStrategies.Bubble, handledEventsToo: true);
         }
     }
 
@@ -138,6 +139,14 @@ public sealed class Dropdown : ContentControl
     private void OnContentTapped(object? sender, TappedEventArgs e)
     {
         if (ClosesOnPick && (e.Source as Visual)?.FindAncestorOfType<ListBoxItem>(includeSelf: true) is not null)
+        {
+            Close();
+        }
+    }
+
+    private void OnContentClicked(object? sender, RoutedEventArgs e)
+    {
+        if (ClosesOnPick && e.Source is Button and not ToggleButton)
         {
             Close();
         }

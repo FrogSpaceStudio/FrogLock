@@ -1,9 +1,12 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FrogLock.Core.Catalog;
+using FrogLock.Core.Common;
 using FrogLock.Core.Inspection.Media;
+using FrogLock.Core.Operations;
 using FrogLock.Core.Settings;
 using FrogLock.Desktop.Controls;
 using FrogLock.Desktop.Features.Filters;
@@ -49,6 +52,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
     private readonly Overlays? _overlays;
     private readonly GetCategories? _categories;
     private readonly GetCollectionCover? _covers;
+    private readonly OperationQueue? _queue;
 
     private readonly Dictionary<CatalogSection, Task> _syncs = [];
     private readonly HashSet<CatalogSection> _resuming = [];
@@ -79,12 +83,14 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
 
     public ExploreViewModel(SearchCatalog search, ComplementSearch complement, SyncCatalog sync, CatalogAccess access, RecordConsent consent,
         UpdateSetting update, CurrentSettings settings, INavigator navigator, TimeProvider time, RequestThumbnail? thumbnails = null, AppState? library = null,
-        GetCardFacts? facts = null, Overlays? overlays = null, GetCategories? categories = null, GetCollectionCover? covers = null)
+        GetCardFacts? facts = null, Overlays? overlays = null, GetCategories? categories = null, GetCollectionCover? covers = null,
+        OperationQueue? queue = null)
     {
         ArgumentNullException.ThrowIfNull(settings);
         _settings = settings;
         _categories = categories;
         _covers = covers;
+        _queue = queue;
         _thumbnails = thumbnails;
         _facts = facts;
         _library = library;
@@ -95,7 +101,6 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
             library.PropertyChanged += OnLibraryChanged;
         }
 
-        Cards.CollectionChanged += (_, change) => MarkHeld(change.NewItems?.OfType<CatalogCard>() ?? []);
         _search = search;
         _complement = complement;
         _sync = sync;
@@ -113,7 +118,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         _applying = false;
     }
 
-    public static IReadOnlyList<int> SkeletonCards { get; } = [.. Enumerable.Range(0, 12)];
+    public static IReadOnlyList<int> SkeletonCards { get; } = [.. Enumerable.Range(0, CatalogQuery.PageSize)];
 
     public static IReadOnlyList<SectionOption> Sections =>
     [
@@ -197,6 +202,9 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
 
     [ObservableProperty]
     public partial bool IsUpdating { get; private set; }
+
+    [ObservableProperty]
+    public partial bool IsSwitching { get; private set; }
 
     [ObservableProperty]
     public partial bool IsSkeletonVisible { get; private set; }
@@ -297,6 +305,12 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
     protected override void OnActivated(CancellationToken loads)
     {
         _loads = loads;
+        if (_queue is not null && _library is not null)
+        {
+            _queue.ProgressChanged += OnProgress;
+            CardStates.CatchUp(_library);
+        }
+
         var nsfw = NsfwOf(_settings.Get(SettingsRegistry.AdultContent));
         var policyChanged = _policyShown is { } shown && shown != _settings.Get(SettingsRegistry.AdultContent);
         if (Filters.Nsfw != NsfwFilter.Only && Filters.Nsfw != nsfw)
@@ -321,10 +335,16 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
 
     protected override void OnDeactivated()
     {
+        if (_queue is not null)
+        {
+            _queue.ProgressChanged -= OnProgress;
+        }
+
         _typing?.Cancel();
         _inflight?.Cancel();
         Interlocked.Increment(ref _generation);
         IsUpdating = false;
+        IsSwitching = false;
         IsLoadingMore = false;
         IsSkeletonVisible = false;
     }
@@ -457,8 +477,13 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         var added = new List<CatalogCard>(items.Count);
         foreach (var item in items.Where(item => _shown.Add(item.Id)))
         {
-            added.Add(new CatalogCard(item, Cards.Count, policy == AdultContentPolicy.Blur && item.Rating == ContentRating.Adult, _thumbnails, tree, _covers));
-            Cards.Add(added[^1]);
+            added.Add(new CatalogCard(item, Cards.Count + added.Count, policy == AdultContentPolicy.Blur && item.Rating == ContentRating.Adult, _thumbnails, tree, _covers));
+        }
+
+        MarkHeld(added);
+        foreach (var card in added)
+        {
+            Cards.Add(card);
         }
 
         ShowsImages = ImagesNotice is null && Cards.Any(card => card.HasMedia);
@@ -579,12 +604,18 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         }
     }
 
-    private void MarkHeld(IEnumerable<CatalogCard> cards)
+    private void OnProgress(Guid operation, OperationProgress progress) =>
+        Dispatcher.UIThread.Post(() => CardStates.Progress(Cards, _library!.Snapshot, operation, progress));
+
+    private void MarkHeld(IReadOnlyCollection<CatalogCard> cards)
     {
-        foreach (var card in cards)
+        if (_library is null || cards.Count == 0)
         {
-            card.IsInLibrary = _held.Contains(card.Item.Id);
+            return;
         }
+
+        var snapshot = _library.Snapshot;
+        CardStates.Mark(cards, snapshot, snapshot.Facts.Values.Where(facts => facts.Chosen is not null).Select(facts => facts.EntryId).ToHashSet());
     }
 
     partial void OnLastSyncChanged(CatalogSyncOutcome? value) => UpdateStatuses();
@@ -659,10 +690,13 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         BarSort.Trending => CatalogSort.Trending,
         BarSort.Newest => CatalogSort.Newest,
         BarSort.MostDownloaded => CatalogSort.MostDownloaded,
-        _ => CatalogSort.Updated,
+        _ => Section == CatalogSection.Collection ? CatalogSort.Updated : CatalogSort.Recommended,
     };
 
-    private CatalogQuery Query() => new(Section, Search, SortOf, 1, AllFilters());
+    private CatalogQuery Query() => new(Section, Search, SortOf, 1, AllFilters())
+    {
+        Owned = SortOf == CatalogSort.Recommended ? new OwnedItems(_held.Where(item => item.Section == Section).Select(item => item.Id)) : OwnedItems.None,
+    };
 
     private async Task TypeAsync(long generation, CancellationToken typing)
     {
@@ -709,6 +743,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         _typing?.Cancel();
         var inflight = Restart(ref _inflight);
         _requested = Query();
+        IsSwitching = Phase == ExplorePhase.Ready && Results is { } seen && seen.Page.Query != _requested;
         Loading = LoadAndFillAsync(_requested, generation, inflight);
     }
 
@@ -738,15 +773,20 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
 
     private async Task<CatalogResults?> LoadAsync(CatalogQuery query, long generation, bool network, CancellationToken cancellationToken)
     {
-        var showing = Phase == ExplorePhase.Ready && Results is not null;
-        if (showing)
+        var ready = Phase == ExplorePhase.Ready && Results is not null;
+        var showing = ready && IsOf(query.Section);
+        if (ready)
         {
             IsUpdating = network;
         }
         else if (network)
         {
             Phase = ExplorePhase.Loading;
-            _ = RevealSkeletonAsync(cancellationToken);
+        }
+
+        if (!showing && (ready || network))
+        {
+            _ = RevealSkeletonAsync(query.Section, cancellationToken);
         }
 
         try
@@ -787,6 +827,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
             if (IsCurrent(generation) && (network || Phase == ExplorePhase.Ready))
             {
                 IsUpdating = false;
+                IsSwitching = false;
                 IsSkeletonVisible = false;
             }
         }
@@ -823,11 +864,32 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         }
     }
 
-    private async Task RevealSkeletonAsync(CancellationToken cancellationToken)
+    private bool IsOf(CatalogSection section) => Results is { } seen && seen.Page.Query.Section == section;
+
+    private void Forget()
+    {
+        Cards.Clear();
+        _hiddenAdult = 0;
+        CanKeepLooking = false;
+        MoreFailure = null;
+        Notice = null;
+        Results = null;
+        UpdateStatuses();
+    }
+
+    private async Task RevealSkeletonAsync(CatalogSection section, CancellationToken cancellationToken)
     {
         try
         {
             await Task.Delay(SkeletonDelay, _time, cancellationToken);
+            if (Phase == ExplorePhase.Ready && !IsOf(section))
+            {
+                Forget();
+                Phase = ExplorePhase.Loading;
+                IsUpdating = false;
+                IsSwitching = false;
+            }
+
             IsSkeletonVisible = Phase == ExplorePhase.Loading;
         }
         catch (OperationCanceledException)
@@ -948,6 +1010,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         var concealAdult = results.Policy == AdultContentPolicy.Blur;
         _policyShown = _settings.Get(SettingsRegistry.AdultContent);
         var visible = results.Visible;
+        var entered = new List<CatalogCard>();
         for (var index = 0; index < visible.Count; index++)
         {
             var item = visible[index];
@@ -958,6 +1021,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
             }
 
             var card = new CatalogCard(item, index, concealed, _thumbnails, results.Categories, _covers);
+            entered.Add(card);
             if (index < Cards.Count)
             {
                 Cards[index] = card;
@@ -973,6 +1037,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
             Cards.RemoveAt(Cards.Count - 1);
         }
 
+        MarkHeld(entered);
         _shown.Clear();
         _shown.UnionWith(visible.Select(item => item.Id));
         _bookmark = results.Bookmark;
@@ -1055,7 +1120,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
 
     private static IReadOnlyList<CatalogCategory> Seen(IEnumerable<CatalogItem> items, IReadOnlyList<CatalogCategory> known)
     {
-        var seen = items.SelectMany(item => new[] { item.Root, item.Category is { } leaf && item.Root is { } root ? leaf with { ParentId = root.Id } : item.Category })
+        var seen = items.Select(item => item.Root ?? item.Category)
             .OfType<CatalogCategory>()
             .Where(category => !known.Any(old => old.Id == category.Id))
             .DistinctBy(category => category.Id)
@@ -1081,6 +1146,11 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
             NoticeTone = StatusTone.Danger;
             Notice = Localized.Format(Strings.Explore_CouldNotCompleteTheSearch, FailureTexts.Catalog(failure));
             return;
+        }
+
+        if (Results is not null)
+        {
+            Forget();
         }
 
         Failure = failure;

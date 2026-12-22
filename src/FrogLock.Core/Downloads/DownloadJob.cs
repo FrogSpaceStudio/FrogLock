@@ -34,6 +34,8 @@ public sealed record DownloadSource(
     long Size,
     string? Md5Hint)
 {
+    public bool PickedByFrogLock { get; init; }
+
     public static DownloadSource Of(ModRelease release, string itemName, DownloadableFile file)
     {
         ArgumentNullException.ThrowIfNull(release);

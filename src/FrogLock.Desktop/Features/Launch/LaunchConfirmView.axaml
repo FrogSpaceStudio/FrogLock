@@ -37,7 +37,7 @@
     </ScrollViewer>
 
     <Grid Grid.Row="2" ColumnDefinitions="Auto,Auto,Auto" ColumnSpacing="{DynamicResource Space2}" HorizontalAlignment="Right">
-      <Button Theme="{DynamicResource FlatButton}" Content="{x:Static loc:Strings.Common_ReviewThePlan}" Command="{Binding OpenPlanCommand}"
+      <Button Theme="{DynamicResource FlatButton}" Content="{x:Static loc:Strings.Launch_SolveIt}" Command="{Binding OpenPlanCommand}"
               IsVisible="{Binding OffersPlan}" />
       <Button Grid.Column="1" Content="{Binding CancelText}" Command="{Binding CancelCommand}" />
       <Button Name="ConfirmButton" Grid.Column="2" Classes="accent" Content="{Binding ConfirmText}" Command="{Binding ConfirmCommand}"

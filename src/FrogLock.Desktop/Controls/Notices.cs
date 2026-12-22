@@ -72,9 +72,6 @@ public sealed class EmptyState : TemplatedControl
     public static readonly StyledProperty<ICommand?> ActionCommandProperty =
         AvaloniaProperty.Register<EmptyState, ICommand?>(nameof(ActionCommand));
 
-    public static readonly StyledProperty<object?> NoticeProperty =
-        AvaloniaProperty.Register<EmptyState, object?>(nameof(Notice));
-
     public string? Text
     {
         get => GetValue(TextProperty);
@@ -91,12 +88,6 @@ public sealed class EmptyState : TemplatedControl
     {
         get => GetValue(ActionCommandProperty);
         set => SetValue(ActionCommandProperty, value);
-    }
-
-    public object? Notice
-    {
-        get => GetValue(NoticeProperty);
-        set => SetValue(NoticeProperty, value);
     }
 }
 

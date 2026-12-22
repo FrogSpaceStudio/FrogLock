@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 using Avalonia;
@@ -6,6 +7,7 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using FrogLock.Core.Inspection.Media;
+using FrogLock.Desktop.Theme;
 
 namespace FrogLock.Desktop.Controls;
 
@@ -32,6 +34,10 @@ public sealed class ImageSlot : Decorator
 
     public static readonly StyledProperty<bool> KeepsShapeProperty =
         AvaloniaProperty.Register<ImageSlot, bool>(nameof(KeepsShape));
+
+    private static long _places;
+
+    private static readonly TimeSpan _late = TimeSpan.FromMilliseconds(100);
 
     private CancellationTokenSource? _loading;
     private WriteableBitmap? _bitmap;
@@ -161,15 +167,16 @@ public sealed class ImageSlot : Decorator
         }
 
         _loading = new CancellationTokenSource();
-        Loading = LoadAsync(source, _loading.Token);
+        Loading = LoadAsync(source, _places++, _loading.Token);
     }
 
-    private async Task LoadAsync(ThumbnailSource source, CancellationToken cancellationToken)
+    private async Task LoadAsync(ThumbnailSource source, long place, CancellationToken cancellationToken)
     {
         Thumbnail? thumbnail;
+        var asked = Stopwatch.GetTimestamp();
         try
         {
-            thumbnail = await Task.Run(() => source.Request.ExecuteAsync(source.Image, source.Spec, cancellationToken), cancellationToken);
+            thumbnail = await Task.Run(() => source.Request.ExecuteAsync(source.Image, source.Spec, cancellationToken, place), cancellationToken);
         }
         catch (OperationCanceledException)
         {
@@ -179,6 +186,10 @@ public sealed class ImageSlot : Decorator
         if (thumbnail is not null && !cancellationToken.IsCancellationRequested && ReferenceEquals(Source, source))
         {
             Show(ToBitmap(thumbnail));
+            if (Stopwatch.GetElapsedTime(asked) > _late)
+            {
+                Motion.FadeIn(this);
+            }
         }
     }
 

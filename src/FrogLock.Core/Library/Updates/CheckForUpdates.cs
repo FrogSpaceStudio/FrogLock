@@ -39,6 +39,7 @@ public sealed class CheckForUpdates(ILibraryStore library, GetModDetail detail, 
         }
 
         var state = release.Files.Count == 0 ? UpdateState.Withdrawn
+            : installed.CameFromAnotherManager ? installed.Files.All(known => release.Files.Any(file => file.Id == known.Id)) ? UpdateState.UpToDate : UpdateState.OfferChanged
             : release.OfferHash != installed.OfferHash || installed.Files.Any(known =>
                 release.Files.FirstOrDefault(file => file.Id == known.Id) is { } offered && !UpdateOffer.Same(known, offered)) ? UpdateState.OfferChanged
             : release.Version != installed.Version ? UpdateState.NewVersion

@@ -32,6 +32,7 @@ internal static class WorkerHost
         InspectRequest inspect => InspectJob.Run(inspect),
         ExtractRequest extract => ExtractJob.Run(extract),
         IndexVpkRequest index => IndexVpkJob.Run(index),
+        ReadManagerRequest manager => ReadManagerJob.Run(manager),
         _ => throw new InvalidOperationException($"Tipo de petición sin trabajo: {request.GetType().Name}"),
     };
 }

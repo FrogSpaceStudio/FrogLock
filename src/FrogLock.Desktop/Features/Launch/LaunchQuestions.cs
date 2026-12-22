@@ -2,6 +2,7 @@ using Avalonia.Threading;
 using FrogLock.Core.Common;
 using FrogLock.Core.Deployment;
 using FrogLock.Core.Launch;
+using FrogLock.Core.Profiles;
 using FrogLock.Desktop.Navigation;
 using FrogLock.Desktop.Shell;
 
@@ -11,9 +12,13 @@ public sealed record LaunchQuestion(LaunchMode Mode)
 {
     public IReadOnlyList<LaunchWarning> Warnings { get; init; } = [];
 
-    public DeploymentPlan? Retire { get; init; }
+    public ProfilePlan? Unapplied { get; init; }
 
-    public int ForeignMounts { get; init; }
+    public Capability? Apply { get; init; }
+
+    public IReadOnlyDictionary<Guid, string> Names { get; init; } = new Dictionary<Guid, string>();
+
+    public DeploymentPlan? Retire { get; init; }
 
     public Capability? Unavailable { get; init; }
 

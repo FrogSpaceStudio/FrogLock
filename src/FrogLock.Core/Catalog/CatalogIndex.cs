@@ -43,6 +43,10 @@ public sealed class CatalogIndex
 
     private readonly int[][] _ranks;
 
+    private long? _skins;
+
+    private Recommendation? _recommended;
+
     private CatalogIndex(CatalogSection section, IReadOnlyList<CatalogCategory> categories, string[] vocabulary, int[] frequency,
         Document[] documents, Dictionary<string, int> authors, string[] authorNames)
     {
@@ -54,17 +58,21 @@ public sealed class CatalogIndex
         _authors = authors;
         _authorNames = authorNames;
         _orders = [.. Enum.GetValues<Order>().Select(order => Sorted(documents, order))];
-        _ranks = [.. _orders.Select(positions =>
-        {
-            var ranks = new int[positions.Length];
-            for (var at = 0; at < positions.Length; at++)
-            {
-                ranks[positions[at]] = at;
-            }
-
-            return ranks;
-        })];
+        _ranks = [.. _orders.Select(Ranks)];
     }
+
+    private static int[] Ranks(int[] positions)
+    {
+        var ranks = new int[positions.Length];
+        for (var at = 0; at < positions.Length; at++)
+        {
+            ranks[positions[at]] = at;
+        }
+
+        return ranks;
+    }
+
+    private sealed record Recommendation(OwnedItems Owned, int[] Order, int[] Ranks);
 
     private enum Order
     {
@@ -83,6 +91,22 @@ public sealed class CatalogIndex
     internal const double TrendGravity = 1.4;
 
     internal const int TrendMaxPerGroup = 2;
+
+    internal const double RecommendedPriorViews = 1500;
+
+    internal const double RecommendedFloor = 0.35;
+
+    internal const double RecommendedDecayDays = 45;
+
+    internal const double RecommendedHeroBoost = 0.5;
+
+    internal const int RecommendedHeroMods = 3;
+
+    internal const int NewcomerEvery = 8;
+
+    internal const double NewcomerDays = 7;
+
+    internal const long NewcomerViews = 1000;
 
     private const int MaxWaitingScan = 64;
 
@@ -208,6 +232,7 @@ public sealed class CatalogIndex
         return new CatalogIndex(section, tree, vocabulary, frequency, documents, authors, [.. authorNames])
         {
             _byId = byId,
+            _skins = skins?.Id,
             Heroes = skins is null ? [] : [.. categories.Where(category => category.ParentId == skins.Id)],
         };
     }
@@ -239,13 +264,21 @@ public sealed class CatalogIndex
         var skip = (long)(query.Page - 1) * CatalogQuery.PageSize;
         var words = SearchText.Words(query.Text);
         return words.Count == 0
-            ? Browse(query.Sort, filter, policy, skip, cancellationToken)
-            : Match(words, query.Sort, filter, policy, tolerateTypos, skip, cancellationToken);
+            ? Browse(OrderFor(query, words), filter, policy, skip, cancellationToken)
+            : Match(words, query, filter, policy, tolerateTypos, skip, cancellationToken);
     }
 
-    private LocalSearchResult Browse(CatalogSort sort, Filter filter, AdultContentPolicy policy, long skip, CancellationToken cancellationToken)
+    internal IEnumerable<CatalogItem> Recommended(OwnedItems owned) => Recommend(owned).Order.Select(at => _documents[at].Item);
+
+    private int[] OrderFor(CatalogQuery query, IReadOnlyList<string> words) => query.Sort switch
     {
-        var order = _orders[(int)OrderOf(sort == CatalogSort.Relevance ? CatalogSort.Newest : sort)];
+        CatalogSort.Recommended => Recommend(query.Owned).Order,
+        CatalogSort.Relevance => _orders[(int)(words.Count == 0 ? Order.Newest : Order.Ties)],
+        var sort => _orders[(int)OrderOf(sort)],
+    };
+
+    private LocalSearchResult Browse(int[] order, Filter filter, AdultContentPolicy policy, long skip, CancellationToken cancellationToken)
+    {
         var visible = new List<CatalogItem>(CatalogQuery.PageSize);
         var total = 0;
         var hidden = 0;
@@ -279,7 +312,7 @@ public sealed class CatalogIndex
         return new LocalSearchResult(visible, total, hidden, []);
     }
 
-    private LocalSearchResult Match(IReadOnlyList<string> words, CatalogSort sort, Filter filter, AdultContentPolicy policy, bool tolerateTypos,
+    private LocalSearchResult Match(IReadOnlyList<string> words, CatalogQuery query, Filter filter, AdultContentPolicy policy, bool tolerateTypos,
         long skip, CancellationToken cancellationToken)
     {
         var qualities = new byte[words.Count][];
@@ -317,9 +350,9 @@ public sealed class CatalogIndex
             return new LocalSearchResult([], 0, 0, corrections);
         }
 
-        var relevance = sort == CatalogSort.Relevance;
-        var kind = relevance ? Order.Ties : OrderOf(sort);
-        var ranks = _ranks[(int)kind];
+        var relevance = query.Sort == CatalogSort.Relevance;
+        var order = OrderFor(query, words);
+        var ranks = query.Sort == CatalogSort.Recommended ? Recommend(query.Owned).Ranks : _ranks[(int)(relevance ? Order.Ties : OrderOf(query.Sort))];
         var keys = new List<long>();
         var hidden = 0;
         for (var at = 0; at < _documents.Length; at++)
@@ -367,7 +400,6 @@ public sealed class CatalogIndex
         }
 
         keys.Sort();
-        var order = _orders[(int)kind];
         var visible = new List<CatalogItem>(CatalogQuery.PageSize);
         for (var at = skip; at < keys.Count && visible.Count < CatalogQuery.PageSize; at++)
         {
@@ -588,18 +620,86 @@ public sealed class CatalogIndex
         var newest = dated.Count > 0 ? dated.Max() : DateTimeOffset.UnixEpoch;
         var oldest = dated.Count > 0 ? dated.Min() : DateTimeOffset.UnixEpoch;
         var scores = documents.Select(document => TrendScore(document.Item, newest, oldest)).ToArray();
-        var byScore = Enumerable.Range(0, documents.Length).ToArray();
-        Array.Sort(byScore, (left, right) => scores[right].CompareTo(scores[left]) is var result && result != 0
+        return [.. Spread(documents, scores, ByScore(documents, scores, Enumerable.Range(0, documents.Length)), [])];
+    }
+
+    private static int[] ByScore(Document[] documents, double[] scores, IEnumerable<int> which)
+    {
+        var positions = which.ToArray();
+        Array.Sort(positions, (left, right) => scores[right].CompareTo(scores[left]) is var result && result != 0
             ? result
             : documents[right].Item.Id.Id.CompareTo(documents[left].Item.Id.Id));
+        return positions;
+    }
 
+    private Recommendation Recommend(OwnedItems owned)
+    {
+        if (_recommended is { } known && known.Owned.Equals(owned))
+        {
+            return known;
+        }
+
+        var order = Recommended(_documents, _skins, owned);
+        return _recommended = new Recommendation(owned, order, Ranks(order));
+    }
+
+    private static int[] Recommended(Document[] documents, long? skins, OwnedItems owned)
+    {
+        long views = 0;
+        long likes = 0;
+        var newest = DateTimeOffset.MinValue;
+        var heroes = new Dictionary<long, int>();
+        foreach (ref readonly var document in documents.AsSpan())
+        {
+            views += document.Item.Metrics.Views ?? 0;
+            likes += document.Item.Metrics.Likes ?? 0;
+            newest = Touched(document.Item) is { } touched && touched > newest ? touched : newest;
+            if (owned.Contains(document.Item.Id.Id) && Hero(document) is { } hero)
+            {
+                heroes[hero] = heroes.GetValueOrDefault(hero) + 1;
+            }
+        }
+
+        var mean = views > 0 ? (double)likes / views : 0;
+        var scores = new double[documents.Length];
+        for (var at = 0; at < documents.Length; at++)
+        {
+            ref readonly var document = ref documents[at];
+            var seen = (double)(document.Item.Metrics.Views ?? 0);
+            var liked = mean > 0 ? ((document.Item.Metrics.Likes ?? 0) + (RecommendedPriorViews * mean)) / (seen + RecommendedPriorViews) / mean : 1;
+            var alive = Touched(document.Item) is { } touched ? Math.Exp(-(newest - touched).TotalDays / RecommendedDecayDays) : 0;
+            var mine = Hero(document) is { } hero ? Math.Min(heroes.GetValueOrDefault(hero), RecommendedHeroMods) / (double)RecommendedHeroMods : 0;
+            scores[at] = Math.Sqrt(liked) * Math.Log10(seen + 10) * (RecommendedFloor + ((1 - RecommendedFloor) * alive)) * (1 + (RecommendedHeroBoost * mine));
+        }
+
+        var all = Enumerable.Range(0, documents.Length).ToLookup(at => owned.Contains(documents[at].Item.Id.Id));
+        var fresh = ByScore(documents, scores, all[false].Where(at => documents[at].Item is var item
+            && item.Added is { } added && (newest - added).TotalDays <= NewcomerDays && (item.Metrics.Views ?? 0) < NewcomerViews));
+        return [.. Spread(documents, scores, ByScore(documents, scores, all[false]), fresh), .. ByScore(documents, scores, all[true])];
+
+        static DateTimeOffset? Touched(CatalogItem item) => item.Updated ?? item.Added;
+
+        long? Hero(in Document document) => skins is { } root && document.Path.Ids is [.., var hero, var top] && top == root ? hero : null;
+    }
+
+    private static List<int> Spread(Document[] documents, double[] scores, int[] byScore, int[] newcomers)
+    {
         var window = CatalogQuery.PageSize;
-        var placed = new List<int>(documents.Length);
+        var placed = new List<int>(byScore.Length);
+        var taken = new bool[documents.Length];
         var waiting = new List<int>();
         var next = 0;
-        while (placed.Count < documents.Length)
+        var nextNewcomer = 0;
+        while (placed.Count < byScore.Length)
         {
             var at = placed.Count;
+            if (nextNewcomer < newcomers.Length && (at + 1) % NewcomerEvery == 0 && Newcomer() is >= 0 and var newcomer)
+            {
+                waiting.Remove(newcomer);
+                Place(newcomer);
+                continue;
+            }
+
             var chosen = -1;
             var fromWaiting = -1;
             for (var wait = 0; wait < waiting.Count && wait < MaxWaitingScan; wait++)
@@ -615,6 +715,11 @@ public sealed class CatalogIndex
             while (next < byScore.Length && (chosen < 0 || scores[byScore[next]] > scores[chosen]))
             {
                 var candidate = byScore[next++];
+                if (taken[candidate])
+                {
+                    continue;
+                }
+
                 if (Fits(candidate))
                 {
                     chosen = candidate;
@@ -636,7 +741,31 @@ public sealed class CatalogIndex
                 waiting.RemoveAt(fromWaiting);
             }
 
-            placed.Add(chosen);
+            Place(chosen);
+
+            void Place(int which)
+            {
+                placed.Add(which);
+                taken[which] = true;
+            }
+
+            int Newcomer()
+            {
+                while (nextNewcomer < newcomers.Length && taken[newcomers[nextNewcomer]])
+                {
+                    nextNewcomer++;
+                }
+
+                for (var look = nextNewcomer; look < newcomers.Length && look < nextNewcomer + MaxWaitingScan; look++)
+                {
+                    if (!taken[newcomers[look]] && Fits(newcomers[look]))
+                    {
+                        return newcomers[look];
+                    }
+                }
+
+                return -1;
+            }
 
             bool Fits(int candidate)
             {
@@ -661,7 +790,7 @@ public sealed class CatalogIndex
             }
         }
 
-        return [.. placed];
+        return placed;
     }
 
     private static long? Group(in Document document) => document.Path.Ids switch
@@ -711,9 +840,17 @@ public sealed class CatalogIndex
                 Add(root with { ParentId = null });
             }
 
-            if (item?.Category is { } leaf && !byId.ContainsKey(leaf.Id))
+            if (item is { Root: { } parent, Category: { } leaf } && !byId.ContainsKey(leaf.Id))
             {
-                Add(leaf.ParentId is not null ? leaf : leaf with { ParentId = item.Root is { } parent && parent.Id != leaf.Id ? parent.Id : null });
+                byId.Add(leaf.Id, leaf with { ParentId = parent.Id });
+            }
+        }
+
+        foreach (var item in items)
+        {
+            if (item is { Root: null, Category: { } only })
+            {
+                Add(only);
             }
         }
 

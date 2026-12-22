@@ -10,6 +10,26 @@ public interface ICatalogProvider
 
     Task<ModProfile> GetProfileAsync(ProviderItemId item, CancellationToken cancellationToken);
 
+    Task<ModProfile> PreviewProfileAsync(ProviderItemId item, CancellationToken cancellationToken) => GetProfileAsync(item, cancellationToken);
+
+    async Task<IReadOnlyDictionary<long, ModRelease>> GetReleasesAsync(CatalogSection section, IReadOnlyList<long> ids, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(ids);
+        var found = new Dictionary<long, ModRelease>();
+        foreach (var id in ids.Distinct())
+        {
+            try
+            {
+                found[id] = (await GetProfileAsync(new ProviderItemId(CatalogProvider.GameBanana, section, id), cancellationToken).ConfigureAwait(false)).Release;
+            }
+            catch (CatalogUnavailableException)
+            {
+            }
+        }
+
+        return found;
+    }
+
     Task<ResolvedDownload> ResolveDownloadAsync(ProviderItemId item, ProviderFileId file, CancellationToken cancellationToken);
 
     Task<ProviderListing> ListAsync(CatalogSection section, CatalogSort sort, int page, int perPage, CancellationToken cancellationToken);

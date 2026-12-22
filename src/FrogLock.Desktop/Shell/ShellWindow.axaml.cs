@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Layout;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using FrogLock.Desktop.Navigation;
@@ -17,8 +18,19 @@ public sealed partial class ShellWindow : Window
     {
         InitializeComponent();
         FocusRing.FollowInput(this);
+        Activated += (_, _) => _shell?.ReadAgain();
         MenuButton.Click += (_, _) => ToggleSidebar();
         Overlay.Closed += (_, _) => _shell?.Overlays.Close();
+        NarrowStrip.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == IsVisibleProperty && NarrowStrip.IsVisible)
+            {
+                foreach (var layoutable in NarrowStrip.GetSelfAndVisualDescendants().OfType<Layoutable>())
+                {
+                    layoutable.InvalidateMeasure();
+                }
+            }
+        };
         DataContextChanged += (_, _) =>
         {
             if (_shell is not null)

@@ -1,6 +1,7 @@
 using FrogLock.Core.Catalog;
 using FrogLock.Core.Common;
 using FrogLock.Core.Downloads;
+using FrogLock.Core.Library.Updates;
 using FrogLock.Core.Operations;
 
 namespace FrogLock.Core.Library;
@@ -18,7 +19,8 @@ public sealed record ProviderInstall(ProviderInstallState State, IReadOnlyList<D
 
 public sealed class InstallFromProvider(ILibraryStore library, IDownloadStore downloads, IOperationLog log, EnqueueDownload enqueue, ResumeDownload resume)
 {
-    public async Task<ProviderInstall> ExecuteAsync(ModRelease release, string itemName, IReadOnlyList<DownloadableFile> files, CancellationToken cancellationToken)
+    public async Task<ProviderInstall> ExecuteAsync(ModRelease release, string itemName, IReadOnlyList<DownloadableFile> files, CancellationToken cancellationToken,
+        bool pickedByFrogLock = false)
     {
         ArgumentNullException.ThrowIfNull(release);
         ArgumentNullException.ThrowIfNull(files);
@@ -43,7 +45,7 @@ public sealed class InstallFromProvider(ILibraryStore library, IDownloadStore do
             IReadOnlyList<InstalledFile> have = present.OfferHash == release.OfferHash ? present.Files
                 : installed.Staged is { } staged && staged.OfferHash == release.OfferHash ? [.. staged.Files.Select(file => file.File)]
                 : [];
-            files = [.. files.Where(file => have.All(known => known.Id != file.Id))];
+            files = [.. files.Where(file => !have.Any(known => UpdateOffer.Same(known, file)))];
             if (files.Count == 0)
             {
                 return new(ProviderInstallState.Installed, [], installed);
@@ -55,18 +57,20 @@ public sealed class InstallFromProvider(ILibraryStore library, IDownloadStore do
         var queued = false;
         foreach (var file in files.DistinctBy(file => file.Id))
         {
-            if (jobs.FirstOrDefault(job => job.Source.File == file.Id) is not { } unfinished)
+            var mine = jobs.Where(job => job.Source.File == file.Id).ToList();
+            if (mine.FirstOrDefault(job => CancelDownload.OperationOf(log, job.Id) is not null) is { } live)
             {
-                requested.Add(await enqueue.ExecuteAsync(DownloadSource.Of(release, itemName, file), cancellationToken).ConfigureAwait(false));
-                queued = true;
+                requested.Add(live);
             }
-            else if (CancelDownload.OperationOf(log, unfinished.Id) is not null)
+            else if (mine.FirstOrDefault(job => job.Source.Md5Hint == file.Md5Hint) is not { } unfinished)
             {
-                requested.Add(unfinished);
+                requested.Add(await enqueue.ExecuteAsync(DownloadSource.Of(release, itemName, file) with { PickedByFrogLock = pickedByFrogLock },
+                    cancellationToken).ConfigureAwait(false));
+                queued = true;
             }
             else
             {
-                await resume.ExecuteAsync(unfinished.Id, cancellationToken).ConfigureAwait(false);
+                await resume.ExecuteAsync(unfinished.Id, cancellationToken, pickedByFrogLock).ConfigureAwait(false);
                 requested.Add(downloads.Find(unfinished.Id) ?? unfinished);
             }
         }

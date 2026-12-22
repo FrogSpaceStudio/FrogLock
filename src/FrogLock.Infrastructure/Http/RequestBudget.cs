@@ -1,11 +1,15 @@
 namespace FrogLock.Infrastructure.Http;
 
+[System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1001:Types that own disposable fields should be disposable",
+    Justification = "El semáforo no crea su WaitHandle: no retiene recursos, y el presupuesto vive lo que la app.")]
 internal sealed class RequestBudget
 {
     private readonly int _burst;
     private readonly TimeSpan _interval;
     private readonly TimeProvider _time;
     private readonly Lock _gate = new();
+
+    private readonly SemaphoreSlim _mediaTurn = new(1, 1);
     private readonly Dictionary<string, DateTimeOffset> _deferred = new(StringComparer.Ordinal);
     private double _tokens;
     private long _refilledAt;
@@ -27,6 +31,25 @@ internal sealed class RequestBudget
     public static RequestBudget Images(TimeProvider time) => new(16, TimeSpan.FromMilliseconds(125), time);
 
     public async ValueTask ReserveAsync(string host, RequestPriority priority, TimeSpan maxDeferral, CancellationToken cancellationToken)
+    {
+        if (priority != RequestPriority.Media)
+        {
+            await WaitForTurnAsync(host, priority, maxDeferral, cancellationToken).ConfigureAwait(false);
+            return;
+        }
+
+        await _mediaTurn.WaitAsync(cancellationToken).ConfigureAwait(false);
+        try
+        {
+            await WaitForTurnAsync(host, priority, maxDeferral, cancellationToken).ConfigureAwait(false);
+        }
+        finally
+        {
+            _mediaTurn.Release();
+        }
+    }
+
+    private async ValueTask WaitForTurnAsync(string host, RequestPriority priority, TimeSpan maxDeferral, CancellationToken cancellationToken)
     {
         while (true)
         {

@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:charts="using:FrogLock.Desktop.Controls.Charts">
+  <ControlTheme x:Key="{x:Type charts:FormChart}" TargetType="charts:FormChart">
+    <Setter Property="LineBrush" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="AreaBrush" Value="{DynamicResource AccentSoftBrush}" />
+    <Setter Property="ReferenceBrush" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="GridBrush" Value="{DynamicResource SelectionBrush}" />
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type charts:ResultStrip}" TargetType="charts:ResultStrip">
+    <Setter Property="WinBrush" Value="{DynamicResource TextGreenBrush}" />
+    <Setter Property="LossBrush" Value="{DynamicResource TextRedBrush}" />
+    <Setter Property="BaselineBrush" Value="{DynamicResource BorderBrush}" />
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type charts:Sparkline}" TargetType="charts:Sparkline">
+    <Setter Property="LineBrush" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="AreaBrush" Value="{DynamicResource HoverBrush}" />
+    <Setter Property="ReferenceBrush" Value="{DynamicResource BorderStrongBrush}" />
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type charts:RangeTrack}" TargetType="charts:RangeTrack">
+    <Setter Property="TrackBrush" Value="{DynamicResource SelectionBrush}" />
+    <Setter Property="BandBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="TickBrush" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="ValueBrush" Value="{DynamicResource AccentBrush}" />
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type charts:RingGauge}" TargetType="charts:RingGauge">
+    <Setter Property="TrackBrush" Value="{DynamicResource SelectionBrush}" />
+    <Setter Property="FillBrush" Value="{DynamicResource AccentBrush}" />
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type charts:DivergingBar}" TargetType="charts:DivergingBar">
+    <Setter Property="TrackBrush" Value="{DynamicResource SelectionBrush}" />
+    <Setter Property="CenterBrush" Value="{DynamicResource BorderStrongBrush}" />
+    <Setter Property="AboveBrush" Value="{DynamicResource TextGreenBrush}" />
+    <Setter Property="BelowBrush" Value="{DynamicResource TextRedBrush}" />
+    <Setter Property="DimmedOpacity" Value="{DynamicResource DimmedOpacity}" />
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type charts:SessionBars}" TargetType="charts:SessionBars">
+    <Setter Property="WinBrush" Value="{DynamicResource TextGreenBrush}" />
+    <Setter Property="LossBrush" Value="{DynamicResource TextRedBrush}" />
+    <Setter Property="BaselineBrush" Value="{DynamicResource BorderStrongBrush}" />
+    <Setter Property="DimmedOpacity" Value="{DynamicResource DimmedOpacity}" />
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type charts:LeadChart}" TargetType="charts:LeadChart">
+    <Setter Property="LineBrush" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="AheadBrush" Value="{DynamicResource AccentSoftBrush}" />
+    <Setter Property="BehindBrush" Value="{DynamicResource TintOrangeBrush}" />
+    <Setter Property="DeadBrush" Value="{DynamicResource TintRedBrush}" />
+    <Setter Property="KillBrush" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="DeathBrush" Value="{DynamicResource TextRedBrush}" />
+    <Setter Property="OursBrush" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="TheirsBrush" Value="{DynamicResource TextOrangeBrush}" />
+    <Setter Property="GridBrush" Value="{DynamicResource SelectionBrush}" />
+    <Setter Property="BaselineBrush" Value="{DynamicResource BorderStrongBrush}" />
+    <Setter Property="MarkFillBrush" Value="{DynamicResource RaisedBrush}" />
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type charts:RankHistogram}" TargetType="charts:RankHistogram">
+    <Setter Property="BarBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="HighlightBrush" Value="{DynamicResource AccentBrush}" />
+  </ControlTheme>
+</ResourceDictionary>

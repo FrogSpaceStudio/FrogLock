@@ -38,7 +38,13 @@ internal sealed class RangeDownloader : IRangeDownloader
         return _availableBytes(_directory);
     }
 
-    public void Discard(Guid jobId) => Part(jobId).Delete();
+    public void Discard(Guid jobId)
+    {
+        if (Directory.Exists(_directory))
+        {
+            Part(jobId).Delete();
+        }
+    }
 
     public async Task<RangeTransfer> DownloadAsync(Guid jobId, Uri url, long maxBytes, IProgress<long> received, CancellationToken cancellationToken)
     {

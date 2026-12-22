@@ -12,4 +12,6 @@ public interface IDownloadStore
     IReadOnlyList<DownloadJob> ForItem(ProviderItemId item);
 
     IReadOnlyList<DownloadJob> Active();
+
+    IReadOnlyList<DownloadJob> Paused();
 }

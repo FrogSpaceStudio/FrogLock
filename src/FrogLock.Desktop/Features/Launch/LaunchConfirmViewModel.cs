@@ -3,6 +3,7 @@ using FrogLock.Core.Deployment;
 using FrogLock.Core.Deployment.Drift;
 using FrogLock.Core.Launch;
 using FrogLock.Desktop.Controls;
+using FrogLock.Desktop.Features.PlanReview;
 using FrogLock.Desktop.Localization;
 using FrogLock.Desktop.Navigation;
 using FrogLock.Desktop.Shell;
@@ -26,15 +27,14 @@ public sealed partial class LaunchConfirmViewModel(LaunchConfirmRoute route, Ove
     {
         { Unavailable: { } unavailable } => [new LaunchFact(Strings.Launch_NotNow, CapabilityTexts.Reason(unavailable), [])],
         _ when IsPlay => [.. Question.Warnings.Select(WarningFact)],
-        { Retire: { CanApply: false } retire } => [new LaunchFact(Strings.Launch_CannotRemove, Strings.Launch_CannotRemoveBlock, [.. retire.Blockers.Select(PathOf)])],
-        _ => ScopeFacts(),
+        _ => [new LaunchFact(Strings.Launch_CannotRemove, Strings.Launch_CannotRemoveBlock, [.. (Question.Retire?.Blockers ?? []).Select(PathOf)])],
     };
 
     public bool CanConfirm => Question.CanConfirm;
 
     public string ConfirmText => IsPlay ? Strings.Shell_Play : Strings.Shell_PlayWithoutAddons;
 
-    public bool OffersPlan => Question.Retire is { CanApply: false };
+    public bool OffersPlan => Question.Retire is { CanApply: false } || Question.Warnings.Any(warning => warning is LaunchWarning.UnappliedChanges);
 
     public string CancelText => CanConfirm ? Strings.Common_Cancel : Strings.Common_Close;
 
@@ -59,33 +59,28 @@ public sealed partial class LaunchConfirmViewModel(LaunchConfirmRoute route, Ove
 
     protected override void OnDeactivated() => route.Answer.TrySetResult(false);
 
-    private List<LaunchFact> ScopeFacts()
+    private LaunchFact WarningFact(LaunchWarning warning) => warning switch
     {
-        var retire = Question.Retire;
-        List<string> loading = [];
-        if (Question.ForeignMounts > 0)
-        {
-            loading.Add(Question.ForeignMounts == 1 ? Strings.Launch_OneForeignFolder : Localized.Format(Strings.Launch_ForeignFolders, Question.ForeignMounts));
-        }
-
-        loading.Add(Strings.Launch_LooseFilesNotChecked);
-        return retire is null || retire.IsEmpty
-            ? [new LaunchFact(Strings.Launch_Removed, Strings.Launch_NothingToRemove, []), new LaunchFact(Strings.Launch_MayStillLoad, string.Join(' ', loading), [])]
-            :
-            [
-                new LaunchFact(Strings.Launch_Removed, Strings.Launch_RemovesBlock, []),
-                new LaunchFact(Strings.Launch_Restored, Strings.Launch_RestoredWhenClosed, []),
-                new LaunchFact(Strings.Launch_MayStillLoad, string.Join(' ', loading), []),
-            ];
-    }
-
-    private static LaunchFact WarningFact(LaunchWarning warning) => warning switch
-    {
-        LaunchWarning.UnappliedChanges { Count: 1 } => new LaunchFact(Strings.Shell_ChangesNotApplied, Strings.Launch_OneUnappliedChange, []),
-        LaunchWarning.UnappliedChanges unapplied => new LaunchFact(Strings.Shell_ChangesNotApplied, Localized.Format(Strings.Launch_UnappliedChanges, unapplied.Count), []),
+        LaunchWarning.UnappliedChanges unapplied => UnappliedFact(unapplied.Count),
         LaunchWarning.MissingFiles missing => new LaunchFact(Strings.Controls_MissingFromGame2, Localized.Format(Strings.Launch_MissingFiles, missing.Paths.Count), missing.Paths),
         _ => new LaunchFact(Strings.Launch_StillRemoved, Strings.Launch_AddonsStillRemoved, []),
     };
+
+    private LaunchFact UnappliedFact(int count)
+    {
+        var blockers = Question.Unapplied is { } unapplied ? PlanReviewViewModel.LinesOf(unapplied.Plan.Blockers, unapplied.LoadOrder, Question.Names) : [];
+        List<string> sentences = [count == 1 ? Strings.Launch_OneUnappliedChange : Localized.Format(Strings.Launch_UnappliedChanges, count)];
+        if (Question.Apply is { IsAvailable: false } apply)
+        {
+            sentences.Add(CapabilityTexts.Reason(apply));
+        }
+        else
+        {
+            sentences.AddRange(blockers.Select(line => line.Text).Distinct());
+        }
+
+        return new LaunchFact(Strings.Launch_ChangesDidNotArrive, string.Join(' ', sentences), [.. blockers.Select(line => line.Path).OfType<string>()]);
+    }
 
     private static string PathOf(PlanBlocker blocker) => blocker switch
     {

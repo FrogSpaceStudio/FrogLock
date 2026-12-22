@@ -7,6 +7,8 @@ namespace FrogLock.Infrastructure.Installations;
 [SupportedOSPlatform("windows")]
 internal sealed class SteamLibraries
 {
+    private static readonly Lazy<IReadOnlyList<string>> _usualFolders = new(SteamLocatorWindows.UsualSteamFolders);
+
     private readonly Dictionary<(uint Volume, ulong Folder), string> _libraries;
     private readonly List<ScanDiagnostic> _unreadable;
 
@@ -17,7 +19,7 @@ internal sealed class SteamLibraries
     }
 
     public static SteamLibraries OfThisUser(IEnumerable<string> alsoSteamRoots) =>
-        Read([.. SteamLocatorWindows.RegisteredSteamRoots(), .. alsoSteamRoots]);
+        Read([.. SteamLocatorWindows.RegisteredSteamRoots(), .. _usualFolders.Value, .. alsoSteamRoots]);
 
     internal static SteamLibraries Of(IEnumerable<string> steamRoots) => Read(steamRoots);
 

@@ -4,13 +4,16 @@ using System.Globalization;
 using Avalonia.Controls.Selection;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using FrogLock.Core.Catalog;
 using FrogLock.Core.Deployment;
 using FrogLock.Core.Deployment.ForeignContent;
 using FrogLock.Core.Inspection;
 using FrogLock.Core.Library;
+using FrogLock.Core.Library.Overlaps;
 using FrogLock.Core.Operations;
 using FrogLock.Core.Profiles;
 using FrogLock.Desktop.Controls;
+using FrogLock.Desktop.Features.Explore;
 using FrogLock.Desktop.Features.FilePicker;
 using FrogLock.Desktop.Features.Filters;
 using FrogLock.Desktop.Features.PlanReview;
@@ -28,6 +31,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     private readonly EditDraft _edit;
     private readonly ApplyChosen _apply;
     private readonly LibraryImages _images;
+    private readonly ReadLoadRanks _ranks;
     private readonly LibraryDetails _details;
     private readonly RemoveEntry _remove;
     private readonly OperationQueue _operations;
@@ -38,6 +42,8 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     private IReadOnlySet<string> _foreignDismissed = new HashSet<string>();
     private readonly Action _offersChanged;
     private List<Guid> _order = [];
+
+    private bool _isRead;
     private CancellationToken _loads;
 
     private int _detailsRequest;
@@ -51,11 +57,12 @@ public sealed partial class LibraryViewModel : ScreenViewModel
 
     public LibraryViewModel(IsolationState isolation, AppState state, InstallationState installations, EditDraft edit, LibraryDetails details,
         RemoveEntry remove, OperationQueue operations, Overlays overlays, EntryFilesViewModel entryFiles, OverlapState overlapIndex, INavigator navigator,
-        ApplyChosen apply, LibraryImages images, LibraryUpdates updates, TimeProvider time, FrogLock.Core.Inspection.Media.RequestThumbnail? thumbnails = null)
+        ApplyChosen apply, LibraryImages images, ReadLoadRanks ranks, LibraryUpdates updates, TimeProvider time, FrogLock.Core.Inspection.Media.RequestThumbnail? thumbnails = null)
     {
         _updates = updates;
         _apply = apply;
         _images = images;
+        _ranks = ranks;
         _navigator = navigator;
         _isolation = isolation;
         _state = state;
@@ -67,7 +74,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         _overlays = overlays;
         EntryFiles = entryFiles;
         _offersChanged = () => Show(_state.Snapshot);
-        Filters = new FilterBarViewModel(NsfwFilter.Show, time, thumbnails);
+        Filters = new FilterBarViewModel(NsfwFilter.Show, time, thumbnails, LibrarySorts);
         Filters.Changed += OnFiltersChanged;
         Filters.SortChanged += OnFiltersChanged;
         _updates.Changed += () => ShowStages(_state.Snapshot);
@@ -84,7 +91,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         {
             OnPropertyChanged(nameof(IsFilteredEmpty));
             OnPropertyChanged(nameof(IsEmpty));
-            OnPropertyChanged(nameof(ShowsTools));
+            OnPropertyChanged(nameof(CanArrange));
         };
         overlapIndex.Changed += () =>
         {
@@ -92,8 +99,100 @@ public sealed partial class LibraryViewModel : ScreenViewModel
             {
                 Loading = LoadDetailsAsync(row);
             }
+
+            _conflictsOf = null;
+            Conflicting = ShowConflictsAsync();
         };
     }
+
+    private static IReadOnlyList<SortOption> LibrarySorts =>
+    [
+        new(BarSort.Default, Strings.Library_LoadOrder),
+        new(BarSort.Name, Strings.Library_SortName),
+        new(BarSort.Newest, Strings.Library_SortAdded),
+        new(BarSort.Updated, Strings.Library_SortUpdated),
+    ];
+
+    public IReadOnlyList<ViewChoice> ViewChoices { get; } = [new(false, Strings.Library_Cards), new(true, Strings.Library_List)];
+
+    public ViewChoice SelectedViewChoice
+    {
+        get => ViewChoices[IsListView ? 1 : 0];
+        set
+        {
+            if (value is not null)
+            {
+                IsListView = value.IsList;
+            }
+        }
+    }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SelectedViewChoice), nameof(ShowsCards), nameof(ShowsList), nameof(ReorderHint))]
+    public partial bool IsListView { get; set; }
+
+    public bool ShowsCards => IsGridShown && !IsListView && !ShowsOverlaps;
+
+    public bool ShowsList => IsGridShown && IsListView && !ShowsOverlaps;
+
+    public bool ShowsOverlaps => IsGridShown && Query.Status == StatusFilter.Conflicts;
+
+    public bool CanArrange => !IsEmpty && !ShowsOverlaps;
+
+    partial void OnIsListViewChanged(bool value)
+    {
+        if (value && IsSelecting)
+        {
+            LeaveSelecting();
+        }
+
+        _frozen = null;
+        ShowRows();
+    }
+
+    public bool CanReorder => Query.Sort == BarSort.Default && ReadOnlyReason is null && _state.Snapshot.Chosen is not null;
+
+    public string? ReorderHint => IsListView && Query.Sort != BarSort.Default && Query.Status != StatusFilter.Conflicts
+        ? Localized.Format(Strings.Library_SortedByMoveHint, Filters.Sort.Text)
+        : null;
+
+    internal Task Moving { get; private set; } = Task.CompletedTask;
+
+    internal Task Conflicting { get; private set; } = Task.CompletedTask;
+
+    public event Action<LibraryRow>? Moved;
+
+    [ObservableProperty]
+    public partial string? Announcement { get; private set; }
+
+    [ObservableProperty]
+    public partial bool IsCheckingUpdates { get; private set; }
+
+    private readonly HashSet<Guid> _tagged = [];
+
+    private Task _tagging = Task.CompletedTask;
+    private int _conflictsRequest;
+
+    private string? _conflictsOf;
+
+    private int _ownMoves;
+
+    private string? _orderAnnouncement;
+
+    private (OverlapReport Report, ChosenLayers Layers)? _overlaps;
+
+    private OverlapGroups? _groups;
+    private HashSet<Guid> _portraitHolders = [];
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(OverlapsUnknown), nameof(ShowsNoOverlapMatch))]
+    public partial OverlapGroups? Overlapping { get; private set; }
+
+    public string? OverlapsUnknown => Overlapping is null ? Strings.Common_OverlapsNotAnalyzed : null;
+
+    public bool ShowsNoOverlapMatch => Overlapping is { IsEmpty: true, IsFiltered: true };
+
+    private int GlobalCount => _rows.Values.Count(row => row.ChosenAt?.Layer == Layer.Global);
 
     public EntryFilesViewModel EntryFiles { get; }
 
@@ -118,7 +217,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Search), nameof(SelectedStatusTab))]
+    [NotifyPropertyChangedFor(nameof(Search), nameof(SelectedStatusTab), nameof(ShowsOverlaps), nameof(ShowsCards), nameof(ShowsList), nameof(CanArrange))]
     public partial LibraryQuery Query { get; set; } = LibraryQuery.Default;
 
     public string Search
@@ -128,16 +227,16 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasSelection), nameof(OrderText), nameof(PageUpdateText), nameof(ReviewExplanation), nameof(PageChooseReason), nameof(CanViewInExplore), nameof(ProfileText))]
+    [NotifyPropertyChangedFor(nameof(HasSelection), nameof(OrderText), nameof(PageUpdateText), nameof(ReviewExplanation), nameof(PageChooseReason), nameof(CanViewInExplore), nameof(ProfileText), nameof(MoveLayerText))]
     public partial LibraryRow? SelectedRow { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsGridShown), nameof(ShowsTools))]
+    [NotifyPropertyChangedFor(nameof(IsGridShown), nameof(ShowsTools), nameof(ShowsCards), nameof(ShowsList), nameof(ShowsOverlaps), nameof(CanArrange))]
     public partial bool IsPageOpen { get; private set; }
 
     public bool IsGridShown => !IsPageOpen;
 
-    public bool ShowsTools => !IsEmpty && !IsPageOpen;
+    public bool ShowsTools => !IsPageOpen;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowsBulkBar))]
@@ -163,7 +262,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         ? details.OutcomeText
         : Localized.Format(Strings.Library_ReviewExplanation, SelectedRow?.ReviewReason ?? Strings.Common_ReviewRequired);
 
-    public string? PageChooseReason => SelectedRow is { ShowsReview: false, ChooseReason: { } reason } ? reason : null;
+    public string? PageChooseReason => SelectedRow is { NeedsApproval: false, ChooseReason: { } reason } ? reason : null;
 
     public bool CanViewInExplore => SelectedRow?.Origin == EntryOrigin.GameBanana;
 
@@ -192,25 +291,21 @@ public sealed partial class LibraryViewModel : ScreenViewModel
 
     public int SelectionCount => Selection.Count;
 
-    public bool HasBulkSelection => Selection.Count >= 2;
-
     public bool ShowsBulkBar => IsSelecting && Confirmation is null;
 
-    public string SelectionScope
-    {
-        get
-        {
-            var count = Selection.Count;
-            if (count > 0 && count == Rows.Count)
-            {
-                return Query.IsFiltered
-                    ? Localized.Format(Strings.Library_AllResultsSelected, count)
-                    : Localized.Format(Strings.Library_AllLibraryModsSelected, count);
-            }
+    public string SelectionCountText => SelectionCount == 1 ? Strings.Library_OneSelected : Localized.Format(Strings.Library_CountSelected, SelectionCount);
 
-            return count == 1 ? Strings.Library_1VisibleSelected : Localized.Format(Strings.Library_VisibleSelected, count);
-        }
-    }
+    public string TextBeforeCount => SplitAtCount()[0].Trim();
+
+    public string TextAfterCount => SplitAtCount()[^1].Trim();
+
+    private string[] SplitAtCount() => SelectionCountText.Split(SelectionCount.ToString(CultureInfo.CurrentCulture), 2);
+
+    public string ActivateInText => _state.Snapshot.Chosen is { } profile ? Localized.Format(Strings.Library_ActivateIn, profile.Name) : Strings.Library_Enable;
+
+    public bool CanSelectMore => SelectionCount < Rows.Count;
+
+    public string SelectVisibleText => Localized.Format(Strings.Library_SelectTheVisible, Rows.Count);
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowsBulkBar))]
@@ -224,11 +319,16 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(ActivateSelectionCommand), nameof(DeactivateSelectionCommand))]
     [NotifyCanExecuteChangedFor(nameof(RemoveSelectionCommand), nameof(ConfirmCommand), nameof(RetryFailedCommand))]
+    [NotifyCanExecuteChangedFor(nameof(ActivateAllCommand), nameof(DeactivateAllCommand))]
     public partial bool IsBusy { get; private set; }
 
-    public bool IsEmpty => _rows.Count == 0 && Rows.Count == 0;
+    public bool IsEmpty => _isRead && _rows.Count == 0 && Rows.Count == 0;
 
-    public bool IsFilteredEmpty => !IsEmpty && Rows.Count == 0;
+    public string NoModsText => _state.Snapshot.Chosen is { } profile
+        ? Localized.Format(Strings.Library_NoModsYetBody, profile.Name)
+        : Strings.Library_NoModsYetBodyNoProfile;
+
+    public bool IsFilteredEmpty => _rows.Count > 0 && Rows.Count == 0;
 
     public string Totals => string.Create(CultureInfo.InvariantCulture,
         $"{_rows.Count} {(_rows.Count == 1 ? Strings.Common_Mod : Strings.Common_Mods)} · {ChosenCount} {(ChosenCount == 1 ? Strings.Library_Chosen3 : Strings.Library_Chosen)}");
@@ -245,6 +345,8 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         ? Strings.Library_WithoutAnInstallationTheLibraryIs
         : null;
 
+    internal Task Toggling { get; private set; } = Task.CompletedTask;
+
     internal Task Loading { get; private set; } = Task.CompletedTask;
 
     private int ChosenCount => _rows.Values.Count(row => row.IsChosen);
@@ -258,8 +360,42 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         EntryFiles.OffersChanged += _offersChanged;
         OnIsolationChanged(this, new PropertyChangedEventArgs(null));
         _frozen = null;
+        AskMissing(_state.Snapshot);
         Show(_state.Snapshot);
         _state.Refresh();
+    }
+
+    private void AskMissing(AppSnapshot snapshot)
+    {
+        _images.AskAgain();
+        var untagged = new List<(LibraryRow Row, InstalledRelease Release)>();
+        foreach (var entry in snapshot.Entries)
+        {
+            if (entry.Release is not { } release || !_rows.TryGetValue(entry.Id, out var row))
+            {
+                continue;
+            }
+
+            if (row.Thumbnail is null)
+            {
+                _ = ShowThumbnailAsync(row, release);
+            }
+
+            if (row.Published is null)
+            {
+                _ = ShowPublicationAsync(row, release);
+            }
+
+            if (!_tagged.Contains(row.EntryId))
+            {
+                untagged.Add((row, release));
+            }
+        }
+
+        if (untagged.Count > 0 && _tagging.IsCompleted)
+        {
+            _tagging = ShowTagsAsync(untagged);
+        }
     }
 
     protected override void OnDeactivated()
@@ -269,6 +405,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         _installations.PropertyChanged -= OnInstallationChanged;
         EntryFiles.OffersChanged -= _offersChanged;
         _updates.ForgetDone();
+        Announcement = null;
     }
 
     [RelayCommand(CanExecute = nameof(CanImport), AllowConcurrentExecutions = false)]
@@ -321,13 +458,329 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     }
 
     [RelayCommand]
-    private void OpenOrder()
+    private void ShowLoadOrder()
     {
-        _navigator.NavigateTo(new OrderRoute());
-        if (SelectedRow is { ChosenAt: not null } row && _navigator.Current is Order.OrderViewModel order)
+        LeaveOverlaps();
+        IsListView = true;
+        Filters.Sort = Filters.SortOptions.First(option => option.Value == BarSort.Default);
+        IsPageOpen = false;
+    }
+
+    [RelayCommand]
+    private void BringFromOtherManager() => _overlays.Open(_installations.Selected is null ? new OnboardingRoute() : new ImportModsRoute());
+
+    [RelayCommand]
+    private void OpenExplore() => _navigator.NavigateTo(new ExploreRoute());
+
+    [RelayCommand]
+    private void SeeCollections()
+    {
+        _navigator.NavigateTo(new ExploreRoute());
+        if (_navigator.Current is ExploreViewModel explore)
         {
-            order.Reveal(row.EntryId);
+            explore.SelectedSection = ExploreViewModel.Sections.First(section => section.Value == CatalogSection.Collection);
+            explore.Search = "";
         }
+    }
+
+    [RelayCommand(CanExecute = nameof(CanRunAll))]
+    private Task ActivateAllAsync() =>
+        RunAsync(BulkAction.Activate, [.. _order.Select(id => _rows[id]).Where(row => !row.IsChosen && row.CannotChoose is null).Select(row => (row.EntryId, row.Name))]);
+
+    [RelayCommand(CanExecute = nameof(CanRunAll))]
+    private Task DeactivateAllAsync() =>
+        RunAsync(BulkAction.Deactivate, [.. _order.Select(id => _rows[id]).Where(row => row.IsChosen).Select(row => (row.EntryId, row.Name))]);
+
+    private bool CanRunAll() => !IsBusy && ReadOnlyReason is null;
+
+    [RelayCommand(AllowConcurrentExecutions = false)]
+    private async Task CheckUpdatesAsync()
+    {
+        IsCheckingUpdates = true;
+        Announcement = null;
+        try
+        {
+            var found = await _updates.CheckAllAsync(_state.Snapshot.Entries, _loads);
+            Announcement = found switch
+            {
+                0 => Strings.Library_NoNewVersions,
+                1 => Strings.Library_OneNewVersion,
+                _ => Localized.Format(Strings.Library_NewVersions, found),
+            };
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        finally
+        {
+            IsCheckingUpdates = false;
+            _state.Refresh();
+        }
+    }
+
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task MoveUpAsync(LibraryRow? row)
+    {
+        if ((row ?? SelectedRow) is not { CanGoUp: true, ChosenAt: { } at } target || Neighbor(target, -1) is not { ChosenAt: { } before })
+        {
+            return Task.CompletedTask;
+        }
+
+        return MoveAsync(target, before.Layer == at.Layer ? before : new Placement(Layer.Global, GlobalCount));
+    }
+
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task MoveDownAsync(LibraryRow? row)
+    {
+        if ((row ?? SelectedRow) is not { CanGoDown: true, ChosenAt: { } at } target || Neighbor(target, 1) is not { ChosenAt: { } after })
+        {
+            return Task.CompletedTask;
+        }
+
+        return MoveAsync(target, after.Layer == at.Layer ? after : new Placement(Layer.Profile, 0));
+    }
+
+    [RelayCommand]
+    private Task MoveLayerAsync()
+    {
+        if (SelectedRow is not { ChosenAt: { } at } row)
+        {
+            return Task.CompletedTask;
+        }
+
+        return MoveAsync(row, at.Layer == Layer.Global ? new Placement(Layer.Profile, 0) : new Placement(Layer.Global, GlobalCount));
+    }
+
+    public string MoveLayerText => SelectedRow?.IsInGlobal == true ? Strings.Order_MoveToProfile : Strings.Order_MoveToGlobal;
+
+    public Task DropAsync(LibraryRow dragged, LibraryRow target)
+    {
+        ArgumentNullException.ThrowIfNull(dragged);
+        ArgumentNullException.ThrowIfNull(target);
+        return CanReorder && dragged != target && dragged.ChosenAt is not null && target.ChosenAt is { } to
+            ? MoveAsync(dragged, dragged.IsInGlobal && to.Layer == Layer.Profile ? to with { Position = to.Position + 1 } : to)
+            : Task.CompletedTask;
+    }
+
+    private LibraryRow? Neighbor(LibraryRow row, int step)
+    {
+        for (var i = Rows.IndexOf(row) + step; i >= 0 && i < Rows.Count; i += step)
+        {
+            if (Rows[i].ChosenAt is not null)
+            {
+                return Rows[i];
+            }
+        }
+
+        return null;
+    }
+
+    private Task MoveAsync(LibraryRow row, Placement to) => Moving = RunMoveAsync([row], _ => to);
+
+    private async Task RunMoveAsync(List<LibraryRow> rows, Func<int, Placement> to, string? done = null)
+    {
+        var row = rows[0];
+        if (to(0).Layer == Layer.Global && !row.IsInGlobal && GlobalCount >= SlotAllocator.GlobalCapacity)
+        {
+            Notice = Localized.Format(Strings.Order_TheOrderDidNotChange, SlotAllocator.GlobalCapacity, SlotAllocator.GlobalCapacity);
+            return;
+        }
+
+        var moved = 0;
+        _ownMoves++;
+        try
+        {
+            ChosenLayers? chosen = null;
+            for (var i = 0; i < rows.Count; i++)
+            {
+                chosen = await _edit.ExecuteAsync(new MoveEntry(rows[i].EntryId, to(i).Layer, to(i).Position), _loads);
+                moved++;
+            }
+
+            Notice = null;
+            if (done is not null)
+            {
+                Announcement = _orderAnnouncement = done;
+            }
+            else if (chosen!.PlacementOf(row.EntryId) is { } now)
+            {
+                var number = (now.Layer == Layer.Global ? 0 : chosen.EntriesOf(Layer.Global).Count) + now.Position + 1;
+                var text = (row.IsInGlobal, now.Layer) switch
+                {
+                    (false, Layer.Global) => Strings.Library_MovedIntoGlobal,
+                    (true, Layer.Profile) => Strings.Library_MovedOutOfGlobal,
+                    _ => Strings.Library_MovedTo,
+                };
+                Announcement = _orderAnnouncement = Localized.Format(text, row.Name, number);
+            }
+
+            _frozen = null;
+            await _apply.RequestAsync();
+        }
+        catch (InvalidOperationException exception)
+        {
+            Notice = moved == 0
+                ? Localized.Format(Strings.Order_TheOrderDidNotChange2, FailureTexts.Of(exception))
+                : Localized.Format(moved == 1 ? Strings.Library_MovedOnlyOne : Strings.Library_MovedOnly, moved, rows.Count, FailureTexts.Of(exception));
+            if (moved > 0)
+            {
+                if (Announcement is not null && Announcement == _orderAnnouncement)
+                {
+                    Announcement = null;
+                }
+
+                _frozen = null;
+                await _apply.RequestAsync();
+            }
+        }
+        finally
+        {
+            if (done is null)
+            {
+                SelectedRow = row;
+            }
+
+            _state.Refresh();
+            await _state.Refreshing;
+            _ownMoves--;
+        }
+
+        if (done is null)
+        {
+            Moved?.Invoke(row);
+        }
+    }
+
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task ShowHudPortraitsAsync() => InTurnAsync(() =>
+        Overlapping?.Portraits is { CanChange: true, HudOnTop: false } portraits && RowsOf(portraits.Huds) is { Count: > 0 } huds
+            ? RunMoveAsync(huds, index => new Placement(Layer.Profile, index), portraits.HudsChosen)
+            : Task.CompletedTask);
+
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task ShowSkinPortraitsAsync() => InTurnAsync(() =>
+        Overlapping?.Portraits is { CanChange: true, SkinsOnTop: false } portraits && RowsOf(portraits.Huds) is { Count: > 0 } huds
+            ? RunMoveAsync(huds, _ => new Placement(Layer.Profile, _rows.Values.Count(row => row.ChosenAt?.Layer == Layer.Profile) - 1), Strings.Library_PortraitsNowSkins)
+            : Task.CompletedTask);
+
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task UseThoseOfAsync(SharedPair? pair) => InTurnAsync(() =>
+        pair is { CanSwap: true } && _rows.GetValueOrDefault(pair.Covered) is { } covered && _rows.GetValueOrDefault(pair.Shown)?.ChosenAt is { } shown
+            ? RunMoveAsync([covered], _ => shown, Localized.Format(Strings.Library_FilesNowFirst, covered.Name))
+            : Task.CompletedTask);
+
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task MoveToProfileAsync(Guid? entryId) => InTurnAsync(() =>
+        entryId is { } id && _rows.GetValueOrDefault(id) is { IsInGlobal: true } row ? RunMoveAsync([row], _ => new Placement(Layer.Profile, 0)) : Task.CompletedTask);
+
+    private Task InTurnAsync(Func<Task> move)
+    {
+        var before = Moving;
+        return Moving = RunAsync();
+
+        async Task RunAsync()
+        {
+            await Task.WhenAny(before);
+            try
+            {
+                await move();
+                await Task.WhenAny(Conflicting);
+            }
+            finally
+            {
+                Settled?.Invoke();
+            }
+        }
+    }
+
+    public event Action? Settled;
+
+    private List<LibraryRow> RowsOf(IEnumerable<Guid> entries) => [.. entries.Select(id => _rows.GetValueOrDefault(id)).OfType<LibraryRow>()];
+
+    private void LeaveOverlaps()
+    {
+        if (Query.Status == StatusFilter.Conflicts)
+        {
+            Query = Query with { Status = StatusFilter.All };
+        }
+    }
+
+    private async Task ShowConflictsAsync()
+    {
+        var chosen = string.Join('|', _state.Snapshot.Entries
+            .Select(entry => (Entry: entry, At: _rows.GetValueOrDefault(entry.Id)?.ChosenAt))
+            .Where(pair => pair.At is not null)
+            .OrderBy(pair => (pair.At!.Value.Layer, pair.At.Value.Position))
+            .Select(pair => pair.At!.Value.Layer + ":" + pair.Entry.Id + ":" + string.Join(',', pair.Entry.Selection?.Sets.Select(set => set.Id) ?? [])));
+        if (chosen == _conflictsOf)
+        {
+            return;
+        }
+
+        if (_conflictsOf is not null && _ownMoves == 0 && Announcement is not null && Announcement == _orderAnnouncement)
+        {
+            Announcement = null;
+        }
+
+        _conflictsOf = chosen;
+        var request = ++_conflictsRequest;
+        (OverlapReport Report, ChosenLayers Layers)? found;
+        try
+        {
+            found = await Task.Run(_details.ChosenOverlaps);
+        }
+#pragma warning disable CA1031
+        catch (Exception exception) when (exception is not OperationCanceledException)
+#pragma warning restore CA1031
+        {
+            found = null;
+            _conflictsOf = null;
+        }
+
+        if (request != _conflictsRequest)
+        {
+            return;
+        }
+
+        _overlaps = found;
+        ShowOverlaps();
+    }
+
+    private void ShowOverlaps()
+    {
+        _groups = _overlaps is { } known ? OverlapGroups.Of(known.Report, _rows, known.Layers) : null;
+        _portraitHolders = _overlaps is { } holders ? [.. holders.Report.PortraitHolders.SelectMany(copies => copies.Select(copy => copy.EntryId))] : [];
+        var found = _overlaps is { } report && _groups is { } groups
+            ? ModConflict.Of(report.Report, _rows.Values.ToDictionary(row => row.EntryId, row => row.Name), groups)
+            : [];
+        foreach (var row in _rows.Values)
+        {
+            row.Conflict = row.IsChosen ? found.GetValueOrDefault(row.EntryId) : null;
+        }
+
+        RefreshTabs();
+        if (Query.Status == StatusFilter.Conflicts)
+        {
+            ShowRows();
+        }
+    }
+
+    private void ShowOverlapping()
+    {
+        var next = _groups is not { } groups ? null
+            : Query.Search.Trim().Length > 0 || Query.HasBarFilters ? groups.Where(id => _rows.GetValueOrDefault(id) is { } row && Query.Finds(row))
+            : groups;
+        if (next is null ? Overlapping is null : next.Matches(Overlapping))
+        {
+            return;
+        }
+
+        if (next is not null && Overlapping is { } now && now.Pairs.SequenceEqual(next.Pairs))
+        {
+            next = next with { Pairs = now.Pairs };
+        }
+
+        Overlapping = next;
     }
 
     [RelayCommand(CanExecute = nameof(CanDecide))]
@@ -438,6 +891,11 @@ public sealed partial class LibraryViewModel : ScreenViewModel
 
     public void Reveal(Guid entryId)
     {
+        if (IsSelecting)
+        {
+            LeaveSelecting();
+        }
+
         ClearFilters();
         if (_rows.GetValueOrDefault(entryId) is { } row)
         {
@@ -445,10 +903,18 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         }
     }
 
+    private void LeaveSelecting()
+    {
+        IsSelecting = false;
+        Selection.Clear();
+        Confirmation = null;
+        OnSelectionChanged();
+    }
+
     [RelayCommand]
     private void OpenPage(LibraryRow? row)
     {
-        if ((row ?? SelectedRow) is not { } target)
+        if (IsSelecting || (row ?? SelectedRow) is not { } target)
         {
             return;
         }
@@ -467,12 +933,17 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     [RelayCommand]
     private void ToggleSelecting()
     {
+        LeaveOverlaps();
+        IsListView = false;
         IsSelecting = !IsSelecting;
         Selection.Clear();
         Confirmation = null;
 
         OnSelectionChanged();
     }
+
+    [RelayCommand]
+    private void SelectAllVisible() => Selection.SelectAll();
 
     [RelayCommand]
     private Task UpdateRowAsync(LibraryRow? row) =>
@@ -544,6 +1015,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
                 row = new LibraryRow(entry.Id, entry.Name, entry.Sets.Sum(set => set.Size))
                 {
                     Origin = entry.Release is null ? EntryOrigin.Local : EntryOrigin.GameBanana,
+                    IsSound = entry.Release?.Item.Section == CatalogSection.Sound,
                 };
                 row.ChosenToggled += OnChosenToggled;
                 row.PropertyChanged += OnRowChanged;
@@ -556,8 +1028,9 @@ public sealed partial class LibraryViewModel : ScreenViewModel
                 }
             }
 
+            row.ChangedAt = entry.Release?.InstalledAt ?? entry.ImportedAt;
             var before = row.CannotChoose;
-            row.Update(snapshot.Facts.GetValueOrDefault(entry.Id), snapshot.ObservedAt);
+            row.Update(snapshot.Facts.GetValueOrDefault(entry.Id), snapshot.ObservedAt, snapshot.IsWriting);
             row.UpdateText = EntryFiles.BadgeOf(entry);
             if (row.CannotChoose == ChoiceBlock.ReviewRequired && (before != row.CannotChoose || row.ReviewReason is null))
             {
@@ -567,7 +1040,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
 
         if (added.Count > 0)
         {
-            _ = ShowDownloadsAsync(added);
+            _tagging = Task.WhenAll(_tagging, ShowTagsAsync(added));
         }
 
         foreach (var gone in _rows.Keys.Where(id => !present.Contains(id)).ToList())
@@ -578,10 +1051,25 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         }
 
         _order = [.. snapshot.Entries.Select(entry => entry.Id)];
+        _isRead |= !ReferenceEquals(snapshot, AppSnapshot.Empty);
+        if (_rows.Count == 0)
+        {
+            IsSelecting = false;
+            if (Query.IsFiltered)
+            {
+                ClearFilters();
+            }
+        }
+
         OfferFilters();
         ShowStages(snapshot);
         ShowRows();
+        Conflicting = ShowConflictsAsync();
+        OnPropertyChanged(nameof(CanReorder));
         OnPropertyChanged(nameof(IsEmpty));
+        OnPropertyChanged(nameof(CanArrange));
+        OnPropertyChanged(nameof(NoModsText));
+        OnPropertyChanged(nameof(ActivateInText));
         OnPropertyChanged(nameof(Totals));
         OnPropertyChanged(nameof(OrderText));
         if (SelectedRow is { } selected && _rows.ContainsKey(selected.EntryId))
@@ -622,21 +1110,26 @@ public sealed partial class LibraryViewModel : ScreenViewModel
 
     private void RefreshTabs()
     {
+        ShowOverlapping();
         var rows = _rows.Values.ToList();
-        var attention = Query.CountIn(StatusFilter.NeedsAttention, rows);
-        var shown = StatusTabs.FirstOrDefault(tab => tab.Value == StatusFilter.NeedsAttention);
-        if (shown is null && (attention > 0 || Query.Status == StatusFilter.NeedsAttention))
+        int CountOf(StatusFilter status) => status == StatusFilter.Conflicts ? Overlapping?.Count ?? 0 : Query.CountIn(status, rows);
+        foreach (var optional in (StatusFilter[])[StatusFilter.Conflicts, StatusFilter.NeedsAttention])
         {
-            StatusTabs.Add(new(StatusFilter.NeedsAttention));
-        }
-        else if (shown is not null && attention == 0 && Query.Status != StatusFilter.NeedsAttention)
-        {
-            StatusTabs.Remove(shown);
+            var count = CountOf(optional);
+            var shown = StatusTabs.FirstOrDefault(tab => tab.Value == optional);
+            if (shown is null && (count > 0 || Query.Status == optional))
+            {
+                StatusTabs.Insert(optional == StatusFilter.Conflicts ? 3 : StatusTabs.Count, new(optional));
+            }
+            else if (shown is not null && count == 0 && Query.Status != optional)
+            {
+                StatusTabs.Remove(shown);
+            }
         }
 
         foreach (var tab in StatusTabs)
         {
-            tab.Count = tab.Value == StatusFilter.NeedsAttention ? attention : Query.CountIn(tab.Value, rows);
+            tab.Count = CountOf(tab.Value);
         }
     }
 
@@ -661,13 +1154,12 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     {
         try
         {
-            row.Thumbnail = await _images.ForAsync(release, CancellationToken.None);
+            row.Thumbnail = await _images.ForAsync(release, CancellationToken.None) ?? row.Thumbnail;
         }
 #pragma warning disable CA1031
         catch (Exception exception) when (exception is not OperationCanceledException)
 #pragma warning restore CA1031
         {
-            row.Thumbnail = null;
         }
     }
 
@@ -690,13 +1182,17 @@ public sealed partial class LibraryViewModel : ScreenViewModel
             return;
         }
 
-        row.Hero = publication.Hero;
-        row.HeroIcon = publication.HeroIcon;
-        row.Kind = publication.Kind;
+        if (!_tagged.Contains(row.EntryId))
+        {
+            row.Hero = publication.Hero;
+            row.HeroIcon = publication.HeroIcon;
+            row.Kind = publication.Kind;
+        }
+
         row.Author = publication.Item.Author;
         row.Published = publication.Item;
         OfferFilters();
-        if (Query.HasBarFilters || Query.Search.Trim().Length > 0 || Query.Sort is BarSort.Trending)
+        if (Query.HasBarFilters || Query.Search.Trim().Length > 0)
         {
             ShowRows();
         }
@@ -707,15 +1203,37 @@ public sealed partial class LibraryViewModel : ScreenViewModel
             .Select(group => new FilterChoice(group.Key, group.Key, group.Select(row => row.HeroIcon).OfType<Uri>().FirstOrDefault()))],
         [.. _rows.Values.Select(row => row.KindKey).OfType<string>().Distinct(StringComparer.Ordinal).Select(key => new FilterChoice(key, LibraryQuery.KindText(key)))]);
 
-    private async Task ShowDownloadsAsync(IReadOnlyList<(LibraryRow Row, InstalledRelease Release)> rows)
+    private async Task ShowTagsAsync(IReadOnlyList<(LibraryRow Row, InstalledRelease Release)> rows)
     {
-        var found = await _images.DownloadsAsync([.. rows.Select(pair => pair.Release.Item)], CancellationToken.None);
+        try
+        {
+            await foreach (var found in _images.TagsAsync([.. rows.Select(pair => pair.Release.Item)], CancellationToken.None))
+            {
+                ShowTags(rows, found);
+            }
+        }
+#pragma warning disable CA1031
+        catch (Exception exception) when (exception is not OperationCanceledException)
+#pragma warning restore CA1031
+        {
+        }
+    }
+
+    private void ShowTags(IReadOnlyList<(LibraryRow Row, InstalledRelease Release)> rows, IReadOnlyDictionary<ProviderItemId, CatalogTag> found)
+    {
         foreach (var (row, release) in rows)
         {
-            row.Downloads = found.TryGetValue(release.Item, out var downloads) ? downloads : row.Downloads;
+            if (found.TryGetValue(release.Item, out var tag) && _rows.GetValueOrDefault(row.EntryId) == row)
+            {
+                _tagged.Add(row.EntryId);
+                row.Hero = tag.Hero;
+                row.HeroIcon = tag.HeroIcon ?? row.HeroIcon;
+                row.Kind = tag.Kind;
+            }
         }
 
-        if (Query.Sort == BarSort.MostDownloaded)
+        OfferFilters();
+        if (Query.HasBarFilters)
         {
             ShowRows();
         }
@@ -723,6 +1241,14 @@ public sealed partial class LibraryViewModel : ScreenViewModel
 
     partial void OnQueryChanged(LibraryQuery value)
     {
+        if (value.Status == StatusFilter.Conflicts && IsSelecting)
+        {
+            LeaveSelecting();
+        }
+
+        OnPropertyChanged(nameof(CanReorder));
+        OnPropertyChanged(nameof(ReorderHint));
+        Announcement = null;
         _frozen = null;
         RefreshTabs();
         ShowRows();
@@ -768,12 +1294,14 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         IsBusy = true;
         try
         {
-            var results = new List<BulkItemResult>(targets.Count);
-            foreach (var (entryId, name) in targets)
+            var ranks = action == BulkAction.Activate ? await _ranks.ExecuteAsync(CancellationToken.None) : null;
+            var failures = new Dictionary<Guid, string?>(targets.Count);
+            foreach (var target in targets)
             {
-                results.Add(new BulkItemResult(entryId, name, await FailureOfAsync(action, entryId)));
+                failures[target.EntryId] = await FailureOfAsync(action, target.EntryId, ranks?.Activate(target.EntryId));
             }
 
+            var results = targets.Select(target => new BulkItemResult(target.EntryId, target.Name, failures[target.EntryId])).ToList();
             Outcome = retry && Outcome is { } previous ? previous.Merge(results) : new BulkOutcome(action, results);
             if (action != BulkAction.Approve)
             {
@@ -787,7 +1315,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         }
     }
 
-    private async Task<string?> FailureOfAsync(BulkAction action, Guid entryId)
+    private async Task<string?> FailureOfAsync(BulkAction action, Guid entryId, ActivateEntry? activate)
     {
         var cancellationToken = CancellationToken.None;
         try
@@ -795,7 +1323,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
             switch (action)
             {
                 case BulkAction.Activate:
-                    await _edit.ExecuteAsync(new ActivateEntry(entryId), cancellationToken);
+                    await _edit.ExecuteAsync(activate ?? new ActivateEntry(entryId), cancellationToken);
                     return null;
                 case BulkAction.Deactivate:
                     await _edit.ExecuteAsync(new DeactivateEntry(entryId), cancellationToken);
@@ -867,7 +1395,13 @@ public sealed partial class LibraryViewModel : ScreenViewModel
 
     private async void OnChosenToggled(LibraryRow row, bool chosen)
     {
-        if (!await RunOrderAsync(chosen ? new ActivateEntry(row.EntryId) : new DeactivateEntry(row.EntryId)))
+        await (Toggling = ToggleAsync(Toggling, row, chosen));
+    }
+
+    private async Task ToggleAsync(Task before, LibraryRow row, bool chosen)
+    {
+        await before.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing | ConfigureAwaitOptions.ContinueOnCapturedContext);
+        if (!await RunOrderAsync(chosen ? (await _ranks.ExecuteAsync(CancellationToken.None)).Activate(row.EntryId) : new DeactivateEntry(row.EntryId)))
         {
             row.Revert(!chosen);
         }
@@ -877,7 +1411,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     {
         try
         {
-            await _edit.ExecuteAsync(order, _loads);
+            await _edit.ExecuteAsync(order, CancellationToken.None);
             Notice = null;
             await _apply.RequestAsync();
             return true;
@@ -906,7 +1440,11 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         }
     }
 
-    private void OnInstallationChanged(object? sender, PropertyChangedEventArgs e) => OnPropertyChanged(nameof(ReadOnlyReason));
+    private void OnInstallationChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        OnPropertyChanged(nameof(ReadOnlyReason));
+        OnPropertyChanged(nameof(CanReorder));
+    }
 
     private void OnIsolationChanged(object? sender, PropertyChangedEventArgs e)
     {
@@ -935,6 +1473,11 @@ public sealed partial class LibraryViewModel : ScreenViewModel
             RefreshTabs();
         }
 
+        if (e.PropertyName == nameof(LibraryRow.Kind) && sender is LibraryRow { IsChosen: true } changed && _portraitHolders.Contains(changed.EntryId))
+        {
+            ShowOverlaps();
+        }
+
         if (sender == SelectedRow && e.PropertyName is nameof(LibraryRow.ReviewReason) or nameof(LibraryRow.Stage) or nameof(LibraryRow.CannotChoose) or nameof(LibraryRow.IsChosen))
         {
             OnPropertyChanged(nameof(ReviewExplanation));
@@ -946,13 +1489,14 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     private void ShowRows()
     {
         _frozen ??= _rows.Values.ToDictionary(row => row.EntryId, row => (row.IsChosen, row.ChosenAt));
-        var visible = Query.Apply(_order.Select(id => _rows[id]), _frozen);
+        var visible = Query.Apply(_order.Select(id => _rows[id]), _frozen, sortsNow: IsListView);
         for (var i = 0; i < visible.Count; i++)
         {
             visible[i].Position = i + 1;
             visible[i].Total = visible.Count;
         }
 
+        ShowPlaces(visible);
         if (visible.SequenceEqual(Rows))
         {
             return;
@@ -987,6 +1531,42 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         }
 
         OnSelectionChanged();
+        if (IsListView && current is not null && SelectedRow is null && visible.Contains(current))
+        {
+            SelectedRow = current;
+        }
+    }
+
+    private void ShowPlaces(IReadOnlyList<LibraryRow> visible)
+    {
+        var global = GlobalCount;
+        var reorder = CanReorder;
+        foreach (var row in _rows.Values)
+        {
+            row.LoadNumber = row.ChosenAt is { } at ? (at.Layer == Layer.Global ? 0 : global) + at.Position + 1 : null;
+            row.CanReorder = false;
+            row.CanGoUp = false;
+            row.CanGoDown = false;
+            row.StartsDeactivated = false;
+        }
+
+        if (Query.Sort == BarSort.Default && visible.Any(row => row.ChosenAt is not null) && visible.FirstOrDefault(row => row.ChosenAt is null) is { } off)
+        {
+            off.StartsDeactivated = true;
+        }
+
+        LibraryRow? previous = null;
+        foreach (var row in visible.Where(row => reorder && row.ChosenAt is not null))
+        {
+            row.CanReorder = true;
+            if (previous is not null)
+            {
+                row.CanGoUp = true;
+                previous.CanGoDown = true;
+            }
+
+            previous = row;
+        }
     }
 
     private void OnSelectionChanged()
@@ -1013,9 +1593,12 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         }
 
         OnPropertyChanged(nameof(SelectionCount));
-        OnPropertyChanged(nameof(HasBulkSelection));
         OnPropertyChanged(nameof(ShowsBulkBar));
-        OnPropertyChanged(nameof(SelectionScope));
+        OnPropertyChanged(nameof(SelectionCountText));
+        OnPropertyChanged(nameof(TextBeforeCount));
+        OnPropertyChanged(nameof(TextAfterCount));
+        OnPropertyChanged(nameof(CanSelectMore));
+        OnPropertyChanged(nameof(SelectVisibleText));
         ActivateSelectionCommand.NotifyCanExecuteChanged();
         DeactivateSelectionCommand.NotifyCanExecuteChanged();
         RemoveSelectionCommand.NotifyCanExecuteChanged();
@@ -1036,7 +1619,8 @@ public sealed partial class LibraryViewModel : ScreenViewModel
             return;
         }
 
-        var details = await Task.Run(() => _details.Read(row.EntryId), _loads);
+        var activate = row.IsChosen ? null : (await _ranks.ExecuteAsync(_loads)).Activate(row.EntryId);
+        var details = await Task.Run(() => _details.Read(row.EntryId, activate), _loads);
         if (request == _detailsRequest && SelectedRow == row && !_loads.IsCancellationRequested)
         {
             Details = details;

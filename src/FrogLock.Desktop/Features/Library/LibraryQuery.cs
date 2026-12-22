@@ -16,6 +16,8 @@ public enum StatusFilter
     NotChosen,
 
     NeedsAttention,
+
+    Conflicts,
 }
 
 public enum EntryOrigin
@@ -23,6 +25,8 @@ public enum EntryOrigin
     Local,
     GameBanana,
 }
+
+public sealed record ViewChoice(bool IsList, string Text);
 
 public sealed partial class StatusTab(StatusFilter value) : ObservableObject
 {
@@ -33,6 +37,7 @@ public sealed partial class StatusTab(StatusFilter value) : ObservableObject
         StatusFilter.Chosen => Strings.Library_Chosen2,
         StatusFilter.NotChosen => Strings.Library_NotChosen,
         StatusFilter.NeedsAttention => Strings.Library_WithNotices,
+        StatusFilter.Conflicts => Strings.Library_Conflicts,
         _ => Strings.Common_All,
     };
 
@@ -78,20 +83,24 @@ public sealed record LibraryQuery(string Search, StatusFilter Status, BarSort So
         return rows.Count(row => probe.Matches(row, term, row.IsChosen));
     }
 
-    public List<LibraryRow> Apply(IEnumerable<LibraryRow> inLibraryOrder, IReadOnlyDictionary<Guid, (bool Chosen, Placement? At)>? frozen = null)
+    public List<LibraryRow> Apply(IEnumerable<LibraryRow> inLibraryOrder, IReadOnlyDictionary<Guid, (bool Chosen, Placement? At)>? frozen = null, bool sortsNow = false)
     {
         var term = Search.Trim();
         (bool Chosen, Placement? At) Facts(LibraryRow row) => frozen is not null && frozen.TryGetValue(row.EntryId, out var known) ? known : (row.IsChosen, row.ChosenAt);
         var matching = inLibraryOrder.Where(row => Matches(row, term, Facts(row).Chosen)).ToList();
-        var newest = matching.Select(row => row.Published?.Added).Max() ?? DateTimeOffset.UnixEpoch;
-        var oldest = matching.Select(row => row.Published?.Added).Min() ?? DateTimeOffset.UnixEpoch;
         return Sort switch
         {
             BarSort.Newest => [.. Enumerable.Reverse(matching)],
-            BarSort.Trending => [.. matching.OrderByDescending(row => row.Published is { } shown ? CatalogIndex.TrendScore(shown, newest, oldest) : -1)],
-            BarSort.MostDownloaded => [.. matching.OrderByDescending(row => row.Downloads ?? -1)],
-            _ => [.. matching.OrderBy(row => Facts(row) is (true, { } at) ? ((int)at.Layer, at.Position) : (int.MaxValue, 0))],
+            BarSort.Name => [.. matching.OrderBy(row => row.Name, StringComparer.CurrentCultureIgnoreCase)],
+            BarSort.Updated => [.. matching.OrderByDescending(row => row.ChangedAt)],
+            _ => [.. matching.OrderBy(row => (sortsNow ? (row.IsChosen, row.ChosenAt) : Facts(row)) is (true, { } at) ? ((int)at.Layer, at.Position) : (int.MaxValue, 0))],
         };
+    }
+
+    public bool Finds(LibraryRow row)
+    {
+        ArgumentNullException.ThrowIfNull(row);
+        return (this with { Status = StatusFilter.All }).Matches(row, Search.Trim(), row.IsChosen);
     }
 
     internal static bool NeedsAttention(LibraryRow row) =>
@@ -108,6 +117,7 @@ public sealed record LibraryQuery(string Search, StatusFilter Status, BarSort So
             StatusFilter.Chosen => chosen,
             StatusFilter.NotChosen => !chosen,
             StatusFilter.NeedsAttention => NeedsAttention(row),
+            StatusFilter.Conflicts => chosen && row.HasConflict,
             _ => true,
         }
         && MatchesChosen(row)

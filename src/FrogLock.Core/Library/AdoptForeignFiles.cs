@@ -51,7 +51,7 @@ public sealed class AdoptForeignFiles(OperationQueue queue)
         return null;
     }
 
-    private static bool IsChunk(string fileName) =>
+    internal static bool IsChunk(string fileName) =>
         fileName.Length > 8
         && fileName.EndsWith(".vpk", StringComparison.OrdinalIgnoreCase)
         && fileName[^8] == '_'

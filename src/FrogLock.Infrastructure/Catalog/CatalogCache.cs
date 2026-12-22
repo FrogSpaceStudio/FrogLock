@@ -196,7 +196,16 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
         }
     }
 
-    public async Task<ModProfile> GetProfileAsync(ProviderItemId item, CancellationToken cancellationToken)
+    public Task<IReadOnlyDictionary<long, ModRelease>> GetReleasesAsync(CatalogSection section, IReadOnlyList<long> ids, CancellationToken cancellationToken) =>
+        _inner.GetReleasesAsync(section, ids, cancellationToken);
+
+    public Task<ModProfile> GetProfileAsync(ProviderItemId item, CancellationToken cancellationToken) =>
+        ProfileAsync(item, _inner.GetProfileAsync, cancellationToken);
+
+    public Task<ModProfile> PreviewProfileAsync(ProviderItemId item, CancellationToken cancellationToken) =>
+        ProfileAsync(item, _inner.PreviewProfileAsync, cancellationToken);
+
+    private async Task<ModProfile> ProfileAsync(ProviderItemId item, Func<ProviderItemId, CancellationToken, Task<ModProfile>> ask, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(item);
         var cached = await Task.Run(() => ReadProfile(item), cancellationToken);
@@ -208,7 +217,7 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
         ModProfile profile;
         try
         {
-            profile = await _inner.GetProfileAsync(item, cancellationToken);
+            profile = await ask(item, cancellationToken);
         }
         catch (CatalogUnavailableException exception) when (exception.Failure.Kind is CatalogFailureKind.NotFound or CatalogFailureKind.Retired)
         {
@@ -230,8 +239,25 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
         return saved ? profile : profile with { Freshness = profile.Freshness with { NotSaved = true } };
     }
 
-    public Task<ResolvedDownload> ResolveDownloadAsync(ProviderItemId item, ProviderFileId file, CancellationToken cancellationToken) =>
-        _inner.ResolveDownloadAsync(item, file, cancellationToken);
+    public async Task<ResolvedDownload> ResolveDownloadAsync(ProviderItemId item, ProviderFileId file, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var resolved = await _inner.ResolveDownloadAsync(item, file, cancellationToken);
+            if (await Task.Run(() => TryReadProfile(item), cancellationToken) is { } saved
+                && saved.Release.Files.Any(known => known.Id == file && (known.Size != resolved.Size || known.Md5Hint != resolved.Md5Hint)))
+            {
+                await TrySaveAsync(batch => AgeProfile(batch, item), CancellationToken.None);
+            }
+
+            return resolved;
+        }
+        catch (CatalogUnavailableException exception) when (exception.Failure.Kind == CatalogFailureKind.FileWithdrawn)
+        {
+            await TrySaveAsync(batch => AgeProfile(batch, item), CancellationToken.None);
+            throw;
+        }
+    }
 
     public Task<ProviderListing> ListAsync(CatalogSection section, CatalogSort sort, int page, int perPage, CancellationToken cancellationToken) =>
         _inner.ListAsync(section, sort, page, perPage, cancellationToken);
@@ -597,6 +623,19 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
             : null;
     }
 
+    private ModProfile? TryReadProfile(ProviderItemId item)
+    {
+        try
+        {
+            return ReadProfile(item);
+        }
+        catch (Exception exception) when (exception is SqliteException or CatalogStorageException)
+        {
+            NotReadLog(_logger, exception);
+            return null;
+        }
+    }
+
     private ModProfile? ReadProfile(ProviderItemId item)
     {
         using var connection = _database.OpenRead();
@@ -657,6 +696,18 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
         command.Parameters.AddWithValue("$size", page.PageSize);
         command.Parameters.AddWithValue("$isLast", page.IsLastPage ? 1 : 0);
         command.Parameters.AddWithValue("$savedAt", savedAt);
+        command.ExecuteNonQuery();
+    }
+
+    private void AgeProfile(WriteTransaction batch, ProviderItemId item)
+    {
+        using var command = SqliteWriteQueue.Command(batch, """
+            UPDATE provider_release SET saved_at = min(saved_at, $at) WHERE provider = $provider AND section = $section AND item_id = $id;
+            """);
+        command.Parameters.AddWithValue("$at", (_time.GetUtcNow() - ProfileFresh).ToUnixTimeMilliseconds());
+        command.Parameters.AddWithValue("$provider", item.Provider.ToString());
+        command.Parameters.AddWithValue("$section", item.Section.ToString());
+        command.Parameters.AddWithValue("$id", item.Id);
         command.ExecuteNonQuery();
     }
 
@@ -860,6 +911,9 @@ internal sealed partial class CatalogCache : ICatalogProvider, ILocalCatalog, ID
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "No se pudo guardar en la caché del catálogo; lo recibido se muestra igual")]
     private static partial void NotSavedLog(ILogger logger, Exception exception);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "No se pudo leer la ficha guardada; la descarga sigue con lo que dice el proveedor")]
+    private static partial void NotReadLog(ILogger logger, Exception exception);
 }
 
 [JsonSourceGenerationOptions(UseStringEnumConverter = true, MaxDepth = 16)]

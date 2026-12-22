@@ -7,6 +7,8 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using FrogLock.Desktop.Shell;
+using FrogLock.Desktop.Theme;
 
 namespace FrogLock.Desktop.Features.Explore;
 
@@ -28,11 +30,17 @@ public sealed partial class CatalogGrid : UserControl
 
     public static readonly StyledProperty<bool> ShowsImagesProperty = AvaloniaProperty.Register<CatalogGrid, bool>(nameof(ShowsImages), true);
 
+    public static readonly StyledProperty<bool> IsSwitchingProperty = AvaloniaProperty.Register<CatalogGrid, bool>(nameof(IsSwitching));
+
     public static readonly StyledProperty<int> ColumnsProperty = AvaloniaProperty.Register<CatalogGrid, int>(nameof(Columns), 4);
 
     private const double NearEnd = 1.5;
 
+    private const double AlmostGone = 0.6;
+
     private bool _arranging;
+
+    private bool _leaving;
 
     public CatalogGrid()
     {
@@ -40,6 +48,7 @@ public sealed partial class CatalogGrid : UserControl
         CardList.ItemsSource = Rows;
         CardList.AddHandler(KeyDownEvent, OnKeyDown, RoutingStrategies.Tunnel);
         CardList.AddHandler(ScrollViewer.ScrollChangedEvent, OnScrolled);
+        CardList.AddHandler(LostFocusEvent, OnLostFocus, RoutingStrategies.Bubble, handledEventsToo: true);
         CardList.LayoutUpdated += (_, _) =>
         {
             if (KeyboardNavigation.GetTabOnceActiveElement(CardList) is Visual active
@@ -49,6 +58,8 @@ public sealed partial class CatalogGrid : UserControl
             }
         };
     }
+
+    public event EventHandler? EmptiedWithFocus;
 
     public ObservableCollection<CatalogCard>? Cards
     {
@@ -80,6 +91,12 @@ public sealed partial class CatalogGrid : UserControl
         set => SetValue(ShowsImagesProperty, value);
     }
 
+    public bool IsSwitching
+    {
+        get => GetValue(IsSwitchingProperty);
+        set => SetValue(IsSwitchingProperty, value);
+    }
+
     public int Columns
     {
         get => GetValue(ColumnsProperty);
@@ -100,8 +117,28 @@ public sealed partial class CatalogGrid : UserControl
         }
     }
 
+    public void Restart()
+    {
+        if (_leaving)
+        {
+            return;
+        }
+
+        var fade = Motion.FadeTime(this);
+        if (!IsSwitching || fade == default || Rows.Count == 0 || !IsEffectivelyVisible)
+        {
+            ScrollOffset = 0;
+            return;
+        }
+
+        _leaving = true;
+        CardList.Classes.Set("leaving", true);
+        DispatcherTimer.RunOnce(Enter, fade * AlmostGone);
+    }
+
     public bool FocusCard(int index)
     {
+        Enter();
         Arrange();
         if (Cards is not { } cards || index < 0 || index >= cards.Count)
         {
@@ -153,6 +190,17 @@ public sealed partial class CatalogGrid : UserControl
         }
     }
 
+    private void Enter()
+    {
+        if (_leaving)
+        {
+            _leaving = false;
+            Arrange();
+            ScrollOffset = 0;
+            CardList.Classes.Set("leaving", false);
+        }
+    }
+
     private void OnCardsChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
         if (!_arranging)
@@ -165,6 +213,12 @@ public sealed partial class CatalogGrid : UserControl
     private void Arrange()
     {
         _arranging = false;
+        if (_leaving)
+        {
+            return;
+        }
+
+        var (focused, at) = Focused();
         var count = 0;
         foreach (var cards in (Cards ?? []).Chunk(Math.Max(Columns, 1)))
         {
@@ -184,6 +238,34 @@ public sealed partial class CatalogGrid : UserControl
         {
             Rows.RemoveAt(Rows.Count - 1);
         }
+
+        if (focused is not null)
+        {
+            Dispatcher.UIThread.Post(() => KeepFocus(focused, at), DispatcherPriority.Loaded);
+        }
+    }
+
+    private (CatalogCard? Card, int At) Focused() =>
+        TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is Button { DataContext: CatalogCard card } button && CardList.IsVisualAncestorOf(button)
+            ? (card, Rows.SelectMany(row => row.Cards).ToList().IndexOf(card))
+            : (null, -1);
+
+    private void KeepFocus(CatalogCard card, int at)
+    {
+        if (TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is not null)
+        {
+            return;
+        }
+
+        if (Cards is { Count: > 0 } cards)
+        {
+            var now = cards.IndexOf(card);
+            FocusCard(now >= 0 ? now : Math.Clamp(at, 0, cards.Count - 1));
+        }
+        else
+        {
+            EmptiedWithFocus?.Invoke(this, EventArgs.Empty);
+        }
     }
 
     internal static int ColumnsFor(Control view, double width)
@@ -202,8 +284,38 @@ public sealed partial class CatalogGrid : UserControl
         }
     }
 
+    private void OnLostFocus(object? sender, RoutedEventArgs e)
+    {
+        if (e.Source is Button { DataContext: CatalogCard } button)
+        {
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (!button.IsEffectivelyVisible && TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is null)
+                {
+                    FocusOrder.FocusNear(button);
+                }
+            }, DispatcherPriority.Loaded);
+        }
+    }
+
     private void OnKeyDown(object? sender, KeyEventArgs e)
     {
+        if (e.KeyModifiers == KeyModifiers.None && e.Key is Key.PageUp or Key.PageDown
+            && CardList.Scroll is ScrollViewer { } own && own.Extent.Height <= own.Viewport.Height && this.FindAncestorOfType<ScrollViewer>() is { } page)
+        {
+            if (e.Key == Key.PageUp)
+            {
+                page.PageUp();
+            }
+            else
+            {
+                page.PageDown();
+            }
+
+            e.Handled = true;
+            return;
+        }
+
         if (e.KeyModifiers != KeyModifiers.None || e.Key is not (Key.Left or Key.Right or Key.Up or Key.Down) || Cards is not { } cards
             || (e.Source as Visual)?.GetSelfAndVisualAncestors().OfType<Button>().FirstOrDefault()?.DataContext is not CatalogCard card)
         {

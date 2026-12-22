@@ -24,9 +24,9 @@ internal sealed partial class GameBananaImages(BoundedHttpClient http, ILogger<G
     }
 
     private readonly SharedRequests<byte[]> _shared = new();
-    private readonly SemaphoreSlim _queue = new(MaxInFlight, MaxInFlight);
+    private readonly OrderedGate _queue = new(MaxInFlight, TimeSpan.FromMilliseconds(20));
 
-    public async Task<byte[]> FetchAsync(Uri image, CancellationToken cancellationToken)
+    public async Task<byte[]> FetchAsync(Uri image, CancellationToken cancellationToken, long place = 0)
     {
         ArgumentNullException.ThrowIfNull(image);
         if (!Accepts(image))
@@ -38,7 +38,7 @@ internal sealed partial class GameBananaImages(BoundedHttpClient http, ILogger<G
         {
             return await _shared.GetAsync(image.AbsoluteUri, async (goOut, shared) =>
             {
-                await _queue.WaitAsync(shared).ConfigureAwait(false);
+                await _queue.EnterAsync(place, shared).ConfigureAwait(false);
                 try
                 {
                     return goOut()
@@ -47,7 +47,7 @@ internal sealed partial class GameBananaImages(BoundedHttpClient http, ILogger<G
                 }
                 finally
                 {
-                    _queue.Release();
+                    _queue.Exit();
                 }
             }, cancellationToken).ConfigureAwait(false);
         }

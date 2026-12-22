@@ -1,5 +1,6 @@
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
+using FrogLock.Core.Catalog;
 using FrogLock.Core.Deployment;
 using FrogLock.Core.Deployment.MountWatch;
 using FrogLock.Core.Downloads;
@@ -44,24 +45,13 @@ public sealed record AppSnapshot(
 
     public bool IsDeploying => Unfinished.Any(operation => operation.Kind.WritesGame && operation.Kind != OperationKind.Launch);
 
-    public IReadOnlyList<Operation> FailedOperations
-    {
-        get
-        {
-            var seen = new HashSet<string>(StringComparer.Ordinal);
-            var failed = new List<Operation>();
-            foreach (var operation in Recent)
-            {
-                var key = operation.Kind.IsPerInstallation ? $"{operation.Kind}:{operation.InstallationId}" : $"{operation.Kind}:{operation.Input}";
-                if (seen.Add(key) && operation.State is OperationState.Failed or OperationState.Interrupted)
-                {
-                    failed.Add(operation);
-                }
-            }
+    public bool IsWriting => Unfinished.Any(operation => operation.Kind.WritesGame && operation.State == OperationState.Running);
 
-            return failed;
-        }
-    }
+    public IReadOnlyList<Operation> FailedOperations { get; init; } = [];
+
+    public IReadOnlyList<DownloadJob> PausedDownloads { get; init; } = [];
+
+    public IReadOnlySet<ProviderItemId> FailedDownloadItems { get; init; } = new HashSet<ProviderItemId>();
 
     public IReadOnlyList<LibraryEntry> ReviewRequired =>
         [.. Entries.Where(entry => Facts.TryGetValue(entry.Id, out var facts) && facts.CannotChoose == ChoiceBlock.ReviewRequired)];
@@ -193,11 +183,15 @@ public sealed partial class AppState : ObservableObject
         var plan = installationId is not null && observed is not null && chosen is not null ? _planner.Execute(installationId, observed) : null;
         var mounts = observed is null ? null : _mounts.Execute(observed);
         var recent = _log.Recent(RecentOperations);
-        var downloads = unfinished.Concat(recent)
+        unfinished = [.. unfinished, .. recent.Where(operation => operation.State is OperationState.Queued or OperationState.Running)
+            .Reverse().ExceptBy(unfinished.Select(operation => operation.Id), operation => operation.Id)];
+        var failed = _log.Unresolved();
+        var active = _downloads.Active().ToDictionary(job => job.Id);
+        var downloads = unfinished.Concat(recent).Concat(failed)
             .Where(operation => operation.Kind == OperationKind.Download && Guid.TryParseExact(operation.Input, "D", out _))
             .Select(operation => Guid.ParseExact(operation.Input, "D"))
             .Distinct()
-            .Select(_downloads.Find)
+            .Select(id => active.GetValueOrDefault(id) ?? _downloads.Find(id))
             .OfType<DownloadJob>()
             .ToDictionary(job => job.Id);
         return new AppSnapshot(_library.Entries(), facts, observed, observedAt, plan, mounts, unfinished, recent, downloads)
@@ -207,6 +201,9 @@ public sealed partial class AppState : ObservableObject
             InGame = _inGame.Execute(listed, observed, chosen?.Id),
             ModCounts = profiles.ToDictionary(profile => profile.Id, profile => _profiles.Draft(profile.Id).Entries.Count),
             Retired = retired,
+            FailedOperations = failed,
+            PausedDownloads = _downloads.Paused(),
+            FailedDownloadItems = active.Values.Where(job => job.State == DownloadState.Failed).Select(job => job.Source.Item).ToHashSet(),
         };
     }
 

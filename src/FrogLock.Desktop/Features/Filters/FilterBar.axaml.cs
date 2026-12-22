@@ -1,9 +1,11 @@
+using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using FrogLock.Desktop.Shell;
+using FrogLock.Desktop.Theme;
 
 namespace FrogLock.Desktop.Features.Filters;
 
@@ -20,11 +22,28 @@ public sealed partial class FilterBar : UserControl
 
     public static readonly StyledProperty<string?> SearchNameProperty = AvaloniaProperty.Register<FilterBar, string?>(nameof(SearchName));
 
+    public static readonly StyledProperty<bool> ShowsSortProperty = AvaloniaProperty.Register<FilterBar, bool>(nameof(ShowsSort), true);
+
     private const double SearchShare = 0.25;
+
+    private FilterBarViewModel? _bar;
 
     public FilterBar()
     {
         InitializeComponent();
+        DataContextChanged += (_, _) =>
+        {
+            if (_bar is not null)
+            {
+                _bar.PropertyChanged -= OnBarChanged;
+            }
+
+            _bar = DataContext as FilterBarViewModel;
+            if (_bar is not null)
+            {
+                _bar.PropertyChanged += OnBarChanged;
+            }
+        };
         HeroList.AddHandler(KeyDownEvent, OnOptionKeyDown, RoutingStrategies.Tunnel);
         CategoryList.AddHandler(KeyDownEvent, OnOptionKeyDown, RoutingStrategies.Tunnel);
         HeroSearchBox.KeyDown += (_, e) =>
@@ -75,6 +94,12 @@ public sealed partial class FilterBar : UserControl
         set => SetValue(SearchNameProperty, value);
     }
 
+    public bool ShowsSort
+    {
+        get => GetValue(ShowsSortProperty);
+        set => SetValue(ShowsSortProperty, value);
+    }
+
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
@@ -85,6 +110,15 @@ public sealed partial class FilterBar : UserControl
             SearchBox.Width = WindowLayout.GetMode(this) is LayoutMode.Narrow or LayoutMode.Medium
                 ? double.NaN
                 : Math.Clamp(Bounds.Width * SearchShare, (double)this.FindResource("BarSearchMinWidth")!, (double)this.FindResource("BarSearchMaxWidth")!);
+        }
+    }
+
+    private void OnBarChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(FilterBarViewModel.ShowsHeroes) or nameof(FilterBarViewModel.ShowsCategories))
+        {
+            Motion.FadeIn(Menus);
+            Motion.FadeIn(Order);
         }
     }
 

@@ -62,7 +62,24 @@ public sealed class RunDownload(
             job = await SaveAsync(job with { State = DownloadState.Running, RetryAt = null }, cancellationToken).ConfigureAwait(false);
             try
             {
-                return await AttemptAsync(job, progress, cancellationToken).ConfigureAwait(false);
+                progress.Report(OperationProgress.In(OperationPhase.Resolving));
+                ResolvedDownload resolved;
+                try
+                {
+                    resolved = await ResolveAsync(job.Source, cancellationToken).ConfigureAwait(false);
+                }
+                catch (DownloadFailedException gone) when (IsNoLongerOffered(gone.Failure) && job.Source.PickedByFrogLock)
+                {
+                    if (await PickAgainAsync(job, cancellationToken).ConfigureAwait(false) is not { } picked)
+                    {
+                        throw;
+                    }
+
+                    job = picked;
+                    resolved = await ResolveAsync(job.Source, cancellationToken).ConfigureAwait(false);
+                }
+
+                return await AttemptAsync(job, resolved, progress, cancellationToken).ConfigureAwait(false);
             }
             catch (DownloadFailedException failure) when (failure.Kind != DownloadFailure.Permanent)
             {
@@ -117,15 +134,17 @@ public sealed class RunDownload(
         }
     }
 
-    private async Task<DownloadJob> AttemptAsync(DownloadJob job, IProgress<OperationProgress> progress, CancellationToken cancellationToken)
+    public static bool IsNoLongerOffered(Failure? failure) =>
+        failure is { Code: FailureCode.DownloadChanged } or { Code: FailureCode.CatalogUnavailable, Number: (long)CatalogFailureKind.FileWithdrawn }
+        || (failure?.Cause is { } cause && IsNoLongerOffered(cause));
+
+    private async Task<ResolvedDownload> ResolveAsync(DownloadSource source, CancellationToken cancellationToken)
     {
-        var source = job.Source;
         if (source.Size > options.MaxBytes)
         {
             throw new DownloadFailedException(DownloadFailure.Permanent, new Failure(FailureCode.DownloadTooLarge) { Number = source.Size, Limit = options.MaxBytes });
         }
 
-        progress.Report(OperationProgress.In(OperationPhase.Resolving));
         ResolvedDownload resolved;
         try
         {
@@ -136,11 +155,41 @@ public sealed class RunDownload(
             throw FromCatalog(unavailable);
         }
 
-        if (resolved.Size != source.Size || resolved.Md5Hint != source.Md5Hint)
+        return resolved.Size == source.Size && resolved.Md5Hint == source.Md5Hint ? resolved
+            : throw new DownloadFailedException(DownloadFailure.Permanent, new Failure(FailureCode.DownloadChanged) { Source = source.Item.Provider.ToString() });
+    }
+
+    private async Task<DownloadJob?> PickAgainAsync(DownloadJob job, CancellationToken cancellationToken)
+    {
+        var source = job.Source;
+        IReadOnlyDictionary<long, ModRelease> offered;
+        try
         {
-            throw new DownloadFailedException(DownloadFailure.Permanent, new Failure(FailureCode.DownloadChanged) { Source = source.Item.Provider.ToString() });
+            offered = await catalog.GetReleasesAsync(source.Item.Section, [source.Item.Id], cancellationToken).ConfigureAwait(false);
+        }
+        catch (CatalogUnavailableException unavailable)
+        {
+            throw FromCatalog(unavailable);
         }
 
+        if (!offered.TryGetValue(source.Item.Id, out var release) || CollectionPlan.OptionsOf(release) is not [var file, ..]
+            || (file.Id == source.File && file.Size == source.Size && file.Md5Hint == source.Md5Hint))
+        {
+            return null;
+        }
+
+        var started = Kept(job);
+        transfers.Discard(job.Id);
+        return await SaveAsync(job with
+        {
+            Source = DownloadSource.Of(release, source.ItemName, file) with { PickedByFrogLock = true },
+            Restarted = job.Restarted || started,
+        }, cancellationToken).ConfigureAwait(false);
+    }
+
+    private async Task<DownloadJob> AttemptAsync(DownloadJob job, ResolvedDownload resolved, IProgress<OperationProgress> progress, CancellationToken cancellationToken)
+    {
+        var source = job.Source;
         var partial = transfers.PartialLength(job.Id);
         var needed = SpaceNeeded(source.Size, partial);
         var available = transfers.AvailableBytes();

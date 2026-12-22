@@ -293,4 +293,6 @@ public enum FailureCode
     DownloadsNotAuthorized,
 
     RarNotSupported,
+
+    OriginalsNotRemoved,
 }

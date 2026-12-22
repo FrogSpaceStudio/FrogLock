@@ -21,4 +21,18 @@ public sealed class UpdateSetting(ISettingsStore store, IWriteBatch writes, Curr
 
         current.Remember(setting, stored);
     }
+
+    public void Write<T>(WriteTransaction batch, Setting<T> setting, T value)
+        where T : notnull
+    {
+        ArgumentNullException.ThrowIfNull(setting);
+        if (setting.RequiresRestart)
+        {
+            throw new ArgumentException($"«{setting.Key}» requiere reiniciar: no va en un lote.", nameof(setting));
+        }
+
+        var stored = setting.Format(value);
+        store.Save(batch, setting.Key, stored, time.GetUtcNow());
+        current.Remember(setting, stored);
+    }
 }

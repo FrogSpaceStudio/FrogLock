@@ -22,6 +22,8 @@ public sealed class OperationQueue(
 
     public event Action<Guid, OperationProgress>? ProgressChanged;
 
+    internal void Publish(Guid operation, OperationProgress progress) => ProgressChanged?.Invoke(operation, progress);
+
     public async Task StartAsync(CancellationToken cancellationToken)
     {
         lock (_gate)

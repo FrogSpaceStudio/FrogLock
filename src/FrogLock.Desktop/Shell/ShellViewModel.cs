@@ -1,11 +1,14 @@
 using System.ComponentModel;
 using System.Windows.Input;
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FrogLock.Core.Deployment.MountWatch;
 using FrogLock.Core.Operations;
 using FrogLock.Core.Settings;
 using FrogLock.Desktop.Controls;
+using FrogLock.Desktop.Features.Migration;
+using FrogLock.Desktop.Features.PlanReview;
 using FrogLock.Desktop.Localization;
 using FrogLock.Desktop.Navigation;
 
@@ -19,20 +22,29 @@ public sealed partial class ShellViewModel : ObservableObject
 
     private static readonly Route?[] _destinations =
     [
-        null, new ExploreRoute(), new LibraryRoute(), null, new ProfilesRoute(), new ActivityRoute(),
-        null, null, null, null, new ToolsRoute(), new SettingsRoute(),
+        null, new ExploreRoute(), new LibraryRoute(), new ProfilesRoute(), new ActivityRoute(),
+        new StatsRoute(), null, null, new ToolsRoute(), new SettingsRoute(),
     ];
 
     private readonly string? _startupFailure;
 
     private readonly CurrentSettings? _settings;
 
+    private readonly MigrationState? _migration;
+
+    private readonly ApplyWhenReady? _restore;
+
+    private bool _offersSetup;
+
+    private bool _importOffered;
+
     private TaskCompletionSource _watchAgain = new();
     private CancellationTokenSource? _watching;
     private bool _wasIdle;
 
     public ShellViewModel(INavigator navigator, GameContextViewModel context, Overlays overlays, IsolationState? isolation, string? startupFailure = null,
-        CurrentSettings? settings = null, AppUpdateState? appUpdate = null)
+        CurrentSettings? settings = null, AppUpdateState? appUpdate = null, MigrationState? migration = null,
+        ApplyWhenReady? restore = null)
     {
         Navigator = navigator;
         Context = context;
@@ -40,6 +52,13 @@ public sealed partial class ShellViewModel : ObservableObject
         Isolation = isolation;
         _startupFailure = startupFailure;
         _settings = settings;
+        _migration = migration;
+        _restore = restore;
+        if (restore is not null)
+        {
+            restore.Changed += () => OnPropertyChanged(nameof(Band));
+        }
+
         AppUpdate = appUpdate;
         if (appUpdate is not null)
         {
@@ -56,9 +75,18 @@ public sealed partial class ShellViewModel : ObservableObject
         }
 
         navigator.PropertyChanged += OnNavigatorChanged;
+        overlays.PropertyChanged += (_, _) =>
+        {
+            _importOffered |= overlays.Current is ImportModsViewModel;
+            OfferImport();
+        };
         if (isolation is not null)
         {
-            isolation.PropertyChanged += (_, _) => OnPropertyChanged(nameof(Band));
+            isolation.PropertyChanged += (_, _) =>
+            {
+                OnPropertyChanged(nameof(Band));
+                OfferImport();
+            };
         }
 
         if (context.Recovery is { } recovery)
@@ -68,7 +96,15 @@ public sealed partial class ShellViewModel : ObservableObject
 
         if (context.Installations is { } installations)
         {
-            installations.PropertyChanged += (_, _) => OnPropertyChanged(nameof(Band));
+            installations.PropertyChanged += (_, e) =>
+            {
+                OnPropertyChanged(nameof(Band));
+                if (e.PropertyName == nameof(InstallationState.Selected) && _offersSetup && !IsInBackground)
+                {
+                    _importOffered = false;
+                    Dispatcher.UIThread.Post(() => OfferSetup(installations));
+                }
+            };
         }
 
         if (context.State is { } state)
@@ -88,6 +124,8 @@ public sealed partial class ShellViewModel : ObservableObject
     }
 
     public event Action? BackgroundWorkFinished;
+
+    internal Task Offering { get; private set; } = Task.CompletedTask;
 
     public bool IsInBackground { get; private set; }
 
@@ -128,7 +166,7 @@ public sealed partial class ShellViewModel : ObservableObject
         get => Navigator.CurrentRoute switch
         {
             ModDetailRoute or CollectionRoute => Array.IndexOf(_destinations, new ExploreRoute()),
-            OrderRoute => Array.IndexOf(_destinations, new LibraryRoute()),
+            StatsMatchRoute => Array.IndexOf(_destinations, new StatsRoute()),
             { } route => Array.IndexOf(_destinations, route),
             null => -1,
         };
@@ -155,16 +193,17 @@ public sealed partial class ShellViewModel : ObservableObject
         : Isolation is { IsUnavailable: true } ? new GlobalBand(StatusTone.Danger,
             Strings.Shell_IsolationNotAvailableImportIs,
             Strings.Common_CheckNow, Isolation.CheckCommand)
+        : Context.State?.Snapshot is { IsDeploying: true } ? null
         : Context.State?.Snapshot.Retired is not null ? Context.IsGameClosed
             ? new GlobalBand(StatusTone.Warn, Strings.Shell_AddonsStillRetired, Strings.Shell_RestoreAddons, Context.RestoreAddonsCommand)
             : new GlobalBand(StatusTone.Info, Strings.Shell_PlayingWithoutAddons)
-        : Context.State?.Snapshot.Mounts?.Status == MountStatus.Lost ? new GlobalBand(StatusTone.Warn,
-            Strings.Shell_SteamUpdatedDeadlockAndRemoved,
-            Strings.Common_ReviewThePlan, OpenPlanCommand)
+        : Context.State?.Snapshot.Mounts?.Status == MountStatus.Lost ? _restore is { MayRestoreMounts: true } ? null
+            : new GlobalBand(StatusTone.Warn, Strings.Shell_ModsNotLoading, Strings.Shell_PutThemBack, OpenPlanCommand)
         : Context.State?.Snapshot.Mounts?.Status == MountStatus.OtherLibrary ? new GlobalBand(StatusTone.Warn,
             Strings.Shell_ThisInstallationHasModsFrom,
             Strings.Common_ViewForeignFiles, GoToToolsCommand)
         : Context.Recovery?.Result is { } result ? new GlobalBand(StatusTone.Info, result, Strings.Shell_GotIt, DismissRecoveryResultCommand)
+        : _restore is { RestoredMounts: true } ? new GlobalBand(StatusTone.Info, Strings.Shell_ModsPutBack, Strings.Shell_GotIt, DismissRestoredCommand)
         : null;
 
     public void Start()
@@ -183,7 +222,9 @@ public sealed partial class ShellViewModel : ObservableObject
         }
 
         await installations.LoadAsync(cancellationToken);
+        await installations.LocateAsync(cancellationToken);
         Context.State?.Refresh();
+        _offersSetup = true;
         OfferSetup(installations);
         for (var resumed = false; ; resumed = true)
         {
@@ -225,11 +266,21 @@ public sealed partial class ShellViewModel : ObservableObject
     public void LeaveBackground()
     {
         IsInBackground = false;
+        _importOffered = false;
         FollowBackgroundWork();
         Navigator.Reactivate();
         if (Context.Installations is { IsLoaded: true } installations)
         {
             OfferSetup(installations);
+        }
+
+        ReadAgain();
+    }
+
+    public void ReadAgain()
+    {
+        if (Context.Installations is { IsLoaded: true })
+        {
             Context.State?.Refresh();
         }
     }
@@ -263,10 +314,53 @@ public sealed partial class ShellViewModel : ObservableObject
 
     private void OfferSetup(InstallationState installations)
     {
-        var setup = _settings?.Get(SettingsRegistry.Setup) ?? SetupProgress.NotStarted;
-        if (installations.Selected is null || setup is not (SetupProgress.NotStarted or SetupProgress.Finished))
+        if (installations.Selected is null)
         {
-            Overlays.Open(new OnboardingRoute(OnboardingEntry.Resume));
+            Overlays.Open(new OnboardingRoute());
+        }
+        else if (AsksForWrites(installations))
+        {
+            Overlays.Open(new WritePermissionRoute());
+        }
+        else if (_migration?.Run is not null)
+        {
+            Overlays.Open(new ImportModsRoute());
+        }
+        else
+        {
+            OfferImport();
+        }
+    }
+
+    private bool AsksForWrites(InstallationState installations) =>
+        installations.NeedsWritePermission && _settings?.Get(SettingsRegistry.WritePermissionAnswered) == false;
+
+    private void OfferImport()
+    {
+        if (!_importOffered && CanOfferImport())
+        {
+            _importOffered = true;
+            Offering = LookForImportAsync();
+        }
+    }
+
+    private bool CanOfferImport() => _offersSetup && !IsInBackground && _migration is not null && Overlays.Current is null
+        && Isolation is { IsAvailable: true, IsChecking: false }
+        && Context.Installations is { Selected: not null } installations && !AsksForWrites(installations)
+        && _settings?.Get(SettingsRegistry.LoadsAlone) == false;
+
+    private async Task LookForImportAsync()
+    {
+        if (await _migration!.MayHaveModsAsync())
+        {
+            if (CanOfferImport())
+            {
+                Overlays.Open(new ImportModsRoute(IsFirstTime: true));
+            }
+            else if (Overlays.Current is not ImportModsViewModel)
+            {
+                _importOffered = false;
+            }
         }
     }
 
@@ -278,6 +372,9 @@ public sealed partial class ShellViewModel : ObservableObject
 
     [RelayCommand]
     private void DismissRecoveryResult() => Context.Recovery?.DismissResult();
+
+    [RelayCommand]
+    private void DismissRestored() => _restore?.DismissRestored();
 
     [RelayCommand(CanExecute = nameof(CanNavigate))]
     private void GoToLibrary() => Navigator.NavigateTo(new LibraryRoute());

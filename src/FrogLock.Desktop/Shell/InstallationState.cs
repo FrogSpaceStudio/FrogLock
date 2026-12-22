@@ -1,10 +1,12 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
+using FrogLock.Core.Common;
 using FrogLock.Core.Deployment;
 using FrogLock.Core.Deployment.ForeignContent;
 using FrogLock.Core.Deployment.Recovery;
 using FrogLock.Core.Installations;
 using FrogLock.Core.Launch;
+using FrogLock.Core.Migration;
 using FrogLock.Core.Profiles;
 using FrogLock.Desktop.Localization;
 using Microsoft.Extensions.Logging;
@@ -14,6 +16,8 @@ namespace FrogLock.Desktop.Shell;
 public sealed record InstallationPorts(IManagedTree Tree, IDeploymentJournal Journal, ApplyProfile Apply, RecoverInterruptedOperation Recover, Reconcile Reconcile)
 {
     public required MoveForeignFilesOut MoveOut { get; init; }
+
+    public required RemoveOriginals RemoveOriginals { get; init; }
 
     public required LaunchGame Launch { get; init; }
 
@@ -26,7 +30,10 @@ public sealed partial class InstallationState : ObservableObject
 {
     public static readonly TimeSpan ProbeInterval = TimeSpan.FromSeconds(3);
 
+    public static readonly TimeSpan LocateInterval = TimeSpan.FromSeconds(30);
+
     private readonly IInstallationStore _store;
+    private readonly DetectInstallations _detect;
     private readonly SelectInstallation _select;
     private readonly CreateInitialProfile _createProfile;
     private readonly EvaluateCapabilities _evaluate;
@@ -35,11 +42,13 @@ public sealed partial class InstallationState : ObservableObject
     private readonly Func<GameInstallation, InstallationPorts> _ports;
     private readonly TimeProvider _time;
     private readonly ILogger<InstallationState> _logger;
+    private DateTimeOffset _locateAgain;
 
-    public InstallationState(IInstallationStore store, SelectInstallation select, CreateInitialProfile createProfile, EvaluateCapabilities evaluate,
+    public InstallationState(IInstallationStore store, DetectInstallations detect, SelectInstallation select, CreateInitialProfile createProfile, EvaluateCapabilities evaluate,
         DecideRealInstallationWrites decideWrites, IGameFolderProbe folders, Func<GameInstallation, InstallationPorts> ports, TimeProvider time, ILogger<InstallationState> logger)
     {
         _store = store;
+        _detect = detect;
         _select = select;
         _createProfile = createProfile;
         _evaluate = evaluate;
@@ -98,6 +107,31 @@ public sealed partial class InstallationState : ObservableObject
         return result;
     }
 
+    public bool IsMissing => IsLoaded
+        && (Selected is null || Capabilities.Apply.Reason is CapabilityReason.DeadlockNotFound or CapabilityReason.OutsideSteamLibrary);
+
+    public bool NeedsWritePermission => Selected is not null && Writes is null
+        && Capabilities.Apply.Reason is CapabilityReason.RealInstallationPending or CapabilityReason.SteamLibrariesUnknown;
+
+    public async Task LocateAsync(CancellationToken cancellationToken)
+    {
+        if (!IsMissing)
+        {
+            return;
+        }
+
+        var before = Selected;
+        var found = await Task.Run(() => _detect.Execute().Installations.OrderByDescending(installation => installation.BuildId).ToList(), cancellationToken);
+        _locateAgain = _time.GetUtcNow() + LocateInterval;
+        foreach (var installation in found)
+        {
+            if (Selected != before || await SelectAsync(installation.Root, cancellationToken) is InstallationSelected)
+            {
+                return;
+            }
+        }
+    }
+
     public async Task DecideWritesAsync(bool granted, CancellationToken cancellationToken)
     {
         Writes = await Task.Run(() => _decideWrites.ExecuteAsync(granted, cancellationToken), cancellationToken);
@@ -120,6 +154,10 @@ public sealed partial class InstallationState : ObservableObject
         while (await timer.WaitForNextTickAsync(cancellationToken))
         {
             await EvaluateAsync(cancellationToken);
+            if (IsMissing && _time.GetUtcNow() >= _locateAgain)
+            {
+                await LocateAsync(cancellationToken);
+            }
         }
     }
 

@@ -154,7 +154,8 @@
                              IsVisible="{Binding DeleteReason, Converter={x:Static ObjectConverters.IsNotNull}}" />
                 </StackPanel>
                 <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
-                  <Button Name="PrimaryButton" Classes.accent="{Binding !IsConfirmingDelete}" Command="{Binding PrimaryCommand}" AutomationProperties.Name="{Binding PrimaryText}">
+                  <Button Name="PrimaryButton" Classes.accent="{Binding !IsConfirmingDelete}" Command="{Binding PrimaryCommand}" AutomationProperties.Name="{Binding PrimaryText}"
+                          IsVisible="{Binding ShowsPrimary}">
                     <TextBlock Text="{Binding PrimaryText}" TextTrimming="CharacterEllipsis" />
                   </Button>
                   <Button Content="{x:Static loc:Strings.Profiles_Duplicate}" Command="{Binding DuplicateCommand}" AutomationProperties.Name="{x:Static loc:Strings.Profiles_DuplicateControlD}" />

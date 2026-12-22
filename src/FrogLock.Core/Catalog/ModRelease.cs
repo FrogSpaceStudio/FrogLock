@@ -14,6 +14,10 @@ public sealed record DownloadableFile(
     string? ProviderAntivirus)
 {
     public bool IsRar => Name.EndsWith(".rar", StringComparison.OrdinalIgnoreCase);
+
+    public long? Downloads { get; init; }
+
+    public string? Description { get; init; }
 }
 
 public sealed record ModRelease

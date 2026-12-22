@@ -5,6 +5,8 @@ public interface ISteamLocator
     InstallationScan Scan();
 
     SteamAppState ReadAppState(GameInstallation installation);
+
+    IReadOnlyList<uint> AccountsThatPlayedDeadlock() => [];
 }
 
 public sealed record InstallationScan(IReadOnlyList<GameInstallation> Installations, IReadOnlyList<ScanDiagnostic> Diagnostics);

@@ -8,8 +8,6 @@ public abstract record Route;
 
 public sealed record LibraryRoute : Route;
 
-public sealed record OrderRoute : Route;
-
 public sealed record ExploreRoute : Route;
 
 public sealed record ModDetailRoute(FrogLock.Core.Catalog.ProviderItemId Item) : Route;
@@ -30,16 +28,15 @@ public sealed record ToolsRoute : Route;
 
 public sealed record SettingsRoute : Route;
 
-public sealed record OnboardingRoute(OnboardingEntry Entry = OnboardingEntry.ChooseInstallation) : Route;
+public sealed record StatsRoute : Route;
 
-public enum OnboardingEntry
-{
-    ChooseInstallation,
+public sealed record StatsMatchRoute(long MatchId, uint Account) : Route;
 
-    Resume,
+public sealed record OnboardingRoute : Route;
 
-    Repeat,
-}
+public sealed record WritePermissionRoute(TaskCompletionSource<bool>? Answer = null) : Route;
+
+public sealed record ImportModsRoute(bool IsFirstTime = false) : Route;
 
 public sealed record PlanReviewRoute : Route;
 
@@ -68,6 +65,8 @@ public abstract class ScreenViewModel : ObservableObject
     private CancellationTokenSource? _loads;
 
     public bool IsActive => _loads is not null;
+
+    public virtual bool FillsWindow => false;
 
     internal void Activate()
     {

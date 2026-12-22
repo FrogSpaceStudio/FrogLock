@@ -67,6 +67,59 @@
     </Style>
   </ControlTheme>
 
+  <ControlTheme x:Key="{x:Type controls:Island}" TargetType="controls:Island">
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{DynamicResource IslandBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="{DynamicResource BorderThin}"
+                CornerRadius="{DynamicResource RadiusIsland}"
+                ClipToBounds="True">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Spacing="{DynamicResource Space2}" Margin="{DynamicResource IslandPadding}">
+            <Viewbox Width="{DynamicResource IslandMarkSize}" Height="{DynamicResource IslandMarkSize}" VerticalAlignment="Center">
+              <Canvas Width="{StaticResource BrandFrogExtent}" Height="{StaticResource BrandFrogExtent}">
+                <Path Data="{StaticResource BrandFrogInk}" Fill="{DynamicResource BrandInkBrush}" />
+                <Path Data="{StaticResource BrandFrogPaper}" Fill="{DynamicResource BrandPaperBrush}" />
+              </Canvas>
+            </Viewbox>
+            <TextBlock Name="PART_Text"
+                       Classes="label"
+                       Text="{TemplateBinding Text}"
+                       Foreground="{DynamicResource OnMediaBrush}"
+                       VerticalAlignment="Center"
+                       AutomationProperties.AccessibilityView="Content"
+                       AutomationProperties.LiveSetting="Polite" />
+            <Panel Width="{DynamicResource IslandRingSize}" Height="{DynamicResource IslandRingSize}" VerticalAlignment="Center">
+              <Ellipse Stroke="{DynamicResource IslandTrackBrush}" StrokeThickness="{DynamicResource IslandRingStroke}" />
+              <Arc Name="PART_Ring"
+                   Stroke="{DynamicResource IslandRingBrush}"
+                   StrokeThickness="{DynamicResource IslandRingStroke}"
+                   StrokeLineCap="Round"
+                   StartAngle="-90"
+                   SweepAngle="110" />
+            </Panel>
+          </StackPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:turning /template/ Arc#PART_Ring">
+      <Style.Animations>
+        <Animation Duration="0:0:1" IterationCount="Infinite">
+          <KeyFrame Cue="0%">
+            <Setter Property="RotateTransform.Angle" Value="0" />
+          </KeyFrame>
+          <KeyFrame Cue="100%">
+            <Setter Property="RotateTransform.Angle" Value="360" />
+          </KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+  </ControlTheme>
+
   <ControlTheme x:Key="{x:Type controls:EmptyState}" TargetType="controls:EmptyState">
     <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
     <Setter Property="HorizontalAlignment" Value="Left" />
@@ -74,15 +127,12 @@
       <ControlTemplate>
         <StackPanel Spacing="{DynamicResource Space4}" MaxWidth="{DynamicResource ProseMaxWidth}">
           <TextBlock Classes="body" Text="{TemplateBinding Text}" Foreground="{TemplateBinding Foreground}" AutomationProperties.AccessibilityView="Content" />
-          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space4}">
-            <Button Classes="accent"
-                    Content="{TemplateBinding ActionText}"
-                    Command="{TemplateBinding ActionCommand}"
-                    IsEnabled="{TemplateBinding ActionCommand, Converter={x:Static ObjectConverters.IsNotNull}}"
-                    IsVisible="{TemplateBinding ActionText, Converter={x:Static ObjectConverters.IsNotNull}}"
-                    VerticalAlignment="Top" />
-            <ContentPresenter Grid.Column="1" Content="{TemplateBinding Notice}" VerticalAlignment="Center" />
-          </Grid>
+          <Button Classes="accent"
+                  HorizontalAlignment="Left"
+                  Content="{TemplateBinding ActionText}"
+                  Command="{TemplateBinding ActionCommand}"
+                  IsEnabled="{TemplateBinding ActionCommand, Converter={x:Static ObjectConverters.IsNotNull}}"
+                  IsVisible="{TemplateBinding ActionText, Converter={x:Static ObjectConverters.IsNotNull}}" />
         </StackPanel>
       </ControlTemplate>
     </Setter>
@@ -144,6 +194,14 @@
     </Setter>
     <Style Selector="^[(shell|WindowLayout.Mode)=Narrow] /template/ Border#PART_DragStrip">
       <Setter Property="Height" Value="{DynamicResource WindowButtonStripNarrow}" />
+    </Style>
+    <Style Selector="^:fills-window /template/ Border#PART_Panel">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+      <Setter Property="Margin" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusNone}" />
     </Style>
   </ControlTheme>
 </ResourceDictionary>

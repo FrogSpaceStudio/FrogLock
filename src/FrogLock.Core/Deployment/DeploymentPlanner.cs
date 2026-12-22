@@ -4,7 +4,7 @@ using FrogLock.Core.Deployment.GameInfo;
 
 namespace FrogLock.Core.Deployment;
 
-public sealed class DeploymentPlanner(GameInfoPatcher patcher)
+public sealed class DeploymentPlanner(GameInfoPatcher patcher, Func<bool>? loadsAlone = null)
 {
     private const string Version = "froglock-plan/2";
 
@@ -13,6 +13,8 @@ public sealed class DeploymentPlanner(GameInfoPatcher patcher)
     private const string MoveOutVersion = "froglock-move-out/1";
 
     private const string RenumberFolder = "renumber/";
+
+    private bool LoadsAlone => loadsAlone?.Invoke() == true;
 
     public DeploymentPlan Plan(DesiredState desired, BaseState observed)
     {
@@ -134,7 +136,7 @@ public sealed class DeploymentPlanner(GameInfoPatcher patcher)
     public DeploymentPlan PlanMounts(BaseState observed, bool mounted)
     {
         ArgumentNullException.ThrowIfNull(observed);
-        var planHash = PlanHash(MountsVersion, observed, hash => hash.Add(mounted));
+        var planHash = PlanHash(MountsVersion, observed, hash => AddLoadsAlone(hash.Add(mounted)));
         var blockers = ForeignBlockers(observed);
         blockers.AddRange(DetectDrift.Of(observed).Select(file => new UnresolvedDrift(file.Path, file.Drift)));
         return Finish(planHash, observed, [], mounted ? FoldersOf(observed.Manifest) : [], blockers);
@@ -170,7 +172,7 @@ public sealed class DeploymentPlanner(GameInfoPatcher patcher)
         return new DeploymentPlan(planHash, steps, null, blockers, false, [], 0);
     }
 
-    private static List<string> FoldersOf(ManagedManifest? manifest) =>
+    internal static List<string> FoldersOf(ManagedManifest? manifest) =>
         [.. (manifest?.Files ?? []).Select(entry => Slot.TryParse(entry.Path, out var slot, out _) ? slot : (Slot?)null)
             .OfType<Slot>().OrderBy(slot => slot.Order).Select(slot => slot.FolderName).Distinct()];
 
@@ -182,7 +184,7 @@ public sealed class DeploymentPlanner(GameInfoPatcher patcher)
         GameInfoStep? gameInfo = null;
         GameInfoPatch? patch = null;
         if (!GameInfoDocument.TryParse(observed.GameInfo, out var document, out var rejection)
-            || !patcher.TryApply(document, folders, out patch, out rejection))
+            || !patcher.TryApply(document, folders, LoadsAlone, out patch, out rejection))
         {
             blockers.Add(new GameInfoRejected(rejection));
         }
@@ -201,6 +203,7 @@ public sealed class DeploymentPlanner(GameInfoPatcher patcher)
             steps.Where(step => step.Kind == StepKind.Prepare).Sum(step => step.Size) + (gameInfo?.Bytes.Length ?? 0))
         {
             EntriesAfterBlock = patch?.EntriesAfterBlock ?? [],
+            Unmounted = patch?.Unmounted ?? [],
         };
     }
 
@@ -211,8 +214,9 @@ public sealed class DeploymentPlanner(GameInfoPatcher patcher)
     private static string KeyOf(IEnumerable<(VpkPart Part, string Sha256)> files) =>
         string.Join('|', files.OrderBy(file => file.Part.Order).Select(file => file.Part.Suffix + ":" + file.Sha256));
 
-    private static string PlanHash(DesiredState desired, BaseState observed) => PlanHash(Version, observed, hash =>
+    private string PlanHash(DesiredState desired, BaseState observed) => PlanHash(Version, observed, hash =>
     {
+        AddLoadsAlone(hash);
         foreach (var layer in Enum.GetValues<Layer>())
         {
             var sets = desired.SetsOf(layer);
@@ -247,6 +251,14 @@ public sealed class DeploymentPlanner(GameInfoPatcher patcher)
         }
 
         return hash.Add(CanonicalHash.Of(observed.GameInfo.Span)).Add(observed.Build).Finish();
+    }
+
+    private void AddLoadsAlone(CanonicalHash hash)
+    {
+        if (LoadsAlone)
+        {
+            hash.Add("alone");
+        }
     }
 
     private static void Add(CanonicalHash hash, FileIdentity identity) =>

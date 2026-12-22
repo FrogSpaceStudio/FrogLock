@@ -14,6 +14,7 @@ using FrogLock.Core.Inspection;
 using FrogLock.Core.Inspection.Media;
 using FrogLock.Core.Installations;
 using FrogLock.Core.Launch;
+using FrogLock.Core.Migration;
 using FrogLock.Core.Library;
 using FrogLock.Core.Library.Dependencies;
 using FrogLock.Core.Library.Overlaps;
@@ -21,6 +22,7 @@ using FrogLock.Core.Library.Updates;
 using FrogLock.Core.Operations;
 using FrogLock.Core.Profiles;
 using FrogLock.Core.Settings;
+using FrogLock.Core.Stats;
 using FrogLock.Core.Store;
 using FrogLock.Desktop.Controls;
 using FrogLock.Desktop.Features.Activity;
@@ -28,12 +30,14 @@ using FrogLock.Desktop.Features.Explore;
 using FrogLock.Desktop.Features.FilePicker;
 using FrogLock.Desktop.Features.Launch;
 using FrogLock.Desktop.Features.Library;
+using FrogLock.Desktop.Features.Migration;
 using FrogLock.Desktop.Features.ModDetail;
 using FrogLock.Desktop.Features.Onboarding;
 using FrogLock.Desktop.Features.PlanReview;
 using FrogLock.Desktop.Features.Profiles;
 using FrogLock.Desktop.Features.Recovery;
 using FrogLock.Desktop.Features.Settings;
+using FrogLock.Desktop.Features.Stats;
 using FrogLock.Desktop.Features.Tools;
 using FrogLock.Desktop.Localization;
 using FrogLock.Desktop.Navigation;
@@ -50,10 +54,12 @@ using FrogLock.Infrastructure.Installations;
 using FrogLock.Infrastructure.Launch;
 using FrogLock.Infrastructure.Library;
 using FrogLock.Infrastructure.Operations;
+using FrogLock.Infrastructure.OtherManagers;
 using FrogLock.Infrastructure.Persistence;
 using FrogLock.Infrastructure.Platform;
 using FrogLock.Infrastructure.Profiles;
 using FrogLock.Infrastructure.Settings;
+using FrogLock.Infrastructure.Stats;
 using FrogLock.Infrastructure.Store;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -172,6 +178,7 @@ internal static partial class Registration
             provider.GetRequiredService<TimeProvider>()));
         services.AddSingleton<CancelOperation>();
         services.AddSingleton<RetryOperation>();
+        services.AddSingleton<RemoveFailure>();
         return services;
     }
 
@@ -378,7 +385,11 @@ internal static partial class Registration
         services.AddSingleton<ReadInGameProfile>();
         services.AddSingleton<EditDraft>();
         services.AddSingleton<SaveRevision>();
-        services.AddSingleton(_ => new DeploymentPlanner(GameInfoPatcher.Shipped));
+        services.AddSingleton(provider =>
+        {
+            var settings = provider.GetRequiredService<CurrentSettings>();
+            return new DeploymentPlanner(GameInfoPatcher.Shipped, () => settings.Get(SettingsRegistry.LoadsAlone));
+        });
         services.AddSingleton<PlanProfile>();
         services.AddSingleton<ReadEntryFacts>();
         services.AddSingleton<CheckMounts>();
@@ -411,6 +422,7 @@ internal static partial class Registration
                 new Reconcile(tree, journal, installationLock))
             {
                 MoveOut = new MoveForeignFilesOut(tree, apply),
+                RemoveOriginals = new RemoveOriginals(tree, installationLock, provider.GetRequiredService<ILibraryStore>(), store),
                 Launch = new LaunchGame(provider.GetRequiredService<IGameLauncher>(), journal, new DetectDrift(tree, time), planner, mounts, tree, time),
                 Remount = new CompleteRemount(tree, tree, planner, mounts),
                 Remounts = tree,
@@ -421,8 +433,10 @@ internal static partial class Registration
         services.AddSingleton<ApplyReviewedPlan>();
         services.AddSingleton<ApplyChosen>();
         services.AddSingleton<ApplyWaiting>();
-        services.AddSingleton(provider => new LibraryImages(provider.GetRequiredService<ILocalCatalog>(), provider.GetService<RequestThumbnail>(),
-            provider.GetService<GetCardFacts>()));
+        services.AddSingleton<ApplyWhenReady>();
+        services.AddSingleton(provider => new LibraryImages(provider.GetRequiredService<ILocalCatalog>(), provider.GetRequiredService<TimeProvider>(),
+            provider.GetService<RequestThumbnail>(), provider.GetService<GetCardFacts>(), provider.GetService<GetModDetail>()));
+        services.AddSingleton<ReadLoadRanks>();
         services.AddSingleton<LibraryUpdates>();
         services.AddSingleton<CollectionInstalls>();
         services.AddSingleton<ActivateDownloaded>();
@@ -457,6 +471,21 @@ internal static partial class Registration
         return services;
     }
 
+    public static IServiceCollection AddMigration(this IServiceCollection services)
+    {
+        services.AddSingleton<IOtherManagers>(provider => OtherManagersWindows.OfThisUser(provider.GetRequiredService<WorkerSupervisor>()));
+        services.AddSingleton<IGameModFiles, GameModFiles>();
+        services.AddSingleton<FindOtherMods>();
+        services.AddSingleton<RunImport>();
+        services.AddSingleton<MigrationState>();
+        services.AddSingleton<RepeatSetup>();
+        services.AddSingleton(provider => new QueuedWork(OperationKind.Migration, (operation, progress, cancellationToken) =>
+            provider.GetRequiredService<MigrationState>().ExecuteAsync(operation, progress, cancellationToken)));
+        services.AddSingleton(provider => new QueuedWork(OperationKind.RemoveOriginals, (operation, progress, cancellationToken) =>
+            provider.GetRequiredService<MigrationState>().RemoveAsync(operation, progress, cancellationToken)));
+        return services;
+    }
+
     public static IServiceCollection AddAppUpdate(this IServiceCollection services)
     {
         services.AddSingleton(provider => new GitHubReleases(new BoundedHttpClient(new HostAllowlist(GitHubReleases.Hosts),
@@ -480,15 +509,64 @@ internal static partial class Registration
         AppVersion.Parse(typeof(Registration).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion)
         ?? AppVersion.Parse("0.0.0")!;
 
+    public static IServiceCollection AddStats(this IServiceCollection services, bool sample = false)
+    {
+        services.AddKeyedSingleton<HttpMessageHandler>(StatsTransport, (_, _) =>
+            sample ? new NoConnection() : BoundedHttpClient.CreateTransport(DeadlockApiClient.Limits));
+        services.AddSingleton<IStatsProvider>(provider =>
+        {
+            var time = provider.GetRequiredService<TimeProvider>();
+            return new DeadlockApiClient(new BoundedHttpClient(new HostAllowlist(DeadlockApiClient.Hosts), DeadlockApiClient.Budget(time),
+                UserAgent.Of(typeof(Registration).Assembly), DeadlockApiClient.Limits, RetryPolicy.Default, time, provider.GetRequiredService<ILogger<BoundedHttpClient>>(),
+                provider.GetRequiredKeyedService<HttpMessageHandler>(StatsTransport)), time, provider.GetRequiredService<ILogger<DeadlockApiClient>>());
+        });
+        services.AddKeyedSingleton(StatsThumbnails, (provider, _) =>
+        {
+            var time = provider.GetRequiredService<TimeProvider>();
+            var settings = provider.GetRequiredService<CurrentSettings>();
+            var images = new DeadlockApiImages(new BoundedHttpClient(new HostAllowlist(DeadlockApiImages.Hosts), DeadlockApiImages.Budget(time),
+                UserAgent.Of(typeof(Registration).Assembly), HttpLimits.Default, RetryPolicy.Default, time, provider.GetRequiredService<ILogger<BoundedHttpClient>>(),
+                provider.GetRequiredKeyedService<HttpMessageHandler>(StatsTransport)), provider.GetRequiredService<ILogger<DeadlockApiImages>>());
+            return new RequestThumbnail(images, provider.GetRequiredService<IMediaWorker>(), provider.GetRequiredService<IThumbnailCache>(),
+                provider.GetRequiredService<IInspectionStore>(), provider.GetRequiredService<IWriteBatch>(),
+                new ThumbnailOptions(() => settings.Allows(DataFlow.DeadlockApiStats) ? null : new Failure(FailureCode.ImagesConsentDenied)));
+        });
+        services.AddSingleton<FindLocalAccounts>();
+        services.AddSingleton<NameAccounts>();
+        services.AddSingleton<SearchPlayers>();
+        services.AddSingleton<ChooseStatsAccount>();
+        services.AddSingleton<ReadStatsOverview>();
+        services.AddSingleton<ReadPopulation>();
+        services.AddSingleton<ReadMatch>();
+        services.AddSingleton<ReadHeroDetail>();
+        services.AddSingleton<ReadPeers>();
+        services.AddSingleton(provider => new StatsImages(provider.GetKeyedService<RequestThumbnail>(StatsThumbnails)));
+        services.AddSingleton(provider => new StatsServices(provider.GetRequiredService<FindLocalAccounts>(), provider.GetRequiredService<NameAccounts>(), provider.GetRequiredService<SearchPlayers>(),
+            provider.GetRequiredService<ChooseStatsAccount>(), provider.GetRequiredService<ReadStatsOverview>(), provider.GetRequiredService<ReadPopulation>(),
+            provider.GetRequiredService<ReadHeroDetail>(), provider.GetRequiredService<ReadPeers>(), provider.GetRequiredService<RecordConsent>(),
+            provider.GetRequiredService<CurrentSettings>(), provider.GetRequiredService<StatsImages>(), provider.GetRequiredService<INavigator>(),
+            provider.GetRequiredService<TimeProvider>(), provider.GetRequiredService<HeroMods>().CountAsync));
+        services.AddSingleton<HeroMods>();
+        services.AddSingleton<StatsViewModel>();
+        return services;
+    }
+
+    internal const string StatsTransport = "DeadlockApi";
+
+    internal const string StatsThumbnails = "DeadlockApi.Images";
+
     public static IServiceCollection AddShell(this IServiceCollection services, string? startupFailure)
     {
         services.AddSingleton(provider => new Overlays(route => route switch
         {
-            OnboardingRoute onboarding => ActivatorUtilities.CreateInstance<OnboardingViewModel>(provider, onboarding.Entry),
+            OnboardingRoute => ActivatorUtilities.CreateInstance<OnboardingViewModel>(provider),
+            WritePermissionRoute permission => ActivatorUtilities.CreateInstance<WritePermissionViewModel>(provider, permission),
+            ImportModsRoute import => ActivatorUtilities.CreateInstance<ImportModsViewModel>(provider, import),
             PlanReviewRoute => provider.GetRequiredService<PlanReviewViewModel>(),
             RecoveryRoute => provider.GetRequiredService<RecoveryViewModel>(),
             ProfileSwitchRoute => provider.GetRequiredService<ProfileSwitchViewModel>(),
             LaunchConfirmRoute launch => new LaunchConfirmViewModel(launch, provider.GetRequiredService<Overlays>()),
+            CollectionDownloadRoute collection => ActivatorUtilities.CreateInstance<CollectionDownloadViewModel>(provider, collection),
             FilePickerRoute picker => ActivatorUtilities.CreateInstance<FilePickerViewModel>(provider, picker),
             UpdateReviewRoute review => new UpdateReviewViewModel(review, provider.GetRequiredService<ILibraryStore>(),
                 provider.GetRequiredService<IDownloadStore>(), provider.GetRequiredService<IInspectionStore>(),
@@ -509,7 +587,6 @@ internal static partial class Registration
             provider.GetService<ApplyChosen>()));
         services.AddSingleton<EntryFilesViewModel>();
         services.AddSingleton<LibraryViewModel>();
-        services.AddSingleton<Features.Order.OrderViewModel>();
         services.AddSingleton<ExploreViewModel>();
         services.AddSingleton<ActivityViewModel>();
         services.AddSingleton<ProfilesViewModel>();
@@ -520,7 +597,6 @@ internal static partial class Registration
         services.AddSingleton<INavigator>(provider => new Navigator(route => route switch
         {
             LibraryRoute => provider.GetRequiredService<LibraryViewModel>(),
-            OrderRoute => provider.GetRequiredService<Features.Order.OrderViewModel>(),
             ExploreRoute => provider.GetRequiredService<ExploreViewModel>(),
             CollectionRoute opened => ActivatorUtilities.CreateInstance<CollectionViewModel>(provider, opened.Item),
             ModDetailRoute detail => new ModDetailViewModel(detail.Item, provider.GetRequiredService<GetModDetail>(),
@@ -534,6 +610,9 @@ internal static partial class Registration
             ActivityRoute => provider.GetRequiredService<ActivityViewModel>(),
             ToolsRoute => provider.GetRequiredService<ToolsViewModel>(),
             SettingsRoute => provider.GetRequiredService<SettingsViewModel>(),
+            StatsRoute => provider.GetRequiredService<StatsViewModel>(),
+            StatsMatchRoute match => new StatsMatchViewModel(match.MatchId, new SteamAccountId(match.Account), provider.GetRequiredService<ReadMatch>(),
+                provider.GetRequiredService<StatsImages>(), provider.GetRequiredService<INavigator>()),
             _ => throw new ArgumentOutOfRangeException(nameof(route), route, "Destino sin pantalla registrada."),
         }));
         services.AddSingleton(provider => new ShellViewModel(
@@ -543,7 +622,9 @@ internal static partial class Registration
             provider.GetService<IsolationState>(),
             startupFailure,
             provider.GetService<CurrentSettings>(),
-            provider.GetService<AppUpdateState>()));
+            provider.GetService<AppUpdateState>(),
+            provider.GetService<MigrationState>(),
+            provider.GetService<ApplyWhenReady>()));
         return services;
     }
 }

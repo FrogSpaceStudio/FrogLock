@@ -1,6 +1,5 @@
-using System.ComponentModel;
 using Avalonia.Controls;
-using FrogLock.Core.Catalog;
+using FrogLock.Desktop.Controls;
 
 namespace FrogLock.Desktop.Features.ModDetail;
 
@@ -21,7 +20,7 @@ public sealed partial class ModDetailView : UserControl
             _detail = DataContext as ModDetailViewModel;
             if (_detail is not null)
             {
-                _detail.OpenPage = OpenPageAsync;
+                _detail.OpenPage = page => BrowserLink.OpenAsync(this, page);
             }
         };
     }
@@ -29,21 +28,4 @@ public sealed partial class ModDetailView : UserControl
     private void OnSeeChangelog(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => ChangelogSection.BringIntoView();
 
     private void OnShowCredits(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => ContentCard.BringIntoView();
-
-    private async Task<bool> OpenPageAsync(ProviderPage page)
-    {
-        if (TopLevel.GetTopLevel(this)?.Launcher is not { } launcher)
-        {
-            return false;
-        }
-
-        try
-        {
-            return await launcher.LaunchUriAsync(page.Address);
-        }
-        catch (Exception exception) when (exception is Win32Exception or InvalidOperationException)
-        {
-            return false;
-        }
-    }
 }

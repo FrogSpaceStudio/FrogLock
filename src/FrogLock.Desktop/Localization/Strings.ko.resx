@@ -12,9 +12,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Activity_ActivityTabs" xml:space="preserve">
-    <value>다운로드 탭</value>
-  </data>
   <data name="Activity_ApplyChangesToDeadlock" xml:space="preserve">
     <value>Deadlock에 변경 사항 적용</value>
   </data>
@@ -29,9 +26,6 @@
   </data>
   <data name="Activity_CopyingToTheStore" xml:space="preserve">
     <value>저장소로 복사 중</value>
-  </data>
-  <data name="Activity_Download" xml:space="preserve">
-    <value>“{0}” 다운로드</value>
   </data>
   <data name="Activity_DownloadAMod" xml:space="preserve">
     <value>모드 다운로드</value>
@@ -211,13 +205,16 @@
     <value>FrogLock이 게임 폴더에 쓸 수 있는지 확인하지 못했습니다. 변경 사항은 초안에 보관됩니다. 다시 시도하세요.</value>
   </data>
   <data name="Catalog_ConsentDenied" xml:space="preserve">
-    <value>GameBanana 조회를 허용하지 않았으므로 모드 찾기는 아무것도 검색하지 않습니다. 라이브러리는 바뀌지 않습니다.</value>
+    <value>GameBanana 조회를 허용하지 않았으므로 탐색은 아무것도 검색하지 않습니다. 라이브러리는 바뀌지 않습니다.</value>
   </data>
   <data name="Catalog_ConsentRequired" xml:space="preserve">
-    <value>모드 찾기는 gamebanana.com의 GameBanana 카탈로그를 조회합니다. 검색어와 여는 모드 페이지가 해당 사이트로 전송됩니다. 라이브러리는 전송되지 않습니다.</value>
+    <value>탐색은 gamebanana.com의 GameBanana 카탈로그를 조회합니다. 검색어와 여는 모드 페이지가 해당 사이트로 전송됩니다. 라이브러리는 전송되지 않습니다.</value>
+  </data>
+  <data name="Catalog_FileWithdrawn" xml:space="preserve">
+    <value>선택했던 파일을 작성자가 교체했거나 삭제했습니다.</value>
   </data>
   <data name="Catalog_InvalidResponse" xml:space="preserve">
-    <value>GameBanana가 FrogLock이 인식할 수 없는 응답을 보냈습니다. 아무것도 저장되지 않았습니다.</value>
+    <value>GameBanana가 FrogLock이 인식할 수 없는 응답을 보냈습니다.</value>
   </data>
   <data name="Catalog_Limited" xml:space="preserve">
     <value>GameBanana가 다시 조회하기 전에 기다려 달라고 요청합니다.</value>
@@ -301,7 +298,7 @@
     <value>날짜 정보 없음</value>
   </data>
   <data name="Common_Explore" xml:space="preserve">
-    <value>모드 찾기</value>
+    <value>탐색</value>
   </data>
   <data name="Common_Failed" xml:space="preserve">
     <value>실패</value>
@@ -384,9 +381,6 @@
   <data name="Common_NotMoved" xml:space="preserve">
     <value>이동 안 됨</value>
   </data>
-  <data name="Common_Order" xml:space="preserve">
-    <value>순서</value>
-  </data>
   <data name="Common_Overlaps" xml:space="preserve">
     <value>겹침</value>
   </data>
@@ -442,7 +436,7 @@
     <value>프로필</value>
   </data>
   <data name="Common_Tools" xml:space="preserve">
-    <value>유지 관리</value>
+    <value>도구</value>
   </data>
   <data name="Common_Unmounted" xml:space="preserve">
     <value>마운트 해제됨</value>
@@ -808,13 +802,16 @@
     <value>파일 또는 폴더를 찾을 수 없습니다({0})</value>
   </data>
   <data name="Failure_OperationNotFound" xml:space="preserve">
-    <value>해당 작업이 더 이상 없습니다. 아무것도 바뀌지 않았습니다. 현재 작업은 다운로드 또는 유지 관리 › 게임 변경 사항에서 확인하세요.</value>
+    <value>해당 작업이 더 이상 없습니다. 아무것도 바뀌지 않았습니다. 현재 작업은 다운로드 또는 도구 › 게임 변경 사항에서 확인하세요.</value>
   </data>
   <data name="Failure_OperationNotRetryable" xml:space="preserve">
     <value>실패했거나 취소되었거나 중단된 작업만 다시 시도할 수 있습니다. 아무것도 바뀌지 않았습니다.</value>
   </data>
   <data name="Failure_RarNotSupported" xml:space="preserve">
     <value>“{0}”은(는) RAR 파일이며 FrogLock은 이를 열지 않습니다. 아무것도 다운로드하지 않았습니다. GameBanana에서 다운로드해 다른 프로그램으로 압축을 푼 뒤 .vpk를 가져오거나, 내용을 ZIP으로 압축하세요.</value>
+  </data>
+  <data name="Failure_OriginalsNotRemoved" xml:space="preserve">
+    <value>게임 폴더에서 아무것도 제거하지 않았습니다. Deadlock을 종료하고 다른 변경이 끝날 때까지 기다린 뒤 다시 시도하세요.</value>
   </data>
   <data name="Failure_RecoveryFileChanged" xml:space="preserve">
     <value>{0}의 해시가 더 이상 FrogLock이 게시한 해시가 아니므로 이동하지 않습니다</value>
@@ -980,6 +977,9 @@
   </data>
   <data name="FilePicker_MarkTheFilesOfThe" xml:space="preserve">
     <value>다운로드할 새 버전의 파일을 표시하세요.</value>
+  </data>
+  <data name="FilePicker_MarkTheSetsOfThe" xml:space="preserve">
+    <value>사용할 새 버전의 VPK 세트를 표시하세요.</value>
   </data>
   <data name="FilePicker_MarkTheFilesYouWant" xml:space="preserve">
     <value>다운로드할 파일을 표시하세요. 각 파일은 라이브러리에 들어가기 전에 격리 상태에서 검사됩니다.</value>
@@ -1260,8 +1260,8 @@
   <data name="Library_1Mod" xml:space="preserve">
     <value>모드 1개</value>
   </data>
-  <data name="Library_1VisibleSelected" xml:space="preserve">
-    <value>표시된 항목 1개 선택됨</value>
+  <data name="Library_OneSelected" xml:space="preserve">
+    <value>1개 선택됨</value>
   </data>
   <data name="Library_AddLocalFile" xml:space="preserve">
     <value>로컬 파일 추가</value>
@@ -1272,11 +1272,11 @@
   <data name="Library_AdoptedOnItIsA" xml:space="preserve">
     <value>{0}에 채택함: “{1}”의 사본이며, 원본은 원래 위치에 그대로 있습니다.</value>
   </data>
-  <data name="Library_AllLibraryModsSelected" xml:space="preserve">
-    <value>라이브러리 모드 {0}개 모두 선택됨</value>
+  <data name="Library_SelectTheVisible" xml:space="preserve">
+    <value>표시된 {0}개 선택</value>
   </data>
-  <data name="Library_AllResultsSelected" xml:space="preserve">
-    <value>결과 {0}개 모두 선택됨</value>
+  <data name="Library_ExitSelection" xml:space="preserve">
+    <value>선택 종료</value>
   </data>
   <data name="Library_AnotherMod" xml:space="preserve">
     <value>다른 모드</value>
@@ -1344,8 +1344,8 @@
   <data name="Library_Enable" xml:space="preserve">
     <value>사용</value>
   </data>
-  <data name="Library_EnableTheSelectedModsIn" xml:space="preserve">
-    <value>프로필에서 선택한 모드 사용</value>
+  <data name="Library_ActivateIn" xml:space="preserve">
+    <value>“{0}”에서 사용</value>
   </data>
   <data name="Library_ExecutableOrLibrary" xml:space="preserve">
     <value>실행 파일 또는 라이브러리</value>
@@ -1491,6 +1491,9 @@
   <data name="Library_RemoveFromLibrary" xml:space="preserve">
     <value>라이브러리에서 제거</value>
   </data>
+  <data name="Library_RemoveFromMyMods" xml:space="preserve">
+    <value>내 모드에서 제거…</value>
+  </data>
   <data name="Library_RemoveFromTheLibrary" xml:space="preserve">
     <value>라이브러리에서 {0} 제거</value>
   </data>
@@ -1591,7 +1594,7 @@
     <value>현재 검사의 보고서가 없습니다. 차단 상태로 유지됩니다. 다시 검사하려면 파일을 다시 가져오세요.</value>
   </data>
   <data name="Library_TheyAreInTheProfile" xml:space="preserve">
-    <value>프로필 초안에 있습니다. 컨텍스트 표시줄에서 적용하면 게임에 반영됩니다.</value>
+    <value>프로필에 추가되었습니다. 가능해지면 게임에 자동으로 반영됩니다.</value>
   </data>
   <data name="Library_TheyCanNowBeChosen" xml:space="preserve">
     <value>이제 선택할 수 있습니다. 승인은 현재 검사 기준으로 이 파일들에 유효합니다.</value>
@@ -1618,10 +1621,10 @@
     <value>순서 보기</value>
   </data>
   <data name="Library_ViewTheLoadOrderIn" xml:space="preserve">
-    <value>순서 보기에서 로드 순서 보기</value>
+    <value>목록 보기에서 로드 순서 보기</value>
   </data>
-  <data name="Library_VisibleSelected" xml:space="preserve">
-    <value>표시된 항목 {0}개 선택됨</value>
+  <data name="Library_CountSelected" xml:space="preserve">
+    <value>{0}개 선택됨</value>
   </data>
   <data name="Library_WinsItComesFirst" xml:space="preserve">
     <value>“{0}”이(가) 우선합니다: 먼저 로드됩니다.</value>
@@ -1641,8 +1644,23 @@
   <data name="Library_YouApproveWhatTheCurrent" xml:space="preserve">
     <value>각 보고서를 열지 않고 각 패키지에서 현재 검사가 발견한 내용을 승인합니다. 이 검사의 완전한 보고서가 있는 패키지만 승인되며, 나머지는 차단된 상태로 남고 이유가 표시됩니다. 승인해도 아무것도 선택하거나 적용하지 않습니다.</value>
   </data>
-  <data name="Library_YourLibraryIsEmptyAdd" xml:space="preserve">
-    <value>라이브러리가 비어 있습니다. .zip, .7z 또는 .vpk 파일을 추가하세요.</value>
+  <data name="Library_NoModsYet" xml:space="preserve">
+    <value>아직 모드가 없습니다</value>
+  </data>
+  <data name="Library_NoModsYetBody" xml:space="preserve">
+    <value>카탈로그에서 모드를 찾아 다운로드를 누르세요. 여기로 들어오고 프로필 “{0}”에서 자동으로 활성화됩니다. 이미 가지고 있는 파일을 추가할 수도 있습니다.</value>
+  </data>
+  <data name="Library_NoModsYetBodyNoProfile" xml:space="preserve">
+    <value>카탈로그에서 모드를 찾아 다운로드를 누르세요. 여기로 들어옵니다. 이미 가지고 있는 파일을 추가할 수도 있습니다.</value>
+  </data>
+  <data name="Library_AddAFile" xml:space="preserve">
+    <value>.zip, .7z 또는 .vpk 파일 추가</value>
+  </data>
+  <data name="Library_SeeCollections" xml:space="preserve">
+    <value>모음 보기</value>
+  </data>
+  <data name="Library_DropAnywhere" xml:space="preserve">
+    <value>또는 이 화면 아무 곳에나 파일을 끌어다 놓으세요</value>
   </data>
   <data name="Library_YourSelectionWasNotChanged" xml:space="preserve">
     <value>선택 내용이 바뀌지 않았습니다: {0}</value>
@@ -1651,10 +1669,10 @@
     <value>GameBanana 기준 성인 콘텐츠</value>
   </data>
   <data name="ModDetail_BackToExplore" xml:space="preserve">
-    <value>모드 찾기로 돌아가기</value>
+    <value>탐색으로 돌아가기</value>
   </data>
   <data name="ModDetail_BackToExploreAltLeft" xml:space="preserve">
-    <value>모드 찾기로 돌아가기, Alt+Left</value>
+    <value>탐색으로 돌아가기, Alt+Left</value>
   </data>
   <data name="ModDetail_CannotCheckLinkOutsideGameBanana" xml:space="preserve">
     <value>확인할 수 없음: GameBanana 외부 링크</value>
@@ -1774,7 +1792,7 @@
     <value>표시 안 됨</value>
   </data>
   <data name="ModDetail_NothingWasSavedAndYour" xml:space="preserve">
-    <value>아무것도 저장되지 않았으며 라이브러리는 바뀌지 않습니다. 다시 시도하거나 모드 찾기로 돌아갈 수 있습니다.</value>
+    <value>아무것도 저장되지 않았으며 라이브러리는 바뀌지 않습니다. 다시 시도하거나 탐색으로 돌아갈 수 있습니다.</value>
   </data>
   <data name="ModDetail_Rating" xml:space="preserve">
     <value>등급: {0}</value>
@@ -1834,7 +1852,7 @@
     <value>{0} 업로드</value>
   </data>
   <data name="ModDetail_ViewInExplore" xml:space="preserve">
-    <value>모드 찾기에서 보기</value>
+    <value>탐색에서 보기</value>
   </data>
   <data name="ModDetail_ViewInLibrary" xml:space="preserve">
     <value>내 모드에서 보기</value>
@@ -1851,12 +1869,6 @@
   <data name="ModDetail_YouHaveVersionGameBananaOffers" xml:space="preserve">
     <value>현재 버전은 {0}이며 GameBanana에서 다른 파일을 제공합니다. “업데이트”를 누르면 다운로드되며 사용하기 전에 검토합니다. 저절로 바뀌는 것은 없습니다.</value>
   </data>
-  <data name="Onboarding_Back" xml:space="preserve">
-    <value>뒤로</value>
-  </data>
-  <data name="Onboarding_ChooseAnInstallationInStep" xml:space="preserve">
-    <value>상태를 보려면 1단계에서 설치를 선택하세요.</value>
-  </data>
   <data name="Onboarding_ChooseAnotherFolder" xml:space="preserve">
     <value>다른 폴더 선택…</value>
   </data>
@@ -1864,193 +1876,16 @@
     <value>Deadlock 폴더 선택</value>
   </data>
   <data name="Onboarding_ChoosingItWritesNothingTo" xml:space="preserve">
-    <value>선택해도 게임에는 아무것도 쓰지 않습니다.</value>
-  </data>
-  <data name="Onboarding_Continue" xml:space="preserve">
-    <value>계속</value>
+    <value>FrogLock이 모드를 넣을 설치를 선택하세요. 선택해도 게임에 아무것도 쓰지 않습니다.</value>
   </data>
   <data name="Onboarding_DetectedInstallations" xml:space="preserve">
     <value>감지된 설치</value>
   </data>
-  <data name="Onboarding_Folder" xml:space="preserve">
-    <value>폴더</value>
-  </data>
-  <data name="Onboarding_ForeignFiles" xml:space="preserve">
-    <value>외부 파일 {0}개</value>
-  </data>
-  <data name="Onboarding_FrogLockDidNotPlaceThem" xml:space="preserve">
-    <value>FrogLock이 넣은 파일이 아닙니다. 건드리지 않으며, 유지 관리 › 외부 파일에서 처리 방법을 정할 때까지 적용이 차단됩니다. 설정은 여기서 이어집니다.</value>
-  </data>
-  <data name="Onboarding_FrogLockFolders" xml:space="preserve">
-    <value>FrogLock 폴더</value>
-  </data>
-  <data name="Onboarding_FrogLockOnlyTouchesItsOwn" xml:space="preserve">
-    <value>FrogLock은 자체 SearchPaths 블록만 건드립니다. 다른 관리자의 줄을 포함한 나머지 줄은 건드리지 않습니다.</value>
-  </data>
-  <data name="Onboarding_FrogLockPathsMissing" xml:space="preserve">
-    <value>FrogLock 경로 없음</value>
-  </data>
-  <data name="Onboarding_ImportingIsTurnedOffUntil" xml:space="preserve">
-    <value>확인을 통과할 때까지 가져오기가 꺼져 있습니다.</value>
-  </data>
-  <data name="Onboarding_ImportingWaitsUntilItIs" xml:space="preserve">
-    <value>확인될 때까지 가져오기는 대기합니다.</value>
-  </data>
-  <data name="Onboarding_Installation" xml:space="preserve">
-    <value>설치</value>
-  </data>
-  <data name="Onboarding_Isolation" xml:space="preserve">
-    <value>격리</value>
-  </data>
-  <data name="Onboarding_ItWasOnlyReadNothing" xml:space="preserve">
-    <value>읽기만 했으며 아무것도 바뀌지 않았습니다. FrogLock은 froglock_ 폴더와 gameinfo.gi의 자체 블록에만 씁니다.</value>
-  </data>
-  <data name="Onboarding_ItWillBeAddedThe" xml:space="preserve">
-    <value>첫 프로필을 적용할 때 추가됩니다.</value>
-  </data>
-  <data name="Onboarding_LetsFindYourDeadlockInstallation" xml:space="preserve">
-    <value>Deadlock 설치를 찾아보겠습니다.</value>
-  </data>
   <data name="Onboarding_LookingForSteamInstallations" xml:space="preserve">
     <value>Steam 설치를 찾는 중…</value>
   </data>
-  <data name="Onboarding_ModsFromAnotherLibrary" xml:space="preserve">
-    <value>다른 라이브러리의 모드</value>
-  </data>
-  <data name="Onboarding_NoForeignFiles" xml:space="preserve">
-    <value>외부 파일 없음</value>
-  </data>
-  <data name="Onboarding_NotRecognized" xml:space="preserve">
-    <value>인식 안 됨</value>
-  </data>
-  <data name="Onboarding_NothingHasBeenWrittenTo" xml:space="preserve">
-    <value>게임에는 아무것도 쓰지 않았습니다. 검토한 계획을 적용할 때만 씁니다.</value>
-  </data>
-  <data name="Onboarding_PackageIsolationDidNotPass" xml:space="preserve">
-    <value>이 컴퓨터에서 패키지 격리가 확인을 통과하지 못했습니다. 설치는 선택할 수 있지만, 통과할 때까지 가져오기는 차단됩니다.</value>
-  </data>
-  <data name="Onboarding_ReadingTheInstallationIfIt" xml:space="preserve">
-    <value>설치를 읽는 중… 끝나지 않으면 폴더가 아직 있는지 확인하세요.</value>
-  </data>
-  <data name="Onboarding_RecognizedNoFrogLockBlock" xml:space="preserve">
-    <value>인식됨, FrogLock 블록 없음</value>
-  </data>
-  <data name="Onboarding_RecognizedWithTheFrogLockBlock" xml:space="preserve">
-    <value>인식됨, FrogLock 블록 있음</value>
-  </data>
-  <data name="Onboarding_SampleDataExploreShowsSynthetic" xml:space="preserve">
-    <value>예시 데이터: 모드 찾기는 가상 응답을 표시하며 어디에도 연결하지 않습니다. 여기서 정한 내용은 FrogLock이 GameBanana를 조회할 때 적용됩니다.</value>
-  </data>
-  <data name="Onboarding_SkipForNow" xml:space="preserve">
-    <value>지금은 건너뛰기</value>
-  </data>
-  <data name="Onboarding_Start" xml:space="preserve">
-    <value>시작</value>
-  </data>
-  <data name="Onboarding_SteamAndBuild" xml:space="preserve">
-    <value>Steam 및 빌드</value>
-  </data>
-  <data name="Onboarding_StepOf" xml:space="preserve">
-    <value>{1}단계 중 {0}단계</value>
-  </data>
-  <data name="Onboarding_SummaryOfYourSetup" xml:space="preserve">
-    <value>설정 요약입니다.</value>
-  </data>
-  <data name="Onboarding_TelemetryNoneFrogLockDoesNot" xml:space="preserve">
-    <value>사용 데이터나 오류 데이터를 수집하거나 보내지 않습니다.</value>
-  </data>
-  <data name="Onboarding_TheBlockMountsFoldersThe" xml:space="preserve">
-    <value>블록이 적용된 것으로 기록된 폴더 {0}개를 마운트합니다.</value>
-  </data>
-  <data name="Onboarding_TheFrogLockBlockDoesNot" xml:space="preserve">
-    <value>FrogLock 블록이 적용된 항목을 마운트하지 않습니다. Steam이 파일을 업데이트하거나 확인하는 중에 제거했을 수 있습니다. 파일은 아직 게임에 있으며, 프로필을 적용하면 복원됩니다.</value>
-  </data>
-  <data name="Onboarding_TheFroglockFoldersInGamecitadel" xml:space="preserve">
-    <value>game\citadel 안의 froglock_ 폴더이며, FrogLock이 파일을 넣는 유일한 곳입니다. 게임의 나머지 부분은 건드리지 않습니다.</value>
-  </data>
-  <data name="Onboarding_TheLibraryStaysReadonly" xml:space="preserve">
-    <value>라이브러리는 읽기 전용으로 유지됩니다.</value>
-  </data>
-  <data name="Onboarding_TheyAreSavedWhenYou" xml:space="preserve">
-    <value>설정에서 언제든지 바꿀 수 있습니다.</value>
-  </data>
-  <data name="Onboarding_ThisInstallationHasModsFrom" xml:space="preserve">
-    <value>이 설치에는 다른 FrogLock 라이브러리의 모드가 있으며 아직 로드됩니다. 건드리지 않으며, 제거될 때까지 적용이 차단됩니다.</value>
-  </data>
-  <data name="Onboarding_ThisIsWhatIsIn" xml:space="preserve">
-    <value>현재 설치에 있는 내용입니다.</value>
-  </data>
   <data name="Onboarding_UseThisInstallation" xml:space="preserve">
     <value>이 설치 사용</value>
-  </data>
-  <data name="Onboarding_WeCouldNotFindDeadlock" xml:space="preserve">
-    <value>Deadlock을 찾지 못했습니다. game\citadel이 들어 있는 폴더를 선택하세요.</value>
-  </data>
-  <data name="Onboarding_WeDoNotRecognizeThe" xml:space="preserve">
-    <value>gameinfo.gi의 구조를 인식할 수 없습니다. 수정하지 않습니다. Steam에서 게임 파일을 확인한 뒤 다시 시도하세요.</value>
-  </data>
-  <data name="Onboarding_WhatLeavesYourComputer" xml:space="preserve">
-    <value>컴퓨터 밖으로 나가는 정보입니다.</value>
-  </data>
-  <data name="Onboarding_YourLibraryYourProfilesApplying" xml:space="preserve">
-    <value>라이브러리, 프로필, 플레이는 오프라인으로 작동합니다. 컴퓨터 밖으로 나가는 것은 이것뿐입니다.</value>
-  </data>
-  <data name="Onboarding_YourPreferences" xml:space="preserve">
-    <value>환경설정입니다.</value>
-  </data>
-  <data name="Order_AppliedAt" xml:space="preserve">
-    <value>{0}에 적용됨</value>
-  </data>
-  <data name="Order_ChooseAModFromThe" xml:space="preserve">
-    <value>옮길 모드를 목록에서 선택하세요. 목록에서 Alt+↑와 Alt+↓로 옮기거나 핸들을 끌어서 옮길 수 있습니다.</value>
-  </data>
-  <data name="Order_DoNotFitThePlan" xml:space="preserve">
-    <value>{0}이(가) 들어가지 않습니다. 제거하거나 프로필로 옮길 때까지 계획이 차단됩니다.</value>
-  </data>
-  <data name="Order_DoNotFitThePlanIs" xml:space="preserve">
-    <value>{0}{1}이(가) 들어가지 않습니다. 제거할 때까지 계획이 차단됩니다.</value>
-  </data>
-  <data name="Order_EachProfileKeepsItsOwn" xml:space="preserve">
-    <value>{0}각 프로필은 고유한 순서를 유지합니다.</value>
-  </data>
-  <data name="Order_EmptyChooseModsInThe" xml:space="preserve">
-    <value>{0}비어 있습니다. 프로필에 추가하려면 목록에서 모드를 선택하세요.</value>
-  </data>
-  <data name="Order_EmptyWhatYouMoveTo" xml:space="preserve">
-    <value>비어 있습니다. 전역으로 옮긴 항목은 어떤 프로필에서든 프로필보다 먼저 마운트됩니다.</value>
-  </data>
-  <data name="Order_FolderOf" xml:space="preserve">
-    <value>폴더 {0}/{1}</value>
-  </data>
-  <data name="Order_GlobalIsFullOfMove" xml:space="preserve">
-    <value>전역이 가득 찼습니다: {0}/{1}. 먼저 전역에서 하나를 프로필로 옮기세요.</value>
-  </data>
-  <data name="Order_GlobalOfFroglockglobal" xml:space="preserve">
-    <value>전역 · {0}/{1} · froglock_global</value>
-  </data>
-  <data name="Order_GoToTheList" xml:space="preserve">
-    <value>목록으로 이동</value>
-  </data>
-  <data name="Order_LibraryViewListOrOrder" xml:space="preserve">
-    <value>라이브러리 보기: 모드 또는 순서</value>
-  </data>
-  <data name="Order_List" xml:space="preserve">
-    <value>모드</value>
-  </data>
-  <data name="Order_ListViewCurrent" xml:space="preserve">
-    <value>모드 보기, 현재</value>
-  </data>
-  <data name="Order_ListViewTheWholeLibrary" xml:space="preserve">
-    <value>모드 보기: 전체 라이브러리</value>
-  </data>
-  <data name="Order_LoadOrderByLayer" xml:space="preserve">
-    <value>계층별 로드 순서</value>
-  </data>
-  <data name="Order_LoadOrderIfTwoMods" xml:space="preserve">
-    <value>로드 순서: 두 모드가 같은 파일을 바꾸면 먼저 나열된 모드가 우선합니다. 전역은 프로필보다 먼저 오며 프로필을 바꿔도 변하지 않습니다. 여기서 옮긴 항목은 적용할 때까지 대기 상태로 남습니다.</value>
-  </data>
-  <data name="Order_MountedWithAnyProfileBefore" xml:space="preserve">
-    <value>어떤 프로필에서든 프로필보다 먼저 마운트됩니다. 프로필을 바꿔도 건드리지 않습니다.</value>
   </data>
   <data name="Order_MoveDown" xml:space="preserve">
     <value>아래로 이동</value>
@@ -2064,89 +1899,17 @@
   <data name="Order_MoveToProfile" xml:space="preserve">
     <value>프로필로 이동</value>
   </data>
-  <data name="Order_MoveToThisPosition" xml:space="preserve">
-    <value>이 위치로 이동</value>
-  </data>
   <data name="Order_MoveUp" xml:space="preserve">
     <value>위로 이동</value>
   </data>
   <data name="Order_MoveUpOnePositionAltUp" xml:space="preserve">
     <value>한 칸 위로 이동, Alt+Up</value>
   </data>
-  <data name="Order_NoFolderInUse" xml:space="preserve">
-    <value>사용 중인 폴더 없음</value>
-  </data>
-  <data name="Order_NoRoom" xml:space="preserve">
-    <value>공간 없음</value>
-  </data>
-  <data name="Order_NoRoomInTheLayer" xml:space="preserve">
-    <value>계층에 공간 없음</value>
-  </data>
-  <data name="Order_NoSlot" xml:space="preserve">
-    <value>슬롯 없음</value>
-  </data>
-  <data name="Order_NotApplied" xml:space="preserve">
-    <value>적용 안 됨</value>
-  </data>
-  <data name="Order_NotAppliedYet" xml:space="preserve">
-    <value>아직 적용 안 됨</value>
-  </data>
-  <data name="Order_OrderViewChosenModsIn" xml:space="preserve">
-    <value>순서 보기: 선택한 모드를 로드 순서대로</value>
-  </data>
-  <data name="Order_OrderViewCurrent" xml:space="preserve">
-    <value>순서 보기, 현재</value>
-  </data>
-  <data name="Order_Pos" xml:space="preserve">
-    <value>위치</value>
-  </data>
-  <data name="Order_PositionInTheLayer" xml:space="preserve">
-    <value>계층 내 위치</value>
-  </data>
-  <data name="Order_PositionInTheLayerFrom" xml:space="preserve">
-    <value>계층 내 위치(1부터). Enter로 이동</value>
-  </data>
-  <data name="Order_PositionOf" xml:space="preserve">
-    <value>{0} · {1}, 위치 {2}/{3}</value>
-  </data>
-  <data name="Order_PositionOfInTheGame" xml:space="preserve">
-    <value>{0}. {1}, 위치 {2}/{3}, {4}. 게임 내: {5}. {6}</value>
-  </data>
-  <data name="Order_PositionOfWaitingToBe" xml:space="preserve">
-    <value>“{0}”, 위치 {1}/{2} {3}. 적용 대기 중.</value>
-  </data>
-  <data name="Order_Profile" xml:space="preserve">
-    <value>프로필</value>
-  </data>
-  <data name="Order_ProfileOf" xml:space="preserve">
-    <value>프로필 · {0}/{1} · {2}</value>
-  </data>
-  <data name="Order_Slot" xml:space="preserve">
-    <value>슬롯 {0}</value>
-  </data>
-  <data name="Order_Slot2" xml:space="preserve">
-    <value>슬롯</value>
-  </data>
-  <data name="Order_SlotItWillTake" xml:space="preserve">
-    <value>차지할 슬롯</value>
-  </data>
   <data name="Order_TheOrderDidNotChange" xml:space="preserve">
     <value>순서가 바뀌지 않았습니다. 전역이 가득 찼습니다: {0}/{1}. 먼저 전역에서 하나를 프로필로 옮기세요.</value>
   </data>
   <data name="Order_TheOrderDidNotChange2" xml:space="preserve">
     <value>순서가 바뀌지 않았습니다: {0}</value>
-  </data>
-  <data name="Order_TooMany" xml:space="preserve">
-    <value>너무 많음</value>
-  </data>
-  <data name="Order_TypeANumberFrom1" xml:space="preserve">
-    <value>1부터 {0}까지의 숫자를 입력하세요. {1}에는 {2}개가 있습니다. 순서가 바뀌지 않았습니다.</value>
-  </data>
-  <data name="Order_WithoutAnInstallationThereIs" xml:space="preserve">
-    <value>설치가 없으면 정렬할 프로필이 없습니다. 모드를 선택하고 정렬하려면 Deadlock 폴더를 선택하세요.</value>
-  </data>
-  <data name="Order_YouHaveNotChosenAny" xml:space="preserve">
-    <value>아직 선택한 모드가 없습니다. 목록에서 선택하면 여기에 로드 순서가 표시됩니다.</value>
   </data>
   <data name="Package_AndMoreReasons" xml:space="preserve">
     <value>{0} 외 이유 {1}개</value>
@@ -2199,6 +1962,24 @@
   <data name="PlanReview_ApplyNow" xml:space="preserve">
     <value>지금 적용</value>
   </data>
+  <data name="PlanReview_AllowAndApply" xml:space="preserve">
+    <value>허용하고 적용</value>
+  </data>
+  <data name="PlanReview_PermissionMissing" xml:space="preserve">
+    <value>FrogLock이 게임에 쓰려면 아직 권한이 필요합니다. 선택한 내용은 유지됩니다.</value>
+  </data>
+  <data name="PlanReview_TechnicalDetails" xml:space="preserve">
+    <value>기술 세부 정보</value>
+  </data>
+  <data name="PlanReview_CouldNotPutMods" xml:space="preserve">
+    <value>모드를 게임에 넣지 못했습니다</value>
+  </data>
+  <data name="PlanReview_KeptSafe" xml:space="preserve">
+    <value>모드와 프로필은 저장되어 있습니다.</value>
+  </data>
+  <data name="PlanReview_ProfileKept" xml:space="preserve">
+    <value>프로필은 저장되어 있으며 게임은 바뀌지 않았습니다.</value>
+  </data>
   <data name="PlanReview_BeatsOnItComesFirst" xml:space="preserve">
     <value>{2}에서 {0}이(가) {1}보다 우선합니다: 먼저 옵니다.</value>
   </data>
@@ -2207,12 +1988,6 @@
   </data>
   <data name="PlanReview_CalculatingThePlan2" xml:space="preserve">
     <value>계획을 계산하는 중입니다.</value>
-  </data>
-  <data name="PlanReview_CannotApplyThereAreBlockers" xml:space="preserve">
-    <value>적용할 수 없습니다: 차단 요인이 {0}개 있습니다.</value>
-  </data>
-  <data name="PlanReview_CannotApplyThereIs1" xml:space="preserve">
-    <value>적용할 수 없습니다: 차단 요인이 1개 있습니다.</value>
   </data>
   <data name="PlanReview_Change" xml:space="preserve">
     <value>변경</value>
@@ -2223,8 +1998,17 @@
   <data name="PlanReview_Changes" xml:space="preserve">
     <value>변경</value>
   </data>
-  <data name="PlanReview_ChangesGameinfogi" xml:space="preserve">
-    <value>gameinfo.gi 변경</value>
+  <data name="PlanReview_GetsTheGameReady" xml:space="preserve">
+    <value>FrogLock이 모드가 로드되도록 게임을 준비합니다.</value>
+  </data>
+  <data name="PlanReview_OtherManagersStop" xml:space="preserve">
+    <value>다른 관리자의 모드는 더 이상 로드되지 않습니다. 파일은 제자리에 그대로 있습니다.</value>
+  </data>
+  <data name="PlanReview_TakesOutUnused" xml:space="preserve">
+    <value>FrogLock이 더 이상 사용하지 않는 것을 게임에서 뺍니다.</value>
+  </data>
+  <data name="PlanReview_PutsBackFiles" xml:space="preserve">
+    <value>FrogLock이 없어졌거나 바뀐 모드 파일을 다시 넣습니다.</value>
   </data>
   <data name="PlanReview_CheckIHaveClosedDeadlock" xml:space="preserve">
     <value>적용하려면 “Deadlock을 닫았습니다”를 체크하세요.</value>
@@ -2235,17 +2019,17 @@
   <data name="Common_Collapsed" xml:space="preserve">
     <value>접힘</value>
   </data>
-  <data name="PlanReview_ContainsWhichFrogLockDidNot" xml:space="preserve">
-    <value>{0}에 FrogLock이 넣지 않은 {1}이(가) 있습니다. 적용하려면 유지 관리 › 외부 파일의 “옮기기…”로 폴더 밖으로 옮기세요. 요청하지 않는 한 FrogLock은 건드리지 않습니다.</value>
+  <data name="PlanReview_ForeignFileInItsFolder" xml:space="preserve">
+    <value>게임 안의 FrogLock 폴더에 FrogLock이 넣지 않은 파일이 있습니다. 적용하려면 도구 › 외부 파일의 “옮기기…”로 폴더 밖으로 옮기세요. 요청하지 않는 한 FrogLock은 건드리지 않습니다.</value>
+  </data>
+  <data name="PlanReview_ForeignFilesInItsFolder" xml:space="preserve">
+    <value>게임 안의 FrogLock 폴더에 FrogLock이 넣지 않은 파일이 {0}개 있습니다. 적용하려면 도구 › 외부 파일의 “옮기기…”로 폴더 밖으로 옮기세요. 요청하지 않는 한 FrogLock은 건드리지 않습니다.</value>
   </data>
   <data name="PlanReview_ContentOfIsMissingFrom" xml:space="preserve">
     <value>{0}의 콘텐츠가 FrogLock 저장소에 없습니다. 다시 가져오거나 프로필에서 제거하세요.</value>
   </data>
   <data name="PlanReview_CouldNotReadTheGame" xml:space="preserve">
     <value>게임 폴더를 읽을 수 없습니다: {0} 아무것도 바뀌지 않았습니다. 폴더를 확인하고 다시 계산을 누르세요.</value>
-  </data>
-  <data name="PlanReview_DeadlockBuild" xml:space="preserve">
-    <value>Deadlock · 빌드 {0} · {1}</value>
   </data>
   <data name="PlanReview_EverythingIsApplied" xml:space="preserve">
     <value>모두 적용되었습니다.</value>
@@ -2269,7 +2053,7 @@
     <value>게임 닫힘</value>
   </data>
   <data name="PlanReview_HasNoValidApprovalUnder" xml:space="preserve">
-    <value>{0}에 현재 정책 기준의 유효한 승인이 없습니다. 추가하거나 옮기려면 검사 탭에서 검토하고, 아니면 프로필에서 제거하세요.</value>
+    <value>{0}의 파일을 승인해야 합니다. 내 모드에서 열고 “이 파일 승인”을 누르거나 비활성화하세요.</value>
   </data>
   <data name="PlanReview_InFroglockglobal" xml:space="preserve">
     <value>froglock_global의 {0} {1}</value>
@@ -2299,7 +2083,7 @@
     <value>세부 정보 없음</value>
   </data>
   <data name="PlanReview_NoMoreThanSetsFit" xml:space="preserve">
-    <value>{1}에는 세트를 {0}개까지만 넣을 수 있는데 {2}개가 선택되었습니다. {3}개를 제거하거나 순서 보기에서 다른 계층으로 옮기세요.</value>
+    <value>{1}에 모드가 너무 많습니다. 파일 세트 {0}개까지 들어가는데 {2}개가 있습니다. {3}개를 제거하거나 내 모드에서 해당 모드의 페이지를 열어 다른 계층으로 옮기세요.</value>
   </data>
   <data name="PlanReview_NotAnalyzed" xml:space="preserve">
     <value>{0}: 분석 안 됨. {1}</value>
@@ -2344,7 +2128,7 @@
     <value>적용 안 됨: 다른 설치용 계획이었습니다. 게임은 바뀌지 않았으며 선택 내용은 유지됩니다. 선택한 설치의 계획을 검토하려면 적용을 여세요.</value>
   </data>
   <data name="PlanReview_NotAppliedThePlanWould" xml:space="preserve">
-    <value>적용 안 됨: 계획대로 하면 다른 FrogLock 라이브러리에 속한 파일 {0}개가 제거되는데, 이 라이브러리는 이를 복원할 수 없습니다. 게임은 바뀌지 않았으며 아무것도 삭제하지 않았습니다. 유지 관리 › 외부 파일에서 채택하거나, 로드되지 않도록 블록을 제거하세요.</value>
+    <value>적용 안 됨: 계획대로 하면 다른 FrogLock 라이브러리에 속한 파일 {0}개가 제거되는데, 이 라이브러리는 이를 복원할 수 없습니다. 게임은 바뀌지 않았으며 아무것도 삭제하지 않았습니다. 도구 › 외부 파일에서 채택하거나, 로드되지 않도록 블록을 제거하세요.</value>
   </data>
   <data name="PlanReview_NotAppliedTheReviewedPlan" xml:space="preserve">
     <value>적용 안 됨: 적용하기 전에 FrogLock이 닫혀 검토한 계획이 더 이상 메모리에 없습니다. 게임은 바뀌지 않았으며 선택 내용은 유지됩니다. 다시 검토하려면 적용을 여세요.</value>
@@ -2403,12 +2187,6 @@
   <data name="PlanReview_RemovesMods" xml:space="preserve">
     <value>모드 {0}개 제거</value>
   </data>
-  <data name="PlanReview_ReordersFiles" xml:space="preserve">
-    <value>파일 {0}개 순서 변경</value>
-  </data>
-  <data name="PlanReview_ResolveTheBlockersAboveTo" xml:space="preserve">
-    <value>적용하려면 위의 차단 요인을 해결하세요.</value>
-  </data>
   <data name="PlanReview_SearchPathsEntriesLoadBeforeYours" xml:space="preserve">
     <value>SearchPaths 항목 {0}개가 내 항목보다 먼저 로드됩니다</value>
   </data>
@@ -2442,9 +2220,6 @@
   <data name="PlanReview_ThePlanIsOutOf" xml:space="preserve">
     <value>계획이 오래되었습니다. 다시 계산을 누르세요.</value>
   </data>
-  <data name="PlanReview_ThereAreFilesFrogLockDid" xml:space="preserve">
-    <value>FrogLock 폴더에 FrogLock이 넣지 않은 파일이 있습니다. “옮기기…”를 누르면 선택한 폴더로 옮기고 계획의 차단이 해제됩니다.</value>
-  </data>
   <data name="PlanReview_ThereIsNoPlan" xml:space="preserve">
     <value>계획 없음.</value>
   </data>
@@ -2463,8 +2238,11 @@
   <data name="PlanReview_WeCannotTellWhetherDeadlock" xml:space="preserve">
     <value>Deadlock이 실행 중인지 알 수 없습니다.</value>
   </data>
-  <data name="PlanReview_WeDoNotRecognizeThe" xml:space="preserve">
-    <value>gameinfo.gi({0})의 구조를 인식할 수 없어 수정하지 않습니다. Steam에서 게임 파일을 확인한 뒤 다시 시도하세요.</value>
+  <data name="PlanReview_UnknownGameConfiguration" xml:space="preserve">
+    <value>Deadlock의 구성이 FrogLock이 인식하지 못하는 형태라서 함부로 건드리지 않습니다.</value>
+  </data>
+  <data name="PlanReview_VerifyInSteam" xml:space="preserve">
+    <value>Steam에서 Deadlock 파일을 확인한 뒤 다시 확인하세요.</value>
   </data>
   <data name="PlanReview_WithoutAnInstallationThereIs" xml:space="preserve">
     <value>설치가 없으면 적용할 계획이 없습니다. 컨텍스트 표시줄에서 Deadlock 폴더를 선택하세요.</value>
@@ -2835,9 +2613,6 @@
   <data name="Profiles_ThisProfileDoesNotChoose" xml:space="preserve">
     <value>이 프로필은 아직 선택한 모드가 없습니다. 프로필을 선택하고 내 모드에서 모드를 선택하세요.</value>
   </data>
-  <data name="Profiles_ThisProfileHasNoUnapplied" xml:space="preserve">
-    <value>이 프로필에는 적용되지 않은 변경 사항이 없습니다.</value>
-  </data>
   <data name="Profiles_ThisProfileKeepsModsSelection" xml:space="preserve">
     <value>이 프로필은 모드, 선택, 순서를 보관합니다. 전역과 생성된 설정은 설치에 속하며 프로필을 바꿔도 변하지 않습니다.</value>
   </data>
@@ -3097,7 +2872,7 @@
     <value>바로 적용됩니다. 시스템 고대비가 켜져 있으면 어떤 테마에서도 FrogLock이 이를 따릅니다.</value>
   </data>
   <data name="Settings_AppliesToWhatGameBananaMarks" xml:space="preserve">
-    <value>모드 찾기와 모드 페이지에서 GameBanana가 성인용으로 표시한 항목에 적용됩니다. 어떤 옵션도 이미 설치한 항목을 삭제하거나 비활성화하지 않습니다.</value>
+    <value>탐색과 모드 페이지에서 GameBanana가 성인용으로 표시한 항목에 적용됩니다. 어떤 옵션도 이미 설치한 항목을 삭제하거나 비활성화하지 않습니다.</value>
   </data>
   <data name="Settings_BrowseTheGameBananaCatalog" xml:space="preserve">
     <value>GameBanana 카탈로그 둘러보기</value>
@@ -3144,9 +2919,6 @@
   <data name="Settings_ClearVPKIndex" xml:space="preserve">
     <value>VPK 색인 지우기</value>
   </data>
-  <data name="Settings_ContinueInitialSetup" xml:space="preserve">
-    <value>초기 설정 계속</value>
-  </data>
   <data name="Settings_CopyrightThirdpartyTrademarksAndThe" xml:space="preserve">
     <value>저작권, 타사 상표, IBM Plex 글꼴 라이선스.</value>
   </data>
@@ -3190,16 +2962,13 @@
     <value>탐색 검색 네트워크 인터넷 권한 동의 explore search network internet permission consent</value>
   </data>
   <data name="Settings_ExploreShowsSyntheticResponsesWritten" xml:space="preserve">
-    <value>모드 찾기는 FrogLock 테스트용으로 작성된 가상 응답을 표시합니다. 어디에도 연결하지 않습니다.</value>
+    <value>탐색은 FrogLock 테스트용으로 작성된 가상 응답을 표시합니다. 어디에도 연결하지 않습니다.</value>
   </data>
   <data name="Settings_FailedTheCheckOnAt" xml:space="preserve">
     <value>{0} {1}에 확인을 통과하지 못했습니다({2}): {3}. 가져오기가 꺼져 있습니다. 라이브러리와 게임은 바뀌지 않습니다.</value>
   </data>
   <data name="Settings_FilesAreNoLongerUsed" xml:space="preserve">
     <value>파일 {0}개({1})를 더 이상 어떤 항목, 프로필, 작업도 사용하지 않습니다. 사용되지 않은 상태로 최소 7일간 보관되며, 그 후 FrogLock이 시작할 때 삭제합니다.</value>
-  </data>
-  <data name="Settings_Finished" xml:space="preserve">
-    <value>완료됨</value>
   </data>
   <data name="Settings_FreeSoftwareUnderTheGNU" xml:space="preserve">
     <value>FrogSpace Studio에서 개발했습니다. GNU GPL 라이선스 버전 3 이상의 자유 소프트웨어입니다.</value>
@@ -3279,9 +3048,6 @@
   <data name="Settings_NotCheckedOnThisComputer" xml:space="preserve">
     <value>이 컴퓨터에서 아직 확인하지 않았습니다. 가져오기는 그 확인을 기다리며, 라이브러리는 바뀌지 않습니다.</value>
   </data>
-  <data name="Settings_NotStarted" xml:space="preserve">
-    <value>시작 안 됨</value>
-  </data>
   <data name="Settings_AllowedFromTheStart" xml:space="preserve">
     <value>처음부터 허용됩니다. 철회하면 FrogLock은 이 요청을 멈추고 이미 받은 것은 보관합니다.</value>
   </data>
@@ -3337,7 +3103,7 @@
     <value>초기 설정 다시 하기</value>
   </data>
   <data name="Settings_RepeatingItDoesNotDelete" xml:space="preserve">
-    <value>다시 해도 라이브러리나 프로필은 삭제되지 않으며 게임에 아무것도 쓰지 않습니다.</value>
+    <value>지금 해당하는 것을 다시 묻습니다. Deadlock의 위치, FrogLock이 쓸 수 있는지, 가져올 모드입니다. 라이브러리나 프로필은 삭제하지 않습니다.</value>
   </data>
   <data name="Settings_RequestCatalogImages" xml:space="preserve">
     <value>카탈로그 이미지 요청</value>
@@ -3396,9 +3162,6 @@
   <data name="Settings_SpaceDiskStoreCollectorUnused" xml:space="preserve">
     <value>공간 디스크 저장소 정리 사용 안 하는 파일 space disk store collector unused files</value>
   </data>
-  <data name="Settings_StartInitialSetup" xml:space="preserve">
-    <value>초기 설정 시작</value>
-  </data>
   <data name="Settings_StatisticsUsageAnalyticsErrorsData" xml:space="preserve">
     <value>통계 사용 분석 오류 데이터 개인 정보 원격 분석 statistics usage analytics errors data privacy telemetry</value>
   </data>
@@ -3418,10 +3181,10 @@
     <value>FrogLock의 모든 텍스트 크기를 조절합니다. 바로 적용되며, 행과 컨트롤의 높이는 그대로입니다.</value>
   </data>
   <data name="Settings_TheAddressOfEachImage" xml:space="preserve">
-    <value>모드 찾기와 모드 페이지에 표시되는 각 이미지의 주소입니다. 이미지는 격리된 프로세스에서 열립니다.</value>
+    <value>탐색과 모드 페이지에 표시되는 각 이미지의 주소입니다. 이미지는 격리된 프로세스에서 열립니다.</value>
   </data>
   <data name="Settings_TheCatalogExploreSearchesAnd" xml:space="preserve">
-    <value>모드 찾기가 모드를 검색하고 다운로드하는 카탈로그입니다. 없어도 라이브러리는 로컬 파일로 똑같이 작동합니다.</value>
+    <value>탐색이 모드를 검색하고 다운로드하는 카탈로그입니다. 없어도 라이브러리는 로컬 파일로 똑같이 작동합니다.</value>
   </data>
   <data name="Settings_TheLibraryWorksReadonlyUntil" xml:space="preserve">
     <value>하나를 선택할 때까지 라이브러리는 읽기 전용으로 작동합니다.</value>
@@ -3447,9 +3210,6 @@
   <data name="Settings_ThumbnailsImagesNetworkInternetPermission" xml:space="preserve">
     <value>썸네일 이미지 네트워크 인터넷 권한 동의 thumbnails images network internet permission consent</value>
   </data>
-  <data name="Settings_UnfinishedStepOf" xml:space="preserve">
-    <value>미완료: {1}단계 중 {0}단계</value>
-  </data>
   <data name="Settings_VPKIndex" xml:space="preserve">
     <value>VPK 색인</value>
   </data>
@@ -3472,10 +3232,10 @@
     <value>컴퓨터 밖으로 나가는 정보: 현재는 GameBanana에 보내는 요청뿐이며, 기능별로 따로 결정합니다. 라이브러리, 프로필, 파일은 전송되지 않습니다. 모든 연결과 마찬가지로 사이트는 IP 주소를 볼 수 있으며, 각 요청에는 FrogLock의 이름과 버전이 포함됩니다.</value>
   </data>
   <data name="Settings_WhatYouSearchForThe" xml:space="preserve">
-    <value>검색어, 필터, 여는 각 모드 페이지의 번호입니다. 모드 찾기와 각 모드 페이지에 사용됩니다.</value>
+    <value>검색어, 필터, 여는 각 모드 페이지의 번호입니다. 탐색과 각 모드 페이지에 사용됩니다.</value>
   </data>
   <data name="Settings_WhereFrogLockAppliesYourProfiles" xml:space="preserve">
-    <value>FrogLock이 프로필을 적용하는 곳입니다. game\citadel 안의 froglock_ 폴더와 gameinfo.gi의 자체 블록에만 씁니다.</value>
+    <value>FrogLock이 프로필을 적용하는 곳입니다. game\citadel 안의 froglock_ 폴더와 gameinfo.gi의 SearchPaths에만 씁니다.</value>
   </data>
   <data name="Settings_YouCanStillUseIt" xml:space="preserve">
     <value>계속 사용할 수 있습니다. 라이브러리, 프로필, 초안은 작동하며 FrogLock은 이 폴더에 아무것도 쓰지 않습니다.</value>
@@ -3498,23 +3258,11 @@
   <data name="Shell_ActivityNeedAttentionControl5" xml:space="preserve">
     <value>다운로드, 확인 필요 {0}개, Control+5</value>
   </data>
-  <data name="Shell_AllApplied" xml:space="preserve">
-    <value>모두 적용됨</value>
-  </data>
   <data name="Shell_AnOperationWasLeftHalffinished" xml:space="preserve">
     <value>작업이 완료되지 않은 채 남았습니다. 복구할 때까지 적용이 일시 중지됩니다.</value>
   </data>
   <data name="Shell_AnOperationWasLeftHalffinishedApply" xml:space="preserve">
     <value>작업이 완료되지 않은 채 남았습니다. 적용이 일시 중지됩니다. 복구하기 전에 Steam에서 Deadlock을 열면 절반만 적용된 모드가 로드됩니다.</value>
-  </data>
-  <data name="Shell_Apply" xml:space="preserve">
-    <value>적용. {0}</value>
-  </data>
-  <data name="Shell_ApplyNotAvailable" xml:space="preserve">
-    <value>적용, 사용할 수 없음. {0}. {1}</value>
-  </data>
-  <data name="Shell_ApplyingChanges" xml:space="preserve">
-    <value>변경 사항 적용 중</value>
   </data>
   <data name="Shell_CannotTell" xml:space="preserve">
     <value>알 수 없음</value>
@@ -3527,9 +3275,6 @@
   </data>
   <data name="Shell_ChooseTheDeadlockInstallationTo" xml:space="preserve">
     <value>적용하려면 Deadlock 설치를 선택하세요.</value>
-  </data>
-  <data name="Shell_Closed" xml:space="preserve">
-    <value>닫힘</value>
   </data>
   <data name="Shell_Destinations" xml:space="preserve">
     <value>이동 위치</value>
@@ -3550,7 +3295,7 @@
     <value>이동 위치 메뉴</value>
   </data>
   <data name="Shell_ExploreControl2" xml:space="preserve">
-    <value>모드 찾기, Control+2</value>
+    <value>탐색, Control+2</value>
   </data>
   <data name="Shell_FrogLockClosedWhilePreparingChanges" xml:space="preserve">
     <value>게임을 건드리기 전, 변경 사항을 준비하는 중에 FrogLock이 닫혔습니다. 게임은 바뀌지 않았으며 준비한 내용은 삭제되었습니다. 선택 내용은 저장되어 있습니다.</value>
@@ -3588,15 +3333,6 @@
   <data name="Shell_NoProfile" xml:space="preserve">
     <value>프로필 없음</value>
   </data>
-  <data name="Shell_NotApplied" xml:space="preserve">
-    <value>{0}개 적용 안 됨</value>
-  </data>
-  <data name="Shell_Open" xml:space="preserve">
-    <value>실행 중</value>
-  </data>
-  <data name="Shell_Opening" xml:space="preserve">
-    <value>여는 중</value>
-  </data>
   <data name="Shell_PausedUntilYouRecoverThe" xml:space="preserve">
     <value>완료되지 않은 작업을 복구할 때까지 일시 중지됩니다.</value>
   </data>
@@ -3604,7 +3340,7 @@
     <value>프로필, Control+4</value>
   </data>
   <data name="Shell_ProgressIsInActivity" xml:space="preserve">
-    <value>진행 상황은 유지 관리 › 게임 변경 사항에 있습니다.</value>
+    <value>진행 상황은 도구 › 게임 변경 사항에 있습니다.</value>
   </data>
   <data name="Shell_ReadingProfiles" xml:space="preserve">
     <value>프로필을 읽는 중</value>
@@ -3618,11 +3354,14 @@
   <data name="Shell_SettingsControlcomma" xml:space="preserve">
     <value>설정, Control+쉼표</value>
   </data>
-  <data name="Shell_SteamIsUpdating" xml:space="preserve">
-    <value>Steam 업데이트 중</value>
+  <data name="Shell_ModsNotLoading" xml:space="preserve">
+    <value>gameinfo.gi에 모드의 줄이 없어 모드가 로드되지 않습니다. 파일은 아직 게임에 있습니다.</value>
   </data>
-  <data name="Shell_SteamUpdatedDeadlockAndRemoved" xml:space="preserve">
-    <value>Steam이 Deadlock을 업데이트하면서 gameinfo.gi에서 모드 경로를 제거해 모드가 로드되지 않습니다. 파일은 아직 게임에 있습니다. 복원하려면 계획을 검토하고 적용하세요.</value>
+  <data name="Shell_PutThemBack" xml:space="preserve">
+    <value>다시 넣기</value>
+  </data>
+  <data name="Shell_ModsPutBack" xml:space="preserve">
+    <value>게임에 모드의 줄이 없어 FrogLock이 다시 넣었습니다.</value>
   </data>
   <data name="Shell_TheHalffinishedOperationWasClosed" xml:space="preserve">
     <value>완료되지 않은 작업을 닫았습니다.</value>
@@ -3886,7 +3625,7 @@
     <value>알 수 없는 이유로 아무것도 옮기지 않았습니다. 게임은 바뀌지 않았습니다.</value>
   </data>
   <data name="Tools_NothingWasMovedFrogLockClosed" xml:space="preserve">
-    <value>아무것도 옮기지 않았습니다. 시작하기 전에 FrogLock이 닫혔습니다. 게임은 바뀌지 않았습니다. 유지 관리 › 외부 파일을 열고 다시 요청하세요.</value>
+    <value>아무것도 옮기지 않았습니다. 시작하기 전에 FrogLock이 닫혔습니다. 게임은 바뀌지 않았습니다. 도구 › 외부 파일을 열고 다시 요청하세요.</value>
   </data>
   <data name="Tools_NothingWasMovedGameinfogiCannot" xml:space="preserve">
     <value>아무것도 옮기지 않았습니다. gameinfo.gi를 읽을 수 없어 FrogLock이 결과를 확인할 수 없습니다. 게임은 바뀌지 않았습니다.</value>
@@ -3901,7 +3640,7 @@
     <value>아무것도 옮기지 않았습니다. 게임은 바뀌지 않았습니다.{0}</value>
   </data>
   <data name="Tools_NothingWasMovedTheSelected" xml:space="preserve">
-    <value>아무것도 옮기지 않았습니다. 선택된 설치가 검토한 설치와 다릅니다. 게임은 바뀌지 않았습니다. 유지 관리 › 외부 파일에서 다시 요청하세요.</value>
+    <value>아무것도 옮기지 않았습니다. 선택된 설치가 검토한 설치와 다릅니다. 게임은 바뀌지 않았습니다. 도구 › 외부 파일에서 다시 요청하세요.</value>
   </data>
   <data name="Tools_NothingWasMovedThereIs" xml:space="preserve">
     <value>아무것도 옮기지 않았습니다. 이 설치에 완료되지 않은 작업이 있습니다. 게임은 바뀌지 않았습니다.{0} 먼저 복구하세요.</value>
@@ -4056,14 +3795,26 @@
   <data name="Explore_SearchGameBanana" xml:space="preserve">
     <value>GameBanana 검색</value>
   </data>
-  <data name="Explore_InYourLibraryName" xml:space="preserve">
-    <value>{0} 라이브러리에 있습니다.</value>
+  <data name="Explore_StateQueued" xml:space="preserve">
+    <value>대기 중</value>
+  </data>
+  <data name="Explore_StateChecking" xml:space="preserve">
+    <value>확인 중</value>
+  </data>
+  <data name="Explore_StateInLibrary" xml:space="preserve">
+    <value>내 모드에 있음</value>
+  </data>
+  <data name="Explore_StateActive" xml:space="preserve">
+    <value>활성화됨</value>
+  </data>
+  <data name="Explore_StateNeedsReview" xml:space="preserve">
+    <value>검토 필요</value>
+  </data>
+  <data name="Explore_StateUnavailable" xml:space="preserve">
+    <value>파일 없음</value>
   </data>
   <data name="Startup_GameBananaDownloadsAreNotAuthorized" xml:space="preserve">
-    <value>다운로드할 수 없습니다. 이 버전에는 GameBanana에서 다운로드하는 방법이 없었습니다. 아무것도 추가되지 않았습니다. 모드 찾기에서 다시 다운로드하세요.</value>
-  </data>
-  <data name="Onboarding_GameBananaCatalogAndImages" xml:space="preserve">
-    <value>다운로드는 모드의 파일을 받습니다. 파일은 격리 상태에서 검사되며 선택되지 않은 상태로 내 모드에 들어갑니다.</value>
+    <value>다운로드할 수 없습니다. 이 버전에는 GameBanana에서 다운로드하는 방법이 없었습니다. 아무것도 추가되지 않았습니다. 탐색에서 다시 다운로드하세요.</value>
   </data>
   <data name="Settings_CatalogAndImages" xml:space="preserve">
     <value>카탈로그와 썸네일</value>
@@ -4101,14 +3852,8 @@
   <data name="Profiles_InGameLine" xml:space="preserve">
     <value>게임 내: {0}</value>
   </data>
-  <data name="Onboarding_InstallationChosenNow" xml:space="preserve">
-    <value>현재 선택된 설치</value>
-  </data>
   <data name="Shell_ChangesCaption" xml:space="preserve">
     <value>변경 사항</value>
-  </data>
-  <data name="Shell_ReviewAndApply" xml:space="preserve">
-    <value>검토 후 적용</value>
   </data>
   <data name="Shell_PendingToAdd" xml:space="preserve">
     <value>추가 예정 {0}개</value>
@@ -4155,12 +3900,6 @@
   <data name="PlanReview_TargetInstallation" xml:space="preserve">
     <value>대상 설치</value>
   </data>
-  <data name="PlanReview_InstallationShort" xml:space="preserve">
-    <value>Deadlock · {0}</value>
-  </data>
-  <data name="PlanReview_InstallationDetails" xml:space="preserve">
-    <value>설치 세부 정보</value>
-  </data>
   <data name="PlanReview_Checks" xml:space="preserve">
     <value>확인 항목</value>
   </data>
@@ -4181,12 +3920,6 @@
   </data>
   <data name="Profiles_ChosenAndInGame" xml:space="preserve">
     <value>선택되어 게임에 적용됨 · {0} · 리비전 {1}</value>
-  </data>
-  <data name="Order_WhatTheOrderMeans" xml:space="preserve">
-    <value>두 모드가 같은 파일을 바꾸면 먼저 나열된 모드가 우선합니다. 여기서 옮긴 항목은 적용할 때까지 대기 상태로 남습니다.</value>
-  </data>
-  <data name="Activity_InProgressHint" xml:space="preserve">
-    <value>다운로드와 가져오기가 진행되는 동안 단계와 취소 방법과 함께 여기에 표시됩니다.</value>
   </data>
   <data name="Activity_AttentionHint" xml:space="preserve">
     <value>실패했거나 결정을 기다리는 항목이 이유와 할 수 있는 조치와 함께 여기에 표시됩니다.</value>
@@ -4209,12 +3942,6 @@
   <data name="Profiles_ChooseARevision" xml:space="preserve">
     <value>되돌아갈 리비전을 목록에서 선택하세요.</value>
   </data>
-  <data name="Shell_InGameStatus" xml:space="preserve">
-    <value>게임 내: {0}</value>
-  </data>
-  <data name="Order_LayerPosition" xml:space="preserve">
-    <value>{0} 계층, 위치 {1}</value>
-  </data>
   <data name="Profiles_ChosenNotApplied" xml:space="preserve">
     <value>선택됨 · 적용 안 됨</value>
   </data>
@@ -4236,32 +3963,11 @@
   <data name="Shell_Play" xml:space="preserve">
     <value>플레이</value>
   </data>
-  <data name="Shell_PlayWithModsOf" xml:space="preserve">
-    <value>{0}의 모드로</value>
-  </data>
-  <data name="Shell_PlayWithWhatIsInGame" xml:space="preserve">
-    <value>게임에 있는 그대로: {0}</value>
-  </data>
   <data name="Shell_PlayWithoutAddons" xml:space="preserve">
     <value>모드 없이 플레이</value>
   </data>
-  <data name="Shell_PlayNamed" xml:space="preserve">
-    <value>플레이, {0}. Deadlock이 닫혀 있습니다.</value>
-  </data>
-  <data name="Shell_OpenWith" xml:space="preserve">
-    <value>{0}(으)로 열기</value>
-  </data>
   <data name="Shell_CloseItToPlay" xml:space="preserve">
     <value>플레이하려면 먼저 닫으세요</value>
-  </data>
-  <data name="Shell_CountChangesWaitForClose" xml:space="preserve">
-    <value>변경 사항 {0}개는 게임을 닫을 때까지 대기합니다</value>
-  </data>
-  <data name="Shell_OneChangeWaitsForClose" xml:space="preserve">
-    <value>변경 사항은 게임을 닫을 때까지 대기합니다</value>
-  </data>
-  <data name="Shell_ChangesWaitForClose" xml:space="preserve">
-    <value>변경 사항은 게임을 닫을 때까지 대기합니다</value>
   </data>
   <data name="Shell_PlayingWithoutAddons" xml:space="preserve">
     <value>애드온 없이 플레이하고 있습니다. 아무것도 바뀌지 않았다면 Deadlock을 닫을 때 애드온이 복원됩니다.</value>
@@ -4280,33 +3986,6 @@
   </data>
   <data name="Launch_NotNow" xml:space="preserve">
     <value>지금은 불가능</value>
-  </data>
-  <data name="Launch_Removed" xml:space="preserve">
-    <value>제거됨</value>
-  </data>
-  <data name="Launch_RemovesBlock" xml:space="preserve">
-    <value>gameinfo.gi의 FrogLock 블록: 이 게임에서는 모드가 로드되지 않습니다. 파일은 옮기거나 삭제하지 않습니다.</value>
-  </data>
-  <data name="Launch_NothingToRemove" xml:space="preserve">
-    <value>없음: 마운트된 FrogLock 애드온이 없어 게임이 그대로 열립니다.</value>
-  </data>
-  <data name="Launch_Restored" xml:space="preserve">
-    <value>복원됨</value>
-  </data>
-  <data name="Launch_RestoredWhenClosed" xml:space="preserve">
-    <value>아무것도 바뀌지 않았다면 Deadlock을 닫을 때 블록이 복원됩니다. Steam 업데이트 등으로 무언가 바뀌었다면 복원하기 전에 표시됩니다.</value>
-  </data>
-  <data name="Launch_MayStillLoad" xml:space="preserve">
-    <value>계속 로드될 수 있음</value>
-  </data>
-  <data name="Launch_OneForeignFolder" xml:space="preserve">
-    <value>다른 관리자의 폴더 1개가 남아 있습니다. 계속 로드됩니다.</value>
-  </data>
-  <data name="Launch_ForeignFolders" xml:space="preserve">
-    <value>다른 관리자의 폴더 {0}개가 남아 있습니다. 계속 로드됩니다.</value>
-  </data>
-  <data name="Launch_LooseFilesNotChecked" xml:space="preserve">
-    <value>확인 안 됨: FrogLock이 관리하는 경로 밖의 개별 파일.</value>
   </data>
   <data name="Launch_CannotRemove" xml:space="preserve">
     <value>제거할 수 없음</value>
@@ -4398,9 +4077,6 @@
   <data name="Shell_AppliesWhenDeadlockCloses" xml:space="preserve">
     <value>Deadlock을 닫으면 적용됩니다</value>
   </data>
-  <data name="Shell_ApplyNow" xml:space="preserve">
-    <value>적용</value>
-  </data>
   <data name="PlanReview_LineOfGameinfogiLoadsAfter" xml:space="preserve">
     <value>gameinfo.gi {0}번째 줄, 다른 프로그램의 항목: FrogLock 폴더 다음에 로드됩니다. FrogLock은 건드리지 않으며, 둘 다 같은 것을 바꾸면 내 모드가 우선합니다.</value>
   </data>
@@ -4409,18 +4085,6 @@
   </data>
   <data name="PlanReview_SearchPathsEntriesBeforeAndAfterYours" xml:space="preserve">
     <value>SearchPaths 항목 {0}개는 내 항목보다 먼저, 다른 프로그램의 항목 {1}개는 다음에 로드됩니다</value>
-  </data>
-  <data name="Onboarding_WhatTheSiteSees" xml:space="preserve">
-    <value>파일과 프로필은 전송되지 않습니다. 모든 연결과 마찬가지로 사이트는 IP 주소를 볼 수 있으며, 각 요청에는 FrogLock의 이름과 버전이 포함됩니다.</value>
-  </data>
-  <data name="Onboarding_WhatIsSent" xml:space="preserve">
-    <value>전송되는 정보</value>
-  </data>
-  <data name="Onboarding_NoTelemetry" xml:space="preserve">
-    <value>원격 분석 없음</value>
-  </data>
-  <data name="Onboarding_WhyItCannotBeApplied" xml:space="preserve">
-    <value>적용할 수 없는 이유</value>
   </data>
   <data name="Library_NotImportedOne" xml:space="preserve">
     <value>“{0}”을(를) 가져오지 않았습니다. .zip, .7z, .vpk 파일만 가져오며 FrogLock은 .rar 파일을 열지 않습니다.</value>
@@ -4455,6 +4119,9 @@
   <data name="ModDetail_DownloadedNeedsReview" xml:space="preserve">
     <value>검토할 항목이 있습니다. 내 모드에서 승인할 때까지 꺼진 상태로 유지됩니다.</value>
   </data>
+  <data name="ModDetail_ActiveNeedsReview" xml:space="preserve">
+    <value>검토할 항목이 있습니다. 켜진 상태로 유지되지만, 내 모드에서 승인할 때까지 게임에 적용되지 않습니다.</value>
+  </data>
   <data name="ModDetail_ImageCounter" xml:space="preserve">
     <value>{0}/{1}</value>
   </data>
@@ -4470,9 +4137,6 @@
   <data name="ModDetail_Gallery" xml:space="preserve">
     <value>모드 이미지</value>
   </data>
-  <data name="Onboarding_WritePermissionTitle" xml:space="preserve">
-    <value>Deadlock 설치에 쓰기 권한</value>
-  </data>
   <data name="Onboarding_WritePermissionWhat" xml:space="preserve">
     <value>모드를 적용하기 위해 FrogLock은 게임 폴더에 다음만 씁니다.</value>
   </data>
@@ -4480,22 +4144,19 @@
     <value>· game\citadel 안의 froglock_global, froglock_addons01부터 froglock_addons10까지, froglock_state 폴더</value>
   </data>
   <data name="Onboarding_WritePermissionGameInfo" xml:space="preserve">
-    <value>· gameinfo.gi의 SearchPaths 안 자체 줄 블록(원본 사본은 froglock_state에 보관)</value>
+    <value>· gameinfo.gi: Deadlock에 어떤 폴더를 로드할지 알려 주는 몇 줄. 바꾸기 전마다 원래 파일의 사본을 froglock_state에 보관합니다(최근 10개).</value>
   </data>
   <data name="Onboarding_WritePermissionRespects" xml:space="preserve">
-    <value>직접 넣지 않은 것은 절대 삭제하거나 바꾸지 않습니다. 권한은 Steam이 옮기거나 다시 설치하더라도 선택한 모든 설치에 적용되며, 설정 › 게임에서 철회할 수 있습니다.</value>
+    <value>다른 관리자의 모드는 “모드를 FrogLock으로 가져오기”에 답할 때까지 계속 로드됩니다. 그 후에는 모드를 가져오든 “새로 시작하기”를 선택하든, FrogLock이 게임에 모드를 넣을 때 gameinfo.gi에서 다른 관리자의 모드를 로드하는 줄을 주석으로 바꾸며, 그 모드는 더 이상 로드되지 않습니다. 파일은 제자리에 그대로 있습니다. FrogLock의 모드를 제거해도 FrogLock은 이 줄을 다시 활성화하지 않습니다.</value>
   </data>
-  <data name="Onboarding_UseAndAllowWrites" xml:space="preserve">
-    <value>사용 및 쓰기 허용</value>
-  </data>
-  <data name="Onboarding_UseForBrowsingOnly" xml:space="preserve">
-    <value>둘러보기용으로만 사용</value>
+  <data name="Onboarding_WritePermissionScope" xml:space="preserve">
+    <value>권한은 Steam이 옮기거나 다시 설치하더라도 선택한 모든 설치에 적용됩니다.</value>
   </data>
   <data name="Settings_WriteToYourInstallations" xml:space="preserve">
     <value>Deadlock 설치에 쓰기</value>
   </data>
   <data name="Settings_WriteToYourInstallationsConsequence" xml:space="preserve">
-    <value>FrogLock은 game\citadel의 froglock_* 폴더와 gameinfo.gi SearchPaths의 자체 블록에만 씁니다. 선택한 모든 설치에 적용됩니다.</value>
+    <value>FrogLock은 game\citadel의 froglock_* 폴더와 gameinfo.gi의 SearchPaths에만 씁니다. 자체 블록과, FrogLock의 모드가 게임에 있는 동안 다른 관리자의 모드를 로드하는 줄입니다. 다른 관리자의 파일은 건드리지 않습니다. 선택한 모든 설치에 적용됩니다.</value>
   </data>
   <data name="Settings_WriteToYourInstallationsKeywords" xml:space="preserve">
     <value>권한 쓰기 적용 설치 게임 폴더 permission write apply installation steam gameinfo searchpaths game folder</value>
@@ -4515,9 +4176,6 @@
   <data name="Shell_Home" xml:space="preserve">
     <value>홈</value>
   </data>
-  <data name="Shell_Locker" xml:space="preserve">
-    <value>보관함</value>
-  </data>
   <data name="Shell_Stats" xml:space="preserve">
     <value>통계</value>
   </data>
@@ -4527,9 +4185,6 @@
   <data name="Shell_Autoexec" xml:space="preserve">
     <value>Autoexec</value>
   </data>
-  <data name="Shell_Performance" xml:space="preserve">
-    <value>성능</value>
-  </data>
   <data name="Shell_Soon" xml:space="preserve">
     <value>곧 출시</value>
   </data>
@@ -4537,7 +4192,7 @@
     <value>곧 출시: 아직 사용할 수 없습니다.</value>
   </data>
   <data name="Shell_ToolsNeedAttention" xml:space="preserve">
-    <value>유지 관리, 확인 필요 {0}개</value>
+    <value>도구, 확인 필요 {0}개</value>
   </data>
   <data name="Tools_GameChanges" xml:space="preserve">
     <value>게임 변경 사항</value>
@@ -4608,17 +4263,11 @@
   <data name="Library_ReviewExplanation" xml:space="preserve">
     <value>{0}. 안의 어떤 것도 실행되지 않으며, 결정할 때까지 FrogLock은 게임에 복사하지 않습니다. 사용하려면 이 파일들을 승인하고, 아니면 차단된 상태로 두세요.</value>
   </data>
-  <data name="Library_Select" xml:space="preserve">
-    <value>선택</value>
-  </data>
-  <data name="Library_SelectSeveral" xml:space="preserve">
-    <value>여러 모드를 선택해 한 번에 활성화, 비활성화 또는 제거</value>
-  </data>
   <data name="Library_Show" xml:space="preserve">
     <value>표시</value>
   </data>
   <data name="Library_StopSelecting" xml:space="preserve">
-    <value>선택 끝내기</value>
+    <value>선택 종료</value>
   </data>
   <data name="Library_StopUsingUpdates" xml:space="preserve">
     <value>업데이트 취소: 받는 중인 것은 다운로드에서 계속되고, 설치된 것은 바뀌지 않습니다</value>
@@ -4667,6 +4316,9 @@
   </data>
   <data name="Explore_TypeOther" xml:space="preserve">
     <value>기타</value>
+  </data>
+  <data name="Explore_Recommended" xml:space="preserve">
+    <value>추천</value>
   </data>
   <data name="Explore_Trending" xml:space="preserve">
     <value>인기 급상승</value>
@@ -4923,11 +4575,65 @@
   <data name="Collection_Ready" xml:space="preserve">
     <value>프로필 준비됨</value>
   </data>
+  <data name="Collection_Kicker" xml:space="preserve">
+    <value>모음 · 제작: {0}</value>
+  </data>
+  <data name="Collection_DownloadAll" xml:space="preserve">
+    <value>모드 {0}개 다운로드</value>
+  </data>
+  <data name="Collection_OfTotal" xml:space="preserve">
+    <value>{1}개 중 {0}개</value>
+  </data>
+  <data name="Collection_AddedToQueue" xml:space="preserve">
+    <value>대기열에 추가됨</value>
+  </data>
+  <data name="Collection_InYourProfile" xml:space="preserve">
+    <value>프로필에 있음</value>
+  </data>
+  <data name="Collection_WaitingTurn" xml:space="preserve">
+    <value>차례를 기다리는 중</value>
+  </data>
+  <data name="Collection_NotActive" xml:space="preserve">
+    <value>내 모드에 있음, 비활성</value>
+  </data>
+  <data name="Collection_WithFailure" xml:space="preserve">
+    <value>실패</value>
+  </data>
+  <data name="Collection_CannotDownloadOne" xml:space="preserve">
+    <value>다운로드할 수 없음</value>
+  </data>
+  <data name="Collection_CannotDownload" xml:space="preserve">
+    <value>다운로드할 수 없음</value>
+  </data>
+  <data name="Collection_InMyModsCount" xml:space="preserve">
+    <value>내 모드에 {0}개</value>
+  </data>
+  <data name="Collection_ViewQueue" xml:space="preserve">
+    <value>대기열 보기</value>
+  </data>
+  <data name="Collection_OpenProfile" xml:space="preserve">
+    <value>“{0}” 프로필 열기</value>
+  </data>
+  <data name="Collection_ModsHere" xml:space="preserve">
+    <value>이 모음의 모드</value>
+  </data>
+  <data name="Collection_SearchHere" xml:space="preserve">
+    <value>이 모음에서 검색</value>
+  </data>
+  <data name="Collection_NotDownloaded" xml:space="preserve">
+    <value>다운로드 안 함</value>
+  </data>
+  <data name="Collection_NotAvailable" xml:space="preserve">
+    <value>사용할 수 없음</value>
+  </data>
+  <data name="Collection_NothingMatches" xml:space="preserve">
+    <value>이 모음에 일치하는 항목이 없습니다.</value>
+  </data>
   <data name="Collection_Reading" xml:space="preserve">
     <value>모음 읽는 중: {0}/{1}</value>
   </data>
   <data name="Collection_Downloading" xml:space="preserve">
-    <value>다운로드 중 {0}/{1}</value>
+    <value>다운로드 중: {1}개 중 {0}개 도착</value>
   </data>
   <data name="Collection_Explains" xml:space="preserve">
     <value>다운로드하면 “{0}” 프로필을 만들어 선택하고, 이 모드들은 그 프로필에서만 활성화됩니다. 다른 프로필은 바뀌지 않습니다.</value>
@@ -4935,23 +4641,23 @@
   <data name="Collection_ActiveIn" xml:space="preserve">
     <value>“{2}”에서 {1}개 중 {0}개 활성화됨. 다른 프로필은 바뀌지 않습니다.</value>
   </data>
-  <data name="Collection_NeedsChoiceOne" xml:space="preserve">
-    <value>모드 1개에 파일이 여러 개 있습니다. 아래에서 열어 사용할 파일을 선택하세요.</value>
-  </data>
-  <data name="Collection_NeedsChoice" xml:space="preserve">
-    <value>모드 {0}개에 파일이 여러 개 있습니다. 아래에서 열어 사용할 파일을 선택하세요.</value>
-  </data>
   <data name="Collection_NeedsReviewOne" xml:space="preserve">
-    <value>모드 1개가 내 모드에 있지만 활성화되지 않았습니다. 검토하거나 선택할 내용이 거기에 표시됩니다.</value>
+    <value>모드 1개가 내 모드에서 결정을 기다립니다. 검토하거나 선택할 내용이 거기에 표시됩니다.</value>
   </data>
   <data name="Collection_NeedsReview" xml:space="preserve">
-    <value>모드 {0}개가 내 모드에 있지만 활성화되지 않았습니다. 검토하거나 선택할 내용이 거기에 표시됩니다.</value>
+    <value>모드 {0}개가 내 모드에서 결정을 기다립니다. 검토하거나 선택할 내용이 거기에 표시됩니다.</value>
   </data>
   <data name="Collection_FailedOne" xml:space="preserve">
-    <value>모드 1개를 GameBanana에서 요청하지 못했습니다. “나머지 다운로드”로 다시 시도하세요.</value>
+    <value>모드 1개를 다운로드하지 못했습니다. “나머지 다운로드”로 다시 시도하세요.</value>
   </data>
   <data name="Collection_Failed" xml:space="preserve">
-    <value>모드 {0}개를 GameBanana에서 요청하지 못했습니다. “나머지 다운로드”로 다시 시도하세요.</value>
+    <value>모드 {0}개를 다운로드하지 못했습니다. “나머지 다운로드”로 다시 시도하세요.</value>
+  </data>
+  <data name="Collection_PausedOne" xml:space="preserve">
+    <value>모드 1개가 일시 정지되었습니다. “다운로드”에서 다시 시작하세요.</value>
+  </data>
+  <data name="Collection_Paused" xml:space="preserve">
+    <value>모드 {0}개가 일시 정지되었습니다. “다운로드”에서 다시 시작하세요.</value>
   </data>
   <data name="Collection_NothingToInstallOne" xml:space="preserve">
     <value>모드 1개에 FrogLock이 열 수 있는 파일이 없어 다운로드하지 않습니다.</value>
@@ -5093,5 +4799,1241 @@
   </data>
   <data name="Shell_TrayQuit" xml:space="preserve">
     <value>종료</value>
+  </data>
+  <data name="Shell_StatusPlaying" xml:space="preserve">
+    <value>플레이 중</value>
+  </data>
+  <data name="Shell_StatusOnClose" xml:space="preserve">
+    <value>종료 후</value>
+  </data>
+  <data name="Shell_StatusSteamUpdating" xml:space="preserve">
+    <value>Steam 업데이트 중</value>
+  </data>
+  <data name="Onboarding_AllowTitle" xml:space="preserve">
+    <value>FrogLock이 모드를 Deadlock에 넣도록 허용하시겠습니까?</value>
+  </data>
+  <data name="Onboarding_AllowBody" xml:space="preserve">
+    <value>FrogLock은 모드를 게임 안의 자체 폴더에 넣고, Deadlock이 무엇을 로드할지 확인하는 파일인 gameinfo.gi에 적어 둡니다. 직접 넣지 않은 파일을 스스로 삭제하는 일은 절대 없습니다.</value>
+  </data>
+  <data name="Onboarding_WhatItWrites" xml:space="preserve">
+    <value>정확히 무엇을 쓰는지</value>
+  </data>
+  <data name="Onboarding_AllowWithdraw" xml:space="preserve">
+    <value>설정 › 게임에서 언제든지 철회할 수 있습니다.</value>
+  </data>
+  <data name="Onboarding_AllowNotNow" xml:space="preserve">
+    <value>나중에</value>
+  </data>
+  <data name="Launch_ChangesDidNotArrive" xml:space="preserve">
+    <value>최근 변경 사항이 게임에 없습니다</value>
+  </data>
+  <data name="Launch_SolveIt" xml:space="preserve">
+    <value>해결하기</value>
+  </data>
+  <data name="CollectionDownload_Title" xml:space="preserve">
+    <value>{0}을(를) 다운로드할까요?</value>
+  </data>
+  <data name="CollectionDownload_Reading" xml:space="preserve">
+    <value>이 컬렉션의 모드를 읽는 중…</value>
+  </data>
+  <data name="CollectionDownload_Summary" xml:space="preserve">
+    <value>모드 {0}개가 “{1}” 프로필에 들어갑니다({2}). 다른 프로필은 바뀌지 않습니다.</value>
+  </data>
+  <data name="CollectionDownload_Recommended" xml:space="preserve">
+    <value>여러 버전이 있는 모드: {0}. 각각 가장 많이 다운로드된 버전을 씁니다.</value>
+  </data>
+  <data name="CollectionDownload_AlreadyHave" xml:space="preserve">
+    <value>이미 내 모드에 있어 다시 다운로드하지 않는 모드: {0}.</value>
+  </data>
+  <data name="CollectionDownload_CannotOpen" xml:space="preserve">
+    <value>FrogLock이 열 수 없어 다운로드하지 않는 모드: {0}.</value>
+  </data>
+  <data name="CollectionDownload_Unreadable" xml:space="preserve">
+    <value>지금 GameBanana가 돌려주지 않은 모드: {0}. 나중에 “나머지 다운로드”로 다시 시도하세요.</value>
+  </data>
+  <data name="CollectionDownload_Stale" xml:space="preserve">
+    <value>6개월 동안 업데이트되지 않아 작동하지 않을 수 있는 모드: {0}.</value>
+  </data>
+  <data name="CollectionDownload_ChooseVersions" xml:space="preserve">
+    <value>버전 선택</value>
+  </data>
+  <data name="CollectionDownload_Confirm" xml:space="preserve">
+    <value>모드 {0}개 다운로드</value>
+  </data>
+  <data name="CollectionDownload_File" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="CollectionDownload_FileWithDownloads" xml:space="preserve">
+    <value>{0} · {1} · 다운로드 {2}회</value>
+  </data>
+  <data name="CollectionDownload_VersionOf" xml:space="preserve">
+    <value>{0}의 버전</value>
+  </data>
+  <data name="Downloads_FromCollection" xml:space="preserve">
+    <value>모음 “{0}”</value>
+  </data>
+  <data name="Downloads_Queue" xml:space="preserve">
+    <value>다음</value>
+  </data>
+  <data name="Downloads_Completed" xml:space="preserve">
+    <value>완료</value>
+  </data>
+  <data name="Downloads_Speed" xml:space="preserve">
+    <value>속도</value>
+  </data>
+  <data name="Downloads_PeakLabel" xml:space="preserve">
+    <value>최고</value>
+  </data>
+  <data name="Downloads_Remaining" xml:space="preserve">
+    <value>남음</value>
+  </data>
+  <data name="Downloads_PerSecond" xml:space="preserve">
+    <value>{0}/초</value>
+  </data>
+  <data name="Downloads_ThenCheck" xml:space="preserve">
+    <value>다음: 모드를 확인하고 내 모드에 추가</value>
+  </data>
+  <data name="Downloads_NeedsYou" xml:space="preserve">
+    <value>확인 필요</value>
+  </data>
+  <data name="Downloads_NeedAttention" xml:space="preserve">
+    <value>확인 필요 {0}개</value>
+  </data>
+  <data name="Downloads_NeedsAttentionOne" xml:space="preserve">
+    <value>확인 필요 1개</value>
+  </data>
+  <data name="Downloads_AllUpToDate" xml:space="preserve">
+    <value>모두 완료</value>
+  </data>
+  <data name="Downloads_AllUpToDateBody" xml:space="preserve">
+    <value>다운로드 중이거나 대기 중인 항목이 없습니다. 탐색에서 요청한 항목이 진행률과 함께 이곳 맨 위에 표시됩니다.</value>
+  </data>
+  <data name="Downloads_ClearHistory" xml:space="preserve">
+    <value>기록 지우기</value>
+  </data>
+  <data name="Downloads_OpenCollection" xml:space="preserve">
+    <value>모음 열기</value>
+  </data>
+  <data name="Downloads_CollectionProgress" xml:space="preserve">
+    <value>모드 {1}개 중 {0}개</value>
+  </data>
+  <data name="Downloads_Arrived" xml:space="preserve">
+    <value>준비됨</value>
+  </data>
+  <data name="Downloads_NotQueued" xml:space="preserve">
+    <value>대기열에 없음</value>
+  </data>
+  <data name="Downloads_Paused" xml:space="preserve">
+    <value>일시 정지됨</value>
+  </data>
+  <data name="Downloads_PausedDetail" xml:space="preserve">
+    <value>일시 정지됨: 받은 부분은 남아 있고 다시 시작하면 거기서 이어집니다.</value>
+  </data>
+  <data name="Downloads_Resume" xml:space="preserve">
+    <value>다시 시작</value>
+  </data>
+  <data name="Downloads_Pause" xml:space="preserve">
+    <value>일시 정지</value>
+  </data>
+  <data name="Downloads_Downloaded" xml:space="preserve">
+    <value>다운로드됨</value>
+  </data>
+  <data name="Downloads_ShowMods" xml:space="preserve">
+    <value>{0}의 모드 보기</value>
+  </data>
+  <data name="Downloads_ChooseFile" xml:space="preserve">
+    <value>파일 선택</value>
+  </data>
+  <data name="Downloads_RemoveFromList" xml:space="preserve">
+    <value>목록에서 제거</value>
+  </data>
+  <data name="Downloads_RemoveFromListNamed" xml:space="preserve">
+    <value>목록에서 {0} 제거</value>
+  </data>
+  <data name="Library_SortName" xml:space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="Library_SortAdded" xml:space="preserve">
+    <value>추가순</value>
+  </data>
+  <data name="Library_SortUpdated" xml:space="preserve">
+    <value>업데이트순</value>
+  </data>
+  <data name="Library_Cards" xml:space="preserve">
+    <value>카드</value>
+  </data>
+  <data name="Library_List" xml:space="preserve">
+    <value>목록</value>
+  </data>
+  <data name="Library_View" xml:space="preserve">
+    <value>보기</value>
+  </data>
+  <data name="Library_SortedByMoveHint" xml:space="preserve">
+    <value>{0} 기준으로 정렬됨: 모드를 옮기려면 로드 순서로 정렬하세요.</value>
+  </data>
+  <data name="Library_SortByLoadOrder" xml:space="preserve">
+    <value>로드 순서로 정렬</value>
+  </data>
+  <data name="Library_CoveredBy" xml:space="preserve">
+    <value>{0}에 가려짐</value>
+  </data>
+  <data name="Library_ShownOver" xml:space="preserve">
+    <value>{0}을(를) 가림</value>
+  </data>
+  <data name="Library_ShownOverMods" xml:space="preserve">
+    <value>모드 {0}개를 가림</value>
+  </data>
+  <data name="Library_Conflicts" xml:space="preserve">
+    <value>겹침</value>
+  </data>
+  <data name="Library_OverlapsIntro" xml:space="preserve">
+    <value>매치에서 보이는 것을 바꿀 수 있는 것만 여기에 나옵니다. FrogLock은 먼저 오는 모드가 보일 것으로 예상합니다.</value>
+  </data>
+  <data name="Library_PortraitsTitle" xml:space="preserve">
+    <value>영웅 초상화</value>
+  </data>
+  <data name="Library_PortraitsBody" xml:space="preserve">
+    <value>HUD “{0}”에는 자체 영웅 초상화가 있고, 스킨 {1}개에도 각자의 초상화가 있습니다. 영웅마다 하나만 보입니다. 스킨의 모델은 바뀌지 않습니다.</value>
+  </data>
+  <data name="Library_PortraitsBodyOne" xml:space="preserve">
+    <value>HUD “{0}”에는 자체 영웅 초상화가 있고, “{1}”에도 자체 초상화가 있습니다. 영웅마다 하나만 보입니다. 스킨의 모델은 바뀌지 않습니다.</value>
+  </data>
+  <data name="Library_PortraitsBodyHuds" xml:space="preserve">
+    <value>HUD {0}개에는 자체 영웅 초상화가 있고, 스킨 {1}개에도 각자의 초상화가 있습니다. 영웅마다 하나만 보입니다. 스킨의 모델은 바뀌지 않습니다.</value>
+  </data>
+  <data name="Library_PortraitsBodyHudsOne" xml:space="preserve">
+    <value>HUD {0}개에는 자체 영웅 초상화가 있고, “{1}”에도 자체 초상화가 있습니다. 영웅마다 하나만 보입니다. 스킨의 모델은 바뀌지 않습니다.</value>
+  </data>
+  <data name="Library_PortraitsCount" xml:space="preserve">
+    <value>이미지: {0} · 모드: {1}</value>
+  </data>
+  <data name="Library_PortraitsAsk" xml:space="preserve">
+    <value>어떤 초상화를 볼까요?</value>
+  </data>
+  <data name="Library_PortraitsHud" xml:space="preserve">
+    <value>HUD의 초상화</value>
+  </data>
+  <data name="Library_PortraitsHuds" xml:space="preserve">
+    <value>HUD들의 초상화</value>
+  </data>
+  <data name="Library_PortraitsSkins" xml:space="preserve">
+    <value>각 스킨의 초상화</value>
+  </data>
+  <data name="Library_PortraitsSkinsNote" xml:space="preserve">
+    <value>다른 영웅은 바뀌지 않음</value>
+  </data>
+  <data name="Library_PortraitsMixed" xml:space="preserve">
+    <value>지금은 일부 영웅에는 HUD의 초상화가, 다른 영웅에는 스킨의 초상화가 보입니다.</value>
+  </data>
+  <data name="Library_PortraitsWholeHud" xml:space="preserve">
+    <value>어느 쪽을 골라도 HUD 전체가 이동하므로, 공유하는 다른 파일도 바뀝니다.</value>
+  </data>
+  <data name="Library_PortraitsWholeHuds" xml:space="preserve">
+    <value>어느 쪽을 골라도 HUD들 전체가 이동하므로, 공유하는 다른 파일도 바뀝니다.</value>
+  </data>
+  <data name="Library_PortraitsGlobal" xml:space="preserve">
+    <value>이 HUD는 항상 먼저 오는 전역에 있습니다. 고르려면 프로필로 옮기세요.</value>
+  </data>
+  <data name="Library_GoesFirstInGlobal" xml:space="preserve">
+    <value>“{0}”은(는) 항상 먼저 오는 전역에 있습니다. 고르려면 프로필로 옮기세요.</value>
+  </data>
+  <data name="Library_MoveNamedToProfile" xml:space="preserve">
+    <value>“{0}”을(를) 프로필로 이동</value>
+  </data>
+  <data name="Library_PortraitsFromHud" xml:space="preserve">
+    <value>초상화: HUD의 것이 보임</value>
+  </data>
+  <data name="Library_PortraitsFromSkin" xml:space="preserve">
+    <value>초상화: 이 스킨의 것이 보임</value>
+  </data>
+  <data name="Library_PortraitsFromSkins" xml:space="preserve">
+    <value>초상화: 각 스킨의 것이 보임</value>
+  </data>
+  <data name="Library_PortraitsNowHud" xml:space="preserve">
+    <value>이제 HUD의 초상화가 먼저 옵니다. 가능해지면 게임에 자동으로 반영됩니다.</value>
+  </data>
+  <data name="Library_PortraitsNowHuds" xml:space="preserve">
+    <value>이제 HUD들의 초상화가 먼저 옵니다. 가능해지면 게임에 자동으로 반영됩니다.</value>
+  </data>
+  <data name="Library_PortraitsNowSkins" xml:space="preserve">
+    <value>이제 각 스킨의 초상화가 먼저 옵니다. 가능해지면 게임에 자동으로 반영됩니다.</value>
+  </data>
+  <data name="Library_SharedPair" xml:space="preserve">
+    <value>“{0}”와(과) “{1}”에 이름이 같은 파일이 {2}개 있습니다. 먼저 오는 “{0}”의 파일이 사용됩니다.</value>
+  </data>
+  <data name="Library_SharedPairOne" xml:space="preserve">
+    <value>“{0}”와(과) “{1}”에 이름이 같은 파일이 1개 있습니다. 먼저 오는 “{0}”의 파일이 사용됩니다.</value>
+  </data>
+  <data name="Library_UseThoseOf" xml:space="preserve">
+    <value>“{0}”의 것 사용</value>
+  </data>
+  <data name="Library_FilesNowFirst" xml:space="preserve">
+    <value>이제 “{0}”의 파일이 먼저 옵니다. 가능해지면 게임에 자동으로 반영됩니다.</value>
+  </data>
+  <data name="Library_MovedOnly" xml:space="preserve">
+    <value>모드 {1}개 중 {0}개를 옮겼습니다. 나머지는 그대로입니다. {2}</value>
+  </data>
+  <data name="Library_MovedOnlyOne" xml:space="preserve">
+    <value>모드 {1}개 중 {0}개를 옮겼습니다. 나머지는 그대로입니다. {2}</value>
+  </data>
+  <data name="Library_IdenticalNotCounted" xml:space="preserve">
+    <value>아무것도 바꾸지 않는 일치 {0}개는 세지 않습니다: 똑같거나 빈 파일입니다.</value>
+  </data>
+  <data name="Library_IdenticalNotCountedOne" xml:space="preserve">
+    <value>아무것도 바꾸지 않는 일치 1개는 세지 않습니다: 똑같거나 빈 파일입니다.</value>
+  </data>
+  <data name="Library_NothingOverlaps" xml:space="preserve">
+    <value>활성화한 것 중 겹치는 것이 없습니다.</value>
+  </data>
+  <data name="Library_NothingAnalyzedOverlaps" xml:space="preserve">
+    <value>분석한 것 중 겹치는 것이 없습니다.</value>
+  </data>
+  <data name="Library_OverlapsUnknown" xml:space="preserve">
+    <value>아직 분석 안 됨: {0}. 다른 겹침이 있는지 FrogLock은 알 수 없습니다.</value>
+  </data>
+  <data name="Library_NoNewVersions" xml:space="preserve">
+    <value>새 버전이 있는 모드가 없습니다. 바뀐 것은 없습니다.</value>
+  </data>
+  <data name="Library_OneNewVersion" xml:space="preserve">
+    <value>모드 1개에 새 버전이 있습니다. 카드에서 업데이트하세요.</value>
+  </data>
+  <data name="Library_NewVersions" xml:space="preserve">
+    <value>모드 {0}개에 새 버전이 있습니다. 카드나 '모두 업데이트'로 업데이트하세요.</value>
+  </data>
+  <data name="Library_MovedTo" xml:space="preserve">
+    <value>{0}을(를) {1}번째로 옮겼습니다. 가능해지면 게임에 자동으로 반영됩니다.</value>
+  </data>
+  <data name="Library_MoveUpNamed" xml:space="preserve">
+    <value>{0} 위로</value>
+  </data>
+  <data name="Library_MoveDownNamed" xml:space="preserve">
+    <value>{0} 아래로</value>
+  </data>
+  <data name="Library_AddMods" xml:space="preserve">
+    <value>모드 추가</value>
+  </data>
+  <data name="Library_FromExplore" xml:space="preserve">
+    <value>탐색에서</value>
+  </data>
+  <data name="Library_MoreOptions" xml:space="preserve">
+    <value>기타 옵션</value>
+  </data>
+  <data name="Library_SelectMods" xml:space="preserve">
+    <value>모드 선택</value>
+  </data>
+  <data name="Library_EnableAll" xml:space="preserve">
+    <value>모두 활성화</value>
+  </data>
+  <data name="Library_DisableAll" xml:space="preserve">
+    <value>모두 비활성화</value>
+  </data>
+  <data name="Library_ChangeLoadOrder" xml:space="preserve">
+    <value>로드 순서 변경</value>
+  </data>
+  <data name="Library_CheckingUpdates" xml:space="preserve">
+    <value>업데이트 확인 중</value>
+  </data>
+  <data name="Library_MovedIntoGlobal" xml:space="preserve">
+    <value>{0}을(를) 전역으로, {1}번째로 옮겼습니다. 이제 모든 프로필에 적용됩니다. 가능해지면 게임에 자동으로 반영됩니다.</value>
+  </data>
+  <data name="Library_MovedOutOfGlobal" xml:space="preserve">
+    <value>{0}을(를) 전역에서 빼고 {1}번째로 옮겼습니다. 이제 이 프로필에만 적용됩니다. 가능해지면 게임에 자동으로 반영됩니다.</value>
+  </data>
+  <data name="Migration_Title" xml:space="preserve">
+    <value>모드를 FrogLock으로 가져오기</value>
+  </data>
+  <data name="Migration_Lede" xml:space="preserve">
+    <value>컴퓨터에서 다른 관리자의 모드를 찾았습니다. 다시 다운로드하지 않고 지금 상태 그대로 가져옵니다.</value>
+  </data>
+  <data name="Migration_Looking" xml:space="preserve">
+    <value>다른 관리자의 모드를 찾는 중…</value>
+  </data>
+  <data name="Migration_LookingLede" xml:space="preserve">
+    <value>살펴보기만 합니다. 게임과 다른 관리자는 바뀌지 않습니다.</value>
+  </data>
+  <data name="Migration_Sources" xml:space="preserve">
+    <value>모드를 가져올 곳</value>
+  </data>
+  <data name="Migration_OtherMods" xml:space="preserve">
+    <value>게임에 있는 다른 모드</value>
+  </data>
+  <data name="Migration_OneLooseMod" xml:space="preserve">
+    <value>직접 또는 다른 프로그램으로 추가한 모드 1개</value>
+  </data>
+  <data name="Migration_LooseMods" xml:space="preserve">
+    <value>직접 또는 다른 프로그램으로 추가한 모드 {0}개</value>
+  </data>
+  <data name="Migration_OneProfile" xml:space="preserve">
+    <value>프로필 1개</value>
+  </data>
+  <data name="Migration_Profiles" xml:space="preserve">
+    <value>프로필 {0}개</value>
+  </data>
+  <data name="Migration_NotRead" xml:space="preserve">
+    <value>{0}의 데이터를 이해할 수 없습니다. 게임에 모드가 있으면 “게임에 있는 다른 모드”에 이름 없이 표시됩니다.</value>
+  </data>
+  <data name="Migration_OneMissing" xml:space="preserve">
+    <value>{1}의 모드 1개는 이 컴퓨터에 파일이 없어 가져오지 않습니다.</value>
+  </data>
+  <data name="Migration_Missing" xml:space="preserve">
+    <value>{1}의 모드 {0}개는 이 컴퓨터에 파일이 없어 가져오지 않습니다.</value>
+  </data>
+  <data name="Migration_OneRefused" xml:space="preserve">
+    <value>모드 1개는 여러 파일로 나뉘어 있어 아직 가져올 수 없습니다: {1}.</value>
+  </data>
+  <data name="Migration_Refused" xml:space="preserve">
+    <value>모드 {0}개는 여러 파일로 나뉘어 있어 아직 가져올 수 없습니다: {1}.</value>
+  </data>
+  <data name="Migration_NamesAndMore" xml:space="preserve">
+    <value>{0} 외 {1}개</value>
+  </data>
+  <data name="Migration_LoadsAlone" xml:space="preserve">
+    <value>FrogLock에서 플레이하면 충돌하지 않도록 FrogLock의 모드만 로드됩니다. 다른 관리자의 모드는 컴퓨터에 그대로 남습니다.</value>
+  </data>
+  <data name="Migration_ChooseSources" xml:space="preserve">
+    <value>가져올 곳 선택</value>
+  </data>
+  <data name="Migration_BringOne" xml:space="preserve">
+    <value>모드 1개 가져오기</value>
+  </data>
+  <data name="Migration_Bring" xml:space="preserve">
+    <value>모드 {0}개 가져오기</value>
+  </data>
+  <data name="Migration_StartFresh" xml:space="preserve">
+    <value>새로 시작하기</value>
+  </data>
+  <data name="Migration_Arriving" xml:space="preserve">
+    <value>내 모드로 들어오는 항목</value>
+  </data>
+  <data name="Migration_Arrived" xml:space="preserve">
+    <value>내 모드로 들어온 항목</value>
+  </data>
+  <data name="Migration_OneRepeated" xml:space="preserve">
+    <value>{0} · 중복 1개는 한 번만</value>
+  </data>
+  <data name="Migration_Repeated" xml:space="preserve">
+    <value>{0} · 중복 {1}개는 한 번만</value>
+  </data>
+  <data name="Migration_NothingChosen" xml:space="preserve">
+    <value>선택한 항목 없음</value>
+  </data>
+  <data name="Migration_LooseFile" xml:space="preserve">
+    <value>개별 파일</value>
+  </data>
+  <data name="Migration_AndMore" xml:space="preserve">
+    <value>외 {0}개</value>
+  </data>
+  <data name="Migration_ImportingTitle" xml:space="preserve">
+    <value>모드를 가져오는 중</value>
+  </data>
+  <data name="Migration_ImportingLede" xml:space="preserve">
+    <value>FrogLock을 닫지 마세요. 원본은 건드리지 않습니다.</value>
+  </data>
+  <data name="Migration_StepCopy" xml:space="preserve">
+    <value>복사 및 확인</value>
+  </data>
+  <data name="Migration_StepOneProfile" xml:space="preserve">
+    <value>프로필 저장</value>
+  </data>
+  <data name="Migration_StepProfiles" xml:space="preserve">
+    <value>프로필 {0}개 저장</value>
+  </data>
+  <data name="Migration_StepLoadsAlone" xml:space="preserve">
+    <value>다른 관리자의 모드 로드 중지</value>
+  </data>
+  <data name="Migration_DoneTitleOne" xml:space="preserve">
+    <value>모드가 FrogLock에 들어왔습니다</value>
+  </data>
+  <data name="Migration_DoneTitle" xml:space="preserve">
+    <value>모드 {0}개가 FrogLock에 들어왔습니다</value>
+  </data>
+  <data name="Migration_DoneNoneTitle" xml:space="preserve">
+    <value>가져온 모드가 없습니다</value>
+  </data>
+  <data name="Migration_DoneLede" xml:space="preserve">
+    <value>순서와 프로필도 함께 왔습니다. 활성화했던 것은 그대로 활성화되어 있습니다.</value>
+  </data>
+  <data name="Migration_DoneNoneLede" xml:space="preserve">
+    <value>원본은 그대로 제자리에 있습니다.</value>
+  </data>
+  <data name="Migration_OneAlready" xml:space="preserve">
+    <value>1개는 이미 내 모드에 있어 반복되지 않습니다.</value>
+  </data>
+  <data name="Migration_Already" xml:space="preserve">
+    <value>{0}개는 이미 내 모드에 있어 반복되지 않습니다.</value>
+  </data>
+  <data name="Migration_OneToReview" xml:space="preserve">
+    <value>1개는 활성화하기 전에 내 모드에서 검토해야 합니다.</value>
+  </data>
+  <data name="Migration_ToReview" xml:space="preserve">
+    <value>{0}개는 활성화하기 전에 내 모드에서 검토해야 합니다.</value>
+  </data>
+  <data name="Migration_OneFailed" xml:space="preserve">
+    <value>모드 1개를 가져오지 못했습니다</value>
+  </data>
+  <data name="Migration_Failed" xml:space="preserve">
+    <value>모드 {0}개를 가져오지 못했습니다</value>
+  </data>
+  <data name="Migration_FailedKept" xml:space="preserve">
+    <value>원본은 그대로 제자리에 있습니다. 모드 추가에서 다시 시도할 수 있습니다.</value>
+  </data>
+  <data name="Migration_OriginalsTitle" xml:space="preserve">
+    <value>다른 관리자가 아직 게임 폴더에서 {0}을(를) 차지하고 있습니다</value>
+  </data>
+  <data name="Migration_OriginalsLede" xml:space="preserve">
+    <value>FrogLock은 게임 밖에 자체 사본이 있고, 활성화한 것만 게임에 넣습니다. 제거하면 휴지통으로 이동하고 다른 관리자에서는 더 이상 보이지 않습니다.</value>
+  </data>
+  <data name="Migration_RemoveOriginals" xml:space="preserve">
+    <value>게임에서 제거</value>
+  </data>
+  <data name="Migration_Removing" xml:space="preserve">
+    <value>원본 제거 중</value>
+  </data>
+  <data name="Migration_RemovedTitle" xml:space="preserve">
+    <value>게임 폴더가 {0} 줄었습니다</value>
+  </data>
+  <data name="Migration_RemovedLede" xml:space="preserve">
+    <value>되돌리고 싶을 때를 위해 파일은 휴지통에 있습니다. 휴지통을 비우면 공간이 확보됩니다.</value>
+  </data>
+  <data name="Migration_NoneRemoved" xml:space="preserve">
+    <value>제거한 파일이 없습니다</value>
+  </data>
+  <data name="Migration_OneOriginalKept" xml:space="preserve">
+    <value>파일 1개는 그대로 제자리에 있습니다. 사용 중이거나, 휴지통에 들어가지 않거나, FrogLock의 파일과 다릅니다.</value>
+  </data>
+  <data name="Migration_OriginalsKept" xml:space="preserve">
+    <value>파일 {0}개는 그대로 제자리에 있습니다. 사용 중이거나, 휴지통에 들어가지 않거나, FrogLock의 파일과 다릅니다.</value>
+  </data>
+  <data name="Migration_Enter" xml:space="preserve">
+    <value>FrogLock 시작</value>
+  </data>
+  <data name="Migration_Cancelled" xml:space="preserve">
+    <value>가져오기를 중지했습니다. 이미 온 것은 내 모드에 있고 나머지는 제자리에 있습니다.</value>
+  </data>
+  <data name="Migration_Stopped" xml:space="preserve">
+    <value>모두 가져오지는 못했습니다. {0} 이미 온 것은 내 모드에 있고 나머지는 제자리에 있습니다.</value>
+  </data>
+  <data name="Migration_NothingTitle" xml:space="preserve">
+    <value>가져올 모드가 없습니다</value>
+  </data>
+  <data name="Migration_NothingLede" xml:space="preserve">
+    <value>Deadlock 폴더를 살펴봤지만 다른 관리자의 모드나 직접 추가한 모드가 없습니다.</value>
+  </data>
+  <data name="Migration_NothingUsableLede" xml:space="preserve">
+    <value>Deadlock 폴더에 있는 모드는 아직 가져올 수 없습니다. 제자리에 그대로 있습니다.</value>
+  </data>
+  <data name="Migration_CouldNotLook" xml:space="preserve">
+    <value>다른 관리자의 모드를 살펴보지 못했습니다. {0} 아무것도 바뀌지 않았습니다.</value>
+  </data>
+  <data name="Library_FromOtherManager" xml:space="preserve">
+    <value>다른 관리자에서</value>
+  </data>
+  <data name="Activity_BringMods" xml:space="preserve">
+    <value>다른 관리자에서 모드 가져오기</value>
+  </data>
+  <data name="Activity_CancelBringMods" xml:space="preserve">
+    <value>취소해도 이미 온 모드는 내 모드에 남습니다. 원본은 건드리지 않습니다.</value>
+  </data>
+  <data name="Activity_RemoveOriginals" xml:space="preserve">
+    <value>게임에서 다른 관리자의 모드 제거</value>
+  </data>
+  <data name="Activity_CancelRemoveOriginals" xml:space="preserve">
+    <value>취소하면 남은 파일은 제자리에 그대로 둡니다. 이미 제거한 파일은 휴지통에 남습니다.</value>
+  </data>
+  <data name="PlanReview_LineStopsLoading" xml:space="preserve">
+    <value>gameinfo.gi {0}번째 줄, 다른 관리자의 것: FrogLock의 모드만 로드되도록 더 이상 로드하지 않습니다. 파일은 건드리지 않습니다.</value>
+  </data>
+  <data name="PlanReview_OtherManagersStopLoading" xml:space="preserve">
+    <value>다른 관리자의 모드를 더 이상 로드하지 않음: {0}</value>
+  </data>
+  <data name="Onboarding_WhereIsDeadlock" xml:space="preserve">
+    <value>Deadlock은 어디에 있나요?</value>
+  </data>
+  <data name="Onboarding_NotInYourLibraries" xml:space="preserve">
+    <value>Steam 라이브러리를 살펴봤지만 찾지 못했습니다. 설치된 폴더를 선택하세요.</value>
+  </data>
+  <data name="Onboarding_StillLooking" xml:space="preserve">
+    <value>계속 찾고 있습니다. 찾으면 이 창은 저절로 닫힙니다.</value>
+  </data>
+  <data name="Onboarding_ChooseFolder" xml:space="preserve">
+    <value>폴더 선택…</value>
+  </data>
+  <data name="Onboarding_Later" xml:space="preserve">
+    <value>나중에</value>
+  </data>
+  <data name="Onboarding_FolderWeLookFor" xml:space="preserve">
+    <value>찾고 있는 폴더</value>
+  </data>
+  <data name="Onboarding_ThisOne" xml:space="preserve">
+    <value>이 폴더</value>
+  </data>
+  <data name="Settings_NothingLeftToSetUp" xml:space="preserve">
+    <value>더 물어볼 것이 없습니다. Deadlock이 선택되었고, FrogLock이 쓸 수 있으며, 가져올 모드가 없습니다.</value>
+  </data>
+  <data name="Stats_AccountNumber" xml:space="preserve">
+    <value>계정 {0}</value>
+  </data>
+  <data name="Stats_Accuracy" xml:space="preserve">
+    <value>명중률</value>
+  </data>
+  <data name="Stats_AgainstEachRival" xml:space="preserve">
+    <value>상대별</value>
+  </data>
+  <data name="Stats_AgainstEachRivalHint" xml:space="preserve">
+    <value>상대를 처치한 횟수는 위로, 상대에게 당한 횟수는 아래로 늘어납니다.</value>
+  </data>
+  <data name="Stats_AgainstHeroes" xml:space="preserve">
+    <value>영웅별</value>
+  </data>
+  <data name="Stats_AllTimeTracked" xml:space="preserve">
+    <value>기록된 모든 기간</value>
+  </data>
+  <data name="Stats_Allow" xml:space="preserve">
+    <value>허용</value>
+  </data>
+  <data name="Stats_BackToMatches" xml:space="preserve">
+    <value>매치로 돌아가기</value>
+  </data>
+  <data name="Stats_BackToMine" xml:space="preserve">
+    <value>내 프로필로 돌아가기</value>
+  </data>
+  <data name="Stats_BannerMeta" xml:space="preserve">
+    <value>Steam · 마지막 매치 {0}, {1}</value>
+  </data>
+  <data name="Stats_BannerMetaNoMatches" xml:space="preserve">
+    <value>Steam · 기록된 매치 없음</value>
+  </data>
+  <data name="Stats_BestKda" xml:space="preserve">
+    <value>내 최고 KDA</value>
+  </data>
+  <data name="Stats_BestStreak" xml:space="preserve">
+    <value>최고 연승: {0}승</value>
+  </data>
+  <data name="Stats_BuildOrder" xml:space="preserve">
+    <value>구매 순서</value>
+  </data>
+  <data name="Stats_BuildSummary" xml:space="preserve">
+    <value>구매 {0} · 판매 {1} · 최종 {2}</value>
+  </data>
+  <data name="Stats_ChangeAccount" xml:space="preserve">
+    <value>계정 변경</value>
+  </data>
+  <data name="Stats_ConsentKeywords" xml:space="preserve">
+    <value>통계 스탯 stats statistics deadlock-api steam 계정 매치 네트워크 인터넷 권한</value>
+  </data>
+  <data name="Stats_ConsentSends" xml:space="preserve">
+    <value>이 PC에서 Deadlock을 플레이한 Steam 계정 번호, 검색하거나 열어 본 플레이어, 열어 본 매치, 살펴본 영웅. FrogLock은 해당 계정의 폴더 이름만 읽고 그 안의 내용은 읽지 않습니다. 라이브러리나 프로필의 내용은 보내지 않습니다.</value>
+  </data>
+  <data name="Stats_ConsentTitle" xml:space="preserve">
+    <value>deadlock-api.com에 통계 요청</value>
+  </data>
+  <data name="Stats_CritRate" xml:space="preserve">
+    <value>치명타</value>
+  </data>
+  <data name="Stats_CritShare" xml:space="preserve">
+    <value>적중의 {0}가 치명타</value>
+  </data>
+  <data name="Stats_DamageMitigated" xml:space="preserve">
+    <value>경감한 피해</value>
+  </data>
+  <data name="Stats_DamagePerMinute" xml:space="preserve">
+    <value>분당 피해</value>
+  </data>
+  <data name="Stats_DamagePerMinuteShort" xml:space="preserve">
+    <value>피해/분</value>
+  </data>
+  <data name="Stats_DamageTaken" xml:space="preserve">
+    <value>받은 피해</value>
+  </data>
+  <data name="Stats_DaySummary" xml:space="preserve">
+    <value>{0}승 {1}패</value>
+  </data>
+  <data name="Stats_Deaths" xml:space="preserve">
+    <value>데스</value>
+  </data>
+  <data name="Stats_DifferencePoints" xml:space="preserve">
+    <value>{0}%p</value>
+  </data>
+  <data name="Stats_Duel" xml:space="preserve">
+    <value>처치 {0} · 데스 {1}</value>
+  </data>
+  <data name="Stats_FailedTitle" xml:space="preserve">
+    <value>통계를 받지 못했습니다</value>
+  </data>
+  <data name="Stats_FailureBusy" xml:space="preserve">
+    <value>deadlock-api.com에서 FrogLock에 잠시 기다려 달라고 요청했습니다. 잃은 것은 없습니다. 1분 뒤에 다시 시도하세요.</value>
+  </data>
+  <data name="Stats_FailureNotFound" xml:space="preserve">
+    <value>deadlock-api.com에 아직 이에 대한 매치가 없습니다. 새 매치는 나타나기까지 최대 하루가 걸릴 수 있습니다.</value>
+  </data>
+  <data name="Stats_FailureOffline" xml:space="preserve">
+    <value>deadlock-api.com에 연결할 수 없습니다. 계정과 라이브러리는 그대로 유지됩니다. 연결을 확인한 뒤 다시 시도하세요.</value>
+  </data>
+  <data name="Stats_FailureRejected" xml:space="preserve">
+    <value>deadlock-api.com의 응답을 FrogLock이 읽을 수 없어 버렸습니다. 나중에 다시 시도하세요.</value>
+  </data>
+  <data name="Stats_FailureWithdrawn" xml:space="preserve">
+    <value>deadlock-api.com에 통계를 요청할 권한을 철회했으므로 아무것도 보내지 않았습니다. 여기 또는 설정 › 개인 정보에서 허용하세요.</value>
+  </data>
+  <data name="Stats_FewMatches" xml:space="preserve">
+    <value>매치 수 적음</value>
+  </data>
+  <data name="Stats_FilterAll" xml:space="preserve">
+    <value>전체</value>
+  </data>
+  <data name="Stats_FilterLosses" xml:space="preserve">
+    <value>패배</value>
+  </data>
+  <data name="Stats_FilterWins" xml:space="preserve">
+    <value>승리</value>
+  </data>
+  <data name="Stats_FindSkins" xml:space="preserve">
+    <value>{0}의 스킨 찾기</value>
+  </data>
+  <data name="Stats_Form" xml:space="preserve">
+    <value>폼</value>
+  </data>
+  <data name="Stats_FormDown" xml:space="preserve">
+    <value>기세가 꺾였습니다. 최근 {1}매치 중 {0}승을 거뒀습니다. 60매치 전에는 {2}였습니다.</value>
+  </data>
+  <data name="Stats_FormFewMatches" xml:space="preserve">
+    <value>몇 매치를 더 플레이하면 폼을 볼 수 있습니다.</value>
+  </data>
+  <data name="Stats_FormSteady" xml:space="preserve">
+    <value>안정적입니다. 최근 {1}매치 중 {0}승으로, 60매치 전({2})과 비슷합니다.</value>
+  </data>
+  <data name="Stats_FormSubtitle" xml:space="preserve">
+    <value>{0}매치마다의 승률 · 최근 {1}</value>
+  </data>
+  <data name="Stats_FormUp" xml:space="preserve">
+    <value>기세가 오르고 있습니다. 최근 {1}매치 중 {0}승을 거뒀습니다. 60매치 전에는 {2}였습니다.</value>
+  </data>
+  <data name="Stats_GoodAgainst" xml:space="preserve">
+    <value>잘 맞는 상대</value>
+  </data>
+  <data name="Stats_GroupNoteBetter" xml:space="preserve">
+    <value>그룹으로 하면 솔로보다 승률이 {0}%p 높습니다.</value>
+  </data>
+  <data name="Stats_GroupNoteOneSided" xml:space="preserve">
+    <value>이 기간의 매치가 모두 그룹이거나 모두 솔로여서 비교할 대상이 없습니다.</value>
+  </data>
+  <data name="Stats_GroupNoteWorse" xml:space="preserve">
+    <value>그룹으로 하면 솔로보다 승률이 {0}%p 낮습니다.</value>
+  </data>
+  <data name="Stats_HardAgainst" xml:space="preserve">
+    <value>어려운 상대</value>
+  </data>
+  <data name="Stats_Healing" xml:space="preserve">
+    <value>치유</value>
+  </data>
+  <data name="Stats_Hero" xml:space="preserve">
+    <value>영웅</value>
+  </data>
+  <data name="Stats_HeroAndLevel" xml:space="preserve">
+    <value>{0} · Lv {1}</value>
+  </data>
+  <data name="Stats_HeroDamagePlace" xml:space="preserve">
+    <value>영웅 피해 · 매치 내 {0}위</value>
+  </data>
+  <data name="Stats_HeroMatchesPlayed" xml:space="preserve">
+    <value>{0}매치 · {1}</value>
+  </data>
+  <data name="Stats_HeroSpoken" xml:space="preserve">
+    <value>{0}: {1}매치, 승률 {2}, KDA {3}</value>
+  </data>
+  <data name="Stats_HeroSummary" xml:space="preserve">
+    <value>{0}매치 · {1}승 · {2}</value>
+  </data>
+  <data name="Stats_HeroVersusNote" xml:space="preserve">
+    <value>{0}(으)로는 {1}에서 두드러집니다.</value>
+  </data>
+  <data name="Stats_Heroes" xml:space="preserve">
+    <value>영웅</value>
+  </data>
+  <data name="Stats_HeroesNote" xml:space="preserve">
+    <value>{0}(으)로는 {2}매치에서 {1}의 승률을 기록합니다. 매치 수가 충분한 영웅 중 가장 좋습니다. 가장 많이 하는 영웅은 {3}입니다.</value>
+  </data>
+  <data name="Stats_HeroesNoteFew" xml:space="preserve">
+    <value>이 기간에 5매치 이상인 영웅이 아직 없습니다. 수치만으로는 알 수 있는 것이 적습니다.</value>
+  </data>
+  <data name="Stats_HeroesNoteSame" xml:space="preserve">
+    <value>{0}은(는) 가장 많이 하는 영웅이자 가장 잘하는 영웅입니다. {2}매치에서 {1}.</value>
+  </data>
+  <data name="Stats_HeroesPlayed" xml:space="preserve">
+    <value>플레이한 영웅 {0}명</value>
+  </data>
+  <data name="Stats_HiddenPlayer" xml:space="preserve">
+    <value>비공개 플레이어</value>
+  </data>
+  <data name="Stats_Hours" xml:space="preserve">
+    <value>{0}시간</value>
+  </data>
+  <data name="Stats_InGroup" xml:space="preserve">
+    <value>그룹</value>
+  </data>
+  <data name="Stats_InMatches" xml:space="preserve">
+    <value>{0} 중</value>
+  </data>
+  <data name="Stats_ItemsNote" xml:space="preserve">
+    <value>가장 많이 구매한 아이템은 {1}매치 중 {0}매치에 나왔습니다.</value>
+  </data>
+  <data name="Stats_Kda" xml:space="preserve">
+    <value>KDA</value>
+  </data>
+  <data name="Stats_KdaFigure" xml:space="preserve">
+    <value>K / D / A · KDA {0}</value>
+  </data>
+  <data name="Stats_KdaPerMatch" xml:space="preserve">
+    <value>매치당 {0} / {1} / {2}</value>
+  </data>
+  <data name="Stats_KdaRatio" xml:space="preserve">
+    <value>KDA {0}</value>
+  </data>
+  <data name="Stats_KdaTriple" xml:space="preserve">
+    <value>{0}/{1}/{2}</value>
+  </data>
+  <data name="Stats_KillShare" xml:space="preserve">
+    <value>처치 관여율</value>
+  </data>
+  <data name="Stats_Last20" xml:space="preserve">
+    <value>최근 20매치 · {0}승 {1}패</value>
+  </data>
+  <data name="Stats_Last60Name" xml:space="preserve">
+    <value>최근 60매치: 승리는 선 위로, 패배는 선 아래로 늘어납니다</value>
+  </data>
+  <data name="Stats_LastHits" xml:space="preserve">
+    <value>막타</value>
+  </data>
+  <data name="Stats_LastHitsAndDenies" xml:space="preserve">
+    <value>막타 / 디나이</value>
+  </data>
+  <data name="Stats_LastHitsDenies" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Stats_Latest" xml:space="preserve">
+    <value>최근</value>
+  </data>
+  <data name="Stats_LeadLegend" xml:space="preserve">
+    <value>민트색 선: 우리 팀의 영혼 격차 · 음영: 내가 죽어 있던 동안 · 원: 내 데스 · 사각형: 점령한(민트색) 목표와 빼앗긴(주황색) 목표</value>
+  </data>
+  <data name="Stats_LeadNoteAhead" xml:space="preserve">
+    <value>우리 팀은 한 번도 뒤처지지 않았고 영혼 {0} 앞서 끝났습니다.</value>
+  </data>
+  <data name="Stats_LeadNoteBehind" xml:space="preserve">
+    <value>우리 팀은 영혼 {0} 뒤처진 채 끝났습니다.</value>
+  </data>
+  <data name="Stats_LeadNoteComeback" xml:space="preserve">
+    <value>우리 팀은 {0}까지 뒤처졌고, 거기서부터 {2} 동안 격차가 영혼 {1}까지 벌어졌습니다.</value>
+  </data>
+  <data name="Stats_LeadSummary" xml:space="preserve">
+    <value>매치의 {0} 동안 앞섬 · 처치 {1} – {2} · 목표 {3} – {4} · 최대 열세 {5} ({6})</value>
+  </data>
+  <data name="Stats_LeadUnavailable" xml:space="preserve">
+    <value>deadlock-api.com에서 이 매치의 시간대별 영혼 정보를 받지 못했습니다.</value>
+  </data>
+  <data name="Stats_LessThan" xml:space="preserve">
+    <value>플레이어의 {0}% 미만</value>
+  </data>
+  <data name="Stats_Level" xml:space="preserve">
+    <value>레벨 {0}</value>
+  </data>
+  <data name="Stats_Loading" xml:space="preserve">
+    <value>deadlock-api.com에 요청하는 중…</value>
+  </data>
+  <data name="Stats_LongestLife" xml:space="preserve">
+    <value>최장 생존</value>
+  </data>
+  <data name="Stats_Loss" xml:space="preserve">
+    <value>패배</value>
+  </data>
+  <data name="Stats_Losses" xml:space="preserve">
+    <value>패배</value>
+  </data>
+  <data name="Stats_MatchBreadcrumb" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Stats_MatchContext" xml:space="preserve">
+    <value>{0} · 레벨 {1}</value>
+  </data>
+  <data name="Stats_MatchFailedTitle" xml:space="preserve">
+    <value>매치를 받지 못했습니다</value>
+  </data>
+  <data name="Stats_MatchHeaderContext" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Stats_MatchSpoken" xml:space="preserve">
+    <value>{0}, {1}, {2}, {3}, {4}</value>
+  </data>
+  <data name="Stats_Matches" xml:space="preserve">
+    <value>매치</value>
+  </data>
+  <data name="Stats_MatchesLast30" xml:space="preserve">
+    <value>최근 30일간 {0}매치</value>
+  </data>
+  <data name="Stats_MatchesShort" xml:space="preserve">
+    <value>{0}매치</value>
+  </data>
+  <data name="Stats_MatesLegend" xml:space="preserve">
+    <value>민트색 점: 그 사람과 함께할 때의 승률 · 회색 표시: 함께하지 않을 때</value>
+  </data>
+  <data name="Stats_MatesNoteBest" xml:space="preserve">
+    <value>{0}와(과) 함께하면 평균보다 많이 이깁니다({1}).</value>
+  </data>
+  <data name="Stats_MatesNoteNone" xml:space="preserve">
+    <value>함께 5매치 이상 한 팀원이 아직 없거나, 평균을 넘는 팀원이 없습니다.</value>
+  </data>
+  <data name="Stats_MedianShort" xml:space="preserve">
+    <value>중앙값 {0}</value>
+  </data>
+  <data name="Stats_Met" xml:space="preserve">
+    <value>매치 {0}</value>
+  </data>
+  <data name="Stats_MetMost" xml:space="preserve">
+    <value>가장 자주 만나는 플레이어</value>
+  </data>
+  <data name="Stats_Minutes" xml:space="preserve">
+    <value>{0}분</value>
+  </data>
+  <data name="Stats_ModeAll" xml:space="preserve">
+    <value>모든 모드</value>
+  </data>
+  <data name="Stats_ModeNormal" xml:space="preserve">
+    <value>일반</value>
+  </data>
+  <data name="Stats_ModeRanked" xml:space="preserve">
+    <value>랭크</value>
+  </data>
+  <data name="Stats_ModesName" xml:space="preserve">
+    <value>모드</value>
+  </data>
+  <data name="Stats_MoreThan" xml:space="preserve">
+    <value>플레이어의 {0}% 초과</value>
+  </data>
+  <data name="Stats_MostPlayed" xml:space="preserve">
+    <value>가장 많이 플레이</value>
+  </data>
+  <data name="Stats_MostlyHero" xml:space="preserve">
+    <value>주로 {0}</value>
+  </data>
+  <data name="Stats_NoAccountOnThisPc" xml:space="preserve">
+    <value>이 PC의 Steam 계정 중 Deadlock을 플레이한 계정이 없습니다. 위 검색창에서 이름, 프로필 링크 또는 Steam ID로 내 계정을 찾으세요.</value>
+  </data>
+  <data name="Stats_NoMatchesInPeriod" xml:space="preserve">
+    <value>이 기간에는 매치가 없습니다.</value>
+  </data>
+  <data name="Stats_NoMates" xml:space="preserve">
+    <value>이 기간에는 팀원이 없습니다.</value>
+  </data>
+  <data name="Stats_NoPurchases" xml:space="preserve">
+    <value>deadlock-api.com에 이 기간의 이 영웅 구매 기록이 없습니다.</value>
+  </data>
+  <data name="Stats_NoRivals" xml:space="preserve">
+    <value>이 기간에는 상대가 없습니다.</value>
+  </data>
+  <data name="Stats_NobodyFound" xml:space="preserve">
+    <value>아무도 찾지 못했습니다. 다른 이름, 프로필 링크 또는 Steam ID를 시도하세요.</value>
+  </data>
+  <data name="Stats_ObjectiveDamage" xml:space="preserve">
+    <value>목표 피해</value>
+  </data>
+  <data name="Stats_ObjectiveDamagePerMinute" xml:space="preserve">
+    <value>분당 목표 피해</value>
+  </data>
+  <data name="Stats_Pair" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Stats_PeersNote" xml:space="preserve">
+    <value>{0}와(과) 함께하면 {1}의 승률로, 가장 좋은 동료입니다. 가장 자주 함께하는 사람은 {2}({3}매치)이고, 내 평균은 {4}입니다.</value>
+  </data>
+  <data name="Stats_Period30" xml:space="preserve">
+    <value>최근 30일</value>
+  </data>
+  <data name="Stats_Period7" xml:space="preserve">
+    <value>최근 7일</value>
+  </data>
+  <data name="Stats_Period90" xml:space="preserve">
+    <value>최근 90일</value>
+  </data>
+  <data name="Stats_PeriodAll" xml:space="preserve">
+    <value>전체 기간</value>
+  </data>
+  <data name="Stats_PeriodAtAGlance" xml:space="preserve">
+    <value>기간 한눈에 보기</value>
+  </data>
+  <data name="Stats_PeriodName" xml:space="preserve">
+    <value>기간</value>
+  </data>
+  <data name="Stats_PeriodStart" xml:space="preserve">
+    <value>기간 시작</value>
+  </data>
+  <data name="Stats_PeriodSummary" xml:space="preserve">
+    <value>{0}매치 · {1}승 {2}패 · {3}</value>
+  </data>
+  <data name="Stats_PeriodSummaryShort" xml:space="preserve">
+    <value>{0}매치 · {1}승 {2}패</value>
+  </data>
+  <data name="Stats_Place" xml:space="preserve">
+    <value>#{0}</value>
+  </data>
+  <data name="Stats_Played" xml:space="preserve">
+    <value>플레이</value>
+  </data>
+  <data name="Stats_PlayedOnThisPc" xml:space="preserve">
+    <value>이 PC에서 Deadlock 플레이함</value>
+  </data>
+  <data name="Stats_PlayedTime" xml:space="preserve">
+    <value>{0} 플레이</value>
+  </data>
+  <data name="Stats_PlayersMedian" xml:space="preserve">
+    <value>플레이어 중앙값: {0}</value>
+  </data>
+  <data name="Stats_Points" xml:space="preserve">
+    <value>{0}%p</value>
+  </data>
+  <data name="Stats_Position" xml:space="preserve">
+    <value>#{0}</value>
+  </data>
+  <data name="Stats_PositionAndLater" xml:space="preserve">
+    <value>#{0} 이후</value>
+  </data>
+  <data name="Stats_Rank" xml:space="preserve">
+    <value>랭크</value>
+  </data>
+  <data name="Stats_RankHighest" xml:space="preserve">
+    <value>최고</value>
+  </data>
+  <data name="Stats_RankLowest" xml:space="preserve">
+    <value>최저</value>
+  </data>
+  <data name="Stats_RankNote" xml:space="preserve">
+    <value>마지막 랭크 매치 이후의 랭크: {0}.</value>
+  </data>
+  <data name="Stats_RankNoteUnranked" xml:space="preserve">
+    <value>아직 랭크 매치가 없습니다. 배치 매치를 마치면 여기에서 현재 위치를 볼 수 있습니다.</value>
+  </data>
+  <data name="Stats_RankWithSubrank" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="Stats_RankedAndNormal" xml:space="preserve">
+    <value>랭크와 일반</value>
+  </data>
+  <data name="Stats_RankedNote" xml:space="preserve">
+    <value>{2}명의 플레이어 중에서 {0}에서는 두드러졌고 {1}에서는 뒤처졌습니다.</value>
+  </data>
+  <data name="Stats_RecentMatches" xml:space="preserve">
+    <value>최근 매치</value>
+  </data>
+  <data name="Stats_ResultFilterName" xml:space="preserve">
+    <value>결과</value>
+  </data>
+  <data name="Stats_Rivals" xml:space="preserve">
+    <value>상대</value>
+  </data>
+  <data name="Stats_RivalsNote" xml:space="preserve">
+    <value>어떤 상대와의 매치가 5개 미만이면 수치만으로는 알 수 있는 것이 적습니다.</value>
+  </data>
+  <data name="Stats_SameTeam" xml:space="preserve">
+    <value>같은 팀</value>
+  </data>
+  <data name="Stats_SampleNote" xml:space="preserve">
+    <value>데이터 제공: deadlock-api.com. 내가 플레이한 모든 매치가 아니라 그곳에 기록된 매치를 기준으로 합니다. 가장 최근 매치는 나타나기까지 최대 하루가 걸릴 수 있습니다.</value>
+  </data>
+  <data name="Stats_Scoreboard" xml:space="preserve">
+    <value>점수판</value>
+  </data>
+  <data name="Stats_SearchName" xml:space="preserve">
+    <value>다른 플레이어나 매치 검색</value>
+  </data>
+  <data name="Stats_SearchPlaceholder" xml:space="preserve">
+    <value>다른 플레이어나 매치 검색</value>
+  </data>
+  <data name="Stats_SectionUnavailable" xml:space="preserve">
+    <value>deadlock-api.com에서 이 섹션을 받지 못했습니다.</value>
+  </data>
+  <data name="Stats_Sessions" xml:space="preserve">
+    <value>매치별</value>
+  </data>
+  <data name="Stats_SessionsBest" xml:space="preserve">
+    <value>가장 좋은 순간은 세션의 {0}번째 매치입니다.</value>
+  </data>
+  <data name="Stats_SessionsBestAndDrop" xml:space="preserve">
+    <value>가장 좋은 순간은 세션의 {0}번째 매치입니다. 연속 {1}번째 매치부터는 승률이 절반 미만입니다.</value>
+  </data>
+  <data name="Stats_SessionsFewMatches" xml:space="preserve">
+    <value>세션을 더 플레이하면 언제 가장 잘하는지 볼 수 있습니다.</value>
+  </data>
+  <data name="Stats_SessionsSubtitle" xml:space="preserve">
+    <value>플레이 세션 내 순서별 승률</value>
+  </data>
+  <data name="Stats_ShowOlder" xml:space="preserve">
+    <value>이전 항목 보기</value>
+  </data>
+  <data name="Stats_Showing" xml:space="preserve">
+    <value>{1}개 중 {0}개 표시</value>
+  </data>
+  <data name="Stats_SixtyAgo" xml:space="preserve">
+    <value>60매치 전</value>
+  </data>
+  <data name="Stats_Solo" xml:space="preserve">
+    <value>솔로</value>
+  </data>
+  <data name="Stats_SoulLead" xml:space="preserve">
+    <value>영혼 격차</value>
+  </data>
+  <data name="Stats_Souls" xml:space="preserve">
+    <value>영혼</value>
+  </data>
+  <data name="Stats_SoulsPerMatch" xml:space="preserve">
+    <value>매치당 {0}</value>
+  </data>
+  <data name="Stats_SoulsPerMinute" xml:space="preserve">
+    <value>분당 영혼</value>
+  </data>
+  <data name="Stats_SoulsPerMinuteShort" xml:space="preserve">
+    <value>영혼/분</value>
+  </data>
+  <data name="Stats_SoulsPerMinuteValue" xml:space="preserve">
+    <value>영혼 {0}/분</value>
+  </data>
+  <data name="Stats_StripLegend" xml:space="preserve">
+    <value>승리는 위로 · 패배는 아래로</value>
+  </data>
+  <data name="Stats_StripNote" xml:space="preserve">
+    <value>가장 좋았던 날은 {0}이며, {2}매치 중 {1}승을 거뒀습니다. 이 기간의 최장 연승: {3}승.</value>
+  </data>
+  <data name="Stats_StripNoteStreak" xml:space="preserve">
+    <value>이 기간의 최장 연승: {0}승.</value>
+  </data>
+  <data name="Stats_TabHeroes" xml:space="preserve">
+    <value>영웅</value>
+  </data>
+  <data name="Stats_TabMatches" xml:space="preserve">
+    <value>매치</value>
+  </data>
+  <data name="Stats_TabOverview" xml:space="preserve">
+    <value>개요</value>
+  </data>
+  <data name="Stats_TabPeers" xml:space="preserve">
+    <value>팀원</value>
+  </data>
+  <data name="Stats_TabsName" xml:space="preserve">
+    <value>통계 보기</value>
+  </data>
+  <data name="Stats_TeamLost" xml:space="preserve">
+    <value>패배</value>
+  </data>
+  <data name="Stats_TeamSummary" xml:space="preserve">
+    <value>처치 {0} · 영혼 {1}</value>
+  </data>
+  <data name="Stats_TeamWon" xml:space="preserve">
+    <value>승리</value>
+  </data>
+  <data name="Stats_Thousands" xml:space="preserve">
+    <value>{0}k</value>
+  </data>
+  <data name="Stats_TimeDead" xml:space="preserve">
+    <value>사망 시간</value>
+  </data>
+  <data name="Stats_Today" xml:space="preserve">
+    <value>오늘</value>
+  </data>
+  <data name="Stats_Together" xml:space="preserve">
+    <value>함께 {0}</value>
+  </data>
+  <data name="Stats_TrackedSince" xml:space="preserve">
+    <value>{0}부터 기록됨</value>
+  </data>
+  <data name="Stats_Unranked" xml:space="preserve">
+    <value>랭크 없음</value>
+  </data>
+  <data name="Stats_UsualBuild" xml:space="preserve">
+    <value>평소 빌드</value>
+  </data>
+  <data name="Stats_VersusLegend" xml:space="preserve">
+    <value>민트색 점: 나 · 회색 표시: 중앙값 · 띠: 플레이어의 가운데 절반</value>
+  </data>
+  <data name="Stats_VersusLoading" xml:space="preserve">
+    <value>최근 3일간의 플레이어와 비교하는 중… 몇 초 걸립니다.</value>
+  </data>
+  <data name="Stats_VersusNote" xml:space="preserve">
+    <value>{0}에서는 두드러지고 {1}에서는 뒤처집니다.</value>
+  </data>
+  <data name="Stats_VersusSubtitle" xml:space="preserve">
+    <value>최근 3일간의 플레이어 중 나의 전형적인 매치</value>
+  </data>
+  <data name="Stats_VersusTitle" xml:space="preserve">
+    <value>전체와 비교</value>
+  </data>
+  <data name="Stats_VersusUnavailable" xml:space="preserve">
+    <value>deadlock-api.com에서 다른 플레이어와의 비교를 받지 못했습니다. 나중에 다시 시도하세요.</value>
+  </data>
+  <data name="Stats_VersusWithHero" xml:space="preserve">
+    <value>이 영웅을 쓰는 전체와 비교</value>
+  </data>
+  <data name="Stats_Win" xml:space="preserve">
+    <value>승리</value>
+  </data>
+  <data name="Stats_WinRate" xml:space="preserve">
+    <value>승률</value>
+  </data>
+  <data name="Stats_Wins" xml:space="preserve">
+    <value>승리</value>
+  </data>
+  <data name="Stats_WinsLosses" xml:space="preserve">
+    <value>{0}승 · {1}패</value>
+  </data>
+  <data name="Stats_WithdrawnTitle" xml:space="preserve">
+    <value>통계 권한 철회됨</value>
+  </data>
+  <data name="Stats_WonOf" xml:space="preserve">
+    <value>{1}개 중 {0}개</value>
+  </data>
+  <data name="Stats_YourFigures" xml:space="preserve">
+    <value>이 매치에서의 내 수치</value>
+  </data>
+  <data name="Stats_YourHeroes" xml:space="preserve">
+    <value>내 영웅</value>
+  </data>
+  <data name="Stats_YourTeam" xml:space="preserve">
+    <value>우리 팀</value>
+  </data>
+  <data name="Stats_FormLegend" xml:space="preserve">
+    <value>점선: 내 평균 {0}</value>
+  </data>
+  <data name="Stats_KdaLetters" xml:space="preserve">
+    <value>K / D / A</value>
+  </data>
+  <data name="Stats_Player" xml:space="preserve">
+    <value>플레이어</value>
+  </data>
+  <data name="Stats_HeroDamage" xml:space="preserve">
+    <value>영웅 피해</value>
+  </data>
+  <data name="Stats_VersusYourAverage" xml:space="preserve">
+    <value>내 평균 대비</value>
+  </data>
+  <data name="Stats_Time" xml:space="preserve">
+    <value>시간</value>
+  </data>
+  <data name="Stats_MatchNumber" xml:space="preserve">
+    <value>매치 {0}</value>
+  </data>
+  <data name="Stats_OpenThisMatch" xml:space="preserve">
+    <value>이 번호의 매치 열기</value>
+  </data>
+  <data name="Stats_LeadLegendWinner" xml:space="preserve">
+    <value>민트색 선: 승리한 팀의 영혼 격차 · 사각형: 점령한(민트색) 목표와 빼앗긴(주황색) 목표</value>
+  </data>
+  <data name="Stats_TeamNumber" xml:space="preserve">
+    <value>{0}팀</value>
+  </data>
+  <data name="Stats_Refresh" xml:space="preserve">
+    <value>데이터 다시 요청</value>
+  </data>
+  <data name="Stats_CurrentAccount" xml:space="preserve">
+    <value>지금 보고 있는 계정</value>
+  </data>
+  <data name="Stats_ThisIsMe" xml:space="preserve">
+    <value>내 계정입니다</value>
   </data>
 </root>

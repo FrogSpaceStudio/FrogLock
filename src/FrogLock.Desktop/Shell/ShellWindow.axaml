@@ -103,7 +103,7 @@
                 Padding="{DynamicResource NarrowStripPadding}"
                 controls:StatusPill.IsOnStrongTone="True"
                 WindowDecorationProperties.ElementRole="TitleBar">
-          <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="{DynamicResource Space3}" DataContext="{Binding Context}" x:DataType="shell:GameContextViewModel">
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space3}" DataContext="{Binding Context}" x:DataType="shell:GameContextViewModel">
             <Button Name="MenuButton" AutomationProperties.Name="{x:Static loc:Strings.Shell_DestinationsMenu}" WindowDecorationProperties.ElementRole="User">
               <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
                 <Path Data="{DynamicResource IconMenu}"
@@ -117,15 +117,8 @@
               </StackPanel>
             </Button>
             <TextBlock Grid.Column="1" Classes="label" Text="{Binding ProfileText}" TextTrimming="CharacterEllipsis" HorizontalAlignment="Right" VerticalAlignment="Center" />
-            <controls:StatusPill Grid.Column="2" Kind="{Binding StatusKind}" Text="{Binding StatusText}" VerticalAlignment="Center" />
-            <Button Name="StripApply"
-                    WindowDecorationProperties.ElementRole="User"
-                    Grid.Column="3"
-                    Classes="emphasis"
-                    Content="{Binding ApplyStatusAction}"
-                    Command="{Binding ApplyNowCommand}"
-                    IsVisible="{Binding ApplyStatusAction, Converter={x:Static ObjectConverters.IsNotNull}}"
-                    AutomationProperties.Name="{Binding ApplyName}" />
+            <controls:StatusPill Grid.Column="2" Kind="{Binding StatusKind}" Text="{Binding StatusText}" VerticalAlignment="Center"
+                                 IsVisible="{Binding StatusText, Converter={x:Static ObjectConverters.IsNotNull}}" />
           </Grid>
         </Border>
         <controls:Banner Name="GlobalBand"

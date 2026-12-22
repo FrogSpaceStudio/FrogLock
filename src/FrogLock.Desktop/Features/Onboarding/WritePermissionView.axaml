@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:onboarding="using:FrogLock.Desktop.Features.Onboarding"
+             x:Class="FrogLock.Desktop.Features.Onboarding.WritePermissionView"
+             x:DataType="onboarding:WritePermissionViewModel"
+             MaxWidth="{DynamicResource OverlayMaxWidth}">
+  <Grid RowDefinitions="Auto,*,Auto,Auto" RowSpacing="{DynamicResource Space4}">
+    <TextBlock Classes="panel-title" Text="{x:Static loc:Strings.Onboarding_AllowTitle}" TextWrapping="Wrap" />
+
+    <ScrollViewer Grid.Row="1" Classes="dialog-body" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Spacing="{DynamicResource Space2}">
+        <TextBlock Classes="body" Text="{x:Static loc:Strings.Onboarding_AllowBody}" />
+        <ToggleButton Name="DetailsToggle"
+                      Theme="{DynamicResource Disclosure}"
+                      Content="{x:Static loc:Strings.Onboarding_WhatItWrites}"
+                      AutomationProperties.Name="{x:Static loc:Strings.Onboarding_WhatItWrites}" />
+        <StackPanel Spacing="{DynamicResource Space2}" IsVisible="{Binding #DetailsToggle.IsChecked}">
+          <TextBlock Classes="body" Text="{x:Static loc:Strings.Onboarding_WritePermissionWhat}" />
+          <TextBlock Classes="body" Text="{x:Static loc:Strings.Onboarding_WritePermissionFolders}" />
+          <TextBlock Classes="body" Text="{x:Static loc:Strings.Onboarding_WritePermissionGameInfo}" />
+          <TextBlock Classes="body" Text="{x:Static loc:Strings.Onboarding_WritePermissionRespects}" />
+          <TextBlock Classes="body" Text="{x:Static loc:Strings.Onboarding_WritePermissionScope}" />
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+
+    <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="{DynamicResource Space2}" HorizontalAlignment="Right">
+      <Button Name="NotNowButton"
+              Content="{x:Static loc:Strings.Onboarding_AllowNotNow}"
+              Command="{Binding NotNowCommand}"
+              AutomationProperties.HelpText="{x:Static loc:Strings.Onboarding_AllowTitle}" />
+      <Button Name="AllowButton" Classes="accent" Content="{x:Static loc:Strings.Settings_Allow}" Command="{Binding AllowCommand}" />
+    </StackPanel>
+
+    <TextBlock Grid.Row="3" Classes="meta" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}"
+               Text="{x:Static loc:Strings.Onboarding_AllowWithdraw}" />
+  </Grid>
+</UserControl>

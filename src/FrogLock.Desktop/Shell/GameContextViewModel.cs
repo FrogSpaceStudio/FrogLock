@@ -3,7 +3,6 @@ using System.ComponentModel;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using FrogLock.Core.Common;
 using FrogLock.Core.Installations;
 using FrogLock.Core.Operations;
 using FrogLock.Core.Profiles;
@@ -16,17 +15,19 @@ using FrogLock.Desktop.Navigation;
 
 namespace FrogLock.Desktop.Shell;
 
-public enum PlaqueState
+public enum ProfileStatus
 {
     None,
 
-    Open,
+    InGame,
 
-    Unknown,
+    Playing,
+
+    AppliesOnClose,
 
     SteamUpdating,
 
-    Recovery,
+    Unknown,
 }
 
 public sealed partial class ProfileChoice(Guid profileId, IRelayCommand choose) : ObservableObject
@@ -40,6 +41,14 @@ public sealed partial class ProfileChoice(Guid profileId, IRelayCommand choose) 
 
     [ObservableProperty]
     public partial string ModsText { get; set; } = "";
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasStatus), nameof(StatusText))]
+    public partial ProfileStatus Status { get; set; }
+
+    public bool HasStatus => Status != ProfileStatus.None;
+
+    public string? StatusText => GameContextViewModel.TextOf(Status);
 
     [ObservableProperty]
     public partial bool IsChosen { get; set; }
@@ -100,7 +109,7 @@ public sealed partial class GameContextViewModel : ObservableObject
 
     private GameRunState? Game => Selected is null ? null : Installations!.Capabilities.Game;
 
-    public Core.AppUpdate.AppUpdateGate UpdateGate => new(Game, IsApplying || Recovery?.IsPending == true);
+    public Core.AppUpdate.AppUpdateGate UpdateGate => new(Game, Snapshot is { IsDeploying: true } || Recovery?.IsPending == true);
 
     private AppSnapshot? Snapshot => State?.Snapshot;
 
@@ -125,18 +134,47 @@ public sealed partial class GameContextViewModel : ObservableObject
         : ChosenMods == 0 ? Strings.Shell_NoModsYet
         : ModsChosen(ChosenMods);
 
-    public string? InGameLine => ShowsInGame ? Localized.Format(Strings.Shell_InGameStatus, InGameName) : null;
+    public ProfileStatus ChosenStatus => StatusOf(chosen: true, ChosenIsInGame);
 
-    public StatusKind InGameKind => Snapshot?.InGame is InGameProfile.NotChecked ? StatusKind.Unchecked : StatusKind.Pending;
+    public string? ProfileLine => TextOf(ChosenStatus) ?? ProfileMeta;
 
-    public bool ShowsInGame => ShowsProfileButton && Selected is not null && Snapshot is { Chosen: not null } snapshot && !ChosenIsInGame
-        && !(snapshot.InGame is InGameProfile.Empty && ChosenMods == 0);
+    public bool HasChosenStatus => ChosenStatus != ProfileStatus.None;
 
-    private string InGameName => Snapshot?.InGame switch
+    private ProfileStatus StatusOf(bool chosen, bool inGame)
     {
-        InGameProfile.Saved saved => Localized.Format(Strings.Common_Quoted, saved.Revision.Profile.Name),
-        { } inGame => ProfileTexts.InGame(inGame, null),
-        null => Strings.Common_NotChecked,
+        if (Selected is null || Snapshot is not { } snapshot)
+        {
+            return ProfileStatus.None;
+        }
+
+        var waits = chosen && ShowsChanges && ApplyChosen.CanReachTheGame(Installations!.Capabilities.Apply);
+        return Game switch
+        {
+            GameRunState.Running or GameRunState.Starting => waits ? ProfileStatus.AppliesOnClose
+                : inGame || (chosen && !ShowsChanges) ? ProfileStatus.Playing
+                : ProfileStatus.None,
+            GameRunState.SteamUpdating => chosen ? ProfileStatus.SteamUpdating : ProfileStatus.None,
+            GameRunState.Unknown => chosen ? ProfileStatus.Unknown : ProfileStatus.None,
+            _ => inGame && !chosen && !snapshot.IsDeploying ? ProfileStatus.InGame : ProfileStatus.None,
+        };
+    }
+
+    internal static string? TextOf(ProfileStatus status) => status switch
+    {
+        ProfileStatus.InGame => Strings.Common_InGame,
+        ProfileStatus.Playing => Strings.Shell_StatusPlaying,
+        ProfileStatus.AppliesOnClose => Strings.Shell_StatusOnClose,
+        ProfileStatus.SteamUpdating => Strings.Shell_StatusSteamUpdating,
+        ProfileStatus.Unknown => Strings.Shell_CannotTell,
+        _ => null,
+    };
+
+    private static string? SentenceOf(ProfileStatus status) => status switch
+    {
+        ProfileStatus.AppliesOnClose => Strings.Shell_AppliesWhenDeadlockCloses,
+        ProfileStatus.SteamUpdating => Strings.Capability_LaunchSteamUpdating,
+        ProfileStatus.Unknown => Strings.PlanReview_WeCannotTellWhetherDeadlock,
+        _ => TextOf(status),
     };
 
     public string InGameText
@@ -173,7 +211,7 @@ public sealed partial class GameContextViewModel : ObservableObject
     }
 
     public string ProfileName => Localized.Format(Strings.Shell_SelectedProfileChangeProfile, ProfileText,
-        string.Concat(ProfileMeta is { } meta ? " " + Sentence(meta) : "", InGameLine is { } line ? " " + Sentence(line) : ""));
+        string.Concat(ProfileMeta is { } meta ? " " + Sentence(meta) : "", SentenceOf(ChosenStatus) is { } status ? " " + Sentence(status) : ""));
 
     public ObservableCollection<ProfileChoice> ProfileChoices { get; } = [];
 
@@ -208,6 +246,7 @@ public sealed partial class GameContextViewModel : ObservableObject
             row.ModsText = mods.ToString(CultureInfo.CurrentCulture);
             row.IsChosen = profile.Id == snapshot.Chosen?.Id;
             row.IsInGame = profile.Id == inGame;
+            row.Status = StatusOf(row.IsChosen, row.IsInGame);
             List<string> parts = [Localized.Format(Strings.Common_Quoted, profile.Name), ModsChosen(mods)];
             if (row.IsChosen)
             {
@@ -219,51 +258,33 @@ public sealed partial class GameContextViewModel : ObservableObject
                 parts.Add(Strings.Common_InGame);
             }
 
+            if (row.Status is not (ProfileStatus.None or ProfileStatus.InGame))
+            {
+                parts.Add(SentenceOf(row.Status)!);
+            }
+
             row.AccessibleName = string.Join(". ", parts);
         }
     }
 
-    public string ChangesText
-    {
-        get
+    public string? StatusText =>
+        Installations is { IsLoaded: false } ? Strings.Common_NotChecked2
+        : Selected is null || Snapshot is null ? Strings.Common_NoInstallation
+        : Recovery is { IsPending: true } ? Strings.Shell_RecoveryPending
+        : TextOf(ChosenStatus) ?? (IsAllApplied ? Strings.Shell_AppliedInGame : null);
+
+    public StatusKind StatusKind =>
+        Installations is not { IsLoaded: true } || Selected is null || Snapshot is null ? StatusKind.Unchecked
+        : Recovery is { IsPending: true } ? StatusKind.ReviewRequired
+        : ChosenStatus switch
         {
-            var snapshot = Snapshot;
-            return Installations is { IsLoaded: false } ? Strings.Common_NotChecked2
-                : Selected is null || snapshot is null ? Strings.Common_NoInstallation
-                : Recovery is { IsPending: true } ? Strings.Shell_RecoveryPending
-                : snapshot.IsDeploying ? Strings.Shell_ApplyingChanges
-                : snapshot.Plan is not { } plan ? Strings.Common_NotChecked2
-                : plan.Plan.IsEmpty ? Strings.Shell_AllApplied
-                : snapshot.PendingEntries > 0 ? Localized.Format(Strings.Shell_NotApplied, snapshot.PendingEntries)
-                : Strings.Shell_ChangesNotApplied;
-        }
-    }
+            ProfileStatus.Unknown => StatusKind.Unchecked,
+            ProfileStatus.AppliesOnClose => StatusKind.Pending,
+            ProfileStatus.SteamUpdating => StatusKind.InProgress,
+            _ => StatusKind.Applied,
+        };
 
     public bool ShowsChanges => Selected is not null && Snapshot?.Plan is { Plan.IsEmpty: false };
-
-    public string? ChangesLine
-    {
-        get
-        {
-            if (!ShowsChanges)
-            {
-                return null;
-            }
-
-            var parts = new List<string>();
-            if (Snapshot!.PendingEntries > 0)
-            {
-                parts.Add(Localized.Format(Strings.Shell_NotApplied, Snapshot.PendingEntries));
-            }
-
-            if (Breakdown() is { Count: > 0 } breakdown)
-            {
-                parts.AddRange(breakdown);
-            }
-
-            return parts.Count == 0 ? Strings.Shell_ChangesNotApplied : string.Join(" · ", parts);
-        }
-    }
 
     public string? ApplyReason
     {
@@ -281,142 +302,24 @@ public sealed partial class GameContextViewModel : ObservableObject
 
     public bool CanApply => ApplyReason is null;
 
-    public bool HasPending => CanApply && ShowsChanges;
-
     public bool IsAllApplied => CanApply && Selected is not null && Snapshot?.Plan is { Plan.IsEmpty: true };
 
-    public string? PendingDetail => HasPending && Breakdown() is { Count: > 0 } parts ? string.Join(" · ", parts) : null;
-
-    private List<string>? Breakdown()
-    {
-        if (Snapshot is not { } snapshot)
-        {
-            return null;
-        }
-
-        var facts = snapshot.Facts.Values;
-        (PendingChange Change, string Format)[] kinds =
-        [
-            (PendingChange.Add, Strings.Shell_PendingToAdd), (PendingChange.Remove, Strings.Shell_PendingToRemove),
-            (PendingChange.Move, Strings.Shell_PendingToMove),
-        ];
-        return [.. kinds.Select(kind => (Count: facts.Count(fact => fact.Pending == kind.Change), kind.Format))
-            .Where(part => part.Count > 0)
-            .Select(part => Localized.Format(part.Format, part.Count))];
-    }
-
-    public string ApplyName => ApplyReason is not null ? Localized.Format(Strings.Shell_ApplyNotAvailable, ChangesText, ApplyReason)
-        : ApplyStatusAction == Strings.Common_Review ? $"{Strings.Common_Review}. {Sentence(ChangesText)} {ApplyBlock}".TrimEnd()
-        : Localized.Format(Strings.Shell_Apply, ChangesText);
-
-    public string? ApplyBlock => Selected is not null
-        && Installations!.Capabilities.Apply is { IsAvailable: false, Reason: not (CapabilityReason.GameRunning or CapabilityReason.SteamUpdating) } apply
-            ? FirstSentence(CapabilityTexts.Reason(apply))
-            : null;
-
-    public bool ShowsApplyStatus => Selected is not null && (IsApplying ? IsGameOpen : ShowsChanges);
-
-    public bool IsApplying => Snapshot is { IsDeploying: true };
-
-    public string? ApplyStatusText => !ShowsApplyStatus ? null
-        : IsApplying ? Strings.Shell_AppliesWhenDeadlockCloses
-        : Strings.Shell_ChangesNotApplied;
-
-    public string? ApplyStatusAction => !ShowsApplyStatus || IsApplying || ApplyReason is not null ? null
-        : ApplyBlock is null && _apply is not null ? Strings.Shell_ApplyNow
-        : Strings.Common_Review;
-
-    [RelayCommand]
-    private async Task ApplyNowAsync()
-    {
-        if (ApplyBlock is null && _apply is not null && await _apply.RequestAsync())
-        {
-            State?.Refresh();
-            return;
-        }
-
-        _overlays.Open(new PlanReviewRoute());
-    }
-
-    public bool ShowsReview => ShowsChanges;
-
-    public string ReviewText => IsGameOpen && ApplyBlock is null ? Strings.Shell_ApplyWhenGameCloses : Strings.Shell_ReviewAndApply;
-
-    public string StatusText => IsAllApplied ? Strings.Shell_AppliedInGame : ChangesText;
-
-    public StatusKind StatusKind =>
-        Installations is not { IsLoaded: true } || Selected is null || Snapshot is not { } snapshot ? StatusKind.Unchecked
-        : Recovery is { IsPending: true } ? StatusKind.ReviewRequired
-        : snapshot.IsDeploying ? StatusKind.InProgress
-        : snapshot.Plan is not { } plan ? StatusKind.Unchecked
-        : plan.Plan.IsEmpty ? StatusKind.Applied
-        : StatusKind.Pending;
-
-    public bool ShowsApply => HasPending || (Selected is not null && !CanApply);
-
     public bool NeedsInstallation => Installations is { IsLoaded: true } && Selected is null;
-
-    public string GameText => Game switch
-    {
-        GameRunState.Closed => Strings.Shell_Closed,
-        GameRunState.Running => Strings.Shell_Open,
-        GameRunState.Starting => Strings.Shell_Opening,
-        GameRunState.SteamUpdating => Strings.Shell_SteamIsUpdating,
-        GameRunState.Unknown => Strings.Shell_CannotTell,
-        _ => Strings.Common_NotChecked2,
-    };
 
     public bool IsGameClosed => Game == GameRunState.Closed;
 
     public bool IsGameOpen => Game is GameRunState.Running or GameRunState.Starting;
 
-    public bool IsSteamUpdating => Game == GameRunState.SteamUpdating;
-
-    public PlaqueState Plaque => Selected is null ? PlaqueState.None
-        : Recovery is { IsPending: true } or { PausesApplyAndPlay: true } ? PlaqueState.Recovery
+    public string? PlayReason => Selected is null ? Strings.Common_NoInstallation
+        : Recovery is { IsPending: true } ? Strings.Shell_PausedUntilYouRecoverThe
+        : Recovery is { PausesApplyAndPlay: true } ? Strings.Shell_CheckingWhetherAnOperationWas
         : Game switch
         {
-            GameRunState.Running or GameRunState.Starting => PlaqueState.Open,
-            GameRunState.Unknown => PlaqueState.Unknown,
-            GameRunState.SteamUpdating => PlaqueState.SteamUpdating,
-            _ => PlaqueState.None,
+            GameRunState.Running or GameRunState.Starting => Strings.Shell_CloseItToPlay,
+            GameRunState.Unknown => Strings.PlanReview_WeCannotTellWhetherDeadlock,
+            GameRunState.SteamUpdating => Strings.Capability_LaunchSteamUpdating,
+            _ => null,
         };
-
-    public bool ShowsPlayZone => Selected is not null;
-
-    public bool ShowsPlay => Selected is not null && Plaque == PlaqueState.None;
-
-    public bool ShowsPlaque => Plaque != PlaqueState.None;
-
-    public string PlaySubtitle => ChosenIsInGame
-        ? Localized.Format(Strings.Shell_PlayWithModsOf, InGameName)
-        : Localized.Format(Strings.Shell_PlayWithWhatIsInGame, InGameName);
-
-    public string PlayName => Localized.Format(Strings.Shell_PlayNamed, PlaySubtitle);
-
-    public string? PlaqueTitle => Plaque switch
-    {
-        PlaqueState.Open => Snapshot?.InGame is InGameProfile.Saved ? Localized.Format(Strings.Shell_OpenWith, InGameName) : InGameText,
-        PlaqueState.Unknown => Strings.PlanReview_WeCannotTellWhetherDeadlock,
-        PlaqueState.SteamUpdating => FirstSentence(Strings.Capability_LaunchSteamUpdating),
-        PlaqueState.Recovery => Recovery is { IsPending: true } ? Strings.Shell_PausedUntilYouRecoverThe : Strings.Shell_CheckingWhetherAnOperationWas,
-        _ => null,
-    };
-
-    public string? PlaqueDetail => Plaque switch
-    {
-        PlaqueState.Open => !ShowsChanges || ApplyBlock is not null ? Strings.Shell_CloseItToPlay
-            : Snapshot!.PendingEntries switch
-            {
-                0 => Strings.Shell_ChangesWaitForClose,
-                1 => Strings.Shell_OneChangeWaitsForClose,
-                var count => Localized.Format(Strings.Shell_CountChangesWaitForClose, count),
-            },
-        PlaqueState.SteamUpdating => RestAfterFirstSentence(Strings.Capability_LaunchSteamUpdating),
-        _ => null,
-    };
-
-    public string? PlaqueName => PlaqueTitle is not { } title ? null : PlaqueDetail is { } detail ? $"{Sentence(title)} {Sentence(detail)}" : Sentence(title);
 
     [RelayCommand(CanExecute = nameof(CanChangeInstallation))]
     private void ChangeInstallation() => _overlays.Open(new OnboardingRoute());
@@ -454,18 +357,50 @@ public sealed partial class GameContextViewModel : ObservableObject
     }
 
     [RelayCommand(CanExecute = nameof(CanPlay))]
-    private Task PlayAsync() => EnqueueLaunchAsync(LaunchWork.Play);
+    private async Task PlayAsync()
+    {
+        if (ShowsChanges && Installations!.NeedsWritePermission && !await AskForWritesAsync())
+        {
+            return;
+        }
+
+        if (ShowsChanges && _apply is not null)
+        {
+            await _apply.RequestAsync();
+        }
+
+        await EnqueueLaunchAsync(LaunchWork.Play);
+    }
+
+    private async Task<bool> AskForWritesAsync()
+    {
+        if (_overlays.Current is not null)
+        {
+            return false;
+        }
+
+        var answer = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _overlays.Open(new WritePermissionRoute(answer));
+        return await answer.Task;
+    }
 
     [RelayCommand(CanExecute = nameof(CanPlay))]
     private Task PlayWithoutAddonsAsync() => EnqueueLaunchAsync(LaunchWork.WithoutAddons);
 
-    private bool CanPlay() => ShowsPlay && _queue is not null && _requests is not null
+    private bool CanPlay() => PlayReason is null && _queue is not null && _requests is not null
         && Snapshot?.Unfinished.Any(operation => operation.Kind == OperationKind.Launch) != true;
 
     private Task EnqueueLaunchAsync(string mode) => EnqueueAsync(OperationKind.Launch, mode);
 
     [RelayCommand(CanExecute = nameof(CanRestoreAddons))]
-    private Task RestoreAddonsAsync() => EnqueueAsync(OperationKind.Remount, RemountWork.GameClosed);
+    private async Task RestoreAddonsAsync()
+    {
+        await EnqueueAsync(OperationKind.Remount, RemountWork.GameClosed);
+        if (_apply is not null)
+        {
+            await _apply.RequestAsync();
+        }
+    }
 
     private bool CanRestoreAddons() => _queue is not null && _requests is not null && IsGameClosed && Snapshot is { Retired: not null, IsDeploying: false }
         && !Snapshot.Unfinished.Any(operation => operation.Kind == OperationKind.Remount);
@@ -498,18 +433,6 @@ public sealed partial class GameContextViewModel : ObservableObject
     private static string Capitalized(string text) => text.Length == 0 ? text : char.ToUpper(text[0], CultureInfo.CurrentCulture) + text[1..];
 
     private static string Sentence(string text) => text.EndsWith('.') ? text : text + ".";
-
-    internal static string FirstSentence(string text)
-    {
-        var end = text.IndexOf(". ", StringComparison.Ordinal);
-        return end < 0 ? text : text[..(end + 1)];
-    }
-
-    internal static string? RestAfterFirstSentence(string text)
-    {
-        var end = text.IndexOf(". ", StringComparison.Ordinal);
-        return end < 0 ? null : text[(end + 2)..];
-    }
 
     private void OnChanged(object? sender, PropertyChangedEventArgs e)
     {

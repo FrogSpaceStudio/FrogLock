@@ -132,6 +132,9 @@ internal sealed class ManagedTree : IManagedTree, IPendingRemountStore
         }
     }
 
+    public Task<RecycledOriginal> RecycleOriginalAsync(string path, Func<Sha256, Task<bool>> isStored, CancellationToken cancellationToken) =>
+        _root.RecycleOriginalAsync(path, isStored, cancellationToken);
+
     public ManagedManifest? ReadManifest() => ManifestFile.Read(_root);
 
     public byte[]? Read(Guid operation, StepPath path) => _root.ReadAll(Resolve(operation, path), GameInfoReadLimit);

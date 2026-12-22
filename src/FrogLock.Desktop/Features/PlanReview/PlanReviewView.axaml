@@ -5,29 +5,14 @@
              xmlns:controls="using:FrogLock.Desktop.Controls"
              x:Class="FrogLock.Desktop.Features.PlanReview.PlanReviewView"
              x:DataType="review:PlanReviewViewModel"
-             MaxWidth="{DynamicResource ProseMaxWidth}">
+             MaxWidth="{DynamicResource OverlayMaxWidth}">
   <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="{DynamicResource Space3}">
+    <Border Height="0" Width="{DynamicResource OverlayMaxWidth}" VerticalAlignment="Top" />
     <StackPanel Spacing="{DynamicResource Space2}">
       <TextBlock Classes="panel-title" Text="{Binding Title}" TextWrapping="Wrap" />
       <ContentControl Theme="{DynamicResource FocusableText}" AutomationProperties.Name="{Binding Summary}">
-        <TextBlock Classes="body" Text="{Binding Summary}" />
+        <TextBlock Classes="body" Text="{Binding Summary}" TextWrapping="Wrap" />
       </ContentControl>
-      <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource Space2}" IsVisible="{Binding HasInstallation}">
-        <TextBlock Classes="field-label" Text="{x:Static loc:Strings.PlanReview_TargetInstallation}" />
-        <TextBlock Grid.Row="1"
-                   Classes="mono"
-                   Text="{Binding InstallationShort}"
-                   TextTrimming="CharacterEllipsis"
-                   AutomationProperties.Name="{Binding Installation}" />
-        <ToggleButton Name="InstallationToggle"
-                      Grid.Column="1"
-                      Grid.RowSpan="2"
-                      Theme="{DynamicResource Disclosure}"
-                      VerticalAlignment="Center"
-                      Click="OnInstallationDetailsClick"
-                      Content="{x:Static loc:Strings.PlanReview_InstallationDetails}"
-                      AutomationProperties.Name="{x:Static loc:Strings.PlanReview_InstallationDetails}" />
-      </Grid>
     </StackPanel>
 
     <controls:Banner Grid.Row="1"
@@ -37,106 +22,116 @@
                      ActionCommand="{Binding RecalculateCommand}"
                      IsVisible="{Binding IsStale}" />
 
-    <ScrollViewer Name="ContentScroll" Grid.Row="2" Classes="dialog-body" HorizontalScrollBarVisibility="Disabled" IsVisible="{Binding IsReady}">
-      <StackPanel Spacing="{DynamicResource Space4}">
-        <Grid ColumnDefinitions="Auto,*"
-              RowDefinitions="Auto,Auto"
-              ColumnSpacing="{DynamicResource Space4}"
-              RowSpacing="{DynamicResource Space1}"
-              IsVisible="{Binding #InstallationToggle.IsChecked}">
-          <TextBlock Classes="field-label" Text="{x:Static loc:Strings.Onboarding_SteamAndBuild}" VerticalAlignment="Center" />
-          <TextBlock Grid.Column="1" Classes="body" Padding="{DynamicResource FocusRingThickness}" Text="{Binding InstallationBuild}" VerticalAlignment="Center" />
-          <TextBlock Grid.Row="1" Classes="field-label" Text="{x:Static loc:Strings.Onboarding_Folder}" VerticalAlignment="Center" />
-          <Border Grid.Row="1" Grid.Column="1" Classes="copyable" HorizontalAlignment="Left">
-            <SelectableTextBlock FontFamily="{DynamicResource MonoFamily}"
-                                 FontSize="{DynamicResource FontSizeMono}"
-                                 Text="{Binding InstallationPath}"
-                                 TextWrapping="Wrap"
-                                 AutomationProperties.Name="{x:Static loc:Strings.PlanReview_TargetInstallation}" />
-          </Border>
-        </Grid>
+    <ScrollViewer Grid.Row="2" Classes="dialog-body" HorizontalScrollBarVisibility="Disabled" IsVisible="{Binding IsReady}">
+      <StackPanel Spacing="{DynamicResource Space3}">
+        <ItemsControl ItemsSource="{Binding OtherBlockers}" IsVisible="{Binding OtherBlockers.Count}" AutomationProperties.Name="{x:Static loc:Strings.Common_CannotApply}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Spacing="{DynamicResource Space2}" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="review:PlanLine">
+              <StackPanel>
+                <controls:StatusPill Classes="wrap" Kind="Failed" Text="{Binding Text}" AutomationProperties.Name="{Binding Text}" />
+                <TextBlock Classes="mono" Text="{Binding Path}" IsVisible="{Binding HasPath}" TextWrapping="Wrap" />
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
 
-        <StackPanel Spacing="{DynamicResource Space2}">
-          <TextBlock Classes="field-label" Text="{x:Static loc:Strings.PlanReview_Checks}" />
-          <ItemsControl ItemsSource="{Binding Preconditions}" AutomationProperties.Name="{x:Static loc:Strings.PlanReview_Preconditions}">
-            <ItemsControl.ItemsPanel>
-              <ItemsPanelTemplate>
-                <StackPanel Spacing="{DynamicResource Space1}" />
-              </ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
-            <ItemsControl.ItemTemplate>
-              <DataTemplate x:DataType="review:PlanPrecondition">
-                <controls:StatusPill Classes="wrap" Kind="{Binding Kind}" Text="{Binding Text}" AutomationProperties.Name="{Binding Text}" />
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
-        </StackPanel>
+        <ToggleButton Name="TechnicalToggle"
+                      Theme="{DynamicResource Disclosure}"
+                      IsChecked="{Binding IsTechnicalOpen}"
+                      Content="{x:Static loc:Strings.PlanReview_TechnicalDetails}"
+                      AutomationProperties.Name="{x:Static loc:Strings.PlanReview_TechnicalDetails}" />
 
-        <controls:Banner Tone="Warn"
-                         Text="{x:Static loc:Strings.PlanReview_ThereAreFilesFrogLockDid}"
-                         ActionText="{x:Static loc:Strings.Common_ViewForeignFiles}"
-                         ActionCommand="{Binding OpenForeignFilesCommand}"
-                         IsVisible="{Binding HasForeignFiles}" />
+        <StackPanel Name="TechnicalDetails" Spacing="{DynamicResource Space4}" IsVisible="{Binding IsTechnicalOpen}">
+          <StackPanel Spacing="{DynamicResource Space1}">
+            <TextBlock Classes="field-label" Text="{x:Static loc:Strings.PlanReview_TargetInstallation}" />
+            <TextBlock Classes="body" Padding="{DynamicResource FocusRingThickness}" Text="{Binding InstallationBuild}" TextWrapping="Wrap" />
+            <Border Classes="copyable" HorizontalAlignment="Left">
+              <SelectableTextBlock FontFamily="{DynamicResource MonoFamily}"
+                                   FontSize="{DynamicResource FontSizeMono}"
+                                   Text="{Binding InstallationPath}"
+                                   TextWrapping="Wrap"
+                                   AutomationProperties.Name="{x:Static loc:Strings.PlanReview_TargetInstallation}" />
+            </Border>
+          </StackPanel>
 
-        <StackPanel Spacing="{DynamicResource Space2}">
-          <TextBlock Classes="field-label" Text="{x:Static loc:Strings.PlanReview_PlanChanges}" />
-          <ItemsControl ItemsSource="{Binding Groups}" AutomationProperties.Name="{x:Static loc:Strings.PlanReview_PlanChanges}">
-            <ItemsControl.ItemsPanel>
-              <ItemsPanelTemplate>
-                <StackPanel Spacing="{DynamicResource Space1}" />
-              </ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
-            <ItemsControl.ItemTemplate>
-              <DataTemplate x:DataType="review:PlanGroup">
-                <StackPanel Spacing="{DynamicResource Space1}">
-                  <ToggleButton Theme="{DynamicResource FlatToggle}"
-                                HorizontalAlignment="Stretch"
-                                HorizontalContentAlignment="Stretch"
-                                IsChecked="{Binding IsExpanded}"
-                                IsEnabled="{Binding CanExpand}"
-                                AutomationProperties.Name="{Binding AccessibleName}">
-                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space2}">
-                      <controls:StatusPill Kind="{Binding Kind}" Text="{Binding Title}" MinWidth="{DynamicResource ColumnStatusWidth}" />
-                      <TextBlock Grid.Column="1" Classes="row" Text="{Binding Summary}" VerticalAlignment="Center" />
-                      <Path Grid.Column="2" Classes="disclosure" IsVisible="{Binding CanExpand}" />
-                    </Grid>
-                  </ToggleButton>
-                  <ItemsControl ItemsSource="{Binding Lines}" IsVisible="{Binding IsExpanded}" Margin="{DynamicResource GroupIndent}">
-                    <ItemsControl.ItemsPanel>
-                      <ItemsPanelTemplate>
-                        <StackPanel Spacing="{DynamicResource Space2}" />
-                      </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                    <ItemsControl.ItemTemplate>
-                      <DataTemplate x:DataType="review:PlanLine">
-                        <StackPanel>
-                          <TextBlock Classes="body" Text="{Binding Text}" />
-                          <TextBlock Classes="mono" Text="{Binding Path}" IsVisible="{Binding HasPath}" TextWrapping="Wrap" />
-                        </StackPanel>
-                      </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                  </ItemsControl>
-                </StackPanel>
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
+          <StackPanel Spacing="{DynamicResource Space2}">
+            <TextBlock Classes="field-label" Text="{x:Static loc:Strings.PlanReview_Checks}" />
+            <ItemsControl ItemsSource="{Binding Preconditions}" AutomationProperties.Name="{x:Static loc:Strings.PlanReview_Preconditions}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Spacing="{DynamicResource Space1}" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="review:PlanPrecondition">
+                  <controls:StatusPill Classes="wrap" Kind="{Binding Kind}" Text="{Binding Text}" AutomationProperties.Name="{Binding Text}" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+
+          <StackPanel Spacing="{DynamicResource Space2}">
+            <TextBlock Classes="field-label" Text="{x:Static loc:Strings.PlanReview_PlanChanges}" />
+            <ItemsControl ItemsSource="{Binding Groups}" AutomationProperties.Name="{x:Static loc:Strings.PlanReview_PlanChanges}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Spacing="{DynamicResource Space1}" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="review:PlanGroup">
+                  <StackPanel Spacing="{DynamicResource Space1}">
+                    <ToggleButton Theme="{DynamicResource FlatToggle}"
+                                  HorizontalAlignment="Stretch"
+                                  HorizontalContentAlignment="Stretch"
+                                  IsChecked="{Binding IsExpanded}"
+                                  IsEnabled="{Binding CanExpand}"
+                                  AutomationProperties.Name="{Binding AccessibleName}">
+                      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space2}">
+                        <controls:StatusPill Kind="{Binding Kind}" Text="{Binding Title}" MinWidth="{DynamicResource ColumnStatusWidth}" />
+                        <TextBlock Grid.Column="1" Classes="row" Text="{Binding Summary}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        <Path Grid.Column="2" Classes="disclosure" IsVisible="{Binding CanExpand}" />
+                      </Grid>
+                    </ToggleButton>
+                    <ItemsControl ItemsSource="{Binding Lines}" IsVisible="{Binding IsExpanded}" Margin="{DynamicResource GroupIndent}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <StackPanel Spacing="{DynamicResource Space2}" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="review:PlanLine">
+                          <StackPanel>
+                            <TextBlock Classes="body" Text="{Binding Text}" />
+                            <TextBlock Classes="mono" Text="{Binding Path}" IsVisible="{Binding HasPath}" TextWrapping="Wrap" />
+                          </StackPanel>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
         </StackPanel>
       </StackPanel>
     </ScrollViewer>
 
     <Border Grid.Row="3" Classes="rule" Padding="{DynamicResource OverlayFootPadding}">
-      <StackPanel Spacing="{DynamicResource Space2}">
-        <CheckBox Content="{x:Static loc:Strings.Common_IHaveClosedDeadlock}" IsChecked="{Binding GameClosedDeclared}" IsVisible="{Binding RequiresClosedDeclaration}" />
-        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space4}">
-          <StackPanel VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
-            <TextBlock Classes="body" Text="{Binding ConfirmReason}" IsVisible="{Binding !CanConfirm}" />
-          </StackPanel>
-          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="{DynamicResource Space2}" VerticalAlignment="Bottom">
-            <Button Content="{x:Static loc:Strings.Common_Cancel}" Command="{Binding CancelCommand}" />
-            <Button Name="NotifyButton" Content="{x:Static loc:Strings.PlanReview_NotifyMe}" Command="{Binding NotifyCommand}" IsVisible="{Binding WaitsForGameClose}" />
-            <Button Name="ConfirmButton" Classes="accent" Content="{Binding ConfirmText}" Command="{Binding ConfirmCommand}" />
-          </StackPanel>
-        </Grid>
+      <StackPanel Spacing="{DynamicResource Space3}">
+        <CheckBox Content="{x:Static loc:Strings.Common_IHaveClosedDeadlock}" IsChecked="{Binding GameClosedDeclared}" IsVisible="{Binding AsksIfClosed}" />
+        <TextBlock Classes="body" Text="{Binding Notice}" TextWrapping="Wrap" IsVisible="{Binding Notice, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="{DynamicResource Space2}">
+          <Button Content="{Binding CancelText}" Command="{Binding CancelCommand}" />
+          <Button Name="NotifyButton" Content="{x:Static loc:Strings.PlanReview_NotifyMe}" Command="{Binding NotifyCommand}" IsVisible="{Binding ShowsNotify}" />
+          <Button Name="CheckAgainButton" Content="{x:Static loc:Strings.Recovery_CheckAgain}" Command="{Binding RecalculateCommand}" IsVisible="{Binding HasForeignFiles}" />
+          <Button Name="ConfirmButton" Classes="accent" Content="{Binding ConfirmText}" Command="{Binding MainCommand}" />
+        </StackPanel>
       </StackPanel>
     </Border>
   </Grid>

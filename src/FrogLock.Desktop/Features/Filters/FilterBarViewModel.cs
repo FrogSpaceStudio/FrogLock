@@ -14,8 +14,13 @@ public enum BarSort
 
     Default,
     Trending,
+
     Newest,
     MostDownloaded,
+
+    Name,
+
+    Updated,
 }
 
 public enum NsfwFilter
@@ -72,8 +77,9 @@ public sealed partial class FilterBarViewModel : ObservableObject
     private List<FilterChoice> _categoryChoices = [];
     private bool _quiet;
 
-    public FilterBarViewModel(NsfwFilter defaultNsfw, TimeProvider time, RequestThumbnail? thumbnails = null)
+    public FilterBarViewModel(NsfwFilter defaultNsfw, TimeProvider time, RequestThumbnail? thumbnails = null, IReadOnlyList<SortOption>? sorts = null)
     {
+        SortOptions = [.. sorts ?? SortsFor(local: true)];
         _defaultNsfw = defaultNsfw;
         _time = time;
         _thumbnails = thumbnails;
@@ -102,11 +108,11 @@ public sealed partial class FilterBarViewModel : ObservableObject
 
     public event Action? SortChanged;
 
-    public ObservableCollection<SortOption> SortOptions { get; } = [.. AllSorts];
+    public ObservableCollection<SortOption> SortOptions { get; }
 
-    private static IReadOnlyList<SortOption> AllSorts =>
+    private static IReadOnlyList<SortOption> SortsFor(bool local) =>
     [
-        new(BarSort.Default, Strings.Filters_Default),
+        new(BarSort.Default, local ? Strings.Explore_Recommended : Strings.Filters_Default),
         new(BarSort.Trending, Strings.Explore_Trending),
         new(BarSort.Newest, Strings.Explore_Newest),
         new(BarSort.MostDownloaded, Strings.Explore_MostDownloaded),
@@ -223,6 +229,27 @@ public sealed partial class FilterBarViewModel : ObservableObject
         ShowHeroes();
         ShowCategories();
         Announce();
+        if (_wantedHero is { } wanted)
+        {
+            ShowOnlyHero(wanted);
+        }
+    }
+
+    private string? _wantedHero;
+
+    public void ShowOnlyHero(string hero)
+    {
+        Reset();
+        _wantedHero = null;
+        if (_heroChoices.Find(choice => HeroName.Same(choice.Text, hero)) is { } found)
+        {
+            Toggle(found.Key, _heroes);
+        }
+        else
+        {
+            _wantedHero = _heroChoices.Count == 0 ? hero : null;
+            Changed?.Invoke();
+        }
     }
 
     public void OfferRelevance(bool offered)
@@ -253,7 +280,7 @@ public sealed partial class FilterBarViewModel : ObservableObject
     public void OfferLocalSorts(bool offered, bool relevance) => Quietly(() =>
     {
         var chosen = Sort.Value;
-        List<SortOption> wanted = [.. AllSorts.Where(option => offered || option.Value is BarSort.Default or BarSort.Newest)];
+        List<SortOption> wanted = [.. SortsFor(offered).Where(option => offered || option.Value is BarSort.Default or BarSort.Newest)];
         if (offered && relevance)
         {
             wanted.Insert(0, new(BarSort.Relevance, Strings.Explore_Relevance));

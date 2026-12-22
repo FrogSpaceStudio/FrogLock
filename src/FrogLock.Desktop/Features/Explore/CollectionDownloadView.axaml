@@ -1,0 +1,56 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:explore="using:FrogLock.Desktop.Features.Explore"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             x:Class="FrogLock.Desktop.Features.Explore.CollectionDownloadView"
+             x:DataType="explore:CollectionDownloadViewModel"
+             MaxWidth="{DynamicResource OverlayMaxWidth}">
+  <Grid RowDefinitions="Auto,*,Auto" RowSpacing="{DynamicResource Space4}">
+    <ContentControl Theme="{DynamicResource FocusableText}" HorizontalAlignment="Left" Margin="{DynamicResource Pad1}"
+                    AutomationProperties.Name="{Binding Title}">
+      <TextBlock Classes="panel-title" Text="{Binding Title}" TextWrapping="Wrap" />
+    </ContentControl>
+
+    <ScrollViewer Grid.Row="1" Classes="dialog-body" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Spacing="{DynamicResource Space3}">
+        <TextBlock Classes="body" Text="{Binding Summary}" TextWrapping="Wrap" />
+        <ItemsControl ItemsSource="{Binding Notes}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="x:String">
+              <TextBlock Classes="body" Text="{Binding}" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <controls:CapabilityNotice Reason="{Binding Stale}" IsVisible="{Binding Stale, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <controls:CapabilityNotice Reason="{Binding Failure}" IsVisible="{Binding Failure, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <ItemsControl ItemsSource="{Binding Versions}" IsVisible="{Binding ShowsVersions}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="explore:VersionChoice">
+              <Border Classes="rule">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space3}" Margin="{DynamicResource RowBlockPadding}">
+                  <TextBlock Classes="body" Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                  <ComboBox Grid.Column="1" ItemsSource="{Binding Options}" SelectedItem="{Binding Selected}" MaxWidth="{DynamicResource OverlayChoiceMaxWidth}"
+                            AutomationProperties.Name="{Binding AccessibleName}">
+                    <ComboBox.ItemTemplate>
+                      <DataTemplate x:DataType="explore:FileOption">
+                        <TextBlock Text="{Binding Text}" TextTrimming="CharacterEllipsis" />
+                      </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                  </ComboBox>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+
+    <Grid Grid.Row="2" ColumnDefinitions="Auto,Auto,Auto" ColumnSpacing="{DynamicResource Space2}" HorizontalAlignment="Right">
+      <Button Content="{x:Static loc:Strings.Common_Cancel}" Command="{Binding CancelCommand}" />
+      <Button Grid.Column="1" Content="{x:Static loc:Strings.CollectionDownload_ChooseVersions}" Command="{Binding ChooseVersionsCommand}"
+              IsVisible="{Binding OffersVersions}" />
+      <Button Name="ConfirmButton" Grid.Column="2" Classes="accent" Content="{Binding ConfirmText}" Command="{Binding ConfirmCommand}" />
+    </Grid>
+  </Grid>
+</UserControl>

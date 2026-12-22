@@ -15,17 +15,21 @@ public sealed class OperationKind
 
     public static OperationKind Import { get; } = new("import", "inspection", perInstallation: false, isIdempotent: true);
 
+    public static OperationKind Migration { get; } = new("migration", "inspection", perInstallation: false, isIdempotent: true);
+
     public static OperationKind Deployment { get; } = new("deployment", "deployment", perInstallation: true, isIdempotent: false);
 
-    public static OperationKind Download { get; } = new("download", "downloads", perInstallation: false, isIdempotent: true, concurrency: 2);
+    public static OperationKind Download { get; } = new("download", "downloads", perInstallation: false, isIdempotent: true, concurrency: 4);
 
     public static OperationKind MoveOut { get; } = new("move-out", "deployment", perInstallation: true, isIdempotent: false);
+
+    public static OperationKind RemoveOriginals { get; } = new("remove-originals", "deployment", perInstallation: true, isIdempotent: false);
 
     public static OperationKind Launch { get; } = new("launch", "deployment", perInstallation: true, isIdempotent: false);
 
     public static OperationKind Remount { get; } = new("remount", "deployment", perInstallation: true, isIdempotent: false);
 
-    private static readonly OperationKind[] _all = [Import, Deployment, Download, MoveOut, Launch, Remount];
+    private static readonly OperationKind[] _all = [Import, Migration, Deployment, Download, MoveOut, RemoveOriginals, Launch, Remount];
 
     public string Name { get; }
 

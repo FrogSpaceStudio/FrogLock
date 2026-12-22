@@ -126,6 +126,7 @@ public static class FailureTexts
         CatalogFailureKind.Limited => Strings.Catalog_Limited,
         CatalogFailureKind.NotFound => Strings.Catalog_NotFound,
         CatalogFailureKind.Retired => Strings.Catalog_Retired,
+        CatalogFailureKind.FileWithdrawn => Strings.Catalog_FileWithdrawn,
         _ => Strings.Catalog_InvalidResponse,
     };
 
@@ -171,6 +172,7 @@ public static class FailureTexts
         FailureCode.NoFilesChosen => Strings.Failure_NoFilesChosen,
         FailureCode.FileNotInOffer => Localized.Format(Strings.Failure_FileNotInOffer, failure.Subject),
         FailureCode.RarNotSupported => Localized.Format(Strings.Failure_RarNotSupported, failure.Subject),
+        FailureCode.OriginalsNotRemoved => Strings.Failure_OriginalsNotRemoved,
         FailureCode.ReinstallMismatch => Localized.Format(Strings.Failure_ReinstallMismatch, failure.Subject),
         FailureCode.ApprovalRefused => Localized.Format((InspectionVerdict)(failure.Number ?? 0) == InspectionVerdict.Incomplete
             ? Strings.Failure_ApprovalRefusedIncomplete : Strings.Failure_ApprovalRefusedRejected, failure.Limit, failure.Subject),

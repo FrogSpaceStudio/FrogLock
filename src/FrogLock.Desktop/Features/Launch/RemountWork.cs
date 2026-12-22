@@ -39,7 +39,7 @@ public sealed class RemountWork(InstallationState installations, ProbeGameState 
                 () => probe.Execute(selected.Installation), installations.ReadBuild),
             progress,
             cancellationToken).ConfigureAwait(false);
-        if (trigger is RemountTrigger.AppStarted)
+        if (trigger is RemountTrigger.AppStarted || outcome is RemountPending)
         {
             return;
         }

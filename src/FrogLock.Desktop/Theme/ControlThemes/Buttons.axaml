@@ -57,10 +57,6 @@
       <Setter Property="Background" Value="{DynamicResource AccentHoverBrush}" />
       <Setter Property="BorderBrush" Value="{DynamicResource AccentHoverBrush}" />
     </Style>
-    <Style Selector="^.emphasis /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="BorderBrush" Value="{DynamicResource TextBrush}" />
-      <Setter Property="FontWeight" Value="SemiBold" />
-    </Style>
     <Style Selector="^.destructive /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
     </Style>
@@ -492,42 +488,13 @@
     <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="Background" Value="{DynamicResource AccentHoverBrush}" />
     </Style>
-    <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
-      <Setter Property="IsVisible" Value="True" />
+    <Style Selector="^:disabled">
+      <Setter Property="Cursor" Value="Arrow" />
+      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
     </Style>
-  </ControlTheme>
-
-  <ControlTheme x:Key="PlayPlaque" TargetType="ContentControl">
-    <Setter Property="ClipToBounds" Value="False" />
-    <Setter Property="Focusable" Value="True" />
-    <Setter Property="IsTabStop" Value="True" />
-    <Setter Property="AutomationProperties.AccessibilityView" Value="Content" />
-    <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
-    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
-    <Setter Property="Padding" Value="{DynamicResource CellPadding}" />
-    <Setter Property="HorizontalContentAlignment" Value="Center" />
-    <Setter Property="VerticalContentAlignment" Value="Center" />
-    <Setter Property="Template">
-      <ControlTemplate>
-        <Panel>
-          <Border Name="PART_FocusRing"
-                  Margin="{DynamicResource FocusRingOutset}"
-                  BorderThickness="{DynamicResource FocusRingThickness}"
-                  BorderBrush="{DynamicResource FocusBrush}"
-                  CornerRadius="{DynamicResource RadiusPanel}"
-                  IsVisible="False" />
-          <ContentPresenter Name="PART_ContentPresenter"
-                            Background="{TemplateBinding Background}"
-                            CornerRadius="{DynamicResource RadiusControl}"
-                            Padding="{TemplateBinding Padding}"
-                            Foreground="{TemplateBinding Foreground}"
-                            Content="{TemplateBinding Content}"
-                            ContentTemplate="{TemplateBinding ContentTemplate}"
-                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
-        </Panel>
-      </ControlTemplate>
-    </Setter>
+    <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+    </Style>
     <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
       <Setter Property="IsVisible" Value="True" />
     </Style>
@@ -654,6 +621,59 @@
                             Padding="{TemplateBinding Padding}"
                             Content="{TemplateBinding Content}"
                             ContentTemplate="{TemplateBinding ContentTemplate}" />
+          <Border Name="PART_SelectedRing"
+                  BorderThickness="{DynamicResource CardPickRing}"
+                  BorderBrush="{DynamicResource AccentBrush}"
+                  CornerRadius="{DynamicResource RadiusCard}"
+                  IsHitTestVisible="False"
+                  IsVisible="False" />
+          <Border Name="PART_FocusRing"
+                  Margin="{DynamicResource FocusRingOutset}"
+                  BorderThickness="{DynamicResource FocusRingThickness}"
+                  BorderBrush="{DynamicResource FocusBrush}"
+                  CornerRadius="{DynamicResource RadiusCard}"
+                  IsVisible="False" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="OptionCard" TargetType="RadioButton">
+    <Setter Property="Background" Value="{DynamicResource BgBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    <Setter Property="Padding" Value="{DynamicResource OptionPadding}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Border Name="PART_Frame"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{DynamicResource BorderThin}"
+                  CornerRadius="{DynamicResource RadiusPanel}"
+                  Padding="{TemplateBinding Padding}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+              <Border Name="PART_Radio"
+                      Width="{DynamicResource IconRow}" Height="{DynamicResource IconRow}"
+                      CornerRadius="{DynamicResource RadiusRadio}"
+                      BorderThickness="{DynamicResource BorderThin}"
+                      BorderBrush="{DynamicResource BorderStrongBrush}"
+                      VerticalAlignment="Center" />
+              <ContentPresenter Name="PART_ContentPresenter" Grid.Column="1"
+                                Foreground="{TemplateBinding Foreground}"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                HorizontalContentAlignment="Stretch"
+                                VerticalAlignment="Center" />
+            </Grid>
+          </Border>
           <Border Name="PART_FocusRing"
                   Margin="{DynamicResource FocusRingOutset}"
                   BorderThickness="{DynamicResource FocusRingThickness}"
@@ -663,6 +683,21 @@
         </Panel>
       </ControlTemplate>
     </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+    </Style>
+    <Style Selector="^:checked">
+      <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="^:checked /template/ Border#PART_Radio">
+      <Setter Property="BorderThickness" Value="{DynamicResource RadioChosenThickness}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+      <Setter Property="Cursor" Value="Arrow" />
+    </Style>
     <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
       <Setter Property="IsVisible" Value="True" />
     </Style>

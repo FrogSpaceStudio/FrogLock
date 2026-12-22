@@ -4,15 +4,18 @@ using Avalonia.Controls;
 using Avalonia.Platform;
 using Avalonia.Threading;
 using FrogLock.Core.Common;
+using FrogLock.Core.Installations;
 using FrogLock.Core.Operations;
 using FrogLock.Core.Settings;
 using FrogLock.Core.Store;
 using FrogLock.Desktop.Controls;
 using FrogLock.Desktop.Localization;
 using FrogLock.Desktop.Features.Launch;
+using FrogLock.Desktop.Features.PlanReview;
 using FrogLock.Desktop.Shell;
 using FrogLock.Infrastructure.Catalog.GameBanana;
 using FrogLock.Infrastructure.Inspection;
+using FrogLock.Infrastructure.Installations;
 using FrogLock.Infrastructure.Native;
 using FrogLock.Infrastructure.Persistence;
 using FrogLock.Infrastructure.Platform;
@@ -188,7 +191,9 @@ internal static partial class Startup
                 .AddDeployment()
                 .AddLaunch()
                 .AddTools()
-                .AddAppUpdate();
+                .AddMigration()
+                .AddAppUpdate()
+                .AddStats(sample: catalogFixtures is not null);
         }
 
         if (loginStartup is not null)
@@ -258,7 +263,7 @@ internal static partial class Startup
     {
         shell.Start();
         provider.GetService<RemountOnClose>()?.Start();
-        Observe(shell.StartAsync(shutdown), logger, "instalación elegida, recuperación y estado del juego");
+        Observe(StartShellAsync(provider, shell, shutdown), logger, "instalación elegida, recuperación y estado del juego");
         if (shell.Isolation is not { } isolation)
         {
             return;
@@ -267,12 +272,39 @@ internal static partial class Startup
         Observe(RecoverThenCheckAsync(provider, isolation, logger, shutdown), logger, "recuperación de trabajos y autotest de aislamiento");
     }
 
+    private static async Task StartShellAsync(IServiceProvider provider, ShellViewModel shell, CancellationToken shutdown)
+    {
+        await TakeSetupConsentAsync(provider, shutdown);
+        await shell.StartAsync(shutdown);
+    }
+
+    internal static async Task TakeSetupConsentAsync(IServiceProvider provider, CancellationToken shutdown)
+    {
+        var folder = Path.GetDirectoryName(provider.GetRequiredService<AppPaths>().Bootstrap)!;
+        if (provider.GetService<DecideRealInstallationWrites>() is { } decide && SetupConsentFile.AllowsWrites(folder))
+        {
+            await decide.ExecuteAsync(granted: true, shutdown);
+            SetupConsentFile.Delete(folder);
+        }
+    }
+
     internal static async Task RecoverThenCheckAsync(IServiceProvider provider, IsolationState isolation, ILogger logger, CancellationToken shutdown)
     {
-        await Task.Run(provider.GetRequiredService<WorkerSupervisor>().SweepJobs, shutdown);
-        await CollectGarbageAsync(provider, logger, shutdown);
-        await provider.GetRequiredService<OperationQueue>().StartAsync(shutdown);
-        provider.GetService<RemountOnClose>()?.CheckNow();
+        var ready = provider.GetRequiredService<ApplyWhenReady>();
+        try
+        {
+            await Task.Run(provider.GetRequiredService<WorkerSupervisor>().SweepJobs, shutdown);
+            await CollectGarbageAsync(provider, logger, shutdown);
+            await provider.GetRequiredService<OperationQueue>().StartAsync(shutdown);
+            provider.GetService<RemountOnClose>()?.CheckNow();
+        }
+        catch (Exception)
+        {
+            ready.StartFailed();
+            throw;
+        }
+
+        ready.Start();
         await isolation.CheckCommand.ExecuteAsync(null);
         provider.GetRequiredService<OperationQueue>().IsolationChecked();
         provider.GetRequiredService<OverlapState>().Start(shutdown);

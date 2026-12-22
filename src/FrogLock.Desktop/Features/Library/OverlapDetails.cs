@@ -22,7 +22,7 @@ public sealed record OverlapDetails(StatusKind Kind, string Status, string Note,
     public bool HasNotAnalyzed => NotAnalyzed is not null;
 
     internal static OverlapDetails Of(LibraryEntry entry, IReadOnlyList<LibraryEntry> library, Profile? profile, ChosenLayers? layers,
-        ComputeOverlaps compute, OverlapState overlaps, bool isolationAvailable)
+        ActivateEntry? activate, ComputeOverlaps compute, OverlapState overlaps, bool isolationAvailable)
     {
         if (entry.Selection is not { } selection)
         {
@@ -35,9 +35,13 @@ public sealed record OverlapDetails(StatusKind Kind, string Status, string Note,
             : [.. ProfileRevision.Freeze([.. layers.EntriesOf(Layer.Global), .. layers.EntriesOf(Layer.Profile)], library)
                 .Select(item => new LoadedSet(item.EntryId, item.Set))];
         var chosen = order.Any(item => item.EntryId == entry.Id);
+        var goesLast = false;
         if (!chosen)
         {
-            order.AddRange(selection.Sets.Select(set => new LoadedSet(entry.Id, set)));
+            var at = order.FindIndex(item => activate?.Before?.Contains(item.EntryId) == true && layers?.Global.Entries.Contains(item.EntryId) == false);
+            goesLast = at < 0;
+            at = goesLast ? order.Count : at;
+            order.InsertRange(at, selection.Sets.Select(set => new LoadedSet(entry.Id, set)));
         }
 
         var report = compute.Execute(order);
@@ -63,7 +67,7 @@ public sealed record OverlapDetails(StatusKind Kind, string Status, string Note,
         };
         var note = profile is null
             ? Strings.Library_WithoutAnInstallationThereIs
-            : chosen
+            : !goesLast
                 ? Localized.Format(Strings.Library_ComparedWithTheModsChosen, profile.Name, OverlapTexts.Rule)
                 : Localized.Format(Strings.Library_NotChosenInItIs, profile.Name, OverlapTexts.Rule);
         return new OverlapDetails(kind, status, note, rows, pending.Count == 0 ? null : Localized.Format(Strings.Library_NotAnalyzed2, string.Join(", ", pending.Select(name => Localized.Format(Strings.Common_Quoted, name)))));

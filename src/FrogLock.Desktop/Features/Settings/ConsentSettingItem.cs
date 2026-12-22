@@ -22,6 +22,8 @@ public sealed record DataFlowDisclosure(DataFlow Flow, string Title, string Host
             Strings.Settings_ThumbnailsImagesNetworkInternetPermission),
         new(DataFlow.AppUpdates, Strings.Settings_CheckForFrogLockUpdates, "github.com, release-assets.githubusercontent.com",
             Strings.AppUpdate_Sends, Strings.AppUpdate_ConsentKeywords, SettingsSection.Updates),
+        new(DataFlow.DeadlockApiStats, Strings.Stats_ConsentTitle, "api.deadlock-api.com, assets-bucket.deadlock-api.com, avatars.steamstatic.com",
+            Strings.Stats_ConsentSends, Strings.Stats_ConsentKeywords),
     ];
 
     public static DataFlowDisclosure Of(DataFlow flow) => All.Single(disclosure => disclosure.Flow == flow);

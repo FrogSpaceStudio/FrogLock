@@ -51,14 +51,15 @@ internal sealed partial class BoundedHttpClient : IDisposable
         MaxResponseHeadersLength = limits.MaxHeaderKiB,
     };
 
-    public async Task<byte[]> GetBytesAsync(Uri uri, CancellationToken cancellationToken, RequestPriority priority = RequestPriority.Interactive)
+    public async Task<byte[]> GetBytesAsync(Uri uri, CancellationToken cancellationToken, RequestPriority priority = RequestPriority.Interactive,
+        int? maxBodyBytes = null)
     {
         for (var attempt = 1; ; attempt++)
         {
             HttpFailureException failure;
             try
             {
-                using var exchange = await SendAsync(uri, null, _limits.Total, _limits.MaxBodyBytes, priority, cancellationToken);
+                using var exchange = await SendAsync(uri, null, _limits.Total, maxBodyBytes ?? _limits.MaxBodyBytes, priority, cancellationToken);
                 return await exchange.ReadAllAsync();
             }
             catch (HttpFailureException caught)

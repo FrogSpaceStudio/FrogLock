@@ -34,6 +34,8 @@ public sealed partial class UpdateReviewViewModel(
     private UpdateOffer? _offer;
     private CancellationToken _loads;
 
+    private bool _choseSets;
+
     public ObservableCollection<PickerRow> Installed { get; } = [];
 
     public ObservableCollection<PickerRow> Offered { get; } = [];
@@ -70,14 +72,18 @@ public sealed partial class UpdateReviewViewModel(
         : Strings.FilePicker_UseTheNewVersion;
 
     public bool CanPrimary => !IsLoading && (Marked.Count > 0
-        || (_entry?.Staged is not null && !Offered.Any(row => row.State is StatusKind.InProgress or StatusKind.ReviewRequired)));
+        || (_entry?.Staged is not null && !Offered.Any(row => row.State is StatusKind.InProgress or StatusKind.ReviewRequired) && !SetsUnmarked));
 
     public string? PrimaryReason => IsLoading || CanPrimary ? null
         : Offered.Any(row => row.State == StatusKind.InProgress) ? Strings.FilePicker_TheNewFilesAreDownloading
         : Offered.Any(row => row.State == StatusKind.ReviewRequired)
             ? Strings.FilePicker_TheseAreNewBytesReview
+        : SetsUnmarked ? Strings.FilePicker_MarkTheSetsOfThe
         : FilePickerViewModel.OnlyRar(Offered) ? Strings.FilePicker_OnlyRarFiles
         : Strings.FilePicker_MarkTheFilesOfThe;
+
+    private bool SetsUnmarked => _entry?.Selection is { Sets.Count: > 0 }
+        && Offered.Any(row => row.IsSet) && !Offered.Any(row => row is { IsSet: true, IsChecked: true });
 
     public bool CanKeep => _entry?.Staged is not null || Offered.Any(row => row.State == StatusKind.InProgress);
 
@@ -122,8 +128,8 @@ public sealed partial class UpdateReviewViewModel(
                 return;
             }
 
-            var marked = Offered.Where(row => row is { IsSet: true, IsChecked: true }).ToList();
-            await apply.ExecuteAsync(entry.Id, marked is [var only] ? only.Set?.Id : null, _loads);
+            var marked = Offered.Where(row => row is { IsSet: true, IsChecked: true }).Select(row => row.Set!.Id).ToList();
+            await apply.ExecuteAsync(entry.Id, marked.Count > 0 ? marked : null, _loads);
             Failure = null;
             updates.Record(_offer! with { State = UpdateState.UpToDate });
             state.Refresh();
@@ -204,7 +210,7 @@ public sealed partial class UpdateReviewViewModel(
         Title = Localized.Format(Strings.FilePicker_UpdateFor, entry.Name);
         Versions = VersionsOf(installed, _offer, entry.Staged);
         var marked = Offered.Where(row => row is { IsSet: false, CanToggle: true }).ToDictionary(row => row.File!.Id, row => row.IsChecked);
-        var chosen = Offered.FirstOrDefault(row => row is { IsSet: true, IsChecked: true })?.Set?.Id;
+        var chosen = _choseSets ? Offered.Where(row => row is { IsSet: true, IsChecked: true }).Select(row => row.Set!.Id).ToHashSet() : null;
         Replace(Installed, [.. installed.Files.Select(file => PickerRow.Downloaded(file.Name, file.Size, null, Approved(file.Content), file.Content))]);
         Replace(Offered, Build(entry, marked, chosen));
         Dropped = _offer?.DroppedFiles.Any(file => entry.Selection?.Sets.Any(set => entry.PackageOf(set) == file.Content) == true) == true
@@ -214,7 +220,7 @@ public sealed partial class UpdateReviewViewModel(
         Refresh();
     }
 
-    private List<PickerRow> Build(LibraryEntry entry, Dictionary<ProviderFileId, bool> marked, Guid? chosen)
+    private List<PickerRow> Build(LibraryEntry entry, Dictionary<ProviderFileId, bool> marked, HashSet<Guid>? chosen)
     {
         var rows = new List<PickerRow>();
         var current = _offer?.Current;
@@ -233,7 +239,7 @@ public sealed partial class UpdateReviewViewModel(
                 foreach (var set in arrived.Sets)
                 {
                     var row = PickerRow.Choice(set, current: false);
-                    row.IsChecked = chosen is { } picked ? picked == set.Id : stagedSets.Count == 1 || Carries(entry, set);
+                    row.IsChecked = chosen?.Contains(set.Id) ?? (stagedSets.Count == 1 || Carries(entry, set));
                     rows.Add(row);
                 }
             }
@@ -270,6 +276,7 @@ public sealed partial class UpdateReviewViewModel(
             return;
         }
 
+        _choseSets |= changed.IsSet;
         if (changed is { IsSet: true, IsChecked: true })
         {
             foreach (var other in Offered.Where(row => row.IsSet && row != changed && row.IsChecked))

@@ -11,6 +11,8 @@ public sealed class GameInfoPatcher(IReadOnlySet<string> verifiedShapes)
     internal const string BeginMarkerText = MarkerPrefix + "1 begin";
     internal const string EndMarkerText = MarkerPrefix + "1 end";
 
+    internal const string UnmountedNote = "froglock off: ";
+
     private const string FolderPrefix = "froglock_";
 
     internal static FrozenSet<string> ShippedShapes { get; } =
@@ -85,6 +87,105 @@ public sealed class GameInfoPatcher(IReadOnlySet<string> verifiedShapes)
         return true;
     }
 
+    public bool TryApply(
+        GameInfoDocument document,
+        IReadOnlyList<string> folders,
+        bool alone,
+        [NotNullWhen(true)] out GameInfoPatch? patch,
+        [NotNullWhen(false)] out GameInfoRejection? rejection)
+    {
+        var foreign = alone && folders.Count > 0 ? ForeignMounts(document) : [];
+        if (foreign.Count == 0)
+        {
+            return TryApply(document, folders, out patch, out rejection);
+        }
+
+        patch = null;
+        if (!GameInfoDocument.TryParse(Unmount(document.Bytes.Span, foreign), out var without, out rejection)
+            || !TryApply(without, folders, out var applied, out rejection))
+        {
+            return false;
+        }
+
+        patch = applied with { Changed = true, Unmounted = foreign };
+        return true;
+    }
+
+    public static IReadOnlyList<SearchPathEntry> ForeignMounts(GameInfoDocument document)
+    {
+        ArgumentNullException.ThrowIfNull(document);
+        if (!TryFindBlock(document, out var block, out _))
+        {
+            return [];
+        }
+
+        var outside = document.Entries.Where(entry => block is not { } b || entry.End <= b.Start || entry.Start >= b.End).ToList();
+        return outside.FirstOrDefault(IsAnchor) is not { } anchor ? []
+            : [.. outside.Where(entry => entry.IsActive && !IsAnchor(entry) && entry.Key.Equals("Game", StringComparison.OrdinalIgnoreCase)
+                && (entry.Start < anchor.Start || FolderIn(entry) is not null))];
+    }
+
+    public static IReadOnlyList<string> ForeignFolders(GameInfoDocument document)
+    {
+        ArgumentNullException.ThrowIfNull(document);
+        var found = ForeignMounts(document).Select(entry => (entry.Start, Folder: FolderIn(entry))).ToList();
+        var text = document.Bytes.Span;
+        var note = Encoding.UTF8.GetBytes($"// {UnmountedNote}");
+        for (int at = 0, next; (next = text[at..].IndexOf(note)) >= 0;)
+        {
+            at += next + note.Length;
+            var end = text[at..].IndexOfAny((byte)'\r', (byte)'\n');
+            var line = GameInfoDocument.Text(end < 0 ? text[at..] : text.Slice(at, end)).Split('\t', 2);
+            if (line.Length == 2)
+            {
+                found.Add((at, FolderIn(line[1].Split(" //", 2)[0].Trim())));
+            }
+        }
+
+        return [.. found.OrderBy(folder => folder.Start).Select(folder => folder.Folder).OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase)];
+    }
+
+    public static string? FolderIn(SearchPathEntry entry)
+    {
+        ArgumentNullException.ThrowIfNull(entry);
+        return FolderIn(entry.Value);
+    }
+
+    private static string? FolderIn(string path)
+    {
+        const string root = "citadel/";
+        var value = path.Replace('\\', '/').TrimEnd('/');
+        return value.Length > root.Length && value.StartsWith(root, StringComparison.OrdinalIgnoreCase) ? value[root.Length..] : null;
+    }
+
+    private static byte[] Unmount(ReadOnlySpan<byte> text, IReadOnlyList<SearchPathEntry> entries)
+    {
+        var result = new List<byte>(text.Length + (entries.Count * 32));
+        var position = 0;
+        foreach (var entry in entries.OrderBy(entry => entry.Start))
+        {
+            result.AddRange(text[position..entry.Start]);
+            if (entry.Start > 0 && text[entry.Start - 1] is not ((byte)' ' or (byte)'\t' or (byte)'\r' or (byte)'\n'))
+            {
+                result.Add((byte)' ');
+            }
+
+            result.AddRange(Encoding.UTF8.GetBytes($"// {UnmountedNote}{entry.Key}\t{entry.Value}"));
+            position = entry.End;
+            var rest = text[position..];
+            var next = rest.IndexOfAnyExcept((byte)' ', (byte)'\t');
+            if (next >= 0 && rest[next] is not ((byte)'\r' or (byte)'\n') && !rest[next..].StartsWith("//"u8))
+            {
+                var (indent, eol) = LineStyle(text, entry.Start);
+                result.AddRange(Encoding.ASCII.GetBytes(eol + indent));
+                position += next;
+            }
+        }
+
+        result.AddRange(text[position..]);
+        return [.. result];
+    }
+
     internal static bool TryReadBlock(GameInfoDocument document, [NotNullWhen(true)] out IReadOnlyList<string>? folders)
     {
         folders = null;
@@ -155,12 +256,7 @@ public sealed class GameInfoPatcher(IReadOnlySet<string> verifiedShapes)
 
     private static byte[] BlockText(ReadOnlySpan<byte> text, int anchor, IReadOnlyList<string> folders)
     {
-        var lineStart = text[..anchor].LastIndexOf((byte)'\n') + 1;
-        var indent = GameInfoDocument.Text(text[lineStart..][..text[lineStart..].IndexOfAnyExcept((byte)' ', (byte)'\t')]);
-        var newline = text[anchor..].IndexOf((byte)'\n');
-        var lineEnd = newline >= 0 ? anchor + newline : text.IndexOf((byte)'\n');
-        var eol = lineEnd > 0 && text[lineEnd - 1] == (byte)'\r' ? "\r\n" : lineEnd >= 0 ? "\n" : "\r\n";
-
+        var (indent, eol) = LineStyle(text, anchor);
         var block = new StringBuilder().Append("// ").Append(BeginMarkerText).Append(eol);
         foreach (var folder in folders)
         {
@@ -170,6 +266,15 @@ public sealed class GameInfoPatcher(IReadOnlySet<string> verifiedShapes)
         block.Append(indent).Append("Mod\tcitadel").Append(eol).Append(indent).Append("Write\tcitadel").Append(eol);
         block.Append(indent).Append("// ").Append(EndMarkerText).Append(eol).Append(indent);
         return Encoding.ASCII.GetBytes(block.ToString());
+    }
+
+    private static (string Indent, string Eol) LineStyle(ReadOnlySpan<byte> text, int at)
+    {
+        var lineStart = text[..at].LastIndexOf((byte)'\n') + 1;
+        var indent = GameInfoDocument.Text(text[lineStart..][..text[lineStart..].IndexOfAnyExcept((byte)' ', (byte)'\t')]);
+        var newline = text[at..].IndexOf((byte)'\n');
+        var lineEnd = newline >= 0 ? at + newline : text.IndexOf((byte)'\n');
+        return (indent, lineEnd > 0 && text[lineEnd - 1] == (byte)'\r' ? "\r\n" : lineEnd >= 0 ? "\n" : "\r\n");
     }
 
     private static string ShapeFingerprint(IEnumerable<SearchPathEntry> entries)
@@ -203,4 +308,6 @@ public sealed record GameInfoPatch(
     IReadOnlyList<SearchPathEntry> EntriesBeforeBlock)
 {
     public IReadOnlyList<SearchPathEntry> EntriesAfterBlock { get; init; } = [];
+
+    public IReadOnlyList<SearchPathEntry> Unmounted { get; init; } = [];
 }

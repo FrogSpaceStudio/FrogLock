@@ -9,12 +9,15 @@ using Microsoft.Win32;
 namespace FrogLock.Infrastructure.Installations;
 
 [SupportedOSPlatform("windows")]
-internal sealed class SteamLocatorWindows(Func<IEnumerable<string>> steamRoots) : ISteamLocator
+internal sealed class SteamLocatorWindows(Func<IEnumerable<string>> steamRoots, Func<IEnumerable<string>>? usualFolders = null) : ISteamLocator
 {
+    private static readonly string[] _usualPaths =
+        ["SteamLibrary", "Steam", @"Program Files (x86)\Steam", @"Program Files\Steam", @"Games\Steam", @"Games\SteamLibrary"];
+
     public const string LibraryFoldersPath = @"steamapps\libraryfolders.vdf";
 
     public SteamLocatorWindows()
-        : this(RegisteredSteamRoots)
+        : this(RegisteredSteamRoots, UsualSteamFolders)
     {
     }
 
@@ -22,7 +25,18 @@ internal sealed class SteamLocatorWindows(Func<IEnumerable<string>> steamRoots) 
     {
         var installations = new List<GameInstallation>();
         var diagnostics = new List<ScanDiagnostic>();
-        foreach (var library in Libraries(steamRoots(), diagnostics))
+        ScanLibraries(steamRoots(), installations, diagnostics);
+        if (installations.Count == 0 && usualFolders is not null)
+        {
+            ScanLibraries(usualFolders(), installations, diagnostics);
+        }
+
+        return new InstallationScan(installations, diagnostics);
+    }
+
+    private static void ScanLibraries(IEnumerable<string> steams, List<GameInstallation> installations, List<ScanDiagnostic> diagnostics)
+    {
+        foreach (var library in Libraries(steams, diagnostics))
         {
             var manifestPath = AppManifestReader.PathIn(library);
             if (!File.Exists(manifestPath))
@@ -47,9 +61,45 @@ internal sealed class SteamLocatorWindows(Func<IEnumerable<string>> steamRoots) 
                 diagnostics.Add(new ScanDiagnostic(manifestPath, Describe(exception)));
             }
         }
-
-        return new InstallationScan(installations, diagnostics);
     }
+
+    public IReadOnlyList<uint> AccountsThatPlayedDeadlock()
+    {
+        var found = new List<(uint Account, DateTime Touched)>();
+        foreach (var steam in steamRoots())
+        {
+            try
+            {
+                var userdata = new DirectoryInfo(Path.Combine(steam, "userdata"));
+                if (!userdata.Exists)
+                {
+                    continue;
+                }
+
+                foreach (var folder in userdata.EnumerateDirectories())
+                {
+                    if (folder.Name.Length is 0 or > 10 || !folder.Name.All(char.IsAsciiDigit)
+                        || !uint.TryParse(folder.Name, NumberStyles.None, CultureInfo.InvariantCulture, out var account) || account == 0)
+                    {
+                        continue;
+                    }
+
+                    var deadlock = new DirectoryInfo(Path.Combine(folder.FullName, DeadlockAppId));
+                    if (deadlock.Exists)
+                    {
+                        found.Add((account, deadlock.LastWriteTimeUtc));
+                    }
+                }
+            }
+            catch (Exception exception) when (IsUnreadable(exception))
+            {
+            }
+        }
+
+        return found.OrderByDescending(pair => pair.Touched).Select(pair => pair.Account).Distinct().ToList();
+    }
+
+    internal const string DeadlockAppId = "1422450";
 
     public SteamAppState ReadAppState(GameInstallation installation)
     {
@@ -144,6 +194,21 @@ internal sealed class SteamLocatorWindows(Func<IEnumerable<string>> steamRoots) 
 
         return roots;
     }
+
+    internal static IReadOnlyList<string> UsualSteamFolders()
+    {
+        try
+        {
+            return UsualSteamFolders(DriveInfo.GetDrives().Where(drive => drive is { DriveType: DriveType.Fixed, IsReady: true }).Select(drive => drive.Name));
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            return [];
+        }
+    }
+
+    internal static IReadOnlyList<string> UsualSteamFolders(IEnumerable<string> drives) =>
+        [.. drives.SelectMany(drive => _usualPaths.Select(path => Path.Combine(drive, path))).Where(folder => Directory.Exists(Path.Combine(folder, "steamapps")))];
 
     internal static bool IsUnreadable(Exception exception) =>
         exception is VdfException or IOException or UnauthorizedAccessException or Win32Exception;

@@ -19,6 +19,8 @@ public enum CatalogFailureKind
     NotFound,
 
     Retired,
+
+    FileWithdrawn,
 }
 
 public sealed record CatalogFailure(CatalogFailureKind Kind, string Detail = "", DateTimeOffset? RetryAt = null)

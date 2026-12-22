@@ -9,6 +9,8 @@ public enum DataFlow
     GameBananaImages,
 
     AppUpdates,
+
+    DeadlockApiStats,
 }
 
 public sealed record ConsentDecision(DataFlow Flow, bool Granted, DateTimeOffset DecidedAt);

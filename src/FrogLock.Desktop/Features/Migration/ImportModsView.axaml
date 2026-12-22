@@ -1,0 +1,246 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:migration="using:FrogLock.Desktop.Features.Migration"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             x:Class="FrogLock.Desktop.Features.Migration.ImportModsView"
+             x:DataType="migration:ImportModsViewModel">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.secondary">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="TextBlock.state:not(.secondary)">
+      <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+    <Style Selector="TextBlock.name">
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+      <Setter Property="TextWrapping" Value="NoWrap" />
+      <Setter Property="MaxLines" Value="1" />
+    </Style>
+    <Style Selector="Viewbox.glyph.failed > Path">
+      <Setter Property="Stroke" Value="{DynamicResource DangerBrush}" />
+    </Style>
+    <Style Selector="Grid.step TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="Grid.step.running TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="Grid.step.waiting TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    </Style>
+    <Style Selector="Border.mod-row">
+      <Setter Property="Height" Value="{DynamicResource LibraryListRowHeight}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+      <Setter Property="BorderThickness" Value="{DynamicResource HairlineBottom}" />
+    </Style>
+    <Style Selector="Border.thumb">
+      <Setter Property="Width" Value="{DynamicResource ListThumbWidth}" />
+      <Setter Property="Height" Value="{DynamicResource ListThumbHeight}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusMark}" />
+      <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+    </Style>
+    <Style Selector="Border.notice-card">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource DialogEdgeBrush}" />
+      <Setter Property="BorderThickness" Value="{DynamicResource BorderThin}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusPanel}" />
+      <Setter Property="Padding" Value="{DynamicResource Pad4}" />
+    </Style>
+    <Style Selector="Border.profile-row">
+      <Setter Property="MinHeight" Value="{DynamicResource NavItemHeight}" />
+    </Style>
+  </UserControl.Styles>
+
+  <controls:SetupPage Heading="{Binding Title}" Lede="{Binding Lede}">
+    <controls:SetupPage.Body>
+      <StackPanel Spacing="{DynamicResource Space6}">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}" IsVisible="{Binding IsLooking}">
+          <Viewbox Classes="glyph first-line"><Path Data="{DynamicResource IconArc}" /></Viewbox>
+          <TextBlock Grid.Column="1" Classes="body secondary" Text="{x:Static loc:Strings.Migration_Looking}" />
+        </Grid>
+
+        <controls:Banner Tone="Warn" Text="{Binding Notice}" IsVisible="{Binding Notice, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+        <ItemsControl ItemsSource="{Binding Sources}" IsVisible="{Binding IsChoosing}" ClipToBounds="False" AutomationProperties.Name="{x:Static loc:Strings.Migration_Sources}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Spacing="{DynamicResource Space2}" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="migration:SourceChoice">
+              <CheckBox Theme="{DynamicResource SourceRow}" IsChecked="{Binding IsChosen}" AutomationProperties.Name="{Binding AccessibleName}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space3}">
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Classes="body" FontWeight="SemiBold" Text="{Binding Name}" />
+                    <TextBlock Classes="meta secondary" TextWrapping="Wrap" Text="{Binding Facts}" />
+                  </StackPanel>
+                  <TextBlock Grid.Column="1" Classes="mono secondary" Text="{Binding Size}" VerticalAlignment="Center" />
+                </Grid>
+              </CheckBox>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <ItemsControl ItemsSource="{Binding Steps}" IsVisible="{Binding IsImporting}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Spacing="{DynamicResource Space4}" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="migration:ImportStep">
+              <Grid Classes="step" Classes.running="{Binding IsRunning}" Classes.waiting="{Binding IsWaiting}" ColumnDefinitions="Auto,*"
+                    ColumnSpacing="{DynamicResource Space3}">
+                <Viewbox Classes="glyph first-line" IsVisible="{Binding IsDone}"><Path Data="{DynamicResource IconCheck}" /></Viewbox>
+                <Viewbox Classes="glyph first-line" IsVisible="{Binding IsRunning}"><Path Data="{DynamicResource IconArc}" /></Viewbox>
+                <Viewbox Classes="glyph first-line" IsVisible="{Binding IsWaiting}"><Path Data="{DynamicResource IconEmptyCircle}" /></Viewbox>
+                <StackPanel Grid.Column="1" Spacing="{DynamicResource Space2}">
+                  <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                    <TextBlock Classes="body" Text="{Binding Text}" />
+                    <TextBlock Classes="mono" Text="{Binding Figures}" IsVisible="{Binding Figures, Converter={x:Static ObjectConverters.IsNotNull}}"
+                               VerticalAlignment="Center" />
+                  </StackPanel>
+                  <ProgressBar Theme="{DynamicResource LineProgress}" Value="{Binding ProgressValue}" IsVisible="{Binding HasProgress}"
+                               AutomationProperties.Name="{Binding Text}" />
+                </StackPanel>
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <StackPanel Spacing="{DynamicResource Space3}" IsVisible="{Binding HasFailures}">
+          <TextBlock Classes="panel-title" Text="{Binding FailuresTitle}" />
+          <ItemsControl ItemsSource="{Binding Failures}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="migration:FailedLine">
+                <Border Classes="rule" Padding="{DynamicResource RowBlockPadding}">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+                    <Viewbox Classes="glyph first-line failed"><Path Data="{DynamicResource IconAlert}" /></Viewbox>
+                    <StackPanel Grid.Column="1" Spacing="{DynamicResource Space1}">
+                      <TextBlock Classes="body name" Text="{Binding Name}" AutomationProperties.Name="{Binding Name}" />
+                      <TextBlock Classes="meta secondary" TextWrapping="Wrap" Text="{Binding Reason}" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock Classes="body secondary" Text="{x:Static loc:Strings.Migration_FailedKept}" />
+        </StackPanel>
+
+        <Border Name="OriginalsNotice" Classes="notice-card" IsVisible="{Binding HasOriginals}">
+          <Grid DataContext="{Binding Originals}" x:DataType="migration:OriginalsNotice" ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+            <Viewbox Classes="glyph first-line" IsVisible="{Binding !IsDone}"><Path Data="{DynamicResource IconDrive}" /></Viewbox>
+            <Viewbox Classes="glyph first-line" IsVisible="{Binding IsDone}"><Path Data="{DynamicResource IconCheck}" /></Viewbox>
+            <StackPanel Grid.Column="1" Spacing="{DynamicResource Space1}">
+              <TextBlock Classes="body" FontWeight="SemiBold" TextWrapping="Wrap" Text="{Binding Title}" />
+              <TextBlock Classes="body secondary" TextWrapping="Wrap" Text="{Binding Text}" IsVisible="{Binding Text, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              <TextBlock Classes="body" TextWrapping="Wrap" Text="{Binding Problem}" Margin="{DynamicResource FootGap}"
+                         IsVisible="{Binding Problem, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              <StackPanel Spacing="{DynamicResource Space2}" Margin="{DynamicResource FootGap}" IsVisible="{Binding IsRunning}">
+                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                  <TextBlock Classes="body" Text="{x:Static loc:Strings.Migration_Removing}" />
+                  <TextBlock Classes="mono" Text="{Binding Figures}" VerticalAlignment="Center" />
+                </StackPanel>
+                <ProgressBar Theme="{DynamicResource LineProgress}" Value="{Binding Progress}" AutomationProperties.Name="{x:Static loc:Strings.Migration_Removing}" />
+              </StackPanel>
+              <Button Name="RemoveOriginalsButton" Content="{x:Static loc:Strings.Migration_RemoveOriginals}" HorizontalAlignment="Left" Margin="{DynamicResource FootGap}"
+                      Command="{Binding $parent[UserControl].((migration:ImportModsViewModel)DataContext).RemoveOriginalsCommand}" IsVisible="{Binding CanRemove}" />
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <StackPanel Spacing="{DynamicResource Space3}">
+          <Grid Name="LoadsAloneNotice" ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}" IsVisible="{Binding ShowsLoadsAlone}">
+            <Viewbox Classes="glyph first-line"><Path Data="{DynamicResource IconInfo}" /></Viewbox>
+            <TextBlock Grid.Column="1" Classes="body secondary" Text="{x:Static loc:Strings.Migration_LoadsAlone}" />
+          </Grid>
+          <ItemsControl ItemsSource="{Binding Notes}" IsVisible="{Binding !IsImporting}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Spacing="{DynamicResource Space3}" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+                  <Viewbox Classes="glyph first-line"><Path Data="{DynamicResource IconInfo}" /></Viewbox>
+                  <TextBlock Grid.Column="1" Classes="body secondary" Text="{Binding}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </StackPanel>
+    </controls:SetupPage.Body>
+
+    <controls:SetupPage.Foot>
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space2}">
+        <Button Name="LeaveButton" Classes="large" Theme="{DynamicResource FlatButton}" Margin="{DynamicResource DisclosureOutdent}" FontWeight="Medium"
+                FontSize="{DynamicResource FontSizeLabel}" Content="{Binding LeaveText}" Command="{Binding LeaveCommand}" IsVisible="{Binding ShowsLeave}" />
+        <Button Name="CancelButton" Classes="large" Content="{x:Static loc:Strings.Common_Cancel}" Command="{Binding CancelImportCommand}" IsVisible="{Binding IsImporting}" />
+        <Button Name="BringButton" Grid.Column="2" Classes="accent large" Content="{Binding BringText}" Command="{Binding BringCommand}" IsVisible="{Binding IsChoosing}" />
+        <Button Name="RetryButton" Grid.Column="2" Classes="accent large" Content="{x:Static loc:Strings.Common_Retry}" Command="{Binding RetryCommand}"
+                IsVisible="{Binding IsBlocked}" />
+        <Button Name="FinishButton" Grid.Column="2" Classes="accent large" Content="{Binding FinishText}" Command="{Binding FinishCommand}" IsVisible="{Binding ShowsFinish}" />
+      </Grid>
+    </controls:SetupPage.Foot>
+
+    <controls:SetupPage.Aside>
+      <ScrollViewer HorizontalScrollBarVisibility="Disabled" IsVisible="{Binding ShowsPreview}">
+        <StackPanel MaxWidth="{DynamicResource SetupAsideMaxWidth}" Margin="{DynamicResource SetupAsideMargin}">
+          <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space3}" Margin="{DynamicResource SetupAsideTitleGap}">
+            <TextBlock Classes="panel-title" Text="{Binding PreviewTitle}" VerticalAlignment="Center" />
+            <TextBlock Classes="meta secondary" Text="{Binding PreviewSummary}" VerticalAlignment="Center" />
+          </StackPanel>
+          <ItemsControl ItemsSource="{Binding Mods}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="migration:ModLine">
+                <Border Classes="mod-row" AutomationProperties.AccessibilityView="Content" AutomationProperties.Name="{Binding AccessibleName}">
+                  <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space4}">
+                    <Border Classes="thumb">
+                      <Panel>
+                        <Viewbox Classes="glyph" IsVisible="{Binding !IsLoose}"><Path Data="{DynamicResource IconPicture}" /></Viewbox>
+                        <Viewbox Classes="glyph" IsVisible="{Binding IsLoose}"><Path Data="{DynamicResource IconArchive}" /></Viewbox>
+                      </Panel>
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                      <TextBlock Classes="body name" Text="{Binding Name}" />
+                      <TextBlock Classes="meta secondary" Text="{Binding Source}" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="{DynamicResource Space2}" VerticalAlignment="Center">
+                      <Viewbox Classes="glyph small" IsVisible="{Binding IsActivated}"><Path Data="{DynamicResource IconCheck}" /></Viewbox>
+                      <TextBlock Classes="meta state" Classes.secondary="{Binding !IsActivated}" Text="{Binding State}" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock Classes="meta secondary" Text="{Binding MoreMods}" Margin="{DynamicResource FootGap}"
+                     IsVisible="{Binding MoreMods, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <StackPanel IsVisible="{Binding HasProfiles}" Margin="{DynamicResource SetupAsideSectionGap}">
+            <TextBlock Classes="panel-title" Text="{x:Static loc:Strings.Common_Profiles}" />
+            <ItemsControl ItemsSource="{Binding Profiles}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="migration:ProfileLine">
+                  <Border Classes="profile-row" AutomationProperties.AccessibilityView="Content" AutomationProperties.Name="{Binding AccessibleName}">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space3}">
+                      <Viewbox Classes="glyph"><Path Data="{DynamicResource IconProfiles}" /></Viewbox>
+                      <TextBlock Grid.Column="1" Classes="body name" Text="{Binding Name}" VerticalAlignment="Center" />
+                      <TextBlock Grid.Column="2" Classes="meta secondary" Text="{Binding Count}" VerticalAlignment="Center" />
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Classes="meta secondary" Text="{Binding MoreProfiles}" IsVisible="{Binding MoreProfiles, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </controls:SetupPage.Aside>
+  </controls:SetupPage>
+</UserControl>

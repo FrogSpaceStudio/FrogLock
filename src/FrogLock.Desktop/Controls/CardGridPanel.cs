@@ -23,6 +23,12 @@ public sealed class CardGridPanel : VirtualizingPanel
     public static readonly StyledProperty<double> SpacingProperty =
         AvaloniaProperty.Register<CardGridPanel, double>(nameof(Spacing));
 
+    public static readonly StyledProperty<double> FootRoomProperty =
+        AvaloniaProperty.Register<CardGridPanel, double>(nameof(FootRoom));
+
+    public static readonly StyledProperty<bool> HoldsViewProperty =
+        AvaloniaProperty.Register<CardGridPanel, bool>(nameof(HoldsView));
+
     private readonly Dictionary<int, Control> _realized = [];
 
     private readonly Dictionary<Control, int> _indexOf = [];
@@ -45,12 +51,13 @@ public sealed class CardGridPanel : VirtualizingPanel
 
     static CardGridPanel()
     {
-        AffectsMeasure<CardGridPanel>(ItemMinWidthProperty, ItemHeightProperty, SpacingProperty, MediaRatioProperty, MaxColumnsProperty);
+        AffectsMeasure<CardGridPanel>(ItemMinWidthProperty, ItemHeightProperty, SpacingProperty, MediaRatioProperty, MaxColumnsProperty, FootRoomProperty);
     }
 
     public CardGridPanel()
     {
         EffectiveViewportChanged += OnEffectiveViewportChanged;
+        AddHandler(RequestBringIntoViewEvent, OnRequestBringIntoView);
     }
 
     public double ItemMinWidth
@@ -81,6 +88,18 @@ public sealed class CardGridPanel : VirtualizingPanel
     {
         get => GetValue(SpacingProperty);
         set => SetValue(SpacingProperty, value);
+    }
+
+    public double FootRoom
+    {
+        get => GetValue(FootRoomProperty);
+        set => SetValue(FootRoomProperty, value);
+    }
+
+    public bool HoldsView
+    {
+        get => GetValue(HoldsViewProperty);
+        set => SetValue(HoldsViewProperty, value);
     }
 
     public int Columns => _columns;
@@ -121,7 +140,7 @@ public sealed class CardGridPanel : VirtualizingPanel
             container.Measure(size);
         }
 
-        return new Size(width, rows == 0 ? 0 : (rows * _itemHeight) + ((rows - 1) * spacing));
+        return new Size(width, rows == 0 ? 0 : (rows * _itemHeight) + ((rows - 1) * spacing) + FootRoom);
     }
 
     protected override Size ArrangeOverride(Size finalSize)
@@ -365,6 +384,18 @@ public sealed class CardGridPanel : VirtualizingPanel
         }
 
         pool.Push(container);
+    }
+
+    private void OnRequestBringIntoView(object? sender, RequestBringIntoViewEventArgs e)
+    {
+        if (HoldsView)
+        {
+            e.Handled = true;
+        }
+        else if (FootRoom > 0)
+        {
+            e.TargetRect = e.TargetRect.WithHeight(e.TargetRect.Height + FootRoom);
+        }
     }
 
     private void OnEffectiveViewportChanged(object? sender, EffectiveViewportChangedEventArgs e)

@@ -4,6 +4,7 @@
              xmlns:activity="using:FrogLock.Desktop.Features.Activity"
              xmlns:controls="using:FrogLock.Desktop.Controls"
              xmlns:shell="using:FrogLock.Desktop.Shell"
+             xmlns:sys="using:System"
              x:Class="FrogLock.Desktop.Features.Activity.ActivityView"
              x:DataType="activity:ActivityViewModel">
   <UserControl.Resources>
@@ -58,20 +59,60 @@
       </Style>
     </ControlTheme>
 
+    <ControlTheme x:Key="MemberRow" TargetType="ListBoxItem">
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Padding" Value="{DynamicResource CellPadding}" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <ContentPresenter Name="PART_ContentPresenter"
+                              Background="{TemplateBinding Background}"
+                              Padding="{TemplateBinding Padding}"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+            <Border Classes="rule" VerticalAlignment="Top" IsHitTestVisible="False" />
+            <Border Name="PART_FocusRing"
+                    BorderThickness="{DynamicResource FocusRingThickness}"
+                    BorderBrush="{DynamicResource FocusBrush}"
+                    CornerRadius="{DynamicResource RadiusControl}"
+                    IsVisible="False" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover">
+        <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+      </Style>
+      <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+    </ControlTheme>
+
+    <DataTemplate x:Key="ThumbTemplate" x:DataType="activity:ActivityRow">
+      <Border Classes="job-thumb" AutomationProperties.AccessibilityView="Raw">
+        <controls:ImageSlot Source="{Binding Thumbnail}">
+          <Panel Classes="media-wait">
+            <Viewbox Classes="glyph" HorizontalAlignment="Center" IsVisible="{Binding ShowsArrow}">
+              <Path Data="{DynamicResource IconTrayDown}" />
+            </Viewbox>
+            <Viewbox Classes="glyph" HorizontalAlignment="Center" IsVisible="{Binding IsSound}">
+              <Path Data="{DynamicResource IconNote}" />
+            </Viewbox>
+            <Viewbox Classes="glyph" HorizontalAlignment="Center" IsVisible="{Binding !IsDownload}">
+              <Path Data="{DynamicResource IconArchive}" />
+            </Viewbox>
+          </Panel>
+        </controls:ImageSlot>
+      </Border>
+    </DataTemplate>
+
     <DataTemplate x:Key="JobTemplate" x:DataType="activity:ActivityRow">
       <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="{DynamicResource Space4}">
-        <Border Classes="job-thumb" AutomationProperties.AccessibilityView="Raw">
-          <controls:ImageSlot Source="{Binding Thumbnail}">
-            <Panel Classes="media-wait">
-              <Viewbox Classes="glyph" HorizontalAlignment="Center" IsVisible="{Binding IsDownload}">
-                <Path Data="{DynamicResource IconTrayDown}" />
-              </Viewbox>
-              <Viewbox Classes="glyph" HorizontalAlignment="Center" IsVisible="{Binding !IsDownload}">
-                <Path Data="{DynamicResource IconArchive}" />
-              </Viewbox>
-            </Panel>
-          </controls:ImageSlot>
-        </Border>
+        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource ThumbTemplate}" Focusable="False" />
         <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
           <TextBlock Classes="card-title" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
           <TextBlock Classes="meta" Text="{Binding Subtitle}" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"
@@ -83,9 +124,39 @@
                        TextTrimming="CharacterEllipsis" />
           </Panel>
         </StackPanel>
-        <controls:StatusPill Grid.Column="2" Width="{DynamicResource ColumnStatusWidth}" Kind="{Binding Kind}" Text="{Binding Phase}" VerticalAlignment="Center"
+        <controls:StatusPill Grid.Column="2" Classes="phase" Kind="{Binding Kind}" Text="{Binding Phase}" VerticalAlignment="Center"
                              AutomationProperties.LiveSetting="Polite" />
         <Button Grid.Column="3" Content="{Binding ActionText}" Command="{Binding Action}" IsVisible="{Binding HasAction}" VerticalAlignment="Center" />
+      </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="AttentionTemplate" x:DataType="activity:ActivityRow">
+      <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource Space4}">
+        <ContentControl Grid.RowSpan="2" Content="{Binding}" ContentTemplate="{StaticResource ThumbTemplate}" Focusable="False" VerticalAlignment="Top" />
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space3}">
+            <TextBlock Classes="card-title" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+            <controls:StatusPill Grid.Column="1" Kind="{Binding Kind}" Text="{Binding Phase}" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+          </Grid>
+          <TextBlock Classes="mono" Text="{Binding Figures}" IsVisible="{Binding HasFigures}" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+          <TextBlock Classes="body" Text="{Binding Subtitle}" Foreground="{DynamicResource TextSecondaryBrush}" MaxWidth="{DynamicResource ProseMaxWidth}" HorizontalAlignment="Left" />
+        </StackPanel>
+        <StackPanel Classes="row-actions">
+          <Button Content="{Binding ActionText}" Command="{Binding Action}" IsVisible="{Binding HasAction}" />
+          <Button Theme="{DynamicResource FlatButton}" Content="{x:Static loc:Strings.Downloads_RemoveFromList}" Command="{Binding Remove}"
+                  AutomationProperties.Name="{Binding RemoveName}" IsVisible="{Binding HasRemove}" />
+        </StackPanel>
+      </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="CompletedTemplate" x:DataType="activity:ActivityRow">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space4}">
+        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource ThumbTemplate}" Focusable="False" />
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
+          <TextBlock Classes="card-title" Text="{Binding Title}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+          <TextBlock Classes="meta" Text="{Binding Subtitle}" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+        <Button Grid.Column="2" Theme="{DynamicResource FlatButton}" Content="{Binding ActionText}" Command="{Binding Action}" IsVisible="{Binding HasAction}" VerticalAlignment="Center" />
       </Grid>
     </DataTemplate>
   </UserControl.Resources>
@@ -100,6 +171,130 @@
     <Style Selector="controls|DenseList.jobs[(shell|WindowLayout.Mode)=Narrow]">
       <Setter Property="MaxHeight" Value="{Binding $parent[ScrollViewer].Viewport.Height}" />
     </Style>
+    <Style Selector="controls|DenseList.jobs.page">
+      <Setter Property="MaxHeight" Value="{x:Static sys:Double.PositiveInfinity}" />
+    </Style>
+    <Style Selector="controls|DenseList.page ListBoxItem:selected">
+      <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
+    </Style>
+    <Style Selector="controls|DenseList.page ListBoxItem:selected:pointerover">
+      <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+    </Style>
+    <Style Selector="controls|DenseList.page ListBoxItem:selected /template/ Border#PART_SelectedRing">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="controls|DenseList.jobs.reasons ListBoxItem">
+      <Setter Property="Height" Value="NaN" />
+      <Setter Property="MinHeight" Value="{DynamicResource ActivityCardHeight}" />
+    </Style>
+    <Style Selector="controls|DenseList.jobs.history ListBoxItem">
+      <Setter Property="Height" Value="NaN" />
+      <Setter Property="Margin" Value="0" />
+    </Style>
+    <Style Selector="controls|DenseList.members ListBoxItem">
+      <Setter Property="Height" Value="{DynamicResource LibraryListRowHeight}" />
+    </Style>
+    <Style Selector="ScrollViewer.page">
+      <Setter Property="Padding" Value="{DynamicResource ScrollbarRoom}" />
+    </Style>
+    <Style Selector="ListBox#Views">
+      <Setter Property="Grid.Column" Value="1" />
+    </Style>
+    <Style Selector="Grid#HeaderRow.page">
+      <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
+    </Style>
+    <Style Selector="Grid#HeaderRow.page[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="MinHeight" Value="0" />
+    </Style>
+    <Style Selector="StackPanel.section-title">
+      <Setter Property="Orientation" Value="Horizontal" />
+      <Setter Property="Spacing" Value="{DynamicResource Space2}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="StackPanel.section-title > TextBlock.count">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Viewbox.warn > Path">
+      <Setter Property="Stroke" Value="{DynamicResource WarnBrush}" />
+    </Style>
+    <Style Selector="Border#HeroFrame">
+      <Setter Property="Width" Value="{DynamicResource DownloadHeroImageWidth}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusPanel}" />
+      <Setter Property="ClipToBounds" Value="True" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+    <Style Selector="Border#HeroFrame[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Width" Value="{DynamicResource DownloadHeroImageNarrowWidth}" />
+    </Style>
+    <Style Selector="StackPanel#HeroNumbers">
+      <Setter Property="Grid.Column" Value="1" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Grid#Hero.stacked > StackPanel#HeroNumbers">
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+      <Setter Property="Margin" Value="{DynamicResource CollectionActionsGap}" />
+    </Style>
+    <Style Selector="Grid#Hero.stacked > StackPanel#HeroName">
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+    <Style Selector="TextBlock.hero-figure[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeCardTitle}" />
+      <Setter Property="LineHeight" Value="{DynamicResource LineHeightCardTitle}" />
+    </Style>
+    <Style Selector="ProgressBar.arrived">
+      <Setter Property="Grid.Column" Value="1" />
+      <Setter Property="Width" Value="{DynamicResource DownloadsCollectionBarWidth}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="ProgressBar.arrived[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.ColumnSpan" Value="3" />
+      <Setter Property="Width" Value="{x:Static sys:Double.NaN}" />
+    </Style>
+    <Style Selector="Border.member-thumb">
+      <Setter Property="Width" Value="{DynamicResource ListThumbWidth}" />
+      <Setter Property="Height" Value="{DynamicResource ListThumbHeight}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
+      <Setter Property="ClipToBounds" Value="True" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.member-size">
+      <Setter Property="Width" Value="{DynamicResource DownloadsSizeWidth}" />
+      <Setter Property="TextAlignment" Value="Right" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.member-size[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="TextBlock.member-size-below">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="TextBlock.member-size-below[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="Panel.member-action">
+      <Setter Property="Width" Value="{DynamicResource ListActionWidth}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Panel.member-action[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Width" Value="{x:Static sys:Double.NaN}" />
+    </Style>
+    <Style Selector="StackPanel.row-actions">
+      <Setter Property="Grid.Column" Value="2" />
+      <Setter Property="Orientation" Value="Horizontal" />
+      <Setter Property="Spacing" Value="{DynamicResource Space2}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="StackPanel.row-actions[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Grid.Column" Value="1" />
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+      <Setter Property="Margin" Value="{DynamicResource FootGap}" />
+    </Style>
     <Style Selector="Border.job-thumb">
       <Setter Property="Width" Value="{DynamicResource ActivityThumbWidth}" />
       <Setter Property="Height" Value="{DynamicResource ActivityThumbHeight}" />
@@ -110,8 +305,17 @@
     <Style Selector="Panel.media-wait">
       <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
     </Style>
+    <Style Selector="controls|StatusPill.phase">
+      <Setter Property="Width" Value="{DynamicResource ColumnStatusWidth}" />
+    </Style>
+    <Style Selector="controls|DenseList.page controls|StatusPill.phase[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Width" Value="{x:Static sys:Double.NaN}" />
+    </Style>
     <Style Selector="Panel.figures[(shell|WindowLayout.Mode)=Narrow]">
       <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="controls|DenseList.page Panel.figures[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="IsVisible" Value="True" />
     </Style>
     <Style Selector="Panel.detail-figures">
       <Setter Property="IsVisible" Value="False" />
@@ -136,38 +340,235 @@
   <Grid RowDefinitions="Auto,*" RowSpacing="{DynamicResource Space3}">
     <Grid>
       <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="*" MaxWidth="{StaticResource ActivityMaxWidth}" />
+        <ColumnDefinition Width="*" MaxWidth="{Binding IsDownloads, Converter={x:Static activity:ActivityView.ColumnCap}, ConverterParameter={StaticResource ActivityMaxWidth}}" />
       </Grid.ColumnDefinitions>
-      <Grid Name="HeaderRow" Classes="screen-header" ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
-        <TextBlock Classes="screen-title" Text="{x:Static loc:Strings.Common_Activity}" VerticalAlignment="Center" Margin="{DynamicResource TitleGap}"
-                   IsVisible="{Binding ShowsTitle}" />
+      <Grid Name="HeaderRow" Classes="screen-header" Classes.page="{Binding IsDownloads}" ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
         <ListBox Name="Views"
-                 Grid.Column="1"
                  Theme="{DynamicResource ChoiceList}"
                  ItemsSource="{Binding Tabs}"
                  SelectedItem="{Binding SelectedTab}"
-                 AutomationProperties.Name="{Binding TabsName}">
+                 IsVisible="{Binding ShowsTabs}"
+                 AutomationProperties.Name="{x:Static loc:Strings.Tools_GameChangesTabs}">
           <ListBox.ItemTemplate>
             <DataTemplate x:DataType="activity:ActivityTab">
               <TextBlock Text="{Binding Text}" />
             </DataTemplate>
           </ListBox.ItemTemplate>
         </ListBox>
+        <Button Name="AttentionButton" Grid.Column="1" HorizontalAlignment="Right" Command="{Binding ShowAttentionCommand}" IsVisible="{Binding HasAttention}"
+                AutomationProperties.Name="{Binding AttentionSummary}">
+          <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+            <Viewbox Classes="glyph warn"><Path Data="{DynamicResource IconTriangle}" /></Viewbox>
+            <TextBlock Text="{Binding AttentionSummary}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
       </Grid>
     </Grid>
 
-    <ScrollViewer Name="PageScroll" Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+    <ScrollViewer Name="PageScroll" Grid.Row="1" Classes.page="{Binding IsDownloads}" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
       <Grid>
         <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="*" MaxWidth="{StaticResource ActivityMaxWidth}" />
+          <ColumnDefinition Width="*" MaxWidth="{Binding IsDownloads, Converter={x:Static activity:ActivityView.ColumnCap}, ConverterParameter={StaticResource ActivityMaxWidth}}" />
         </Grid.ColumnDefinitions>
         <StackPanel Spacing="{DynamicResource Space3}">
 
           <controls:Banner Tone="Warn" Text="{Binding Notice}" IsVisible="{Binding Notice, Converter={x:Static ObjectConverters.IsNotNull}}" />
 
+          <StackPanel Name="DownloadsLayout" Spacing="{DynamicResource Space6}" IsVisible="{Binding IsDownloads}">
+            <Border Name="CurrentDownload" Classes="card section" IsVisible="{Binding HasCurrent}">
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space6}">
+                <Border Name="HeroFrame" AutomationProperties.AccessibilityView="Raw">
+                  <controls:ImageSlot Source="{Binding Current.Thumbnail, FallbackValue={x:Null}}" Ratio="{StaticResource CardMediaRatio}">
+                    <Panel Classes="media-wait">
+                      <Viewbox Classes="glyph large" HorizontalAlignment="Center" IsVisible="{Binding Current.ShowsArrow, FallbackValue=False}"><Path Data="{DynamicResource IconTrayDown}" /></Viewbox>
+                      <Viewbox Classes="glyph large" HorizontalAlignment="Center" IsVisible="{Binding Current.IsSound, FallbackValue=False}"><Path Data="{DynamicResource IconNote}" /></Viewbox>
+                    </Panel>
+                  </controls:ImageSlot>
+                </Border>
+                <Grid Name="Hero" Grid.Column="1" ColumnDefinitions="2*,3*" RowDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource Space6}" VerticalAlignment="Center">
+                  <StackPanel Name="HeroName" Spacing="{DynamicResource Space1}" VerticalAlignment="Center">
+                    <TextBlock Classes="meta" Text="{Binding CurrentFrom}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                    <TextBlock Name="CurrentName" Classes="display" Text="{Binding Current.Title, FallbackValue={x:Null}}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="2" />
+                    <TextBlock Classes="meta" Text="{Binding Current.Subtitle, FallbackValue={x:Null}}" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                  </StackPanel>
+                  <StackPanel Name="HeroNumbers" Spacing="{DynamicResource Space3}">
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="{DynamicResource Space4}">
+                      <StackPanel>
+                        <TextBlock Classes="field-label" Text="{x:Static loc:Strings.Downloads_Speed}" />
+                        <TextBlock Classes="stat hero-figure" Text="{Binding CurrentSpeedText}" />
+                      </StackPanel>
+                      <StackPanel Grid.Column="1">
+                        <TextBlock Classes="field-label" Text="{x:Static loc:Strings.Downloads_PeakLabel}" />
+                        <TextBlock Classes="stat hero-figure" Text="{Binding CurrentPeakText}" />
+                      </StackPanel>
+                      <StackPanel Grid.Column="2">
+                        <TextBlock Classes="field-label" Text="{x:Static loc:Strings.Downloads_Remaining}" />
+                        <TextBlock Classes="stat hero-figure" Text="{Binding CurrentRemainingText}" />
+                      </StackPanel>
+                    </Grid>
+                    <StackPanel Spacing="{DynamicResource Space1}">
+                      <TextBlock Classes="mono" Text="{Binding CurrentReceivedText}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                      <ProgressBar Name="ReceivedBar" Theme="{StaticResource LineProgress}" Value="{Binding CurrentProgress}" AutomationProperties.AccessibilityView="Raw" />
+                    </StackPanel>
+                    <StackPanel Spacing="{DynamicResource Space1}">
+                      <TextBlock Name="CheckText" Classes="meta" Text="{Binding CurrentCheckText}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                      <ProgressBar Name="CheckBar" Theme="{StaticResource LineProgress}" Value="{Binding CurrentCheckProgress}" AutomationProperties.AccessibilityView="Raw" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="{DynamicResource Space2}">
+                      <Button Content="{x:Static loc:Strings.Downloads_Pause}" Command="{Binding PauseCurrent}"
+                              IsVisible="{Binding PauseCurrent, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                      <Button Theme="{DynamicResource FlatButton}" Content="{x:Static loc:Strings.Common_Cancel}" Command="{Binding Current.Action, FallbackValue={x:Null}}" />
+                    </StackPanel>
+                  </StackPanel>
+                </Grid>
+              </Grid>
+            </Border>
+
+            <Border Name="IdleCard" Classes="card section" IsVisible="{Binding IsIdle}">
+              <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space4}">
+                <Border Classes="glyph-plate"><Viewbox Classes="glyph"><Path Data="{DynamicResource IconCheck}" /></Viewbox></Border>
+                <StackPanel Grid.Column="1" Spacing="{DynamicResource Space1}" VerticalAlignment="Center">
+                  <TextBlock Classes="panel-title" Text="{x:Static loc:Strings.Downloads_AllUpToDate}" AutomationProperties.HeadingLevel="2" />
+                  <TextBlock Classes="hint" Text="{x:Static loc:Strings.Downloads_AllUpToDateBody}" />
+                </StackPanel>
+                <Button Grid.Column="2" Classes="accent" Content="{x:Static loc:Strings.Common_Explore}" Command="{Binding ExploreCommand}" VerticalAlignment="Center" />
+              </Grid>
+            </Border>
+
+            <StackPanel Name="QueueSection" Spacing="{DynamicResource Space3}" IsVisible="{Binding HasQueue}">
+              <StackPanel Classes="section-title">
+                <TextBlock Classes="panel-title" Text="{x:Static loc:Strings.Downloads_Queue}" AutomationProperties.HeadingLevel="2" />
+                <TextBlock Classes="mono count" Text="{Binding QueueCount}" />
+              </StackPanel>
+              <ItemsControl Name="CollectionList" ItemsSource="{Binding Collections}" IsVisible="{Binding Collections.Count}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <StackPanel Spacing="{DynamicResource Space2}" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="activity:CollectionProgress">
+                    <Border Classes="card" Padding="{DynamicResource ActivityCardPadding}">
+                      <StackPanel Spacing="{DynamicResource Space2}">
+                        <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource Space4}">
+                          <ToggleButton Theme="{DynamicResource FlatToggle}" IsChecked="{Binding IsExpanded}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                        AutomationProperties.Name="{Binding AccessibleName}">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+                              <Path Classes="disclosure" />
+                              <StackPanel Grid.Column="1">
+                                <TextBlock Classes="card-title" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Classes="meta" Text="{Binding Summary}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                              </StackPanel>
+                            </Grid>
+                          </ToggleButton>
+                          <ProgressBar Classes="arrived" Theme="{StaticResource LineProgress}" Value="{Binding Progress}" AutomationProperties.AccessibilityView="Raw" />
+                          <Button Grid.Column="2" Theme="{DynamicResource FlatButton}" Content="{x:Static loc:Strings.Downloads_OpenCollection}" Command="{Binding Open}" VerticalAlignment="Center" />
+                        </Grid>
+                        <controls:DenseList Classes="members"
+                                            ItemContainerTheme="{StaticResource MemberRow}"
+                                            ItemsSource="{Binding Members}"
+                                            IsVisible="{Binding IsExpanded}"
+                                            AutomationProperties.Name="{Binding Title}">
+                          <controls:DenseList.Styles>
+                            <Style Selector="ListBoxItem" x:DataType="activity:CollectionMember">
+                              <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                            </Style>
+                          </controls:DenseList.Styles>
+                          <controls:DenseList.ItemTemplate>
+                            <DataTemplate x:DataType="activity:CollectionMember">
+                              <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="{DynamicResource Space3}">
+                                <Border Classes="member-thumb" AutomationProperties.AccessibilityView="Raw">
+                                  <controls:ImageSlot Source="{Binding Thumbnail}">
+                                    <Panel Classes="media-wait">
+                                      <Viewbox Classes="glyph" HorizontalAlignment="Center"><Path Data="{DynamicResource IconTrayDown}" /></Viewbox>
+                                    </Panel>
+                                  </controls:ImageSlot>
+                                </Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                  <TextBlock Classes="body" Text="{Binding Name}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                                  <TextBlock Classes="mono member-size-below" Text="{Binding Size}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="2" Classes="mono member-size" Text="{Binding Size}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <controls:StatusPill Grid.Column="3" Classes="phase" Kind="{Binding Kind}" Text="{Binding Status}" VerticalAlignment="Center" />
+                                <Panel Grid.Column="4" Classes="member-action">
+                                  <Button HorizontalAlignment="Right" Content="{Binding ActionText}" Command="{Binding Action}" IsVisible="{Binding HasAction}" />
+                                </Panel>
+                              </Grid>
+                            </DataTemplate>
+                          </controls:DenseList.ItemTemplate>
+                        </controls:DenseList>
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <controls:DenseList Name="QueueList"
+                                  Classes="jobs page"
+                                  ItemContainerTheme="{StaticResource JobCard}"
+                                  ItemTemplate="{StaticResource JobTemplate}"
+                                  ItemsSource="{Binding Queue}"
+                                  IsVisible="{Binding HasQueueRows}"
+                                  AutomationProperties.Name="{x:Static loc:Strings.Activity_QueuedOrInprogressJobs}">
+                <controls:DenseList.Styles>
+                  <Style Selector="ListBoxItem" x:DataType="activity:ActivityRow">
+                    <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                  </Style>
+                </controls:DenseList.Styles>
+              </controls:DenseList>
+            </StackPanel>
+
+            <StackPanel Name="AttentionSection" Spacing="{DynamicResource Space3}" IsVisible="{Binding HasAttention}">
+              <StackPanel Classes="section-title">
+                <TextBlock Classes="panel-title" Text="{x:Static loc:Strings.Downloads_NeedsYou}" AutomationProperties.HeadingLevel="2" />
+                <TextBlock Classes="mono count" Text="{Binding AttentionCount}" />
+              </StackPanel>
+              <controls:DenseList Name="AttentionList"
+                                  Classes="jobs page reasons"
+                                  ItemContainerTheme="{StaticResource JobCard}"
+                                  ItemTemplate="{StaticResource AttentionTemplate}"
+                                  ItemsSource="{Binding Attention}"
+                                  AutomationProperties.Name="{x:Static loc:Strings.Downloads_NeedsYou}">
+                <controls:DenseList.Styles>
+                  <Style Selector="ListBoxItem" x:DataType="activity:ActivityRow">
+                    <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                  </Style>
+                </controls:DenseList.Styles>
+              </controls:DenseList>
+            </StackPanel>
+
+            <StackPanel Name="CompletedSection" Spacing="{DynamicResource Space3}" IsVisible="{Binding HasCompleted}">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Classes="section-title">
+                  <TextBlock Classes="panel-title" Text="{x:Static loc:Strings.Downloads_Completed}" AutomationProperties.HeadingLevel="2" />
+                  <TextBlock Classes="mono count" Text="{Binding CompletedCount}" />
+                </StackPanel>
+                <Button Grid.Column="1" Content="{x:Static loc:Strings.Downloads_ClearHistory}" Command="{Binding ClearCompletedCommand}" />
+              </Grid>
+              <controls:DenseList Name="CompletedList"
+                                  Classes="jobs page history"
+                                  ItemContainerTheme="{StaticResource JobCard}"
+                                  ItemTemplate="{StaticResource CompletedTemplate}"
+                                  ItemsSource="{Binding Completed}"
+                                  AutomationProperties.Name="{x:Static loc:Strings.Downloads_Completed}">
+                <controls:DenseList.Styles>
+                  <Style Selector="ListBoxItem" x:DataType="activity:ActivityRow">
+                    <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                  </Style>
+                </controls:DenseList.Styles>
+                <controls:DenseList.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <controls:CardGridPanel ItemMinWidth="{DynamicResource DownloadsHistoryMinWidth}" ItemHeight="{DynamicResource ActivityCardHeight}"
+                                            MaxColumns="3" Spacing="{DynamicResource Space2}" />
+                  </ItemsPanelTemplate>
+                </controls:DenseList.ItemsPanel>
+              </controls:DenseList>
+            </StackPanel>
+          </StackPanel>
+
           <Border Name="InProgressEmpty" Classes="card section">
             <Border.IsVisible>
               <MultiBinding Converter="{x:Static BoolConverters.And}">
+                <Binding Path="ShowsTabs" />
                 <Binding Path="IsInProgressTab" />
                 <Binding Path="IsEmpty" />
               </MultiBinding>
@@ -176,7 +577,7 @@
               <Border Classes="glyph-plate"><Viewbox Classes="glyph"><Path Data="{DynamicResource IconTrayDown}" /></Viewbox></Border>
               <StackPanel Spacing="{DynamicResource Space1}" VerticalAlignment="Center">
                 <TextBlock Classes="body" Text="{x:Static loc:Strings.Activity_NothingIsInProgress}" AutomationProperties.AccessibilityView="Content" />
-                <TextBlock Classes="hint" Text="{Binding InProgressHint}" />
+                <TextBlock Classes="hint" Text="{x:Static loc:Strings.Tools_GameChangesInProgressHint}" />
               </StackPanel>
             </StackPanel>
           </Border>
@@ -184,6 +585,7 @@
           <Border Name="AttentionEmpty" Classes="card section">
             <Border.IsVisible>
               <MultiBinding Converter="{x:Static BoolConverters.And}">
+                <Binding Path="ShowsTabs" />
                 <Binding Path="IsAttentionTab" />
                 <Binding Path="IsAttentionEmpty" />
               </MultiBinding>
@@ -206,6 +608,7 @@
                               AutomationProperties.Name="{x:Static loc:Strings.Activity_QueuedOrInprogressJobs}">
             <controls:DenseList.IsVisible>
               <MultiBinding Converter="{x:Static BoolConverters.And}">
+                <Binding Path="ShowsTabs" />
                 <Binding Path="IsInProgressTab" />
                 <Binding Path="!IsEmpty" />
               </MultiBinding>
@@ -217,7 +620,7 @@
             </controls:DenseList.Styles>
           </controls:DenseList>
 
-          <controls:DenseList Name="AttentionList"
+          <controls:DenseList Name="GameAttentionList"
                               Classes="jobs"
                               ItemContainerTheme="{StaticResource JobCard}"
                               ItemTemplate="{StaticResource JobTemplate}"
@@ -226,6 +629,7 @@
                               AutomationProperties.Name="{x:Static loc:Strings.Activity_WhatNeedsAttention}">
             <controls:DenseList.IsVisible>
               <MultiBinding Converter="{x:Static BoolConverters.And}">
+                <Binding Path="ShowsTabs" />
                 <Binding Path="IsAttentionTab" />
                 <Binding Path="!IsAttentionEmpty" />
               </MultiBinding>

@@ -30,13 +30,13 @@ public sealed class ReviewedPlans
 }
 
 public sealed class ApplyReviewedPlan(ReviewedPlans plans, InstallationState installations, ProbeGameState probe, ApplyWhenGameCloses waitForClose,
-    Overlays overlays, PlanProfile planner)
+    Overlays overlays, PlanProfile planner, IOperationLog log)
 {
     public async Task ExecuteAsync(Operation operation, IProgress<OperationProgress> progress, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(operation);
         ArgumentNullException.ThrowIfNull(progress);
-        if (operation.Input == ApplyChosen.Input)
+        if (operation.Input is ApplyChosen.Input or ApplyChosen.AutomaticInput)
         {
             await ApplyChosenAsync(operation, progress, cancellationToken).ConfigureAwait(false);
             return;
@@ -85,6 +85,11 @@ public sealed class ApplyReviewedPlan(ReviewedPlans plans, InstallationState ins
             if (plan.Plan.IsEmpty)
             {
                 return null;
+            }
+
+            if (operation.Input == ApplyChosen.AutomaticInput && ApplyChosen.IsImporting(log.Unfinished()))
+            {
+                throw new OperationDeclinedException();
             }
 
             return plan.Plan.CanApply

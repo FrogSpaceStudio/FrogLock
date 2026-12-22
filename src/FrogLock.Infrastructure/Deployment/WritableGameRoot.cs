@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Reflection;
 using System.Runtime.Versioning;
 using System.Security.Cryptography;
+using FrogLock.Core.Common;
 using FrogLock.Core.Deployment;
 using FrogLock.Core.Installations;
 using FrogLock.Core.Store;
@@ -334,6 +335,42 @@ internal sealed class WritableGameRoot
         }
 
         return (Convert.ToHexStringLower(hash.GetHashAndReset()), false);
+    }
+
+    public async Task<RecycledOriginal> RecycleOriginalAsync(string relativePath, Func<Sha256, Task<bool>> isStored, CancellationToken cancellationToken)
+    {
+        if (_realInstallation is { } reason)
+        {
+            throw new RealInstallationWriteException(reason);
+        }
+
+        if (!relativePath.Contains('/', StringComparison.Ordinal) || relativePath.StartsWith("froglock_", StringComparison.OrdinalIgnoreCase)
+            || !relativePath.EndsWith(".vpk", StringComparison.OrdinalIgnoreCase))
+        {
+            throw new ArgumentException($"«{relativePath}» no es un VPK de otro gestor.", nameof(relativePath));
+        }
+
+        try
+        {
+            using var handle = SafePath.OpenFile(Path, relativePath, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
+            var stream = new FileStream(handle, FileAccess.Read, BufferSize);
+            await using (stream.ConfigureAwait(false))
+            {
+                var size = stream.Length;
+                var content = Sha256.FromHash(await SHA256.HashDataAsync(stream, cancellationToken).ConfigureAwait(false));
+                var recycled = await isStored(content).ConfigureAwait(false)
+                    && Native.RecycleBin.Send(SafePath.ContainedPath(Path, relativePath, createParents: false)) is not null;
+                return new RecycledOriginal(recycled ? OriginalFate.Recycled : OriginalFate.Kept, size);
+            }
+        }
+        catch (Win32Exception exception) when (exception.NativeErrorCode is Native.FileSystem.ErrorFileNotFound or Native.FileSystem.ErrorPathNotFound)
+        {
+            return new RecycledOriginal(OriginalFate.Gone, 0);
+        }
+        catch (Exception exception) when (exception is Win32Exception or IOException or UnauthorizedAccessException)
+        {
+            return new RecycledOriginal(OriginalFate.Kept, 0);
+        }
     }
 
     public void Write(string relativePath, ReadOnlySpan<byte> content)

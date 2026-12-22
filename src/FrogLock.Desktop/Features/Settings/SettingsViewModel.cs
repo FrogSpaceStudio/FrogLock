@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.Input;
 using FrogLock.Core.Catalog;
 using FrogLock.Core.Settings;
 using FrogLock.Desktop.Controls;
+using FrogLock.Desktop.Features.Onboarding;
 using FrogLock.Desktop.Features.PlanReview;
 using FrogLock.Desktop.Localization;
 using FrogLock.Desktop.Navigation;
@@ -14,15 +15,14 @@ namespace FrogLock.Desktop.Features.Settings;
 
 public sealed partial class SettingsViewModel : ScreenViewModel
 {
-    private const int SetupSteps = 5;
-
     private readonly InstallationState _installations;
     private readonly IsolationState? _isolation;
-    private readonly CurrentSettings _settings;
     private readonly CatalogAccess _access;
     private readonly StorageReadings _storage;
     private readonly Overlays _overlays;
     private readonly ApplyWaiting _applyWaiting;
+    private readonly UpdateSetting _update;
+    private readonly RepeatSetup _repeat;
 
     private readonly StatusSettingItem _installation = SettingItems.Installation();
     private readonly StatusSettingItem _writes = SettingItems.Writes();
@@ -49,13 +49,14 @@ public sealed partial class SettingsViewModel : ScreenViewModel
     private CancellationToken _loads;
 
     public SettingsViewModel(InstallationState installations, IsolationState? isolation, CurrentSettings settings, UpdateSetting update,
-        RecordConsent consent, CatalogAccess access, StorageReadings storage, Overlays overlays, ApplyWaiting applyWaiting,
+        RecordConsent consent, CatalogAccess access, StorageReadings storage, Overlays overlays, ApplyWaiting applyWaiting, RepeatSetup repeat,
         AppUpdateState? appUpdate = null, ILoginStartup? loginStartup = null)
     {
         _installations = installations;
         _applyWaiting = applyWaiting;
+        _update = update;
         _isolation = isolation;
-        _settings = settings;
+        _repeat = repeat;
         _access = access;
         _storage = storage;
         _overlays = overlays;
@@ -83,6 +84,7 @@ public sealed partial class SettingsViewModel : ScreenViewModel
         _installation.ActionText = Strings.Settings_ChangeInstallation;
         _installation.Action = ChangeInstallationCommand;
         _writes.Action = DecideWritesCommand;
+        _setup.ActionText = Strings.Settings_RepeatInitialSetup;
         _setup.Action = RunSetupCommand;
         _telemetry.SetPill(StatusKind.Prepared, Strings.Settings_None);
         _version.Value = VersionText();
@@ -114,7 +116,6 @@ public sealed partial class SettingsViewModel : ScreenViewModel
                 () => Licenses.Read(Licenses.ThirdParty)),
         ];
         SelectedSection = Sections[0];
-        ShowSetup();
     }
 
     public static IReadOnlyList<SectionEntry> Sections =>
@@ -220,15 +221,22 @@ public sealed partial class SettingsViewModel : ScreenViewModel
     [RelayCommand]
     private void ChangeInstallation() => _overlays.Open(new OnboardingRoute());
 
-    [RelayCommand]
-    private void RunSetup() => _overlays.Open(new OnboardingRoute(
-        _settings.Get(SettingsRegistry.Setup) == SetupProgress.Finished ? OnboardingEntry.Repeat : OnboardingEntry.Resume));
+    [RelayCommand(AllowConcurrentExecutions = false)]
+    private async Task RunSetupAsync()
+    {
+        _setup.Notice = null;
+        if (!await _repeat.ExecuteAsync(CancellationToken.None))
+        {
+            _setup.Notice = Strings.Settings_NothingLeftToSetUp;
+        }
+    }
 
     [RelayCommand(AllowConcurrentExecutions = false)]
     private async Task DecideWritesAsync()
     {
         var granted = _installations.Writes is null;
         await _installations.DecideWritesAsync(granted, _loads);
+        await _update.ExecuteAsync(SettingsRegistry.WritePermissionAnswered, true, CancellationToken.None);
         _writes.Notice = granted ? null : Strings.Settings_WritePermissionWithdrawn;
         SettingItems.ShowWrites(_writes, _installations);
         if (granted)
@@ -245,7 +253,6 @@ public sealed partial class SettingsViewModel : ScreenViewModel
         SettingItems.ShowInstallation(_installation, _installations);
         SettingItems.ShowWrites(_writes, _installations);
         SettingItems.ShowIsolation(_isolationItem, _isolation);
-        ShowSetup();
         ShowProvider();
         foreach (var choice in _choices)
         {
@@ -272,26 +279,6 @@ public sealed partial class SettingsViewModel : ScreenViewModel
         _store.Detail = store.Unreferenced == 0
             ? Strings.Settings_EachFileIsUsedBy
             : Localized.Format(Strings.Settings_FilesAreNoLongerUsed, Formats.Count(store.Unreferenced), Formats.Size(store.UnreferencedBytes));
-    }
-
-    private void ShowSetup()
-    {
-        var progress = _settings.Get(SettingsRegistry.Setup);
-        switch (progress)
-        {
-            case SetupProgress.Finished:
-                _setup.SetPill(StatusKind.Applied, Strings.Settings_Finished);
-                _setup.ActionText = Strings.Settings_RepeatInitialSetup;
-                break;
-            case SetupProgress.NotStarted:
-                _setup.SetPill(StatusKind.Prepared, Strings.Settings_NotStarted);
-                _setup.ActionText = Strings.Settings_StartInitialSetup;
-                break;
-            default:
-                _setup.SetPill(StatusKind.Pending, Localized.Format(Strings.Settings_UnfinishedStepOf, (int)progress, SetupSteps));
-                _setup.ActionText = Strings.Settings_ContinueInitialSetup;
-                break;
-        }
     }
 
     private void ShowProvider()

@@ -36,18 +36,24 @@ Team roles:
 
 FrogLock does not collect or send usage or error data, and it has no account.
 
-Your library works without a network connection. FrogLock connects to GameBanana for mods and to GitHub for its own
-updates. You can turn off the first three in **Settings › Privacy** and the last one in **Settings › Updates**:
+Your library works without a network connection. FrogLock connects to GameBanana for mods, to deadlock-api.com and Steam’s
+avatar server for statistics, and to GitHub for its own updates. These connections are on by default. You can turn off the
+last one in **Settings › Updates** and all the others in **Settings › Privacy**:
 
 | What | Where | What is sent |
 | --- | --- | --- |
 | Browse the GameBanana catalog | `gamebanana.com` | What you search for, the filters and the number of each mod page you open |
 | Download mods from GameBanana | `gamebanana.com`, `files.gamebanana.com`, `filecacheNN.gamebanana.com` | The number of the mod and of the file you choose to download |
-| Request catalog images | `images.gamebanana.com` | The address of each image shown in Find mods and on mod pages |
+| Request catalog images | `images.gamebanana.com` | The address of each image shown in Explore and on mod pages |
+| Show statistics | `api.deadlock-api.com` | When you open Stats: the numbers of the Steam accounts on this PC that played Deadlock, the players you look up or open, the matches you open and the heroes you look at |
+| Request statistics images | `assets-bucket.deadlock-api.com`, `avatars.steamstatic.com` | The address of each hero, item and player picture shown in Stats |
 | Check for FrogLock updates | `github.com`, `release-assets.githubusercontent.com` | FrogLock’s version, when you open its window, when you press Check now and when you update |
 
-Like any web request, these reach GameBanana and GitHub with your IP address. FrogLock will not transfer any other information to
-other networked systems unless you specifically request it.
+FrogLock finds those Steam accounts by the names of their folders and never opens the files inside them. deadlock-api.com is a
+community project that is not affiliated with Valve or with FrogLock.
+
+Like any web request, these reach each of those services with your IP address. FrogLock will not transfer any other
+information to other networked systems unless you specifically request it.
 
 ---
 

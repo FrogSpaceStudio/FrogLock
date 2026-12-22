@@ -25,6 +25,7 @@ public enum NameEdit
 public sealed partial class ProfilesViewModel : ScreenViewModel
 {
     private readonly AppState _state;
+    private readonly InstallationState _installations;
     private readonly IProfileStore _profiles;
     private readonly ILibraryStore _library;
     private readonly IReceiptStore _receipts;
@@ -41,12 +42,13 @@ public sealed partial class ProfilesViewModel : ScreenViewModel
     private CancellationToken _loads;
     private IReadOnlyList<RevisionItem> _draftItems = [];
 
-    public ProfilesViewModel(AppState state, IProfileStore profiles, ILibraryStore library, IReceiptStore receipts, CreateProfile create,
+    public ProfilesViewModel(AppState state, InstallationState installations, IProfileStore profiles, ILibraryStore library, IReceiptStore receipts, CreateProfile create,
         DuplicateProfile duplicate, RenameProfile rename, ChooseProfile choose, DeleteProfile delete, SaveRevision save, RevertToRevision revert,
         CompareRevisions compare, Overlays overlays, ApplyChosen apply)
     {
         _apply = apply;
         _state = state;
+        _installations = installations;
         _profiles = profiles;
         _library = library;
         _receipts = receipts;
@@ -83,7 +85,7 @@ public sealed partial class ProfilesViewModel : ScreenViewModel
     public partial ProfileOrder Order { get; set; } = Orders[0];
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasSelection), nameof(Title), nameof(IsChosenSelected), nameof(PrimaryText), nameof(PrimaryReason),
+    [NotifyPropertyChangedFor(nameof(HasSelection), nameof(Title), nameof(IsChosenSelected), nameof(PrimaryText), nameof(ShowsPrimary), nameof(PrimaryReason),
         nameof(CanPrimary), nameof(CanDelete), nameof(DeleteReason), nameof(Successors))]
     [NotifyCanExecuteChangedFor(nameof(PrimaryCommand), nameof(DuplicateCommand), nameof(StartRenameCommand), nameof(StartDeleteCommand),
         nameof(SaveRevisionCommand))]
@@ -128,12 +130,13 @@ public sealed partial class ProfilesViewModel : ScreenViewModel
     [ObservableProperty]
     public partial string? ActivationText { get; private set; }
 
-    public string PrimaryText => IsChosenSelected ? Strings.Shell_ReviewAndApply : Localized.Format(Strings.Profiles_Activate, Title);
+    public string PrimaryText => IsChosenSelected ? Strings.Launch_SolveIt : Localized.Format(Strings.Profiles_Activate, Title);
+
+    public bool ShowsPrimary => !IsChosenSelected || _state.Snapshot is { IsDeploying: false, Plan.Plan.IsEmpty: false };
 
     public string? PrimaryReason =>
         SelectedRow is null ? Strings.Profiles_ChooseAProfileFromThe
         : _state.Snapshot.Chosen is null ? Strings.Profiles_ChooseTheDeadlockInstallationTo
-        : IsChosenSelected && _state.Snapshot.Plan is { Plan.IsEmpty: true } ? Strings.Profiles_ThisProfileHasNoUnapplied
         : null;
 
     public bool CanPrimary => PrimaryReason is null;
@@ -377,7 +380,7 @@ public sealed partial class ProfilesViewModel : ScreenViewModel
 
         if (!applying)
         {
-            _overlays.Open(new PlanReviewRoute());
+            _overlays.Open(_installations.NeedsWritePermission ? new WritePermissionRoute() : new PlanReviewRoute());
         }
     }
 
@@ -525,6 +528,7 @@ public sealed partial class ProfilesViewModel : ScreenViewModel
 
         OnPropertyChanged(nameof(IsChosenSelected));
         OnPropertyChanged(nameof(PrimaryText));
+        OnPropertyChanged(nameof(ShowsPrimary));
         OnPropertyChanged(nameof(PrimaryReason));
         OnPropertyChanged(nameof(CanPrimary));
         OnPropertyChanged(nameof(DeleteReason));

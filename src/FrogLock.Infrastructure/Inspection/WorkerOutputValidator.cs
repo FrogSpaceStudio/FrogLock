@@ -60,6 +60,56 @@ internal static partial class WorkerOutputValidator
             : report;
     }
 
+    public static ManagerReport ReadManager(WorkerRun run, string outputDirectory)
+    {
+        var names = CheckRun(run, outputDirectory);
+        var report = ReadResult(Path.Join(outputDirectory, ResultFileName), IpcJsonContext.Default.ManagerReport);
+        return ManagerViolation(report) is { } violation ? throw Invalid(violation)
+            : names.FirstOrDefault(name => name != ResultFileName) is { } extra ? throw Invalid($"out contiene «{extra}», que {ResultFileName} no declara")
+            : report;
+    }
+
+    private static string? ManagerViolation(ManagerReport report)
+    {
+        if (!Enum.IsDefined(report.Verdict) || report.Mods.Any(mod => mod.Section is { } section && !Enum.IsDefined(section)))
+        {
+            return "los datos del gestor traen un valor no definido";
+        }
+
+        if (report.Verdict != ManagerVerdict.Completed && report.Mods.Count + report.Profiles.Count > 0)
+        {
+            return "unos datos que no se entendieron listan mods";
+        }
+
+        if (report.Mods.Count > ManagerLimits.MaxMods || report.Profiles.Count > ManagerLimits.MaxProfiles
+            || report.Mods.Any(mod => mod.Files.Count > ManagerLimits.MaxFilesPerMod || mod.Files.Any(file => file.Paths.Count > ManagerLimits.MaxPathsPerFile)))
+        {
+            return "los datos del gestor pasan de sus topes";
+        }
+
+        var keys = report.Mods.Select(mod => mod.Key).ToHashSet(StringComparer.Ordinal);
+        if (keys.Count != report.Mods.Count || keys.Any(key => key.Length is 0 or > ManagerLimits.MaxPath)
+            || report.Profiles.Any(profile => profile.Mods.Count > report.Mods.Count || !profile.Mods.All(keys.Contains)))
+        {
+            return "las claves de los mods del gestor no cuadran";
+        }
+
+        if (report.Mods.Select(mod => mod.Name).Concat(report.Profiles.Select(profile => profile.Name))
+            .Any(name => name is not null && (name.Length is 0 or > ManagerLimits.MaxName || name.Any(char.IsControl))))
+        {
+            return "un nombre del gestor no se puede mostrar";
+        }
+
+        if (report.Mods.Any(mod => mod.SubmissionId is <= 0 || mod.FileId is <= 0 || (mod.Section is null) != (mod.SubmissionId is null)))
+        {
+            return "una publicación del gestor no es válida";
+        }
+
+        return report.Mods.SelectMany(mod => mod.Files).Any(file => file.Bytes is < 0 || (file.Sha256 is { } sha && !Sha256.TryParse(sha, out _))
+            || !file.Paths.All(path => path.Length <= ManagerLimits.MaxPath && ManagerPath().IsMatch(path) && path.Split('/').All(segment => segment is not ("." or ".."))))
+            ? "una ruta o una huella del gestor no es válida" : null;
+    }
+
     private static HashSet<string> CheckRun(WorkerRun run, string outputDirectory)
     {
         switch (run.Exit.Kind)
@@ -392,4 +442,7 @@ internal static partial class WorkerOutputValidator
 
     [GeneratedRegex("^[0-9]{5}\\.bin$", RegexOptions.CultureInvariant)]
     private static partial Regex OutputName();
+
+    [GeneratedRegex("^([^/\\\\:*?\"<>|\\p{Cc}]+/)+[^/\\\\:*?\"<>|\\p{Cc}]+\\.vpk$", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)]
+    private static partial Regex ManagerPath();
 }

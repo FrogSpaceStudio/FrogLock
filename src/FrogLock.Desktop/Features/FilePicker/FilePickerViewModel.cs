@@ -329,7 +329,10 @@ public sealed partial class FilePickerViewModel(
         Title = _itemName.Length > 0 ? Localized.Format(Strings.FilePicker_FilesOf, _itemName) : Strings.FilePicker_ChooseFiles;
         Heading = _itemName.Length > 0 ? _itemName : Strings.FilePicker_ChooseFiles;
         HasItemName = _itemName.Length > 0;
-        var jobs = provided is null ? [] : downloads.ForItem(provided).Where(job => job.State is not (DownloadState.Completed or DownloadState.Cancelled)).ToList();
+        var snapshot = state.Snapshot;
+        var live = snapshot.Unfinished.Select(snapshot.DownloadOf).OfType<DownloadJob>().Select(job => job.Id).ToHashSet();
+        var jobs = provided is null ? [] : downloads.ForItem(provided).Where(job => live.Contains(job.Id)
+            || job.State is DownloadState.Queued or DownloadState.Running or DownloadState.Waiting or DownloadState.Verifying).ToList();
         foreach (var row in Rows)
         {
             row.PropertyChanged -= OnRowChanged;

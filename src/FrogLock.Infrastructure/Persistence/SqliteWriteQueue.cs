@@ -9,6 +9,7 @@ namespace FrogLock.Infrastructure.Persistence;
 internal sealed class SqliteWriteQueue : IWriteBatch, IDisposable
 {
     private readonly SqliteConnection _connection;
+    private bool _disposed;
     private readonly SemaphoreSlim _turn = new(1, 1);
 
     public SqliteWriteQueue(SqliteConnectionFactory database) => _connection = database.OpenWrite();
@@ -57,6 +58,13 @@ internal sealed class SqliteWriteQueue : IWriteBatch, IDisposable
 
     public void Dispose()
     {
+        if (_disposed)
+        {
+            return;
+        }
+
+        _disposed = true;
+        _turn.Wait(TimeSpan.FromSeconds(5));
         _connection.Dispose();
         _turn.Dispose();
     }
