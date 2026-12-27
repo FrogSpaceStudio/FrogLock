@@ -10,6 +10,7 @@ using FrogLock.Core.Settings;
 using FrogLock.Core.Store;
 using FrogLock.Desktop.Controls;
 using FrogLock.Desktop.Localization;
+using FrogLock.Desktop.Features.Config;
 using FrogLock.Desktop.Features.Launch;
 using FrogLock.Desktop.Features.PlanReview;
 using FrogLock.Desktop.Shell;
@@ -71,7 +72,6 @@ internal static partial class Startup
 
         return AppBuilder.Configure(() => new App(desktop =>
             {
-                var started = false;
                 TrayIcon? tray = null;
                 WindowHost? host = null;
                 void ReleaseWhenSettled() => DispatcherTimer.RunOnce(() =>
@@ -82,31 +82,19 @@ internal static partial class Startup
                     }
                 }, _settle, DispatcherPriority.Background);
 
-                host = new WindowHost(
-                    create: () =>
+                void Hidden(bool hidden)
+                {
+                    tray!.IsVisible = hidden;
+                    if (hidden)
                     {
-                        tray!.IsVisible = false;
-                        var window = new ShellWindow { DataContext = shell };
-                        window.Opened += (_, _) =>
-                        {
-                            if (!started)
-                            {
-                                started = true;
-                                StartInBackground(provider, shell, logger, shutdown.Token);
-                            }
-
-                            CheckForAppUpdate(shell, logger, shutdown.Token);
-                        };
-                        return window;
-                    },
-                    KeepsRunning,
-                    entered: () =>
-                    {
-                        tray!.IsVisible = true;
-                        shell.EnterBackground();
                         ReleaseWhenSettled();
-                    },
-                    leaving: shell.LeaveBackground,
+                    }
+                }
+
+                host = CreateHost(shell, KeepsRunning,
+                    start: () => StartInBackground(provider, shell, logger, shutdown.Token),
+                    opened: () => CheckForAppUpdate(shell, logger, shutdown.Token),
+                    Hidden,
                     quit: () => desktop.Shutdown());
                 tray = CreateTrayIcon(host.Show, () => desktop.Shutdown());
                 shell.BackgroundWorkFinished += ReleaseWhenSettled;
@@ -129,8 +117,7 @@ internal static partial class Startup
                 };
                 if (args.Contains(LoginStartupWindows.BackgroundArgument) && KeepsRunning())
                 {
-                    tray.IsVisible = true;
-                    ReleaseWhenSettled();
+                    Hidden(true);
                 }
                 else
                 {
@@ -139,6 +126,36 @@ internal static partial class Startup
             }, () => provider.GetService<CurrentSettings>() is { } settings ? Theme.Appearance.Of(settings) : Theme.Appearance.Default))
             .UsePlatformDetect()
             .StartWithClassicDesktopLifetime(args, ShutdownMode.OnExplicitShutdown);
+    }
+
+    internal static WindowHost CreateHost(ShellViewModel shell, Func<bool> keepsRunning, Action start, Action opened, Action<bool> hidden, Action quit)
+    {
+        var started = false;
+        return new WindowHost(
+            create: () =>
+            {
+                hidden(false);
+                var window = new ShellWindow { DataContext = shell };
+                window.Opened += (_, _) =>
+                {
+                    if (!started)
+                    {
+                        started = true;
+                        start();
+                    }
+
+                    opened();
+                };
+                return window;
+            },
+            keepsRunning,
+            entered: () =>
+            {
+                hidden(true);
+                shell.EnterBackground();
+            },
+            leaving: shell.LeaveBackground,
+            quit);
     }
 
     private static TrayIcon CreateTrayIcon(Action open, Action quit)
@@ -190,6 +207,7 @@ internal static partial class Startup
                 .AddProfiles()
                 .AddDeployment()
                 .AddLaunch()
+                .AddConfig()
                 .AddTools()
                 .AddMigration()
                 .AddAppUpdate()
@@ -305,6 +323,8 @@ internal static partial class Startup
         }
 
         ready.Start();
+        provider.GetRequiredService<AutoexecState>().Start();
+        provider.GetRequiredService<ConVarsState>().Start();
         await isolation.CheckCommand.ExecuteAsync(null);
         provider.GetRequiredService<OperationQueue>().IsolationChecked();
         provider.GetRequiredService<OverlapState>().Start(shutdown);

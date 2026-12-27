@@ -26,6 +26,8 @@ public sealed record StatsServices(
     TimeProvider Time,
     Func<CancellationToken, Task<IReadOnlyDictionary<string, int>>> CountHeroMods);
 
+internal sealed record StatsPlace(SteamAccountId? Viewing, StatsTab Tab);
+
 public sealed partial class StatsViewModel : ScreenViewModel
 {
     public static readonly TimeSpan SearchDelay = TimeSpan.FromMilliseconds(300);
@@ -38,6 +40,9 @@ public sealed partial class StatsViewModel : ScreenViewModel
     private long _searchGeneration;
     private bool _settingQuery;
     private bool _started;
+    private bool _settingFilters;
+
+    private Task _showing = Task.CompletedTask;
     private StatsOverview? _overview;
     private IReadOnlyDictionary<StatsMetric, MetricSpread>? _population;
     private IReadOnlyDictionary<string, int> _heroMods = new Dictionary<string, int>();
@@ -131,6 +136,10 @@ public sealed partial class StatsViewModel : ScreenViewModel
 
     public bool IsViewingOther => Viewing is not null && Account is not null && Viewing != Account;
 
+    public bool IsOwn => Viewing is not null && Viewing == Account;
+
+    internal string Say(string own, string other) => IsOwn ? own : other;
+
     public ObservableCollection<PlayerChoice> Accounts { get; } = [];
 
     public bool CanChangeAccount => Accounts.Count > 1 && !IsViewingOther;
@@ -182,7 +191,7 @@ public sealed partial class StatsViewModel : ScreenViewModel
 
     internal IReadOnlyDictionary<StatsMetric, MetricSpread>? Population => _population;
 
-    internal string? ModsOf(string hero) => IsViewingOther ? null : HeroMods.Text(_heroMods, hero);
+    internal string? ModsOf(string hero) => !IsOwn ? null : HeroMods.Text(_heroMods, hero);
 
     protected override void OnActivated(CancellationToken loads)
     {
@@ -308,10 +317,33 @@ public sealed partial class StatsViewModel : ScreenViewModel
         await _services.Choose.ExecuteAsync(account, CancellationToken.None);
         Account = account;
         ListAccounts();
-        if (Shown != account || Phase != StatsPhase.Ready)
+        if (Shown != account || Phase != StatsPhase.Ready || _overview is null)
         {
             await ShowAsync(account);
+            return;
         }
+
+        Fill(_overview, Overview);
+        Peers.Reset(someoneElse: false);
+        if (SelectedTab.Value == StatsTab.Peers)
+        {
+            _ = Peers.LoadAsync(_loads);
+        }
+    }
+
+    private void Fill(StatsOverview overview, StatsOverviewPage? before)
+    {
+        Overview = StatsOverviewPage.Build(overview, _population, this, before);
+        Matches.Build(overview);
+        Heroes.Build(overview);
+    }
+
+    internal void ShowTab(StatsTab tab) => SelectedTab = Tabs.First(option => option.Value == tab);
+
+    internal void ShowHero(int hero)
+    {
+        Heroes.Select(hero);
+        ShowTab(StatsTab.Heroes);
     }
 
     [RelayCommand]
@@ -456,13 +488,66 @@ public sealed partial class StatsViewModel : ScreenViewModel
     private Task ViewOtherAsync(SteamAccountId account)
     {
         CloseSearch();
-        return ShowAsync(account);
+        return GoTo(account);
     }
 
-    internal void OpenPlayer(SteamAccountId account) => _ = ShowAsync(account);
+    internal override object? Whereabouts => new StatsPlace(Viewing, SelectedTab.Value);
+
+    internal override void ReturnToPlace(object? place)
+    {
+        if (place is not StatsPlace { Viewing: { } account } to)
+        {
+            return;
+        }
+
+        if (account == Viewing)
+        {
+            SelectedTab = TabOf(to.Tab);
+        }
+        else
+        {
+            _showing = ShowAsync(account, tab: to.Tab);
+        }
+    }
+
+    internal override void ReturnToStart()
+    {
+        CloseSearch();
+        var filtered = SelectedMode != Modes[0] || SelectedPeriod != Periods[1];
+        _settingFilters = true;
+        SelectedMode = Modes[0];
+        SelectedPeriod = Periods[1];
+        _settingFilters = false;
+        SelectedTab = Tabs[0];
+        if (Viewing is null)
+        {
+            return;
+        }
+
+        if (Account is not { } mine)
+        {
+            _current?.Cancel();
+            Viewing = null;
+            Phase = StatsPhase.NoAccount;
+        }
+        else if (filtered || Viewing != mine)
+        {
+            _showing = ShowAsync(mine, tab: StatsTab.Overview);
+        }
+    }
+
+    private Task GoTo(SteamAccountId account)
+    {
+        _services.Navigator.NavigateTo(new StatsRoute(), new StatsPlace(account, StatsTab.Overview));
+        return _showing;
+    }
+
+    private StatsChoice<StatsTab> TabOf(StatsTab tab) => Tabs.First(choice => choice.Value == tab);
+
+    internal void OpenPlayer(SteamAccountId account) => _ = GoTo(account);
 
     [RelayCommand]
-    private Task BackToMineAsync() => Account is { } mine ? ShowAsync(mine) : Task.CompletedTask;
+    private Task BackToMineAsync() => Account is { } mine ? GoTo(mine) : Task.CompletedTask;
 
     [RelayCommand]
     private Task RetryAsync() => Viewing is { } viewing ? ShowAsync(viewing) : StartAsync();
@@ -478,20 +563,11 @@ public sealed partial class StatsViewModel : ScreenViewModel
     {
         if (Viewing is { } viewing)
         {
-            _services.Navigator.NavigateTo(new StatsMatchRoute(matchId, viewing.Value));
+            _services.Navigator.NavigateTo(new StatsMatchRoute(matchId, viewing.Value, Account?.Value));
         }
     }
 
-    internal void FindSkins(string hero)
-    {
-        _services.Navigator.NavigateTo(new ExploreRoute());
-        if (_services.Navigator.Current is ExploreViewModel explore)
-        {
-            explore.SelectedSection = ExploreViewModel.Sections[0];
-            explore.Search = "";
-            explore.Filters.ShowOnlyHero(hero);
-        }
-    }
+    internal void FindSkins(string hero) => OpenExplore.AtHero(_services.Navigator, hero);
 
     partial void OnSelectedTabChanged(StatsChoice<StatsTab> value)
     {
@@ -512,13 +588,13 @@ public sealed partial class StatsViewModel : ScreenViewModel
 
     private void Reload()
     {
-        if (Viewing is { } viewing && _started)
+        if (Viewing is { } viewing && _started && !_settingFilters)
         {
             _ = ShowAsync(viewing);
         }
     }
 
-    private async Task ShowAsync(SteamAccountId account, bool again = false)
+    private async Task ShowAsync(SteamAccountId account, bool again = false, StatsTab? tab = null)
     {
         _current?.Cancel();
         var current = CancellationTokenSource.CreateLinkedTokenSource(_loads);
@@ -538,11 +614,14 @@ public sealed partial class StatsViewModel : ScreenViewModel
                 SelectedTab = Tabs[0];
             }
 
-            Overview = StatsOverviewPage.Build(overview, _population, this, again ? null : Overview);
-            Matches.Build(overview);
-            Heroes.Build(overview);
+            Fill(overview, again ? null : Overview);
             Peers.Reset(someoneElse);
             Shown = account;
+            if (tab is { } wanted)
+            {
+                SelectedTab = TabOf(wanted);
+            }
+
             Phase = StatsPhase.Ready;
             OnPropertyChanged(nameof(HasProfile));
             if (SelectedTab.Value == StatsTab.Peers)

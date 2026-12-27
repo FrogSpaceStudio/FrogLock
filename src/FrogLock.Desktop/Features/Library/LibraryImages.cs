@@ -145,6 +145,8 @@ public sealed class LibraryImages(ILocalCatalog catalog, TimeProvider time, Requ
 
     public void AskAgain() => _stopped = false;
 
+    public ThumbnailSource? HeadOf(Uri? icon) => icon is not null && thumbnails is not null ? new ThumbnailSource(thumbnails, icon, ThumbnailSpec.Icon) : null;
+
     public async Task<ThumbnailSource?> ForAsync(InstalledRelease? release, CancellationToken cancellationToken)
     {
         if (thumbnails is null || release is null)

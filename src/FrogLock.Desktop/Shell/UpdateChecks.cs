@@ -17,6 +17,11 @@ public sealed partial class UpdateChecks(CheckForUpdates check) : ObservableObje
     public void Record(UpdateOffer offer)
     {
         ArgumentNullException.ThrowIfNull(offer);
+        if (offer.State == UpdateState.CouldNotCheck && For(offer.EntryId)?.Current is not null)
+        {
+            return;
+        }
+
         _offers[offer.EntryId] = offer;
         Changed?.Invoke();
     }
@@ -31,11 +36,7 @@ public sealed partial class UpdateChecks(CheckForUpdates check) : ObservableObje
                 return null;
             }
 
-            if (offer.State != UpdateState.CouldNotCheck || For(entryId)?.Current is null)
-            {
-                Record(offer);
-            }
-
+            Record(offer);
             return offer;
         }
         finally

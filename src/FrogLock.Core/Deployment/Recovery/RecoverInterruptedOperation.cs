@@ -42,6 +42,7 @@ public sealed class RecoverInterruptedOperation(
                 {
                     await ReleaseReferencesAsync().ConfigureAwait(false);
                     await RebuildReceiptAsync().ConfigureAwait(false);
+                    await HoldInstallationAsync().ConfigureAwait(false);
                     return new NothingPending(resolved);
                 }
 
@@ -97,6 +98,11 @@ public sealed class RecoverInterruptedOperation(
         if (entry.OperationId is not { } operation || journal.Read(operation) is not [OperationBegun begun, ..] events || begun.OperationId != operation)
         {
             return new RecoveryUnavailable(RecoveryObstacle.Unreadable, $"{entry.OperationId}");
+        }
+
+        if (events.OfType<ConfigFileRegistered>().Any())
+        {
+            return new RecoveryUnavailable(RecoveryObstacle.WritesBlocked, tree.ManagedRoot);
         }
 
         if (events.OfType<StepsRegistered>().SingleOrDefault() is not { } registered)
@@ -227,6 +233,14 @@ public sealed class RecoverInterruptedOperation(
 
         var receipt = Receipt(begun, events.OfType<OperationClosed>().FirstOrDefault()?.At ?? time.GetUtcNow());
         await writes.ExecuteAsync(batch => receipts.Save(batch, receipt), CancellationToken.None).ConfigureAwait(false);
+    }
+
+    private async Task HoldInstallationAsync()
+    {
+        if (tree.ReadManifest() is { } manifest && Guid.TryParse(manifest.OperationId, out var operation) && receipts.Find(operation) is { } receipt)
+        {
+            await writes.ExecuteAsync(batch => store.HoldExactly(batch, receipt.Holder, manifest.Artifacts), CancellationToken.None).ConfigureAwait(false);
+        }
     }
 
     private static DeploymentReceipt Receipt(OperationBegun begun, DateTimeOffset at) =>

@@ -5,7 +5,6 @@ using CommunityToolkit.Mvvm.Input;
 using FrogLock.Core.Catalog;
 using FrogLock.Core.Common;
 using FrogLock.Core.Downloads;
-using FrogLock.Core.Inspection.Media;
 using FrogLock.Core.Library;
 using FrogLock.Core.Library.Dependencies;
 using FrogLock.Core.Library.Updates;
@@ -14,84 +13,23 @@ using FrogLock.Core.Settings;
 using FrogLock.Desktop.Controls;
 using FrogLock.Desktop.Features.Activity;
 using FrogLock.Desktop.Features.Library;
+using FrogLock.Desktop.Features.ModFiles;
+using FrogLock.Desktop.Features.ModPage;
+using FrogLock.Desktop.Features.Stats;
 using FrogLock.Desktop.Localization;
 using FrogLock.Desktop.Navigation;
 using FrogLock.Desktop.Shell;
+using Microsoft.Extensions.Logging;
 
 namespace FrogLock.Desktop.Features.ModDetail;
-
-public enum ModDetailPhase
-{
-    Loading,
-    Ready,
-    Failed,
-}
-
-public sealed record FileRow(string Name, string Size, string Added, string ProviderChecks, string? Md5);
 
 public sealed record FactRow(string? Label, string Value)
 {
     public static FactRow Of(string fact)
     {
         ArgumentNullException.ThrowIfNull(fact);
-        var at = fact.IndexOf(": ", StringComparison.Ordinal);
-        return at <= 0 ? new FactRow(null, fact) : new FactRow(fact[..at], fact[(at + 2)..]);
+        return fact.Split([": ", "："], 2, StringSplitOptions.TrimEntries) is [{ Length: > 0 } label, var value] ? new FactRow(label, value) : new FactRow(null, fact);
     }
-}
-
-public enum ContentTabKind
-{
-    Description,
-    Credits,
-    Files,
-    License,
-}
-
-public sealed partial class ContentTab(ContentTabKind kind, string text) : ObservableObject
-{
-    public ContentTabKind Kind { get; } = kind;
-
-    public string Text { get; } = text;
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasCount))]
-    public partial string? Count { get; set; }
-
-    public bool HasCount => Count is not null;
-}
-
-public enum ChangeTone
-{
-    Neutral,
-    Added,
-    Improved,
-    Fixed,
-    Removed,
-}
-
-public sealed record AuthorRow(string Name, string Role, ThumbnailSource? Avatar)
-{
-    public string Initials => Formats.Initials(Name) is { Length: > 0 } initials ? initials : "?";
-}
-
-public sealed record ChangeRow(string Kind, string Text, ChangeTone Tone = ChangeTone.Neutral)
-{
-    public bool HasKind => Kind.Length > 0;
-
-    public bool IsAdded => Tone == ChangeTone.Added;
-
-    public bool IsImproved => Tone == ChangeTone.Improved;
-
-    public bool IsFixed => Tone == ChangeTone.Fixed;
-
-    public bool IsRemoved => Tone == ChangeTone.Removed;
-}
-
-public sealed record UpdateRow(string? Version, string Date, string Title, IReadOnlyList<ChangeRow> Changes)
-{
-    public bool HasVersion => Version is not null;
-
-    public bool HasTitle => Title.Length > 0;
 }
 
 public enum DownloadStage
@@ -116,12 +54,9 @@ public sealed record RequirementRow(string Name, StatusKind Kind, string StateTe
 
 public sealed record DownloadResult(string Text, StatusKind Kind);
 
-public sealed record GalleryImage(int Index, ThumbnailSource? Thumbnail, string Name);
-
 public sealed partial class ModDetailViewModel(
     ProviderItemId item,
-    GetModDetail detail,
-    CatalogAccess access,
+    ModPageViewModel modPage,
     INavigator navigator,
     InstallFromProvider install,
     CurrentSettings settings,
@@ -130,216 +65,74 @@ public sealed partial class ModDetailViewModel(
     Overlays overlays,
     UpdateChecks updates,
     ResolveRequirements requirements,
-    RequestThumbnail? thumbnails = null,
-    GetCardFacts? cardFacts = null,
-    GetModUpdates? modUpdates = null,
+    ModFilesViewModel files,
+    SwitchMod switchMod,
+    ILogger<ModDetailViewModel> logger,
     OperationQueue? queue = null,
     CancelDownload? cancelDownload = null) : ScreenViewModel
 {
     private readonly DateTimeOffset _visitedAt = DateTimeOffset.UtcNow;
     private string? _requestFailure;
-    private string? _pageFailure;
+
+    private (Guid Operation, string Reason)? _cancelFailure;
 
     private readonly Dictionary<Guid, OperationProgress> _progress = [];
     private readonly DownloadRate _rate = new();
 
-    private IReadOnlyList<CatalogImage> _images = [];
-    private bool _blur;
-
     private CancellationToken _loads;
+
+    private bool? _asked;
+    private int _presses;
 
     public ProviderItemId Item => item;
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsLoading), nameof(IsReady), nameof(IsFailed))]
-    public partial ModDetailPhase Phase { get; private set; } = ModDetailPhase.Loading;
+    public ModPageViewModel ModPage { get; } = modPage;
+
+    public ModFilesViewModel Files { get; } = modPage.Files = files;
+
+    private Core.Catalog.ModDetail? Detail => ModPage.Detail;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(FailureText))]
-    public partial CatalogFailure? Failure { get; private set; }
-
-    public string? FailureText => Failure is { } failure ? FailureTexts.Catalog(failure) : null;
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Title), nameof(Byline), nameof(Facts), nameof(VersionText), nameof(MoreFacts), nameof(Files),
-        nameof(HasLicense), nameof(HasFiles), nameof(Hashes), nameof(HasHashes), nameof(Status), nameof(Notice), nameof(IsTruncated),
-        nameof(Requirements), nameof(HasRequirements), nameof(Author), nameof(CategoryPath), nameof(HasCategory), nameof(IsAdult), nameof(LikesText),
-        nameof(DownloadsText), nameof(ViewsText), nameof(HasLikes), nameof(HasDownloads), nameof(HasViews), nameof(HasStats), nameof(FileCount),
-        nameof(Submitter), nameof(HasSubmitter), nameof(People), nameof(CollaboratorsText), nameof(HasCollaborators), nameof(PublishedText), nameof(UpdatedText), nameof(TagText), nameof(IsHeroTag))]
-    public partial Core.Catalog.ModDetail? Detail { get; private set; }
-
-    private IReadOnlyList<AuthorRow> _authors = [];
-
-    partial void OnDetailChanging(Core.Catalog.ModDetail? value)
-    {
-        _authors = value is null ? [] : AuthorsOf(value.Profile);
-        ContentTabs[1].Count = value is null ? null : Formats.Count(_authors.Count);
-        ContentTabs[2].Count = value is null ? null : Formats.Count(value.Profile.Release.Files.Count);
-        SelectedTab ??= ContentTabs[0];
-    }
-
-    partial void OnTagChanged(CatalogTag? value) =>
-        HeroIcon = value?.HeroIcon is { } icon && thumbnails is not null ? new ThumbnailSource(thumbnails, icon, ThumbnailSpec.Icon) : null;
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(TagText), nameof(IsHeroTag), nameof(HasCategory))]
-    public partial CatalogTag? Tag { get; private set; }
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasChangelog), nameof(LatestUpdate), nameof(HasLatestUpdate), nameof(LatestUpdateLabel), nameof(UpdatesShownText))]
-    public partial IReadOnlyList<UpdateRow> Updates { get; private set; } = [];
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasGallery))]
-    public partial IReadOnlyList<GalleryImage> Gallery { get; private set; } = [];
-
-    public bool HasGallery => Gallery.Count > 1;
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ImageCounter), nameof(GalleryName))]
-    [NotifyCanExecuteChangedFor(nameof(PreviousImageCommand), nameof(NextImageCommand))]
-    public partial GalleryImage? SelectedImage { get; set; }
-
-    partial void OnSelectedImageChanged(GalleryImage? value)
-    {
-        if (value is not null)
-        {
-            ShowImage(value.Index);
-        }
-    }
-
-    public string? ImageCounter => HasGallery && SelectedImage is { } shown
-        ? Localized.Format(Strings.ModDetail_ImageCounter, shown.Index + 1, Gallery.Count)
-        : null;
-
-    public string GalleryName => SelectedImage is { } shown ? $"{Strings.ModDetail_Gallery}. {shown.Name}" : Strings.ModDetail_Gallery;
-
-    private bool CanShowPrevious => SelectedImage is { Index: > 0 };
-
-    private bool CanShowNext => SelectedImage is { } shown && shown.Index < Gallery.Count - 1;
-
-    [RelayCommand(CanExecute = nameof(CanShowPrevious))]
-    private void PreviousImage() => SelectedImage = Gallery[SelectedImage!.Index - 1];
-
-    [RelayCommand(CanExecute = nameof(CanShowNext))]
-    private void NextImage() => SelectedImage = Gallery[SelectedImage!.Index + 1];
-
-    [ObservableProperty]
-    public partial ThumbnailSource? Hero { get; private set; }
-
-    [ObservableProperty]
-    public partial ThumbnailSource? HeroPreview { get; private set; }
-
-    [ObservableProperty]
-    public partial string? HeroPlaceholder { get; private set; }
-
-    public bool IsLoading => Phase == ModDetailPhase.Loading;
-
-    public bool IsReady => Phase == ModDetailPhase.Ready;
-
-    public bool IsFailed => Phase == ModDetailPhase.Failed;
-
-    public bool IsSample => access.IsSample;
-
-    public string Title => Detail?.Profile.Item.Name ?? Strings.ModDetail_ModPage;
-
-    public string? Byline => Detail?.Profile.Item is { } shown
-        ? string.Join(" · ", new[] { shown.Author ?? Strings.Common_AuthorNotAvailable, shown.Category?.Name, "GameBanana" }.OfType<string>())
-        : null;
-
-    public string? Author => Detail?.Profile.Item is { } shown ? shown.Author ?? Strings.Common_AuthorNotAvailable : null;
-
-    public string? CategoryPath => Detail?.Profile.Item is not { } shown ? null
-        : shown.Root is { } root && shown.Category is { } leaf ? $"{root.Name} › {leaf.Name}" : shown.Category?.Name;
-
-    public string? TagText => Tag is { } tag ? tag.Hero ?? Explore.CatalogCard.KindText(tag.Kind)
-        : _tagUnknown ? Detail?.Profile.Item.Category?.Name : null;
-
-    private bool _tagUnknown;
-
-    public bool HasCategory => TagText is not null;
-
-    public bool IsHeroTag => Tag?.Hero is not null;
-
-    [ObservableProperty]
-    public partial ThumbnailSource? HeroIcon { get; private set; }
-
-    public AuthorRow? Submitter => _authors.Count > 0 ? _authors[0] : null;
-
-    public bool HasSubmitter => Submitter is not null;
-
-    public IReadOnlyList<AuthorRow> People => _authors;
-
-    public bool HasCollaborators => _authors.Count > 1;
-
-    public string? CollaboratorsText => (_authors.Count - 1) switch
-    {
-        <= 0 => null,
-        1 => Strings.ModDetail_OneCollaborator,
-        var rest => Localized.Format(Strings.ModDetail_Collaborators, rest),
-    };
-
-    public IReadOnlyList<ContentTab> ContentTabs { get; } =
-    [
-        new(ContentTabKind.Description, Strings.ModDetail_Description),
-        new(ContentTabKind.Credits, Strings.ModDetail_Credits),
-        new(ContentTabKind.Files, Strings.Common_Files3),
-        new(ContentTabKind.License, Strings.ModDetail_License),
-    ];
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowsDescription), nameof(ShowsCredits), nameof(ShowsFiles), nameof(ShowsLicense))]
-    public partial ContentTab? SelectedTab { get; set; }
-
-    public bool ShowsDescription => SelectedTab is null or { Kind: ContentTabKind.Description };
-
-    public bool ShowsCredits => SelectedTab is { Kind: ContentTabKind.Credits };
+    public partial bool FilesRequested { get; set; }
 
     [RelayCommand]
-    private void ShowCredits() => SelectedTab = ContentTabs[1];
+    public void ShowFiles()
+    {
+        ModPage.Select(ContentTabKind.Files);
+        FilesRequested = true;
+    }
 
-    public bool ShowsFiles => SelectedTab is { Kind: ContentTabKind.Files };
+    public string? FilesLine => Stage == DownloadStage.Ready ? BringsFiles : null;
 
-    public bool ShowsLicense => SelectedTab is { Kind: ContentTabKind.License };
+    public string? FilesLineRoom => IsDownloading ? BringsFiles : null;
 
-    [ObservableProperty]
-    public partial DescriptionImages? DescriptionImages { get; private set; }
-
-    public string PublishedText => Detail?.Profile.Item.Added is { } added ? Formats.LongDate(added) : Strings.ModDetail_NotAvailable;
-
-    public string UpdatedText => (Detail?.Profile.Item.Updated ?? Detail?.Profile.Item.Added) is { } updated ? Formats.LongDate(updated) : Strings.ModDetail_NotAvailable;
-
-    public bool HasChangelog => Updates.Count > 0;
-
-    public UpdateRow? LatestUpdate => Updates.Count > 0 ? Updates[0] : null;
-
-    public bool HasLatestUpdate => LatestUpdate is not null;
-
-    public string? LatestUpdateLabel => LatestUpdate is { } latest
-        ? latest.Version is { } version ? Localized.Format(Strings.ModDetail_LatestUpdate, version) : Strings.ModDetail_LatestUpdateUnnumbered
+    private string? BringsFiles => HasSeveralFiles && Files.Recommended is { } recommended
+        ? Localized.Format(Strings.ModDetail_BringsFiles, FileCount, Formats.Size(recommended.Size))
         : null;
 
-    public string? UpdatesShownText => Detail?.Profile.UpdatesCount is { } total && total > Updates.Count && Updates.Count > 0
-        ? Localized.Format(Strings.ModDetail_UpdatesShown, Updates.Count, total)
-        : null;
+    public string? WhatDownloadDoes => Stage == DownloadStage.Ready ? DownloadOutcome : null;
 
-    public bool IsAdult => Detail?.Profile.Item.Rating == ContentRating.Adult;
+    public string? WhatDownloadDoesRoom => IsDownloading ? DownloadOutcome : null;
 
-    public string? LikesText => Detail?.Profile.Item.Metrics.Likes is { } likes ? Formats.Count(likes) : null;
+    private string DownloadOutcome => state.Snapshot.Chosen is { } profile
+        ? Localized.Format(Strings.ModDetail_WhatDownloadDoes, profile.Name)
+        : Strings.ModDetail_WhatDownloadDoesNoProfile;
 
-    public string? DownloadsText => Detail?.Profile.Item.Metrics.Downloads is { } downloads ? Formats.Count(downloads) : null;
+    public string SeeFilesText => Localized.Format(Strings.ModDetail_SeeTheFiles, FileCount);
 
-    public string? ViewsText => Detail?.Profile.Item.Metrics.Views is { } views ? Formats.Count(views) : null;
+    private int FileCount => Detail?.Profile.Release.Files.Count ?? 0;
 
-    public bool HasLikes => LikesText is not null;
+    private bool HasSeveralFiles => FileCount > 1;
 
-    public bool HasDownloads => DownloadsText is not null;
+    private DownloadableFile? Offered => Detail?.Profile.Release.Files is [var only] ? only : Files.Recommended;
 
-    public bool HasViews => ViewsText is not null;
-
-    public bool HasStats => HasLikes || HasDownloads || HasViews;
-
-    public string FileCount => Formats.Count(Detail?.Profile.Release.Files.Count ?? 0);
+    public IReadOnlyList<StatsFigure> Figures =>
+    [
+        new(Metric(Detail?.Profile.Item.Metrics.Likes), Strings.ModDetail_LikesLabel),
+        new(Metric(Detail?.Profile.Item.Metrics.Downloads), Strings.ModDetail_DownloadsLabel),
+        new(Day(Detail?.Profile.Item.Added), Strings.ModDetail_PublishedLabel),
+        new(Day(Detail?.Profile.Item.Updated ?? Detail?.Profile.Item.Added), Strings.ModDetail_UpdatedLabel),
+    ];
 
     public string? Status => Detail?.Profile switch
     {
@@ -350,27 +143,13 @@ public sealed partial class ModDetailViewModel(
 
     public string? VersionText => Detail is null ? null : Detail.Profile.Release.Version ?? Strings.ModDetail_NotDeclared;
 
-    public IReadOnlyList<string> Facts => Detail?.Profile is not { } profile
+    public IReadOnlyList<FactRow> Facts => Detail?.Profile is not { } profile
         ? []
         :
         [
-            Localized.Format(Strings.ModDetail_ViewsOnGameBanana, Metric(profile.Item.Metrics.Views)),
-            Localized.Format(Strings.ModDetail_Rating, (profile.Item.Rating == ContentRating.Adult ? Strings.ModDetail_AdultContentAccordingToGameBanana : Strings.Common_Unrated)),
+            FactRow.Of(Localized.Format(Strings.ModDetail_ViewsOnGameBanana, Metric(profile.Item.Metrics.Views))),
+            FactRow.Of(Localized.Format(Strings.ModDetail_Rating, profile.Item.Rating == ContentRating.Adult ? Strings.ModDetail_AdultContentAccordingToGameBanana : Strings.Common_Unrated)),
         ];
-
-    public IReadOnlyList<FactRow> MoreFacts => [.. Facts.Select(FactRow.Of)];
-
-    public IReadOnlyList<FileRow> Files => Detail?.Profile.Release.Files
-        .OrderByDescending(file => file.Added)
-        .Select(file => new FileRow(
-            file.Name,
-            Formats.Size(file.Size),
-            file.Added is { } added ? Localized.Format(Strings.ModDetail_UploadedOn, Formats.LongDate(added)) : Strings.Common_DateNotAvailable,
-            Localized.Format(Strings.ModDetail_GameBananaAnalysisGameBananaAntivirus, file.ProviderAnalysis ?? Strings.ModDetail_NotAvailable, file.ProviderAntivirus ?? Strings.ModDetail_NotAvailable),
-            file.Md5Hint is { } md5 ? Localized.Format(Strings.ModDetail_MD5AccordingToGameBanana, md5) : null))
-        .ToList() ?? [];
-
-    public bool HasLicense => Detail is { License.IsEmpty: false };
 
     public IReadOnlyList<RequirementRow> Requirements => Detail?.Profile.Requirements is { Count: > 0 } declared
         ? [.. requirements.Execute(declared).Select(requirement => requirement.State switch
@@ -382,26 +161,6 @@ public sealed partial class ModDetailViewModel(
         : [];
 
     public bool HasRequirements => Requirements.Count > 0;
-
-    public bool HasFiles => Detail is { Profile.Release.Files.Count: > 0 };
-
-    public IReadOnlyList<FileRow> Hashes => [.. Files.Where(file => file.Md5 is not null)];
-
-    public bool HasHashes => Hashes.Count > 0;
-
-    public bool IsTruncated => Detail is { Description.IsTruncated: true };
-
-    public ProviderPage? Page => access.PageOf(item);
-
-    public string? PageAddress => Page?.Address.AbsoluteUri;
-
-    public bool ShowsAddress => _pageFailure is not null && PageAddress is not null;
-
-    public bool CanOpenPage => Page is not null;
-
-    public string? PageReason => Page is null ? Strings.ModDetail_SampleDataHasNoGameBananaPage : _pageFailure;
-
-    public Func<ProviderPage, Task<bool>>? OpenPage { get; set; }
 
     public DownloadStage Stage
     {
@@ -430,17 +189,22 @@ public sealed partial class ModDetailViewModel(
 
     public string DownloadText => Stage switch
     {
-        DownloadStage.Installed => Strings.ModDetail_ViewInLibrary,
-        DownloadStage.UpdateAvailable => Strings.ModDetail_Update,
         DownloadStage.InProgress => ProgressLabel ?? Strings.ModDetail_Download,
-        _ when Detail?.Profile.Release.Files.Count > 1 => Strings.ModDetail_ChooseFiles,
         DownloadStage.Ready when IsPaused(state.Snapshot) => Strings.Downloads_Resume,
         _ => Strings.ModDetail_Download,
     };
 
-    private bool IsPaused(AppSnapshot snapshot) => snapshot.PausedDownloads.Any(job => job.Source.Item == item);
+    private bool IsPaused(AppSnapshot snapshot) => snapshot.PausedDownloads.Any(job => job.Source.Item == item && job.Source.File == Offered?.Id);
 
-    public bool CanDownload => Stage is DownloadStage.Ready or DownloadStage.Installed or DownloadStage.UpdateAvailable;
+    public bool CanDownload => Stage == DownloadStage.Ready;
+
+    [ObservableProperty]
+    public partial LibraryRow? Owned { get; private set; }
+
+    public string? ProfileText => state.Snapshot.Chosen is { } profile ? Localized.Format(Strings.Library_InProfile, profile.Name) : null;
+
+    [ObservableProperty]
+    public partial string? SwitchNotice { get; private set; }
 
     public bool IsDownloading => Stage == DownloadStage.InProgress;
 
@@ -501,8 +265,21 @@ public sealed partial class ModDetailViewModel(
             return;
         }
 
-        await cancelDownload.ExecuteAsync(job.Id, _loads);
+        _cancelFailure = null;
+        try
+        {
+            await cancelDownload.ExecuteAsync(job.Id, CancellationToken.None);
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            CancelFailedLog(logger, exception, item);
+            _cancelFailure = (operation.Id, Strings.Library_CouldNotSave);
+        }
+
         state.Refresh();
+        Refresh();
     }
 
     public string? DownloadReason => Stage switch
@@ -520,22 +297,19 @@ public sealed partial class ModDetailViewModel(
         },
     };
 
-    public string? InstallStatus => Result is not null ? null : Stage switch
-    {
-        DownloadStage.Installed when Installed(state.Snapshot) is { } entry => updates.For(entry.Id)?.State == UpdateState.Withdrawn
-            ? Strings.ModDetail_ThisModWasWithdrawnBy
-            : Localized.Format(Strings.ModDetail_InYourLibrarySinceWhether, Formats.Date(entry.ImportedAt)),
-        DownloadStage.UpdateAvailable when Installed(state.Snapshot) is { } entry => entry.Staged is { } staged
-            ? Localized.Format(Strings.Common_VersionIsAlreadyDownloadedAnd, staged.Version ?? Strings.Common_New)
-            : Localized.Format(Strings.ModDetail_YouHaveVersionGameBananaOffers, entry.Release?.Version ?? Strings.Common_Unnumbered),
-        _ => null,
-    };
+    public string? InstallStatus => Installed(state.Snapshot) is not { } entry ? null
+        : updates.For(entry.Id)?.State == UpdateState.Withdrawn ? Strings.ModDetail_ThisModWasWithdrawnBy
+        : Localized.Format(Strings.ModDetail_InMyModsSince, Formats.LongDate(entry.ImportedAt));
+
+    public string? UpdateNote => Stage != DownloadStage.UpdateAvailable || Installed(state.Snapshot) is not { } entry ? null
+        : entry.Staged is { } staged ? Localized.Format(Strings.Common_VersionIsAlreadyDownloadedAnd, staged.Version ?? Strings.Common_New)
+        : Localized.Format(Strings.ModDetail_YouHaveVersionGameBananaOffers, entry.Release?.Version ?? Strings.Common_Unnumbered);
 
     public DownloadResult? Result
     {
         get
         {
-            if (_requestFailure is { } refused)
+            if ((_cancelFailure?.Reason ?? _requestFailure) is { } refused)
             {
                 return new(refused, StatusKind.Failed);
             }
@@ -579,13 +353,13 @@ public sealed partial class ModDetailViewModel(
 
     public bool HasResult => Result is not null;
 
-    public string? Notice => Detail?.Profile.Freshness is { Fallback: { } fallback, SavedAt: var savedAt }
-        ? Localized.Format(Strings.ModDetail_ShowingTheModPageSaved, (fallback.Kind == CatalogFailureKind.Offline ? Strings.ModDetail_NoConnectionToGameBanana : FailureTexts.Catalog(fallback)), Formats.Date(savedAt), Formats.Time(savedAt))
-        : null;
+    internal Task Loading => LoadedAsync();
 
-    internal Task Loading { get; private set; } = Task.CompletedTask;
-
-    internal Task Extras { get; private set; } = Task.CompletedTask;
+    private async Task LoadedAsync()
+    {
+        await ModPage.Loading;
+        await Files.Loading;
+    }
 
     protected override void OnActivated(CancellationToken loads)
     {
@@ -601,9 +375,17 @@ public sealed partial class ModDetailViewModel(
             queue.ProgressChanged += OnProgress;
         }
 
-        if (Detail is null)
+        Files.PropertyChanged += OnFilesChanged;
+        Files.ReviewRequested += OnReviewRequested;
+        Files.UpdateRequested += OnUpdateRequested;
+        ModPage.PropertyChanged += OnPageChanged;
+        ModPage.PageRead += OnPageRead;
+        Refresh();
+        var alreadyRead = ModPage.IsReady;
+        ModPage.Show(new ModPageSeed(item));
+        if (alreadyRead)
         {
-            Loading = LoadAsync(loads);
+            ShowTilesAsync(Detail!.Profile);
         }
     }
 
@@ -619,7 +401,66 @@ public sealed partial class ModDetailViewModel(
         {
             queue.ProgressChanged -= OnProgress;
         }
+
+        Files.PropertyChanged -= OnFilesChanged;
+        Files.ReviewRequested -= OnReviewRequested;
+        Files.UpdateRequested -= OnUpdateRequested;
+        ModPage.PropertyChanged -= OnPageChanged;
+        ModPage.PageRead -= OnPageRead;
+        ModPage.Stop();
+        Files.Show(null, null);
+        FilesRequested = false;
     }
+
+    private void OnPageChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(ModPageViewModel.Detail))
+        {
+            return;
+        }
+
+        OnPropertyChanged(nameof(VersionText));
+        OnPropertyChanged(nameof(Status));
+        OnPropertyChanged(nameof(Facts));
+        OnPropertyChanged(nameof(Figures));
+        OnPropertyChanged(nameof(Requirements));
+        OnPropertyChanged(nameof(HasRequirements));
+    }
+
+    private void OnPageRead(ModProfile page)
+    {
+        Refresh();
+        ShowTilesAsync(page);
+    }
+
+    private Task ShowTilesAsync(ModProfile page)
+    {
+        Files.Show(null, item, page);
+        return Files.Loading;
+    }
+
+    private void OnFilesChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(ModFilesViewModel.Recommended))
+        {
+            OnPropertyChanged(nameof(DownloadText));
+            OnPropertyChanged(nameof(FilesLine));
+            OnPropertyChanged(nameof(FilesLineRoom));
+            OnPropertyChanged(nameof(Result));
+            OnPropertyChanged(nameof(HasResult));
+        }
+    }
+
+    private void OnReviewRequested(Sha256 package)
+    {
+        if (Installed(state.Snapshot) is { } entry)
+        {
+            navigator.NavigateTo(new LibraryRoute());
+            (navigator.Current as LibraryViewModel)?.ReviewFile(entry.Id, package);
+        }
+    }
+
+    private void OnUpdateRequested(Guid entryId) => overlays.Open(new UpdateReviewRoute(entryId));
 
     private void OnProgress(Guid operation, OperationProgress progress) =>
         Dispatcher.UIThread.Post(() =>
@@ -647,47 +488,50 @@ public sealed partial class ModDetailViewModel(
     [RelayCommand(CanExecute = nameof(CanDownload), AllowConcurrentExecutions = false)]
     private async Task DownloadAsync()
     {
-        switch (Stage)
-        {
-            case DownloadStage.Installed:
-                ShowInLibrary();
-                return;
-            case DownloadStage.UpdateAvailable when Installed(state.Snapshot) is { } entry:
-                overlays.Open(new UpdateReviewRoute(entry.Id));
-                return;
-            case DownloadStage.Ready when Detail is { Profile.Release.Files.Count: > 1 }:
-                overlays.Open(new FilePickerRoute(item, null));
-                return;
-            case DownloadStage.Ready when Detail is { } shown:
-                try
-                {
-                    await install.ExecuteAsync(shown.Profile.Release, shown.Profile.Item.Name, [shown.Profile.Release.Files[0]], _loads);
-                    _requestFailure = null;
-                }
-                catch (InvalidOperationException exception)
-                {
-                    _requestFailure = FailureTexts.Of(exception);
-                }
-
-                state.Refresh();
-                Refresh();
-                return;
-        }
-    }
-
-
-    [RelayCommand(CanExecute = nameof(CanOpenPage))]
-    private async Task OpenPageAsync()
-    {
-        if (Page is not { } page)
+        if (Stage != DownloadStage.Ready || Detail is not { } shown)
         {
             return;
         }
 
-        var opened = OpenPage is { } open && await open(page);
-        _pageFailure = opened ? null : Strings.ModDetail_TheBrowserDidNotOpen;
-        OnPropertyChanged(nameof(PageReason));
-        OnPropertyChanged(nameof(ShowsAddress));
+        if (Offered is null)
+        {
+            await ShowTilesAsync(shown.Profile);
+        }
+
+        if (_loads.IsCancellationRequested)
+        {
+            return;
+        }
+
+        if (Offered is not { } file)
+        {
+            _requestFailure = Localized.Format(Strings.ModDetail_CouldNotInstallYourLibrary, shown.Profile.Item.Name);
+            Refresh();
+            return;
+        }
+
+        _cancelFailure = null;
+        var visit = _loads;
+        try
+        {
+            await install.ExecuteAsync(shown.Profile.Release, shown.Profile.Item.Name, [file], visit, pickedByFrogLock: HasSeveralFiles);
+            _requestFailure = null;
+        }
+        catch (OperationCanceledException) when (visit.IsCancellationRequested)
+        {
+            _requestFailure = null;
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            RequestFailedLog(logger, exception, item);
+            _requestFailure = exception is InvalidOperationException ? FailureTexts.Of(exception)
+                : Localized.Format(Strings.ModDetail_CouldNotInstallYourLibrary, shown.Profile.Item.Name);
+        }
+
+        state.Refresh();
+        Refresh();
     }
 
     [RelayCommand]
@@ -699,6 +543,16 @@ public sealed partial class ModDetailViewModel(
         }
     }
 
+    [RelayCommand]
+    private void Update()
+    {
+        if (Installed(state.Snapshot) is { } entry)
+        {
+            overlays.Open(new UpdateReviewRoute(entry.Id));
+        }
+    }
+
+    [RelayCommand]
     private void ShowInLibrary()
     {
         var entry = Installed(state.Snapshot);
@@ -706,6 +560,66 @@ public sealed partial class ModDetailViewModel(
         if (entry is not null)
         {
             (navigator.Current as LibraryViewModel)?.Reveal(entry.Id);
+        }
+    }
+
+    private void ShowOwned(AppSnapshot snapshot)
+    {
+        var entry = Installed(snapshot);
+        if (Owned?.EntryId != entry?.Id)
+        {
+            _presses++;
+            _asked = null;
+            SwitchNotice = null;
+            Owned?.ChosenToggled -= OnSwitched;
+        }
+
+        if (entry is null)
+        {
+            Owned = null;
+            return;
+        }
+
+        var row = Owned?.EntryId == entry.Id ? Owned : new LibraryRow(entry.Id, entry.Name);
+        row.Bytes = entry.Sets.Sum(set => set.Size);
+        var wasChosen = row.IsChosen;
+        row.Update(snapshot.Facts.GetValueOrDefault(entry.Id), snapshot.ObservedAt, snapshot.IsWriting, _asked);
+        if (row == Owned && _asked is null && row.IsChosen != wasChosen)
+        {
+            SwitchNotice = null;
+        }
+
+        if (row != Owned)
+        {
+            row.ChosenToggled += OnSwitched;
+            Owned = row;
+        }
+    }
+
+    private void OnSwitched(LibraryRow row, bool on) => _ = SwitchAsync(row, on);
+
+    private async Task SwitchAsync(LibraryRow row, bool on)
+    {
+        _asked = on;
+        var press = ++_presses;
+        var result = await switchMod.ExecuteAsync(row.EntryId, on);
+        if (press != _presses)
+        {
+            return;
+        }
+
+        SwitchNotice = result.Notice;
+        if (!result.IsSaved)
+        {
+            _asked = !on;
+            row.Revert(!on);
+        }
+
+        await state.Refreshing;
+        if (press == _presses)
+        {
+            _asked = null;
+            Refresh();
         }
     }
 
@@ -727,12 +641,30 @@ public sealed partial class ModDetailViewModel(
             _progress.Remove(gone);
         }
 
+        if (Stage is DownloadStage.InProgress or DownloadStage.Installed or DownloadStage.UpdateAvailable)
+        {
+            _requestFailure = null;
+        }
+
+        if (Stage != DownloadStage.InProgress || ShownDownload(snapshot)?.Id != _cancelFailure?.Operation)
+        {
+            _cancelFailure = null;
+        }
+
+        ShowOwned(snapshot);
+        OnPropertyChanged(nameof(ProfileText));
         OnPropertyChanged(nameof(Stage));
         OnPropertyChanged(nameof(DownloadText));
         OnPropertyChanged(nameof(CanDownload));
+        OnPropertyChanged(nameof(FilesLine));
+        OnPropertyChanged(nameof(FilesLineRoom));
+        OnPropertyChanged(nameof(SeeFilesText));
+        OnPropertyChanged(nameof(WhatDownloadDoes));
+        OnPropertyChanged(nameof(WhatDownloadDoesRoom));
         OnPropertyChanged(nameof(IsDownloading));
         OnPropertyChanged(nameof(DownloadReason));
         OnPropertyChanged(nameof(InstallStatus));
+        OnPropertyChanged(nameof(UpdateNote));
         OnPropertyChanged(nameof(Result));
         OnPropertyChanged(nameof(HasResult));
         RefreshProgress();
@@ -741,136 +673,11 @@ public sealed partial class ModDetailViewModel(
     }
 
     [RelayCommand]
-    private void Back()
-    {
-        if (!navigator.GoBack())
-        {
-            navigator.NavigateTo(new ExploreRoute());
-        }
-    }
-
-    [RelayCommand]
-    private void Retry() => Loading = LoadAsync(_loads);
-
-    private void ShowGallery(ModProfile profile)
-    {
-        var shown = profile.Item;
-        var policy = settings.Get(SettingsRegistry.AdultContent);
-        var hidden = shown.Rating == ContentRating.Adult && policy == AdultContentPolicy.Hide;
-        _blur = shown.Rating == ContentRating.Adult && policy == AdultContentPolicy.Blur;
-        _images = thumbnails is not null && !hidden ? profile.Images : [];
-        Gallery = [.. _images.Select((image, index) => new GalleryImage(index,
-            new ThumbnailSource(thumbnails!, image.SmallImage, ThumbnailSpec.Card with { Blur = _blur }),
-            Localized.Format(Strings.ModDetail_ImageNumber, index + 1, _images.Count)))];
-        Hero = null;
-        HeroPreview = null;
-        SelectedImage = Gallery.Count > 0 ? Gallery[0] : null;
-        DescriptionImages = new DescriptionImages(thumbnails, hidden, _blur);
-        HeroPlaceholder = profile.Images.Count == 0 ? Strings.ModDetail_NoPreview
-            : hidden ? Strings.ModDetail_ImageHiddenAdultContentAccording
-            : thumbnails?.Blocked() is { } blocked ? FailureTexts.Of(blocked) : Strings.ModDetail_GameBananaPreview;
-    }
-
-    private void ShowImage(int index)
-    {
-        if (thumbnails is null || index < 0 || index >= _images.Count)
-        {
-            return;
-        }
-
-        var image = _images[index];
-        Hero = new ThumbnailSource(thumbnails, image.Image, ThumbnailSpec.Hero with { Blur = _blur });
-        HeroPreview = image.QuickImage != image.Image && image.QuickImage != image.SmallImage
-            ? new ThumbnailSource(thumbnails, image.QuickImage, ThumbnailSpec.Card with { Blur = _blur })
-            : null;
-    }
-
-    private async Task ShowTagAsync(ModProfile profile, CancellationToken cancellationToken)
-    {
-        try
-        {
-            if (cardFacts is not null
-                && (await cardFacts.ExecuteAsync(item.Section, [item.Id], cancellationToken)).TryGetValue(item.Id, out var facts))
-            {
-                var shown = profile.Item with { Root = facts.Root ?? profile.Item.Root, Category = facts.Category ?? profile.Item.Category };
-                Tag = CatalogTag.Of(shown, [], facts.Parent ?? profile.Parent, facts.Category ?? profile.Item.Category);
-                return;
-            }
-        }
-        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-        {
-            return;
-        }
-        catch (CatalogUnavailableException)
-        {
-        }
-
-        _tagUnknown = true;
-        OnPropertyChanged(nameof(TagText));
-        OnPropertyChanged(nameof(HasCategory));
-    }
-
-    private async Task ShowUpdatesAsync(ModProfile profile, CancellationToken cancellationToken)
-    {
-        if (modUpdates is null)
-        {
-            return;
-        }
-
-        try
-        {
-            var found = await modUpdates.ExecuteAsync(profile, cancellationToken);
-            Updates = [.. found.Select(update => new UpdateRow(
-                update.Version,
-                update.Added is { } added ? Formats.LongDate(added) : Strings.ModDetail_NotAvailable,
-                update.Title,
-                [.. update.Changes.Select(Change)]))];
-        }
-        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-        {
-        }
-        catch (CatalogUnavailableException)
-        {
-        }
-    }
-
-    private static ChangeRow Change(ModChange change) => change.Category.ToUpperInvariant() switch
-    {
-        "ADDITION" or "FEATURE" => new(Strings.ModDetail_ChangeAdded, change.Text, ChangeTone.Added),
-        "IMPROVEMENT" or "ADJUSTMENT" or "OPTIMIZATION" or "TWEAK" or "OVERHAUL" or "REFACTOR" or "AMENDMENT"
-            => new(Strings.ModDetail_ChangeImproved, change.Text, ChangeTone.Improved),
-        "BUGFIX" => new(Strings.ModDetail_ChangeFixed, change.Text, ChangeTone.Fixed),
-        "REMOVAL" => new(Strings.ModDetail_ChangeRemoved, change.Text, ChangeTone.Removed),
-        _ => new(change.Category, change.Text),
-    };
-
-    private List<AuthorRow> AuthorsOf(ModProfile profile)
-    {
-        var rows = new List<AuthorRow>();
-        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        if ((profile.Submitter?.Name ?? profile.Item.Author) is { Length: > 0 } submitter && seen.Add(submitter))
-        {
-            var avatar = profile.Submitter?.Avatar is { } picture && thumbnails is not null
-                ? new ThumbnailSource(thumbnails, picture, ThumbnailSpec.Icon)
-                : null;
-            rows.Add(new AuthorRow(submitter, Strings.ModDetail_Author, avatar));
-        }
-
-        foreach (var group in profile.Credits)
-        {
-            foreach (var person in group.Credits)
-            {
-                if (person.Name.Length > 0 && seen.Add(person.Name))
-                {
-                    rows.Add(new AuthorRow(person.Name, person.Role is { Length: > 0 } role ? role : group.Name, null));
-                }
-            }
-        }
-
-        return rows;
-    }
+    private void Back() => navigator.Leave();
 
     private static string Metric(long? value) => value is { } count ? Formats.Count(count) : Strings.Common_NotAvailable;
+
+    private static string Day(DateTimeOffset? at) => at is { } day ? Formats.LongDate(day) : Strings.Common_NotAvailable;
 
     private static string UpdatesText(ModProfile profile) => profile.UpdatesCount switch
     {
@@ -879,30 +686,9 @@ public sealed partial class ModDetailViewModel(
         var count => Localized.Format(Strings.ModDetail_TheAuthorHasPublishedUpdates2, count),
     };
 
-    private async Task LoadAsync(CancellationToken cancellationToken)
-    {
-        Phase = ModDetailPhase.Loading;
-        try
-        {
-            Detail = await detail.ExecuteAsync(item, cancellationToken);
-            ShowGallery(Detail.Profile);
-            Failure = null;
-            Phase = ModDetailPhase.Ready;
-            Extras = Task.WhenAll(ShowTagAsync(Detail.Profile, cancellationToken), ShowUpdatesAsync(Detail.Profile, cancellationToken));
-            if (Installed(state.Snapshot) is { Release: not null } entry)
-            {
-                updates.Record(CheckForUpdates.Compare(entry, Detail.Profile, DateTimeOffset.UtcNow));
-            }
+    [LoggerMessage(Level = LogLevel.Warning, Message = "No se pudo pedir la descarga de {Item}")]
+    private static partial void RequestFailedLog(ILogger logger, Exception exception, ProviderItemId item);
 
-            Refresh();
-        }
-        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-        {
-        }
-        catch (CatalogUnavailableException exception)
-        {
-            Failure = exception.Failure;
-            Phase = ModDetailPhase.Failed;
-        }
-    }
+    [LoggerMessage(Level = LogLevel.Warning, Message = "No se pudo cancelar la descarga de {Item}")]
+    private static partial void CancelFailedLog(ILogger logger, Exception exception, ProviderItemId item);
 }

@@ -89,13 +89,25 @@ public sealed class OverlayHost : TemplatedControl
 
 internal static class FocusOrder
 {
-    public static bool FocusFirst(Visual region)
-    {
-        var target = region.GetVisualDescendants()
-            .OfType<InputElement>()
-            .FirstOrDefault(element => element.Focusable && element.IsTabStop && element.IsEffectivelyEnabled && element.IsEffectivelyVisible);
-        return target?.Focus(NavigationMethod.Tab) ?? false;
-    }
+    public static bool FocusFirst(Visual region) => First(region)?.Focus(NavigationMethod.Tab) ?? false;
+
+    public static InputElement? First(Visual region) => region.GetVisualDescendants()
+        .OfType<InputElement>()
+        .FirstOrDefault(element => element.Focusable && element.IsTabStop && element.IsEffectivelyEnabled && element.IsEffectivelyVisible);
 
     public static bool FocusNear(Visual gone) => gone.IsAttachedToVisualTree() && gone.GetVisualAncestors().Any(FocusFirst);
+
+    public static void InPlace(Visual inside, Action move)
+    {
+        var following = inside.GetSelfAndVisualAncestors().OfType<ScrollViewer>().Where(scroll => scroll.BringIntoViewOnFocusChange).ToList();
+        following.ForEach(scroll => scroll.BringIntoViewOnFocusChange = false);
+        try
+        {
+            move();
+        }
+        finally
+        {
+            following.ForEach(scroll => scroll.BringIntoViewOnFocusChange = true);
+        }
+    }
 }

@@ -105,7 +105,7 @@ public sealed class ReadPopulation(IStatsProvider provider, CurrentSettings sett
     }
 }
 
-public sealed record MatchView(MatchDetail Detail, StatsAssets Assets, IReadOnlyDictionary<SteamAccountId, PlayerCard> Names);
+public sealed record MatchView(MatchDetail Detail, StatsAssets Assets, IReadOnlyDictionary<SteamAccountId, PlayerCard> Names, TeamNames? Teams = null);
 
 public sealed class ReadMatch(IStatsProvider provider, CurrentSettings settings)
 {
@@ -113,11 +113,21 @@ public sealed class ReadMatch(IStatsProvider provider, CurrentSettings settings)
     {
         StatsFlow.EnsureAllowed(settings);
         var assets = ReadStatsOverview.Optional(provider.AssetsAsync(cancellationToken));
+        var teams = ReadStatsOverview.Optional(provider.TeamNamesAsync(cancellationToken));
         var detail = await provider.MatchAsync(matchId, cancellationToken).ConfigureAwait(false);
         var accounts = detail.Players.Select(player => player.Account).OfType<SteamAccountId>().ToList();
         var names = accounts.Count == 0 ? null : (await ReadStatsOverview.Optional(provider.ProfilesAsync(accounts, cancellationToken)).ConfigureAwait(false)).Value;
         return new MatchView(detail, (await assets.ConfigureAwait(false)).Value ?? StatsAssets.Empty,
-            (names ?? []).ToDictionary(card => card.Account));
+            (names ?? []).ToDictionary(card => card.Account), (await teams.ConfigureAwait(false)).Value);
+    }
+}
+
+public sealed class ReadAbilities(IStatsProvider provider, CurrentSettings settings)
+{
+    public async Task<IReadOnlyList<AbilityInfo>> ExecuteAsync(HeroInfo hero, CancellationToken cancellationToken)
+    {
+        StatsFlow.EnsureAllowed(settings);
+        return (await ReadStatsOverview.Optional(provider.AbilitiesAsync(hero, cancellationToken)).ConfigureAwait(false)).Value ?? [];
     }
 }
 

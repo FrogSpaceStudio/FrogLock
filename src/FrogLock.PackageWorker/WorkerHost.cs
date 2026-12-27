@@ -19,6 +19,11 @@ internal static class WorkerHost
             return ThumbnailJob.Run(media, input, output);
         }
 
+        if (request is SoundRequest sound)
+        {
+            return SoundJob.Run(sound, input, output);
+        }
+
         var result = Dispatch(request);
 
         Frames.WriteResult(output, result);

@@ -35,8 +35,9 @@ public sealed record CollectionPlan(IReadOnlyList<CollectionMod> Mods)
     {
         ArgumentNullException.ThrowIfNull(release);
         return [.. release.Files.Where(file => !file.IsRar)
-            .OrderByDescending(file => file.Downloads ?? -1)
-            .ThenByDescending(file => file.Added ?? DateTimeOffset.MinValue)];
+            .OrderByDescending(file => (file.Added?.UtcTicks ?? 0) / TimeSpan.TicksPerMinute)
+            .ThenByDescending(file => file.Downloads ?? -1)
+            .ThenBy(_ => Random.Shared.Next())];
     }
 
     public static CollectionPlan Of(IReadOnlyList<CatalogItem> items, IReadOnlyDictionary<ProviderItemId, ModRelease> releases,

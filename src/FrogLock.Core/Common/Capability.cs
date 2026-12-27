@@ -44,6 +44,8 @@ public enum CapabilityReason
 
     SteamLibrariesUnknown,
 
+    ConfigPending,
+
     WriteCheckFailed,
 
     FolderReadOnly,

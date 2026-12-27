@@ -1,0 +1,527 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:config="using:FrogLock.Desktop.Features.Config"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             xmlns:core="using:FrogLock.Core.Personalization.Autoexec"
+             xmlns:shell="using:FrogLock.Desktop.Shell"
+             xmlns:charts="using:FrogLock.Desktop.Controls.Charts"
+             x:Class="FrogLock.Desktop.Features.Config.ConfigView"
+             x:DataType="config:ConfigViewModel"
+             FontFamily="{DynamicResource StatsFamily}"
+             AutomationProperties.Name="{x:Static loc:Strings.Shell_Config}">
+  <UserControl.Styles>
+    <StyleInclude Source="avares://FrogLock.Desktop/Features/Stats/StatsStyles.axaml" />
+    <Style Selector="Panel#HeaderRow">
+      <Setter Property="Margin" Value="{DynamicResource StatsHeaderReserve}" />
+    </Style>
+    <Style Selector="Panel#HeaderRow[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Margin" Value="0" />
+    </Style>
+    <Style Selector="Button#ClearSearchButton">
+      <Setter Property="Theme" Value="{DynamicResource FlatButton}" />
+      <Setter Property="Width" Value="{DynamicResource ChipHeight}" />
+      <Setter Property="MinHeight" Value="{DynamicResource ChipHeight}" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Margin" Value="{DynamicResource CellPadding}" />
+    </Style>
+    <Style Selector="ScrollViewer#PageScroll">
+      <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
+    </Style>
+    <Style Selector="ScrollViewer#PageScroll[(shell|WindowLayout.Mode)=Medium], ScrollViewer#PageScroll[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+      <Setter Property="Padding" Value="{DynamicResource ScrollbarRoom}" />
+    </Style>
+    <Style Selector="ScrollViewer#ListScroll, ScrollViewer#DetailScroll">
+      <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+    </Style>
+    <Style Selector="ScrollViewer#DetailScroll">
+      <Setter Property="Grid.Column" Value="1" />
+      <Setter Property="Padding" Value="{DynamicResource ScrollbarRoom}" />
+    </Style>
+    <Style Selector="Grid#ListColumn[(shell|WindowLayout.Mode)=Medium], Grid#ListColumn[(shell|WindowLayout.Mode)=Narrow], ScrollViewer#DetailScroll[(shell|WindowLayout.Mode)=Medium], ScrollViewer#DetailScroll[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+    <Style Selector="ScrollViewer#ListScroll[(shell|WindowLayout.Mode)=Medium], ScrollViewer#ListScroll[(shell|WindowLayout.Mode)=Narrow], ScrollViewer#DetailScroll[(shell|WindowLayout.Mode)=Medium], ScrollViewer#DetailScroll[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
+      <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <Style Selector="Border.plate">
+      <Setter Property="Background" Value="{DynamicResource StatsRowBrush}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusStatsRow}" />
+      <Setter Property="Padding" Value="{DynamicResource StatsEventPadding}" />
+    </Style>
+    <Style Selector="Border.plate.header">
+      <Setter Property="Padding" Value="{DynamicResource ProfileBannerInset}" />
+    </Style>
+    <Style Selector="Border.plate.command">
+      <Setter Property="MinHeight" Value="{DynamicResource SourceRowMinHeight}" />
+    </Style>
+    <Style Selector="Border.plate.setting">
+      <Setter Property="MinHeight" Value="{DynamicResource StackedRowHeight}" />
+    </Style>
+    <Style Selector="ListBox.options ListBoxItem" x:DataType="config:EngineOption">
+      <Setter Property="IsEnabled" Value="{Binding IsEnabled}" />
+      <Setter Property="AutomationProperties.Name" Value="{Binding Spoken}" />
+    </Style>
+    <Style Selector="ListBox#SettingsList ListBoxItem, ListBox#AdvancedList ListBoxItem">
+      <Setter Property="MinHeight" Value="{DynamicResource BarHeight}" />
+    </Style>
+    <Style Selector="ListBox#AdvancedList">
+      <Setter Property="Margin" Value="{DynamicResource StatsNestedMargin}" />
+    </Style>
+    <Style Selector="ListBox#AdvancedList ListBoxItem:not(:selected)">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ToggleButton#AdvancedToggle">
+      <Setter Property="Theme" Value="{DynamicResource FlatToggle}" />
+      <Setter Property="Background" Value="{DynamicResource StatsRowBrush}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusStatsRow}" />
+      <Setter Property="Padding" Value="{DynamicResource StatsPlatePadding}" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Border.plate TextBlock.who">
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.code">
+      <Setter Property="FontFamily" Value="{DynamicResource MonoFamily}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeMono}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.code.muted">
+      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    </Style>
+    <Style Selector="Run.match">
+      <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <Style Selector="Border.file-line">
+      <Setter Property="Padding" Value="{DynamicResource CellPadding}" />
+    </Style>
+    <Style Selector="Border.file-line.ours">
+      <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+    </Style>
+
+    <Style Selector="ListBox.rows ListBoxItem" x:DataType="config:ConfigGroup">
+      <Setter Property="AutomationProperties.Name" Value="{Binding Spoken}" />
+    </Style>
+    <Style Selector="Border.tag.level">
+      <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+    </Style>
+    <Style Selector="ListBox.configs ListBoxItem" x:DataType="config:CommunityConfigRow">
+      <Setter Property="AutomationProperties.Name" Value="{Binding Spoken}" />
+    </Style>
+    <Style Selector="Path.on"><Setter Property="Data" Value="{DynamicResource IconCheck}" /></Style>
+    <Style Selector="Path.performance"><Setter Property="Data" Value="{DynamicResource IconGauge}" /></Style>
+    <Style Selector="Path.interface"><Setter Property="Data" Value="{DynamicResource IconScreen}" /></Style>
+    <Style Selector="Path.network"><Setter Property="Data" Value="{DynamicResource IconNetwork}" /></Style>
+    <Style Selector="Path.sound"><Setter Property="Data" Value="{DynamicResource IconNote}" /></Style>
+    <Style Selector="Path.mouse"><Setter Property="Data" Value="{DynamicResource IconMouse}" /></Style>
+    <Style Selector="Path.camera, Path.view"><Setter Property="Data" Value="{DynamicResource IconCamera}" /></Style>
+    <Style Selector="Path.shadows"><Setter Property="Data" Value="{DynamicResource IconMoon}" /></Style>
+    <Style Selector="Path.lighting"><Setter Property="Data" Value="{DynamicResource IconSun}" /></Style>
+    <Style Selector="Path.combat"><Setter Property="Data" Value="{DynamicResource IconCrosshair}" /></Style>
+    <Style Selector="Path.textures"><Setter Property="Data" Value="{DynamicResource IconPicture}" /></Style>
+    <Style Selector="Path.world"><Setter Property="Data" Value="{DynamicResource IconKindMap}" /></Style>
+    <Style Selector="Path.menus"><Setter Property="Data" Value="{DynamicResource IconScreen}" /></Style>
+    <Style Selector="Path.custom"><Setter Property="Data" Value="{DynamicResource IconPencil}" /></Style>
+    <Style Selector="Border.face Viewbox.glyph">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://FrogLock.Desktop/Features/Stats/StatsTemplates.axaml" />
+        <ResourceInclude Source="avares://FrogLock.Desktop/Features/Config/ConfigTemplates.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <DataTemplate x:Key="EngineGroupRow" x:DataType="config:ConfigGroup">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space2}">
+          <TextBlock Classes="who" TextWrapping="Wrap" Text="{Binding Name}" />
+          <TextBlock Grid.Column="1" Classes="context" VerticalAlignment="Center" Text="{Binding Context}" />
+        </Grid>
+      </DataTemplate>
+      <DataTemplate x:Key="ListRow" x:DataType="config:ConfigGroup">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space3}">
+          <Border Classes="face" AutomationProperties.AccessibilityView="Raw"><ContentControl Content="{Binding Page}" ContentTemplate="{StaticResource PageIcon}" /></Border>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <TextBlock Classes="who" Text="{Binding Name}" />
+            <TextBlock Classes="context" Text="{Binding Context}" />
+          </StackPanel>
+          <TextBlock Grid.Column="2" Classes="number soft" Text="{Binding Count}" />
+        </Grid>
+      </DataTemplate>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <Grid RowDefinitions="Auto,*">
+    <Border Padding="{DynamicResource ScrollbarRoom}" Margin="{DynamicResource StatsHeaderGap}">
+      <Panel Name="HeaderRow" MinHeight="{DynamicResource BarHeight}">
+        <ListBox Name="SectionTabs" Classes="main" Theme="{DynamicResource StatsSwitch}" HorizontalAlignment="Center" VerticalAlignment="Center" ItemsSource="{Binding Tabs}"
+                 SelectedItem="{Binding SelectedTab}" AutomationProperties.Name="{x:Static loc:Strings.Config_SectionsName}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="config:ConfigTab">
+              <TextBlock Text="{Binding Name}" />
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </Panel>
+    </Border>
+    <ScrollViewer Name="PageScroll" Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+      <Grid Name="Workspace" ColumnSpacing="{DynamicResource Space4}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="{DynamicResource ProfileListWidth}" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Grid Name="ListColumn" RowDefinitions="Auto,*" RowSpacing="{DynamicResource Space3}" IsVisible="{Binding ShowsList}">
+          <TextBox Name="SearchBox" HorizontalAlignment="Stretch" MinHeight="{DynamicResource BarHeight}" VerticalContentAlignment="Center" Text="{Binding Search.Text}"
+                   PlaceholderText="{x:Static loc:Strings.Config_SearchPrompt}" AutomationProperties.Name="{x:Static loc:Strings.Config_SearchName}">
+            <TextBox.InnerLeftContent>
+              <Viewbox Classes="glyph small" Margin="{DynamicResource CellPadding}"><Path Data="{DynamicResource IconSearch}" /></Viewbox>
+            </TextBox.InnerLeftContent>
+            <TextBox.InnerRightContent>
+              <StackPanel Orientation="Horizontal" IsVisible="{Binding Search.IsSearching}">
+                <TextBlock Name="SearchCount" Classes="legend" VerticalAlignment="Center" Text="{Binding Search.CountText}" AutomationProperties.LiveSetting="Polite" />
+                <Button Name="ClearSearchButton" Command="{Binding Search.ClearCommand}" AutomationProperties.Name="{x:Static loc:Strings.Settings_ClearTheSearch}">
+                  <Viewbox Classes="glyph small"><Path Data="{DynamicResource IconCross}" /></Viewbox>
+                </Button>
+              </StackPanel>
+            </TextBox.InnerRightContent>
+          </TextBox>
+          <ScrollViewer Name="ListScroll" Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+            <Border Name="ListArea" Classes="card" VerticalAlignment="Top">
+              <Panel>
+                <config:SettingResultsView x:Name="Results" DataContext="{Binding Search}" IsVisible="{Binding ShowsResults}"
+                                           AddAsCustom="{Binding $parent[config:ConfigView].((config:ConfigViewModel)DataContext).AddAsCustomCommand}" />
+                <StackPanel Spacing="{DynamicResource Space3}" IsVisible="{Binding !Search.ShowsResults}">
+                  <StackPanel Spacing="{DynamicResource Space3}" IsVisible="{Binding IsEngine}">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space2}">
+                      <StackPanel>
+                        <TextBlock Classes="block-title" TextWrapping="Wrap" Text="{x:Static loc:Strings.Config_SettingsTitle}" />
+                        <TextBlock Name="ChangedLine" Classes="sub" TextWrapping="Wrap" Text="{Binding Performance.ChangedText}" />
+                      </StackPanel>
+                      <Button Name="ViewPresetButton" Grid.Column="1" Classes="see-all" VerticalAlignment="Center" Content="{x:Static loc:Strings.Config_View}"
+                              IsVisible="{Binding Performance.HasPreset}" AutomationProperties.Name="{Binding Performance.PresetViewName}" Command="{Binding ViewPresetCommand}" />
+                    </Grid>
+                    <ListBox Name="SettingsList" Classes="rows" Theme="{StaticResource PlateList}" SelectionMode="Single" ItemsSource="{Binding Performance.Settings}"
+                             SelectedItem="{Binding Performance.SelectedSetting}" AutomationProperties.Name="{x:Static loc:Strings.Config_SettingsTitle}">
+                      <ListBox.ItemTemplate><StaticResource ResourceKey="EngineGroupRow" /></ListBox.ItemTemplate>
+                    </ListBox>
+                    <Border Classes="rule" />
+                    <ToggleButton Name="AdvancedToggle" IsChecked="{Binding Performance.ShowsAdvanced}" AutomationProperties.Name="{x:Static loc:Strings.Config_Advanced}"
+                                  AutomationProperties.HelpText="{x:Static loc:Strings.Config_AdvancedHint}">
+                      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="{DynamicResource Space2}">
+                        <StackPanel VerticalAlignment="Center">
+                          <TextBlock Classes="who" Text="{x:Static loc:Strings.Config_Advanced}" />
+                          <TextBlock Classes="context" TextWrapping="Wrap" Text="{x:Static loc:Strings.Config_AdvancedHint}" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" Classes="context" VerticalAlignment="Center" Text="{Binding Performance.AdvancedCount}" />
+                        <Path Grid.Column="2" Classes="disclosure" VerticalAlignment="Center" />
+                      </Grid>
+                    </ToggleButton>
+                    <ListBox Name="AdvancedList" Classes="rows" Theme="{StaticResource PlateList}" SelectionMode="Single" ItemsSource="{Binding Performance.Advanced}"
+                             SelectedItem="{Binding Performance.SelectedAdvanced}" IsVisible="{Binding Performance.ShowsAdvanced}" AutomationProperties.Name="{x:Static loc:Strings.Config_Advanced}">
+                      <ListBox.ItemTemplate><StaticResource ResourceKey="EngineGroupRow" /></ListBox.ItemTemplate>
+                    </ListBox>
+                  </StackPanel>
+                  <StackPanel Spacing="{DynamicResource Space3}" IsVisible="{Binding IsPresets}">
+                    <WrapPanel ItemSpacing="{DynamicResource Space2}">
+                      <TextBlock Classes="block-title" TextWrapping="Wrap" Text="{x:Static loc:Strings.Config_CommunityTitle}" />
+                      <TextBlock Classes="sub" VerticalAlignment="Bottom" Text="{x:Static loc:Strings.Config_CommunityHint}" />
+                    </WrapPanel>
+                    <ListBox Name="ConfigsList" Classes="configs" Theme="{StaticResource PlateList}" SelectionMode="Single" ItemsSource="{Binding Performance.Configs}"
+                             SelectedItem="{Binding Performance.SelectedConfig}" AutomationProperties.Name="{x:Static loc:Strings.Config_CommunityTitle}">
+                      <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="config:CommunityConfigRow">
+                          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space3}">
+                            <Border Classes="face" AutomationProperties.AccessibilityView="Raw"><charts:LevelBars Level="{Binding Level}" /></Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                              <TextBlock Classes="who" TextWrapping="Wrap" Text="{Binding Name}" />
+                              <TextBlock Classes="context" TextWrapping="Wrap" Text="{Binding ShownContext}" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Classes="number" Text="{Binding MatchesText}" IsVisible="{Binding MatchesText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                            <Border Grid.Column="2" Classes="tag soft" IsVisible="{Binding ShowsInUse}">
+                              <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                                <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconCheck}" /></Viewbox>
+                                <TextBlock Text="{x:Static loc:Strings.Config_InUse}" />
+                              </StackPanel>
+                            </Border>
+                          </Grid>
+                        </DataTemplate>
+                      </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBlock Classes="sub" TextWrapping="Wrap" Text="{x:Static loc:Strings.Config_CommunityNote}" IsVisible="{Binding !Search.IsSearching}" />
+                    <TextBlock Classes="sub" TextWrapping="Wrap" Text="{x:Static loc:Strings.Config_MatchesNote}" IsVisible="{Binding Search.IsSearching}" />
+                  </StackPanel>
+                  <StackPanel Spacing="{DynamicResource Space3}" IsVisible="{Binding IsCommands}">
+                    <WrapPanel ItemSpacing="{DynamicResource Space2}">
+                      <TextBlock Classes="block-title" Text="{x:Static loc:Strings.Config_ListTitle}" />
+                      <TextBlock Classes="sub" VerticalAlignment="Bottom" Text="{x:Static loc:Strings.Config_ListHint}" />
+                    </WrapPanel>
+                    <ListBox Name="GroupsList" Classes="rows" Theme="{StaticResource PlateList}" SelectionMode="Single" ItemsSource="{Binding Groups}" SelectedItem="{Binding SelectedGroup}"
+                             ItemTemplate="{StaticResource ListRow}" AutomationProperties.Name="{x:Static loc:Strings.Config_ListTitle}" />
+                    <Border Classes="rule" />
+                    <Border Classes="plate">
+                      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space3}">
+                        <Border Classes="face" AutomationProperties.AccessibilityView="Raw">
+                          <Viewbox Classes="glyph"><Path Data="{DynamicResource IconLines}" /></Viewbox>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                          <TextBlock Classes="who" Text="{x:Static loc:Strings.Config_OutsideTitle}" />
+                          <TextBlock Classes="context" TextWrapping="Wrap" Text="{Binding OutsideText}" />
+                        </StackPanel>
+                        <Button Grid.Column="2" Classes="see-all" VerticalAlignment="Center" Content="{x:Static loc:Strings.Config_View}" Command="{Binding ViewOutsideCommand}"
+                                IsVisible="{Binding HasOutside}" />
+                      </Grid>
+                    </Border>
+                  </StackPanel>
+                  <StackPanel Spacing="{DynamicResource Space1}">
+                    <TextBlock Classes="code muted" Text="{Binding FilePath}" />
+                    <WrapPanel ItemSpacing="{DynamicResource Space2}">
+                      <Button Classes="see-all" Content="{x:Static loc:Strings.Config_ViewAsText}" Command="{Binding ViewTextCommand}" IsEnabled="{Binding HasFolder}"
+                              IsVisible="{Binding IsCommands}" />
+                      <Button Classes="see-all" Content="{x:Static loc:Strings.Config_OpenFolder}" Command="{Binding OpenConfigFolderCommand}" IsEnabled="{Binding HasFolder}" />
+                    </WrapPanel>
+                  </StackPanel>
+                </StackPanel>
+              </Panel>
+            </Border>
+          </ScrollViewer>
+        </Grid>
+
+        <ScrollViewer Name="DetailScroll" HorizontalScrollBarVisibility="Disabled" IsVisible="{Binding ShowsPage}">
+          <Border Name="DetailRegion" Classes="card" VerticalAlignment="Top">
+            <StackPanel Spacing="{DynamicResource Space3}">
+              <Button Name="BackButton" Classes="see-all" HorizontalAlignment="Left" Command="{Binding ClosePageCommand}" IsVisible="{Binding IsOneColumn}"
+                      AutomationProperties.Name="{x:Static loc:Strings.Common_Back}">
+                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                  <Viewbox Classes="glyph small"><Path Data="{DynamicResource IconBack}" /></Viewbox>
+                  <TextBlock Text="{x:Static loc:Strings.Common_Back}" VerticalAlignment="Center" />
+                </StackPanel>
+              </Button>
+
+              <Border Classes="plate header">
+                <StackPanel Spacing="{DynamicResource Space1}">
+                  <ContentControl Content="{Binding CommunityConfig}" IsVisible="{Binding CommunityConfig, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <ContentControl.DataTemplates>
+                      <DataTemplate x:DataType="config:CommunityConfigViewModel">
+                        <Border Classes="tag soft" Classes.level="{Binding !IsInUse}" IsVisible="{Binding Tag, Converter={x:Static ObjectConverters.IsNotNull}}">
+                          <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                            <Viewbox Classes="glyph small brand" IsVisible="{Binding IsInUse}"><Path Data="{DynamicResource IconCheck}" /></Viewbox>
+                            <TextBlock Text="{Binding Tag}" />
+                          </StackPanel>
+                        </Border>
+                      </DataTemplate>
+                    </ContentControl.DataTemplates>
+                  </ContentControl>
+                  <TextBlock Name="LivesLine" Classes="line muted" TextWrapping="Wrap" Text="{Binding Setting.Lives}" IsVisible="{Binding Setting, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  <TextBlock Name="PageName" Classes="hero-name" TextWrapping="Wrap" Text="{Binding PageTitle}" AutomationProperties.Name="{Binding Setting.Title}" />
+                  <TextBlock Name="CodeLine" Classes="code muted" Text="{Binding Setting.ShownCode}" IsVisible="{Binding Setting.Code, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue=False}"
+                             AutomationProperties.Name="{Binding Setting.Code}" />
+                  <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space2}" IsVisible="{Binding StateText, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <Panel AutomationProperties.AccessibilityView="Raw">
+                      <Viewbox Classes="glyph small brand first-line" IsVisible="{Binding IsSaved}"><Path Data="{DynamicResource IconCheck}" /></Viewbox>
+                      <Viewbox Classes="glyph small first-line" IsVisible="{Binding IsSaving}"><Path Data="{DynamicResource IconArc}" /></Viewbox>
+                      <Viewbox Classes="glyph small first-line" IsVisible="{Binding IsFailed}"><Path Data="{DynamicResource IconAlert}" /></Viewbox>
+                      <Viewbox Classes="glyph small first-line" IsVisible="{Binding IsInfo}"><Path Data="{DynamicResource IconInfo}" /></Viewbox>
+                    </Panel>
+                    <TextBlock Name="StateLine" Grid.Column="1" Classes="line muted" TextWrapping="Wrap" Text="{Binding StateText}" AutomationProperties.LiveSetting="Polite" />
+                    <Button Name="RetryButton" Grid.Column="2" VerticalAlignment="Top" Content="{x:Static loc:Strings.Common_Retry}" Command="{Binding RetryCommand}"
+                            IsVisible="{Binding CanRetry}" />
+                  </Grid>
+                  <TextBlock Classes="line muted" TextWrapping="Wrap" Text="{Binding KeptText}" IsVisible="{Binding KeptText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  <ContentControl Content="{Binding CommunityConfig}" IsVisible="{Binding CommunityConfig, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <ContentControl.DataTemplates>
+                      <DataTemplate x:DataType="config:CommunityConfigViewModel"><config:CommunityConfigHeader /></DataTemplate>
+                    </ContentControl.DataTemplates>
+                  </ContentControl>
+                </StackPanel>
+              </Border>
+
+              <Border Name="PermissionRegion" Classes="event-line" IsVisible="{Binding ShowsPermission}">
+                <StackPanel Spacing="{DynamicResource Space2}">
+                  <ContentControl Theme="{DynamicResource FocusableText}" AutomationProperties.Name="{x:Static loc:Strings.Config_PermissionTitle}"
+                                  AutomationProperties.HelpText="{x:Static loc:Strings.Config_PermissionBody}">
+                    <StackPanel Spacing="{DynamicResource Space1}">
+                      <TextBlock Classes="block-title small" TextWrapping="Wrap" Text="{x:Static loc:Strings.Config_PermissionTitle}" />
+                      <TextBlock Classes="line" TextWrapping="Wrap" Text="{x:Static loc:Strings.Config_PermissionBody}" />
+                    </StackPanel>
+                  </ContentControl>
+                  <controls:CapabilityNotice Reason="{Binding PermissionFailure}" IsVisible="{Binding PermissionFailure, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+                    <Button Name="AllowButton" Classes="accent" Content="{x:Static loc:Strings.Config_Allow}" Command="{Binding AllowCommand}" />
+                    <Button Content="{x:Static loc:Strings.Config_NotNow}" Command="{Binding NotNowCommand}" />
+                  </WrapPanel>
+                </StackPanel>
+              </Border>
+
+              <Border Name="DecisionRegion" Classes="event-line" IsVisible="{Binding DecisionText, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <StackPanel Spacing="{DynamicResource Space2}">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
+                    <Viewbox Classes="glyph first-line" AutomationProperties.AccessibilityView="Raw"><Path Data="{DynamicResource IconTriangle}" /></Viewbox>
+                    <StackPanel Grid.Column="1">
+                      <TextBlock Classes="line" TextWrapping="Wrap" Text="{Binding DecisionText}" AutomationProperties.LiveSetting="Polite" />
+                      <TextBlock Classes="line muted" TextWrapping="Wrap" Text="{Binding DecisionHint}" IsVisible="{Binding DecisionHint, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                 AutomationProperties.LiveSetting="Polite" />
+                    </StackPanel>
+                  </Grid>
+                  <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+                    <Button Content="{Binding MineText}" Command="{Binding KeepMineCommand}" IsEnabled="{Binding CanAnswer}" />
+                    <Button Content="{Binding TheirsText}" Command="{Binding KeepTheirsCommand}" IsEnabled="{Binding CanAnswer}"
+                            IsVisible="{Binding TheirsText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  </WrapPanel>
+                </StackPanel>
+              </Border>
+
+              <ContentControl Content="{Binding Setting}" IsVisible="{Binding Setting, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <ContentControl.DataTemplates>
+                  <DataTemplate x:DataType="config:SettingViewModel"><config:SettingView /></DataTemplate>
+                </ContentControl.DataTemplates>
+              </ContentControl>
+
+              <ContentControl Content="{Binding CommunityConfig}" IsVisible="{Binding CommunityConfig, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <ContentControl.DataTemplates>
+                  <DataTemplate x:DataType="config:CommunityConfigViewModel"><config:CommunityConfigView /></DataTemplate>
+                </ContentControl.DataTemplates>
+              </ContentControl>
+
+              <StackPanel Name="EnginePage" Spacing="{DynamicResource Space3}" IsVisible="{Binding IsEnginePage}">
+                <StackPanel Name="AdvancedPage" Spacing="{DynamicResource Space2}" IsVisible="{Binding !Performance.IsMenu}">
+                  <DockPanel Classes="note">
+                    <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconInfo}" /></Viewbox>
+                    <TextBlock Text="{x:Static loc:Strings.Config_AdvancedNote}" />
+                  </DockPanel>
+                  <ItemsControl Name="AdvancedRows" ItemsSource="{Binding Performance.AdvancedRows.Shown}" ItemTemplate="{StaticResource AdvancedPlate}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <VirtualizingStackPanel />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                  </ItemsControl>
+                  <Button Name="SeeAllAdvanced" Classes="see-all" HorizontalAlignment="Left" Content="{Binding Performance.AdvancedRows.ToggleText}"
+                          Command="{Binding Performance.AdvancedRows.ToggleCommand}" IsVisible="{Binding Performance.AdvancedRows.CanToggle, FallbackValue=False}"
+                          AutomationProperties.Name="{Binding Performance.AdvancedRows.ToggleName}" />
+                </StackPanel>
+                <ItemsControl Name="EngineSections" ItemsSource="{Binding Performance.Sections}" IsVisible="{Binding Performance.IsMenu}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <StackPanel Spacing="{DynamicResource Space4}" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="config:EngineSection">
+                      <StackPanel Spacing="{DynamicResource Space2}">
+                        <TextBlock Classes="block-title" TextWrapping="Wrap" Text="{Binding Name}" />
+                        <ItemsControl ItemsSource="{Binding Rows}" ItemsPanel="{StaticResource PlateRows}" ItemTemplate="{StaticResource EnginePlate}" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <DockPanel Classes="note">
+                  <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconInfo}" /></Viewbox>
+                  <TextBlock Text="{x:Static loc:Strings.Config_EngineNote}" />
+                </DockPanel>
+                <DockPanel Classes="note" IsVisible="{Binding Performance.IsMenu}">
+                  <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconInfo}" /></Viewbox>
+                  <TextBlock Text="{x:Static loc:Strings.Config_VideoMenuNote}" />
+                </DockPanel>
+              </StackPanel>
+
+              <Panel IsVisible="{Binding IsCommandsPage}">
+                <StackPanel Spacing="{DynamicResource Space3}" IsVisible="{Binding IsGroupPage}">
+                  <DockPanel HorizontalSpacing="{DynamicResource Space3}" IsVisible="{Binding ShowsTurnAllOff}">
+                    <Button DockPanel.Dock="Left" VerticalAlignment="Center" Content="{x:Static loc:Strings.Config_TurnAllOff}" Command="{Binding TurnAllOffCommand}" />
+                    <TextBlock Classes="sub" VerticalAlignment="Center" Text="{Binding TurnAllOffHint}" />
+                  </DockPanel>
+                  <TextBlock Classes="sub" Text="{x:Static loc:Strings.Config_NoneOn}" IsVisible="{Binding IsEmpty}" />
+                  <ItemsControl Name="CommandRows" ItemsSource="{Binding Rows}" ItemsPanel="{StaticResource PlateRows}" ItemTemplate="{StaticResource CommandPlate}" />
+
+                  <StackPanel Spacing="{DynamicResource Space1}">
+                    <TextBlock Classes="label" Text="{x:Static loc:Strings.Config_CustomLabel}" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space2}">
+                      <TextBox Name="CustomBox" FontFamily="{DynamicResource MonoFamily}" FontSize="{DynamicResource FontSizeMono}" MinHeight="{DynamicResource BarHeight}" VerticalContentAlignment="Center"
+                               IsEnabled="{Binding CanEdit}" Text="{Binding CustomText}" PlaceholderText="{x:Static loc:Strings.Config_CustomPrompt}"
+                               AutomationProperties.Name="{x:Static loc:Strings.Config_CustomLabel}" />
+                      <Button Grid.Column="1" MinHeight="{DynamicResource BarHeight}" Content="{x:Static loc:Strings.Config_Add}" Command="{Binding AddCustomCommand}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space1}" IsVisible="{Binding CustomProblem, Converter={x:Static ObjectConverters.IsNotNull}}">
+                      <Viewbox Classes="glyph small first-line" AutomationProperties.AccessibilityView="Raw"><Path Data="{DynamicResource IconAlert}" /></Viewbox>
+                      <TextBlock Grid.Column="1" Classes="line strong" TextWrapping="Wrap" Text="{Binding CustomProblem}" AutomationProperties.LiveSetting="Assertive" />
+                    </Grid>
+                  </StackPanel>
+
+                  <DockPanel Classes="note">
+                    <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconInfo}" /></Viewbox>
+                    <TextBlock Text="{Binding Footer}" />
+                  </DockPanel>
+                </StackPanel>
+
+                <StackPanel Spacing="{DynamicResource Space3}" IsVisible="{Binding IsOutsidePage}">
+                  <Button HorizontalAlignment="Left" Content="{x:Static loc:Strings.Config_OpenEditor}" Command="{Binding OpenInEditorCommand}" IsVisible="{Binding HasFile}" />
+                  <TextBlock Classes="sub" Text="{x:Static loc:Strings.Config_OutsideNone}" IsVisible="{Binding !HasOutside}" />
+                  <ItemsControl ItemsSource="{Binding Outside}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <StackPanel Spacing="{DynamicResource Space3}" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="config:OutsideSection">
+                        <StackPanel Spacing="{DynamicResource Space1}">
+                          <TextBlock Classes="line strong" Text="{Binding Title}" />
+                          <Border Classes="plate">
+                            <ItemsControl ItemsSource="{Binding Lines}">
+                              <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                  <VirtualizingStackPanel />
+                                </ItemsPanelTemplate>
+                              </ItemsControl.ItemsPanel>
+                              <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                  <Border Classes="file-line"><TextBlock Classes="code" Text="{Binding}" /></Border>
+                                </DataTemplate>
+                              </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                          </Border>
+                        </StackPanel>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+
+                <StackPanel Spacing="{DynamicResource Space3}" IsVisible="{Binding IsTextPage}">
+                  <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}" IsVisible="{Binding HasFile}">
+                    <Button Content="{x:Static loc:Strings.Theme_Copy}" Command="{Binding CopyCommand}" />
+                    <Button Content="{x:Static loc:Strings.Config_OpenEditor}" Command="{Binding OpenInEditorCommand}" />
+                    <TextBlock Classes="line muted" VerticalAlignment="Center" Text="{Binding CopiedText}" AutomationProperties.LiveSetting="Polite" />
+                  </WrapPanel>
+                  <TextBlock Classes="sub" Text="{x:Static loc:Strings.Config_FileMissing}" IsVisible="{Binding IsFileMissing}" />
+                  <Border Classes="plate" IsVisible="{Binding HasFile}">
+                    <ItemsControl ItemsSource="{Binding TextLines}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <VirtualizingStackPanel />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="core:AutoexecTextLine">
+                          <Border Classes="file-line" Classes.ours="{Binding IsOurs}"><TextBlock Classes="code" Text="{Binding Text}" /></Border>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </Border>
+                </StackPanel>
+              </Panel>
+            </StackPanel>
+          </Border>
+        </ScrollViewer>
+      </Grid>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

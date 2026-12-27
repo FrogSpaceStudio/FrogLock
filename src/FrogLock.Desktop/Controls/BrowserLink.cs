@@ -7,7 +7,9 @@ namespace FrogLock.Desktop.Controls;
 
 internal static class BrowserLink
 {
-    public static async Task<bool> OpenAsync(Visual from, ProviderPage page)
+    public static Task<bool> OpenAsync(Visual from, ProviderPage page) => OpenAsync(from, page.Address);
+
+    public static async Task<bool> OpenAsync(Visual from, Uri address)
     {
         if (TopLevel.GetTopLevel(from)?.Launcher is not { } launcher)
         {
@@ -16,7 +18,7 @@ internal static class BrowserLink
 
         try
         {
-            return await launcher.LaunchUriAsync(page.Address);
+            return await launcher.LaunchUriAsync(address);
         }
         catch (Exception exception) when (exception is Win32Exception or InvalidOperationException)
         {

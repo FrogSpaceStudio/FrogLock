@@ -11,4 +11,6 @@ public static class IpcProtocol
     public const int MaxMediaHeaderBytes = 16 << 10;
 
     public const int MaxMediaPayloadBytes = 8 << 20;
+
+    public const int MaxSoundPayloadBytes = 32 << 20;
 }

@@ -102,7 +102,7 @@ public sealed class CatalogFilters : IEquatable<CatalogFilters>
     public static CatalogFilters None { get; } = new();
 
     public CatalogFilters(IEnumerable<long>? include = null, IEnumerable<long>? exclude = null, string? author = null, bool adultOnly = false, bool hideObsolete = false,
-        DateTimeOffset? addedSince = null, DateTimeOffset? updatedSince = null)
+        DateTimeOffset? addedSince = null, DateTimeOffset? updatedSince = null, int? minItems = null, int? maxItems = null)
     {
         Include = Normalize(include);
         Exclude = Normalize(exclude);
@@ -111,6 +111,8 @@ public sealed class CatalogFilters : IEquatable<CatalogFilters>
         HideObsolete = hideObsolete;
         AddedSince = addedSince;
         UpdatedSince = updatedSince;
+        MinItems = minItems;
+        MaxItems = maxItems;
     }
 
     public IReadOnlyList<long> Include { get; }
@@ -127,19 +129,24 @@ public sealed class CatalogFilters : IEquatable<CatalogFilters>
 
     public DateTimeOffset? UpdatedSince { get; }
 
+    public int? MinItems { get; }
+
+    public int? MaxItems { get; }
+
     public bool IsEmpty => Include.Count == 0 && IsRemote;
 
     public bool IsRemote => Include.Count <= 1 && Exclude.Count == 0 && Author.Length == 0 && !AdultOnly && !HideObsolete
-        && AddedSince is null && UpdatedSince is null;
+        && AddedSince is null && UpdatedSince is null && MinItems is null && MaxItems is null;
 
     public CatalogFilters With(IEnumerable<long>? include = null, IEnumerable<long>? exclude = null) =>
-        new(include ?? Include, exclude ?? Exclude, Author, AdultOnly, HideObsolete, AddedSince, UpdatedSince);
+        new(include ?? Include, exclude ?? Exclude, Author, AdultOnly, HideObsolete, AddedSince, UpdatedSince, MinItems, MaxItems);
 
     public bool Equals(CatalogFilters? other) => other is not null
         && Include.SequenceEqual(other.Include) && Exclude.SequenceEqual(other.Exclude)
         && string.Equals(Author, other.Author, StringComparison.Ordinal)
         && AdultOnly == other.AdultOnly && HideObsolete == other.HideObsolete
-        && AddedSince == other.AddedSince && UpdatedSince == other.UpdatedSince;
+        && AddedSince == other.AddedSince && UpdatedSince == other.UpdatedSince
+        && MinItems == other.MinItems && MaxItems == other.MaxItems;
 
     public override bool Equals(object? obj) => Equals(obj as CatalogFilters);
 
@@ -162,6 +169,8 @@ public sealed class CatalogFilters : IEquatable<CatalogFilters>
         hash.Add(HideObsolete);
         hash.Add(AddedSince);
         hash.Add(UpdatedSince);
+        hash.Add(MinItems);
+        hash.Add(MaxItems);
         return hash.ToHashCode();
     }
 

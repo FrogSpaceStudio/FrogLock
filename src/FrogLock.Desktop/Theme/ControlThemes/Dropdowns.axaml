@@ -40,7 +40,7 @@
                     CornerRadius="{DynamicResource RadiusPanel}"
                     Padding="{TemplateBinding Padding}"
                     KeyboardNavigation.TabNavigation="Cycle">
-              <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+              <ContentPresenter Name="PART_ContentPresenter" FontFamily="{TemplateBinding FontFamily}" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
             </Border>
           </Popup>
         </Panel>
@@ -142,6 +142,98 @@
     <Style Selector="^:disabled:selected /template/ Border#PART_Segment">
       <Setter Property="BorderBrush" Value="Transparent" />
     </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="StatsSwitchItem" TargetType="ListBoxItem">
+    <Setter Property="MinHeight" Value="{DynamicResource StatsSwitchItemHeight}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Padding" Value="{DynamicResource StatsSwitchItemPadding}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Border Background="{TemplateBinding Background}" CornerRadius="{DynamicResource RadiusStatsSwitchItem}" Padding="{TemplateBinding Padding}">
+            <ContentPresenter Name="PART_ContentPresenter" Foreground="{TemplateBinding Foreground}" Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <Border Name="PART_FocusRing"
+                  Margin="{DynamicResource FocusRingOutset}"
+                  BorderThickness="{DynamicResource FocusRingThickness}"
+                  BorderBrush="{DynamicResource FocusBrush}"
+                  CornerRadius="{DynamicResource RadiusSwitch}"
+                  IsVisible="False" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource TextBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource BgBrush}" />
+      <Setter Property="FontWeight" Value="ExtraBold" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="QuietSwitchItem" TargetType="ListBoxItem" BasedOn="{StaticResource StatsSwitchItem}">
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="StatsSwitch" TargetType="ListBox">
+    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+    <Setter Property="ItemContainerTheme" Value="{StaticResource StatsSwitchItem}" />
+    <Setter Property="SelectionMode" Value="Single,AlwaysSelected" />
+    <Setter Property="AutoScrollToSelectedItem" Value="False" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <WrapPanel ItemSpacing="{DynamicResource Space1}" LineSpacing="{DynamicResource Space1}" />
+      </ItemsPanelTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="{DynamicResource BorderThin}"
+                CornerRadius="{DynamicResource RadiusSwitch}" Padding="{DynamicResource StatsSwitchPadding}">
+          <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="QuietSwitch" TargetType="ListBox" BasedOn="{StaticResource StatsSwitch}">
+    <Setter Property="ItemContainerTheme" Value="{StaticResource QuietSwitchItem}" />
+  </ControlTheme>
+
+  <ControlTheme x:Key="OptionSwitchItem" TargetType="ListBoxItem" BasedOn="{StaticResource StatsSwitchItem}">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeLabel}" />
+    <Setter Property="Padding" Value="{DynamicResource OptionSwitchItemPadding}" />
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+      <Setter Property="Cursor" Value="Arrow" />
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+    </Style>
+    <Style Selector="^:nth-child(1):selected">
+      <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="OptionSwitch" TargetType="ListBox" BasedOn="{StaticResource StatsSwitch}">
+    <Setter Property="ItemContainerTheme" Value="{StaticResource OptionSwitchItem}" />
   </ControlTheme>
 
   <ControlTheme x:Key="SegmentList" TargetType="ListBox">

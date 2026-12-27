@@ -18,4 +18,5 @@ namespace FrogLock.Contracts.Json;
 [JsonSerializable(typeof(ManagerReport))]
 [JsonSerializable(typeof(ThumbnailRequest))]
 [JsonSerializable(typeof(ThumbnailResult))]
+[JsonSerializable(typeof(SoundResult))]
 public sealed partial class IpcJsonContext : JsonSerializerContext;

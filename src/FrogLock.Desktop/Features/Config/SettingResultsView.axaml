@@ -1,0 +1,66 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:config="using:FrogLock.Desktop.Features.Config"
+             xmlns:charts="using:FrogLock.Desktop.Controls.Charts"
+             x:Class="FrogLock.Desktop.Features.Config.SettingResultsView"
+             x:DataType="config:SettingSearchViewModel">
+  <UserControl.Styles>
+    <Style Selector="ListBox.results ListBoxItem" x:DataType="config:SettingResult">
+      <Setter Property="AutomationProperties.Name" Value="{Binding Spoken}" />
+      <Setter Property="IsEnabled" Value="{Binding IsRow}" />
+      <Setter Property="Margin" Value="{DynamicResource StatsRowGap}" />
+    </Style>
+    <Style Selector="ListBox.results ListBoxItem:disabled">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="MinHeight" Value="0" />
+    </Style>
+  </UserControl.Styles>
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://FrogLock.Desktop/Features/Stats/StatsTemplates.axaml" />
+        <ResourceInclude Source="avares://FrogLock.Desktop/Features/Config/ConfigTemplates.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <StackPanel Spacing="{DynamicResource Space2}">
+    <ListBox Name="ResultsList" Classes="results" Theme="{StaticResource PlateList}" SelectionMode="Single" ItemsSource="{Binding Results}" SelectedItem="{Binding Selected}"
+             IsVisible="{Binding HasResults}" AutomationProperties.Name="{x:Static loc:Strings.Config_ResultsName}">
+      <ListBox.ItemsPanel>
+        <ItemsPanelTemplate>
+          <VirtualizingStackPanel />
+        </ItemsPanelTemplate>
+      </ListBox.ItemsPanel>
+      <ListBox.DataTemplates>
+        <DataTemplate x:DataType="config:SettingHeading">
+          <TextBlock Classes="column" Text="{Binding Name}" />
+        </DataTemplate>
+        <DataTemplate x:DataType="config:SettingResultRow">
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space3}">
+            <Border Classes="face" AutomationProperties.AccessibilityView="Raw">
+              <Panel>
+                <ContentControl Content="{Binding Page}" ContentTemplate="{StaticResource PageIcon}" IsVisible="{Binding !IsPreset}" />
+                <charts:LevelBars IsVisible="{Binding IsPreset}" />
+              </Panel>
+            </Border>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+              <TextBlock Classes="who" TextWrapping="Wrap" Text="{Binding Title}" IsVisible="{Binding HasTitle}" />
+              <config:FoundTextBlock Classes="code" Found="{Binding Found}" />
+            </StackPanel>
+            <TextBlock Grid.Column="2" Classes="context" MaxWidth="{DynamicResource StatsStripLabelWidth}" VerticalAlignment="Center" TextAlignment="Right" TextWrapping="Wrap" Text="{Binding State}" />
+          </Grid>
+        </DataTemplate>
+      </ListBox.DataTemplates>
+    </ListBox>
+    <Button Name="SeeAllButton" Classes="see-all" HorizontalAlignment="Left" Content="{Binding Presets.ToggleText}" Command="{Binding Presets.ToggleCommand}"
+            IsVisible="{Binding Presets.CanToggle, FallbackValue=False}" AutomationProperties.Name="{Binding Presets.ToggleName}" />
+
+    <StackPanel Name="Nothing" Spacing="{DynamicResource Space2}" IsVisible="{Binding !HasResults}">
+      <TextBlock Classes="line" TextWrapping="Wrap" Text="{Binding NothingText}" AutomationProperties.LiveSetting="Polite" />
+      <Button Name="AddAsCustomButton" HorizontalAlignment="Left" Content="{x:Static loc:Strings.Config_AddAsCustom}" IsVisible="{Binding CanBeCommand}"
+              Command="{Binding $parent[config:SettingResultsView].AddAsCustom}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

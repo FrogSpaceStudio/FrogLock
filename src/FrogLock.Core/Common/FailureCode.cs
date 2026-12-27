@@ -210,6 +210,34 @@ public enum FailureCode
 
     MoveOutUnknown,
 
+    AutoexecNotAllowed,
+
+    AutoexecInstallationBusy,
+
+    AutoexecUnfinishedOperation,
+
+    AutoexecUnreadable,
+
+    AutoexecReadOnly,
+
+    AutoexecChangedWhileSaving,
+
+    AutoexecWriteFailed,
+
+    ConVarsNotAllowed,
+
+    ConVarsInstallationBusy,
+
+    ConVarsUnfinishedOperation,
+
+    ConVarsUnreadable,
+
+    ConVarsReadOnly,
+
+    ConVarsChangedWhileSaving,
+
+    ConVarsWriteFailed,
+
     LaunchLost,
 
     LaunchNoInstallation,
@@ -295,4 +323,18 @@ public enum FailureCode
     RarNotSupported,
 
     OriginalsNotRemoved,
+
+    SoundsConsentDenied,
+
+    SoundsNeedIsolation,
+
+    SoundMissing,
+
+    SoundNotDownloaded,
+
+    SoundNotSupported,
+
+    SoundNotReadable,
+
+    NoSoundOutput,
 }

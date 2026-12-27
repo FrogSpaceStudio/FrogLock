@@ -177,7 +177,7 @@ public sealed partial class RecoveryViewModel(RecoveryState recovery, AppState s
                 Explanation = recovery.Result ?? Strings.Recovery_NoHalffinishedOperationRemainsIn;
                 break;
             case RecoveryUnavailable unavailable:
-                Explanation = UnavailableText(unavailable);
+                Explanation = recovery.AwaitsConfigPermission ? Strings.Recovery_AConfigOperationWasLeft : UnavailableText(unavailable);
                 break;
             case RecoveryNeeded needed:
                 ShowOperation(needed);
@@ -259,6 +259,8 @@ public sealed partial class RecoveryViewModel(RecoveryState recovery, AppState s
             Localized.Format(Strings.Recovery_TheOperationRecordCannotBe, unavailable.Detail),
         RecoveryObstacle.WritesBlocked =>
             Strings.Recovery_AFrogLockOperationWasLeft,
+        RecoveryObstacle.GameNotClosed =>
+            Strings.Recovery_ConfigWaitsForTheGame,
         _ => Localized.Format(Strings.Recovery_RecoveryFailedWhatWasDone,
             unavailable.Cause is { } cause ? FailureTexts.Cause(cause) : unavailable.Detail),
     };

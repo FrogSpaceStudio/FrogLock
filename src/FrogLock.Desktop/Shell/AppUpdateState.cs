@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FrogLock.Core.AppUpdate;
+using FrogLock.Core.Settings;
 using Microsoft.Extensions.Logging;
 
 namespace FrogLock.Desktop.Shell;
@@ -18,16 +19,18 @@ public sealed partial class AppUpdateState : ObservableObject
 {
     private readonly CheckForAppUpdate _check;
     private readonly InstallAppUpdate _install;
+    private readonly CurrentSettings _settings;
     private readonly Func<AppUpdateGate> _gate;
     private readonly Action _exit;
     private readonly ILogger<AppUpdateState> _logger;
     private Action? _cancelDownload;
 
-    public AppUpdateState(CheckForAppUpdate check, InstallAppUpdate install, AppVersion installed, Func<AppUpdateGate> gate, Action exit,
-        ILogger<AppUpdateState> logger)
+    public AppUpdateState(CheckForAppUpdate check, InstallAppUpdate install, CurrentSettings settings, AppVersion installed, Func<AppUpdateGate> gate,
+        Action exit, ILogger<AppUpdateState> logger)
     {
         _check = check;
         _install = install;
+        _settings = settings;
         _gate = gate;
         _exit = exit;
         _logger = logger;
@@ -37,11 +40,11 @@ public sealed partial class AppUpdateState : ObservableObject
     public AppVersion Installed { get; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Available), nameof(HasUpdate))]
+    [NotifyPropertyChangedFor(nameof(IsWithdrawn), nameof(Available), nameof(HasUpdate))]
     public partial AppUpdateCheck? Last { get; private set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasUpdate), nameof(IsBusy))]
+    [NotifyPropertyChangedFor(nameof(IsWithdrawn), nameof(Available), nameof(HasUpdate), nameof(IsBusy))]
     public partial AppUpdatePhase Phase { get; private set; }
 
     [ObservableProperty]
@@ -53,7 +56,11 @@ public sealed partial class AppUpdateState : ObservableObject
     [ObservableProperty]
     public partial FeedUnavailableReason? DownloadFailure { get; private set; }
 
-    public ReleaseManifest? Available => Last is { Status: AppUpdateStatus.Available, Manifest: { } manifest } ? manifest : null;
+    public bool IsWithdrawn => !_settings.Allows(DataFlow.AppUpdates)
+        && Phase is AppUpdatePhase.Idle or AppUpdatePhase.Checking
+        && Last?.Status != AppUpdateStatus.NotConfigured;
+
+    public ReleaseManifest? Available => !IsWithdrawn && Last is { Status: AppUpdateStatus.Available, Manifest: { } manifest } ? manifest : null;
 
     public bool HasUpdate => Available is not null && Phase != AppUpdatePhase.Closing;
 
@@ -67,6 +74,13 @@ public sealed partial class AppUpdateState : ObservableObject
     };
 
     public void GateChanged() => OnPropertyChanged(nameof(Block));
+
+    public void PermissionChanged()
+    {
+        OnPropertyChanged(nameof(IsWithdrawn));
+        OnPropertyChanged(nameof(Available));
+        OnPropertyChanged(nameof(HasUpdate));
+    }
 
     public async Task CheckAsync(CancellationToken cancellationToken)
     {

@@ -1,6 +1,11 @@
+using FrogLock.Core.Common;
+
 namespace FrogLock.Core.Deployment;
 
-public sealed record ManagedManifest(string OperationId, IReadOnlyList<ManifestEntry> Files);
+public sealed record ManagedManifest(string OperationId, IReadOnlyList<ManifestEntry> Files)
+{
+    public IEnumerable<Sha256> Artifacts => Files.Select(file => Sha256.TryParse(file.Sha256, out var artifact) ? artifact : null).OfType<Sha256>();
+}
 
 public sealed record ManifestEntry(string Path, string Sha256, FileIdentity Identity);
 

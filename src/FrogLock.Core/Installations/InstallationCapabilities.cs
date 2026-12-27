@@ -8,5 +8,9 @@ public sealed record InstallationCapabilities(Capability Apply, Capability Launc
 
     public const string LaunchKey = "installation.launch";
 
+    public const string ConfigKey = "installation.config";
+
+    public Capability Config { get; init; } = Apply with { Key = ConfigKey };
+
     public bool RequiresClosedDeclaration => Apply.IsAvailable && Game == GameRunState.Unknown;
 }

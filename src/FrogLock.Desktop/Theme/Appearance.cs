@@ -1,5 +1,7 @@
+using System.Globalization;
 using Avalonia;
 using Avalonia.Animation;
+using Avalonia.Media;
 using FrogLock.Core.Settings;
 
 namespace FrogLock.Desktop.Theme;
@@ -13,10 +15,16 @@ public sealed record Appearance(ThemePreference Theme, ContrastPreference Contra
         "RowHeightComfortable", "NavItemHeight", "IconRow", "IconBar", "IconMark", "IconPlate", "BrandMarkSize", "BrandWordmarkHeight",
         "FontSizeDisplay", "FontSizeCardTitle", "FontSizeStat", "LineHeightDisplay", "LineHeightCardTitle", "LineHeightStat", "ActivityCardHeight",
         "DownloadsHistoryMinWidth", "DownloadsSizeWidth",
-        "LibraryCardHeight", "LibraryListRowHeight", "FontSizeRank",
-        "StatsMatchRowHeight", "StatsHeroRowHeight", "StatsTimeWidth", "StatsCountWidth", "StatsDifferenceWidth", "StatsPairMinWidth", "StatsAsideMinWidth",
-        "StatsTabsMinWidth", "StatsTrioMinWidth", "StatsFigureMinWidth", "StatsRivalMinWidth", "StatsStripMinWidth", "StatsRankedMinWidth",
+        "LibraryCardHeight", "ProfileModCardHeight", "LoadOrderRowHeight", "LibraryListRowHeight", "FontSizeRank",
+        "StatsHeroRowHeight", "StatsTimeWidth", "StatsCountWidth", "StatsDifferenceWidth", "StatsPairMinWidth", "StatsAsideMinWidth",
+        "StatsTrioMinWidth", "StatsFigureMinWidth", "StatsRivalMinWidth",
+        "FontSizeStatsTitle", "FontSizeStatsFigure", "FontSizeStatsTeam", "FontSizeStatsPlace", "FontSizeStatsHero", "FontSizeStatsPlayer", "FontSizeStatsBig",
+        "FontSizeStatsKills", "FontSizeStatsLine", "StatsSoulsWidth", "StatsValueWidth", "StatsStandingWidth", "StatsStripMinWidth", "StatsTeamMinWidth", "ConfigNowWidth", "StatsPlacesMinWidth", "StatsNumbersMinWidth", "StatsGutter", "StatsPlaceWidth",
+        "HomeStatusHeight", "HomeStatusTallHeight", "HomeStatusTallBelow", "HomeWaitingTallWidth", "HomeStatusProfileRoom", "HomeBannerTitleLine", "HomeTabLabelMinWidth", "HomeHeaderRoom",
+        "SettingsIconSize", "SettingsWordsMinWidth", "SettingsShareSizeWidth",
     ];
+
+    private const string StatsLeanStyle = "StatsLeanStyle";
 
     private const string ScrollBarsAutoHide = "ScrollBarsAutoHide";
 
@@ -51,6 +59,7 @@ public sealed record Appearance(ThemePreference Theme, ContrastPreference Contra
         ArgumentNullException.ThrowIfNull(application);
         application.RequestedThemeVariant = HighContrast.VariantFor(application.PlatformSettings?.GetColorValues(), Theme, Contrast);
         ScaleText(application);
+        StraightenText(application);
         if (Motion == MotionPreference.Reduced)
         {
             application.Resources[ScrollBarsAutoHide] = false;
@@ -78,6 +87,18 @@ public sealed record Appearance(ThemePreference Theme, ContrastPreference Contra
             {
                 application.Resources[key] = Token(application, key) * factor;
             }
+        }
+    }
+
+    private static void StraightenText(Application application)
+    {
+        if (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName is "zh" or "ja" or "ko")
+        {
+            application.Resources[StatsLeanStyle] = FontStyle.Normal;
+        }
+        else
+        {
+            application.Resources.Remove(StatsLeanStyle);
         }
     }
 

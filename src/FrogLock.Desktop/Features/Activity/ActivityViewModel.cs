@@ -14,6 +14,7 @@ using FrogLock.Desktop.Controls;
 using FrogLock.Desktop.Features.Explore;
 using FrogLock.Desktop.Features.Launch;
 using FrogLock.Desktop.Features.Library;
+using FrogLock.Desktop.Features.ModDetail;
 using FrogLock.Desktop.Localization;
 using FrogLock.Desktop.Navigation;
 using FrogLock.Desktop.Shell;
@@ -106,6 +107,15 @@ public sealed partial class ActivityViewModel(
     public ActivityRow? SelectedRow => IsAttentionTab ? SelectedAttention : SelectedInProgress;
 
     public bool ShowsRowHint => ShowsTabs && SelectedRow is null && (IsAttentionTab ? !IsAttentionEmpty : !IsEmpty);
+
+    internal override void ReturnToStart()
+    {
+        Notice = null;
+        SelectedInProgress = null;
+        SelectedAttention = null;
+        _pickedTab = null;
+        Show(state.Snapshot);
+    }
 
     protected override void OnActivated(CancellationToken loads)
     {
@@ -301,6 +311,13 @@ public sealed partial class ActivityViewModel(
             };
         }
 
+        if (operation.Kind == OperationKind.Autoexec || operation.Kind == OperationKind.ConVars)
+        {
+            return new ActivityRow(operation.Id, TitleOf(operation, snapshot), running ? StatusKind.InProgress : StatusKind.Unchecked,
+                running ? Strings.Common_InProgress : Strings.Activity_Queued,
+                operation.Kind == OperationKind.ConVars ? Strings.Activity_SaveConVarsDetail : Strings.Activity_SaveAutoexecDetail, null, null);
+        }
+
         var deploying = operation.Kind.WritesGame;
         var phase = !running ? Strings.Activity_Queued
             : deploying ? progress is { Total: > 0 } ? Localized.Format(Strings.Activity_ApplyingStepOf, progress.Completed, progress.Total) : Strings.Activity_Preparing
@@ -419,6 +436,13 @@ public sealed partial class ActivityViewModel(
     {
         var reason = operation.Failure is { } failure ? FailureTexts.Of(failure)
             : operation.State == OperationState.Interrupted ? Strings.Activity_ItWasInterruptedBecauseFrogLock : Strings.Activity_FailedWithNoRecordedReason;
+        if ((operation.Kind == OperationKind.Autoexec || operation.Kind == OperationKind.ConVars)
+            && operation.Failure?.Code is not (FailureCode.AutoexecUnfinishedOperation or FailureCode.ConVarsUnfinishedOperation))
+        {
+            return new ActivityRow(operation.Id, TitleOf(operation, snapshot), StatusKind.Failed, Strings.Activity_NotSaved, reason, Strings.Activity_ViewConfig,
+                new RelayCommand(() => navigator.NavigateTo(new ConfigRoute())));
+        }
+
         return operation.Kind.WritesGame && recovery.IsPending
             ? new ActivityRow(operation.Id, TitleOf(operation, snapshot), StatusKind.Failed, Strings.Activity_Halffinished, reason, Strings.Activity_ViewRecovery,
                 new RelayCommand(() => overlays.Open(new RecoveryRoute())))
@@ -452,8 +476,14 @@ public sealed partial class ActivityViewModel(
         WithdrawnFrom(operation, snapshot) is null ? Strings.Common_Retry : Strings.Downloads_ChooseFile;
 
     private IRelayCommand Again(Operation operation, AppSnapshot snapshot) => WithdrawnFrom(operation, snapshot) is { } item
-        ? new RelayCommand(() => overlays.Open(new FilePickerRoute(item, null)))
+        ? new RelayCommand(() => ChooseFile(item))
         : new AsyncRelayCommand(() => RetryAsync(operation.Id));
+
+    private void ChooseFile(ProviderItemId item)
+    {
+        navigator.NavigateTo(new ModDetailRoute(item));
+        (navigator.Current as ModDetailViewModel)?.ShowFiles();
+    }
 
     private static ProviderItemId? WithdrawnFrom(Operation operation, AppSnapshot snapshot) =>
         RunDownload.IsNoLongerOffered(operation.Failure) ? snapshot.DownloadOf(operation)?.Source.Item : null;
@@ -504,6 +534,16 @@ public sealed partial class ActivityViewModel(
         if (operation.Kind == OperationKind.Remount)
         {
             return Strings.Activity_RestoreAddons;
+        }
+
+        if (operation.Kind == OperationKind.Autoexec)
+        {
+            return Strings.Activity_SaveAutoexec;
+        }
+
+        if (operation.Kind == OperationKind.ConVars)
+        {
+            return Strings.Activity_SaveConVars;
         }
 
         try

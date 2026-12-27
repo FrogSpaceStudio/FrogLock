@@ -1,3 +1,4 @@
+using FrogLock.Core.Common;
 using FrogLock.Core.Deployment;
 using FrogLock.Core.Inspection;
 using FrogLock.Core.Library;
@@ -40,13 +41,7 @@ public sealed record EntryDetails(
 
     public bool IsLocal { get; init; }
 
-    public string? InstalledVersion { get; init; }
-
     public string? NoVersionReason { get; init; }
-
-    public string Size { get; init; } = "";
-
-    public string Imported { get; init; } = "";
 
     public string Installed { get; init; } = "";
 
@@ -64,16 +59,17 @@ public sealed class LibraryDetails(ILibraryStore library, IInspectionStore inspe
 {
     private const int ListedRevisions = 20;
 
-    public EntryDetails? Read(Guid entryId, ActivateEntry? activate = null)
+    public EntryDetails? Read(Guid entryId, ActivateEntry? activate = null, Sha256? package = null)
     {
-        if (library.Find(entryId) is not { } entry)
+        if (library.Find(entryId) is not { } entry || (package is not null && !entry.Packages.Contains(package)))
         {
             return null;
         }
 
+        package ??= entry.Package;
         var current = worker.Inspector;
-        var report = inspections.FindReport(entry.Package, current);
-        var decisions = inspections.DecisionsFor(entry.Package);
+        var report = inspections.FindReport(package, current);
+        var decisions = inspections.DecisionsFor(package);
         var trust = TrustDecision.StateOf(decisions, current);
         var decided = decisions.Where(decision => decision.Inspector == current).MaxBy(decision => decision.DecidedAt);
         var (kind, outcome) = OutcomeOf(report, current);
@@ -81,7 +77,7 @@ public sealed class LibraryDetails(ILibraryStore library, IInspectionStore inspe
             entry.Id,
             entry.Name,
             entry.Release is { } release ? Provenance(release) : entry.AdoptedFrom is { } adopted ? Localized.Format(Strings.Library_AdoptedFrom, adopted) : entry.Origin,
-            entry.Package.Hex,
+            package.Hex,
             report,
             trust,
             kind,
@@ -101,15 +97,7 @@ public sealed class LibraryDetails(ILibraryStore library, IInspectionStore inspe
                 : null)
         {
             IsLocal = entry.Release is null,
-            InstalledVersion = entry.Release?.Version,
-            NoVersionReason = entry.Release switch
-            {
-                { Version: not null } => null,
-                not null => Strings.Library_NoVersionDeclaredByThe,
-                null => Strings.Library_NotApplicableItIsA,
-            },
-            Size = Formats.Size(entry.Sets.Sum(set => set.Size)),
-            Imported = Formats.LongDate(entry.ImportedAt),
+            NoVersionReason = entry.Release is { Version: null } ? Strings.Library_NoVersionDeclaredByThe : null,
             Installed = entry.Release is { } installed
                 ? Localized.Format(Strings.Library_InstalledOnFrom, Formats.LongDate(installed.InstalledAt), installed.Item.Provider, installed.Item.Section, installed.Item.Id)
                 : entry.AdoptedFrom is { } from
@@ -121,14 +109,14 @@ public sealed class LibraryDetails(ILibraryStore library, IInspectionStore inspe
         };
     }
 
-    public string? ReviewReasonOf(Guid entryId)
-    {
-        if (library.Find(entryId) is not { } entry)
-        {
-            return null;
-        }
+    public string? ReviewReasonOf(Guid entryId) => library.Find(entryId) is { } entry ? ReviewReasonOf(entry.Package) : null;
 
-        if (inspections.FindReport(entry.Package, worker.Inspector) is not { } report)
+    public string? ReviewReasonOf(Guid entryId, Sha256 package) =>
+        library.Find(entryId) is { } entry && entry.Packages.Contains(package) ? ReviewReasonOf(package) : null;
+
+    private string ReviewReasonOf(Sha256 package)
+    {
+        if (inspections.FindReport(package, worker.Inspector) is not { } report)
         {
             return Strings.Library_ReasonNoReport;
         }
@@ -136,7 +124,6 @@ public sealed class LibraryDetails(ILibraryStore library, IInspectionStore inspe
         var kinds = report.Findings.Where(finding => finding.RequiresReview).Select(finding => finding.Kind).ToHashSet();
         return kinds.Contains(FindingKind.Binary) ? Strings.Library_ReasonProgram
             : kinds.Contains(FindingKind.Script) ? Strings.Library_ReasonScript
-            : kinds.Count > 0 ? Strings.Library_ReasonInterfaceCode
             : Strings.Library_ReasonNotDecided;
     }
 
@@ -217,7 +204,7 @@ public sealed class LibraryDetails(ILibraryStore library, IInspectionStore inspe
         FindingKind.Script => Strings.Library_SystemScript,
         FindingKind.Binary => Strings.Library_ExecutableOrLibrary,
         FindingKind.GameScript => Strings.Library_GameInterfaceScript,
-        FindingKind.GameLayout => finding.RequiresReview ? Strings.Library_GameInterfaceLayout : Strings.Library_GameInterfaceStyle,
+        FindingKind.GameLayout => finding.IsStyle ? Strings.Library_GameInterfaceStyle : Strings.Library_GameInterfaceLayout,
         _ => Strings.Library_OtherFileSetAsideAnd,
     };
 

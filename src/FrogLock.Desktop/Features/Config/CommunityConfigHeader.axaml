@@ -1,0 +1,48 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:config="using:FrogLock.Desktop.Features.Config"
+             x:Class="FrogLock.Desktop.Features.Config.CommunityConfigHeader"
+             x:DataType="config:CommunityConfigViewModel">
+  <StackPanel Spacing="{DynamicResource Space3}">
+    <StackPanel>
+      <TextBlock Classes="line muted" TextWrapping="Wrap" Text="{Binding Origin}" IsVisible="{Binding HasConfig}" />
+      <TextBlock Classes="line muted" TextWrapping="Wrap" Text="{Binding CatalogText}" IsVisible="{Binding HasConfig}" />
+      <TextBlock Classes="line strong" TextWrapping="Wrap" Text="{Binding OtherText}" IsVisible="{Binding OtherText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    </StackPanel>
+
+    <Border Name="NoticeRegion" Classes="event-line" IsVisible="{Binding AsksFirst}">
+      <StackPanel Spacing="{DynamicResource Space2}">
+        <ContentControl Theme="{DynamicResource FocusableText}" AutomationProperties.Name="{x:Static loc:Strings.Config_FirstTime}">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
+            <Viewbox Classes="glyph first-line" AutomationProperties.AccessibilityView="Raw"><Path Data="{DynamicResource IconTriangle}" /></Viewbox>
+            <TextBlock Grid.Column="1" Classes="line" TextWrapping="Wrap" Text="{x:Static loc:Strings.Config_FirstTime}" />
+          </Grid>
+        </ContentControl>
+        <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+          <Button Classes="accent" Content="{x:Static loc:Strings.Config_Apply}" Command="{Binding ApplyAfterNoticeCommand}" />
+          <Button Content="{x:Static loc:Strings.Config_NotNow}" Command="{Binding NotNowCommand}" />
+        </WrapPanel>
+      </StackPanel>
+    </Border>
+
+    <WrapPanel Name="Actions" ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+      <Button Name="ApplyButton" Classes.accent="{Binding !$parent[config:ConfigView].((config:ConfigViewModel)DataContext).ShowsPermission}"
+              Content="{x:Static loc:Strings.Config_ApplyConfig}" Command="{Binding ApplyCommand}" IsVisible="{Binding ShowsApply}" />
+      <Button Name="RemoveButton" Content="{x:Static loc:Strings.Config_Remove}" Command="{Binding RemoveCommand}" IsVisible="{Binding ShowsRemove}" />
+      <Button Command="{Binding OpenLinkCommand}" IsVisible="{Binding HasConfig}" AutomationProperties.Name="{x:Static loc:Strings.Config_ViewOnGitHub}">
+        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+          <Viewbox Classes="glyph small"><Path Data="{DynamicResource IconExternal}" /></Viewbox>
+          <TextBlock Text="{x:Static loc:Strings.Config_ViewOnGitHub}" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+    </WrapPanel>
+
+    <StackPanel Spacing="{DynamicResource Space1}" IsVisible="{Binding Address, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <Border Classes="copyable">
+        <SelectableTextBlock Classes="code" Text="{Binding Address}" />
+      </Border>
+      <TextBlock Classes="line strong" TextWrapping="Wrap" Text="{x:Static loc:Strings.ModDetail_TheBrowserDidNotOpen}" AutomationProperties.LiveSetting="Polite" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

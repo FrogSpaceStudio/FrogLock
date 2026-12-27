@@ -22,7 +22,7 @@ public sealed partial class PickerRow : ObservableObject
         IsChecked = isChecked;
     }
 
-    public bool IsSet { get; private init; }
+    public bool IsSet => Set is not null;
 
     public string Name { get; }
 
@@ -32,33 +32,15 @@ public sealed partial class PickerRow : ObservableObject
 
     public StatusKind State { get; }
 
-    public string StateText => Set is null || !CanToggle ? _stateText : IsCurrent ? Strings.FilePicker_Current : IsChecked ? Strings.Common_Chosen : Strings.FilePicker_Available;
+    public string StateText => !IsSet ? _stateText : IsChecked ? Strings.Common_Chosen : Strings.FilePicker_Available;
 
     public bool CanToggle { get; }
 
     public bool ShowsBox => CanToggle || IsSet;
 
-    public bool ShowsState => IsCurrent || !CanToggle;
-
-    public bool ReservesState { get; internal set; }
-
-    public bool ShowsDate { get; internal set; }
-
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(AccessibleName), nameof(StateText))]
     public partial bool IsChecked { get; set; }
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(RankText), nameof(OrderName))]
-    public partial int Rank { get; set; }
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(OrderName))]
-    public partial int RankOf { get; set; }
-
-    public string RankText => Rank > 0 ? Rank.ToString(System.Globalization.CultureInfo.CurrentCulture) : "";
-
-    public string OrderName => Localized.Format(Strings.FilePicker_OrderRow, Rank, RankOf, Name);
 
     public DownloadableFile? File { get; private init; }
 
@@ -66,10 +48,8 @@ public sealed partial class PickerRow : ObservableObject
 
     public Sha256? Package { get; private init; }
 
-    public bool IsCurrent { get; private init; }
-
     public string AccessibleName => IsSet
-        ? Localized.Format(Strings.FilePicker_Set, Name, Size, StateText, (IsChecked ? Strings.FilePicker_ChosenForUse : CanToggle ? Strings.FilePicker_NotChosenSpaceChoosesIt : Strings.FilePicker_CannotBeChosen))
+        ? Localized.Format(Strings.FilePicker_Set, Name, Size, StateText, IsChecked ? Strings.FilePicker_ChosenForUse : Strings.FilePicker_NotChosenSpaceChoosesIt)
         : Localized.Format(Strings.FilePicker_File, Name, Size, Date, StateText, (CanToggle ? IsChecked ? Strings.FilePicker_MarkedForDownload : Strings.FilePicker_NotMarkedSpaceMarksIt : ""));
 
     public static PickerRow Downloadable(DownloadableFile file) => file.IsRar
@@ -83,21 +63,13 @@ public sealed partial class PickerRow : ObservableObject
         new(name, Formats.Size(size), DateOf(added), approved ? StatusKind.Prepared : StatusKind.ReviewRequired,
             approved ? Strings.FilePicker_Downloaded : Strings.Common_ReviewRequired, canToggle: false, isChecked: true) { Package = package };
 
-    public static PickerRow Choice(VpkSet set, bool current) =>
-        new(NameOf(set.Members.Select(member => (member.Label, member.Chunk)).ToList()), Formats.Size(set.Size), "",
-            StatusKind.Prepared, Strings.FilePicker_Available, canToggle: true, isChecked: current) { Set = set, IsSet = true, IsCurrent = current };
+    public static PickerRow Choice(VpkSet set) =>
+        new(NameOf(set), Formats.Size(set.Size), "", StatusKind.Prepared, Strings.FilePicker_Available, canToggle: true, isChecked: false) { Set = set };
 
-    public static PickerRow Incomplete(IReadOnlyList<(IReadOnlyList<string> Label, int? Chunk)> files, long size, int missing) =>
-        new(NameOf(files), Formats.Size(size), "", StatusKind.MissingContent,
-            missing == 1 ? Strings.FilePicker_OnePartMissing : Localized.Format(Strings.FilePicker_PartsMissing, missing), canToggle: false, isChecked: false)
-        {
-            IsSet = true,
-        };
-
-    private static string NameOf(IReadOnlyList<(IReadOnlyList<string> Label, int? Chunk)> files)
+    private static string NameOf(VpkSet set)
     {
-        var first = files.Count > 0 && files[0].Label.Count > 0 ? string.Join('/', files[0].Label) : Strings.FilePicker_TheFileItself;
-        var chunks = files.Count(file => file.Chunk is not null);
+        var first = set.Members is [{ Label.Count: > 0 } member, ..] ? string.Join('/', member.Label) : Strings.FilePicker_TheFileItself;
+        var chunks = set.Members.Count(part => part.Chunk is not null);
         return chunks switch
         {
             0 => first,

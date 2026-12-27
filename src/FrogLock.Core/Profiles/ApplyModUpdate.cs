@@ -2,11 +2,10 @@ using FrogLock.Core.Common;
 using FrogLock.Core.Deployment;
 using FrogLock.Core.Library;
 using FrogLock.Core.Library.Updates;
-using FrogLock.Core.Store;
 
 namespace FrogLock.Core.Profiles;
 
-public sealed class ApplyModUpdate(IProfileStore profiles, ILibraryStore library, AcceptUpdate accept, IBlobStore blobs, IWriteBatch writes, TimeProvider time)
+public sealed class ApplyModUpdate(IProfileStore profiles, ILibraryStore library, AcceptUpdate accept, IWriteBatch writes, TimeProvider time)
 {
     public Task<ModUpdateApplied> ExecuteAsync(Guid entryId, IReadOnlyList<Guid>? setIds, CancellationToken cancellationToken)
     {
@@ -36,11 +35,6 @@ public sealed class ApplyModUpdate(IProfileStore profiles, ILibraryStore library
                     DateTimeOffset.FromUnixTimeMilliseconds(now.ToUnixTimeMilliseconds()), OperationId: null, items,
                     Note: $"Actualización de «{update.After.Name}»{(update.After.Release?.Version is { } version ? $" a la versión {version}" : "")}");
                 profiles.AddRevision(batch, revision);
-                foreach (var artifact in revision.Artifacts)
-                {
-                    blobs.AddReference(batch, new ArtifactRef(artifact, revision.Holder));
-                }
-
                 revisions.Add(revision);
             }
 

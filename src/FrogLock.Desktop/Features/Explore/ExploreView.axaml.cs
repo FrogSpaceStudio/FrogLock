@@ -55,6 +55,13 @@ public sealed partial class ExploreView : UserControl
                 }
             }, DispatcherPriority.Loaded);
         };
+        Results.AddHandler(ScrollViewer.ScrollChangedEvent, (_, _) =>
+        {
+            if (_explore is { } explore)
+            {
+                explore.IsScrolled = Results.ScrollOffset > 0;
+            }
+        });
         DetachedFromVisualTree += (_, _) =>
         {
             if (_explore is { } explore)

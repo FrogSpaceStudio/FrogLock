@@ -39,6 +39,9 @@ internal static unsafe partial class FileSystem
     public const int ErrorUnableToMoveReplacement2 = 1177;
 
     private const int FileDispositionInfo = 4;
+    private const int FileDispositionInfoEx = 21;
+    private const uint FileDispositionFlagDelete = 0x1;
+    private const uint FileDispositionFlagPosixSemantics = 0x2;
     private const uint MoveFileReplaceExisting = 0x1;
     private const uint MoveFileWriteThrough = 0x8;
     private const uint FileReadOnlyVolume = 0x0008_0000;
@@ -109,6 +112,15 @@ internal static unsafe partial class FileSystem
     {
         byte deleteFile = 1;
         if (!SetFileInformationByHandle(handle, FileDispositionInfo, &deleteFile, sizeof(byte)))
+        {
+            throw Failure(Marshal.GetLastPInvokeError(), "SetFileInformationByHandle", "");
+        }
+    }
+
+    public static void DeleteFreeingName(SafeFileHandle handle)
+    {
+        var flags = FileDispositionFlagDelete | FileDispositionFlagPosixSemantics;
+        if (!SetFileInformationByHandle(handle, FileDispositionInfoEx, &flags, sizeof(uint)))
         {
             throw Failure(Marshal.GetLastPInvokeError(), "SetFileInformationByHandle", "");
         }

@@ -10,6 +10,7 @@ using FrogLock.Core.Operations;
 using FrogLock.Core.Profiles;
 using FrogLock.Core.Settings;
 using FrogLock.Desktop.Controls;
+using FrogLock.Desktop.Features.ModFiles;
 using FrogLock.Desktop.Features.Profiles;
 using FrogLock.Desktop.Localization;
 using FrogLock.Desktop.Navigation;
@@ -19,8 +20,8 @@ namespace FrogLock.Desktop.Features.Explore;
 
 public sealed partial class CollectionViewModel(ProviderItemId collection, ReadCollectionItems read, GetCategories categories, GetCardFacts facts,
     CollectionInstalls installs, IProfileStore profiles, CurrentSettings settings, AppState state, InstallationState installations,
-    INavigator navigator, Overlays overlays, OperationQueue queue, CatalogAccess access, RequestThumbnail? thumbnails = null,
-    GetCollectionCover? covers = null) : ScreenViewModel
+    INavigator navigator, Overlays overlays, OperationQueue queue, CatalogAccess access, DownloadRecommended download, RequestThumbnail? thumbnails = null,
+    GetCollectionCover? covers = null, SoundPlayer? sounds = null) : ScreenViewModel
 {
     private readonly ObservableCollection<CollectionTab> _tabs =
         [new(CollectionShow.All), new(CollectionShow.NotDownloaded), new(CollectionShow.InMyMods)];
@@ -33,6 +34,7 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
     private CatalogItem? _item;
     private bool _startWhenRead;
     private AdultContentPolicy _policy;
+    private CancellationToken _loads;
 
     public ObservableCollection<CatalogCard> Cards { get; } = [];
 
@@ -167,6 +169,7 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
 
     protected override void OnActivated(CancellationToken loads)
     {
+        _loads = loads;
         state.PropertyChanged += OnStateChanged;
         installations.PropertyChanged += OnInstallationChanged;
         installs.Changed += OnInstallsChanged;
@@ -188,17 +191,12 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
         installations.PropertyChanged -= OnInstallationChanged;
         installs.Changed -= OnInstallsChanged;
         queue.ProgressChanged -= OnProgress;
+        sounds?.Stop();
         _startWhenRead = false;
     }
 
     [RelayCommand]
-    private void Back()
-    {
-        if (!navigator.GoBack())
-        {
-            navigator.NavigateTo(new ExploreRoute());
-        }
-    }
+    private void Back() => navigator.Leave();
 
     [RelayCommand]
     private void Retry() => Loading = LoadAsync(CancellationToken.None);
@@ -206,8 +204,17 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
     [RelayCommand]
     private void Open(CatalogCard card) => navigator.NavigateTo(new ModDetailRoute(card.Item.Id));
 
-    [RelayCommand]
-    private void DownloadOne(CatalogCard card) => overlays.Open(new FilePickerRoute(card.Item.Id, null));
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task PlayAsync(CatalogCard card) => sounds?.ToggleAsync(card) ?? Task.CompletedTask;
+
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private async Task DownloadOneAsync(CatalogCard card)
+    {
+        if (!await download.ExecuteAsync(card, _loads))
+        {
+            navigator.NavigateTo(new ModDetailRoute(card.Item.Id));
+        }
+    }
 
     [RelayCommand]
     private void ViewQueue() => navigator.NavigateTo(new ActivityRoute());
@@ -380,6 +387,7 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
     private void Mark(OwnProfile own)
     {
         CardStates.Mark(Cards, state.Snapshot, own.Entries, installs.HoldsOf(collection));
+        download.Mark(Cards);
         Place(own);
         Arrange();
     }
@@ -442,6 +450,7 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
             Shown.RemoveAt(Shown.Count - 1);
         }
 
+        sounds?.StopUnlessIn(Shown);
         OnPropertyChanged(nameof(HasNoMatches));
     }
 

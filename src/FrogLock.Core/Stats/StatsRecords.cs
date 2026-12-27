@@ -2,7 +2,14 @@ namespace FrogLock.Core.Stats;
 
 public sealed record PlayerCard(SteamAccountId Account, string Name, Uri? Avatar, int? MatchesLast30Days = null, Uri? LargeAvatar = null);
 
-public sealed record HeroInfo(int Id, string Name, Uri? Head, Uri? Portrait, Uri? Backdrop);
+public sealed record HeroInfo(int Id, string Name, Uri? Head, Uri? Portrait, Uri? Backdrop)
+{
+    public IReadOnlyList<string> Abilities { get; init; } = [];
+}
+
+public sealed record AbilityInfo(long Id, string Name, Uri? Icon);
+
+public sealed record TeamNames(string Amber, string Sapphire);
 
 public sealed record ItemInfo(long Id, string Name, Uri? Image, int Tier);
 

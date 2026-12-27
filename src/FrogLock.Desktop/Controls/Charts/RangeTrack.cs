@@ -6,7 +6,12 @@ namespace FrogLock.Desktop.Controls.Charts;
 
 public sealed class RangeTrack : Control
 {
-    internal const double DotRadius = 5;
+    internal const double DotRadius = 7;
+
+    private const double Ring = 2;
+
+    private const double TrackHeight = 6;
+    private const double TickHeight = 12;
 
     public static readonly StyledProperty<double> ValueProperty =
         AvaloniaProperty.Register<RangeTrack, double>(nameof(Value), double.NaN);
@@ -14,14 +19,14 @@ public sealed class RangeTrack : Control
     public static readonly StyledProperty<double> ReferenceProperty =
         AvaloniaProperty.Register<RangeTrack, double>(nameof(Reference), double.NaN);
 
+    public static readonly StyledProperty<double> CenterProperty =
+        AvaloniaProperty.Register<RangeTrack, double>(nameof(Center), double.NaN);
+
     public static readonly StyledProperty<double> BandLowProperty =
         AvaloniaProperty.Register<RangeTrack, double>(nameof(BandLow), double.NaN);
 
     public static readonly StyledProperty<double> BandHighProperty =
         AvaloniaProperty.Register<RangeTrack, double>(nameof(BandHigh), double.NaN);
-
-    public static readonly StyledProperty<bool> ShowSegmentProperty =
-        AvaloniaProperty.Register<RangeTrack, bool>(nameof(ShowSegment));
 
     public static readonly StyledProperty<IBrush?> TrackBrushProperty =
         AvaloniaProperty.Register<RangeTrack, IBrush?>(nameof(TrackBrush));
@@ -32,13 +37,19 @@ public sealed class RangeTrack : Control
     public static readonly StyledProperty<IBrush?> TickBrushProperty =
         AvaloniaProperty.Register<RangeTrack, IBrush?>(nameof(TickBrush));
 
+    public static readonly StyledProperty<IBrush?> CenterBrushProperty =
+        AvaloniaProperty.Register<RangeTrack, IBrush?>(nameof(CenterBrush));
+
     public static readonly StyledProperty<IBrush?> ValueBrushProperty =
         AvaloniaProperty.Register<RangeTrack, IBrush?>(nameof(ValueBrush));
 
+    public static readonly StyledProperty<IBrush?> RingBrushProperty =
+        AvaloniaProperty.Register<RangeTrack, IBrush?>(nameof(RingBrush));
+
     static RangeTrack()
     {
-        AffectsRender<RangeTrack>(ValueProperty, ReferenceProperty, BandLowProperty, BandHighProperty, ShowSegmentProperty, TrackBrushProperty,
-            BandBrushProperty, TickBrushProperty, ValueBrushProperty);
+        AffectsRender<RangeTrack>(ValueProperty, ReferenceProperty, CenterProperty, BandLowProperty, BandHighProperty, TrackBrushProperty,
+            BandBrushProperty, TickBrushProperty, CenterBrushProperty, ValueBrushProperty, RingBrushProperty);
     }
 
     public double Value
@@ -53,6 +64,12 @@ public sealed class RangeTrack : Control
         set => SetValue(ReferenceProperty, value);
     }
 
+    public double Center
+    {
+        get => GetValue(CenterProperty);
+        set => SetValue(CenterProperty, value);
+    }
+
     public double BandLow
     {
         get => GetValue(BandLowProperty);
@@ -63,12 +80,6 @@ public sealed class RangeTrack : Control
     {
         get => GetValue(BandHighProperty);
         set => SetValue(BandHighProperty, value);
-    }
-
-    public bool ShowSegment
-    {
-        get => GetValue(ShowSegmentProperty);
-        set => SetValue(ShowSegmentProperty, value);
     }
 
     public IBrush? TrackBrush
@@ -89,10 +100,22 @@ public sealed class RangeTrack : Control
         set => SetValue(TickBrushProperty, value);
     }
 
+    public IBrush? CenterBrush
+    {
+        get => GetValue(CenterBrushProperty);
+        set => SetValue(CenterBrushProperty, value);
+    }
+
     public IBrush? ValueBrush
     {
         get => GetValue(ValueBrushProperty);
         set => SetValue(ValueBrushProperty, value);
+    }
+
+    public IBrush? RingBrush
+    {
+        get => GetValue(RingBrushProperty);
+        set => SetValue(RingBrushProperty, value);
     }
 
     internal static double X(double position, double width) =>
@@ -107,28 +130,28 @@ public sealed class RangeTrack : Control
         var scale = ChartGeometry.Scaling(this);
         var width = Bounds.Width;
         var middle = Math.Floor(Bounds.Height / 2);
-        context.FillRectangle(TrackBrush ?? Brushes.Transparent, ChartGeometry.Snap(new Rect(DotRadius, middle - 1, Math.Max(0, width - (2 * DotRadius)), 2), scale));
+        var top = middle - (TrackHeight / 2);
+        context.DrawRectangle(TrackBrush, null, ChartGeometry.Snap(new Rect(0, top, width, TrackHeight), scale), TrackHeight / 2, TrackHeight / 2);
         if (Band(BandLow, BandHigh, width) is var (left, right))
         {
-            context.DrawRectangle(BandBrush, null, ChartGeometry.Snap(new Rect(left, middle - 3, Math.Max(0, right - left), 6), scale), 3, 3);
+            context.DrawRectangle(BandBrush, null, ChartGeometry.Snap(new Rect(left, top, Math.Max(0, right - left), TrackHeight), scale), TrackHeight / 2, TrackHeight / 2);
+        }
+
+        if (ChartGeometry.IsNumber(Center))
+        {
+            context.FillRectangle(CenterBrush ?? Brushes.Transparent, ChartGeometry.Snap(new Rect(X(Center, width) - 0.5, middle - (TickHeight / 2), 1, TickHeight), scale));
         }
 
         if (ChartGeometry.IsNumber(Reference))
         {
-            var tick = X(Reference, width);
-            if (ShowSegment && ChartGeometry.IsNumber(Value))
-            {
-                var value = X(Value, width);
-                context.FillRectangle(ValueBrush ?? Brushes.Transparent,
-                    ChartGeometry.Snap(new Rect(Math.Min(tick, value), middle - 1, Math.Abs(value - tick), 2), scale));
-            }
-
-            context.FillRectangle(TickBrush ?? Brushes.Transparent, ChartGeometry.Snap(new Rect(tick - 1, middle - 6, 2, 12), scale));
+            context.FillRectangle(TickBrush ?? Brushes.Transparent, ChartGeometry.Snap(new Rect(X(Reference, width) - 1, middle - (TickHeight / 2), 2, TickHeight), scale));
         }
 
         if (ChartGeometry.IsNumber(Value))
         {
-            context.DrawEllipse(ValueBrush, null, new Point(X(Value, width), middle), DotRadius, DotRadius);
+            var dot = new Point(X(Value, width), middle);
+            context.DrawEllipse(RingBrush, null, dot, DotRadius + Ring, DotRadius + Ring);
+            context.DrawEllipse(ValueBrush, null, dot, DotRadius, DotRadius);
         }
     }
 }

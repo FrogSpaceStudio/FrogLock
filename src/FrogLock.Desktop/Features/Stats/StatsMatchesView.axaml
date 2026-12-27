@@ -27,85 +27,116 @@
     </ResourceDictionary>
   </UserControl.Resources>
 
-  <StackPanel Spacing="{DynamicResource Space3}">
+  <StackPanel Spacing="{DynamicResource Space4}">
     <Border Classes="card">
       <StackPanel Spacing="{DynamicResource Space2}">
-        <Grid ColumnDefinitions="*,Auto">
-          <TextBlock Classes="panel-title" Text="{x:Static loc:Strings.Stats_PeriodAtAGlance}" />
-          <TextBlock Grid.Column="1" Classes="mono muted" Text="{Binding Summary}" />
-        </Grid>
-        <charts:ResultStrip Height="{DynamicResource StatsStripHeight}" Results="{Binding Strip}" AutomationProperties.Name="{Binding Summary}" />
-        <Grid ColumnDefinitions="*,*">
-          <TextBlock Classes="meta muted" Text="{x:Static loc:Strings.Stats_PeriodStart}" />
-          <TextBlock Grid.Column="1" Classes="meta muted" HorizontalAlignment="Right" Text="{x:Static loc:Strings.Stats_Today}" />
+        <WrapPanel ItemSpacing="{DynamicResource Space4}" LineSpacing="{DynamicResource Space2}" ItemsAlignment="Justify">
+          <WrapPanel ItemSpacing="{DynamicResource Space2}">
+              <TextBlock Classes="block-title" Text="{x:Static loc:Strings.Stats_PeriodAtAGlance}" />
+              <TextBlock Classes="sub" VerticalAlignment="Bottom" Text="{Binding Subtitle}" />
+            </WrapPanel>
+          <ItemsControl ItemsSource="{Binding Figures}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel LineSpacing="{DynamicResource Space1}" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="stats:StatsFigure">
+                <Border Classes="inline-figure plain">
+                  <StackPanel>
+                    <stats:RichTextBlock Classes="figure" Phrase="{Binding Value}" />
+                    <TextBlock Classes="line muted" Text="{Binding Label}" />
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </WrapPanel>
+        <charts:ResultStrip Height="{DynamicResource StatsStripHeight}" Results="{Binding Strip}" AutomationProperties.Name="{Binding StripNote}" />
+        <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="{DynamicResource Space2}">
+          <TextBlock Classes="legend" Text="{x:Static loc:Strings.Stats_PeriodStart}" />
+          <stats:RichTextBlock Grid.Column="1" Classes="legend" TextWrapping="Wrap" TextAlignment="Center" Phrase="{x:Static stats:StatsFormat.StripLegend}" />
+          <TextBlock Grid.Column="2" Classes="legend" HorizontalAlignment="Right" Text="{x:Static loc:Strings.Stats_Today}" />
         </Grid>
         <DockPanel Classes="note">
-          <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconPencil}" /></Viewbox>
-          <TextBlock Text="{Binding StripNote}" />
-        </DockPanel>
+            <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconPencil}" /></Viewbox>
+            <stats:RichTextBlock Phrase="{Binding StripNote}" />
+          </DockPanel>
       </StackPanel>
     </Border>
 
-    <Border Classes="card">
-      <StackPanel Spacing="{DynamicResource Space2}">
-        <Grid ColumnDefinitions="*,Auto">
-          <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
-            <controls:Dropdown Name="HeroMenu" Icon="{StaticResource IconPerson}" Text="{Binding HeroText}" SpokenName="{Binding HeroText}" IsMarked="{Binding HasHero}"
-                               ClosesOnPick="True">
-              <ScrollViewer MaxHeight="{DynamicResource FilterMenuListHeight}">
-                <ListBox Name="HeroList" Theme="{DynamicResource RadioList}" MinWidth="{DynamicResource SortMenuMinWidth}" ItemsSource="{Binding HeroOptions}"
-                         SelectedItem="{Binding Hero}" AutomationProperties.Name="{x:Static loc:Strings.Stats_Hero}">
-                  <ListBox.ItemTemplate>
-                    <DataTemplate x:DataType="stats:StatsOption">
-                      <TextBlock Text="{Binding Text}" />
-                    </DataTemplate>
-                  </ListBox.ItemTemplate>
-                </ListBox>
-              </ScrollViewer>
-            </controls:Dropdown>
-            <ListBox Classes="segments" Theme="{DynamicResource SegmentList}" ItemsSource="{Binding Filters}" SelectedItem="{Binding Filter}" VerticalAlignment="Center"
-                     AutomationProperties.Name="{x:Static loc:Strings.Stats_ResultFilterName}">
+    <WrapPanel ItemSpacing="{DynamicResource Space3}" LineSpacing="{DynamicResource Space2}" ItemsAlignment="Justify">
+      <WrapPanel ItemSpacing="{DynamicResource Space3}" LineSpacing="{DynamicResource Space2}" VerticalAlignment="Center">
+        <controls:Dropdown Name="HeroMenu" Icon="{StaticResource IconPerson}" Text="{Binding HeroText}" SpokenName="{Binding HeroText}" IsMarked="{Binding HasHero}"
+                           ClosesOnPick="True" VerticalAlignment="Center">
+          <ScrollViewer MaxHeight="{DynamicResource FilterMenuListHeight}">
+            <ListBox Name="HeroList" Theme="{DynamicResource RadioList}" MinWidth="{DynamicResource SortMenuMinWidth}" ItemsSource="{Binding HeroOptions}"
+                     SelectedItem="{Binding Hero}" AutomationProperties.Name="{x:Static loc:Strings.Stats_Hero}">
               <ListBox.ItemTemplate>
-                <DataTemplate x:DataType="stats:StatsOption">
-                  <TextBlock Text="{Binding Text}" />
+                <DataTemplate x:DataType="stats:HeroChoice">
+                  <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                    <Border Width="{DynamicResource HeroHeadSize}" Height="{DynamicResource HeroHeadSize}" IsVisible="{Binding HasHead}">
+                      <controls:ImageSlot Source="{Binding Head}" AutomationProperties.AccessibilityView="Raw"><Panel /></controls:ImageSlot>
+                    </Border>
+                    <TextBlock Text="{Binding Text}" VerticalAlignment="Center" />
+                  </StackPanel>
                 </DataTemplate>
               </ListBox.ItemTemplate>
             </ListBox>
-          </WrapPanel>
-          <TextBlock Grid.Column="1" Classes="meta muted" VerticalAlignment="Center" Text="{Binding Shown}" />
-        </Grid>
-        <Border Classes="full-rows" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="{DynamicResource HairlineBottom}" Padding="{DynamicResource CellPadding}">
-          <Grid ColumnDefinitions="Auto,Auto,1.35*,0.8*,0.9*,0.7*,1.35*,Auto,Auto" ColumnSpacing="{DynamicResource Space3}" Margin="{DynamicResource StatsHeaderRowGap}">
-            <Panel Width="{DynamicResource StatsMarkWidth}" />
+          </ScrollViewer>
+        </controls:Dropdown>
+        <ListBox Name="ResultFilters" Theme="{DynamicResource QuietSwitch}" ItemsSource="{Binding Filters}" SelectedItem="{Binding Filter}" VerticalAlignment="Center"
+                 AutomationProperties.Name="{x:Static loc:Strings.Stats_ResultFilterName}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="stats:StatsOption">
+              <TextBlock Text="{Binding Text}" />
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </WrapPanel>
+      <stats:RichTextBlock Classes="line muted" VerticalAlignment="Center" Phrase="{Binding Shown}" />
+    </WrapPanel>
+
+    <Border Classes="card">
+      <StackPanel Spacing="{DynamicResource Space3}">
+        <Border Classes="full-rows" Padding="{DynamicResource StatsColumnsPadding}">
+          <Grid ColumnDefinitions="Auto,Auto,2.25*,1*,1.45*,1.7*,0.95*,1.85*,0.8*,Auto" ColumnSpacing="{DynamicResource Space3}">
+            <Panel Width="{DynamicResource StatsEdgeWidth}" />
             <Panel Grid.Column="1" Width="{DynamicResource StatsHeadSize}" />
-            <TextBlock Grid.Column="2" Classes="meta muted" TextTrimming="CharacterEllipsis" Text="{x:Static loc:Strings.Stats_Hero}" />
-            <TextBlock Grid.Column="3" Classes="meta muted" TextTrimming="CharacterEllipsis" Text="{x:Static loc:Strings.Stats_ResultFilterName}" />
-            <TextBlock Grid.Column="4" Classes="meta muted" TextTrimming="CharacterEllipsis" Text="{x:Static loc:Strings.Stats_KdaLetters}" />
-            <TextBlock Grid.Column="5" Classes="meta muted" TextTrimming="CharacterEllipsis" Text="{x:Static loc:Strings.Stats_Souls}" />
-            <TextBlock Grid.Column="6" Classes="meta muted" TextTrimming="CharacterEllipsis" Text="{x:Static loc:Strings.Stats_LastHitsAndDenies}" />
-            <TextBlock Grid.Column="7" Classes="meta muted" Width="{DynamicResource StatsTrackWidth}" TextTrimming="CharacterEllipsis" Text="{x:Static loc:Strings.Stats_VersusYourAverage}" />
-            <TextBlock Grid.Column="8" Classes="meta muted" Width="{DynamicResource StatsTimeWidth}" TextTrimming="CharacterEllipsis" Text="{x:Static loc:Strings.Stats_Time}" />
+            <controls:ColumnLabel Grid.Column="2" Classes="column head" Text="{x:Static loc:Strings.Stats_Hero}" />
+            <controls:ColumnLabel Grid.Column="3" Classes="column head" Text="{x:Static loc:Strings.Stats_ResultFilterName}" />
+            <controls:ColumnLabel Grid.Column="4" Classes="column head" Text="{x:Static loc:Strings.Stats_KdaLetters}" />
+            <controls:ColumnLabel Grid.Column="5" Classes="column head" Text="{x:Static loc:Strings.Stats_Souls}" />
+            <controls:ColumnLabel Grid.Column="6" Classes="column head" Text="{x:Static loc:Strings.Stats_LastHitsDeniesShort}" />
+            <controls:ColumnLabel Grid.Column="7" Classes="column head" Text="{Binding VersusTitle}" />
+            <controls:ColumnLabel Grid.Column="8" Classes="column head" HorizontalAlignment="Right" TextAlignment="Right" Text="{x:Static loc:Strings.Stats_Time}" />
+            <Panel Grid.Column="9" Width="{DynamicResource IconMark}" />
           </Grid>
         </Border>
         <ItemsControl ItemsSource="{Binding Days}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Spacing="{DynamicResource Space3}" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="stats:MatchDay">
-              <StackPanel Spacing="{DynamicResource Space1}" Margin="{DynamicResource StatsNoteGap}">
-                <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="{DynamicResource Space3}">
-                  <TextBlock Classes="label" Text="{Binding Title}" />
-                  <TextBlock Grid.Column="1" Classes="meta muted" Text="{Binding Summary}" />
-                  <charts:ResultStrip Grid.Column="2" Height="{DynamicResource StatsSmallStripHeight}" HorizontalAlignment="Left"
-                                      Width="{DynamicResource StatsTrackWidth}" Results="{Binding Results}" AutomationProperties.AccessibilityView="Raw" />
-                </Grid>
-                <ItemsControl Classes="full-rows" ItemsSource="{Binding Matches}" ItemTemplate="{StaticResource MatchRowFull}" />
-                <ItemsControl Classes="short-rows" ItemsSource="{Binding Matches}" ItemTemplate="{StaticResource MatchRowCompact}" />
+              <StackPanel Spacing="{DynamicResource StatsRowSpacing}">
+                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space3}">
+                  <TextBlock Classes="block-title small" VerticalAlignment="Center" Text="{Binding Title}" />
+                  <stats:RichTextBlock Classes="line muted" VerticalAlignment="Center" Phrase="{Binding Summary}" />
+                  <charts:ResultStrip Height="{DynamicResource StatsSmallStripHeight}" Width="{DynamicResource StatsDayStripWidth}" Results="{Binding Results}"
+                                      AutomationProperties.AccessibilityView="Raw" />
+                </StackPanel>
+                <ItemsControl Classes="full-rows" ItemsSource="{Binding Matches}" ItemTemplate="{StaticResource MatchRowFull}" ItemsPanel="{StaticResource PlateRows}" />
+                <ItemsControl Classes="short-rows" ItemsSource="{Binding Matches}" ItemTemplate="{StaticResource MatchRowCompact}" ItemsPanel="{StaticResource PlateRows}" />
               </StackPanel>
             </DataTemplate>
           </ItemsControl.ItemTemplate>
         </ItemsControl>
-        <TextBlock Classes="meta muted" Text="{x:Static loc:Strings.Stats_NoMatchesInPeriod}" IsVisible="{Binding IsEmpty}" />
-        <Button Theme="{DynamicResource FlatButton}" HorizontalAlignment="Left" Content="{x:Static loc:Strings.Stats_ShowOlder}"
-                Command="{Binding ShowMoreCommand}" IsVisible="{Binding HasMore}" />
+        <TextBlock Classes="sub" Text="{x:Static loc:Strings.Stats_NoMatchesInPeriod}" IsVisible="{Binding IsEmpty}" />
+        <Button HorizontalAlignment="Center" Content="{x:Static loc:Strings.Stats_ShowOlder}" Command="{Binding ShowMoreCommand}" IsVisible="{Binding HasMore}" />
       </StackPanel>
     </Border>
   </StackPanel>

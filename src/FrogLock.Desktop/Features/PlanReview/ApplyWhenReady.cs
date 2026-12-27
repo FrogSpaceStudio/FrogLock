@@ -3,17 +3,15 @@ using FrogLock.Core.Common;
 using FrogLock.Core.Deployment.MountWatch;
 using FrogLock.Core.Installations;
 using FrogLock.Desktop.Shell;
-using Microsoft.Extensions.Logging;
 
 namespace FrogLock.Desktop.Features.PlanReview;
 
-public sealed partial class ApplyWhenReady
+public sealed class ApplyWhenReady
 {
     private readonly InstallationState _installations;
     private readonly RecoveryState _recovery;
     private readonly ApplyWaiting _waiting;
     private readonly AppState _state;
-    private readonly ILogger<ApplyWhenReady> _logger;
 
     private readonly HashSet<(string Installation, string GameInfo)> _attempts = [];
     private bool _started;
@@ -24,19 +22,16 @@ public sealed partial class ApplyWhenReady
 
     private int _asking;
 
-    private string? _restoring;
 
     private bool _queued;
 
-    private string? _restored;
 
-    public ApplyWhenReady(InstallationState installations, RecoveryState recovery, ApplyWaiting waiting, AppState state, ILogger<ApplyWhenReady> logger)
+    public ApplyWhenReady(InstallationState installations, RecoveryState recovery, ApplyWaiting waiting, AppState state)
     {
         _installations = installations;
         _recovery = recovery;
         _waiting = waiting;
         _state = state;
-        _logger = logger;
         state.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(AppState.Snapshot))
@@ -55,9 +50,8 @@ public sealed partial class ApplyWhenReady
 
     public event Action? Changed;
 
-    public bool IsRestoringMounts => _restoring is not null;
+    public bool IsRestoringMounts { get; private set; }
 
-    public bool RestoredMounts => _restored is not null && _restored == _installations.InstallationId;
 
     public bool MayRestoreMounts => IsRestoringMounts || (!_started && !_notStarting) || RecoveryMayEnd || _asking > 0
         || ApplyChosen.IsImporting(_state.Snapshot.Unfinished) || (_started && (IsReady || WaitsForTheGame) && AttemptFor(_state.Snapshot) is not null);
@@ -87,11 +81,6 @@ public sealed partial class ApplyWhenReady
         Changed?.Invoke();
     }
 
-    public void DismissRestored()
-    {
-        _restored = null;
-        Changed?.Invoke();
-    }
 
     private void Check()
     {
@@ -112,13 +101,6 @@ public sealed partial class ApplyWhenReady
         {
             return await _waiting.ExecuteAsync();
         }
-#pragma warning disable CA1031
-        catch (Exception exception)
-#pragma warning restore CA1031
-        {
-            NotAskedLog(_logger, exception);
-            return null;
-        }
         finally
         {
             _asking--;
@@ -129,14 +111,14 @@ public sealed partial class ApplyWhenReady
     private void FollowMounts()
     {
         var snapshot = _state.Snapshot;
-        if (_restoring is { } installation)
+        if (IsRestoringMounts)
         {
             if (!_queued || snapshot.IsDeploying)
             {
                 return;
             }
 
-            Finish(snapshot.Mounts?.Status == MountStatus.InPlace && snapshot.Plan?.InstallationId == installation);
+            Finish();
         }
 
         if (_started && IsReady && AttemptFor(snapshot) is { } attempt)
@@ -160,7 +142,7 @@ public sealed partial class ApplyWhenReady
     private async Task RestoreAsync((string Installation, string GameInfo) attempt)
     {
         _attempts.Add(attempt);
-        (_restoring, _queued) = (attempt.Installation, false);
+        (IsRestoringMounts, _queued) = (true, false);
         Changed?.Invoke();
         if (Applying.IsCompleted)
         {
@@ -175,7 +157,7 @@ public sealed partial class ApplyWhenReady
                 _attempts.Remove(attempt);
             }
 
-            Finish(restored: false);
+            Finish();
             return;
         }
 
@@ -185,12 +167,9 @@ public sealed partial class ApplyWhenReady
         FollowMounts();
     }
 
-    private void Finish(bool restored)
+    private void Finish()
     {
-        (_restoring, _restored) = (null, restored ? _restoring : null);
+        IsRestoringMounts = false;
         Changed?.Invoke();
     }
-
-    [LoggerMessage(Level = LogLevel.Error, Message = "No se pudo pedir que se aplique lo pendiente")]
-    private static partial void NotAskedLog(ILogger logger, Exception exception);
 }

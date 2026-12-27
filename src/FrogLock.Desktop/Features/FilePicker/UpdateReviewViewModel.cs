@@ -13,6 +13,7 @@ using FrogLock.Desktop.Features.Library;
 using FrogLock.Desktop.Localization;
 using FrogLock.Desktop.Navigation;
 using FrogLock.Desktop.Shell;
+using Microsoft.Extensions.Logging;
 
 namespace FrogLock.Desktop.Features.FilePicker;
 
@@ -28,7 +29,8 @@ public sealed partial class UpdateReviewViewModel(
     ApplyModUpdate apply,
     KeepCurrentFiles keep,
     AppState state,
-    Overlays overlays) : ScreenViewModel
+    Overlays overlays,
+    ILogger<UpdateReviewViewModel> logger) : ScreenViewModel
 {
     private LibraryEntry? _entry;
     private UpdateOffer? _offer;
@@ -79,8 +81,14 @@ public sealed partial class UpdateReviewViewModel(
         : Offered.Any(row => row.State == StatusKind.ReviewRequired)
             ? Strings.FilePicker_TheseAreNewBytesReview
         : SetsUnmarked ? Strings.FilePicker_MarkTheSetsOfThe
-        : FilePickerViewModel.OnlyRar(Offered) ? Strings.FilePicker_OnlyRarFiles
+        : OnlyRar(Offered) ? Strings.FilePicker_OnlyRarFiles
         : Strings.FilePicker_MarkTheFilesOfThe;
+
+    private static bool OnlyRar(IEnumerable<PickerRow> rows)
+    {
+        var pending = rows.Where(row => row.File is not null).ToList();
+        return pending.Count > 0 && pending.All(row => row.File!.IsRar);
+    }
 
     private bool SetsUnmarked => _entry?.Selection is { Sets.Count: > 0 }
         && Offered.Any(row => row.IsSet) && !Offered.Any(row => row is { IsSet: true, IsChecked: true });
@@ -117,58 +125,131 @@ public sealed partial class UpdateReviewViewModel(
             return;
         }
 
+        var downloading = Marked.Count > 0 && _offer?.Current is not null;
+        var visit = _loads;
         try
         {
-            if (Marked is { Count: > 0 } files && _offer?.Current is { } current)
+            if (downloading)
             {
-                await install.ExecuteAsync(current, entry.Name, files, _loads);
-                Failure = null;
-                state.Refresh();
-                await LoadAsync(check: false);
-                return;
+                await install.ExecuteAsync(_offer!.Current!, entry.Name, Marked, visit);
             }
-
-            var marked = Offered.Where(row => row is { IsSet: true, IsChecked: true }).Select(row => row.Set!.Id).ToList();
-            await apply.ExecuteAsync(entry.Id, marked.Count > 0 ? marked : null, _loads);
-            Failure = null;
-            updates.Record(_offer! with { State = UpdateState.UpToDate });
-            state.Refresh();
-            overlays.Close();
+            else
+            {
+                var marked = Offered.Where(row => row is { IsSet: true, IsChecked: true }).Select(row => row.Set!.Id).ToList();
+                await apply.ExecuteAsync(entry.Id, marked.Count > 0 ? marked : null, visit);
+            }
         }
         catch (Exception exception) when (exception is InvalidOperationException or ArgumentException)
         {
             Failure = FailureTexts.Of(exception);
+            return;
         }
+        catch (OperationCanceledException) when (visit.IsCancellationRequested)
+        {
+            return;
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            NotSavedLog(logger, exception);
+            Failure = Localized.Format(Strings.ModDetail_CouldNotInstallYourLibrary, entry.Name);
+            return;
+        }
+
+        Failure = null;
+        if (downloading)
+        {
+            state.Refresh();
+            await ReloadAsync();
+            return;
+        }
+
+        if (_offer is { } offer)
+        {
+            updates.Record(offer with { State = UpdateState.UpToDate });
+        }
+
+        state.Refresh();
+        overlays.Close();
     }
 
     [RelayCommand(CanExecute = nameof(CanApprove))]
     private async Task ApproveAsync()
     {
-        if (SelectedRow?.Package is not { } package || inspections.FindReport(package, worker.Inspector) is not { } report)
+        if (SelectedRow?.Package is not { } package)
         {
             return;
         }
 
+        var visit = _loads;
         try
         {
-            await decide.ExecuteAsync(report, TrustVerdict.Approved, _loads);
+            if (inspections.FindReport(package, worker.Inspector) is not { } report)
+            {
+                return;
+            }
+
+            await decide.ExecuteAsync(report, TrustVerdict.Approved, visit);
             Failure = null;
         }
         catch (InvalidOperationException exception)
         {
             Failure = FailureTexts.Of(exception);
         }
+        catch (OperationCanceledException) when (visit.IsCancellationRequested)
+        {
+            return;
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            NotSavedLog(logger, exception);
+            Failure = Localized.Format(Strings.Library_DecisionNotChanged, Strings.Library_CouldNotSave);
+        }
 
         state.Refresh();
-        await LoadAsync(check: false);
+        await ReloadAsync();
     }
 
     [RelayCommand]
     private async Task KeepAsync()
     {
-        await keep.ExecuteAsync(route.EntryId, _loads);
+        var visit = _loads;
+        try
+        {
+            await keep.ExecuteAsync(route.EntryId, visit);
+        }
+        catch (OperationCanceledException) when (visit.IsCancellationRequested)
+        {
+            return;
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            NotSavedLog(logger, exception);
+            Failure = Strings.Library_CouldNotSave;
+            return;
+        }
+
         state.Refresh();
         overlays.Close();
+    }
+
+    private async Task ReloadAsync()
+    {
+        try
+        {
+            await LoadAsync(check: false);
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            ReadFailedLog(logger, exception);
+        }
     }
 
     [RelayCommand]
@@ -212,7 +293,9 @@ public sealed partial class UpdateReviewViewModel(
         var marked = Offered.Where(row => row is { IsSet: false, CanToggle: true }).ToDictionary(row => row.File!.Id, row => row.IsChecked);
         var chosen = _choseSets ? Offered.Where(row => row is { IsSet: true, IsChecked: true }).Select(row => row.Set!.Id).ToHashSet() : null;
         Replace(Installed, [.. installed.Files.Select(file => PickerRow.Downloaded(file.Name, file.Size, null, Approved(file.Content), file.Content))]);
+        var reviewed = SelectedRow?.Package;
         Replace(Offered, Build(entry, marked, chosen));
+        SelectedRow = reviewed is null ? null : Offered.FirstOrDefault(row => row.Package == reviewed);
         Dropped = _offer?.DroppedFiles.Any(file => entry.Selection?.Sets.Any(set => entry.PackageOf(set) == file.Content) == true) == true
             ? Strings.FilePicker_TheNewVersionNoLonger
             : null;
@@ -238,7 +321,7 @@ public sealed partial class UpdateReviewViewModel(
                 rows.Add(PickerRow.Downloaded(name, size, added, Approved(arrived.File.Content), arrived.File.Content));
                 foreach (var set in arrived.Sets)
                 {
-                    var row = PickerRow.Choice(set, current: false);
+                    var row = PickerRow.Choice(set);
                     row.IsChecked = chosen?.Contains(set.Id) ?? (stagedSets.Count == 1 || Carries(entry, set));
                     rows.Add(row);
                 }
@@ -320,4 +403,10 @@ public sealed partial class UpdateReviewViewModel(
             _ => have,
         };
     }
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "No se pudo guardar lo que se pidió en «Revisar actualización»")]
+    private static partial void NotSavedLog(ILogger logger, Exception exception);
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "No se pudo volver a leer la actualización que se revisa")]
+    private static partial void ReadFailedLog(ILogger logger, Exception exception);
 }

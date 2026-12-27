@@ -1,0 +1,252 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             xmlns:files="using:FrogLock.Desktop.Features.ModFiles"
+             x:Class="FrogLock.Desktop.Features.ModFiles.ModFilesView"
+             x:DataType="files:ModFilesViewModel"
+             FontFamily="{DynamicResource StatsFamily}"
+             AutomationProperties.Name="{x:Static loc:Strings.ModFiles_Title}">
+  <UserControl.Styles>
+    <StyleInclude Source="avares://FrogLock.Desktop/Features/Stats/StatsStyles.axaml" />
+    <Style Selector="ItemsControl#TilesList > ContentPresenter" x:DataType="files:FileTile">
+      <Setter Property="controls:FileTilesPanel.ColumnSpan" Value="{Binding Variants.Count, Converter={x:Static files:ModFilesView.SpanOf}}" />
+    </Style>
+    <Style Selector="Border.tile">
+      <Setter Property="MinHeight" Value="{DynamicResource FileTileMinHeight}" />
+      <Setter Property="Background" Value="{DynamicResource StatsRowBrush}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="{DynamicResource StatsRingThickness}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusStatsRow}" />
+      <Setter Property="Padding" Value="{DynamicResource Pad3}" />
+    </Style>
+    <Style Selector="Border.tile.in-use">
+      <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="Border.tile.in-use controls|StatusPill.state /template/ Path#PART_Icon">
+      <Setter Property="Stroke" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="controls|StatusPill">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeLabel}" />
+    </Style>
+    <Style Selector="Grid.first-line">
+      <Setter Property="MinHeight" Value="{DynamicResource FooterButtonHeight}" />
+    </Style>
+    <Style Selector="Grid.first-line Button.see-all, Border.variant Button.see-all">
+      <Setter Property="MinHeight" Value="{DynamicResource FooterButtonHeight}" />
+      <Setter Property="Padding" Value="{DynamicResource CardTagPadding}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeLabel}" />
+    </Style>
+    <Style Selector="Grid.first-line controls|StatusPill">
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="controls|StatusPill.wrap /template/ Border#PART_Plate">
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+    <Style Selector="controls|StatusPill.not-downloaded /template/ Path#PART_Icon">
+      <Setter Property="Data" Value="{DynamicResource IconDownload}" />
+    </Style>
+    <Style Selector="controls|StatusPill.paused /template/ Path#PART_Icon">
+      <Setter Property="Data" Value="{DynamicResource IconPause}" />
+    </Style>
+    <Style Selector="controls|StatusPill.rar /template/ Path#PART_Icon">
+      <Setter Property="Data" Value="{DynamicResource IconTurnOff}" />
+    </Style>
+    <Style Selector="Border.tile TextBlock.who">
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="TextTrimming" Value="None" />
+    </Style>
+    <Style Selector="TextBlock.file-name">
+      <Setter Property="FontFamily" Value="{DynamicResource MonoFamily}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeMono}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.legend">
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.line">
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="Border.variant">
+      <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusPanel}" />
+      <Setter Property="Padding" Value="{DynamicResource StatsEventPadding}" />
+    </Style>
+    <Style Selector="Border.plate">
+      <Setter Property="Background" Value="{DynamicResource StatsRowBrush}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusStatsRow}" />
+      <Setter Property="Padding" Value="{DynamicResource Pad3}" />
+    </Style>
+    <Style Selector="Border.plate.warn">
+      <Setter Property="Background" Value="{DynamicResource TintYellowBrush}" />
+    </Style>
+
+    <Style Selector="TextBlock.date-beside">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="files|ModFilesView.compact TextBlock.date-beside">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="files|ModFilesView.compact TextBlock.date-above">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="files|ModFilesView.compact Border.tile">
+      <Setter Property="MinHeight" Value="{DynamicResource FileTileCompactHeight}" />
+    </Style>
+    <Style Selector="files|ModFilesView.compact Border#FilesCard">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Padding" Value="0" />
+    </Style>
+  </UserControl.Styles>
+
+  <Border Name="FilesCard" Classes="card">
+    <StackPanel Spacing="{DynamicResource Space3}">
+      <StackPanel Spacing="{DynamicResource Space1}">
+        <DockPanel HorizontalSpacing="{DynamicResource Space3}">
+          <TextBlock DockPanel.Dock="Right" Classes="legend" Text="{Binding Count}" />
+          <TextBlock Classes="block-title" Text="{x:Static loc:Strings.ModFiles_Title}" />
+        </DockPanel>
+        <TextBlock Classes="legend" Text="{Binding Hint}" />
+      </StackPanel>
+
+      <ItemsControl Name="TilesList" ItemsSource="{Binding Tiles}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <controls:FileTilesPanel MinColumnWidth="{DynamicResource FileTileMinWidth}" MaxColumns="{DynamicResource FileTileMaxColumns}" Spacing="{DynamicResource Space3}" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="files:FileTile">
+            <Border Classes="tile" Classes.in-use="{Binding State, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static files:FileTileState.InUse}}">
+              <Grid RowDefinitions="*,Auto" RowSpacing="{DynamicResource Space2}">
+                <StackPanel Spacing="{DynamicResource Space2}">
+                  <Grid Classes="first-line" ColumnDefinitions="*,Auto">
+                    <WrapPanel VerticalAlignment="Center" ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space1}">
+                      <controls:StatusPill Classes="state wrap" Kind="{Binding State, Converter={x:Static files:ModFilesView.KindOf}}" Text="{Binding StateText}"
+                                           Classes.not-downloaded="{Binding State, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static files:FileTileState.NotDownloaded}}"
+                                           Classes.paused="{Binding State, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static files:FileTileState.Paused}}"
+                                           Classes.rar="{Binding State, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static files:FileTileState.Rar}}"
+                                           AutomationProperties.LiveSetting="{Binding State, Converter={x:Static files:ModFilesView.Announces}}" />
+                      <Border Classes="tag soft" IsVisible="{Binding IsRecommended}">
+                        <TextBlock Text="{x:Static loc:Strings.ModFiles_Recommended}" />
+                      </Border>
+                      <Button Classes="see-all" Content="{x:Static loc:Strings.Common_Review}"
+                              IsVisible="{Binding State, Converter={x:Static files:ModFilesView.AlsoAsksReview}}"
+                              Command="{Binding $parent[files:ModFilesView].((files:ModFilesViewModel)DataContext).ReviewCommand}" CommandParameter="{Binding}"
+                              AutomationProperties.HelpText="{Binding AccessibleName}" />
+                      <Button Classes="see-all" Content="{x:Static loc:Strings.ModFiles_PutFirst}" IsVisible="{Binding Rank, Converter={x:Static files:ModFilesView.IsBehind}}"
+                              Command="{Binding $parent[files:ModFilesView].((files:ModFilesViewModel)DataContext).PutFirstCommand}" CommandParameter="{Binding}"
+                              AutomationProperties.HelpText="{Binding AccessibleName}" />
+                    </WrapPanel>
+                    <TextBlock Grid.Column="1" Classes="figure row" VerticalAlignment="Top" Margin="{DynamicResource FileTileAsideGap}" Text="{Binding Rank}" IsVisible="{Binding Rank}" />
+                  </Grid>
+                  <StackPanel>
+                    <TextBlock Classes="who" Text="{Binding Title}" />
+                    <TextBlock Classes="file-name" Text="{Binding FileName}" IsVisible="{Binding FileName, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    <TextBlock Classes="legend date-above" Text="{Binding Meta}" />
+                    <TextBlock Classes="legend" Text="{Binding ProviderChecks}" IsVisible="{Binding ProviderChecks, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  </StackPanel>
+                  <TextBlock Classes="line" Text="{Binding Detail}" IsVisible="{Binding Detail, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  <ProgressBar Theme="{StaticResource LineProgress}" Value="{Binding Progress, TargetNullValue=0}"
+                               IsVisible="{Binding Progress, Converter={x:Static ObjectConverters.IsNotNull}}" AutomationProperties.AccessibilityView="Raw" />
+                  <TextBlock Classes="legend" Text="{Binding Figures}" IsVisible="{Binding Figures, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+                  <ItemsControl ItemsSource="{Binding Variants}" IsVisible="{Binding Variants.Count}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <controls:FileTilesPanel MinColumnWidth="{DynamicResource FileTileMinWidth}" MaxColumns="2" Spacing="{DynamicResource Space2}" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="files:VariantRow">
+                        <Border Classes="variant">
+                          <Grid ColumnDefinitions="*,Auto,Auto">
+                            <Panel>
+                              <CheckBox Theme="{DynamicResource Switch}" IsVisible="{Binding Problem, Converter={x:Static ObjectConverters.IsNull}}"
+                                        IsEnabled="{Binding CanSwitch}" IsChecked="{Binding IsOn, Mode=OneWay}"
+                                        Command="{Binding $parent[files:ModFilesView].((files:ModFilesViewModel)DataContext).SwitchVariantCommand}" CommandParameter="{Binding}"
+                                        AutomationProperties.Name="{Binding AccessibleName}"
+                                        AutomationProperties.HelpText="{Binding $parent[ItemsControl].((files:FileTile)DataContext).AccessibleName}">
+                                <StackPanel>
+                                  <TextBlock Classes="line strong" Text="{Binding Name}" />
+                                  <TextBlock Classes="legend" Text="{Binding Size}" />
+                                </StackPanel>
+                              </CheckBox>
+                              <StackPanel Spacing="{DynamicResource Space1}" IsVisible="{Binding Problem, Converter={x:Static ObjectConverters.IsNotNull}}" VerticalAlignment="Center">
+                                <TextBlock Classes="line strong" Text="{Binding Name}" />
+                                <controls:StatusPill Classes="wrap" Kind="MissingContent" Text="{Binding Problem}" />
+                              </StackPanel>
+                            </Panel>
+                            <Button Grid.Column="1" Classes="see-all" Content="{x:Static loc:Strings.ModFiles_PutFirst}" VerticalAlignment="Center" Margin="{DynamicResource FileTileAsideGap}"
+                                    IsVisible="{Binding Rank, Converter={x:Static files:ModFilesView.IsBehind}}"
+                                    Command="{Binding $parent[files:ModFilesView].((files:ModFilesViewModel)DataContext).PutVariantFirstCommand}" CommandParameter="{Binding}"
+                                    AutomationProperties.HelpText="{Binding AccessibleName}" />
+                            <TextBlock Grid.Column="2" Classes="figure row" Margin="{DynamicResource FileTileAsideGap}" Text="{Binding Rank}" IsVisible="{Binding Rank}" />
+                          </Grid>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Spacing="{DynamicResource Space2}">
+                  <TextBlock Classes="legend" Text="{Binding SwitchReason}" IsVisible="{Binding SwitchReason, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  <TextBlock Classes="legend" Text="{Binding DownloadReason}" IsVisible="{Binding DownloadReason, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  <DockPanel HorizontalSpacing="{DynamicResource Space2}">
+                    <Panel DockPanel.Dock="Left">
+                      <CheckBox Theme="{DynamicResource Switch}" IsVisible="{Binding HasSwitch}" IsEnabled="{Binding CanSwitch}"
+                                IsChecked="{Binding IsOn, Mode=OneWay}" Content="{Binding SwitchText}"
+                                Command="{Binding $parent[files:ModFilesView].((files:ModFilesViewModel)DataContext).SwitchCommand}" CommandParameter="{Binding}"
+                                AutomationProperties.Name="{Binding AccessibleName}" />
+                      <Button Content="{x:Static loc:Strings.ModDetail_Download}" IsEnabled="{Binding CanDownload}"
+                              IsVisible="{Binding State, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static files:FileTileState.NotDownloaded}}"
+                              Command="{Binding $parent[files:ModFilesView].((files:ModFilesViewModel)DataContext).DownloadCommand}" CommandParameter="{Binding}"
+                              AutomationProperties.Name="{Binding AccessibleName}" />
+                      <Button Content="{x:Static loc:Strings.Common_Retry}" IsEnabled="{Binding CanDownload}"
+                              IsVisible="{Binding State, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static files:FileTileState.Failed}}"
+                              Command="{Binding $parent[files:ModFilesView].((files:ModFilesViewModel)DataContext).DownloadCommand}" CommandParameter="{Binding}"
+                              AutomationProperties.Name="{Binding AccessibleName}" />
+                      <Button Content="{x:Static loc:Strings.Downloads_Resume}" IsEnabled="{Binding CanDownload}"
+                              IsVisible="{Binding State, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static files:FileTileState.Paused}}"
+                              Command="{Binding $parent[files:ModFilesView].((files:ModFilesViewModel)DataContext).ResumeCommand}" CommandParameter="{Binding}"
+                              AutomationProperties.Name="{Binding AccessibleName}" />
+                      <Button Content="{x:Static loc:Strings.Common_Cancel}" IsVisible="{Binding State, Converter={x:Static files:ModFilesView.IsOnItsWay}}"
+                              Command="{Binding $parent[files:ModFilesView].((files:ModFilesViewModel)DataContext).CancelCommand}" CommandParameter="{Binding}"
+                              AutomationProperties.Name="{Binding AccessibleName}" />
+                      <Button Content="{x:Static loc:Strings.Common_Review}" IsVisible="{Binding State, Converter={x:Static files:ModFilesView.OnlyAsksReview}}"
+                              Command="{Binding $parent[files:ModFilesView].((files:ModFilesViewModel)DataContext).ReviewCommand}" CommandParameter="{Binding}"
+                              AutomationProperties.Name="{Binding AccessibleName}" />
+                    </Panel>
+                    <TextBlock Classes="legend date-beside" Text="{Binding Meta}" TextAlignment="Right" />
+                  </DockPanel>
+                </StackPanel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <controls:StatusPill Classes="wrap" Kind="Failed" Text="{Binding Failure}" IsVisible="{Binding Failure, Converter={x:Static ObjectConverters.IsNotNull}}"
+                           AutomationProperties.LiveSetting="Assertive" />
+      <Border Classes="plate" IsVisible="{Binding OfferLine, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space3}">
+          <TextBlock Classes="line" Text="{Binding OfferLine}" VerticalAlignment="Center" />
+          <Button Grid.Column="1" Content="{x:Static loc:Strings.Library_Update}" Command="{Binding UpdateCommand}" IsVisible="{Binding OffersUpdate}" VerticalAlignment="Center" />
+        </Grid>
+      </Border>
+      <Border Classes="plate warn" IsVisible="{Binding Overlap, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space3}">
+          <controls:StatusPill Classes="wrap" Kind="ReviewRequired" Text="{Binding Overlap}" AutomationProperties.LiveSetting="Polite" />
+          <Button Grid.Column="1" Name="SwapButton" Content="{x:Static loc:Strings.ModFiles_PutTheOtherFirst}" Command="{Binding SwapCommand}" IsVisible="{Binding CanSwap}" VerticalAlignment="Center" />
+        </Grid>
+      </Border>
+      <TextBlock Classes="legend" Text="{Binding Footnote}" IsVisible="{Binding Footnote, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <DockPanel Classes="note" IsVisible="{Binding Note, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+        <Viewbox Classes="glyph brand"><Path Data="{DynamicResource IconPencil}" /></Viewbox>
+        <TextBlock Text="{Binding Note}" AutomationProperties.LiveSetting="Polite" />
+      </DockPanel>
+    </StackPanel>
+  </Border>
+</UserControl>

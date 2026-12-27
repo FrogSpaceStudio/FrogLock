@@ -43,11 +43,17 @@ internal sealed partial class DeadlockApiClient(BoundedHttpClient http, TimeProv
 
     public async Task<StatsAssets> AssetsAsync(CancellationToken cancellationToken)
     {
-        var heroes = GetAsync("v1/assets/heroes?only_active=true", AssetsBody, AssetsFor, DeadlockApiJson.Heroes, cancellationToken);
+        var heroes = CastAsync(cancellationToken);
         var items = GetAsync("v1/assets/items/by-type/upgrade", AssetsBody, AssetsFor, DeadlockApiJson.Items, cancellationToken);
         var ranks = GetAsync("v1/assets/ranks", SmallBody, AssetsFor, DeadlockApiJson.Ranks, cancellationToken);
         return new StatsAssets(await heroes.ConfigureAwait(false), await items.ConfigureAwait(false), await ranks.ConfigureAwait(false));
     }
+
+    public async Task<IReadOnlyList<HeroInfo>> RosterAsync(CancellationToken cancellationToken) =>
+        [.. (await CastAsync(cancellationToken).ConfigureAwait(false)).Values];
+
+    private Task<IReadOnlyDictionary<int, HeroInfo>> CastAsync(CancellationToken cancellationToken) =>
+        GetAsync("v1/assets/heroes?only_active=true", AssetsBody, AssetsFor, DeadlockApiJson.Heroes, cancellationToken);
 
     public async Task<IReadOnlyList<PlayerCard>> ProfilesAsync(IReadOnlyCollection<SteamAccountId> accounts, CancellationToken cancellationToken)
     {
@@ -122,6 +128,16 @@ internal sealed partial class DeadlockApiClient(BoundedHttpClient http, TimeProv
     public Task<MatchDetail> MatchAsync(long matchId, CancellationToken cancellationToken) =>
         GetAsync($"v1/matches/{matchId.ToString(CultureInfo.InvariantCulture)}/metadata?disable_steam=true", MatchBody, RestFor, DeadlockApiJson.Match,
             cancellationToken);
+
+    public Task<TeamNames?> TeamNamesAsync(CancellationToken cancellationToken) =>
+        GetAsync("v1/assets/generic-data", SmallBody, AssetsFor, DeadlockApiJson.TeamNames, cancellationToken);
+
+    public Task<IReadOnlyList<AbilityInfo>> AbilitiesAsync(HeroInfo hero, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(hero);
+        return GetAsync($"v1/assets/items/by-hero-id/{hero.Id.ToString(CultureInfo.InvariantCulture)}", SmallBody, AssetsFor,
+            root => DeadlockApiJson.Abilities(root, hero.Abilities), cancellationToken);
+    }
 
     public void Forget()
     {

@@ -50,7 +50,7 @@ public sealed record LibraryEntry(Guid Id, string Name, Sha256 Package, string O
         };
     }
 
-    internal LibraryEntry WithFile(InstalledFile file, IReadOnlyList<VpkSet> sets)
+    internal LibraryEntry WithFile(InstalledFile file, IReadOnlyList<VpkSet> sets, bool approvedByDownload, IReadOnlySet<Sha256> approved)
     {
         var release = Release ?? throw new InvalidOperationException($"La entrada {Id} es local: no tiene archivos de un proveedor.");
         var packages = Sets.ToDictionary(candidate => candidate.Id, PackageOf);
@@ -59,12 +59,15 @@ public sealed record LibraryEntry(Guid Id, string Name, Sha256 Package, string O
             packages[set.Id] = file.Content;
         }
 
-        return this with
+        var kept = Selection?.Sets ?? [];
+        IReadOnlyList<VpkSet> chosen = approvedByDownload && sets.Count == 1 ? [.. sets, .. kept] : kept;
+        var joined = this with
         {
             Sets = [.. Sets, .. sets],
             SetPackages = packages,
             Release = release with { Files = [.. release.Files, file] },
         };
+        return chosen.Count > 0 ? joined.Using(chosen, approved) : joined;
     }
 
     internal LibraryEntry WithStaged(string? version, string offerHash, DateTimeOffset at, StagedFile file)

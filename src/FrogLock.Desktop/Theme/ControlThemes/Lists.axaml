@@ -147,18 +147,18 @@
         <Panel>
           <Panel Name="PART_Tab" IsVisible="False" ClipToBounds="False">
             <Border Background="{DynamicResource BgBrush}"
-                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderBrush="{DynamicResource SidebarEdgeBrush}"
                     BorderThickness="{DynamicResource NavTabEdge}"
                     CornerRadius="{DynamicResource NavTabRadius}" />
             <Canvas Width="{DynamicResource NavTabFlareWidth}" Height="{DynamicResource NavTabFlareHeight}"
                     HorizontalAlignment="Right" VerticalAlignment="Top" Margin="{DynamicResource NavTabFlareTop}">
               <Path Data="{DynamicResource NavTabFlareTopFill}" Fill="{DynamicResource BgBrush}" />
-              <Path Data="{DynamicResource NavTabFlareTopEdge}" Stroke="{DynamicResource BorderBrush}" StrokeThickness="{DynamicResource NavTabFlareStroke}" />
+              <Path Data="{DynamicResource NavTabFlareTopEdge}" Stroke="{DynamicResource SidebarEdgeBrush}" StrokeThickness="{DynamicResource NavTabFlareStroke}" />
             </Canvas>
             <Canvas Width="{DynamicResource NavTabFlareWidth}" Height="{DynamicResource NavTabFlareHeight}"
                     HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="{DynamicResource NavTabFlareBottom}">
               <Path Data="{DynamicResource NavTabFlareBottomFill}" Fill="{DynamicResource BgBrush}" />
-              <Path Data="{DynamicResource NavTabFlareBottomEdge}" Stroke="{DynamicResource BorderBrush}" StrokeThickness="{DynamicResource NavTabFlareStroke}" />
+              <Path Data="{DynamicResource NavTabFlareBottomEdge}" Stroke="{DynamicResource SidebarEdgeBrush}" StrokeThickness="{DynamicResource NavTabFlareStroke}" />
             </Canvas>
           </Panel>
           <Panel Margin="{DynamicResource NavItemTrailing}">
@@ -292,79 +292,6 @@
     </Setter>
   </ControlTheme>
 
-  <ControlTheme x:Key="ChoiceTile" TargetType="ListBoxItem">
-    <Setter Property="Width" Value="{DynamicResource ChoiceTileWidth}" />
-    <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
-    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
-    <Setter Property="FontSize" Value="{DynamicResource FontSizeLabel}" />
-    <Setter Property="FontWeight" Value="Medium" />
-    <Setter Property="Padding" Value="{DynamicResource Pad2}" />
-    <Setter Property="ClipToBounds" Value="False" />
-    <Setter Property="Cursor" Value="Hand" />
-    <Setter Property="Template">
-      <ControlTemplate>
-        <Panel>
-          <Border Name="PART_Frame"
-                  Background="{TemplateBinding Background}"
-                  CornerRadius="{DynamicResource RadiusPanel}"
-                  Padding="{TemplateBinding Padding}">
-            <ContentPresenter Name="PART_ContentPresenter"
-                              Foreground="{TemplateBinding Foreground}"
-                              Content="{TemplateBinding Content}"
-                              ContentTemplate="{TemplateBinding ContentTemplate}" />
-          </Border>
-          <Border Name="PART_SelectedRing"
-                  BorderThickness="{DynamicResource CardSelectedRing}"
-                  BorderBrush="{DynamicResource AccentBrush}"
-                  CornerRadius="{DynamicResource RadiusPanel}"
-                  IsVisible="False" />
-          <Border Name="PART_Check"
-                  Width="{DynamicResource ChoiceCheckSize}"
-                  Height="{DynamicResource ChoiceCheckSize}"
-                  Margin="{DynamicResource ChoiceCheckMargin}"
-                  CornerRadius="{DynamicResource RadiusBadge}"
-                  Background="{DynamicResource AccentBrush}"
-                  HorizontalAlignment="Right"
-                  VerticalAlignment="Bottom"
-                  IsVisible="False">
-            <Path Data="{DynamicResource IconCheck}"
-                  Width="{DynamicResource IconMark}"
-                  Height="{DynamicResource IconMark}"
-                  Stretch="Uniform"
-                  Stroke="{DynamicResource OnAccentBrush}"
-                  StrokeThickness="{DynamicResource IconStroke}"
-                  StrokeLineCap="Round"
-                  StrokeJoin="Round"
-                  HorizontalAlignment="Center"
-                  VerticalAlignment="Center" />
-          </Border>
-          <Border Name="PART_FocusRing"
-                  Margin="{DynamicResource FocusRingOutset}"
-                  BorderThickness="{DynamicResource FocusRingThickness}"
-                  BorderBrush="{DynamicResource FocusBrush}"
-                  CornerRadius="{DynamicResource RadiusPanel}"
-                  IsVisible="False" />
-        </Panel>
-      </ControlTemplate>
-    </Setter>
-    <Style Selector="^:pointerover">
-      <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
-      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
-    </Style>
-    <Style Selector="^:selected">
-      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
-    </Style>
-    <Style Selector="^:selected /template/ Border#PART_SelectedRing">
-      <Setter Property="IsVisible" Value="True" />
-    </Style>
-    <Style Selector="^:selected /template/ Border#PART_Check">
-      <Setter Property="IsVisible" Value="True" />
-    </Style>
-    <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
-      <Setter Property="IsVisible" Value="True" />
-    </Style>
-  </ControlTheme>
-
   <ControlTheme x:Key="GalleryThumb" TargetType="ListBoxItem">
     <Setter Property="Width" Value="{DynamicResource GalleryThumbWidth}" />
     <Setter Property="Height" Value="{DynamicResource GalleryThumbHeight}" />
@@ -420,23 +347,6 @@
                       VerticalScrollBarVisibility="Disabled">
           <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" Margin="{DynamicResource GalleryStripRoom}" />
         </ScrollViewer>
-      </ControlTemplate>
-    </Setter>
-  </ControlTheme>
-
-  <ControlTheme x:Key="ChoiceTiles" TargetType="ListBox">
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="ItemContainerTheme" Value="{StaticResource ChoiceTile}" />
-    <Setter Property="SelectionMode" Value="Single,AlwaysSelected" />
-    <Setter Property="ClipToBounds" Value="False" />
-    <Setter Property="ItemsPanel">
-      <ItemsPanelTemplate>
-        <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}" />
-      </ItemsPanelTemplate>
-    </Setter>
-    <Setter Property="Template">
-      <ControlTemplate>
-        <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
       </ControlTemplate>
     </Setter>
   </ControlTheme>
@@ -521,28 +431,6 @@
                 <Border Width="{DynamicResource ChoicePreviewButtonWidth}" Height="{DynamicResource ChoicePreviewButtonHeight}" Margin="{DynamicResource ChoicePreviewInset}" HorizontalAlignment="Right" VerticalAlignment="Bottom" CornerRadius="{DynamicResource RadiusPreviewLine}" Background="{DynamicResource PreviewLightInkBrush}" />
               </Panel>
             </Grid>
-
-            <Path Name="PART_Glyph"
-                  Width="{DynamicResource ChoiceGlyphSize}"
-                  Height="{DynamicResource ChoiceGlyphSize}"
-                  Stretch="Uniform"
-                  Stroke="{DynamicResource TextBrush}"
-                  StrokeThickness="{DynamicResource IconStroke}"
-                  StrokeLineCap="Round"
-                  StrokeJoin="Round"
-                  HorizontalAlignment="Center"
-                  VerticalAlignment="Center"
-                  IsVisible="False" />
-
-            <TextBlock Name="PART_Mark"
-                       Text="{TemplateBinding Mark}"
-                       FontFamily="{DynamicResource MonoFamily}"
-                       FontSize="{DynamicResource FontSizeScreenTitle}"
-                       FontWeight="SemiBold"
-                       Foreground="{DynamicResource TextBrush}"
-                       HorizontalAlignment="Center"
-                       VerticalAlignment="Center"
-                       IsVisible="False" />
           </Panel>
         </Border>
       </ControlTemplate>
@@ -554,22 +442,6 @@
       <Setter Property="IsVisible" Value="True" />
     </Style>
     <Style Selector="^:theme-system /template/ Grid#PART_System">
-      <Setter Property="IsVisible" Value="True" />
-    </Style>
-    <Style Selector="^:adult-show /template/ Path#PART_Glyph">
-      <Setter Property="IsVisible" Value="True" />
-      <Setter Property="Data" Value="{DynamicResource IconImage}" />
-    </Style>
-    <Style Selector="^:adult-blur /template/ Path#PART_Glyph">
-      <Setter Property="IsVisible" Value="True" />
-      <Setter Property="Data" Value="{DynamicResource IconImage}" />
-      <Setter Property="StrokeDashArray" Value="1,2" />
-    </Style>
-    <Style Selector="^:adult-hide /template/ Path#PART_Glyph">
-      <Setter Property="IsVisible" Value="True" />
-      <Setter Property="Data" Value="{DynamicResource IconEyeOff}" />
-    </Style>
-    <Style Selector="^:mark /template/ TextBlock#PART_Mark">
       <Setter Property="IsVisible" Value="True" />
     </Style>
   </ControlTheme>

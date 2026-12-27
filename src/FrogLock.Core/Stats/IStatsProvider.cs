@@ -4,6 +4,8 @@ public interface IStatsProvider
 {
     Task<StatsAssets> AssetsAsync(CancellationToken cancellationToken);
 
+    Task<IReadOnlyList<HeroInfo>> RosterAsync(CancellationToken cancellationToken);
+
     Task<IReadOnlyList<PlayerCard>> ProfilesAsync(IReadOnlyCollection<SteamAccountId> accounts, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<PlayerCard>> SearchAsync(string name, CancellationToken cancellationToken);
@@ -27,6 +29,10 @@ public interface IStatsProvider
     Task<IReadOnlyList<HeroMatchup>> MatchupsAsync(SteamAccountId account, int heroId, StatsWindow window, CancellationToken cancellationToken);
 
     Task<MatchDetail> MatchAsync(long matchId, CancellationToken cancellationToken);
+
+    Task<TeamNames?> TeamNamesAsync(CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<AbilityInfo>> AbilitiesAsync(HeroInfo hero, CancellationToken cancellationToken);
 
     void Forget();
 }

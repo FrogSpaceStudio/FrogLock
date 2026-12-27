@@ -195,6 +195,9 @@
   <data name="Capability_SteamLibrariesUnknown" xml:space="preserve">
     <value>Die Bibliotheksliste von Steam (libraryfolders.vdf) konnte nicht gelesen werden, daher kann FrogLock nicht feststellen, ob dieser Ordner deine Steam-Installation ist, und schreibt nicht hinein. Deine Änderungen bleiben im Entwurf. Prüfe, ob Steam funktioniert, und versuche es erneut.</value>
   </data>
+  <data name="Capability_ConfigPending" xml:space="preserve">
+    <value>FrogLock hat noch nicht deine Erlaubnis, das in Config Gewählte in autoexec.cfg und gameinfo.gi zu schreiben. Nichts wurde angefasst: Erteile sie hier oder unter Einstellungen › Spiel.</value>
+  </data>
   <data name="Capability_SteamUpdating" xml:space="preserve">
     <value>Steam aktualisiert Deadlock. Deine Änderungen sind gespeichert und du kannst sie anwenden, sobald es fertig ist.</value>
   </data>
@@ -354,9 +357,6 @@
   <data name="Common_Moved" xml:space="preserve">
     <value>Verschoben</value>
   </data>
-  <data name="Common_Name" xml:space="preserve">
-    <value>Name</value>
-  </data>
   <data name="Common_NativeSteamBuild" xml:space="preserve">
     <value>Natives Steam · Build {0}</value>
   </data>
@@ -414,9 +414,6 @@
   <data name="Common_ReviewThePlan" xml:space="preserve">
     <value>Plan prüfen</value>
   </data>
-  <data name="Common_SearchByNameCtrlF" xml:space="preserve">
-    <value>Nach Name suchen (Ctrl+F)</value>
-  </data>
   <data name="Common_Settings" xml:space="preserve">
     <value>Einstellungen</value>
   </data>
@@ -452,6 +449,9 @@
   </data>
   <data name="Common_Verified" xml:space="preserve">
     <value>Überprüft</value>
+  </data>
+  <data name="Common_Version" xml:space="preserve">
+    <value>Version</value>
   </data>
   <data name="Common_VersionIsAlreadyDownloadedAnd" xml:space="preserve">
     <value>Version {0} ist bereits heruntergeladen und wartet auf deine Prüfung. Deine Kopie bleibt unverändert, bis du sie freigibst und verwendest.</value>
@@ -829,7 +829,7 @@
     <value>„{0}“ konnte nicht vollständig aus seinem Paket wiederhergestellt werden: Das Paket liefert nicht mehr dieselben Dateien. Deine Auswahl hat sich nicht geändert; entferne den Eintrag und füge ihn erneut hinzu.</value>
   </data>
   <data name="Failure_SetGone" xml:space="preserve">
-    <value>Dieser Satz gehört nicht mehr zu diesem Eintrag. Nichts wurde geändert; öffne „{0}“ erneut.</value>
+    <value>Dieser Satz gehört nicht mehr zu diesem Eintrag. Nichts wurde geändert; öffne die Seite des Mods und wähle unter Dateien erneut.</value>
   </data>
   <data name="Failure_SizeMismatch" xml:space="preserve">
     <value>sie hat {0:N0} Bytes, erwartet wurden {1:N0}</value>
@@ -891,17 +891,11 @@
   <data name="FilePicker_1Chunk" xml:space="preserve">
     <value>{0} + 1 Teil</value>
   </data>
-  <data name="FilePicker_DownloadFiles" xml:space="preserve">
-    <value>{0} herunterladen</value>
-  </data>
   <data name="FilePicker_AnUnnumberedVersion" xml:space="preserve">
     <value>eine Version ohne Nummer</value>
   </data>
   <data name="FilePicker_Available" xml:space="preserve">
     <value>Verfügbar</value>
-  </data>
-  <data name="FilePicker_CannotBeChosen" xml:space="preserve">
-    <value>Nicht wählbar</value>
   </data>
   <data name="FilePicker_CheckedOnAt" xml:space="preserve">
     <value> Geprüft am {0} um {1}.</value>
@@ -909,29 +903,11 @@
   <data name="FilePicker_CheckingTheNewVersion" xml:space="preserve">
     <value>Neue Version wird geprüft…</value>
   </data>
-  <data name="FilePicker_ChooseFiles" xml:space="preserve">
-    <value>Dateien wählen</value>
-  </data>
-  <data name="FilePicker_ChooseTheSetYouWant" xml:space="preserve">
-    <value>Wähle den Satz, den du verwenden willst, oder markiere Dateien zum Herunterladen.</value>
-  </data>
   <data name="FilePicker_ChosenForUse" xml:space="preserve">
     <value>Zur Verwendung gewählt</value>
   </data>
   <data name="FilePicker_Chunks" xml:space="preserve">
     <value>{0} + {1} Teile</value>
-  </data>
-  <data name="FilePicker_CouldNotReadTheFile" xml:space="preserve">
-    <value>Die Dateiliste von GameBanana konnte nicht gelesen werden: {0} Du kannst die Auswahl des bereits Heruntergeladenen ändern; Herunterladen ist deaktiviert.</value>
-  </data>
-  <data name="FilePicker_Current" xml:space="preserve">
-    <value>Aktuell</value>
-  </data>
-  <data name="FilePicker_Date" xml:space="preserve">
-    <value>Datum</value>
-  </data>
-  <data name="FilePicker_Deactivate" xml:space="preserve">
-    <value>Deaktivieren</value>
   </data>
   <data name="FilePicker_Download1FileOfThe" xml:space="preserve">
     <value>1 Datei der neuen Version herunterladen</value>
@@ -945,26 +921,11 @@
   <data name="FilePicker_File" xml:space="preserve">
     <value>Datei {0}, {1}, {2}. {3}. {4}</value>
   </data>
-  <data name="FilePicker_FileVPKSet" xml:space="preserve">
-    <value>Datei · VPK-Satz</value>
-  </data>
-  <data name="FilePicker_FilesAndSetsFilesSets" xml:space="preserve">
-    <value>Dateien und Sätze: {0} Dateien, {1} Sätze</value>
-  </data>
   <data name="FilePicker_FilesAndSetsOfThe" xml:space="preserve">
     <value>Dateien und Sätze der neuen Version</value>
   </data>
-  <data name="FilePicker_FilesOf" xml:space="preserve">
-    <value>Dateien von „{0}“</value>
-  </data>
   <data name="FilePicker_GameBananaOffersAsCheckedOn" xml:space="preserve">
     <value>{0} GameBanana bietet {1} an, Stand {2} um {3}.{4}</value>
-  </data>
-  <data name="FilePicker_InGlobal" xml:space="preserve">
-    <value>in Global</value>
-  </data>
-  <data name="FilePicker_InTheProfile" xml:space="preserve">
-    <value>im Profil „{0}“</value>
   </data>
   <data name="FilePicker_InstalledFiles" xml:space="preserve">
     <value>Installierte Dateien</value>
@@ -981,26 +942,11 @@
   <data name="FilePicker_MarkTheSetsOfThe" xml:space="preserve">
     <value>Markiere die VPK-Sätze der neuen Version, die du verwenden willst.</value>
   </data>
-  <data name="FilePicker_MarkTheFilesYouWant" xml:space="preserve">
-    <value>Markiere die Dateien, die du herunterladen willst. Jede wird isoliert geprüft, bevor sie in deine Bibliothek kommt.</value>
-  </data>
-  <data name="FilePicker_MarkTheFilesYouWantTo" xml:space="preserve">
-    <value>Markiere die Dateien, die du herunterladen willst.</value>
-  </data>
-  <data name="FilePicker_MarkTheVPKSetYou" xml:space="preserve">
-    <value>Markiere die VPK-Sätze, die du verwenden willst, und bei Bedarf weitere Dateien zum Herunterladen. Ist der Mod aktiviert, gelangt das Gespeicherte von selbst ins Spiel.</value>
-  </data>
   <data name="FilePicker_MarkedForDownload" xml:space="preserve">
     <value>Zum Download markiert</value>
   </data>
   <data name="FilePicker_NewVersionDownloaded" xml:space="preserve">
     <value>Neue Version heruntergeladen</value>
-  </data>
-  <data name="FilePicker_NoSetMarkedDeactivates" xml:space="preserve">
-    <value>Ohne markierten Satz deaktiviert Speichern „{0}“ {1}, wie sein Schalter in „Meine Mods“. Deine Satzauswahl bleibt erhalten und kehrt beim Aktivieren zurück.</value>
-  </data>
-  <data name="FilePicker_NoSpace" xml:space="preserve">
-    <value>Kein Platz: Auf dem Download-Datenträger werden {0} mehr benötigt. Schaffe Platz oder entferne die Markierung einer Datei; nichts wurde eingereiht.</value>
   </data>
   <data name="FilePicker_NotChosenSpaceChoosesIt" xml:space="preserve">
     <value>Nicht gewählt; Leertaste wählt es</value>
@@ -1008,29 +954,8 @@
   <data name="FilePicker_NotMarkedSpaceMarksIt" xml:space="preserve">
     <value>Nicht markiert; Leertaste markiert es zum Download</value>
   </data>
-  <data name="FilePicker_NothingMarked" xml:space="preserve">
-    <value>Nichts markiert</value>
-  </data>
-  <data name="FilePicker_OnePartMissing" xml:space="preserve">
-    <value>Ein Teil fehlt</value>
-  </data>
   <data name="FilePicker_OnlyRarFiles" xml:space="preserve">
     <value>Die übrigen Dateien sind RAR und FrogLock öffnet sie nicht. Lade sie von GameBanana herunter, entpacke sie mit einem anderen Programm und importiere ihre .vpk, oder packe ihren Inhalt in ein ZIP.</value>
-  </data>
-  <data name="FilePicker_OrderListName" xml:space="preserve">
-    <value>Reihenfolge: {0} Sätze, der erste gewinnt</value>
-  </data>
-  <data name="FilePicker_OrderOfUse" xml:space="preserve">
-    <value>Reihenfolge</value>
-  </data>
-  <data name="FilePicker_OrderOfUseIntro" xml:space="preserve">
-    <value>Wo zwei Sätze dieselben Ressourcen ersetzen, gewinnt der erste. Verschiebe sie mit Nach oben und Nach unten oder mit Alt+Up und Alt+Down.</value>
-  </data>
-  <data name="FilePicker_OrderRow" xml:space="preserve">
-    <value>Position {0} von {1}: {2}. Alt+Up und Alt+Down verschieben ihn.</value>
-  </data>
-  <data name="FilePicker_PartsMissing" xml:space="preserve">
-    <value>{0} Teile fehlen</value>
   </data>
   <data name="FilePicker_Queued" xml:space="preserve">
     <value>Wartend</value>
@@ -1038,14 +963,8 @@
   <data name="FilePicker_RarNotSupported" xml:space="preserve">
     <value>RAR: nicht geöffnet</value>
   </data>
-  <data name="FilePicker_ReadingTheFiles" xml:space="preserve">
-    <value>Dateien werden gelesen…</value>
-  </data>
   <data name="FilePicker_ReinstallCheckedFilesAllAre" xml:space="preserve">
     <value>Neuinstallation hat {0} Dateien geprüft: Alle sind mit ihrem Hash vorhanden. Nichts hat sich geändert.</value>
-  </data>
-  <data name="FilePicker_RestoreTheAuthorsOrder" xml:space="preserve">
-    <value>Reihenfolge des Autors wiederherstellen</value>
   </data>
   <data name="FilePicker_RestoredOfFilesFromThe" xml:space="preserve">
     <value>{0} von {1} Dateien aus dem vorhandenen Paket wiederhergestellt, ohne Netzwerk. Deine Auswahl und deine Profile ändern sich nicht.</value>
@@ -1053,17 +972,8 @@
   <data name="FilePicker_ReviewUpdate" xml:space="preserve">
     <value>Update prüfen</value>
   </data>
-  <data name="FilePicker_SaveAndDownload" xml:space="preserve">
-    <value>Speichern und {0} laden</value>
-  </data>
-  <data name="FilePicker_SaveSelection" xml:space="preserve">
-    <value>Auswahl speichern</value>
-  </data>
   <data name="FilePicker_Set" xml:space="preserve">
     <value>Satz {0}, {1}. {2}. {3}</value>
-  </data>
-  <data name="FilePicker_SpaceNeeded" xml:space="preserve">
-    <value>Du brauchst {0} frei: den Download und seine Kopie in deiner Bibliothek.</value>
   </data>
   <data name="FilePicker_ThatEntryIsNoLonger" xml:space="preserve">
     <value>Dieser Eintrag ist nicht mehr in der Bibliothek.</value>
@@ -1092,9 +1002,6 @@
   <data name="FilePicker_TheseAreNewBytesReview" xml:space="preserve">
     <value>Das sind neue Bytes: Sieh dir die Prüfung jeder neuen Datei an und gib sie frei, um die neue Version zu verwenden. Deine Kopie bleibt unverändert.</value>
   </data>
-  <data name="FilePicker_TheseTwoVariantsReplace" xml:space="preserve">
-    <value>Diese beiden Varianten ersetzen dieselben Ressourcen: „{0}“ und „{1}“. Gestapelt gewinnt die, die in der Reihenfolge zuerst kommt; um nur eine zu verwenden, entferne die Markierung der anderen.</value>
-  </data>
   <data name="FilePicker_UpToDateYouHave" xml:space="preserve">
     <value>Aktuell: Du hast Version {0}.{1}</value>
   </data>
@@ -1122,41 +1029,119 @@
   <data name="FilePicker_YouHaveVersionItHas" xml:space="preserve">
     <value>Du hast Version {0}. Ob es eine andere gibt, wurde noch nicht geprüft.</value>
   </data>
-  <data name="FilePicker_YouWillUse" xml:space="preserve">
-    <value>Du verwendest „{0}“.</value>
+  <data name="ModFiles_HintOwned" xml:space="preserve">
+    <value>Neueste zuerst. Schalte die ein, die das Spiel verwenden soll.</value>
   </data>
-  <data name="FilePicker_YouWillUseItsFile" xml:space="preserve">
-    <value>Du verwendest „{0}“. Seine Datei ist noch nicht freigegeben: Gib sie im Tab Prüfung frei, um den Mod wählen zu können.</value>
+  <data name="ModFiles_HintOffered" xml:space="preserve">
+    <value>Was der Autor anbietet, neueste zuerst</value>
   </data>
-  <data name="FilePicker_YouWillUseSets" xml:space="preserve">
-    <value>Du verwendest {0} Sätze in der Reihenfolge unter „Reihenfolge“.</value>
+  <data name="ModFiles_Count" xml:space="preserve">
+    <value>{0} in Verwendung · {1} auf deinem PC · {2} insgesamt</value>
   </data>
-  <data name="FilePicker_YouWillUseSetsOneFile" xml:space="preserve">
-    <value>Du verwendest {0} Sätze in der Reihenfolge unter „Reihenfolge“. Eine ihrer Dateien ist noch nicht freigegeben: Gib sie im Tab Prüfung frei, um den Mod wählen zu können.</value>
+  <data name="ModFiles_CountOffered" xml:space="preserve">
+    <value>{0} insgesamt</value>
   </data>
-  <data name="FilePicker_AllUploadedOn" xml:space="preserve">
-    <value>Hochgeladen am {0}</value>
+  <data name="ModFiles_CountOwned" xml:space="preserve">
+    <value>{0} in Verwendung · {1} auf deinem PC</value>
   </data>
-  <data name="FilePicker_Download" xml:space="preserve">
-    <value>Herunterladen</value>
+  <data name="ModFiles_NotDownloaded" xml:space="preserve">
+    <value>Nicht heruntergeladen</value>
   </data>
-  <data name="FilePicker_FileColumn" xml:space="preserve">
-    <value>Datei</value>
+  <data name="ModFiles_OnYourComputer" xml:space="preserve">
+    <value>Auf deinem PC</value>
   </data>
-  <data name="FilePicker_MarkAllFiles" xml:space="preserve">
-    <value>Alle Dateien markieren</value>
+  <data name="ModFiles_InUse" xml:space="preserve">
+    <value>In Verwendung</value>
   </data>
-  <data name="FilePicker_TallyFiles" xml:space="preserve">
-    <value>{0} von {1} Dateien · {2}</value>
+  <data name="ModFiles_InUseOf" xml:space="preserve">
+    <value>In Verwendung · {0} von {1}</value>
   </data>
-  <data name="FilePicker_TallyOneFile" xml:space="preserve">
-    <value>1 Datei · {0}</value>
+  <data name="ModFiles_Chosen" xml:space="preserve">
+    <value>Ausgewählt</value>
   </data>
-  <data name="FilePicker_TallyOneSet" xml:space="preserve">
-    <value>1 Satz gewählt</value>
+  <data name="ModFiles_ToReview" xml:space="preserve">
+    <value>Zu prüfen</value>
   </data>
-  <data name="FilePicker_TallySets" xml:space="preserve">
-    <value>{0} Sätze gewählt</value>
+  <data name="ModFiles_ChosenToReview" xml:space="preserve">
+    <value>Ausgewählt · zu prüfen</value>
+  </data>
+  <data name="ModFiles_Blocked" xml:space="preserve">
+    <value>Du hältst sie gesperrt</value>
+  </data>
+  <data name="ModFiles_MissingPart" xml:space="preserve">
+    <value>Ein Teil fehlt: nicht verwendbar</value>
+  </data>
+  <data name="ModFiles_CannotDownload" xml:space="preserve">
+    <value>Kann nicht heruntergeladen werden</value>
+  </data>
+  <data name="ModFiles_Rar" xml:space="preserve">
+    <value>Das ist eine RAR-Datei, und FrogLock öffnet sie nicht.</value>
+  </data>
+  <data name="ModFiles_NoLongerOffered" xml:space="preserve">
+    <value>Der Autor bietet sie nicht mehr an. Du behältst sie und kannst sie weiter verwenden.</value>
+  </data>
+  <data name="ModFiles_BringsAProgram" xml:space="preserve">
+    <value>Enthält ein Programm. Sie wird erst verwendet, wenn du sie geprüft hast.</value>
+  </data>
+  <data name="ModFiles_BringsAScript" xml:space="preserve">
+    <value>Enthält ein Systemskript. Sie wird erst verwendet, wenn du sie geprüft hast.</value>
+  </data>
+  <data name="ModFiles_KeptBlockedProgram" xml:space="preserve">
+    <value>Enthält ein Programm. Sie wird nicht verwendet, solange du sie gesperrt hältst.</value>
+  </data>
+  <data name="ModFiles_KeptBlockedScript" xml:space="preserve">
+    <value>Enthält ein Systemskript. Sie wird nicht verwendet, solange du sie gesperrt hältst.</value>
+  </data>
+  <data name="ModFiles_UsedLine" xml:space="preserve">
+    <value>Du verwendest {0} von {1} Dateien dieser Mod. Du wählst sie unten unter „Dateien“ aus.</value>
+  </data>
+  <data name="ModFiles_VariantsInside" xml:space="preserve">
+    <value>enthält {0} Varianten</value>
+  </data>
+  <data name="ModFiles_OfferChanged" xml:space="preserve">
+    <value>Der Autor hat die Dateien dieses Mods geändert. Aktualisiere, um die neuen zu sehen.</value>
+  </data>
+  <data name="ModFiles_FromAnotherManager" xml:space="preserve">
+    <value>Kam aus einem anderen Manager: FrogLock kennt nur die Datei, die dabei war. Um andere Dateien des Autors zu verwenden, entferne den Mod aus „Meine Mods“ und lade ihn über „Entdecken“ herunter.</value>
+  </data>
+  <data name="ModFiles_Tile" xml:space="preserve">
+    <value>{0}. {1}. {2}.</value>
+  </data>
+  <data name="ModFiles_UseThis" xml:space="preserve">
+    <value>Diese verwenden</value>
+  </data>
+  <data name="ModFiles_OnlyOneInUse" xml:space="preserve">
+    <value>Es ist die einzige, die du verwendest. Um sie nicht mehr zu verwenden, deaktiviere den Mod oder wähle eine andere.</value>
+  </data>
+  <data name="ModFiles_Overlap" xml:space="preserve">
+    <value>Die beiden, die du verwendest, ändern dasselbe im Spiel. Zu sehen ist „{0}“ mit der Nummer 1.</value>
+  </data>
+  <data name="ModFiles_OverlapOfSeveral" xml:space="preserve">
+    <value>„{0}“ und „{1}“ ändern dasselbe im Spiel. Zu sehen ist „{0}“, da sie weiter vorn steht.</value>
+  </data>
+  <data name="ModFiles_Note" xml:space="preserve">
+    <value>Was du hier ein- oder ausschaltest, kommt von selbst ins Spiel, wie beim Schalter des Mods.</value>
+  </data>
+  <data name="ModFiles_NoteWaiting" xml:space="preserve">
+    <value>Du hast {0} seiner Dateien und verwendest keine. Schalte eine ein, und der Mod wird von selbst aktiviert.</value>
+  </data>
+  <data name="ModFiles_NoteOffered" xml:space="preserve">
+    <value>Das „Herunterladen“ des Mods lädt die empfohlene Datei und aktiviert sie. Wenn du eine andere möchtest, lade sie über ihre Karte herunter.</value>
+  </data>
+  <data name="ModFiles_StopUsing" xml:space="preserve">
+    <value>Nicht mehr verwenden</value>
+  </data>
+  <data name="ModFiles_Title" xml:space="preserve">
+    <value>Dateien</value>
+  </data>
+  <data name="ModFiles_Recommended" xml:space="preserve">
+    <value>Empfohlen</value>
+  </data>
+  <data name="ModFiles_PutFirst" xml:space="preserve">
+    <value>An erste Stelle</value>
+  </data>
+  <data name="ModFiles_PutTheOtherFirst" xml:space="preserve">
+    <value>Die andere an erste Stelle</value>
   </data>
   <data name="Format_DateTimeWithZone" xml:space="preserve">
     <value>{0}, {1} (UTC{2})</value>
@@ -1275,9 +1260,6 @@
   <data name="Library_SelectTheVisible" xml:space="preserve">
     <value>Die {0} sichtbaren auswählen</value>
   </data>
-  <data name="Library_ExitSelection" xml:space="preserve">
-    <value>Auswahl beenden</value>
-  </data>
   <data name="Library_AnotherMod" xml:space="preserve">
     <value>Ein anderer Mod</value>
   </data>
@@ -1294,7 +1276,7 @@
     <value>freigegeben</value>
   </data>
   <data name="Library_AwaitingSelectionThisPackageHas" xml:space="preserve">
-    <value>Wartet auf Auswahl: Dieses Paket hat mehrere VPK-Sätze. Wähle im Tab Dateien mit „Dateien verwalten…“, welchen du verwendest, um es aktivieren zu können.</value>
+    <value>Wartet auf Auswahl: Dieses Paket hat mehrere VPK-Sätze. Wähle auf seiner Seite unter Dateien, welchen du verwendest, um es aktivieren zu können.</value>
   </data>
   <data name="Library_ByFrogLocksOrderTheOne" xml:space="preserve">
     <value>Nach der Reihenfolge von FrogLock gewinnt der, der zuerst kommt. Das kann gewollt sein und blockiert das Anwenden nicht.</value>
@@ -1307,9 +1289,6 @@
   </data>
   <data name="Library_Chosen2" xml:space="preserve">
     <value>Aktiviert</value>
-  </data>
-  <data name="Library_Chosen3" xml:space="preserve">
-    <value>aktiviert</value>
   </data>
   <data name="Library_ChunkThatNoDirectoryVPK" xml:space="preserve">
     <value>Teil, den kein Verzeichnis-VPK im Paket verwendet</value>
@@ -1365,9 +1344,6 @@
   <data name="Library_ImportedOnFromTheLocal" xml:space="preserve">
     <value>Importiert am {0} aus der lokalen Datei „{1}“.</value>
   </data>
-  <data name="Library_InTheLibrarySince" xml:space="preserve">
-    <value>In der Bibliothek seit</value>
-  </data>
   <data name="Library_InUse" xml:space="preserve">
     <value> (in Verwendung)</value>
   </data>
@@ -1376,9 +1352,6 @@
   </data>
   <data name="Library_InstalledOnFrom" xml:space="preserve">
     <value>Installiert am {0} von {1}, {2} {3}.</value>
-  </data>
-  <data name="Library_InstalledVersion" xml:space="preserve">
-    <value>Installierte Version</value>
   </data>
   <data name="Library_ItIsNoLongerIn" xml:space="preserve">
     <value>Er ist nicht mehr in der Bibliothek.</value>
@@ -1395,9 +1368,6 @@
   <data name="Library_LibraryMods" xml:space="preserve">
     <value>Mods der Bibliothek</value>
   </data>
-  <data name="Library_ManageFiles" xml:space="preserve">
-    <value>Dateien verwalten…</value>
-  </data>
   <data name="Library_Mods" xml:space="preserve">
     <value>{0} Mods</value>
   </data>
@@ -1412,9 +1382,6 @@
   </data>
   <data name="Library_NoFileIsDeletedNow" xml:space="preserve">
     <value>Jetzt wird keine Datei gelöscht: Ihre Verweise werden entfernt, und der Sammler löscht nach 7 Tagen und zwei Durchläufen, was nichts mehr hält.{0} Um sie zurückzubekommen, importiere sie erneut.</value>
-  </data>
-  <data name="Library_NoFileWasDeletedWhat" xml:space="preserve">
-    <value>Keine Datei wurde gelöscht: Was nichts mehr hält, wird nach 7 Tagen gelöscht. Die ausgewählten verlassen das Spiel beim nächsten Anwenden.</value>
   </data>
   <data name="Library_NoFindingsThisIsNot" xml:space="preserve">
     <value>Keine Befunde {0}. Das ist keine Garantie dafür, wie sich der Mod im Spiel verhält.</value>
@@ -1431,9 +1398,6 @@
   <data name="Library_NotAnalyzed2" xml:space="preserve">
     <value>Nicht analysiert: {0}.</value>
   </data>
-  <data name="Library_NotApplicableItIsA" xml:space="preserve">
-    <value>Nicht zutreffend: Es ist eine lokale Datei</value>
-  </data>
   <data name="Library_NotChosen" xml:space="preserve">
     <value>Deaktiviert</value>
   </data>
@@ -1442,9 +1406,6 @@
   </data>
   <data name="Library_NotInAnySavedRevision" xml:space="preserve">
     <value>Noch in keiner gespeicherten Revision.</value>
-  </data>
-  <data name="Library_Of" xml:space="preserve">
-    <value>{0} von {1} {2}.</value>
   </data>
   <data name="Library_Of1Failed" xml:space="preserve">
     <value>{0} von {1} {2} · 1 fehlgeschlagen.</value>
@@ -1488,11 +1449,8 @@
   <data name="Library_Reinstall" xml:space="preserve">
     <value>Neu installieren</value>
   </data>
-  <data name="Library_RemoveFromLibrary" xml:space="preserve">
-    <value>Aus Bibliothek entfernen</value>
-  </data>
   <data name="Library_RemoveFromMyMods" xml:space="preserve">
-    <value>Aus Meine Mods entfernen…</value>
+    <value>Aus Meine Mods entfernen</value>
   </data>
   <data name="Library_RemoveFromTheLibrary" xml:space="preserve">
     <value>{0} aus der Bibliothek entfernen</value>
@@ -1593,15 +1551,6 @@
   <data name="Library_ThereIsNoReportFromThe" xml:space="preserve">
     <value>Es gibt keinen Bericht der aktuellen Prüfung. Er bleibt gesperrt; importiere die Datei erneut, um sie erneut zu prüfen.</value>
   </data>
-  <data name="Library_TheyAreInTheProfile" xml:space="preserve">
-    <value>Sie sind im Profil und kommen von selbst ins Spiel, sobald es geht.</value>
-  </data>
-  <data name="Library_TheyCanNowBeChosen" xml:space="preserve">
-    <value>Sie können jetzt gewählt werden. Die Freigabe gilt für diese Dateien mit der aktuellen Prüfung.</value>
-  </data>
-  <data name="Library_TheyLeaveTheGameOn" xml:space="preserve">
-    <value>Sie verlassen das Spiel beim nächsten Anwenden. Keine Datei wurde gelöscht.</value>
-  </data>
   <data name="Library_ThisEntryIsNoLonger" xml:space="preserve">
     <value>Dieser Eintrag ist nicht mehr in der Bibliothek.</value>
   </data>
@@ -1609,7 +1558,7 @@
     <value>Dieser Mod gewinnt: Er lädt zuerst.</value>
   </data>
   <data name="Library_ThisPackageHasVPKSets" xml:space="preserve">
-    <value>Dieses Paket hat {0} VPK-Sätze. Wähle vor dem Aktivieren in „Dateien verwalten…“, welchen du verwendest.</value>
+    <value>Dieses Paket hat {0} VPK-Sätze. Wähle vor dem Aktivieren unten unter Dateien, welchen du verwendest.</value>
   </data>
   <data name="Library_ThisPackageIsWaitingFor" xml:space="preserve">
     <value>Dieses Paket wartet darauf, dass du wählst, welchen Satz du verwendest. Bis dahin wird es nicht mit anderen Mods verglichen.</value>
@@ -1677,11 +1626,20 @@
   <data name="ModDetail_CannotCheckLinkOutsideGameBanana" xml:space="preserve">
     <value>Nicht prüfbar: Link außerhalb von GameBanana</value>
   </data>
-  <data name="ModDetail_ChooseFiles" xml:space="preserve">
-    <value>Dateien wählen…</value>
+  <data name="ModDetail_BringsFiles" xml:space="preserve">
+    <value>Enthält {0} Dateien. Heruntergeladen wird die empfohlene mit {1}.</value>
+  </data>
+  <data name="ModDetail_SeeTheFiles" xml:space="preserve">
+    <value>Die {0} Dateien ansehen</value>
+  </data>
+  <data name="ModDetail_WhatDownloadDoes" xml:space="preserve">
+    <value>Er wird in „Meine Mods“ gespeichert und in „{0}“ aktiviert, wenn es nichts zu prüfen gibt.</value>
+  </data>
+  <data name="ModDetail_WhatDownloadDoesNoProfile" xml:space="preserve">
+    <value>Er wird in „Meine Mods“ gespeichert.</value>
   </data>
   <data name="ModDetail_CouldNotInstallYourLibrary" xml:space="preserve">
-    <value>„{0}“ konnte nicht installiert werden. Deine Bibliothek ändert sich nicht.</value>
+    <value>„{0}“ konnte nicht installiert werden. Deine Bibliothek ändert sich nicht. Versuche es erneut.</value>
   </data>
   <data name="ModDetail_Description" xml:space="preserve">
     <value>Beschreibung</value>
@@ -1699,13 +1657,13 @@
     <value>Credits</value>
   </data>
   <data name="ModDetail_Collaborators" xml:space="preserve">
-    <value>und {0} Mitwirkende in Credits</value>
+    <value>und {0} weitere Personen in Credits</value>
   </data>
   <data name="ModDetail_OnlyRarFiles" xml:space="preserve">
     <value>Dieser Mod hat nur RAR-Dateien und FrogLock öffnet sie nicht. Lade ihn von GameBanana herunter, entpacke ihn mit einem anderen Programm und importiere seine .vpk, oder packe seinen Inhalt in ein ZIP.</value>
   </data>
   <data name="ModDetail_OneCollaborator" xml:space="preserve">
-    <value>und 1 Mitwirkender in Credits</value>
+    <value>und 1 weitere Person in Credits</value>
   </data>
   <data name="ModDetail_DescriptionImage" xml:space="preserve">
     <value>Bild von {0}</value>
@@ -1767,8 +1725,8 @@
   <data name="ModDetail_InYourLibrary" xml:space="preserve">
     <value>In deiner Bibliothek</value>
   </data>
-  <data name="ModDetail_InYourLibrarySinceWhether" xml:space="preserve">
-    <value>In deiner Bibliothek seit {0}. Ob er gewählt wird, entscheidest du in „Meine Mods“.</value>
+  <data name="ModDetail_InMyModsSince" xml:space="preserve">
+    <value>In „Meine Mods“ seit {0}.</value>
   </data>
   <data name="ModDetail_License" xml:space="preserve">
     <value>Lizenz</value>
@@ -1845,12 +1803,6 @@
   <data name="ModDetail_ThisModWasWithdrawnBy" xml:space="preserve">
     <value>Dieser Mod wurde von seinem Autor zurückgezogen. Deine Kopie funktioniert weiter.</value>
   </data>
-  <data name="ModDetail_Update" xml:space="preserve">
-    <value>Aktualisieren</value>
-  </data>
-  <data name="ModDetail_UploadedOn" xml:space="preserve">
-    <value>Hochgeladen am {0}</value>
-  </data>
   <data name="ModDetail_ViewInExplore" xml:space="preserve">
     <value>In „Entdecken“ ansehen</value>
   </data>
@@ -1868,6 +1820,21 @@
   </data>
   <data name="ModDetail_YouHaveVersionGameBananaOffers" xml:space="preserve">
     <value>Du hast Version {0}; GameBanana bietet andere Dateien an. „Aktualisieren“ lädt sie herunter und du prüfst sie, bevor du sie verwendest: Nichts ändert sich von selbst.</value>
+  </data>
+  <data name="ModPage_ChooseAFile" xml:space="preserve">
+    <value>Wähle, welche Datei verwendet wird. Sobald du eine auswählst, wird der Mod von selbst aktiviert.</value>
+  </data>
+  <data name="ModPage_CouldNotRead" xml:space="preserve">
+    <value>Die GameBanana-Seite konnte nicht gelesen werden.</value>
+  </data>
+  <data name="ModPage_Reading" xml:space="preserve">
+    <value>Die GameBanana-Seite wird gelesen</value>
+  </data>
+  <data name="ModPage_SeeItsFiles" xml:space="preserve">
+    <value>Seine Dateien ansehen</value>
+  </data>
+  <data name="ModPage_TabWithCount" xml:space="preserve">
+    <value>{0}, {1}</value>
   </data>
   <data name="Onboarding_ChooseAnotherFolder" xml:space="preserve">
     <value>Anderen Ordner wählen…</value>
@@ -1887,23 +1854,11 @@
   <data name="Onboarding_UseThisInstallation" xml:space="preserve">
     <value>Diese Installation verwenden</value>
   </data>
-  <data name="Order_MoveDown" xml:space="preserve">
-    <value>Nach unten</value>
-  </data>
-  <data name="Order_MoveDownOnePositionAltDown" xml:space="preserve">
-    <value>Eine Position nach unten, Alt+Down</value>
-  </data>
   <data name="Order_MoveToGlobal" xml:space="preserve">
     <value>Nach Global</value>
   </data>
   <data name="Order_MoveToProfile" xml:space="preserve">
     <value>Ins Profil</value>
-  </data>
-  <data name="Order_MoveUp" xml:space="preserve">
-    <value>Nach oben</value>
-  </data>
-  <data name="Order_MoveUpOnePositionAltUp" xml:space="preserve">
-    <value>Eine Position nach oben, Alt+Up</value>
   </data>
   <data name="Order_TheOrderDidNotChange" xml:space="preserve">
     <value>Die Reihenfolge hat sich nicht geändert: Global ist voll, {0} von {1}. Verschiebe zuerst einen aus Global ins Profil.</value>
@@ -2352,59 +2307,17 @@
   <data name="Profile_OnlyProfile" xml:space="preserve">
     <value>Es ist dein einziges Profil: Erstelle ein weiteres, bevor du dieses löschst. Nichts wurde gelöscht.</value>
   </data>
-  <data name="Profiles_1ModFromThatRevision" xml:space="preserve">
-    <value> 1 Mod aus dieser Revision ist nicht mehr in der Bibliothek: Die neue Revision behält ihn, aber er kann nicht gewählt werden.</value>
-  </data>
-  <data name="Profiles_Activate" xml:space="preserve">
-    <value>„{0}“ aktivieren</value>
-  </data>
   <data name="Profiles_Activating" xml:space="preserve">
-    <value>„{0}“ wird aktiviert {1}.{2}</value>
+    <value>„{0}“ zu verwenden {1}.{2}</value>
   </data>
   <data name="Profiles_ActivatingMakesItTheSelected" xml:space="preserve">
-    <value>Das Aktivieren macht „{0}“ zum ausgewählten Profil und öffnet die Plan-Übersicht; was im Spiel ist, wurde noch nicht geprüft.{1}</value>
-  </data>
-  <data name="Profiles_Added" xml:space="preserve">
-    <value>Hinzugefügt</value>
-  </data>
-  <data name="Profiles_After" xml:space="preserve">
-    <value>Nachher</value>
-  </data>
-  <data name="Profiles_Alphabetical" xml:space="preserve">
-    <value>Alphabetisch</value>
-  </data>
-  <data name="Profiles_AndChooseTheSameMods" xml:space="preserve">
-    <value>{0} und {1} wählen dieselben Mods, mit derselben Variante und in derselben Reihenfolge.</value>
-  </data>
-  <data name="Profiles_Applied" xml:space="preserve">
-    <value>Angewendet</value>
-  </data>
-  <data name="Profiles_Before" xml:space="preserve">
-    <value>Vorher</value>
+    <value>Was im Spiel ist, wurde noch nicht gelesen. Daher ist nicht bekannt, was „{0}“ ändern würde.{1}</value>
   </data>
   <data name="Profiles_ChangeProfile" xml:space="preserve">
     <value>Profil wechseln</value>
   </data>
-  <data name="Profiles_ChooseAProfileFromThe" xml:space="preserve">
-    <value>Wähle ein Profil aus der Liste.</value>
-  </data>
   <data name="Profiles_ChooseTheDeadlockInstallationTo" xml:space="preserve">
-    <value>Wähle die Deadlock-Installation, um ein Profil zu aktivieren.</value>
-  </data>
-  <data name="Profiles_Compare" xml:space="preserve">
-    <value>Vergleichen</value>
-  </data>
-  <data name="Profiles_CompareAfter" xml:space="preserve">
-    <value>Vergleich: nachher</value>
-  </data>
-  <data name="Profiles_CompareBefore" xml:space="preserve">
-    <value>Vergleich: vorher</value>
-  </data>
-  <data name="Profiles_Content" xml:space="preserve">
-    <value>Inhalt</value>
-  </data>
-  <data name="Profiles_CopyCreatedWithTheOriginals" xml:space="preserve">
-    <value>Kopie mit Auswahl und Reihenfolge des Originals erstellt. Ihr Verlauf beginnt leer.</value>
+    <value>Wähle die Deadlock-Installation, um ein Profil zu verwenden.</value>
   </data>
   <data name="Profiles_CopyOf" xml:space="preserve">
     <value>Kopie von {0}</value>
@@ -2424,35 +2337,17 @@
   <data name="Profiles_DeleteProfileDelete" xml:space="preserve">
     <value>Profil löschen, Delete</value>
   </data>
-  <data name="Profiles_DeletedIsNowTheSelected" xml:space="preserve">
-    <value>„{0}“ gelöscht. „{1}“ ist jetzt das ausgewählte Profil; das Spiel ändert sich erst, wenn du anwendest.</value>
-  </data>
-  <data name="Profiles_DeletedTheLibraryAndThe" xml:space="preserve">
-    <value>„{0}“ gelöscht. Bibliothek und Spiel ändern sich nicht.</value>
-  </data>
   <data name="Profiles_Duplicate" xml:space="preserve">
     <value>Duplizieren</value>
   </data>
   <data name="Profiles_DuplicateControlD" xml:space="preserve">
     <value>Duplizieren, Control+D</value>
   </data>
-  <data name="Profiles_FromToAddedRemovedMoved" xml:space="preserve">
-    <value>Von {0} zu {1}: {2} hinzugefügt, {3} entfernt, {4} verschoben und {5} mit anderer Variante.</value>
-  </data>
-  <data name="Profiles_GoingBackToARevision" xml:space="preserve">
-    <value>Das Zurückgehen zu einer Revision erstellt eine identische am Ende des Verlaufs und passt den Entwurf daran an. Keine Revision wird gelöscht und das Spiel ändert sich nicht.</value>
-  </data>
   <data name="Profiles_InGameRev" xml:space="preserve">
     <value>Im Spiel: Rev. {0}</value>
   </data>
-  <data name="Profiles_Includes" xml:space="preserve">
-    <value>Enthält</value>
-  </data>
   <data name="Profiles_ItIsTheSelectedProfile" xml:space="preserve">
-    <value> Es ist das ausgewählte Profil: Wähle, welches es ersetzt. Was im Spiel ist, bleibt dort, bis du den Ersatz nach Prüfung seines Plans anwendest.</value>
-  </data>
-  <data name="Profiles_ItIsYourOnlyProfile" xml:space="preserve">
-    <value>Es ist dein einziges Profil: Erstelle ein weiteres, bevor du dieses löschst.</value>
+    <value> Es ist in Verwendung: Wähle, welches es ersetzt; dessen Mods kommen ins Spiel.</value>
   </data>
   <data name="Profiles_KeepThisProfile" xml:space="preserve">
     <value>Profil behalten</value>
@@ -2462,15 +2357,6 @@
   </data>
   <data name="Profiles_ManageProfilesControl4" xml:space="preserve">
     <value>Profile verwalten, Control+4</value>
-  </data>
-  <data name="Profiles_Mods" xml:space="preserve">
-    <value>Mods</value>
-  </data>
-  <data name="Profiles_ModsFromThatRevisionAre" xml:space="preserve">
-    <value> {0} Mods aus dieser Revision sind nicht mehr in der Bibliothek: Die neue Revision behält sie, aber sie können nicht gewählt werden.</value>
-  </data>
-  <data name="Profiles_NameChangedItsContentAnd" xml:space="preserve">
-    <value>Name geändert. Inhalt und Verlauf ändern sich nicht.</value>
   </data>
   <data name="Profiles_NewProfile" xml:space="preserve">
     <value>Neues Profil</value>
@@ -2484,50 +2370,14 @@
   <data name="Profiles_NoFrogLockMods" xml:space="preserve">
     <value>keine FrogLock-Mods</value>
   </data>
-  <data name="Profiles_NoLongerInTheLibrary" xml:space="preserve">
-    <value>Nicht mehr in der Bibliothek ({0})</value>
-  </data>
-  <data name="Profiles_NoLongerInTheLibrary2" xml:space="preserve">
-    <value>Nicht mehr in der Bibliothek</value>
-  </data>
   <data name="Profiles_NoMatchingSavedRevision" xml:space="preserve">
     <value>keine passende gespeicherte Revision</value>
-  </data>
-  <data name="Profiles_NoRevisionsYetTheyAre" xml:space="preserve">
-    <value>Noch keine Revisionen. Sie werden beim Anwenden automatisch gespeichert und von Hand mit „Revision speichern“.</value>
-  </data>
-  <data name="Profiles_Now" xml:space="preserve">
-    <value>„{0}“ jetzt</value>
-  </data>
-  <data name="Profiles_Position" xml:space="preserve">
-    <value>Position {0} → {1}</value>
-  </data>
-  <data name="Profiles_Position2" xml:space="preserve">
-    <value>Position {0}</value>
-  </data>
-  <data name="Profiles_ProfileContents" xml:space="preserve">
-    <value>Profilinhalt</value>
-  </data>
-  <data name="Profiles_ProfileCreatedEmptyActivateIt" xml:space="preserve">
-    <value>Profil erstellt, leer. Aktiviere es, um seine Mods in „Meine Mods“ zu wählen.</value>
-  </data>
-  <data name="Profiles_ProfileListOrder" xml:space="preserve">
-    <value>Reihenfolge der Profilliste</value>
   </data>
   <data name="Profiles_ProfileName" xml:space="preserve">
     <value>Profilname</value>
   </data>
-  <data name="Profiles_ProfileTabs" xml:space="preserve">
-    <value>Profil-Tabs</value>
-  </data>
   <data name="Profiles_ProfileThatTakesOverAs" xml:space="preserve">
-    <value>Profil, das als ausgewähltes übernimmt</value>
-  </data>
-  <data name="Profiles_Recent" xml:space="preserve">
-    <value>Zuletzt</value>
-  </data>
-  <data name="Profiles_Removed" xml:space="preserve">
-    <value>Entfernt</value>
+    <value>Profil, das es ersetzt</value>
   </data>
   <data name="Profiles_Rename" xml:space="preserve">
     <value>Umbenennen</value>
@@ -2541,62 +2391,11 @@
   <data name="Profiles_Rev2" xml:space="preserve">
     <value>„{0}“, Rev. {1}</value>
   </data>
-  <data name="Profiles_RevertToRevision" xml:space="preserve">
-    <value>Zu Revision {0} zurück</value>
-  </data>
-  <data name="Profiles_RevertToThisRevision" xml:space="preserve">
-    <value>Zu dieser Revision zurück</value>
-  </data>
-  <data name="Profiles_RevertedToRevision" xml:space="preserve">
-    <value>Zu Revision {0} zurückgekehrt</value>
-  </data>
-  <data name="Profiles_Revision" xml:space="preserve">
-    <value>„{0}“, Revision {1}</value>
-  </data>
-  <data name="Profiles_Revision2" xml:space="preserve">
-    <value>Revision</value>
-  </data>
-  <data name="Profiles_Revision3" xml:space="preserve">
-    <value>Revision</value>
-  </data>
-  <data name="Profiles_Revision4" xml:space="preserve">
-    <value>Revision {0}</value>
-  </data>
-  <data name="Profiles_RevisionCreatedIdenticalToRevision" xml:space="preserve">
-    <value>Revision {0} identisch zu Revision {1} erstellt; die dazwischen bleiben erhalten. Der Entwurf entspricht jetzt dieser; das Spiel ändert sich erst, wenn du anwendest.{2}</value>
-  </data>
-  <data name="Profiles_RevisionHistory" xml:space="preserve">
-    <value>Revisionsverlauf</value>
-  </data>
-  <data name="Profiles_RevisionNoteOptional" xml:space="preserve">
-    <value>Revisionsnotiz (optional)</value>
-  </data>
-  <data name="Profiles_RevisionNoteOptional2" xml:space="preserve">
-    <value>Revisionsnotiz, optional</value>
-  </data>
-  <data name="Profiles_RevisionSavedWithSavingDoes" xml:space="preserve">
-    <value>Revision {0} mit {1} gespeichert. Speichern wendet nichts an: Das Spiel ändert sich nicht.</value>
-  </data>
-  <data name="Profiles_Revisions" xml:space="preserve">
-    <value>Revisionen</value>
-  </data>
   <data name="Profiles_SaveName" xml:space="preserve">
     <value>Name speichern</value>
   </data>
-  <data name="Profiles_SaveRevision" xml:space="preserve">
-    <value>Revision speichern</value>
-  </data>
-  <data name="Profiles_SaveRevisionControlS" xml:space="preserve">
-    <value>Revision speichern, Control+S</value>
-  </data>
   <data name="Profiles_Saved" xml:space="preserve">
     <value>Gespeichert</value>
-  </data>
-  <data name="Profiles_SavedManually" xml:space="preserve">
-    <value>Von Hand gespeichert</value>
-  </data>
-  <data name="Profiles_SavedOnApplyTheOperation" xml:space="preserve">
-    <value>Beim Anwenden gespeichert; der Vorgang wurde nicht bestätigt</value>
   </data>
   <data name="Profiles_SearchProfiles" xml:space="preserve">
     <value>Profile durchsuchen</value>
@@ -2610,47 +2409,23 @@
   <data name="Profiles_SwitchTo" xml:space="preserve">
     <value>„{0}“ wählen</value>
   </data>
-  <data name="Profiles_ThisProfileDoesNotChoose" xml:space="preserve">
-    <value>Dieses Profil wählt noch keinen Mod. Wähle es aus und wähle seine Mods in „Meine Mods“.</value>
-  </data>
-  <data name="Profiles_ThisProfileKeepsModsSelection" xml:space="preserve">
-    <value>Dieses Profil speichert Mods, Auswahl und Reihenfolge. Global und die erzeugten Einstellungen gehören zur Installation und ändern sich beim Profilwechsel nicht.</value>
-  </data>
-  <data name="Profiles_VPKSet" xml:space="preserve">
-    <value>VPK-Satz</value>
-  </data>
-  <data name="Profiles_VariantChanged" xml:space="preserve">
-    <value>Variante geändert</value>
-  </data>
-  <data name="Profiles_WasPosition" xml:space="preserve">
-    <value>war Position {0}</value>
-  </data>
-  <data name="Profiles_WhatIsChosenInAnd" xml:space="preserve">
-    <value>Was in „{0}“ gewählt ist ({1}) und sein Verlauf ({2} {3}) gehen verloren. Kein Mod der Bibliothek und kein Byte wird gelöscht: Die Bibliothek oder jede Revision, die sie noch verwendet, behält sie.{4}</value>
-  </data>
-  <data name="Profiles_WhatIsInTheGame" xml:space="preserve">
-    <value>Was jetzt im Spiel ist</value>
-  </data>
   <data name="Profiles_WhatIsInTheGameBelongs" xml:space="preserve">
-    <value> Was im Spiel ist, gehört zu diesem Profil und bleibt dort, bis du „{0}“ nach Prüfung seines Plans anwendest.</value>
-  </data>
-  <data name="Profiles_WhatThisProfileChoosesNow" xml:space="preserve">
-    <value>Was dieses Profil jetzt wählt, nach Vorrang: Position 1 gewinnt. Bearbeite es in „Meine Mods“, während dieses Profil ausgewählt ist.</value>
+    <value> Seine Mods bleiben im Spiel, bis „{0}“ angewendet ist.</value>
   </data>
   <data name="Profiles_WillAddToTheGame" xml:space="preserve">
-    <value>fügt {0} zum Spiel hinzu</value>
+    <value>bringt {0} ins Spiel</value>
   </data>
   <data name="Profiles_WillNotRemoveOrAdd" xml:space="preserve">
-    <value>entfernt oder fügt keine Mods im Spiel hinzu</value>
+    <value>entfernt keine Mods aus dem Spiel und bringt keine hinein</value>
   </data>
   <data name="Profiles_WillRemoveFromTheGame" xml:space="preserve">
     <value>entfernt {0} aus dem Spiel</value>
   </data>
   <data name="Profiles_WillRemoveFromTheGameAnd" xml:space="preserve">
-    <value>entfernt {0} aus dem Spiel und fügt {1} hinzu</value>
+    <value>entfernt {0} aus dem Spiel und bringt {1} hinein</value>
   </data>
   <data name="Profiles_YourProfileIsNotChanged" xml:space="preserve">
-    <value> Dein Profil „{0}“ wird nicht geändert.</value>
+    <value> „{0}“ ändert sich nicht: Du kannst jederzeit dorthin zurück.</value>
   </data>
   <data name="Recovery_AStepOfTheOperation" xml:space="preserve">
     <value>Ein Schritt des Vorgangs ist fehlgeschlagen.</value>
@@ -2838,26 +2613,14 @@
   <data name="Recovery_YouAskedToUndoThe" xml:space="preserve">
     <value>Du hast gebeten, den Vorgang rückgängig zu machen, während er angewendet wurde.</value>
   </data>
-  <data name="Settings_About" xml:space="preserve">
-    <value>Über</value>
-  </data>
   <data name="Settings_AboutVersionBuild" xml:space="preserve">
-    <value>about version build über info version</value>
-  </data>
-  <data name="Settings_Accessibility" xml:space="preserve">
-    <value>Barrierefreiheit</value>
+    <value>about version build über info version entwickelt von frogspace studio freie software unter der gnu gpl 3 oder später</value>
   </data>
   <data name="Settings_AdultCatalogContent" xml:space="preserve">
-    <value>Katalog-Inhalte für Erwachsene</value>
+    <value>Inhalte für Erwachsene</value>
   </data>
   <data name="Settings_Allow" xml:space="preserve">
     <value>Erlauben</value>
-  </data>
-  <data name="Settings_AllowNamed" xml:space="preserve">
-    <value>Erlauben: {0}</value>
-  </data>
-  <data name="Settings_Allowed" xml:space="preserve">
-    <value>Erlaubt</value>
   </data>
   <data name="Settings_AnIsolatedTestProcessIs" xml:space="preserve">
     <value>Ein isolierter Testprozess wird gestartet und versucht, was er nicht können darf.</value>
@@ -2866,31 +2629,22 @@
     <value>Darstellung</value>
   </data>
   <data name="Settings_AppearanceDarkLightModeColor" xml:space="preserve">
-    <value>appearance dark light mode color system darstellung dunkel hell modus farbe</value>
-  </data>
-  <data name="Settings_AppliesRightAwayWhenSystem" xml:space="preserve">
-    <value>Gilt sofort. Wenn der hohe Kontrast des Systems an ist, beachtet FrogLock ihn bei jedem Design.</value>
+    <value>appearance dark light mode color system darstellung dunkel hell modus farbe gilt sofort wenn der hohe kontrast systems ist beachtet froglock ihn bei jedem</value>
   </data>
   <data name="Settings_AppliesToWhatGameBananaMarks" xml:space="preserve">
     <value>Gilt für das, was GameBanana in „Entdecken“ und auf Mod-Seiten als nur für Erwachsene markiert. Keine Option löscht oder deaktiviert, was du bereits installiert hast.</value>
-  </data>
-  <data name="Settings_BrowseTheGameBananaCatalog" xml:space="preserve">
-    <value>GameBanana-Katalog durchsuchen</value>
   </data>
   <data name="Settings_CannotCheckWithoutAnOpen" xml:space="preserve">
     <value>Ohne geöffnete Bibliothek nicht prüfbar.</value>
   </data>
   <data name="Settings_CatalogCache" xml:space="preserve">
-    <value>Katalog-Cache</value>
-  </data>
-  <data name="Settings_CatalogCacheCleared" xml:space="preserve">
-    <value>Katalog-Cache geleert</value>
-  </data>
-  <data name="Settings_CatalogImagesAlreadyDecodedClearing" xml:space="preserve">
-    <value>Bereits dekodierte Katalogbilder. Leeren betrifft weder deine Bibliothek noch deine Profile: Sie werden beim Anzeigen erneut angefordert.</value>
+    <value>Gespeicherter Katalog</value>
   </data>
   <data name="Settings_ChangeInstallation" xml:space="preserve">
-    <value>Installation ändern…</value>
+    <value>Ändern</value>
+  </data>
+  <data name="Settings_ChooseInstallation" xml:space="preserve">
+    <value>Auswählen</value>
   </data>
   <data name="Settings_ChangingItIsNotAvailable" xml:space="preserve">
     <value>Ändern ist nicht verfügbar: Ein Verschieben ohne Verlust braucht eine überprüfte Übertragung, die diese Version noch nicht hat.</value>
@@ -2898,29 +2652,23 @@
   <data name="Settings_Checking" xml:space="preserve">
     <value>Wird geprüft…</value>
   </data>
+  <data name="Settings_Check" xml:space="preserve">
+    <value>Prüfen</value>
+  </data>
   <data name="Settings_CleanDeleteClearSpaceRegenerable" xml:space="preserve">
-    <value>clean delete clear space regenerable catalog.db explore bereinigen löschen leeren platz katalog entdecken</value>
+    <value>clean delete clear space regenerable catalog.db explore bereinigen löschen leeren platz katalog entdecken katalog-cache suchen und mod-seiten für schnelleres laden offline-stöbern betrifft weder deine bibliothek noch profile</value>
   </data>
   <data name="Settings_CleanDeleteClearSpaceRegenerableImages" xml:space="preserve">
-    <value>clean delete clear space regenerable images previews thumbnails bereinigen löschen leeren platz bilder vorschau miniaturen</value>
+    <value>clean delete clear space regenerable images previews thumbnails bereinigen löschen leeren platz bilder vorschau miniaturen miniatur-cache bereits dekodierte katalogbilder betrifft weder deine bibliothek noch profile sie werden beim anzeigen erneut angefordert</value>
   </data>
   <data name="Settings_CleanDeleteClearSpaceRegenerableIndexdb" xml:space="preserve">
-    <value>clean delete clear space regenerable index.db overlaps bereinigen löschen leeren platz index überschneidungen</value>
-  </data>
-  <data name="Settings_ClearCatalogCache" xml:space="preserve">
-    <value>Katalog-Cache leeren</value>
+    <value>clean delete clear space regenerable index.db overlaps bereinigen löschen leeren platz index überschneidungen vpk-index was jedes enthält um zu wissen welche sich überschneiden betrifft bibliothek froglock ihn im hintergrund aus deinen</value>
   </data>
   <data name="Settings_ClearTheSearch" xml:space="preserve">
     <value>Suche leeren</value>
   </data>
-  <data name="Settings_ClearThumbnailCache" xml:space="preserve">
-    <value>Miniatur-Cache leeren</value>
-  </data>
-  <data name="Settings_ClearVPKIndex" xml:space="preserve">
-    <value>VPK-Index leeren</value>
-  </data>
   <data name="Settings_CopyrightThirdpartyTrademarksAndThe" xml:space="preserve">
-    <value>Urheberrecht, Marken Dritter und die Lizenz der Schrift IBM Plex.</value>
+    <value>Urheberrecht, Marken Dritter und Schriftlizenzen.</value>
   </data>
   <data name="Settings_CouldNotSave" xml:space="preserve">
     <value>„{0}“ konnte nicht gespeichert werden. {1}</value>
@@ -2931,20 +2679,8 @@
   <data name="Settings_DataFolder" xml:space="preserve">
     <value>Datenordner</value>
   </data>
-  <data name="Settings_Destination" xml:space="preserve">
-    <value>Ziel</value>
-  </data>
-  <data name="Settings_DownloadModsFromGameBanana" xml:space="preserve">
-    <value>Mods von GameBanana laden</value>
-  </data>
-  <data name="Settings_Downloads" xml:space="preserve">
-    <value>Downloads</value>
-  </data>
   <data name="Settings_DownloadsInstallNetworkInternetPermission" xml:space="preserve">
-    <value>downloads install network internet permission consent herunterladen installieren netzwerk erlaubnis zustimmung</value>
-  </data>
-  <data name="Settings_EachFileIsUsedBy" xml:space="preserve">
-    <value>Jede Datei wird von einem Eintrag deiner Bibliothek, einem Profil oder einem Vorgang verwendet.</value>
+    <value>downloads install network internet permission consent herunterladen installieren netzwerk erlaubnis zustimmung von gamebanana sendet</value>
   </data>
   <data name="Settings_EachModFileOpensIn" xml:space="preserve">
     <value>Jede Mod-Datei wird in einem isolierten Prozess geöffnet, ohne Netzwerk und ohne Zugriff auf deine Ordner. Ohne Isolation öffnet FrogLock weder Archive noch VPKs.</value>
@@ -2956,10 +2692,10 @@
     <value>Leer</value>
   </data>
   <data name="Settings_EveryComponentThatShipsWith" xml:space="preserve">
-    <value>Jede mit FrogLock ausgelieferte Komponente, mit ihrer Lizenz und Herkunft.</value>
+    <value>Jede mit FrogLock ausgelieferte Komponente, mit ihrer Lizenz.</value>
   </data>
   <data name="Settings_ExploreSearchNetworkInternetPermission" xml:space="preserve">
-    <value>explore search network internet permission consent entdecken suche netzwerk erlaubnis zustimmung</value>
+    <value>explore search network internet permission consent entdecken suche netzwerk erlaubnis zustimmung durchsuchen provider catalog authorization anbieter genehmigung sendet</value>
   </data>
   <data name="Settings_ExploreShowsSyntheticResponsesWritten" xml:space="preserve">
     <value>„Entdecken“ zeigt synthetische Antworten zum Testen von FrogLock. Es verbindet sich nirgendwohin.</value>
@@ -2968,73 +2704,61 @@
     <value>Prüfung am {0} um {1} nicht bestanden ({2}): {3}. Import ist deaktiviert; deine Bibliothek und das Spiel ändern sich nicht.</value>
   </data>
   <data name="Settings_FilesAreNoLongerUsed" xml:space="preserve">
-    <value>{0} Dateien ({1}) werden von keinem Eintrag, Profil oder Vorgang mehr verwendet. Sie bleiben mindestens 7 Tage ungenutzt erhalten; danach löscht FrogLock sie beim Start.</value>
+    <value>{0} Dateien ({1}) werden weder von deiner Bibliothek noch vom Spiel verwendet. Sie bleiben mindestens 7 Tage erhalten; danach löscht FrogLock sie beim Start.</value>
   </data>
-  <data name="Settings_FreeSoftwareUnderTheGNU" xml:space="preserve">
-    <value>Entwickelt von FrogSpace Studio. Freie Software unter der GNU GPL, Version 3 oder später.</value>
-  </data>
-  <data name="Settings_FreedYourLibraryYourProfiles" xml:space="preserve">
-    <value>{0}: {1} freigegeben. Deine Bibliothek, deine Profile und der Speicher ändern sich nicht.</value>
+  <data name="Settings_FilesAreNoLongerUsedOne" xml:space="preserve">
+    <value>1 Datei ({0}) wird weder von deiner Bibliothek noch vom Spiel verwendet. Sie bleibt mindestens 7 Tage erhalten; danach löscht FrogLock sie beim Start.</value>
   </data>
   <data name="Settings_FrogLock" xml:space="preserve">
     <value>FrogLock {0}</value>
   </data>
-  <data name="Settings_FrogLock2" xml:space="preserve">
-    <value>FrogLock {0} ({1})</value>
-  </data>
-  <data name="Settings_FrogLockDoesNotCollectOr" xml:space="preserve">
-    <value>FrogLock erfasst oder sendet keine Nutzungs- oder Fehlerdaten und hält keine Warteschlange von Ereignissen zum späteren Senden.</value>
+  <data name="Settings_Build" xml:space="preserve">
+    <value>Build {0}</value>
   </data>
   <data name="Settings_FrogLockLicense" xml:space="preserve">
-    <value>FrogLock-Lizenz</value>
+    <value>Lizenz</value>
   </data>
   <data name="Settings_GNUGeneralPublicLicenseVersion" xml:space="preserve">
     <value>GNU General Public License, Version 3.</value>
   </data>
   <data name="Settings_GameDeadlockSteamFolderPath" xml:space="preserve">
-    <value>game deadlock steam folder path build apply permissions spiel ordner pfad anwenden berechtigungen</value>
+    <value>game deadlock steam folder path build apply permissions spiel ordner pfad anwenden berechtigungen ausgewählte installation froglock deine profile anwendet es schreibt nur seine froglock_-ordner game\citadel und die searchpaths von gameinfo.gi</value>
   </data>
   <data name="Settings_HideTheText" xml:space="preserve">
-    <value>Text ausblenden</value>
+    <value>Ausblenden</value>
   </data>
   <data name="Settings_HighContrast" xml:space="preserve">
     <value>Hoher Kontrast</value>
   </data>
   <data name="Settings_HighContrastKeywords" xml:space="preserve">
-    <value>contrast borders focus visibility theme kontrast rahmen fokus sichtbarkeit design</value>
-  </data>
-  <data name="Settings_HighContrastStrongerBorders" xml:space="preserve">
-    <value>Kräftigere Rahmen und ein doppelt so dicker Fokusrahmen, bei jedem Design. „Wie System“ schaltet ihn ein, wenn Windows ein Kontrastdesign verwendet. Gilt sofort.</value>
+    <value>contrast borders focus visibility theme kontrast rahmen fokus sichtbarkeit design doppelt so bei jedem wie system schaltet ihn wenn windows kontrastdesign verwendet gilt sofort</value>
   </data>
   <data name="Settings_In" xml:space="preserve">
     <value>{0}, in {1}</value>
   </data>
-  <data name="Settings_InFiles" xml:space="preserve">
-    <value>{0} in {1} Dateien</value>
-  </data>
   <data name="Settings_InitialSetup" xml:space="preserve">
     <value>Einrichtung</value>
   </data>
-  <data name="Settings_InterfaceLanguage" xml:space="preserve">
-    <value>Sprache der Oberfläche</value>
+  <data name="Settings_ToolsKeywords" xml:space="preserve">
+    <value>fremde dateien spieländerungen übernehmen verschieben manager verlauf die dort macht wenn etwas deine aufmerksamkeit braucht erscheint seitenleiste</value>
   </data>
   <data name="Settings_Language" xml:space="preserve">
     <value>Sprache</value>
   </data>
   <data name="Settings_LanguageKeywords" xml:space="preserve">
-    <value>language english spanish inglés español idioma sprache deutsch german englisch spanisch</value>
+    <value>language english spanish inglés español idioma sprache deutsch german englisch spanisch der oberfläche gilt nach einem neustart von froglock</value>
   </data>
   <data name="Settings_LicenseGplCopyleftFreeSoftware" xml:space="preserve">
-    <value>license gpl copyleft free software lizenz freie</value>
+    <value>license gpl copyleft free software lizenz freie froglock-lizenz</value>
   </data>
   <data name="Settings_LicensesThirdPartyDependenciesAvalonia" xml:space="preserve">
-    <value>licenses third party dependencies avalonia sqlite lizenzen drittanbieter abhängigkeiten</value>
+    <value>licenses third party dependencies avalonia sqlite lizenzen drittanbieter abhängigkeiten und herkunft</value>
   </data>
   <data name="Settings_Light" xml:space="preserve">
     <value>Hell</value>
   </data>
   <data name="Settings_ModStore" xml:space="preserve">
-    <value>Mod-Speicher</value>
+    <value>Deine Mods</value>
   </data>
   <data name="Settings_NoSettingMatches" xml:space="preserve">
     <value>Keine Einstellung passt zu „{0}“.</value>
@@ -3042,23 +2766,20 @@
   <data name="Settings_None" xml:space="preserve">
     <value>Keine</value>
   </data>
-  <data name="Settings_NotAllowed" xml:space="preserve">
-    <value>Nicht erlaubt</value>
-  </data>
   <data name="Settings_NotCheckedOnThisComputer" xml:space="preserve">
     <value>Auf diesem Computer noch nicht geprüft. Der Import wartet auf diese Prüfung; deine Bibliothek ändert sich nicht.</value>
   </data>
   <data name="Settings_AllowedFromTheStart" xml:space="preserve">
-    <value>Von Anfang an erlaubt. Wenn du es widerrufst, stoppt FrogLock diese Anfragen und behält, was es bereits erhalten hat.</value>
+    <value>Von Anfang an erlaubt.</value>
   </data>
   <data name="Settings_NoticeNoticesTrademarksValveFonts" xml:space="preserve">
-    <value>notice notices trademarks valve fonts ofl hinweise marken schriften</value>
+    <value>notice notices trademarks valve fonts ofl hinweise marken schriften die der ibm plex</value>
   </data>
   <data name="Settings_Notices" xml:space="preserve">
     <value>Hinweise</value>
   </data>
   <data name="Settings_NsfwAdultHideBlurShow" xml:space="preserve">
-    <value>nsfw adult hide blur show explore erwachsene ausblenden unschärfe anzeigen entdecken</value>
+    <value>nsfw adult hide blur show explore erwachsene ausblenden unschärfe anzeigen entdecken katalog-inhalte</value>
   </data>
   <data name="Settings_Off" xml:space="preserve">
     <value>Aus</value>
@@ -3067,13 +2788,13 @@
     <value>An</value>
   </data>
   <data name="Settings_OnboardingWizardFirstRunStart" xml:space="preserve">
-    <value>onboarding wizard first run start setup einrichtung assistent erster start</value>
+    <value>onboarding wizard first run start setup einrichtung assistent erster start was noch gilt ob froglock hineinschreiben darf deine bibliothek profile</value>
   </data>
-  <data name="Settings_OpenDataFolder" xml:space="preserve">
-    <value>Datenordner öffnen</value>
+  <data name="Settings_Open" xml:space="preserve">
+    <value>Öffnen</value>
   </data>
   <data name="Settings_PackageIsolation" xml:space="preserve">
-    <value>Paket-Isolation</value>
+    <value>Mod-Isolation</value>
   </data>
   <data name="Settings_PathDataFolderLibrarydbMove" xml:space="preserve">
     <value>path data folder library.db move logs pfad daten ordner verschieben protokolle</value>
@@ -3084,35 +2805,17 @@
   <data name="Settings_Privacy" xml:space="preserve">
     <value>Datenschutz</value>
   </data>
-  <data name="Settings_ProviderCatalogPermissionAuthorizationExplore" xml:space="preserve">
-    <value>provider catalog permission authorization explore anbieter katalog erlaubnis genehmigung entdecken</value>
-  </data>
-  <data name="Settings_Providers" xml:space="preserve">
-    <value>Anbieter</value>
-  </data>
   <data name="Settings_ReduceMotion" xml:space="preserve">
     <value>Bewegung reduzieren</value>
   </data>
   <data name="Settings_ReduceMotionKeywords" xml:space="preserve">
-    <value>animations transitions motion dizziness animationen übergänge bewegung schwindel</value>
-  </data>
-  <data name="Settings_ReduceMotionRemovesAnimations" xml:space="preserve">
-    <value>Entfernt nicht nötige Animationen: Bildlaufleisten bleiben sichtbar, statt sich auszuklappen. Gilt sofort.</value>
+    <value>animations transitions motion dizziness animationen übergänge bewegung schwindel entfernt nicht nötige bildlaufleisten bleiben sichtbar statt auszuklappen gilt sofort</value>
   </data>
   <data name="Settings_RepeatInitialSetup" xml:space="preserve">
-    <value>Einrichtung wiederholen</value>
-  </data>
-  <data name="Settings_RepeatingItDoesNotDelete" xml:space="preserve">
-    <value>Fragt erneut, was noch gilt: wo Deadlock ist, ob FrogLock hineinschreiben darf und welche Mods geholt werden. Deine Bibliothek und deine Profile werden nicht gelöscht.</value>
-  </data>
-  <data name="Settings_RequestCatalogImages" xml:space="preserve">
-    <value>Katalogbilder anfordern</value>
-  </data>
-  <data name="Settings_RequiresRestart" xml:space="preserve">
-    <value>Neustart nötig</value>
+    <value>Wiederholen</value>
   </data>
   <data name="Settings_RequiresRestartWillBeUsed" xml:space="preserve">
-    <value>Neustart nötig: „{0}“ wird beim nächsten Öffnen von FrogLock verwendet. „{1}“ bleibt vorerst in Verwendung.</value>
+    <value>„{0}“ wird beim nächsten Öffnen von FrogLock verwendet. „{1}“ bleibt vorerst in Verwendung.</value>
   </data>
   <data name="Settings_RequiresRestartingFrogLockTheChange" xml:space="preserve">
     <value>Gilt nach einem Neustart von FrogLock.</value>
@@ -3120,17 +2823,8 @@
   <data name="Settings_Results" xml:space="preserve">
     <value>Ergebnisse</value>
   </data>
-  <data name="Settings_RevokePermission" xml:space="preserve">
-    <value>Erlaubnis widerrufen</value>
-  </data>
-  <data name="Settings_RevokePermissionNamed" xml:space="preserve">
-    <value>Erlaubnis widerrufen: {0}</value>
-  </data>
   <data name="Settings_SameAsSystem" xml:space="preserve">
     <value>Wie System</value>
-  </data>
-  <data name="Settings_SampleData" xml:space="preserve">
-    <value>Beispieldaten</value>
   </data>
   <data name="Settings_SearchSettingsByTitleDescription" xml:space="preserve">
     <value>Einstellungen nach Titel, Beschreibung oder Stichwort durchsuchen</value>
@@ -3138,32 +2832,23 @@
   <data name="Settings_SearchSettingsCtrlF" xml:space="preserve">
     <value>Einstellungen durchsuchen (Ctrl+F)</value>
   </data>
-  <data name="Settings_SearchesAndModPagesSaved" xml:space="preserve">
-    <value>Suchen und Mod-Seiten, gespeichert für schnelleres Laden und Offline-Stöbern. Leeren betrifft weder deine Bibliothek noch deine Profile.</value>
-  </data>
-  <data name="Settings_Security" xml:space="preserve">
-    <value>Sicherheit</value>
-  </data>
   <data name="Settings_SecurityAppcontainerSelftestCheckSandbox" xml:space="preserve">
-    <value>security appcontainer self-test check sandbox process isolation sicherheit selbsttest prüfung prozess</value>
+    <value>security appcontainer self-test check sandbox process isolation sicherheit selbsttest prüfung prozess paket-isolation</value>
   </data>
   <data name="Settings_SelectedInstallation" xml:space="preserve">
-    <value>Ausgewählte Installation</value>
-  </data>
-  <data name="Settings_SendsTo" xml:space="preserve">
-    <value>Sendet an {0}: {1}</value>
+    <value>Wo Deadlock liegt</value>
   </data>
   <data name="Settings_SettingsSections" xml:space="preserve">
     <value>Einstellungsbereiche</value>
   </data>
   <data name="Settings_ShowTheText" xml:space="preserve">
-    <value>Text anzeigen</value>
+    <value>Anzeigen</value>
   </data>
   <data name="Settings_SpaceDiskStoreCollectorUnused" xml:space="preserve">
-    <value>space disk store collector unused files platz datenträger speicher sammler ungenutzt dateien</value>
+    <value>space disk store collector unused files platz datenträger speicher sammler ungenutzt dateien mod-speicher die bytes deiner jedes einmal gespeichert ist kein cache wird hier nicht geleert</value>
   </data>
   <data name="Settings_StatisticsUsageAnalyticsErrorsData" xml:space="preserve">
-    <value>statistics usage analytics errors data privacy telemetry statistik nutzung analyse fehler daten datenschutz telemetrie</value>
+    <value>statistics usage analytics errors data privacy telemetry statistik nutzung analyse fehler daten datenschutz telemetrie sendet und hält warteschlange von ereignissen zum späteren senden</value>
   </data>
   <data name="Settings_System" xml:space="preserve">
     <value>System</value>
@@ -3175,16 +2860,10 @@
     <value>Textgröße</value>
   </data>
   <data name="Settings_TextSizeKeywords" xml:space="preserve">
-    <value>letters font large scale zoom reading buchstaben schrift groß skalierung lesen</value>
-  </data>
-  <data name="Settings_TextSizeScalesAllText" xml:space="preserve">
-    <value>Skaliert allen FrogLock-Text. Gilt sofort; Zeilen und Bedienelemente behalten ihre Höhe.</value>
+    <value>letters font large scale zoom reading buchstaben schrift groß skalierung lesen skaliert allen gilt sofort zeilen und bedienelemente behalten ihre höhe</value>
   </data>
   <data name="Settings_TheAddressOfEachImage" xml:space="preserve">
-    <value>Die Adresse jedes Bildes, das in „Entdecken“ und auf Mod-Seiten angezeigt wird. Bilder werden in einem isolierten Prozess geöffnet.</value>
-  </data>
-  <data name="Settings_TheCatalogExploreSearchesAnd" xml:space="preserve">
-    <value>Der Katalog, in dem „Entdecken“ sucht und aus dem es Mods lädt. Ohne ihn funktioniert die Bibliothek mit lokalen Dateien genauso.</value>
+    <value>Die Adresse jedes Bildes, das in „Start“, in „Entdecken“ und auf Mod-Seiten angezeigt wird. Bilder werden in einem isolierten Prozess geöffnet.</value>
   </data>
   <data name="Settings_TheLibraryWorksReadonlyUntil" xml:space="preserve">
     <value>Die Bibliothek ist schreibgeschützt, bis du eine wählst.</value>
@@ -3202,55 +2881,25 @@
     <value>Dieser Build enthält „{0}“ nicht.</value>
   </data>
   <data name="Settings_ThumbnailCache" xml:space="preserve">
-    <value>Miniatur-Cache</value>
-  </data>
-  <data name="Settings_ThumbnailCacheCleared" xml:space="preserve">
-    <value>Miniatur-Cache geleert</value>
+    <value>Miniaturen</value>
   </data>
   <data name="Settings_ThumbnailsImagesNetworkInternetPermission" xml:space="preserve">
-    <value>thumbnails images network internet permission consent miniaturen bilder netzwerk erlaubnis zustimmung</value>
+    <value>thumbnails images network internet permission consent miniaturen bilder netzwerk erlaubnis zustimmung anfordern sendet</value>
   </data>
   <data name="Settings_VPKIndex" xml:space="preserve">
-    <value>VPK-Index</value>
-  </data>
-  <data name="Settings_VPKIndexCleared" xml:space="preserve">
-    <value>VPK-Index geleert</value>
+    <value>Index deiner Mods</value>
   </data>
   <data name="Settings_VerifiedOnAt" xml:space="preserve">
-    <value>Überprüft am {0} um {1} ({2}).</value>
-  </data>
-  <data name="Settings_Version" xml:space="preserve">
-    <value>Version</value>
-  </data>
-  <data name="Settings_WhatEachVPKContainsTo" xml:space="preserve">
-    <value>Was jedes VPK enthält, um zu wissen, welche Mods sich überschneiden. Leeren betrifft deine Bibliothek nicht: FrogLock baut ihn im Hintergrund aus deinen Mods neu auf, und solange werden Überschneidungen als nicht analysiert angezeigt.</value>
-  </data>
-  <data name="Settings_WhatFrogLockKeepsOnYour" xml:space="preserve">
-    <value>Was FrogLock auf deinem Computer speichert. Caches lassen sich ohne Verlust leeren; der Speicher bewahrt deine Mods.</value>
-  </data>
-  <data name="Settings_WhatLeavesYourComputerToday" xml:space="preserve">
-    <value>Was deinen Computer verlässt: Derzeit nur Anfragen an GameBanana, und über jede Funktion wird einzeln entschieden. Deine Bibliothek, deine Profile und deine Dateien werden nicht gesendet. Wie bei jeder Verbindung sieht die Website deine IP-Adresse, und jede Anfrage enthält Name und Version von FrogLock.</value>
+    <value>Überprüft am {0} um {1} · {2}.</value>
   </data>
   <data name="Settings_WhatYouSearchForThe" xml:space="preserve">
-    <value>Was du suchst, die Filter und die Nummer jeder Mod-Seite, die du öffnest. Wird für „Entdecken“ und die Seite jedes Mods verwendet.</value>
-  </data>
-  <data name="Settings_WhereFrogLockAppliesYourProfiles" xml:space="preserve">
-    <value>Wo FrogLock deine Profile anwendet. Es schreibt nur in seine froglock_-Ordner in game\citadel und in die SearchPaths von gameinfo.gi.</value>
-  </data>
-  <data name="Settings_YouCanStillUseIt" xml:space="preserve">
-    <value>Du kannst es weiter verwenden: Deine Bibliothek, deine Profile und der Entwurf funktionieren, und FrogLock schreibt nichts in diesen Ordner.</value>
+    <value>Die neuesten Mods, beim Öffnen von FrogLock und wenn du zu „Start“ zurückkehrst. Außerdem das, was du suchst, die Filter und die Nummer jeder Mod-Seite, die du öffnest.</value>
   </data>
   <data name="Settings_YouDecidedOnAt" xml:space="preserve">
     <value>Du hast am {0} um {1} entschieden.</value>
   </data>
-  <data name="Settings_YouDecidedOnAtNothing" xml:space="preserve">
-    <value>Du hast am {0} um {1} entschieden. Nichts wird gesendet und du wirst nicht erneut gefragt.</value>
-  </data>
   <data name="Settings_YourLibraryLibrarydbTheMod" xml:space="preserve">
     <value>Deine Bibliothek (library.db), der Mod-Speicher, die Caches und die Protokolle.</value>
-  </data>
-  <data name="Settings_YourModsBytesEachStored" xml:space="preserve">
-    <value>Die Bytes deiner Mods, jedes einmal gespeichert. Es ist kein Cache: Er wird hier nicht geleert.</value>
   </data>
   <data name="Shell_ActivityControl5" xml:space="preserve">
     <value>Downloads, Control+5</value>
@@ -3348,9 +2997,6 @@
   <data name="Shell_RecoveryPending" xml:space="preserve">
     <value>Wiederherstellung ausstehend</value>
   </data>
-  <data name="Shell_SelectedProfileChangeProfile" xml:space="preserve">
-    <value>Ausgewähltes Profil: {0}.{1} Profil wechseln</value>
-  </data>
   <data name="Shell_SettingsControlcomma" xml:space="preserve">
     <value>Einstellungen, Control+Komma</value>
   </data>
@@ -3359,9 +3005,6 @@
   </data>
   <data name="Shell_PutThemBack" xml:space="preserve">
     <value>Wieder eintragen</value>
-  </data>
-  <data name="Shell_ModsPutBack" xml:space="preserve">
-    <value>Die Zeilen deiner Mods fehlten im Spiel und FrogLock hat sie wieder eingetragen.</value>
   </data>
   <data name="Shell_TheHalffinishedOperationWasClosed" xml:space="preserve">
     <value>Der halb fertige Vorgang wurde abgeschlossen.</value>
@@ -3816,12 +3459,6 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Startup_GameBananaDownloadsAreNotAuthorized" xml:space="preserve">
     <value>Download nicht möglich: Diese Version konnte nicht von GameBanana herunterladen. Nichts wurde hinzugefügt; lade es erneut über „Entdecken“ herunter.</value>
   </data>
-  <data name="Settings_CatalogAndImages" xml:space="preserve">
-    <value>Katalog und Miniaturen</value>
-  </data>
-  <data name="Settings_GameBananaCatalogAndImagesDetail" xml:space="preserve">
-    <value>FrogLock fragt den GameBanana-Katalog und seine Miniaturen ab und lädt die Dateien eines Mods herunter, wenn du es willst, jeweils nur mit deiner Erlaubnis.</value>
-  </data>
   <data name="ModDetail_ViewOnGameBanana" xml:space="preserve">
     <value>Auf GameBanana ansehen</value>
   </data>
@@ -3840,14 +3477,8 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Profiles_SelectedChangesInGameRev" xml:space="preserve">
     <value>Gewählt · nicht angewendete Änderungen · im Spiel: Rev. {0}</value>
   </data>
-  <data name="Profiles_ChoiceLine" xml:space="preserve">
-    <value>{0} · {1}{2}</value>
-  </data>
   <data name="Profiles_UnappliedChanges" xml:space="preserve">
-    <value> · Nicht angewendete Änderungen: {0}</value>
-  </data>
-  <data name="Profiles_AllApplied" xml:space="preserve">
-    <value> · angewendet</value>
+    <value>Nicht angewendete Änderungen: {0}</value>
   </data>
   <data name="Profiles_InGameLine" xml:space="preserve">
     <value>Im Spiel: {0}</value>
@@ -3918,9 +3549,6 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Tools_MountChip" xml:space="preserve">
     <value>Einbindung: {0}</value>
   </data>
-  <data name="Profiles_ChosenAndInGame" xml:space="preserve">
-    <value>Gewählt und im Spiel angewendet · {0} · Rev. {1}</value>
-  </data>
   <data name="Activity_AttentionHint" xml:space="preserve">
     <value>Was fehlschlägt oder auf deine Entscheidung wartet, erscheint hier, mit seinem Grund und dem, was du tun kannst.</value>
   </data>
@@ -3930,20 +3558,92 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Explore_FiguresFrom" xml:space="preserve">
     <value>Daten und Zahlen vom {0}</value>
   </data>
-  <data name="ModDetail_MoreFacts" xml:space="preserve">
-    <value>Mehr Details</value>
-  </data>
-  <data name="ModDetail_MoreFactsNamed" xml:space="preserve">
-    <value>Mehr Details: Aufrufe und Bewertung auf GameBanana</value>
-  </data>
   <data name="ModDetail_FileHashes" xml:space="preserve">
     <value>MD5-Hashes</value>
   </data>
-  <data name="Profiles_ChooseARevision" xml:space="preserve">
-    <value>Wähle eine Revision aus der Liste, um zu ihr zurückzukehren.</value>
-  </data>
   <data name="Profiles_ChosenNotApplied" xml:space="preserve">
     <value>Gewählt · nicht angewendet</value>
+  </data>
+  <data name="Profiles_Always" xml:space="preserve">
+    <value>Immer dabei</value>
+  </data>
+  <data name="Profiles_AlwaysHint" xml:space="preserve">
+    <value>Sie sind in allen deinen Profilen</value>
+  </data>
+  <data name="Profiles_AppliedOn" xml:space="preserve">
+    <value>Angewendet: {0}</value>
+  </data>
+  <data name="Profiles_ChosenNote" xml:space="preserve">
+    <value>Was du hier ein- oder ausschaltest, wird automatisch im Spiel angewendet, wie in „Meine Mods“.</value>
+  </data>
+  <data name="Profiles_Count" xml:space="preserve">
+    <value>{0} Profile</value>
+  </data>
+  <data name="Profiles_CreatedOn" xml:space="preserve">
+    <value>Erstellt: {0}</value>
+  </data>
+  <data name="Profiles_Empty" xml:space="preserve">
+    <value>Dieses Profil hat noch keine Mods</value>
+  </data>
+  <data name="Profiles_EmptyHint" xml:space="preserve">
+    <value>Schalte hier die gewünschten aus deiner Bibliothek ein oder suche weitere unter „Entdecken“.</value>
+  </data>
+  <data name="Profiles_GameKeepsPrevious" xml:space="preserve">
+    <value>Im Spiel sind noch die vorherigen Mods</value>
+  </data>
+  <data name="Profiles_GameNotRead" xml:space="preserve">
+    <value>Was im Spiel ist, wurde noch nicht gelesen</value>
+  </data>
+  <data name="Profiles_HeroCount" xml:space="preserve">
+    <value>{0} Helden</value>
+  </data>
+  <data name="Profiles_InUse" xml:space="preserve">
+    <value>In Verwendung</value>
+  </data>
+  <data name="Profiles_ItsMods" xml:space="preserve">
+    <value>Seine Mods</value>
+  </data>
+  <data name="Profiles_ItsModsHint" xml:space="preserve">
+    <value>Was FrogLock mit diesem Profil ins Spiel bringt</value>
+  </data>
+  <data name="Profiles_ListHint" xml:space="preserve">
+    <value>Drücke auf eines, um seine Mods zu sehen</value>
+  </data>
+  <data name="Profiles_ModsInGame" xml:space="preserve">
+    <value>{0} im Spiel</value>
+  </data>
+  <data name="Profiles_NoneFound" xml:space="preserve">
+    <value>Kein Profil heißt so</value>
+  </data>
+  <data name="Profiles_NotAppliedYet" xml:space="preserve">
+    <value>nicht angewendet</value>
+  </data>
+  <data name="Profiles_NotInGame" xml:space="preserve">
+    <value>Nicht im Spiel</value>
+  </data>
+  <data name="Profiles_One" xml:space="preserve">
+    <value>1 Profil</value>
+  </data>
+  <data name="Profiles_OneHero" xml:space="preserve">
+    <value>1 Held</value>
+  </data>
+  <data name="Profiles_RestCount" xml:space="preserve">
+    <value>Noch {0} in deiner Bibliothek, in diesem Profil nicht eingeschaltet</value>
+  </data>
+  <data name="Profiles_ShowRest" xml:space="preserve">
+    <value>Anzeigen</value>
+  </data>
+  <data name="Profiles_StillInGame" xml:space="preserve">
+    <value>Seine Mods sind noch im Spiel</value>
+  </data>
+  <data name="Profiles_Use" xml:space="preserve">
+    <value>Dieses Profil verwenden</value>
+  </data>
+  <data name="Profiles_WhatAProfileIs" xml:space="preserve">
+    <value>Ein Profil ist eine Gruppe von Mods. Nur eines ist in Verwendung: das, dessen Mods im Spiel sind.</value>
+  </data>
+  <data name="Profiles_WhatIsLost" xml:space="preserve">
+    <value>Welche Mods „{0}“ hat ({1}) und ihre Reihenfolge gehen verloren. Die Mods bleiben in deiner Bibliothek: Keiner wird gelöscht.{2}</value>
   </data>
   <data name="Shell_NoModsYet" xml:space="preserve">
     <value>Keine Mods aktiviert</value>
@@ -4153,19 +3853,13 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
     <value>Die Erlaubnis gilt für jede Installation, die du wählst, auch wenn Steam sie verschiebt oder du sie neu installierst.</value>
   </data>
   <data name="Settings_WriteToYourInstallations" xml:space="preserve">
-    <value>In deine Deadlock-Installationen schreiben</value>
+    <value>Mods ins Spiel bringen</value>
   </data>
   <data name="Settings_WriteToYourInstallationsConsequence" xml:space="preserve">
     <value>FrogLock schreibt nur in seine froglock_*-Ordner in game\citadel und in die SearchPaths von gameinfo.gi: in seinen Block und, solange seine Mods im Spiel sind, in die Zeilen, die Mods anderer Manager laden. Deren Dateien werden nicht angetastet. Das gilt für jede Installation, die du wählst.</value>
   </data>
   <data name="Settings_WriteToYourInstallationsKeywords" xml:space="preserve">
-    <value>permission write apply installation steam gameinfo searchpaths game folder erlaubnis schreiben anwenden spiel ordner</value>
-  </data>
-  <data name="Settings_YouAllowedWritesOnAt" xml:space="preserve">
-    <value>Du hast es am {0} um {1} erlaubt.</value>
-  </data>
-  <data name="Settings_FrogLockDoesNotWriteToYourInstallations" xml:space="preserve">
-    <value>FrogLock schreibt nicht in deine Steam-Installationen. Was du aktivierst, bleibt erhalten und wird angewendet, sobald du es erlaubst.</value>
+    <value>permission write apply installation steam gameinfo searchpaths game folder erlaubnis schreiben anwenden spiel ordner deine deadlock-installationen</value>
   </data>
   <data name="Settings_WritePermissionWithdrawn" xml:space="preserve">
     <value>Erlaubnis widerrufen: FrogLock schreibt nicht mehr in deine Installationen. Bereits angewendete Mods bleiben im Spiel; um sie zu entfernen, erlaube es erneut und deaktiviere sie in „Meine Mods“.</value>
@@ -4182,8 +3876,8 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Shell_Crosshairs" xml:space="preserve">
     <value>Fadenkreuze</value>
   </data>
-  <data name="Shell_Autoexec" xml:space="preserve">
-    <value>Autoexec</value>
+  <data name="Shell_Config" xml:space="preserve">
+    <value>Config</value>
   </data>
   <data name="Shell_Soon" xml:space="preserve">
     <value>Bald</value>
@@ -4242,9 +3936,6 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Library_OnYourComputer" xml:space="preserve">
     <value>Auf deinem Computer</value>
   </data>
-  <data name="Library_ReasonInterfaceCode" xml:space="preserve">
-    <value>Enthält Code der Spieloberfläche</value>
-  </data>
   <data name="Library_ReasonNoReport" xml:space="preserve">
     <value>Kein Prüfbericht</value>
   </data>
@@ -4262,6 +3953,9 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   </data>
   <data name="Library_ReviewExplanation" xml:space="preserve">
     <value>{0}. Nichts davon wird ausgeführt, und FrogLock kopiert es erst ins Spiel, wenn du entscheidest. Gib diese Dateien frei, um ihn zu nutzen, oder lass ihn gesperrt.</value>
+  </data>
+  <data name="Library_ReviewOfFile" xml:space="preserve">
+    <value>Prüfung von „{0}“</value>
   </data>
   <data name="Library_Show" xml:space="preserve">
     <value>Anzeigen</value>
@@ -4338,32 +4032,23 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Explore_DownloadName" xml:space="preserve">
     <value>{0} herunterladen</value>
   </data>
-  <data name="Settings_Updates" xml:space="preserve">
-    <value>Updates</value>
-  </data>
-  <data name="Settings_CheckForFrogLockUpdates" xml:space="preserve">
-    <value>Nach FrogLock-Updates suchen</value>
-  </data>
   <data name="AppUpdate_Sends" xml:space="preserve">
     <value>Deine IP-Adresse und die FrogLock-Version, beim Start, wenn du „Jetzt prüfen“ drückst und beim Aktualisieren. Nichts aus deiner Bibliothek.</value>
   </data>
   <data name="AppUpdate_ConsentKeywords" xml:space="preserve">
-    <value>Updates GitHub Netzwerk Internet Erlaubnis Version</value>
+    <value>Updates GitHub Netzwerk Internet Erlaubnis Version froglock-updates sendet an</value>
   </data>
   <data name="AppUpdate_SidebarLabel" xml:space="preserve">
     <value>Neue Version</value>
   </data>
   <data name="AppUpdate_SidebarName" xml:space="preserve">
-    <value>Neue FrogLock-Version: {0}. Öffnet Einstellungen › Updates.</value>
-  </data>
-  <data name="AppUpdate_Title" xml:space="preserve">
-    <value>FrogLock-Version</value>
+    <value>Neue FrogLock-Version: {0}. Öffnet Einstellungen › FrogLock.</value>
   </data>
   <data name="AppUpdate_Consequence" xml:space="preserve">
     <value>FrogLock sucht auf seiner GitHub-Seite nach neuen Versionen und installiert nur, was FrogSpace Studio signiert hat. Ein Update ändert deine Mods, Profile und Einstellungen nicht.</value>
   </data>
   <data name="AppUpdate_Keywords" xml:space="preserve">
-    <value>Update aktualisieren neue Version Release GitHub herunterladen installieren</value>
+    <value>Update aktualisieren neue Version Release GitHub herunterladen installieren froglock-version about build über info</value>
   </data>
   <data name="AppUpdate_NotChecked" xml:space="preserve">
     <value>Noch nicht geprüft</value>
@@ -4395,14 +4080,11 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="AppUpdate_NotConfigured" xml:space="preserve">
     <value>In diesem Build nicht verfügbar</value>
   </data>
-  <data name="AppUpdate_YouHave" xml:space="preserve">
-    <value>Du hast {0}.</value>
-  </data>
   <data name="AppUpdate_CheckedAt" xml:space="preserve">
-    <value>Du hast {0}. Geprüft am {1} um {2}.</value>
+    <value>Geprüft am {0} um {1}.</value>
   </data>
   <data name="AppUpdate_ReleaseFacts" xml:space="preserve">
-    <value>Du hast {0}. Veröffentlicht am {1} · {2} · signiert von FrogSpace Studio.</value>
+    <value>{0} wurde am {1} veröffentlicht · {2} · signiert von FrogSpace Studio.</value>
   </data>
   <data name="AppUpdate_ClosingDetail" xml:space="preserve">
     <value>Signatur und Prüfsumme bestätigt. FrogLock schließt sich, um {0} zu installieren, und öffnet sich danach wieder.</value>
@@ -4420,7 +4102,7 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
     <value>Der Versionshinweis wurde abgelehnt: {0}. Es wird nichts installiert, und dein FrogLock bleibt, wie es ist.</value>
   </data>
   <data name="AppUpdate_WithdrawnDetail" xml:space="preserve">
-    <value>Du hast die Update-Prüfung widerrufen: Von GitHub wird nichts angefragt. Erlaube sie unten, um wieder zu prüfen.</value>
+    <value>Du hast die Update-Prüfung widerrufen: Von GitHub wird nichts angefragt. Erlaube sie unter „{0}“, um wieder zu prüfen.</value>
   </data>
   <data name="AppUpdate_NotConfiguredDetail" xml:space="preserve">
     <value>Dieser Build enthält die Schlüssel von FrogSpace Studio nicht und nimmt daher kein Update an. Installiere eine veröffentlichte Version von GitHub.</value>
@@ -4448,6 +4130,9 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   </data>
   <data name="AppUpdate_CheckNow" xml:space="preserve">
     <value>Jetzt prüfen</value>
+  </data>
+  <data name="AppUpdate_ViewInPrivacy" xml:space="preserve">
+    <value>In Datenschutz ansehen</value>
   </data>
   <data name="AppUpdate_UpdateHint" xml:space="preserve">
     <value>FrogLock schließt sich, installiert die neue Version und öffnet sich wieder.</value>
@@ -4758,6 +4443,18 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Filters_ExcludedChip" xml:space="preserve">
     <value>Ohne {0}</value>
   </data>
+  <data name="Filters_Size" xml:space="preserve">
+    <value>Größe</value>
+  </data>
+  <data name="Filters_AnySize" xml:space="preserve">
+    <value>Beliebige Größe</value>
+  </data>
+  <data name="Filters_SizeBetween" xml:space="preserve">
+    <value>{0} bis {1} Mods</value>
+  </data>
+  <data name="Filters_SizeFrom" xml:space="preserve">
+    <value>{0} Mods oder mehr</value>
+  </data>
   <data name="Explore_LoadingMore" xml:space="preserve">
     <value>Mehr wird geladen …</value>
   </data>
@@ -4770,26 +4467,17 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Explore_CouldNotLoadMore" xml:space="preserve">
     <value>Der Rest konnte nicht geladen werden: {0}</value>
   </data>
-  <data name="Settings_StartupAndClosing" xml:space="preserve">
-    <value>Starten und Schließen</value>
-  </data>
   <data name="Settings_KeepInBackground" xml:space="preserve">
     <value>Im Hintergrund weiterlaufen</value>
   </data>
-  <data name="Settings_KeepInBackgroundConsequence" xml:space="preserve">
-    <value>Wenn du das Fenster schließt, bleibt FrogLock neben der Uhr und öffnet sich schneller. Zum vollständigen Beenden wähle Beenden am Symbol.</value>
-  </data>
   <data name="Settings_KeepInBackgroundKeywords" xml:space="preserve">
-    <value>hintergrund infobereich symbol uhr schließen beenden speicher</value>
+    <value>hintergrund infobereich symbol uhr schließen beenden speicher wenn du das fenster schließt bleibt froglock neben der öffnet sich schneller</value>
   </data>
   <data name="Settings_OpenWithWindows" xml:space="preserve">
-    <value>FrogLock beim Start von Windows öffnen</value>
-  </data>
-  <data name="Settings_OpenWithWindowsConsequence" xml:space="preserve">
-    <value>Läuft es im Hintergrund weiter, startet es ohne Fenster neben der Uhr.</value>
+    <value>Mit Windows starten</value>
   </data>
   <data name="Settings_OpenWithWindowsKeywords" xml:space="preserve">
-    <value>autostart start anmeldung hochfahren</value>
+    <value>autostart start anmeldung hochfahren froglock beim von öffnen läuft es hintergrund weiter startet ohne fenster neben der uhr</value>
   </data>
   <data name="Settings_OpenWithWindowsBlocked" xml:space="preserve">
     <value>Windows hat dies deaktiviert. Aktiviere FrogLock unter Windows-Einstellungen › Apps › Autostart.</value>
@@ -4840,7 +4528,7 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
     <value>{0} Mods kommen ins Profil „{1}“, {2}. Deine anderen Profile ändern sich nicht.</value>
   </data>
   <data name="CollectionDownload_Recommended" xml:space="preserve">
-    <value>Mods mit mehreren Versionen: {0}. Von jedem wird die meistgeladene verwendet.</value>
+    <value>Mods mit mehreren Versionen: {0}. Von jedem wird die neueste verwendet.</value>
   </data>
   <data name="CollectionDownload_AlreadyHave" xml:space="preserve">
     <value>Mods, die schon in Meine Mods sind und nicht noch einmal heruntergeladen werden: {0}.</value>
@@ -5075,6 +4763,15 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   </data>
   <data name="Library_MovedOnlyOne" xml:space="preserve">
     <value>{0} von {1} Mods wurde verschoben; der Rest bleibt an seinem Platz. {2}</value>
+  </data>
+  <data name="Library_CouldNotSave" xml:space="preserve">
+    <value>FrogLock konnte es nicht speichern. Versuche es erneut.</value>
+  </data>
+  <data name="Library_DecisionNotChanged" xml:space="preserve">
+    <value>Deine Entscheidung hat sich nicht geändert: {0}</value>
+  </data>
+  <data name="Library_SavedNotApplied" xml:space="preserve">
+    <value>Die Änderung ist gespeichert, aber noch nicht im Spiel angekommen. Das geschieht, wenn du auf „Mit Mods spielen“ klickst.</value>
   </data>
   <data name="Library_IdenticalNotCounted" xml:space="preserve">
     <value>{0} Übereinstimmungen, die nichts ändern, werden nicht gezählt: identische oder leere Dateien.</value>
@@ -5380,7 +5077,7 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
     <value>Gegen jeden Gegner</value>
   </data>
   <data name="Stats_AgainstEachRivalHint" xml:space="preserve">
-    <value>Deine Kills an ihm steigen nach oben; seine Kills an dir hängen nach unten.</value>
+    <value>Deine Kills steigen, deine Tode hängen nach unten.</value>
   </data>
   <data name="Stats_AgainstHeroes" xml:space="preserve">
     <value>Gegen Helden</value>
@@ -5413,19 +5110,16 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
     <value>Kaufreihenfolge</value>
   </data>
   <data name="Stats_BuildSummary" xml:space="preserve">
-    <value>{0} gekauft · {1} verkauft · {2} am Ende</value>
+    <value>Gekauft {0} · aufgewertet {1} · verkauft {2} · am Ende {3}</value>
   </data>
   <data name="Stats_ChangeAccount" xml:space="preserve">
     <value>Konto wechseln</value>
   </data>
   <data name="Stats_ConsentKeywords" xml:space="preserve">
-    <value>statistiken stats deadlock-api steam konto matches netzwerk internet berechtigung</value>
+    <value>statistiken stats deadlock-api steam konto matches netzwerk internet berechtigung bei deadlock-api.com anfragen sendet</value>
   </data>
   <data name="Stats_ConsentSends" xml:space="preserve">
-    <value>Die Nummern der Steam-Konten auf diesem PC, die Deadlock gespielt haben, die Spieler, die du suchst oder öffnest, die Matches, die du öffnest, und die Helden, die du dir ansiehst. Von diesen Konten liest FrogLock nur die Ordnernamen, nie den Inhalt. Nichts aus deiner Bibliothek oder deinen Profilen.</value>
-  </data>
-  <data name="Stats_ConsentTitle" xml:space="preserve">
-    <value>Statistiken bei deadlock-api.com anfragen</value>
+    <value>Beim Öffnen von FrogLock die Liste der Helden und ihre Porträts, ohne ein Konto zu nennen. In „Statistik“ die Nummern der Steam-Konten auf diesem PC, die Deadlock gespielt haben, die Spieler, die du suchst oder öffnest, die Matches, die du öffnest, und die Helden, die du dir ansiehst. Von diesen Konten liest FrogLock nur die Ordnernamen, nie den Inhalt. Nichts aus deiner Bibliothek oder deinen Profilen.</value>
   </data>
   <data name="Stats_CritRate" xml:space="preserve">
     <value>Krits</value>
@@ -5451,9 +5145,6 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Stats_Deaths" xml:space="preserve">
     <value>Tode</value>
   </data>
-  <data name="Stats_DifferencePoints" xml:space="preserve">
-    <value>{0} Pkt.</value>
-  </data>
   <data name="Stats_Duel" xml:space="preserve">
     <value>Kills: {0} · Tode: {1}</value>
   </data>
@@ -5473,7 +5164,7 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
     <value>deadlock-api.com hat etwas geantwortet, das FrogLock nicht lesen konnte, und es wurde verworfen. Versuche es später erneut.</value>
   </data>
   <data name="Stats_FailureWithdrawn" xml:space="preserve">
-    <value>Du hast die Erlaubnis zurückgezogen, bei deadlock-api.com Statistiken anzufragen, daher wurde nichts gesendet. Erlaube es hier oder unter Einstellungen › Datenschutz.</value>
+    <value>Du hast die Erlaubnis zurückgezogen, bei deadlock-api.com Statistiken anzufragen, daher wurde nichts gesendet. Erlaube es hier oder unter Einstellungen › Datenschutz und Sicherheit.</value>
   </data>
   <data name="Stats_FewMatches" xml:space="preserve">
     <value>wenige Matches</value>
@@ -5494,19 +5185,19 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
     <value>Form</value>
   </data>
   <data name="Stats_FormDown" xml:space="preserve">
-    <value>Du lässt nach: Du hast {0} der letzten {1} gewonnen. Vor 60 Matches lagst du bei {2}.</value>
+    <value>Du lässt nach: Du hast {0} der letzten {1} gewonnen. Vor {3} Matches lagst du bei {2}.</value>
   </data>
   <data name="Stats_FormFewMatches" xml:space="preserve">
     <value>Spiele noch ein paar Matches, um deine Form zu sehen.</value>
   </data>
   <data name="Stats_FormSteady" xml:space="preserve">
-    <value>Stabil: Du hast {0} der letzten {1} gewonnen, ähnlich wie vor 60 Matches ({2}).</value>
+    <value>Stabil: Du hast {0} der letzten {1} gewonnen, ähnlich wie vor {3} Matches ({2}).</value>
   </data>
   <data name="Stats_FormSubtitle" xml:space="preserve">
     <value>Siegquote je {0} Matches · letzte {1}</value>
   </data>
   <data name="Stats_FormUp" xml:space="preserve">
-    <value>Du bist im Aufwind: Du hast {0} der letzten {1} gewonnen. Vor 60 Matches lagst du bei {2}.</value>
+    <value>Du bist im Aufwind: Du hast {0} der letzten {1} gewonnen. Vor {3} Matches lagst du bei {2}.</value>
   </data>
   <data name="Stats_GoodAgainst" xml:space="preserve">
     <value>Gut gegen</value>
@@ -5532,17 +5223,11 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Stats_HeroAndLevel" xml:space="preserve">
     <value>{0} · Lv. {1}</value>
   </data>
-  <data name="Stats_HeroDamagePlace" xml:space="preserve">
-    <value>Heldenschaden · Platz {0} im Match</value>
-  </data>
-  <data name="Stats_HeroMatchesPlayed" xml:space="preserve">
-    <value>{0} Matches · {1}</value>
-  </data>
   <data name="Stats_HeroSpoken" xml:space="preserve">
     <value>{0}: {1} Matches, {2} Siege, KDA {3}</value>
   </data>
   <data name="Stats_HeroSummary" xml:space="preserve">
-    <value>{0} Matches · {1} Siege · {2}</value>
+    <value>{0} Matches · {1} Siege</value>
   </data>
   <data name="Stats_HeroVersusNote" xml:space="preserve">
     <value>Mit {0} stichst du bei {1} heraus.</value>
@@ -5598,8 +5283,8 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Stats_Last20" xml:space="preserve">
     <value>Letzte 20 · {0} S {1} N</value>
   </data>
-  <data name="Stats_Last60Name" xml:space="preserve">
-    <value>Die letzten 60 Matches: Siege steigen über die Linie, Niederlagen hängen darunter</value>
+  <data name="Stats_LatestMatchesName" xml:space="preserve">
+    <value>Die letzten Matches ({0}): Siege steigen über die Linie, Niederlagen hängen darunter</value>
   </data>
   <data name="Stats_LastHits" xml:space="preserve">
     <value>Last Hits</value>
@@ -5613,29 +5298,23 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Stats_Latest" xml:space="preserve">
     <value>Das letzte</value>
   </data>
-  <data name="Stats_LeadLegend" xml:space="preserve">
-    <value>Minzfarbene Linie: Seelenvorsprung deines Teams · Schattiert: während du tot warst · Ringe: deine Tode · Quadrate: eroberte (Minze) und verlorene (Orange) Ziele</value>
-  </data>
   <data name="Stats_LeadNoteAhead" xml:space="preserve">
-    <value>Dein Team lag nie zurück und endete mit {0} Seelen Vorsprung.</value>
+    <value>{0} lag nie zurück und endete mit {1} Seelen Vorsprung.</value>
   </data>
   <data name="Stats_LeadNoteBehind" xml:space="preserve">
-    <value>Dein Team endete mit {0} Seelen Rückstand.</value>
+    <value>{0} endete mit {1} Seelen Rückstand.</value>
   </data>
   <data name="Stats_LeadNoteComeback" xml:space="preserve">
-    <value>Dein Team lag bis {0} zurück; ab da wuchs der Vorsprung in {2} auf {1} Seelen.</value>
+    <value>{0} lag bis {1} zurück; ab da wuchs der Vorsprung in {3} auf {2} Seelen.</value>
   </data>
   <data name="Stats_LeadSummary" xml:space="preserve">
-    <value>Vorn in {0} des Matches · Kills {1} – {2} · Ziele {3} – {4} · Größter Rückstand {5} bei {6}</value>
+    <value>Vorn in {0} des Matches · Kills {1} – {2} · Ziele {3} – {4}</value>
   </data>
   <data name="Stats_LeadUnavailable" xml:space="preserve">
     <value>deadlock-api.com hat die Seelen im Verlauf dieses Matches nicht geliefert.</value>
   </data>
   <data name="Stats_LessThan" xml:space="preserve">
-    <value>Weniger als {0} % der Spieler</value>
-  </data>
-  <data name="Stats_Level" xml:space="preserve">
-    <value>Level {0}</value>
+    <value>Weniger als {0} der Spieler</value>
   </data>
   <data name="Stats_Loading" xml:space="preserve">
     <value>Frage bei deadlock-api.com an…</value>
@@ -5673,9 +5352,6 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Stats_MatchesShort" xml:space="preserve">
     <value>{0} Matches</value>
   </data>
-  <data name="Stats_MatesLegend" xml:space="preserve">
-    <value>Minzfarbener Punkt: deine Siegquote mit dieser Person · Graue Markierung: ohne sie</value>
-  </data>
   <data name="Stats_MatesNoteBest" xml:space="preserve">
     <value>Mit {0} gewinnst du mehr ({1}) als im Schnitt.</value>
   </data>
@@ -5707,7 +5383,7 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
     <value>Modi</value>
   </data>
   <data name="Stats_MoreThan" xml:space="preserve">
-    <value>Mehr als {0} % der Spieler</value>
+    <value>Mehr als {0} der Spieler</value>
   </data>
   <data name="Stats_MostPlayed" xml:space="preserve">
     <value>Am meisten gespielt</value>
@@ -5766,9 +5442,6 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Stats_PeriodStart" xml:space="preserve">
     <value>Beginn des Zeitraums</value>
   </data>
-  <data name="Stats_PeriodSummary" xml:space="preserve">
-    <value>{0} Matches · {1} S {2} N · {3}</value>
-  </data>
   <data name="Stats_PeriodSummaryShort" xml:space="preserve">
     <value>{0} Matches · {1} S {2} N</value>
   </data>
@@ -5817,9 +5490,6 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Stats_RankedAndNormal" xml:space="preserve">
     <value>Gewertet und normal</value>
   </data>
-  <data name="Stats_RankedNote" xml:space="preserve">
-    <value>Unter den {2} Spielern hast du in {0} herausgestochen und bist in {1} zurückgefallen.</value>
-  </data>
   <data name="Stats_RecentMatches" xml:space="preserve">
     <value>Letzte Matches</value>
   </data>
@@ -5836,7 +5506,7 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
     <value>In deinem Team</value>
   </data>
   <data name="Stats_SampleNote" xml:space="preserve">
-    <value>Daten von deadlock-api.com: Sie stammen aus den dort erfassten Matches, nicht aus allen, die du gespielt hast. Dein neuestes Match kann bis zu einen Tag brauchen, bis es erscheint.</value>
+    <value>Daten von deadlock-api.com: Sie stammen aus den dort erfassten Matches, nicht aus allen gespielten. Ein Match kann bis zu einen Tag brauchen, bis es erscheint.</value>
   </data>
   <data name="Stats_Scoreboard" xml:space="preserve">
     <value>Anzeigetafel</value>
@@ -5871,8 +5541,8 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Stats_Showing" xml:space="preserve">
     <value>{0} von {1} angezeigt</value>
   </data>
-  <data name="Stats_SixtyAgo" xml:space="preserve">
-    <value>Vor 60 Matches</value>
+  <data name="Stats_MatchesAgo" xml:space="preserve">
+    <value>Vor {0} Matches</value>
   </data>
   <data name="Stats_Solo" xml:space="preserve">
     <value>Solo</value>
@@ -5896,7 +5566,7 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
     <value>{0} Seelen/Min.</value>
   </data>
   <data name="Stats_StripLegend" xml:space="preserve">
-    <value>Ein Sieg steigt · Eine Niederlage hängt</value>
+    <value>{0} nach oben · {1} nach unten</value>
   </data>
   <data name="Stats_StripNote" xml:space="preserve">
     <value>Dein bester Tag war {0}: Du hast {1} von {2} gewonnen. Längste Serie des Zeitraums: {3} Siege.</value>
@@ -5922,9 +5592,6 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Stats_TeamLost" xml:space="preserve">
     <value>Verloren</value>
   </data>
-  <data name="Stats_TeamSummary" xml:space="preserve">
-    <value>{0} Kills · {1} Seelen</value>
-  </data>
   <data name="Stats_TeamWon" xml:space="preserve">
     <value>Gewonnen</value>
   </data>
@@ -5948,9 +5615,6 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   </data>
   <data name="Stats_UsualBuild" xml:space="preserve">
     <value>Dein üblicher Build</value>
-  </data>
-  <data name="Stats_VersusLegend" xml:space="preserve">
-    <value>Minzfarbener Punkt: du · Graue Markierung: Median · Band: die mittlere Hälfte der Spieler</value>
   </data>
   <data name="Stats_VersusLoading" xml:space="preserve">
     <value>Vergleiche mit den Spielern der letzten 3 Tage… das dauert einige Sekunden.</value>
@@ -5988,9 +5652,6 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Stats_WonOf" xml:space="preserve">
     <value>{0} von {1}</value>
   </data>
-  <data name="Stats_YourFigures" xml:space="preserve">
-    <value>Deine Zahlen im Match</value>
-  </data>
   <data name="Stats_YourHeroes" xml:space="preserve">
     <value>Deine Helden</value>
   </data>
@@ -5998,7 +5659,7 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
     <value>Dein Team</value>
   </data>
   <data name="Stats_FormLegend" xml:space="preserve">
-    <value>Gestrichelte Linie: dein Durchschnitt, {0}</value>
+    <value>Dein Durchschnitt, {0}</value>
   </data>
   <data name="Stats_KdaLetters" xml:space="preserve">
     <value>K / T / A</value>
@@ -6007,7 +5668,7 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
     <value>Spieler</value>
   </data>
   <data name="Stats_HeroDamage" xml:space="preserve">
-    <value>Heldenschaden</value>
+    <value>Schaden an Helden</value>
   </data>
   <data name="Stats_VersusYourAverage" xml:space="preserve">
     <value>Gegen deinen Durchschnitt</value>
@@ -6021,9 +5682,6 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Stats_OpenThisMatch" xml:space="preserve">
     <value>Das Match mit dieser Nummer öffnen</value>
   </data>
-  <data name="Stats_LeadLegendWinner" xml:space="preserve">
-    <value>Minzfarbene Linie: Seelenvorsprung des Siegerteams · Quadrate: von ihm eroberte (Minze) und verlorene (Orange) Ziele</value>
-  </data>
   <data name="Stats_TeamNumber" xml:space="preserve">
     <value>Team {0}</value>
   </data>
@@ -6035,5 +5693,2027 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   </data>
   <data name="Stats_ThisIsMe" xml:space="preserve">
     <value>Das bin ich</value>
+  </data>
+  <data name="Explore_Listen" xml:space="preserve">
+    <value>Anhören</value>
+  </data>
+  <data name="Explore_ListenName" xml:space="preserve">
+    <value>Anhören: {0}</value>
+  </data>
+  <data name="Explore_PauseSoundName" xml:space="preserve">
+    <value>Pausieren: {0}</value>
+  </data>
+  <data name="Explore_SoundLoading" xml:space="preserve">
+    <value>Lädt</value>
+  </data>
+  <data name="Explore_SoundLoadingName" xml:space="preserve">
+    <value>Lädt {0}. Zum Abbrechen drücken.</value>
+  </data>
+  <data name="Explore_RetrySoundName" xml:space="preserve">
+    <value>Erneut versuchen: {0}</value>
+  </data>
+  <data name="Settings_RequestSoundsSends" xml:space="preserve">
+    <value>Die Adresse der Hörprobe jedes Sounds, bei dem du auf „Anhören“ klickst. Hörproben werden in einem isolierten Prozess geöffnet und nicht gespeichert.</value>
+  </data>
+  <data name="Settings_RequestSoundsKeywords" xml:space="preserve">
+    <value>sounds audio listen preview network internet permission consent anhören hörprobe netzwerk erlaubnis zustimmung sendet</value>
+  </data>
+  <data name="Failure_SoundsConsentDenied" xml:space="preserve">
+    <value>Du hast das Anfordern von Sounds nicht erlaubt. Erlaube es unter Einstellungen › Datenschutz und Sicherheit.</value>
+  </data>
+  <data name="Failure_SoundsNeedIsolation" xml:space="preserve">
+    <value>Sounds werden erst geöffnet, wenn die Isolation auf diesem Computer die Prüfung besteht.</value>
+  </data>
+  <data name="Failure_SoundMissing" xml:space="preserve">
+    <value>Für diesen Sound gibt es auf GameBanana keine Hörprobe.</value>
+  </data>
+  <data name="Failure_SoundNotDownloaded" xml:space="preserve">
+    <value>Die Hörprobe kam nicht von GameBanana an. Prüfe deine Verbindung.</value>
+  </data>
+  <data name="Failure_SoundNotSupported" xml:space="preserve">
+    <value>FrogLock kann das Format dieser Hörprobe nicht abspielen. Die Mod ist nicht betroffen.</value>
+  </data>
+  <data name="Failure_SoundNotReadable" xml:space="preserve">
+    <value>Die Hörprobe konnte nicht gelesen werden. Die Mod ist nicht betroffen.</value>
+  </data>
+  <data name="Failure_NoSoundOutput" xml:space="preserve">
+    <value>Windows hat keine verfügbare Soundausgabe. Schließe eine an und versuche es erneut.</value>
+  </data>
+  <data name="Failure_AutoexecNotAllowed" xml:space="preserve">
+    <value>FrogLock hat nicht deine Erlaubnis, in deine Autoexec zu schreiben.</value>
+  </data>
+  <data name="Failure_AutoexecInstallationBusy" xml:space="preserve">
+    <value>Ein anderes FrogLock-Fenster schreibt gerade in das Spiel. Versuche es gleich noch einmal.</value>
+  </data>
+  <data name="Failure_AutoexecUnfinishedOperation" xml:space="preserve">
+    <value>Im Spiel gibt es einen halb fertigen Vorgang. Schließe ihn in Wiederherstellung ab und versuche es erneut.</value>
+  </data>
+  <data name="Failure_AutoexecUnreadable" xml:space="preserve">
+    <value>FrogLock kann autoexec.cfg nicht lesen und hat sie nicht angetastet.</value>
+  </data>
+  <data name="Failure_AutoexecReadOnly" xml:space="preserve">
+    <value>autoexec.cfg ist als schreibgeschützt markiert. Entferne die Markierung in den Eigenschaften der Datei und versuche es erneut.</value>
+  </data>
+  <data name="Failure_AutoexecChangedWhileSaving" xml:space="preserve">
+    <value>Ein anderes Programm hat autoexec.cfg während des Speicherns geändert. Es wurde nichts angetastet: Versuche es noch einmal.</value>
+  </data>
+  <data name="Failure_AutoexecWriteFailed" xml:space="preserve">
+    <value>autoexec.cfg konnte nicht geschrieben werden. Die Datei ist noch so, wie sie war. {0}</value>
+  </data>
+  <data name="Failure_ConVarsNotAllowed" xml:space="preserve">
+    <value>FrogLock hat nicht deine Erlaubnis, das in Config Gewählte in gameinfo.gi zu schreiben.</value>
+  </data>
+  <data name="Failure_ConVarsUnreadable" xml:space="preserve">
+    <value>FrogLock erkennt den Abschnitt ConVars in gameinfo.gi nicht und hat die Datei nicht angetastet. Überprüfe die Spieldateien in Steam und versuche es erneut.</value>
+  </data>
+  <data name="Failure_ConVarsMissing" xml:space="preserve">
+    <value>Dem Spiel fehlt gameinfo.gi, und FrogLock legt sie nicht an. Überprüfe die Spieldateien in Steam und versuche es erneut.</value>
+  </data>
+  <data name="Failure_ConVarsReadOnly" xml:space="preserve">
+    <value>gameinfo.gi ist als schreibgeschützt markiert. Entferne die Markierung in den Eigenschaften der Datei und versuche es erneut.</value>
+  </data>
+  <data name="Failure_ConVarsChangedWhileSaving" xml:space="preserve">
+    <value>Ein anderes Programm hat gameinfo.gi während des Speicherns geändert. Was es geschrieben hat, ist noch da: Versuche es noch einmal.</value>
+  </data>
+  <data name="Failure_ConVarsWriteFailed" xml:space="preserve">
+    <value>gameinfo.gi konnte nicht geschrieben werden. Deine Auswahl bleibt in FrogLock gespeichert. {0}</value>
+  </data>
+  <data name="Explore_SoundKeys" xml:space="preserve">
+    <value>Leertaste: anhören oder pausieren.</value>
+  </data>
+  <data name="Stats_MatchLine" xml:space="preserve">
+    <value>{0} · {1} · Level {2} · {3}</value>
+  </data>
+  <data name="Stats_YourSouls" xml:space="preserve">
+    <value>Deine Seelen</value>
+  </data>
+  <data name="Stats_YourSoulsOther" xml:space="preserve">
+    <value>Seelen dieses Profils</value>
+  </data>
+  <data name="Stats_YourDamage" xml:space="preserve">
+    <value>Dein Schaden</value>
+  </data>
+  <data name="Stats_YourDamageOther" xml:space="preserve">
+    <value>Schaden dieses Profils</value>
+  </data>
+  <data name="Stats_ChartTabsName" xml:space="preserve">
+    <value>Was das Diagramm zeigt</value>
+  </data>
+  <data name="Stats_ScoreTabsName" xml:space="preserve">
+    <value>Welche Werte die Tabelle zeigt</value>
+  </data>
+  <data name="Stats_TeamAhead" xml:space="preserve">
+    <value>{0} vorn</value>
+  </data>
+  <data name="Stats_LeadPeak" xml:space="preserve">
+    <value>Höchstwert {0} · {1}</value>
+  </data>
+  <data name="Stats_LeadEnd" xml:space="preserve">
+    <value>Ende {0}</value>
+  </data>
+  <data name="Stats_LegendYourTeam" xml:space="preserve">
+    <value>{0}, dein Team</value>
+  </data>
+  <data name="Stats_LegendYourTeamOther" xml:space="preserve">
+    <value>{0}, Team dieses Profils</value>
+  </data>
+  <data name="Stats_AverageOf" xml:space="preserve">
+    <value>Schnitt der {0}</value>
+  </data>
+  <data name="Stats_OwnSummary" xml:space="preserve">
+    <value>Am Ende {0} · Schnitt der {1}: {2}</value>
+  </data>
+  <data name="Stats_LeadFurthest" xml:space="preserve">
+    <value>Größter Rückstand {0} bei {1}</value>
+  </data>
+  <data name="Stats_Kills" xml:space="preserve">
+    <value>Kills</value>
+  </data>
+  <data name="Stats_Objectives" xml:space="preserve">
+    <value>Ziele</value>
+  </data>
+  <data name="Stats_You" xml:space="preserve">
+    <value>Du</value>
+  </data>
+  <data name="Stats_ThisProfile" xml:space="preserve">
+    <value>Dieses Profil</value>
+  </data>
+  <data name="Stats_KilledYou" xml:space="preserve">
+    <value>{0} ({1}) hat dich getötet</value>
+  </data>
+  <data name="Stats_KilledYouOther" xml:space="preserve">
+    <value>{0} ({1}) hat {2} getötet</value>
+  </data>
+  <data name="Stats_YouKilled" xml:space="preserve">
+    <value>Du hast {0} ({1}) getötet</value>
+  </data>
+  <data name="Stats_YouKilledOther" xml:space="preserve">
+    <value>{2} hat {0} ({1}) getötet</value>
+  </data>
+  <data name="Stats_YouDied" xml:space="preserve">
+    <value>Du bist gestorben, aber nicht durch einen Spieler</value>
+  </data>
+  <data name="Stats_YouDiedOther" xml:space="preserve">
+    <value>{0} ist gestorben, aber nicht durch einen Spieler</value>
+  </data>
+  <data name="Stats_LeadAt" xml:space="preserve">
+    <value>Bei {0} lag {1} um {2} vorn</value>
+  </data>
+  <data name="Stats_LeadAtEven" xml:space="preserve">
+    <value>Bei {0} lagen beide Teams gleichauf</value>
+  </data>
+  <data name="Stats_MarksName" xml:space="preserve">
+    <value>Deine Kills und Tode, der Reihe nach</value>
+  </data>
+  <data name="Stats_MarksNameOther" xml:space="preserve">
+    <value>Kills und Tode dieses Profils, der Reihe nach</value>
+  </data>
+  <data name="Stats_Guardian" xml:space="preserve">
+    <value>Wächter</value>
+  </data>
+  <data name="Stats_Walker" xml:space="preserve">
+    <value>Walker</value>
+  </data>
+  <data name="Stats_BaseGuardian" xml:space="preserve">
+    <value>Basiswächter</value>
+  </data>
+  <data name="Stats_Shrine" xml:space="preserve">
+    <value>Schrein</value>
+  </data>
+  <data name="Stats_Patron" xml:space="preserve">
+    <value>Patron</value>
+  </data>
+  <data name="Stats_MidBoss" xml:space="preserve">
+    <value>Mid-Boss</value>
+  </data>
+  <data name="Stats_MidBossLine" xml:space="preserve">
+    <value>Mid-Boss, mit seiner Linie</value>
+  </data>
+  <data name="Stats_TakenBy" xml:space="preserve">
+    <value>Geholt von {0}</value>
+  </data>
+  <data name="Stats_KillAbove" xml:space="preserve">
+    <value>Dein Kill, oben</value>
+  </data>
+  <data name="Stats_KillAboveOther" xml:space="preserve">
+    <value>Kill des Profils, oben</value>
+  </data>
+  <data name="Stats_DeathBelow" xml:space="preserve">
+    <value>Dein Tod, unten</value>
+  </data>
+  <data name="Stats_DeathBelowOther" xml:space="preserve">
+    <value>Tod des Profils, unten</value>
+  </data>
+  <data name="Stats_CannotPlay" xml:space="preserve">
+    <value>Wartet auf Respawn</value>
+  </data>
+  <data name="Stats_WherePlaced" xml:space="preserve">
+    <value>Deine Platzierung</value>
+  </data>
+  <data name="Stats_WherePlacedOther" xml:space="preserve">
+    <value>Die Platzierung</value>
+  </data>
+  <data name="Stats_WherePlacedHint" xml:space="preserve">
+    <value>Dein Platz unter den {0} im Match</value>
+  </data>
+  <data name="Stats_WherePlacedHintOther" xml:space="preserve">
+    <value>Der Platz unter den {0} im Match</value>
+  </data>
+  <data name="Stats_Best" xml:space="preserve">
+    <value>Beste</value>
+  </data>
+  <data name="Stats_Worst" xml:space="preserve">
+    <value>Schlechteste</value>
+  </data>
+  <data name="Stats_WherePlacedNote" xml:space="preserve">
+    <value>Rechts steht, wer bei diesem Wert Erster wurde.</value>
+  </data>
+  <data name="Stats_ScoreHint" xml:space="preserve">
+    <value>Drücke auf einen Spieler, um sein Match zu sehen</value>
+  </data>
+  <data name="Stats_Combat" xml:space="preserve">
+    <value>Kampf</value>
+  </data>
+  <data name="Stats_Economy" xml:space="preserve">
+    <value>Wirtschaft</value>
+  </data>
+  <data name="Stats_DamageTakenShort" xml:space="preserve">
+    <value>Erlitten</value>
+  </data>
+  <data name="Stats_DamageMitigatedShort" xml:space="preserve">
+    <value>Reduziert</value>
+  </data>
+  <data name="Stats_LastHitsDeniesShort" xml:space="preserve">
+    <value>Hits / Denies</value>
+  </data>
+  <data name="Stats_TeamLine" xml:space="preserve">
+    <value>{0} Seelen · {1} Ziele</value>
+  </data>
+  <data name="Stats_YourTeamOther" xml:space="preserve">
+    <value>Team dieses Profils</value>
+  </data>
+  <data name="Stats_Mvp" xml:space="preserve">
+    <value>MVP</value>
+  </data>
+  <data name="Stats_BestOfMatch" xml:space="preserve">
+    <value>Beste Leistung im Match</value>
+  </data>
+  <data name="Stats_YourMatch" xml:space="preserve">
+    <value>Dein Match</value>
+  </data>
+  <data name="Stats_MatchOf" xml:space="preserve">
+    <value>Match von {0}</value>
+  </data>
+  <data name="Stats_SeeYourProfile" xml:space="preserve">
+    <value>Dein Profil ansehen</value>
+  </data>
+  <data name="Stats_SeeProfileOf" xml:space="preserve">
+    <value>Profil von {0} ansehen</value>
+  </data>
+  <data name="Stats_ItemUpgraded" xml:space="preserve">
+    <value>zu einem anderen Item aufgewertet</value>
+  </data>
+  <data name="Stats_ItemSold" xml:space="preserve">
+    <value>verkauft</value>
+  </data>
+  <data name="Stats_ItemsKept" xml:space="preserve">
+    <value>die übrigen blieben bis zum Ende</value>
+  </data>
+  <data name="Stats_AbilityOrder" xml:space="preserve">
+    <value>Reihenfolge der Fähigkeiten</value>
+  </data>
+  <data name="Stats_AbilityOrderHint" xml:space="preserve">
+    <value>Mit Rand: freigeschaltet; mit Zahl: ihre Aufwertung</value>
+  </data>
+  <data name="Stats_AbilitySpoken" xml:space="preserve">
+    <value>{0}: Schritte {1}</value>
+  </data>
+  <data name="Stats_NoAbilities" xml:space="preserve">
+    <value>deadlock-api.com hat die Fähigkeiten dieses Helden nicht geliefert.</value>
+  </data>
+  <data name="Stats_AgainstEachRivalHintOther" xml:space="preserve">
+    <value>Kills steigen, Tode hängen nach unten.</value>
+  </data>
+  <data name="Stats_PlayerFigures" xml:space="preserve">
+    <value>Werte</value>
+  </data>
+  <data name="Stats_PlayerFiguresHint" xml:space="preserve">
+    <value>Mit dem Platz unter den {0}</value>
+  </data>
+  <data name="Stats_CreepsAndNeutrals" xml:space="preserve">
+    <value>Trooper / Neutrale</value>
+  </data>
+  <data name="Stats_HeadshotShare" xml:space="preserve">
+    <value>Kopfschüsse</value>
+  </data>
+  <data name="Stats_MatchSource" xml:space="preserve">
+    <value>Daten von deadlock-api.com. Bei Zielen und Mid-Boss sind Team und Zeitpunkt bekannt, nicht der Spieler.</value>
+  </data>
+  <data name="Stats_FormLegendOther" xml:space="preserve">
+    <value>Durchschnitt des Profils, {0}</value>
+  </data>
+  <data name="Stats_FormChange" xml:space="preserve">
+    <value>{0} in {1} Matches</value>
+  </data>
+  <data name="Stats_RankChip" xml:space="preserve">
+    <value>Rang: {0}</value>
+  </data>
+  <data name="Stats_RankAbove" xml:space="preserve">
+    <value>Über {0} der Spieler</value>
+  </data>
+  <data name="Stats_OfWins" xml:space="preserve">
+    <value>Siegquote</value>
+  </data>
+  <data name="Stats_AllMatches" xml:space="preserve">
+    <value>Alle ansehen</value>
+  </data>
+  <data name="Stats_AllMates" xml:space="preserve">
+    <value>Alle ansehen</value>
+  </data>
+  <data name="Stats_Median" xml:space="preserve">
+    <value>Median</value>
+  </data>
+  <data name="Stats_MiddleHalf" xml:space="preserve">
+    <value>Die mittlere Hälfte der Spieler</value>
+  </data>
+  <data name="Stats_HeroesHint" xml:space="preserve">
+    <value>Drücke auf einen Helden, um ihn genauer zu sehen</value>
+  </data>
+  <data name="Stats_FormUpOther" xml:space="preserve">
+    <value>Im Aufwind: {0} der letzten {1} gewonnen. Vor {3} Matches waren es {2}.</value>
+  </data>
+  <data name="Stats_FormDownOther" xml:space="preserve">
+    <value>Lässt nach: {0} der letzten {1} gewonnen. Vor {3} Matches waren es {2}.</value>
+  </data>
+  <data name="Stats_FormSteadyOther" xml:space="preserve">
+    <value>Stabil: {0} der letzten {1} gewonnen, ähnlich wie vor {3} Matches ({2}).</value>
+  </data>
+  <data name="Stats_FormFewMatchesOther" xml:space="preserve">
+    <value>Noch nicht genug Matches, um die Form zu sehen.</value>
+  </data>
+  <data name="Stats_YourHeroesOther" xml:space="preserve">
+    <value>Helden dieses Profils</value>
+  </data>
+  <data name="Stats_VersusSubtitleOther" xml:space="preserve">
+    <value>Das typische Match dieses Profils unter den Spielern der letzten 3 Tage</value>
+  </data>
+  <data name="Stats_VersusNoteOther" xml:space="preserve">
+    <value>Stark bei {0}, schwächer bei {1}.</value>
+  </data>
+  <data name="Stats_SessionsSubtitleOther" xml:space="preserve">
+    <value>Siegquote nach Position in einer Spielsession</value>
+  </data>
+  <data name="Stats_SessionsBestOther" xml:space="preserve">
+    <value>Der beste Moment ist das {0}. Match einer Session.</value>
+  </data>
+  <data name="Stats_SessionsBestAndDropOther" xml:space="preserve">
+    <value>Der beste Moment ist das {0}. Match einer Session. Ab dem {1}. Match in Folge wird weniger als die Hälfte gewonnen.</value>
+  </data>
+  <data name="Stats_SessionsFewMatchesOther" xml:space="preserve">
+    <value>Noch nicht genug Sessions, um den besten Moment zu sehen.</value>
+  </data>
+  <data name="Stats_RankNoteOther" xml:space="preserve">
+    <value>Rang nach dem letzten gewerteten Match: {0}.</value>
+  </data>
+  <data name="Stats_RankNoteUnrankedOther" xml:space="preserve">
+    <value>Noch keine gewerteten Matches.</value>
+  </data>
+  <data name="Stats_MatesNoteBestOther" xml:space="preserve">
+    <value>Mit {0} liegt die Siegquote ({1}) über dem Schnitt.</value>
+  </data>
+  <data name="Stats_MatesNoteNoneOther" xml:space="preserve">
+    <value>Noch kein Teammitglied hat 5 Matches mit diesem Profil, oder keines liegt über dem Schnitt.</value>
+  </data>
+  <data name="Stats_BestKdaOther" xml:space="preserve">
+    <value>Bestes KDA</value>
+  </data>
+  <data name="Stats_StripNoteOther" xml:space="preserve">
+    <value>Der beste Tag war {0}: {1} von {2} gewonnen. Längste Serie des Zeitraums: {3} Siege.</value>
+  </data>
+  <data name="Stats_VersusYourAverageOther" xml:space="preserve">
+    <value>Gegen den eigenen Durchschnitt</value>
+  </data>
+  <data name="Stats_HeroesNoteOther" xml:space="preserve">
+    <value>Mit {0} liegt die Siegquote bei {1} in {2} Matches: der beste Held mit genug Matches. Am meisten gespielt wird {3}.</value>
+  </data>
+  <data name="Stats_HeroesNoteSameOther" xml:space="preserve">
+    <value>{0} ist zugleich der meistgespielte und der beste Held: {1} in {2} Matches.</value>
+  </data>
+  <data name="Stats_HeroVersusNoteOther" xml:space="preserve">
+    <value>Mit {0} sticht dieses Profil bei {1} heraus.</value>
+  </data>
+  <data name="Stats_ItemsNoteOther" xml:space="preserve">
+    <value>Das meistgekaufte Item kam in {0} von {1} Matches vor.</value>
+  </data>
+  <data name="Stats_UsualBuildOther" xml:space="preserve">
+    <value>Üblicher Build</value>
+  </data>
+  <data name="Stats_GoodAgainstOther" xml:space="preserve">
+    <value>Gut gegen</value>
+  </data>
+  <data name="Stats_HardAgainstOther" xml:space="preserve">
+    <value>Schwer gegen</value>
+  </data>
+  <data name="Stats_GroupNoteBetterOther" xml:space="preserve">
+    <value>In der Gruppe liegt die Siegquote {0} Punkte höher als solo.</value>
+  </data>
+  <data name="Stats_GroupNoteWorseOther" xml:space="preserve">
+    <value>In der Gruppe liegt die Siegquote {0} Punkte niedriger als solo.</value>
+  </data>
+  <data name="Stats_SameTeamOther" xml:space="preserve">
+    <value>Im selben Team</value>
+  </data>
+  <data name="Stats_MetMostOther" xml:space="preserve">
+    <value>Häufigste Begegnungen</value>
+  </data>
+  <data name="Stats_PeersNoteOther" xml:space="preserve">
+    <value>Mit {0} liegt die Siegquote bei {1}: die beste Gesellschaft. Am häufigsten zusammen gespielt: {2} ({3} Matches); der Schnitt liegt bei {4}.</value>
+  </data>
+  <data name="Stats_WithThem" xml:space="preserve">
+    <value>Deine Siegquote mit dieser Person</value>
+  </data>
+  <data name="Stats_WithThemOther" xml:space="preserve">
+    <value>Siegquote mit dieser Person</value>
+  </data>
+  <data name="Stats_WithoutThem" xml:space="preserve">
+    <value>Ohne diese Person</value>
+  </data>
+  <data name="Stats_Difference" xml:space="preserve">
+    <value>Der Unterschied</value>
+  </data>
+  <data name="Home_PageOf" xml:space="preserve">
+    <value>{0} von {1}</value>
+  </data>
+  <data name="Home_Ready" xml:space="preserve">
+    <value>Bereit zum Spielen</value>
+  </data>
+  <data name="Home_OneNewVersion" xml:space="preserve">
+    <value>1 Mod hat eine neue Version</value>
+  </data>
+  <data name="Home_NewVersions" xml:space="preserve">
+    <value>{0} Mods haben eine neue Version</value>
+  </data>
+  <data name="Home_OneNeedsAttention" xml:space="preserve">
+    <value>1 Eintrag in Downloads braucht Aufmerksamkeit</value>
+  </data>
+  <data name="Home_NeedAttention" xml:space="preserve">
+    <value>{0} Einträge in Downloads brauchen Aufmerksamkeit</value>
+  </data>
+  <data name="Home_AppNewVersion" xml:space="preserve">
+    <value>FrogLock {0}: neue Version</value>
+  </data>
+  <data name="Home_OneWaiting" xml:space="preserve">
+    <value>1 Sache wartet</value>
+  </data>
+  <data name="Home_Waiting" xml:space="preserve">
+    <value>{0} Sachen warten</value>
+  </data>
+  <data name="Home_TrendsSub" xml:space="preserve">
+    <value>Was gerade auf GameBanana am stärksten zulegt</value>
+  </data>
+  <data name="Home_SeeAll" xml:space="preserve">
+    <value>Alle in „Entdecken“</value>
+  </data>
+  <data name="Home_PauseCarousel" xml:space="preserve">
+    <value>Karussell anhalten</value>
+  </data>
+  <data name="Home_ResumeCarousel" xml:space="preserve">
+    <value>Karussell fortsetzen</value>
+  </data>
+  <data name="Home_ViewPage" xml:space="preserve">
+    <value>Mod-Seite ansehen</value>
+  </data>
+  <data name="Home_ByHero" xml:space="preserve">
+    <value>Nach Held</value>
+  </data>
+  <data name="Home_ByHeroSub" xml:space="preserve">
+    <value>Von A bis Z. Wähle einen, und „Entdecken“ zeigt seine Mods.</value>
+  </data>
+  <data name="Home_PreviousHeroes" xml:space="preserve">
+    <value>Vorherige Helden</value>
+  </data>
+  <data name="Home_NextHeroes" xml:space="preserve">
+    <value>Nächste Helden</value>
+  </data>
+  <data name="Home_NoHeroNamed" xml:space="preserve">
+    <value>Kein Held heißt so.</value>
+  </data>
+  <data name="Home_Blocked" xml:space="preserve">
+    <value>Du hast den GameBanana-Katalog deaktiviert. Deine Mods bleiben, wie sie waren. Um Trends und Helden zu sehen, erlaube ihn unter Einstellungen › Datenschutz und Sicherheit.</value>
+  </data>
+  <data name="Home_Sources" xml:space="preserve">
+    <value>Die Mods kommen von GameBanana, die Porträts von deadlock-api.com.</value>
+  </data>
+  <data name="Config_PermissionBody" xml:space="preserve">
+    <value>In game/citadel/cfg/autoexec.cfg setzt es deine Befehle und in game/citadel/gameinfo.gi die Einstellungen, die du unter Engine und Presets auswählst. In beiden schreibt es nur zwischen zwei Zeilen, die es markieren, lässt den Rest gleich und speichert vor jeder Änderung eine Kopie. Wenn du unter Engine ein von Hand geschriebenes Sichtfeld änderst, entfernt es diese Zeile.</value>
+  </data>
+  <data name="Config_ConVarsNotRead" xml:space="preserve">
+    <value>gameinfo.gi konnte nicht gelesen werden, daher weiß FrogLock nicht, was darin steht. Die Datei wurde nicht angetastet. {0}</value>
+  </data>
+  <data name="Activity_SaveAutoexec" xml:space="preserve">
+    <value>Deine Autoexec speichern</value>
+  </data>
+  <data name="Activity_SaveAutoexecDetail" xml:space="preserve">
+    <value>FrogLock setzt deine Befehle ans Ende von game/citadel/cfg/autoexec.cfg, zwischen zwei Zeilen, die sie markieren. Was schon in der Datei steht, bleibt gleich, und vor jeder Änderung wird eine Kopie gespeichert.</value>
+  </data>
+  <data name="Activity_SaveConVars" xml:space="preserve">
+    <value>Speichern, was du in „Engine“ und „Presets“ gewählt hast</value>
+  </data>
+  <data name="Activity_SaveConVarsDetail" xml:space="preserve">
+    <value>FrogLock schreibt es in game/citadel/gameinfo.gi, zwischen zwei Zeilen, die es markieren. Der Rest der Datei bleibt gleich, und vor jeder Änderung wird eine Kopie gespeichert. Wenn du unter Engine ein von Hand geschriebenes Sichtfeld änderst, entfernt es diese Zeile.</value>
+  </data>
+  <data name="Activity_NotSaved" xml:space="preserve">
+    <value>Nicht gespeichert</value>
+  </data>
+  <data name="Recovery_AConfigOperationWasLeft" xml:space="preserve">
+    <value>FrogLock blieb beim Speichern deiner Auswahl in Config auf halbem Weg stehen und hat nicht deine Erlaubnis, sie zu schreiben. Erteile sie unter Einstellungen › Spiel und prüfe erneut.</value>
+  </data>
+  <data name="Recovery_ConfigWaitsForTheGame" xml:space="preserve">
+    <value>FrogLock blieb beim Speichern deiner Auswahl in Config auf halbem Weg stehen und kann nicht weitermachen, solange Deadlock geöffnet ist oder Steam es aktualisiert. Die vorherige Version von gameinfo.gi ist in froglock_state gespeichert. Schließe Deadlock oder lass Steam fertig werden, dann macht FrogLock von selbst weiter.</value>
+  </data>
+  <data name="Config_ListTitle" xml:space="preserve">
+    <value>Befehle beim Start</value>
+  </data>
+  <data name="Config_ListHint" xml:space="preserve">
+    <value>Deadlock führt sie selbst aus</value>
+  </data>
+  <data name="Config_GroupOn" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="Config_GroupPerformance" xml:space="preserve">
+    <value>Leistung</value>
+  </data>
+  <data name="Config_GroupInterface" xml:space="preserve">
+    <value>Oberfläche</value>
+  </data>
+  <data name="Config_GroupNetwork" xml:space="preserve">
+    <value>Netzwerk</value>
+  </data>
+  <data name="Config_GroupSound" xml:space="preserve">
+    <value>Ton</value>
+  </data>
+  <data name="Config_GroupMouse" xml:space="preserve">
+    <value>Maus</value>
+  </data>
+  <data name="Config_GroupCamera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="Config_GroupCustom" xml:space="preserve">
+    <value>Eigene</value>
+  </data>
+  <data name="Config_CountOn" xml:space="preserve">
+    <value>{0} aktiv</value>
+  </data>
+  <data name="Config_OneOn" xml:space="preserve">
+    <value>1 aktiv</value>
+  </data>
+  <data name="Config_NoneOn" xml:space="preserve">
+    <value>Keiner aktiv</value>
+  </data>
+  <data name="Config_Stock" xml:space="preserve">
+    <value>Standard: {0}</value>
+  </data>
+  <data name="Config_WriteCommand" xml:space="preserve">
+    <value>{0} in deine Autoexec schreiben</value>
+  </data>
+  <data name="Config_ValueOf" xml:space="preserve">
+    <value>Wert von {0}</value>
+  </data>
+  <data name="Config_Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="Config_No" xml:space="preserve">
+    <value>Nein</value>
+  </data>
+  <data name="Config_Smoothed" xml:space="preserve">
+    <value>Geglättet</value>
+  </data>
+  <data name="Config_ServerTime" xml:space="preserve">
+    <value>Serverzeit</value>
+  </data>
+  <data name="Config_Never" xml:space="preserve">
+    <value>Nie</value>
+  </data>
+  <data name="Config_WhenPoor" xml:space="preserve">
+    <value>Bei Problemen</value>
+  </data>
+  <data name="Config_Always" xml:space="preserve">
+    <value>Immer</value>
+  </data>
+  <data name="Config_UnitFps" xml:space="preserve">
+    <value>fps</value>
+  </data>
+  <data name="Config_UnitMilliseconds" xml:space="preserve">
+    <value>ms</value>
+  </data>
+  <data name="Config_UnitBytesPerSecond" xml:space="preserve">
+    <value>B/s</value>
+  </data>
+  <data name="Config_UnitDegrees" xml:space="preserve">
+    <value>Grad</value>
+  </data>
+  <data name="Config_Range" xml:space="preserve">
+    <value>Von {0} bis {1}.</value>
+  </data>
+  <data name="Config_Saved" xml:space="preserve">
+    <value>Gespeichert · gilt beim nächsten Start von Deadlock</value>
+  </data>
+  <data name="Config_SavedGameOpen" xml:space="preserve">
+    <value>Gespeichert · Deadlock ist offen: Es liest dies beim nächsten Start</value>
+  </data>
+  <data name="Config_SavedBeforeTheGameStarted" xml:space="preserve">
+    <value>Gespeichert · stand schon in gameinfo.gi, als Deadlock gestartet wurde</value>
+  </data>
+  <data name="Config_Saving" xml:space="preserve">
+    <value>Speichern…</value>
+  </data>
+  <data name="Config_NotSaved" xml:space="preserve">
+    <value>Nicht gespeichert. {0}</value>
+  </data>
+  <data name="Config_PermissionTitle" xml:space="preserve">
+    <value>Darf FrogLock in die Konfigurationsdateien von Deadlock schreiben?</value>
+  </data>
+  <data name="Config_Allow" xml:space="preserve">
+    <value>Erlauben</value>
+  </data>
+  <data name="Config_NotNow" xml:space="preserve">
+    <value>Jetzt nicht</value>
+  </data>
+  <data name="Config_BlockEdited" xml:space="preserve">
+    <value>Jemand hat die Befehle von FrogLock in autoexec.cfg geändert. Nichts wurde angefasst.</value>
+  </data>
+  <data name="Config_UseMine" xml:space="preserve">
+    <value>Die von FrogLock nehmen</value>
+  </data>
+  <data name="Config_KeepTheirs" xml:space="preserve">
+    <value>Die aus der Datei behalten</value>
+  </data>
+  <data name="Config_BlockMissing" xml:space="preserve">
+    <value>Deine Befehle stehen nicht mehr in autoexec.cfg. FrogLock hat sie nicht entfernt.</value>
+  </data>
+  <data name="Config_WriteAgain" xml:space="preserve">
+    <value>Erneut schreiben</value>
+  </data>
+  <data name="Config_TurnThemOff" xml:space="preserve">
+    <value>Ausschalten</value>
+  </data>
+  <data name="Config_AlsoByHand" xml:space="preserve">
+    <value>Er steht auch in einer anderen Zeile der Datei, weiter oben: Es gilt die von FrogLock.</value>
+  </data>
+  <data name="Config_OtherLineWins" xml:space="preserve">
+    <value>Eine andere Zeile der Datei, weiter unten, ändert ihn danach: Es gilt diese.</value>
+  </data>
+  <data name="Config_TurnAllOff" xml:space="preserve">
+    <value>Alle ausschalten</value>
+  </data>
+  <data name="Config_TurnAllOffHint" xml:space="preserve">
+    <value>Entfernt die {0} Befehle von FrogLock aus der Datei. Von Hand Geschriebenes bleibt.</value>
+  </data>
+  <data name="Config_TurnOneOffHint" xml:space="preserve">
+    <value>Entfernt den Befehl von FrogLock aus der Datei. Von Hand Geschriebenes bleibt.</value>
+  </data>
+  <data name="Config_Footer" xml:space="preserve">
+    <value>Mit Spielversion {0} geprüft. Ein ausgeschalteter Befehl wird nicht mehr geschrieben, aber das Spiel speichert viele in seinen Einstellungen und nutzt eventuell den letzten Wert weiter: Ändere ihn im Spielmenü.</value>
+  </data>
+  <data name="Config_CustomLabel" xml:space="preserve">
+    <value>Nicht in der Liste?</value>
+  </data>
+  <data name="Config_CustomPrompt" xml:space="preserve">
+    <value>Gib einen Befehl ein, zum Beispiel cl_updaterate 60</value>
+  </data>
+  <data name="Config_CustomNotOne" xml:space="preserve">
+    <value>Ein Befehl und sein Wert, mehr nicht.</value>
+  </data>
+  <data name="Config_CustomUnsupported" xml:space="preserve">
+    <value>bind, alias und exec werden von Hand in die Datei geschrieben; FrogLock behält sie.</value>
+  </data>
+  <data name="Config_Add" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
+  <data name="Config_RemoveCommand" xml:space="preserve">
+    <value>{0} entfernen</value>
+  </data>
+  <data name="Config_NotText" xml:space="preserve">
+    <value>autoexec.cfg ist nicht als normaler Text gespeichert. FrogLock fasst sie nicht an: Speichere sie als UTF-8 und komm zurück.</value>
+  </data>
+  <data name="Config_TooLarge" xml:space="preserve">
+    <value>autoexec.cfg ist größer als 4 MB. FrogLock fasst sie nicht an.</value>
+  </data>
+  <data name="Config_MarkersUnclear" xml:space="preserve">
+    <value>Die Markierungen von FrogLock in autoexec.cfg sind unvollständig. Nichts wurde angefasst: Lösche die Zeilen mit froglock-autoexec und komm zurück.</value>
+  </data>
+  <data name="Config_Link" xml:space="preserve">
+    <value>autoexec.cfg ist eine Verknüpfung zu einer anderen Datei, und FrogLock schreibt nicht über Verknüpfungen.</value>
+  </data>
+  <data name="Config_OutsideTitle" xml:space="preserve">
+    <value>Von Hand und von anderen Managern geschrieben</value>
+  </data>
+  <data name="Config_OutsideHand" xml:space="preserve">
+    <value>Von Hand geschrieben</value>
+  </data>
+  <data name="Config_OutsideFrom" xml:space="preserve">
+    <value>Von {0}</value>
+  </data>
+  <data name="Config_OutsideLines" xml:space="preserve">
+    <value>{0} Zeilen, die FrogLock unverändert behält</value>
+  </data>
+  <data name="Config_OutsideOneLine" xml:space="preserve">
+    <value>1 Zeile, die FrogLock unverändert behält</value>
+  </data>
+  <data name="Config_OutsideNone" xml:space="preserve">
+    <value>Sonst steht nichts in der Datei</value>
+  </data>
+  <data name="Config_View" xml:space="preserve">
+    <value>Ansehen</value>
+  </data>
+  <data name="Config_ViewAsText" xml:space="preserve">
+    <value>Als Text ansehen</value>
+  </data>
+  <data name="Config_OpenFolder" xml:space="preserve">
+    <value>Ordner öffnen</value>
+  </data>
+  <data name="Config_OpenEditor" xml:space="preserve">
+    <value>Im Editor öffnen</value>
+  </data>
+  <data name="Config_Copied" xml:space="preserve">
+    <value>Kopiert.</value>
+  </data>
+  <data name="Config_FileMissing" xml:space="preserve">
+    <value>autoexec.cfg gibt es noch nicht. FrogLock legt sie an, wenn du den ersten Befehl einschaltest.</value>
+  </data>
+  <data name="Config_KeptAt" xml:space="preserve">
+    <value>Ein anderes Programm hat {0} gleichzeitig geändert. Seine Version ist unter {1} gespeichert.</value>
+  </data>
+  <data name="Config_SectionsName" xml:space="preserve">
+    <value>Bereiche von Config</value>
+  </data>
+  <data name="Config_SectionCommands" xml:space="preserve">
+    <value>Befehle</value>
+  </data>
+  <data name="Config_SectionEngine" xml:space="preserve">
+    <value>Engine</value>
+  </data>
+  <data name="Config_SectionPresets" xml:space="preserve">
+    <value>Presets</value>
+  </data>
+  <data name="Config_FromPreset" xml:space="preserve">
+    <value>Vom Preset</value>
+  </data>
+  <data name="Config_GroupSpoken" xml:space="preserve">
+    <value>Befehle: {0}. {1}</value>
+  </data>
+  <data name="Config_SettingsTitle" xml:space="preserve">
+    <value>Spieleinstellungen</value>
+  </data>
+  <data name="Config_FieldOfView" xml:space="preserve">
+    <value>Sichtfeld</value>
+  </data>
+  <data name="Config_FieldOfViewWhat" xml:space="preserve">
+    <value>Erweitert, was du an den Seiten siehst, und streckt das Bild ein wenig. Je höher der Wert, desto mehr siehst du.</value>
+  </data>
+  <data name="Config_FieldOfViewStock" xml:space="preserve">
+    <value>Standard ist 0: das Format deines Bildschirms, 1,78 bei 16:9 und etwa 2,4 bei 21:9. Unter diesem Wert siehst du weniger.</value>
+  </data>
+  <data name="Config_On" xml:space="preserve">
+    <value>Aktiv · {0}</value>
+  </data>
+  <data name="Config_Off" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="Config_ByHandValue" xml:space="preserve">
+    <value>Von Hand gesetzt · {0}</value>
+  </data>
+  <data name="Config_SetByHand" xml:space="preserve">
+    <value>Es steht schon in gameinfo.gi, von Hand geschrieben: {0}. Um es hier zu ändern, entferne diese Zeile und komm zurück.</value>
+  </data>
+  <data name="Config_ByHandUntilChanged" xml:space="preserve">
+    <value>Es steht von Hand geschrieben in gameinfo.gi: {0}. FrogLock lässt es so. Wenn du es hier änderst, löscht FrogLock diese Zeile.</value>
+  </data>
+  <data name="Config_SetByManager" xml:space="preserve">
+    <value>{0} setzt es schon in gameinfo.gi: {1}. Entferne es dort und komm zurück.</value>
+  </data>
+  <data name="Config_OtherManagersConfig" xml:space="preserve">
+    <value>{0} hat seine Leistungskonfiguration in gameinfo.gi. Entferne sie dort und komm zurück.</value>
+  </data>
+  <data name="Config_FieldOfViewEdited" xml:space="preserve">
+    <value>Jemand hat geändert, was FrogLock in gameinfo.gi eingetragen hat. Nichts wurde angefasst.</value>
+  </data>
+  <data name="Config_UseFrogLocks" xml:space="preserve">
+    <value>Das von FrogLock nehmen</value>
+  </data>
+  <data name="Config_KeepTheFiles" xml:space="preserve">
+    <value>Das aus der Datei behalten</value>
+  </data>
+  <data name="Config_FieldOfViewUnknown" xml:space="preserve">
+    <value>In gameinfo.gi steht ein Sichtfeld von FrogLock, das diese Bibliothek nicht kennt: {0}. Nichts wurde angefasst.</value>
+  </data>
+  <data name="Config_BlockUnknown" xml:space="preserve">
+    <value>In gameinfo.gi steht ein Block von FrogLock, den diese Bibliothek nicht kennt. Nichts wurde angefasst.</value>
+  </data>
+  <data name="Config_RemoveIt" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="Config_KeepIt" xml:space="preserve">
+    <value>Behalten</value>
+  </data>
+  <data name="Config_TakenAway" xml:space="preserve">
+    <value>FrogLock hat deine Einstellungen wieder eingetragen, und ein anderes Programm hat sie erneut aus gameinfo.gi entfernt. Von selbst wiederholt FrogLock es nicht.</value>
+  </data>
+  <data name="Config_SavesWhenDeadlockCloses" xml:space="preserve">
+    <value>Wird gespeichert, wenn Deadlock schließt.</value>
+  </data>
+  <data name="Config_SavesWhenSteamEnds" xml:space="preserve">
+    <value>Wird gespeichert, sobald Steam Deadlock fertig aktualisiert hat.</value>
+  </data>
+  <data name="Config_AnswerLater" xml:space="preserve">
+    <value>Du kannst antworten, sobald du Deadlock schließt oder Steam es fertig aktualisiert hat.</value>
+  </data>
+  <data name="Config_ConVar_citadel_camera_wobble_disable" xml:space="preserve">
+    <value>Kameraschwanken entfernen</value>
+  </data>
+  <data name="Config_ConVar_citadel_melee_shake_amplitude" xml:space="preserve">
+    <value>Stärke des Nahkampf-Wackelns</value>
+  </data>
+  <data name="Config_ConVar_citadel_melee_shake_duration" xml:space="preserve">
+    <value>Dauer des Nahkampf-Wackelns</value>
+  </data>
+  <data name="Config_ConVar_citadel_camera_soft_collision" xml:space="preserve">
+    <value>Weiche Kamerakollision mit Wänden</value>
+  </data>
+  <data name="Config_ConVar_cam_idealdelta" xml:space="preserve">
+    <value>Tempo der Kameraausrichtung</value>
+  </data>
+  <data name="Config_ConVar_cam_ideallag" xml:space="preserve">
+    <value>Verzögerung der Kameraausrichtung</value>
+  </data>
+  <data name="Config_ConVar_citadel_camera_height" xml:space="preserve">
+    <value>Blickhöhe der Kamera</value>
+  </data>
+  <data name="Config_ConVar_citadel_camera_pitch_default" xml:space="preserve">
+    <value>Standardneigung der Kamera</value>
+  </data>
+  <data name="Config_ConVar_citadel_camera_use_vmdl_flatten_horizontal" xml:space="preserve">
+    <value>Übelkeit durch Kamera verringern</value>
+  </data>
+  <data name="Config_ConVar_default_fov" xml:space="preserve">
+    <value>Standard-Sichtfeld</value>
+  </data>
+  <data name="Config_ConVar_viewmodel_fov" xml:space="preserve">
+    <value>Sichtfeld der Waffe in der Hand</value>
+  </data>
+  <data name="Config_ConVar_r_drawviewmodel" xml:space="preserve">
+    <value>Waffe in der Hand anzeigen</value>
+  </data>
+  <data name="Config_ConVar_citadel_boss_glow_disabled" xml:space="preserve">
+    <value>Leuchten der Bosse entfernen</value>
+  </data>
+  <data name="Config_ConVar_citadel_trooper_glow_disabled" xml:space="preserve">
+    <value>Leuchten der Trooper entfernen</value>
+  </data>
+  <data name="Config_ConVar_citadel_trooper_outline_enabled" xml:space="preserve">
+    <value>Umriss der Trooper</value>
+  </data>
+  <data name="Config_ConVar_cl_glow_brightness" xml:space="preserve">
+    <value>Helligkeit des Spielerleuchtens</value>
+  </data>
+  <data name="Config_ConVar_cl_ragdoll_limit" xml:space="preserve">
+    <value>Höchstzahl sichtbarer Leichen</value>
+  </data>
+  <data name="Config_ConVar_r_drawtracers_firstperson" xml:space="preserve">
+    <value>Leuchtspur in Ego-Perspektive</value>
+  </data>
+  <data name="Config_ConVar_r_farz" xml:space="preserve">
+    <value>Maximale Sichtweite</value>
+  </data>
+  <data name="Config_ConVar_r_mapextents" xml:space="preserve">
+    <value>Sichtweite der Karte</value>
+  </data>
+  <data name="Config_ConVar_r_size_cull_threshold" xml:space="preserve">
+    <value>Mindestgröße gezeichneter Objekte</value>
+  </data>
+  <data name="Config_ConVar_r_particle_max_draw_distance" xml:space="preserve">
+    <value>Maximale Sichtweite der Partikel</value>
+  </data>
+  <data name="Config_ConVar_r_particle_timescale" xml:space="preserve">
+    <value>Partikelgeschwindigkeit</value>
+  </data>
+  <data name="Config_ConVar_sv_pvs_max_distance" xml:space="preserve">
+    <value>Maximale Sichtbarkeitsreichweite</value>
+  </data>
+  <data name="Config_ConVar_fog_enable" xml:space="preserve">
+    <value>Nebel</value>
+  </data>
+  <data name="Config_ConVar_r_decals" xml:space="preserve">
+    <value>Höchstzahl der Decals</value>
+  </data>
+  <data name="Config_ConVar_r_light_sensitivity_mode" xml:space="preserve">
+    <value>Blitzeffekte verringern</value>
+  </data>
+  <data name="Config_ConVar_citadel_per_weapon_per_surface_impact_effects" xml:space="preserve">
+    <value>Treffereffekte je Waffe und Oberfläche</value>
+  </data>
+  <data name="Config_ConVar_citadel_hud_objective_health_idle_timeout" xml:space="preserve">
+    <value>Anzeigedauer der Ziel-Lebenspunkte</value>
+  </data>
+  <data name="Config_ConVar_citadel_unit_status_healthbar_highlight_speed" xml:space="preserve">
+    <value>Hervorhebungstempo der Lebensbalken</value>
+  </data>
+  <data name="Config_ConVar_citadel_unit_status_hide_names" xml:space="preserve">
+    <value>Namen an Lebensbalken ausblenden</value>
+  </data>
+  <data name="Config_ConVar_citadel_damage_text_lifetime_new" xml:space="preserve">
+    <value>Anzeigedauer der Schadenszahlen</value>
+  </data>
+  <data name="Config_ConVar_citadel_damage_indicator_height" xml:space="preserve">
+    <value>Höhe der Schadensanzeige</value>
+  </data>
+  <data name="Config_ConVar_citadel_damage_indicator_width" xml:space="preserve">
+    <value>Breite der Schadensanzeige</value>
+  </data>
+  <data name="Config_ConVar_citadel_damage_indicator_radius" xml:space="preserve">
+    <value>Radius der Schadensanzeige</value>
+  </data>
+  <data name="Config_ConVar_citadel_minimap_trooper_size" xml:space="preserve">
+    <value>Größe der Trooper auf der Minimap</value>
+  </data>
+  <data name="Config_ConVar_citadel_show_old_neutral_camp_icons" xml:space="preserve">
+    <value>Alte Symbole der neutralen Lager</value>
+  </data>
+  <data name="Config_ConVar_citadel_in_world_item_panel_dpi" xml:space="preserve">
+    <value>Auflösung der Gegenstandstafeln</value>
+  </data>
+  <data name="Config_ConVar_r_citadel_shadow_quality" xml:space="preserve">
+    <value>Schattenqualität</value>
+  </data>
+  <data name="Config_ConVar_lb_enable_shadow_casting" xml:space="preserve">
+    <value>Schatten von Lichtquellen</value>
+  </data>
+  <data name="Config_ConVar_csm_max_visible_dist" xml:space="preserve">
+    <value>Reichweite der Sonnenschatten</value>
+  </data>
+  <data name="Config_ConVar_lb_dynamic_shadow_resolution_base" xml:space="preserve">
+    <value>Auflösung dynamischer Schatten</value>
+  </data>
+  <data name="Config_ConVar_r_citadel_fog_quality" xml:space="preserve">
+    <value>Nebelqualität</value>
+  </data>
+  <data name="Config_ConVar_r_citadel_disable_particle_lights" xml:space="preserve">
+    <value>Partikellichter entfernen</value>
+  </data>
+  <data name="Config_ConVar_r_rendersun" xml:space="preserve">
+    <value>Sonnenlicht</value>
+  </data>
+  <data name="Config_ConVar_r_ssao" xml:space="preserve">
+    <value>Umgebungsverdeckung</value>
+  </data>
+  <data name="Config_ConVar_r_citadel_ssao_quality" xml:space="preserve">
+    <value>Qualität der Umgebungsverdeckung</value>
+  </data>
+  <data name="Config_ConVar_r_depth_of_field" xml:space="preserve">
+    <value>Tiefenschärfe</value>
+  </data>
+  <data name="Config_ConVar_r_effects_bloom" xml:space="preserve">
+    <value>Bloom der Effekte</value>
+  </data>
+  <data name="Config_ConVar_r_citadel_antialiasing" xml:space="preserve">
+    <value>Kantenglättung</value>
+  </data>
+  <data name="Config_ConVar_r_particle_max_detail_level" xml:space="preserve">
+    <value>Maximaler Partikeldetailgrad</value>
+  </data>
+  <data name="Config_ConVar_fx_drawmetalspark" xml:space="preserve">
+    <value>Metallfunken</value>
+  </data>
+  <data name="Config_ConVar_violence_hblood" xml:space="preserve">
+    <value>Menschliches Blut</value>
+  </data>
+  <data name="Config_ConVar_violence_ablood" xml:space="preserve">
+    <value>Außerirdisches Blut</value>
+  </data>
+  <data name="Config_ConVar_r_texture_stream_max_resolution" xml:space="preserve">
+    <value>Maximale Texturauflösung</value>
+  </data>
+  <data name="Config_ConVar_r_texturefilteringquality" xml:space="preserve">
+    <value>Texturfilterung</value>
+  </data>
+  <data name="Config_ConVar_r_texture_pool_size" xml:space="preserve">
+    <value>Texturspeicher in MB</value>
+  </data>
+  <data name="Config_ConVar_citadel_video_preset" xml:space="preserve">
+    <value>Renderqualität</value>
+  </data>
+  <data name="Config_ConVar_r_grass_quality" xml:space="preserve">
+    <value>Grasqualität</value>
+  </data>
+  <data name="Config_ConVar_sc_clutter_enable" xml:space="preserve">
+    <value>Kleine Umgebungsdetails</value>
+  </data>
+  <data name="Config_ConVar_r_world_wind_strength" xml:space="preserve">
+    <value>Windstärke</value>
+  </data>
+  <data name="Config_ConVar_r_render_hair" xml:space="preserve">
+    <value>Haare der Charaktere</value>
+  </data>
+  <data name="Config_ConVar_violence_hgibs" xml:space="preserve">
+    <value>Menschliche Überreste</value>
+  </data>
+  <data name="Config_ConVar_violence_agibs" xml:space="preserve">
+    <value>Außerirdische Überreste</value>
+  </data>
+  <data name="Config_ConVar_citadel_player_model_force_highest_lod" xml:space="preserve">
+    <value>Dein Charakter in höchsten Details</value>
+  </data>
+  <data name="Config_ConVar_panorama_allow_transitions" xml:space="preserve">
+    <value>Übergänge der Oberfläche</value>
+  </data>
+  <data name="Config_ConVar_panorama_disable_blur" xml:space="preserve">
+    <value>Unschärfe der Oberfläche entfernen</value>
+  </data>
+  <data name="Capability_ConfigSteamUnknown" xml:space="preserve">
+    <value>Die Liste der Steam-Bibliotheken konnte nicht gelesen werden, daher weiß FrogLock nicht, ob diese Installation deine ist. autoexec.cfg und gameinfo.gi wurden nicht angefasst: Erlaube das Schreiben in sie.</value>
+  </data>
+  <data name="Capability_ConfigReadOnly" xml:space="preserve">
+    <value>FrogLock kann nicht in den Spielordner schreiben. autoexec.cfg und gameinfo.gi wurden nicht angefasst: Prüfe die Berechtigungen dieses Ordners.</value>
+  </data>
+  <data name="Capability_ConfigLimitedDurability" xml:space="preserve">
+    <value>Der Spielordner liegt auf einem Laufwerk, auf dem ein Stromausfall eine Datei halb geschrieben zurücklassen könnte, daher schreibt FrogLock weder in autoexec.cfg noch in gameinfo.gi.</value>
+  </data>
+  <data name="Settings_WriteToConfigFiles" xml:space="preserve">
+    <value>Deine Config im Spiel speichern</value>
+  </data>
+  <data name="Settings_WriteToConfigFilesConsequence" xml:space="preserve">
+    <value>Deine Befehle in autoexec.cfg und in gameinfo.gi die Einstellungen, die du unter Engine und Presets auswählst: FrogLock schreibt in jede Datei nur seinen Block. Wenn du unter Engine ein von Hand geschriebenes Sichtfeld änderst, entfernt es diese Zeile. Wenn du die Erlaubnis widerrufst, bleibt, was schon in den Dateien steht.</value>
+  </data>
+  <data name="Settings_WriteToConfigFilesKeywords" xml:space="preserve">
+    <value>autoexec gameinfo field of view fov sichtfeld console commands config permission konsole befehle konfiguration erlaubnis die konfigurationsdateien von deadlock schreiben</value>
+  </data>
+  <data name="Settings_ConfigPermissionWithdrawn" xml:space="preserve">
+    <value>Erlaubnis widerrufen. Was FrogLock in autoexec.cfg und gameinfo.gi geschrieben hat, bleibt unverändert.</value>
+  </data>
+  <data name="Activity_ViewConfig" xml:space="preserve">
+    <value>Config ansehen</value>
+  </data>
+  <data name="AutoexecName_fps_max" xml:space="preserve">
+    <value>FPS-Limit im Match</value>
+  </data>
+  <data name="AutoexecWhat_fps_max" xml:space="preserve">
+    <value>Obergrenze der Bilder beim Spielen. 0 hebt sie auf.</value>
+  </data>
+  <data name="AutoexecName_fps_max_ui" xml:space="preserve">
+    <value>FPS-Limit in Menüs</value>
+  </data>
+  <data name="AutoexecWhat_fps_max_ui" xml:space="preserve">
+    <value>Damit die Menüs die Grafikkarte nicht belasten. 0 hebt es auf.</value>
+  </data>
+  <data name="AutoexecName_engine_no_focus_sleep" xml:space="preserve">
+    <value>Pause im Hintergrund</value>
+  </data>
+  <data name="AutoexecWhat_engine_no_focus_sleep" xml:space="preserve">
+    <value>Wie lange das Spiel pro Bild wartet, wenn es nicht im Vordergrund ist. 0 lässt es voll laufen.</value>
+  </data>
+  <data name="AutoexecName_engine_low_latency_sleep_after_client_tick" xml:space="preserve">
+    <value>Nach dem Tick warten</value>
+  </data>
+  <data name="AutoexecWhat_engine_low_latency_sleep_after_client_tick" xml:space="preserve">
+    <value>Bei im Menü aktivierter niedriger Latenz kann es die Verzögerung noch etwas verkürzen.</value>
+  </data>
+  <data name="AutoexecName_cl_showfps" xml:space="preserve">
+    <value>FPS-Anzeige</value>
+  </data>
+  <data name="AutoexecWhat_cl_showfps" xml:space="preserve">
+    <value>Zeigt die Bildrate oben an.</value>
+  </data>
+  <data name="AutoexecName_cl_hud_telemetry_frametime_show" xml:space="preserve">
+    <value>Zeit pro Bild</value>
+  </data>
+  <data name="AutoexecWhat_cl_hud_telemetry_frametime_show" xml:space="preserve">
+    <value>Zeigt sie neben den Netzwerkdaten an.</value>
+  </data>
+  <data name="AutoexecName_citadel_hint_system_disable" xml:space="preserve">
+    <value>Hinweise entfernen</value>
+  </data>
+  <data name="AutoexecWhat_citadel_hint_system_disable" xml:space="preserve">
+    <value>Zeigt im Match keine Tipps mehr an.</value>
+  </data>
+  <data name="AutoexecName_citadel_always_show_active_hud_stats" xml:space="preserve">
+    <value>Deine Werte immer sichtbar</value>
+  </data>
+  <data name="AutoexecWhat_citadel_always_show_active_hud_stats" xml:space="preserve">
+    <value>Blendet sie dauerhaft in der Oberfläche ein.</value>
+  </data>
+  <data name="AutoexecName_citadel_show_all_purchase_toasts" xml:space="preserve">
+    <value>Jeden Kauf melden</value>
+  </data>
+  <data name="AutoexecWhat_citadel_show_all_purchase_toasts" xml:space="preserve">
+    <value>Eine Meldung für jeden Gegenstand, nicht nur für die aus deiner Warteschlange.</value>
+  </data>
+  <data name="AutoexecName_citadel_show_active_slot_popup" xml:space="preserve">
+    <value>Hinweis zum aktiven Gegenstand</value>
+  </data>
+  <data name="AutoexecWhat_citadel_show_active_slot_popup" xml:space="preserve">
+    <value>Zeigt einen Hinweis mit dem Platz des aktiven Gegenstands.</value>
+  </data>
+  <data name="AutoexecName_citadel_hide_replay_hud" xml:space="preserve">
+    <value>Replay-Steuerung ausblenden</value>
+  </data>
+  <data name="AutoexecWhat_citadel_hide_replay_hud" xml:space="preserve">
+    <value>Entfernt die Oberfläche beim Ansehen eines Replays.</value>
+  </data>
+  <data name="AutoexecName_deadlock_disable_post_match_survey" xml:space="preserve">
+    <value>Umfrage nach Match entfernen</value>
+  </data>
+  <data name="AutoexecWhat_deadlock_disable_post_match_survey" xml:space="preserve">
+    <value>Fragt am Ende nicht nach.</value>
+  </data>
+  <data name="AutoexecName_citadel_minimap_player_width" xml:space="preserve">
+    <value>Helden auf der Minimap</value>
+  </data>
+  <data name="AutoexecWhat_citadel_minimap_player_width" xml:space="preserve">
+    <value>Größe der Heldensymbole.</value>
+  </data>
+  <data name="AutoexecName_citadel_minimap_local_player_width" xml:space="preserve">
+    <value>Dein Symbol auf der Minimap</value>
+  </data>
+  <data name="AutoexecWhat_citadel_minimap_local_player_width" xml:space="preserve">
+    <value>Größe deines eigenen Symbols.</value>
+  </data>
+  <data name="AutoexecName_cl_auto_cursor_scale" xml:space="preserve">
+    <value>Cursorgröße anpassen</value>
+  </data>
+  <data name="AutoexecWhat_cl_auto_cursor_scale" xml:space="preserve">
+    <value>Skaliert ihn mit der Auflösung.</value>
+  </data>
+  <data name="AutoexecName_citadel_auto_queue_build" xml:space="preserve">
+    <value>Build in die Warteschlange</value>
+  </data>
+  <data name="AutoexecWhat_citadel_auto_queue_build" xml:space="preserve">
+    <value>Fügt zu Beginn die Gegenstände des gewählten Builds hinzu.</value>
+  </data>
+  <data name="AutoexecName_cl_hud_telemetry_net_quality_graph_show" xml:space="preserve">
+    <value>Verbindungsdiagramm</value>
+  </data>
+  <data name="AutoexecWhat_cl_hud_telemetry_net_quality_graph_show" xml:space="preserve">
+    <value>Zeigt Schwankungen und Verluste im Netzwerk.</value>
+  </data>
+  <data name="AutoexecName_cl_hud_telemetry_net_misdelivery_show" xml:space="preserve">
+    <value>Verlorene Pakete</value>
+  </data>
+  <data name="AutoexecWhat_cl_hud_telemetry_net_misdelivery_show" xml:space="preserve">
+    <value>Zeigt, welcher Teil der Daten nicht rechtzeitig ankommt.</value>
+  </data>
+  <data name="AutoexecName_rate" xml:space="preserve">
+    <value>Daten pro Sekunde</value>
+  </data>
+  <data name="AutoexecWhat_rate" xml:space="preserve">
+    <value>Das Maximum, das der Server dir pro Sekunde sendet.</value>
+  </data>
+  <data name="AutoexecName_volume" xml:space="preserve">
+    <value>Gesamtlautstärke</value>
+  </data>
+  <data name="AutoexecWhat_volume" xml:space="preserve">
+    <value>Von 0 bis 1.</value>
+  </data>
+  <data name="AutoexecName_snd_gamevolume" xml:space="preserve">
+    <value>Spiellautstärke</value>
+  </data>
+  <data name="AutoexecWhat_snd_gamevolume" xml:space="preserve">
+    <value>Von 0 bis 1.</value>
+  </data>
+  <data name="AutoexecName_snd_musicvolume" xml:space="preserve">
+    <value>Musiklautstärke</value>
+  </data>
+  <data name="AutoexecWhat_snd_musicvolume" xml:space="preserve">
+    <value>Von 0 bis 1.</value>
+  </data>
+  <data name="AutoexecName_snd_gamevoicevolume" xml:space="preserve">
+    <value>Heldenstimmen</value>
+  </data>
+  <data name="AutoexecWhat_snd_gamevoicevolume" xml:space="preserve">
+    <value>Von 0 bis 1.</value>
+  </data>
+  <data name="AutoexecName_snd_voipvolume" xml:space="preserve">
+    <value>Stimme der anderen</value>
+  </data>
+  <data name="AutoexecWhat_snd_voipvolume" xml:space="preserve">
+    <value>Von 0 bis 2.</value>
+  </data>
+  <data name="AutoexecName_snd_mute_losefocus" xml:space="preserve">
+    <value>Im Hintergrund stumm</value>
+  </data>
+  <data name="AutoexecWhat_snd_mute_losefocus" xml:space="preserve">
+    <value>Schaltet den Ton ab, wenn das Spiel nicht im Vordergrund ist.</value>
+  </data>
+  <data name="AutoexecName_voice_modenable" xml:space="preserve">
+    <value>Sprachchat</value>
+  </data>
+  <data name="AutoexecWhat_voice_modenable" xml:space="preserve">
+    <value>Schaltet ihn ganz ein oder aus.</value>
+  </data>
+  <data name="AutoexecName_voice_vox" xml:space="preserve">
+    <value>Offenes Mikrofon</value>
+  </data>
+  <data name="AutoexecWhat_voice_vox" xml:space="preserve">
+    <value>Überträgt deine Stimme beim Sprechen, ohne Taste.</value>
+  </data>
+  <data name="AutoexecName_zoom_sensitivity_ratio" xml:space="preserve">
+    <value>Tempo beim Zielen</value>
+  </data>
+  <data name="AutoexecWhat_zoom_sensitivity_ratio" xml:space="preserve">
+    <value>Anteil des normalen Tempos beim Zielen über das Visier.</value>
+  </data>
+  <data name="AutoexecName_cl_citadel_zoom_is_toggle" xml:space="preserve">
+    <value>Zielen per Antippen</value>
+  </data>
+  <data name="AutoexecWhat_cl_citadel_zoom_is_toggle" xml:space="preserve">
+    <value>Die Visieransicht bleibt, bis du erneut drückst.</value>
+  </data>
+  <data name="AutoexecName_citadel_camera_hero_fov" xml:space="preserve">
+    <value>Sichtfeld im Menü</value>
+  </data>
+  <data name="AutoexecWhat_citadel_camera_hero_fov" xml:space="preserve">
+    <value>Derselbe Regler wie im Menü, von 75 bis 90. Um an den Seiten mehr zu sehen, nimm Sichtfeld unter Engine.</value>
+  </data>
+  <data name="AutoexecName_citadel_reduce_camera_shake" xml:space="preserve">
+    <value>Kamerawackeln verringern</value>
+  </data>
+  <data name="AutoexecWhat_citadel_reduce_camera_shake" xml:space="preserve">
+    <value>Entfernt das Zittern des Bildschirms.</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="Config_Remove" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="Config_InUse" xml:space="preserve">
+    <value>In Verwendung</value>
+  </data>
+  <data name="Config_CommunityTitle" xml:space="preserve">
+    <value>Presets der Community</value>
+  </data>
+  <data name="Config_CommunityHint" xml:space="preserve">
+    <value>Von wenig bis viel reduziert</value>
+  </data>
+  <data name="Config_CommunityNote" xml:space="preserve">
+    <value>Sie sind danach geordnet, wie viel sie weglassen, nicht nach gemessenen FPS. Nur eines kann in Verwendung sein.</value>
+  </data>
+  <data name="Config_NoConfig" xml:space="preserve">
+    <value>Kein Preset</value>
+  </data>
+  <data name="Config_NoConfigContext" xml:space="preserve">
+    <value>Die Werte von Deadlock</value>
+  </data>
+  <data name="Config_NoConfigBody" xml:space="preserve">
+    <value>Ohne Preset verwendet Deadlock seine eigenen Werte. Wähle eines aus der Liste, um vor dem Anwenden zu sehen, was es ändert.</value>
+  </data>
+  <data name="Config_ByStep" xml:space="preserve">
+    <value>von {0} · {1}</value>
+  </data>
+  <data name="Config_Origin" xml:space="preserve">
+    <value>von {0} · {1} · {2}</value>
+  </data>
+  <data name="Config_StepLight" xml:space="preserve">
+    <value>Leicht</value>
+  </data>
+  <data name="Config_StepBalanced" xml:space="preserve">
+    <value>Ausgewogen</value>
+  </data>
+  <data name="Config_StepStrong" xml:space="preserve">
+    <value>Stark</value>
+  </data>
+  <data name="Config_StepMaximum" xml:space="preserve">
+    <value>Maximal</value>
+  </data>
+  <data name="Config_CatalogVersion" xml:space="preserve">
+    <value>Katalog der Version {0}</value>
+  </data>
+  <data name="Config_CatalogOlder" xml:space="preserve">
+    <value>Katalog der Version {0}; dein Spiel hat {1}. Angewendet wird, was bekannt ist.</value>
+  </data>
+  <data name="Config_ApplyConfig" xml:space="preserve">
+    <value>Dieses Preset anwenden</value>
+  </data>
+  <data name="Config_Apply" xml:space="preserve">
+    <value>Anwenden</value>
+  </data>
+  <data name="Config_ViewOnGitHub" xml:space="preserve">
+    <value>Ganzes Preset auf GitHub ansehen</value>
+  </data>
+  <data name="Config_Replaces" xml:space="preserve">
+    <value>Ersetzt {0}.</value>
+  </data>
+  <data name="Config_NowInUse" xml:space="preserve">
+    <value>In Verwendung: {0}</value>
+  </data>
+  <data name="Config_FirstTime" xml:space="preserve">
+    <value>Manche Spieler berichten, dass Deadlock mit geänderten Einstellungen in gameinfo.gi keine Spielsuche zulässt. Wenn dir das passiert, drücke auf Entfernen und versuche es noch einmal.</value>
+  </data>
+  <data name="Config_FigureAuthor" xml:space="preserve">
+    <value>Werte vom Autor</value>
+  </data>
+  <data name="Config_FigureApplied" xml:space="preserve">
+    <value>Angewendet</value>
+  </data>
+  <data name="Config_FigureCamera" xml:space="preserve">
+    <value>Kamera und Sicht</value>
+  </data>
+  <data name="Config_FigureIgnored" xml:space="preserve">
+    <value>Von Valve ignoriert</value>
+  </data>
+  <data name="Config_FigureGone" xml:space="preserve">
+    <value>Gibt es nicht mehr</value>
+  </data>
+  <data name="Config_FigureOutside" xml:space="preserve">
+    <value>Engine und ausgelassen</value>
+  </data>
+  <data name="Config_Changes" xml:space="preserve">
+    <value>Was sich ändert</value>
+  </data>
+  <data name="Config_SeeAll" xml:space="preserve">
+    <value>Alle {0} ansehen</value>
+  </data>
+  <data name="Config_SeeFewer" xml:space="preserve">
+    <value>Weniger ansehen</value>
+  </data>
+  <data name="Config_ColumnSetting" xml:space="preserve">
+    <value>Einstellung</value>
+  </data>
+  <data name="Config_ColumnGame" xml:space="preserve">
+    <value>Das Spiel</value>
+  </data>
+  <data name="Config_ColumnConfig" xml:space="preserve">
+    <value>Das Preset</value>
+  </data>
+  <data name="Config_ByHandKeeps" xml:space="preserve">
+    <value>Steht schon mit einem anderen Wert in gameinfo.gi: {0}. Deiner bleibt.</value>
+  </data>
+  <data name="Config_ByHandCount" xml:space="preserve">
+    <value>Schon in gameinfo.gi gesetzt: {0}. Das Preset ändert sie nicht.</value>
+  </data>
+  <data name="Config_AlsoInAutoexec" xml:space="preserve">
+    <value>Einer deiner Befehle setzt ihn auch.</value>
+  </data>
+  <data name="Config_CameraTitle" xml:space="preserve">
+    <value>Kamera und was du siehst</value>
+  </data>
+  <data name="Config_CameraWhy" xml:space="preserve">
+    <value>Sie sind aus, weil sie ändern, was du im Match siehst, nicht nur die FPS.</value>
+  </data>
+  <data name="Config_CameraOn" xml:space="preserve">
+    <value>{0} von {1} aktiv</value>
+  </data>
+  <data name="Config_CameraNeedsUse" xml:space="preserve">
+    <value>Du kannst sie einschalten, sobald dieses Preset in Verwendung ist.</value>
+  </data>
+  <data name="Config_OneByOne" xml:space="preserve">
+    <value>Einzeln ansehen</value>
+  </data>
+  <data name="Config_LeftOut" xml:space="preserve">
+    <value>Ohne Wirkung oder ausgelassen</value>
+  </data>
+  <data name="Config_LeftOutHint" xml:space="preserve">
+    <value>Werte vom Autor, die FrogLock nicht schreibt</value>
+  </data>
+  <data name="Config_IgnoredSince" xml:space="preserve">
+    <value>Valve ignoriert ihn seit Version {0}</value>
+  </data>
+  <data name="Config_Ignored" xml:space="preserve">
+    <value>Valve ignoriert ihn</value>
+  </data>
+  <data name="Config_Gone" xml:space="preserve">
+    <value>Gibt es im Spiel nicht mehr</value>
+  </data>
+  <data name="Config_Development" xml:space="preserve">
+    <value>Ist ein Entwicklungswerkzeug</value>
+  </data>
+  <data name="Config_DarkensTheMap" xml:space="preserve">
+    <value>Kann die Karte fast schwarz machen: FrogLock schreibt ihn nicht</value>
+  </data>
+  <data name="Config_EngineLines" xml:space="preserve">
+    <value>Außerdem ändert sie {0} Werte der Engine außerhalb von ConVars. FrogLock schreibt sie nie.</value>
+  </data>
+  <data name="Config_ConfigChanged" xml:space="preserve">
+    <value>Dieses Preset hat sich geändert</value>
+  </data>
+  <data name="Config_ConfigChangedBody" xml:space="preserve">
+    <value>FrogLock bringt eine andere Version mit. In deinem Spiel bleibt die angewendete, bis du sie aktualisierst.</value>
+  </data>
+  <data name="Config_ColumnBefore" xml:space="preserve">
+    <value>Jetzt</value>
+  </data>
+  <data name="Config_ColumnAfter" xml:space="preserve">
+    <value>Mit der neuen</value>
+  </data>
+  <data name="Config_NotSet" xml:space="preserve">
+    <value>Nicht gesetzt</value>
+  </data>
+  <data name="Config_Update" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="Config_ConfigTakenAway" xml:space="preserve">
+    <value>FrogLock hat dein Preset wieder eingetragen, und ein anderes Programm hat es erneut aus gameinfo.gi entfernt. Von selbst wiederholt FrogLock es nicht.</value>
+  </data>
+  <data name="Config_ConfigNote" xml:space="preserve">
+    <value>Es wird in einen eigenen Block von gameinfo.gi geschrieben und kommt von selbst zurück, wenn Steam die Datei wiederherstellt. Deadlock liest es beim Start. Manche Spieler berichten, dass Deadlock mit geänderten Einstellungen in dieser Datei keine Spielsuche zulässt: Wenn dir das passiert, drücke auf Entfernen.</value>
+  </data>
+  <data name="Config_CategoryShadows" xml:space="preserve">
+    <value>Schatten</value>
+  </data>
+  <data name="Config_CategoryLighting" xml:space="preserve">
+    <value>Licht</value>
+  </data>
+  <data name="Config_CategoryEffects" xml:space="preserve">
+    <value>Effekte</value>
+  </data>
+  <data name="Config_CategoryTextures" xml:space="preserve">
+    <value>Texturen</value>
+  </data>
+  <data name="Config_CategoryWorld" xml:space="preserve">
+    <value>Welt</value>
+  </data>
+  <data name="Config_CategoryCharacters" xml:space="preserve">
+    <value>Figuren</value>
+  </data>
+  <data name="Config_CategoryProcessor" xml:space="preserve">
+    <value>Prozessor</value>
+  </data>
+  <data name="Config_CategoryOther" xml:space="preserve">
+    <value>Sonstiges</value>
+  </data>
+  <data name="Config_NotInCatalog" xml:space="preserve">
+    <value>Nicht mehr im Katalog von FrogLock</value>
+  </data>
+  <data name="Config_NotInCatalogBody" xml:space="preserve">
+    <value>FrogLock bringt dieses Preset nicht mehr mit und kann daher nicht sagen, was es ändert. In deinem Spiel bleibt das angewendete. Wenn du es entfernst, kannst du es von hier nicht wieder anwenden.</value>
+  </data>
+  <data name="Config_BothTakenAway" xml:space="preserve">
+    <value>FrogLock hat deine Einstellungen und dein Preset wieder eingetragen, und ein anderes Programm hat sie erneut aus gameinfo.gi entfernt. Von selbst wiederholt FrogLock es nicht.</value>
+  </data>
+  <data name="Config_OwnValues" xml:space="preserve">
+    <value>Sie hat andere Werte als die vom Autor</value>
+  </data>
+  <data name="Config_OwnValuesBody" xml:space="preserve">
+    <value>Es sind die, die in gameinfo.gi standen, als du das aus der Datei behalten hast. Sie bleiben, bis du sie änderst.</value>
+  </data>
+  <data name="Config_ColumnAuthor" xml:space="preserve">
+    <value>Autor</value>
+  </data>
+  <data name="Config_BackToAuthors" xml:space="preserve">
+    <value>Zu denen vom Autor zurück</value>
+  </data>
+  <data name="Config_ByHandSame" xml:space="preserve">
+    <value>Steht schon mit demselben Wert in gameinfo.gi.</value>
+  </data>
+  <data name="Config_ByHandOther" xml:space="preserve">
+    <value>Steht schon mit einem anderen Wert in gameinfo.gi: {0}.</value>
+  </data>
+  <data name="Config_ReadingFile" xml:space="preserve">
+    <value>gameinfo.gi wird gelesen …</value>
+  </data>
+  <data name="Config_SearchPrompt" xml:space="preserve">
+    <value>Einstellung suchen: fps_max</value>
+  </data>
+  <data name="Config_SearchName" xml:space="preserve">
+    <value>Einstellung suchen</value>
+  </data>
+  <data name="Config_ResultsName" xml:space="preserve">
+    <value>Ergebnisse</value>
+  </data>
+  <data name="Config_OneResult" xml:space="preserve">
+    <value>1 Ergebnis</value>
+  </data>
+  <data name="Config_Results" xml:space="preserve">
+    <value>{0} Ergebnisse</value>
+  </data>
+  <data name="Config_InPresets" xml:space="preserve">
+    <value>in {0} von {1}</value>
+  </data>
+  <data name="Config_OnlyInPresets" xml:space="preserve">
+    <value>In den Presets</value>
+  </data>
+  <data name="Config_SetByPresets" xml:space="preserve">
+    <value>{0} von {1}</value>
+  </data>
+  <data name="Config_SetByPresetsSpoken" xml:space="preserve">
+    <value>Von {0} von {1} Presets gesetzt</value>
+  </data>
+  <data name="Config_NothingMatches" xml:space="preserve">
+    <value>Nichts entspricht „{0}“.</value>
+  </data>
+  <data name="Config_AddAsCustom" xml:space="preserve">
+    <value>Als eigenen Befehl hinzufügen</value>
+  </data>
+  <data name="Config_MatchesOf" xml:space="preserve">
+    <value>{0} von {1} mit „{2}“</value>
+  </data>
+  <data name="Config_NothingInPreset" xml:space="preserve">
+    <value>Keine Einstellung dieses Presets entspricht „{0}“.</value>
+  </data>
+  <data name="Config_MatchesNote" xml:space="preserve">
+    <value>Die Zahl zeigt, wie viele Einstellungen jedes Presets zu deiner Suche passen.</value>
+  </data>
+  <data name="Config_MatchesSpoken" xml:space="preserve">
+    <value>Treffer: {0}</value>
+  </data>
+  <data name="Config_WhoElse" xml:space="preserve">
+    <value>Wer es noch setzt</value>
+  </data>
+  <data name="Config_YoursWins" xml:space="preserve">
+    <value>Bei Überschneidung gilt deine Einstellung</value>
+  </data>
+  <data name="Config_ColumnWho" xml:space="preserve">
+    <value>Wer</value>
+  </data>
+  <data name="Config_ColumnItsValue" xml:space="preserve">
+    <value>Wert</value>
+  </data>
+  <data name="Config_ColumnWhat" xml:space="preserve">
+    <value>Was passiert</value>
+  </data>
+  <data name="Config_SetsItNow" xml:space="preserve">
+    <value>Setzt es gerade</value>
+  </data>
+  <data name="Config_SetsItWhenSaved" xml:space="preserve">
+    <value>Setzt es beim Speichern</value>
+  </data>
+  <data name="Config_OffInPreset" xml:space="preserve">
+    <value>Im Preset ausgeschaltet</value>
+  </data>
+  <data name="Config_YoursStays" xml:space="preserve">
+    <value>Deiner bleibt, {0}</value>
+  </data>
+  <data name="Config_SetsItWhenApplied" xml:space="preserve">
+    <value>Setzt es beim Anwenden</value>
+  </data>
+  <data name="Config_ComesOff" xml:space="preserve">
+    <value>Ist darin ausgeschaltet</value>
+  </data>
+  <data name="Config_ByHandIn" xml:space="preserve">
+    <value>Von Hand in {0}</value>
+  </data>
+  <data name="Config_LineStays" xml:space="preserve">
+    <value>FrogLock lässt diese Zeile, wie sie ist</value>
+  </data>
+  <data name="Config_LineStaysUntilChanged" xml:space="preserve">
+    <value>Bleibt, bis du es hier änderst</value>
+  </data>
+  <data name="Config_OthersDoNot" xml:space="preserve">
+    <value>Die anderen {0} Presets rühren es nicht an.</value>
+  </data>
+  <data name="Config_OtherDoesNot" xml:space="preserve">
+    <value>Das andere Preset rührt es nicht an.</value>
+  </data>
+  <data name="Config_NoPresetTouchesIt" xml:space="preserve">
+    <value>Kein Preset rührt es an.</value>
+  </data>
+  <data name="Config_ChosenNotInFile" xml:space="preserve">
+    <value>Ausgewählt, aber dieser Wert steht nicht in der Datei</value>
+  </data>
+  <data name="Config_Default" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Config_FromPresetValue" xml:space="preserve">
+    <value>Vom Preset: {0}</value>
+  </data>
+  <data name="Config_Other" xml:space="preserve">
+    <value>Anderer…</value>
+  </data>
+  <data name="Config_ChangedOf" xml:space="preserve">
+    <value>{0} von {1} geändert</value>
+  </data>
+  <data name="Config_AllDefault" xml:space="preserve">
+    <value>Alles Standard</value>
+  </data>
+  <data name="Config_GroupLighting" xml:space="preserve">
+    <value>Licht und Effekte</value>
+  </data>
+  <data name="Config_GroupWorld" xml:space="preserve">
+    <value>Karte und Figuren</value>
+  </data>
+  <data name="Config_GroupMenus" xml:space="preserve">
+    <value>Menüs</value>
+  </data>
+  <data name="Config_Bilinear" xml:space="preserve">
+    <value>Bilinear</value>
+  </data>
+  <data name="Config_Trilinear" xml:space="preserve">
+    <value>Trilinear</value>
+  </data>
+  <data name="Config_Anisotropic" xml:space="preserve">
+    <value>Aniso {0}x</value>
+  </data>
+  <data name="Config_GrassNone" xml:space="preserve">
+    <value>Keines</value>
+  </data>
+  <data name="Config_GrassLow" xml:space="preserve">
+    <value>Niedrig</value>
+  </data>
+  <data name="Config_GrassMedium" xml:space="preserve">
+    <value>Mittel</value>
+  </data>
+  <data name="Config_GrassHigh" xml:space="preserve">
+    <value>Hoch</value>
+  </data>
+  <data name="Config_GrassUltra" xml:space="preserve">
+    <value>Ultra</value>
+  </data>
+  <data name="Config_NoLimit" xml:space="preserve">
+    <value>Kein Limit</value>
+  </data>
+  <data name="Config_Pixels" xml:space="preserve">
+    <value>{0} px</value>
+  </data>
+  <data name="Config_ParticleLights" xml:space="preserve">
+    <value>Partikellichter</value>
+  </data>
+  <data name="Config_InterfaceBlur" xml:space="preserve">
+    <value>Unschärfe der Menüs</value>
+  </data>
+  <data name="Config_InVideoMenu" xml:space="preserve">
+    <value>Es steht auch im Videomenü von Deadlock, und was du dort wählst, kann Vorrang haben.</value>
+  </data>
+  <data name="Config_VideoMenuNote" xml:space="preserve">
+    <value>Schattenqualität, Nebel, Umgebungsverdeckung, Tiefenschärfe und Bloom änderst du im Videomenü von Deadlock, das Vorrang haben kann. Hier stehen sie unter „Erweitert“.</value>
+  </data>
+  <data name="Config_EngineNote" xml:space="preserve">
+    <value>Was du hier auswählst, wird in gameinfo.gi geschrieben, nicht in die Autoexec, und FrogLock setzt es wieder ein, wenn Steam die Datei wiederherstellt. Manche Spieler berichten, dass Deadlock mit geänderten Einstellungen in dieser Datei keine Spielsuche zulässt: Wenn dir das passiert, stell sie auf Standard.</value>
+  </data>
+  <data name="Config_GroupCombat" xml:space="preserve">
+    <value>Kampf</value>
+  </data>
+  <data name="Config_Advanced" xml:space="preserve">
+    <value>Erweitert</value>
+  </data>
+  <data name="Config_AdvancedHint" xml:space="preserve">
+    <value>Alle anderen, nach ihrem Code</value>
+  </data>
+  <data name="Config_AdvancedNote" xml:space="preserve">
+    <value>Die Werte sind die, die die Presets verwenden. FrogLock weiß nicht, was jeder einzelne bewirkt: Wenn etwas falsch aussieht, geh zur ersten Option zurück.</value>
+  </data>
+  <data name="Config_PresetInUse" xml:space="preserve">
+    <value>Preset in Verwendung: {0}</value>
+  </data>
+  <data name="Config_ChangedByYou" xml:space="preserve">
+    <value>{0} von dir geändert</value>
+  </data>
+  <data name="Config_OneChangedByYou" xml:space="preserve">
+    <value>1 von dir geändert</value>
+  </data>
+  <data name="Config_AllAuthors" xml:space="preserve">
+    <value>alle vom Autor</value>
+  </data>
+  <data name="Config_NumberOfSettings" xml:space="preserve">
+    <value>{0} Einstellungen</value>
+  </data>
+  <data name="Config_ColumnNow" xml:space="preserve">
+    <value>In deinem Spiel</value>
+  </data>
+  <data name="Config_Yours" xml:space="preserve">
+    <value>{0} · deins</value>
+  </data>
+  <data name="Config_ChangeSetting" xml:space="preserve">
+    <value>{0} ändern</value>
+  </data>
+  <data name="Config_ChoiceWins" xml:space="preserve">
+    <value>Was du wählst, hat Vorrang vor dem Preset und steht auch in Engine.</value>
+  </data>
+  <data name="Config_Half" xml:space="preserve">
+    <value>Hälfte</value>
+  </data>
+  <data name="Config_Reduce" xml:space="preserve">
+    <value>Verringern</value>
+  </data>
+  <data name="Config_Seconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="Config_Hertz" xml:space="preserve">
+    <value>{0} Hz</value>
+  </data>
+  <data name="Config_AtLeast" xml:space="preserve">
+    <value>{0} oder mehr.</value>
+  </data>
+  <data name="Config_AtMost" xml:space="preserve">
+    <value>{0} oder weniger.</value>
+  </data>
+  <data name="Config_AnyNumber" xml:space="preserve">
+    <value>Eine Zahl.</value>
+  </data>
+  <data name="Config_MayDarkenTheMap" xml:space="preserve">
+    <value>Kann die Karte fast schwarz machen</value>
+  </data>
+  <data name="Config_VideoMenuMayWin" xml:space="preserve">
+    <value>Das Videomenü von Deadlock kann Vorrang haben</value>
+  </data>
+  <data name="Config_CameraWobble" xml:space="preserve">
+    <value>Kameraschwanken</value>
+  </data>
+  <data name="Config_MeleeShake" xml:space="preserve">
+    <value>Nahkampf-Wackeln</value>
+  </data>
+  <data name="Config_Flashes" xml:space="preserve">
+    <value>Blitzeffekte</value>
+  </data>
+  <data name="Config_Ragdolls" xml:space="preserve">
+    <value>Sichtbare Leichen</value>
+  </data>
+  <data name="Config_Decals" xml:space="preserve">
+    <value>Decals</value>
+  </data>
+  <data name="Config_Cockroaches" xml:space="preserve">
+    <value>Kakerlaken</value>
+  </data>
+  <data name="Config_MenuShadows" xml:space="preserve">
+    <value>Schatten der Menüs</value>
+  </data>
+  <data name="Config_ConVar_r_light_flickering_enabled" xml:space="preserve">
+    <value>Flackernde Lichter</value>
+  </data>
+  <data name="Config_ConVar_cl_show_splashes" xml:space="preserve">
+    <value>Wasserspritzer</value>
+  </data>
+  <data name="Config_ConVar_citadel_death_ragdoll_duration" xml:space="preserve">
+    <value>Wie lange Leichen bleiben</value>
+  </data>
+  <data name="Config_ConVar_cl_impacteffects" xml:space="preserve">
+    <value>Einschlageffekte</value>
+  </data>
+  <data name="Config_ConVar_r_drawropes" xml:space="preserve">
+    <value>Seile und Kabel</value>
+  </data>
+  <data name="Config_ConVar_r_draw3dskybox" xml:space="preserve">
+    <value>Ferner Hintergrund der Karte</value>
+  </data>
+  <data name="Config_ConVar_func_break_max_pieces" xml:space="preserve">
+    <value>Bruchstücke von Objekten</value>
+  </data>
+  <data name="Config_ConVar_citadel_npc_disable_cockroaches" xml:space="preserve">
+    <value>Kakerlaken entfernen</value>
+  </data>
+  <data name="Config_ConVar_panorama_disable_box_shadow" xml:space="preserve">
+    <value>Schatten der Menüs entfernen</value>
+  </data>
+  <data name="Config_ConVar_minimap_update_rate_hz" xml:space="preserve">
+    <value>Aktualisierungsrate der Minikarte</value>
+  </data>
+  <data name="Settings_General" xml:space="preserve">
+    <value>Allgemein</value>
+  </data>
+  <data name="Settings_GeneralWhat" xml:space="preserve">
+    <value>Die Sprache, der Start und was „Entdecken“ zeigt.</value>
+  </data>
+  <data name="Settings_GeneralNote" xml:space="preserve">
+    <value>Änderungen werden von selbst gespeichert.</value>
+  </data>
+  <data name="Settings_AppearanceWhat" xml:space="preserve">
+    <value>Wie FrogLock aussieht und sich bewegt.</value>
+  </data>
+  <data name="Settings_AppearanceNote" xml:space="preserve">
+    <value>Alles gilt sofort.</value>
+  </data>
+  <data name="Settings_GameWhat" xml:space="preserve">
+    <value>Wo Deadlock liegt und was FrogLock darin ändern darf.</value>
+  </data>
+  <data name="Settings_GameNote" xml:space="preserve">
+    <value>Eine zurückgezogene Erlaubnis entfernt nichts aus dem Spiel: Angewendetes bleibt.</value>
+  </data>
+  <data name="Settings_PrivacyAndSecurity" xml:space="preserve">
+    <value>Datenschutz und Sicherheit</value>
+  </data>
+  <data name="Settings_PrivacyWhat" xml:space="preserve">
+    <value>Deine Bibliothek, deine Profile und deine Dateien verlassen deinen Computer nicht.</value>
+  </data>
+  <data name="Settings_PrivacyNote" xml:space="preserve">
+    <value>Wie bei jeder Verbindung sieht jede Website deine IP-Adresse, und jede Anfrage enthält Name und Version von FrogLock. Ziehst du eine Erlaubnis zurück, fragt FrogLock nicht mehr an und behält, was es schon hatte.</value>
+  </data>
+  <data name="Settings_Storage" xml:space="preserve">
+    <value>Speicherplatz</value>
+  </data>
+  <data name="Settings_StorageWhat" xml:space="preserve">
+    <value>Was FrogLock auf deinem Computer speichert.</value>
+  </data>
+  <data name="Settings_StorageNote" xml:space="preserve">
+    <value>Einen Cache zu leeren ändert nichts an deiner Bibliothek oder deinen Profilen.</value>
+  </data>
+  <data name="Settings_AppWhat" xml:space="preserve">
+    <value>Deine Version und ihre Lizenzen.</value>
+  </data>
+  <data name="Settings_AppNote" xml:space="preserve">
+    <value>Entwickelt von FrogSpace Studio. Freie Software unter der GNU GPL 3.</value>
+  </data>
+  <data name="Settings_VersionNumber" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Settings_FlowCatalog" xml:space="preserve">
+    <value>GameBanana-Katalog</value>
+  </data>
+  <data name="Settings_FlowDownloads" xml:space="preserve">
+    <value>Mods laden</value>
+  </data>
+  <data name="Settings_FlowImages" xml:space="preserve">
+    <value>Katalogbilder</value>
+  </data>
+  <data name="Settings_FlowSounds" xml:space="preserve">
+    <value>Sounds in „Entdecken“</value>
+  </data>
+  <data name="Settings_FlowStats" xml:space="preserve">
+    <value>Statistik</value>
+  </data>
+  <data name="Settings_FlowUpdates" xml:space="preserve">
+    <value>Nach neuen Versionen suchen</value>
+  </data>
+  <data name="Settings_Accessibility" xml:space="preserve">
+    <value>Barrierefreiheit</value>
+  </data>
+  <data name="Settings_WhatLeavesYourComputer" xml:space="preserve">
+    <value>Was deinen Computer verlässt</value>
+  </data>
+  <data name="Settings_Security" xml:space="preserve">
+    <value>Sicherheit</value>
+  </data>
+  <data name="Settings_MoreAbout" xml:space="preserve">
+    <value>Mehr zu {0}</value>
+  </data>
+  <data name="Settings_Always" xml:space="preserve">
+    <value>Immer</value>
+  </data>
+  <data name="Settings_KeepInBackgroundOn" xml:space="preserve">
+    <value>Bleibt neben der Uhr und öffnet sich schneller.</value>
+  </data>
+  <data name="Settings_KeepInBackgroundOff" xml:space="preserve">
+    <value>Wenn du das Fenster schließt, wird FrogLock ganz beendet.</value>
+  </data>
+  <data name="Settings_KeepInBackgroundMore" xml:space="preserve">
+    <value>Zum vollständigen Beenden wähle Beenden am Symbol.</value>
+  </data>
+  <data name="Settings_OpenWithWindowsOn" xml:space="preserve">
+    <value>Startet ohne Fenster, neben der Uhr.</value>
+  </data>
+  <data name="Settings_OpenWithWindowsOnWithWindow" xml:space="preserve">
+    <value>FrogLock öffnet sich beim Start von Windows.</value>
+  </data>
+  <data name="Settings_OpenWithWindowsOff" xml:space="preserve">
+    <value>FrogLock öffnet sich nur, wenn du es öffnest.</value>
+  </data>
+  <data name="Settings_AdultContentLine" xml:space="preserve">
+    <value>Was GameBanana als nur für Erwachsene markiert.</value>
+  </data>
+  <data name="Settings_TextSizeLine" xml:space="preserve">
+    <value>Vergrößert den gesamten FrogLock-Text.</value>
+  </data>
+  <data name="Settings_HighContrastLine" xml:space="preserve">
+    <value>Kräftigere Rahmen und ein dickerer Fokusrahmen.</value>
+  </data>
+  <data name="Settings_ReduceMotionOn" xml:space="preserve">
+    <value>Ohne unnötige Animationen.</value>
+  </data>
+  <data name="Settings_ReduceMotionOff" xml:space="preserve">
+    <value>Mit seinen Animationen.</value>
+  </data>
+  <data name="Settings_SteamBuild" xml:space="preserve">
+    <value>Steam · Build {0}</value>
+  </data>
+  <data name="Settings_AllowedOn" xml:space="preserve">
+    <value>Erlaubt am {0}.</value>
+  </data>
+  <data name="Settings_WritesNotAllowed" xml:space="preserve">
+    <value>Nicht erlaubt. Was du aktivierst, wartet, bis du es erlaubst.</value>
+  </data>
+  <data name="Settings_ConfigWritesNotAllowed" xml:space="preserve">
+    <value>Nicht erlaubt. Config bleibt schreibgeschützt.</value>
+  </data>
+  <data name="Settings_SetupLine" xml:space="preserve">
+    <value>Fragt erneut, wo Deadlock ist und welche Mods geholt werden. Es wird nichts gelöscht.</value>
+  </data>
+  <data name="Settings_ToolsLine" xml:space="preserve">
+    <value>Was im Spiel liegt und nicht von FrogLock ist.</value>
+  </data>
+  <data name="Settings_FlowCatalogLine" xml:space="preserve">
+    <value>Was du suchst und welche Mod-Seiten du öffnest.</value>
+  </data>
+  <data name="Settings_FlowDownloadsLine" xml:space="preserve">
+    <value>Der Mod und die Datei, die du auswählst.</value>
+  </data>
+  <data name="Settings_FlowImagesLine" xml:space="preserve">
+    <value>Die Adresse jedes Bildes, das du siehst.</value>
+  </data>
+  <data name="Settings_FlowSoundsLine" xml:space="preserve">
+    <value>Die Hörprobe des Sounds, bei dem du auf „Anhören“ klickst.</value>
+  </data>
+  <data name="Settings_FlowStatsLine" xml:space="preserve">
+    <value>Die Nummer deines Steam-Kontos und die der Person, die du ansiehst.</value>
+  </data>
+  <data name="Settings_FlowUpdatesLine" xml:space="preserve">
+    <value>Die FrogLock-Version, die du hast.</value>
+  </data>
+  <data name="Settings_TelemetryLine" xml:space="preserve">
+    <value>FrogLock erfasst keine Nutzungs- oder Fehlerdaten.</value>
+  </data>
+  <data name="Settings_StoreLine" xml:space="preserve">
+    <value>{0} Dateien. Es ist kein Cache: Er wird hier nicht geleert.</value>
+  </data>
+  <data name="Settings_StoreLineOne" xml:space="preserve">
+    <value>1 Datei. Es ist kein Cache: Er wird hier nicht geleert.</value>
+  </data>
+  <data name="Settings_ThumbnailsLine" xml:space="preserve">
+    <value>Werden beim Anzeigen erneut angefordert.</value>
+  </data>
+  <data name="Settings_CatalogLine" xml:space="preserve">
+    <value>Suchen und Mod-Seiten, für schnelleres Laden und offline.</value>
+  </data>
+  <data name="Settings_IndexLine" xml:space="preserve">
+    <value>Um zu wissen, welche Mods kollidieren. Baut sich selbst neu auf.</value>
+  </data>
+  <data name="Settings_IndexMore" xml:space="preserve">
+    <value>Solange er neu aufgebaut wird, werden Überschneidungen als nicht analysiert angezeigt.</value>
+  </data>
+  <data name="Settings_Freed" xml:space="preserve">
+    <value>{0} freigegeben.</value>
+  </data>
+  <data name="Settings_Measuring" xml:space="preserve">
+    <value>Wird gemessen…</value>
+  </data>
+  <data name="Settings_SummaryBackground" xml:space="preserve">
+    <value>{0} · läuft im Hintergrund weiter</value>
+  </data>
+  <data name="Settings_SummaryQuits" xml:space="preserve">
+    <value>{0} · wird ganz beendet</value>
+  </data>
+  <data name="Settings_SummaryLook" xml:space="preserve">
+    <value>{0} · Text bei {1}</value>
+  </data>
+  <data name="Settings_SummaryWithPermission" xml:space="preserve">
+    <value>Deadlock gefunden · mit Erlaubnis</value>
+  </data>
+  <data name="Settings_SummaryWithoutPermission" xml:space="preserve">
+    <value>Deadlock gefunden · ohne Erlaubnis</value>
+  </data>
+  <data name="Settings_SummaryConnections" xml:space="preserve">
+    <value>{0} von {1} Verbindungen erlaubt</value>
+  </data>
+  <data name="Settings_SummaryIsolation" xml:space="preserve">
+    <value>Isolation nicht verfügbar · {0} von {1} Verbindungen</value>
+  </data>
+  <data name="Settings_SummaryStorage" xml:space="preserve">
+    <value>{0} für Mods und Caches</value>
+  </data>
+  <data name="Settings_InModsAndCaches" xml:space="preserve">
+    <value>für Mods und Caches</value>
+  </data>
+  <data name="Settings_StorageSpoken" xml:space="preserve">
+    <value>{0} für Mods und Caches: {1}, {2}; {3}, {4}; {5}, {6}; {7}, {8}.</value>
+  </data>
+  <data name="Settings_Clear" xml:space="preserve">
+    <value>Leeren</value>
+  </data>
+  <data name="Settings_ActionNamed" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Settings_SummaryUpToDate" xml:space="preserve">
+    <value>{0} · aktuell</value>
+  </data>
+  <data name="Settings_SummaryNotChecked" xml:space="preserve">
+    <value>{0} · nicht geprüft</value>
+  </data>
+  <data name="Settings_PermissionMissing" xml:space="preserve">
+    <value>Erlaubnis fehlt</value>
+  </data>
+  <data name="Settings_GivePermissionBelow" xml:space="preserve">
+    <value>Um hier anzuwenden, braucht FrogLock deine Erlaubnis. Was du aktivierst, bleibt erhalten und wird angewendet, sobald du „{0}“ direkt darunter einschaltest.</value>
+  </data>
+  <data name="Settings_SteamLibrariesUnreadable" xml:space="preserve">
+    <value>Die Bibliotheksliste von Steam (libraryfolders.vdf) konnte nicht gelesen werden, daher kann FrogLock nicht feststellen, ob dieser Ordner deine Steam-Installation ist.</value>
+  </data>
+  <data name="Settings_FlowCatalogWithdrawn" xml:space="preserve">
+    <value>Widerrufen. „Entdecken“ sucht nichts, und FrogLock weiß nicht, ob es für deine Mods eine neue Version gibt.</value>
+  </data>
+  <data name="Settings_FlowDownloadsWithdrawn" xml:space="preserve">
+    <value>Widerrufen. Du kannst keine Mods über FrogLock herunterladen.</value>
+  </data>
+  <data name="Settings_FlowImagesWithdrawn" xml:space="preserve">
+    <value>Widerrufen. Jeder Mod zeigt seine Initialen statt seines Bildes.</value>
+  </data>
+  <data name="Settings_FlowSoundsWithdrawn" xml:space="preserve">
+    <value>Widerrufen. Die Sounds in „Entdecken“ lassen sich nicht anhören.</value>
+  </data>
+  <data name="Settings_FlowStatsWithdrawn" xml:space="preserve">
+    <value>Widerrufen. „Statistik“ zeigt weder Matches noch Spieler.</value>
+  </data>
+  <data name="Settings_FlowUpdatesWithdrawn" xml:space="preserve">
+    <value>Widerrufen. FrogLock weiß nicht, ob es eine neue Version gibt.</value>
+  </data>
+  <data name="Library_FigureOnDisk" xml:space="preserve">
+    <value>Auf dem Datenträger</value>
+  </data>
+  <data name="Library_FigureSince" xml:space="preserve">
+    <value>In „Meine Mods“ seit</value>
+  </data>
+  <data name="Library_FigurePlace" xml:space="preserve">
+    <value>In der Ladereihenfolge</value>
+  </data>
+  <data name="Library_PlaceOf" xml:space="preserve">
+    <value>{0} von {1}</value>
+  </data>
+  <data name="Library_LookForANewVersion" xml:space="preserve">
+    <value>Nach neuer Version suchen</value>
   </data>
 </root>

@@ -1,0 +1,92 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="using:FrogLock.Desktop.Shell"
+        xmlns:stats="using:FrogLock.Desktop.Features.Stats">
+  <StyleInclude Source="avares://FrogLock.Desktop/Features/Stats/StatsStyles.axaml" />
+
+  <Style Selector="Grid.split > :is(Control).split-side">
+    <Setter Property="Grid.Column" Value="1" />
+  </Style>
+  <Style Selector="Grid.split[(shell|WindowLayout.Mode)=Medium], Grid.split[(shell|WindowLayout.Mode)=Narrow]">
+    <Setter Property="RowSpacing" Value="{DynamicResource Space4}" />
+  </Style>
+  <Style Selector="Grid.split[(shell|WindowLayout.Mode)=Medium] > :is(Control).split-main, Grid.split[(shell|WindowLayout.Mode)=Narrow] > :is(Control).split-main">
+    <Setter Property="Grid.ColumnSpan" Value="2" />
+  </Style>
+  <Style Selector="Grid.split[(shell|WindowLayout.Mode)=Medium] > :is(Control).split-side, Grid.split[(shell|WindowLayout.Mode)=Narrow] > :is(Control).split-side">
+    <Setter Property="Grid.Column" Value="0" />
+    <Setter Property="Grid.Row" Value="1" />
+    <Setter Property="Grid.ColumnSpan" Value="2" />
+  </Style>
+
+  <Style Selector="Border.avatar">
+    <Setter Property="Width" Value="{DynamicResource AvatarSize}" />
+    <Setter Property="Height" Value="{DynamicResource AvatarSize}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusAvatar}" />
+    <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector="Border.avatar TextBlock.initials">
+    <Setter Property="FontFamily" Value="{DynamicResource StatsFamily}" />
+    <Setter Property="FontStyle" Value="Normal" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.author-name">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+
+  <Style Selector="Button.text-link">
+    <Setter Property="Theme" Value="{DynamicResource FlatButton}" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeLabel}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Button.text-link TextBlock">
+    <Setter Property="TextDecorations" Value="Underline" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+
+  <Style Selector="Border.plate">
+    <Setter Property="Background" Value="{DynamicResource StatsRowBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusStatsRow}" />
+    <Setter Property="Padding" Value="{DynamicResource Pad3}" />
+  </Style>
+
+  <Style Selector="StackPanel > Border.copyable">
+    <Setter Property="Padding" Value="{DynamicResource FocusRingGap}" />
+    <Setter Property="Margin" Value="{DynamicResource FocusRingOutset}" />
+  </Style>
+
+  <Style Selector="ItemsControl.figures">
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <UniformGrid Columns="2" RowSpacing="{DynamicResource Space3}" />
+      </ItemsPanelTemplate>
+    </Setter>
+    <Setter Property="ItemTemplate">
+      <DataTemplate x:DataType="stats:StatsFigure">
+        <Border Classes="inline-figure plain">
+          <StackPanel>
+            <stats:RichTextBlock Classes="figure" Phrase="{Binding Value}" TextWrapping="Wrap" IsVisible="{Binding !IsWord}" />
+            <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" ClipToBounds="False" IsVisible="{Binding IsWord}">
+              <stats:RichTextBlock Classes="figure" Phrase="{Binding Value}" />
+            </Viewbox>
+            <TextBlock Classes="line muted" Text="{Binding Label}" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+      </DataTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="ItemsControl.figures > ContentPresenter:nth-child(odd) > Border.inline-figure">
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="{DynamicResource StatsFlushFigurePadding}" />
+  </Style>
+</Styles>

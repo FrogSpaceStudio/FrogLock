@@ -25,6 +25,8 @@ public sealed partial class CatalogGrid : UserControl
 
     public static readonly StyledProperty<ICommand?> DownloadCommandProperty = AvaloniaProperty.Register<CatalogGrid, ICommand?>(nameof(DownloadCommand));
 
+    public static readonly StyledProperty<ICommand?> PlayCommandProperty = AvaloniaProperty.Register<CatalogGrid, ICommand?>(nameof(PlayCommand));
+
     public static readonly StyledProperty<ICommand?> LoadMoreCommandProperty =
         AvaloniaProperty.Register<CatalogGrid, ICommand?>(nameof(LoadMoreCommand));
 
@@ -47,6 +49,7 @@ public sealed partial class CatalogGrid : UserControl
         InitializeComponent();
         CardList.ItemsSource = Rows;
         CardList.AddHandler(KeyDownEvent, OnKeyDown, RoutingStrategies.Tunnel);
+        CardList.AddHandler(KeyUpEvent, OnKeyUp, RoutingStrategies.Tunnel);
         CardList.AddHandler(ScrollViewer.ScrollChangedEvent, OnScrolled);
         CardList.AddHandler(LostFocusEvent, OnLostFocus, RoutingStrategies.Bubble, handledEventsToo: true);
         CardList.LayoutUpdated += (_, _) =>
@@ -77,6 +80,12 @@ public sealed partial class CatalogGrid : UserControl
     {
         get => GetValue(DownloadCommandProperty);
         set => SetValue(DownloadCommandProperty, value);
+    }
+
+    public ICommand? PlayCommand
+    {
+        get => GetValue(PlayCommandProperty);
+        set => SetValue(PlayCommandProperty, value);
     }
 
     public ICommand? LoadMoreCommand
@@ -180,7 +189,9 @@ public sealed partial class CatalogGrid : UserControl
         }
     }
 
-    private void OnScrolled(object? sender, ScrollChangedEventArgs e)
+    private void OnScrolled(object? sender, ScrollChangedEventArgs e) => AskForMore();
+
+    private void AskForMore()
     {
         if (CardList.Scroll is ScrollViewer { Viewport.Height: > 0 } scroll && IsEffectivelyVisible
             && scroll.Offset.Y + scroll.Viewport.Height >= scroll.Extent.Height - (scroll.Viewport.Height * NearEnd)
@@ -207,6 +218,11 @@ public sealed partial class CatalogGrid : UserControl
         {
             _arranging = true;
             Dispatcher.UIThread.Post(Arrange, DispatcherPriority.Normal);
+        }
+
+        if (e.Action == NotifyCollectionChangedAction.Add)
+        {
+            Dispatcher.UIThread.Post(AskForMore, DispatcherPriority.Background);
         }
     }
 
@@ -298,8 +314,32 @@ public sealed partial class CatalogGrid : UserControl
         }
     }
 
+    private static CatalogCard? SoundUnderSpace(KeyEventArgs e) =>
+        e is { Key: Key.Space, KeyModifiers: KeyModifiers.None, Source: Button { DataContext: CatalogCard { ShowsPlay: true } card } button }
+        && button.Classes.Contains("mod-card")
+            ? card
+            : null;
+
+    private void OnKeyUp(object? sender, KeyEventArgs e)
+    {
+        if (SoundUnderSpace(e) is { } sound)
+        {
+            e.Handled = true;
+            if (PlayCommand is { } play && play.CanExecute(sound))
+            {
+                play.Execute(sound);
+            }
+        }
+    }
+
     private void OnKeyDown(object? sender, KeyEventArgs e)
     {
+        if (SoundUnderSpace(e) is not null)
+        {
+            e.Handled = true;
+            return;
+        }
+
         if (e.KeyModifiers == KeyModifiers.None && e.Key is Key.PageUp or Key.PageDown
             && CardList.Scroll is ScrollViewer { } own && own.Extent.Height <= own.Viewport.Height && this.FindAncestorOfType<ScrollViewer>() is { } page)
         {

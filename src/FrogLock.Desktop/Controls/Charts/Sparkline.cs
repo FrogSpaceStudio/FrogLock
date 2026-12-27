@@ -80,7 +80,7 @@ public sealed class Sparkline : Control
         var top = DotRadius;
         var height = Math.Max(0, Bounds.Height - (2 * DotRadius));
         var (low, high) = Range(Values, Reference);
-        var points = ChartGeometry.Series(Values ?? [], low, high, DotRadius, width - DotRadius, top, height);
+        var points = ChartGeometry.Curve(ChartGeometry.Series(Values ?? [], low, high, DotRadius, width - DotRadius, top, height));
         if (points.Count > 1)
         {
             context.DrawGeometry(AreaBrush, null, ChartGeometry.Area(points, top + height));

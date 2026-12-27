@@ -44,6 +44,8 @@ public sealed class SyncCatalog : IDisposable
 
     public static readonly TimeSpan FullEvery = TimeSpan.FromDays(7);
 
+    public static readonly TimeSpan CollectionsEvery = TimeSpan.FromDays(1);
+
     public static readonly TimeSpan Overlap = TimeSpan.FromMinutes(15);
 
     public static IReadOnlyList<TimeSpan> LimitedWaits { get; } = [TimeSpan.FromMinutes(5), TimeSpan.FromMinutes(15), TimeSpan.FromMinutes(60)];
@@ -68,11 +70,17 @@ public sealed class SyncCatalog : IDisposable
         _random = random ?? Random.Shared.NextDouble;
     }
 
-    public static bool Covers(CatalogSection section) => section != CatalogSection.Collection;
 
     public void Dispose() => _one.Dispose();
 
-    public async Task<CatalogSyncOutcome> ExecuteAsync(CatalogSection section, bool force, IProgress<CatalogSyncProgress>? progress, CancellationToken cancellationToken)
+    public Task<CatalogSyncOutcome> ExecuteAsync(CatalogSection section, bool force, IProgress<CatalogSyncProgress>? progress, CancellationToken cancellationToken) =>
+        RunAsync(section, progress, (pass, state) => SyncAsync(pass, state, section, force, cancellationToken), cancellationToken);
+
+    public Task<CatalogSyncOutcome> ReadHeroesAsync(CancellationToken cancellationToken) =>
+        RunAsync(CatalogSection.Mod, progress: null, (pass, state) => pass.HeroesAsync(state), cancellationToken);
+
+    private async Task<CatalogSyncOutcome> RunAsync(CatalogSection section, IProgress<CatalogSyncProgress>? progress,
+        Func<Pass, CatalogSyncState, Task<CatalogSyncOutcome>> work, CancellationToken cancellationToken)
     {
         await _one.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
@@ -83,45 +91,15 @@ public sealed class SyncCatalog : IDisposable
                 return new CatalogSyncOutcome(state, CatalogSyncResult.Stopped);
             }
 
-            var now = _time.GetUtcNow();
-            if (state.ResumeAt is { } resume && resume > now)
+            if (state.ResumeAt is { } resume && resume > _time.GetUtcNow())
             {
                 return new CatalogSyncOutcome(state, CatalogSyncResult.Waiting);
-            }
-
-            if (!force && !state.FullInProgress && state.SyncedAt is { } synced && now - synced < MinInterval)
-            {
-                return new CatalogSyncOutcome(state, CatalogSyncResult.Skipped);
             }
 
             var pass = new Pass(this, section, progress, cancellationToken);
             try
             {
-                var canIncrement = state.Complete && state.Watermark is not null && state.FullCompletedAt is not null;
-                var full = state.FullInProgress || !canIncrement || now >= (state.FullDueAt ?? state.FullCompletedAt!.Value + FullEvery);
-
-                var mayStartFull = force || _access.AutomaticFullPass || state.FullInProgress;
-                if (full && !mayStartFull)
-                {
-                    if (!canIncrement)
-                    {
-                        return new CatalogSyncOutcome(await pass.CategoriesIfMissingAsync(state).ConfigureAwait(false), CatalogSyncResult.NeedsFullPass);
-                    }
-
-                    full = false;
-                }
-
-                if (!full && await pass.IncrementalAsync(state).ConfigureAwait(false) is { } incremental)
-                {
-                    return incremental;
-                }
-
-                if (!mayStartFull)
-                {
-                    return new CatalogSyncOutcome(await _local.ReadStateAsync(section, cancellationToken).ConfigureAwait(false), CatalogSyncResult.NeedsFullPass);
-                }
-
-                return await pass.FullAsync(await _local.ReadStateAsync(section, cancellationToken).ConfigureAwait(false)).ConfigureAwait(false);
+                return await work(pass, state).ConfigureAwait(false);
             }
             catch (CatalogUnavailableException exception)
             {
@@ -137,6 +115,42 @@ public sealed class SyncCatalog : IDisposable
         {
             _one.Release();
         }
+    }
+
+    private async Task<CatalogSyncOutcome> SyncAsync(Pass pass, CatalogSyncState state, CatalogSection section, bool force, CancellationToken cancellationToken)
+    {
+        var now = _time.GetUtcNow();
+        var collections = section == CatalogSection.Collection;
+        if (!force && !state.FullInProgress && state.SyncedAt is { } synced && now - synced < (collections ? CollectionsEvery : MinInterval))
+        {
+            return new CatalogSyncOutcome(state, CatalogSyncResult.Skipped);
+        }
+
+        var canIncrement = !collections && state.Complete && state.Watermark is not null && state.FullCompletedAt is not null;
+        var full = state.FullInProgress || !canIncrement || now >= (state.FullDueAt ?? state.FullCompletedAt!.Value + FullEvery);
+
+        var mayStartFull = force || collections || _access.AutomaticFullPass || state.FullInProgress;
+        if (full && !mayStartFull)
+        {
+            if (!canIncrement)
+            {
+                return new CatalogSyncOutcome(await pass.CategoriesIfMissingAsync(state).ConfigureAwait(false), CatalogSyncResult.NeedsFullPass);
+            }
+
+            full = false;
+        }
+
+        if (!full && await pass.IncrementalAsync(state).ConfigureAwait(false) is { } incremental)
+        {
+            return incremental;
+        }
+
+        if (!mayStartFull)
+        {
+            return new CatalogSyncOutcome(await _local.ReadStateAsync(section, cancellationToken).ConfigureAwait(false), CatalogSyncResult.NeedsFullPass);
+        }
+
+        return await pass.FullAsync(await _local.ReadStateAsync(section, cancellationToken).ConfigureAwait(false)).ConfigureAwait(false);
     }
 
     private async Task<CatalogSyncState> TryReadStateAsync(CatalogSection section, CatalogSyncState fallback, CancellationToken cancellationToken)
@@ -324,23 +338,41 @@ public sealed class SyncCatalog : IDisposable
 
         public async Task<CatalogSyncState> CategoriesIfMissingAsync(CatalogSyncState state)
         {
-            _state = state;
+            _state = state with { Stopped = null };
             await CategoriesAsync(renew: false).ConfigureAwait(false);
             return _state;
         }
 
-        private async Task CategoriesAsync(bool renew)
+        public async Task<CatalogSyncOutcome> HeroesAsync(CatalogSyncState state)
         {
+            _state = state with { Stopped = null };
+            return await CategoriesAsync(renew: false, heroesOnly: true).ConfigureAwait(false)
+                ? new CatalogSyncOutcome(_state, _state.Complete ? CatalogSyncResult.Complete : CatalogSyncResult.Incomplete)
+                : new CatalogSyncOutcome(_state with { Stopped = CatalogSyncStop.InvalidResponse }, CatalogSyncResult.Stopped);
+        }
+
+        private async Task<bool> CategoriesAsync(bool renew, bool heroesOnly = false)
+        {
+            if (section == CatalogSection.Collection)
+            {
+                return true;
+            }
+
             var saved = (await sync._local.ReadAsync(section, cancellationToken).ConfigureAwait(false)).Categories;
             var whole = saved.Count > 0 && _state.UnreadCategories is null;
             if (whole && !renew)
             {
-                return;
+                return true;
             }
 
             List<CatalogCategory> tree = whole ? [] : [.. saved];
             List<long?> pending = tree.Count == 0 ? [null] : [.. _state.UnreadCategories!.Select(id => (long?)id)];
-            for (var requests = 0; pending.Count > 0 && requests < MaxCategoryRequests; requests++)
+            if (heroesOnly)
+            {
+                pending = [.. pending.OrderByDescending(id => LeadsToHeroes(tree, id))];
+            }
+
+            for (var requests = 0; pending.Count > 0 && requests < MaxCategoryRequests && (!heroesOnly || LeadsToHeroes(tree, pending[0])); requests++)
             {
                 var parent = pending[0];
                 pending.RemoveAt(0);
@@ -357,7 +389,7 @@ public sealed class SyncCatalog : IDisposable
                         await SaveTreeAsync(tree, pending).ConfigureAwait(false);
                     }
 
-                    return;
+                    return false;
                 }
 
                 foreach (var child in children.Where(child => !tree.Any(known => known.Id == child.Category.Id)).ToList())
@@ -372,7 +404,7 @@ public sealed class SyncCatalog : IDisposable
                 if (!whole && tree.Count > 0)
                 {
                     await SaveTreeAsync(tree, pending).ConfigureAwait(false);
-                    if (parent is null || tree.Any(category => category.Id == parent && CatalogTag.IsRoot(category, CatalogKind.Skin)))
+                    if (LeadsToHeroes(tree, parent))
                     {
                         progress?.Report(new CatalogSyncProgress(section, 0, 0) { TreeChanged = true });
                     }
@@ -383,7 +415,12 @@ public sealed class SyncCatalog : IDisposable
             {
                 await SaveTreeAsync(tree, pending).ConfigureAwait(false);
             }
+
+            return true;
         }
+
+        private static bool LeadsToHeroes(List<CatalogCategory> tree, long? parent) =>
+            parent is null || tree.Any(category => category.Id == parent && CatalogTag.IsRoot(category, CatalogKind.Skin));
 
         private async Task SaveTreeAsync(List<CatalogCategory> tree, List<long?> unread)
         {
@@ -399,6 +436,13 @@ public sealed class SyncCatalog : IDisposable
                 || first.Items.Count == 0 || total < firstTotal * (1 - MaxCandidateShare);
             if (candidates.Count == 0 || suspicious)
             {
+                return;
+            }
+
+            if (section == CatalogSection.Collection)
+            {
+                await sync._local.SetAvailabilityAsync(section, [.. candidates.Select(id => new ProviderItemStatus(id, AvailabilityState.Unavailable))],
+                    sync._time.GetUtcNow(), cancellationToken).ConfigureAwait(false);
                 return;
             }
 

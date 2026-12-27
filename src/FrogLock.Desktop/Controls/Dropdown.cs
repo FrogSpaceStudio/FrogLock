@@ -123,8 +123,20 @@ public sealed class Dropdown : ContentControl
         _placedAt = TopLevel.GetTopLevel(this) is { } window ? _toggle?.TranslatePoint(default, window) : null;
         if (_popup?.Child is { } content)
         {
-            Dispatcher.UIThread.Post(() => FocusOrder.FocusFirst(content), DispatcherPriority.Loaded);
+            Dispatcher.UIThread.Post(() => FocusContent(content), DispatcherPriority.Loaded);
         }
+    }
+
+    private static void FocusContent(Control content)
+    {
+        var target = FocusOrder.First(content);
+        if (target is ListBoxItem && target.FindAncestorOfType<ListBox>() is { SelectedIndex: >= 0 and var chosen } list)
+        {
+            list.ScrollIntoView(chosen);
+            target = list.ContainerFromIndex(chosen) as InputElement ?? target;
+        }
+
+        target?.Focus(NavigationMethod.Tab);
     }
 
     private void OnContentKeyDown(object? sender, KeyEventArgs e)

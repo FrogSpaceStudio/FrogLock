@@ -7,6 +7,7 @@ using FrogLock.Core.Deployment.MountWatch;
 using FrogLock.Core.Operations;
 using FrogLock.Core.Settings;
 using FrogLock.Desktop.Controls;
+using FrogLock.Desktop.Features.Config;
 using FrogLock.Desktop.Features.Migration;
 using FrogLock.Desktop.Features.PlanReview;
 using FrogLock.Desktop.Localization;
@@ -22,8 +23,8 @@ public sealed partial class ShellViewModel : ObservableObject
 
     private static readonly Route?[] _destinations =
     [
-        null, new ExploreRoute(), new LibraryRoute(), new ProfilesRoute(), new ActivityRoute(),
-        new StatsRoute(), null, null, new ToolsRoute(), new SettingsRoute(),
+        new HomeRoute(), new ExploreRoute(), new LibraryRoute(), new ProfilesRoute(), new ActivityRoute(),
+        new StatsRoute(), null, new ConfigRoute(), new ToolsRoute(), new SettingsRoute(),
     ];
 
     private readonly string? _startupFailure;
@@ -107,6 +108,17 @@ public sealed partial class ShellViewModel : ObservableObject
             };
         }
 
+        if (context.ConVars is { } conVars)
+        {
+            conVars.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(ConVarsState.Saving))
+                {
+                    FollowBackgroundWork();
+                }
+            };
+        }
+
         if (context.State is { } state)
         {
             state.PropertyChanged += (_, _) =>
@@ -118,6 +130,7 @@ public sealed partial class ShellViewModel : ObservableObject
                 OnPropertyChanged(nameof(ToolsAttentionCount));
                 OnPropertyChanged(nameof(HasToolsAttention));
                 OnPropertyChanged(nameof(ToolsName));
+                OnPropertyChanged(nameof(DestinationIndex));
                 FollowBackgroundWork();
             };
         }
@@ -165,25 +178,40 @@ public sealed partial class ShellViewModel : ObservableObject
     {
         get => Navigator.CurrentRoute switch
         {
-            ModDetailRoute or CollectionRoute => Array.IndexOf(_destinations, new ExploreRoute()),
-            StatsMatchRoute => Array.IndexOf(_destinations, new StatsRoute()),
-            { } route => Array.IndexOf(_destinations, route),
+            ToolsRoute when !HasToolsAttention => Array.IndexOf(_destinations, new SettingsRoute()),
+            { } route => Array.IndexOf(_destinations, route.Destination),
             null => -1,
         };
         set
         {
             if (value >= 0 && value < _destinations.Length && _destinations[value] is { } route && CanNavigate)
             {
-                Navigator.NavigateTo(route);
+                Navigator.ResumeAt(route);
             }
         }
     }
 
-    public void ReturnToDestination()
+    public void ReturnToStart()
     {
-        if (DestinationIndex is var index && index >= 0 && _destinations[index] is { } route && CanNavigate)
+        if (CanNavigate && Navigator.CurrentRoute is ToolsRoute && !HasToolsAttention)
         {
-            Navigator.ReturnTo(route);
+            Navigator.NavigateTo(new SettingsRoute());
+        }
+        else if (CanNavigate)
+        {
+            Navigator.ReturnToStart();
+        }
+    }
+
+    private void Choose(Route destination)
+    {
+        if (Navigator.CurrentRoute?.Destination == destination)
+        {
+            ReturnToStart();
+        }
+        else
+        {
+            Navigator.ResumeAt(destination);
         }
     }
 
@@ -203,14 +231,14 @@ public sealed partial class ShellViewModel : ObservableObject
             Strings.Shell_ThisInstallationHasModsFrom,
             Strings.Common_ViewForeignFiles, GoToToolsCommand)
         : Context.Recovery?.Result is { } result ? new GlobalBand(StatusTone.Info, result, Strings.Shell_GotIt, DismissRecoveryResultCommand)
-        : _restore is { RestoredMounts: true } ? new GlobalBand(StatusTone.Info, Strings.Shell_ModsPutBack, Strings.Shell_GotIt, DismissRestoredCommand)
+
         : null;
 
-    public void Start()
+    public void Start(Route? first = null)
     {
         if (CanNavigate)
         {
-            Navigator.NavigateTo(new LibraryRoute());
+            Navigator.NavigateTo(first ?? new HomeRoute());
         }
     }
 
@@ -285,7 +313,7 @@ public sealed partial class ShellViewModel : ObservableObject
         }
     }
 
-    private bool WatchesGame => !IsInBackground || (Context.State is { } state
+    private bool WatchesGame => !IsInBackground || Context.ConVars is { Saving: ConVarsSaving.WaitingForGame } || (Context.State is { } state
         && (state.Snapshot.Retired is not null
             || state.Snapshot.Unfinished.Any(operation => operation.Kind == OperationKind.Launch || operation.Kind == OperationKind.Remount)));
 
@@ -373,39 +401,45 @@ public sealed partial class ShellViewModel : ObservableObject
     [RelayCommand]
     private void DismissRecoveryResult() => Context.Recovery?.DismissResult();
 
-    [RelayCommand]
-    private void DismissRestored() => _restore?.DismissRestored();
 
     [RelayCommand(CanExecute = nameof(CanNavigate))]
-    private void GoToLibrary() => Navigator.NavigateTo(new LibraryRoute());
+    private void GoToLibrary() => Choose(new LibraryRoute());
 
     [RelayCommand(CanExecute = nameof(CanNavigate))]
-    private void GoToExplore() => Navigator.NavigateTo(new ExploreRoute());
+    private void GoToExplore() => Choose(new ExploreRoute());
 
     [RelayCommand(CanExecute = nameof(CanNavigate))]
-    private void GoToProfiles() => Navigator.NavigateTo(new ProfilesRoute());
+    private void GoToProfiles() => Choose(new ProfilesRoute());
 
     [RelayCommand(CanExecute = nameof(CanNavigate))]
-    private void GoToActivity() => Navigator.NavigateTo(new ActivityRoute());
+    private void GoToActivity() => Choose(new ActivityRoute());
 
     [RelayCommand(CanExecute = nameof(CanNavigate))]
     private void GoToTools() => Navigator.NavigateTo(new ToolsRoute());
 
     [RelayCommand(CanExecute = nameof(CanNavigate))]
-    private void GoToSettings() => Navigator.NavigateTo(new SettingsRoute());
+    private void GoToSettings() => Choose(new SettingsRoute());
 
     [RelayCommand(CanExecute = nameof(CanNavigate))]
-    private void OpenAppUpdate()
+    private void OpenAppUpdate() => Features.Settings.OpenSettings.Version(Navigator);
+
+    [RelayCommand(CanExecute = nameof(CanNavigate))]
+    private void GoBack()
     {
-        Navigator.NavigateTo(new SettingsRoute());
-        if (Navigator.Current is Features.Settings.SettingsViewModel settings)
+        if (Overlays.Current is null)
         {
-            settings.ShowSection(Features.Settings.SettingsSection.Updates);
+            Navigator.GoBack();
         }
     }
 
     [RelayCommand(CanExecute = nameof(CanNavigate))]
-    private void GoBack() => Navigator.GoBack();
+    private void GoForward()
+    {
+        if (Overlays.Current is null)
+        {
+            Navigator.GoForward();
+        }
+    }
 
     private void OnNavigatorChanged(object? sender, PropertyChangedEventArgs e)
     {

@@ -21,6 +21,7 @@
       <SolidColorBrush x:Key="AccentSoftBrush" Color="#18251A" />
       <SolidColorBrush x:Key="SelectionBrush" Color="#2E2E2E" />
       <SolidColorBrush x:Key="FocusBrush" Color="#B9E9C0" />
+      <SolidColorBrush x:Key="OnMediaFocusBrush" Color="#B9E9C0" />
       <SolidColorBrush x:Key="OkBrush" Color="#B4B4B4" />
       <SolidColorBrush x:Key="WarnBrush" Color="#F5A524" />
       <SolidColorBrush x:Key="DangerBrush" Color="#F87171" />
@@ -37,8 +38,20 @@
       <SolidColorBrush x:Key="TintOrangeBrush" Color="#2C2216" />
       <SolidColorBrush x:Key="TintGreenBrush" Color="#1B2A20" />
       <SolidColorBrush x:Key="TintBlueBrush" Color="#18222F" />
+      <SolidColorBrush x:Key="TintYellowBrush" Color="#2C2816" />
+      <SolidColorBrush x:Key="StatsBandBrush" Color="#4A4A4A" />
+      <SolidColorBrush x:Key="StatsRowBrush" Color="#161616" />
+      <SolidColorBrush x:Key="StatsRowBlueBrush" Color="#101720" />
+      <SolidColorBrush x:Key="StatsRowOrangeBrush" Color="#1E170F" />
+      <SolidColorBrush x:Key="StatsRowMineBrush" Color="#1F2B22" />
+      <SolidColorBrush x:Key="StatsRowHoverBrush" Color="#FFFFFF" Opacity="0.05" />
+      <SolidColorBrush x:Key="StatsFadedBlueBrush" Color="#41536B" />
+      <SolidColorBrush x:Key="StatsFadedOrangeBrush" Color="#6B5037" />
+      <SolidColorBrush x:Key="StatsAreaBlueBrush" Color="#82B8FF" Opacity="0.16" />
+      <SolidColorBrush x:Key="StatsAreaOrangeBrush" Color="#FFB066" Opacity="0.16" />
       <SolidColorBrush x:Key="VeilBrush" Color="#000000" Opacity="0.6" />
       <SolidColorBrush x:Key="DialogEdgeBrush" Color="Transparent" />
+      <SolidColorBrush x:Key="SidebarEdgeBrush" Color="Transparent" />
       <StaticResource x:Key="TextControlBackground" ResourceKey="SurfaceBrush" />
       <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="SurfaceBrush" />
       <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="SurfaceBrush" />
@@ -78,6 +91,7 @@
       <SolidColorBrush x:Key="AccentSoftBrush" Color="#E9F7EB" />
       <SolidColorBrush x:Key="SelectionBrush" Color="#E3E3E3" />
       <SolidColorBrush x:Key="FocusBrush" Color="#24602D" />
+      <SolidColorBrush x:Key="OnMediaFocusBrush" Color="#B9E9C0" />
       <SolidColorBrush x:Key="OkBrush" Color="#454545" />
       <SolidColorBrush x:Key="WarnBrush" Color="#B45309" />
       <SolidColorBrush x:Key="DangerBrush" Color="#C62828" />
@@ -94,8 +108,20 @@
       <SolidColorBrush x:Key="TintOrangeBrush" Color="#FCEADB" />
       <SolidColorBrush x:Key="TintGreenBrush" Color="#E5F3E7" />
       <SolidColorBrush x:Key="TintBlueBrush" Color="#E3ECFA" />
+      <SolidColorBrush x:Key="TintYellowBrush" Color="#FBF1D0" />
+      <SolidColorBrush x:Key="StatsBandBrush" Color="#BDBDBD" />
+      <SolidColorBrush x:Key="StatsRowBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="StatsRowBlueBrush" Color="#F7FAFE" />
+      <SolidColorBrush x:Key="StatsRowOrangeBrush" Color="#FFFAF5" />
+      <SolidColorBrush x:Key="StatsRowMineBrush" Color="#DDF0E0" />
+      <SolidColorBrush x:Key="StatsRowHoverBrush" Color="#000000" Opacity="0.04" />
+      <SolidColorBrush x:Key="StatsFadedBlueBrush" Color="#A9C3E8" />
+      <SolidColorBrush x:Key="StatsFadedOrangeBrush" Color="#E2BC99" />
+      <SolidColorBrush x:Key="StatsAreaBlueBrush" Color="#1E5BB8" Opacity="0.16" />
+      <SolidColorBrush x:Key="StatsAreaOrangeBrush" Color="#9A4700" Opacity="0.16" />
       <SolidColorBrush x:Key="VeilBrush" Color="#171717" Opacity="0.4" />
       <SolidColorBrush x:Key="DialogEdgeBrush" Color="Transparent" />
+      <SolidColorBrush x:Key="SidebarEdgeBrush" Color="Transparent" />
       <StaticResource x:Key="TextControlBackground" ResourceKey="SurfaceBrush" />
       <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="SurfaceBrush" />
       <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="SurfaceBrush" />
@@ -120,9 +146,11 @@
       <SolidColorBrush x:Key="BorderBrush" Color="#AFAFAF" />
       <SolidColorBrush x:Key="BorderStrongBrush" Color="#AFAFAF" />
       <SolidColorBrush x:Key="DialogEdgeBrush" Color="#AFAFAF" />
+      <SolidColorBrush x:Key="SidebarEdgeBrush" Color="#AFAFAF" />
       <SolidColorBrush x:Key="TextSecondaryBrush" Color="#C8C8C8" />
       <SolidColorBrush x:Key="TextMutedBrush" Color="#B4B4B4" />
       <SolidColorBrush x:Key="FocusBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="OnMediaFocusBrush" Color="#FFFFFF" />
       <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="FocusBrush" />
       <Thickness x:Key="FocusRingThickness">4</Thickness>
       <Thickness x:Key="FocusRingOutset">-6</Thickness>
@@ -131,6 +159,7 @@
       <SolidColorBrush x:Key="BorderBrush" Color="#4B4B4B" />
       <SolidColorBrush x:Key="BorderStrongBrush" Color="#4B4B4B" />
       <SolidColorBrush x:Key="DialogEdgeBrush" Color="#4B4B4B" />
+      <SolidColorBrush x:Key="SidebarEdgeBrush" Color="#4B4B4B" />
       <SolidColorBrush x:Key="TextSecondaryBrush" Color="#2E2E2E" />
       <SolidColorBrush x:Key="TextMutedBrush" Color="#454545" />
       <SolidColorBrush x:Key="TextRedBrush" Color="#9B1C1C" />
@@ -141,6 +170,7 @@
       <SolidColorBrush x:Key="TextPurpleBrush" Color="#4E2A8A" />
       <SolidColorBrush x:Key="TextPinkBrush" Color="#841F50" />
       <SolidColorBrush x:Key="FocusBrush" Color="#000000" />
+      <SolidColorBrush x:Key="OnMediaFocusBrush" Color="#FFFFFF" />
       <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="FocusBrush" />
       <Thickness x:Key="FocusRingThickness">4</Thickness>
       <Thickness x:Key="FocusRingOutset">-6</Thickness>
@@ -159,6 +189,7 @@
   <SolidColorBrush x:Key="PreviewLightInkBrush" Color="#171717" />
 
   <Thickness x:Key="FocusableTextInset">4,0</Thickness>
+  <Thickness x:Key="FocusableTextOutdent">-4,0</Thickness>
   <Thickness x:Key="FocusableTextRingOutset">0,-4</Thickness>
 
   <CornerRadius x:Key="RadiusControl">6</CornerRadius>
@@ -268,16 +299,15 @@
   <x:Double x:Key="DualMarkCellWidth">52</x:Double>
   <x:Double x:Key="DualMarkArrowWidth">16</x:Double>
   <x:Double x:Key="DualMarkHeaderWidth">68</x:Double>
-  <x:Double x:Key="ResultListMaxHeight">100</x:Double>
   <x:Double x:Key="GripWidth">24</x:Double>
-  <x:Double x:Key="ColumnPositionWidth">48</x:Double>
   <x:Double x:Key="ListNumberWidth">56</x:Double>
   <Thickness x:Key="DeactivatedGap">0,40,0,0</Thickness>
   <Thickness x:Key="DeactivatedTitle">0,-30,0,0</Thickness>
   <x:Double x:Key="ListThumbWidth">64</x:Double>
   <x:Double x:Key="ListThumbHeight">36</x:Double>
-  <x:Double x:Key="ListTagWidth">120</x:Double>
-  <x:Double x:Key="ListConflictWidth">220</x:Double>
+  <x:Double x:Key="LoadOrderThumbWidth">160</x:Double>
+  <x:Double x:Key="LoadOrderThumbHeight">90</x:Double>
+  <Thickness x:Key="LoadOrderAboutGap">0,8,0,0</Thickness>
   <x:Double x:Key="ListActionWidth">160</x:Double>
   <x:Double x:Key="ListArrowsWidth">64</x:Double>
   <x:Double x:Key="PortraitOptionMinWidth">300</x:Double>
@@ -287,8 +317,7 @@
   <Thickness x:Key="OverlapFootPadding">16,12</Thickness>
   <Thickness x:Key="MenuRuleMargin">4,4</Thickness>
   <Thickness x:Key="SkeletonShortLine">0,0,96,0</Thickness>
-  <GridLength x:Key="ProfileListWidth">260</GridLength>
-  <GridLength x:Key="ToolIndexWidth">200</GridLength>
+  <GridLength x:Key="ProfileListWidth">340</GridLength>
   <Thickness x:Key="RowBlockPadding">0,12</Thickness>
   <x:Double x:Key="CandidateListMaxHeight">160</x:Double>
   <x:Double x:Key="RecoveryListMaxHeight">256</x:Double>
@@ -296,6 +325,13 @@
   <x:Double x:Key="StackedRowHeight">56</x:Double>
   <x:Double x:Key="ActionFootMaxHeight">176</x:Double>
   <x:Double x:Key="ActivityMaxWidth">1200</x:Double>
+  <x:Double x:Key="SettingsFaceSize">36</x:Double>
+  <x:Double x:Key="SettingsGroupFaceSize">48</x:Double>
+  <Thickness x:Key="SettingsRowPadding">12,9</Thickness>
+  <Thickness x:Key="SettingsHeadingGap">2,10,0,6</Thickness>
+  <x:Double x:Key="SettingsPreviewWidth">80</x:Double>
+  <x:Double x:Key="SettingsPreviewCheckSize">16</x:Double>
+  <x:Double x:Key="SettingsShareBarHeight">12</x:Double>
   <x:Double x:Key="LicenseTextMaxHeight">320</x:Double>
 
   <x:Double x:Key="IconStroke">1.5</x:Double>
@@ -317,6 +353,12 @@
   <Thickness x:Key="CollectionActionsGap">0,16,-8,-8</Thickness>
   <Thickness x:Key="CardActionMargin">0,0,12,12</Thickness>
   <Thickness x:Key="CardFootGap">0,6,0,0</Thickness>
+  <x:Double x:Key="SoundWaveWidth">166</x:Double>
+  <x:Double x:Key="SoundWaveHeight">80</x:Double>
+  <x:Double x:Key="SoundWaveStroke">2.5</x:Double>
+  <Thickness x:Key="SoundWaveMargin">16</Thickness>
+  <Thickness x:Key="SoundFailureMargin">12,0</Thickness>
+  <x:Double x:Key="SoundButtonMinWidth">112</x:Double>
   <Thickness x:Key="CardTagPadding">8,3</Thickness>
   <Thickness x:Key="CardTagHeadGap">0,0,4,0</Thickness>
   <CornerRadius x:Key="RadiusCardState">16</CornerRadius>
@@ -326,6 +368,9 @@
   <x:Double x:Key="DropdownTextMaxWidth">160</x:Double>
   <x:Double x:Key="ChipHeight">28</x:Double>
   <x:Double x:Key="FooterButtonHeight">24</x:Double>
+  <Thickness x:Key="FooterRise">0,-4,0,0</Thickness>
+  <Thickness x:Key="FooterReach">0,0,0,-16</Thickness>
+  <Thickness x:Key="FooterReachNarrow">0,0,0,-8</Thickness>
   <Thickness x:Key="DropdownIconGap">0,0,8,0</Thickness>
   <Thickness x:Key="DropdownArrowGap">8,0,0,0</Thickness>
   <Thickness x:Key="SortTabsMargin">0,4,0,0</Thickness>
@@ -346,6 +391,7 @@
   <x:Double x:Key="DetailMaxWidth">1360</x:Double>
   <Thickness x:Key="SectionCardPadding">20</Thickness>
   <x:Double x:Key="ControlHeightLarge">40</x:Double>
+  <x:Double x:Key="ActionPlateHeight">48</x:Double>
   <x:Double x:Key="StatPlateSize">32</x:Double>
   <x:Double x:Key="AvatarSize">32</x:Double>
   <CornerRadius x:Key="RadiusAvatar">16</CornerRadius>
@@ -355,8 +401,11 @@
   <x:Double x:Key="GalleryThumbWidth">96</x:Double>
   <x:Double x:Key="GalleryThumbHeight">54</x:Double>
   <Thickness x:Key="GalleryStripRoom">4</Thickness>
+  <Thickness x:Key="GalleryStripOutdent">-4,0</Thickness>
   <x:Double x:Key="GalleryArrowSize">32</x:Double>
   <Thickness x:Key="GalleryArrowInset">12</Thickness>
+  <Thickness x:Key="GalleryWordsInset">52,16</Thickness>
+  <Thickness x:Key="FocusRingGap">2</Thickness>
   <Thickness x:Key="LibraryCardBodyPadding">12,10,12,0</Thickness>
   <Thickness x:Key="LibraryCardFootPadding">12,4,12,12</Thickness>
   <Thickness x:Key="BareSwitchMargin">0,0,-8,0</Thickness>
@@ -377,10 +426,12 @@
   <x:Double x:Key="EmptyPlateIcon">40</x:Double>
   <x:Double x:Key="DropStripHeight">72</x:Double>
   <x:Double x:Key="DropEdgeRadius">12</x:Double>
-  <x:Double x:Key="LibraryPageAsideWidth">400</x:Double>
-  <Thickness x:Key="PageAsidePadding">20,0</Thickness>
-  <Thickness x:Key="PageAsideGap">24,0,0,0</Thickness>
   <Thickness x:Key="NotePadding">0,12,0,0</Thickness>
+  <x:Double x:Key="FileTileMinWidth">240</x:Double>
+  <x:Double x:Key="FileTileMinHeight">212</x:Double>
+  <x:Double x:Key="FileTileCompactHeight">160</x:Double>
+  <x:Int32 x:Key="FileTileMaxColumns">4</x:Int32>
+  <Thickness x:Key="FileTileAsideGap">8,0,0,0</Thickness>
   <Thickness x:Key="ListScrollMargin">0,0,12,0</Thickness>
   <Thickness x:Key="StackedRowMargin">0,8,0,0</Thickness>
   <x:Double x:Key="DimmedOpacity">0.4</x:Double>
@@ -390,10 +441,19 @@
   <CornerRadius x:Key="RadiusSwitch">10</CornerRadius>
   <Thickness x:Key="SwitchKnobInset">3,0</Thickness>
 
-  <Thickness x:Key="PaneInsetLeft">16,0,0,0</Thickness>
-  <Thickness x:Key="PaneInsetTop">0,12,0,0</Thickness>
-  <x:Double x:Key="ProfileListStackedHeight">196</x:Double>
-  <x:Double x:Key="RevisionColumnWidth">232</x:Double>
+  <x:Double x:Key="ProfileListStackedHeight">236</x:Double>
+  <Thickness x:Key="ProfileListOutset">-6,-6,-12,-6</Thickness>
+  <Thickness x:Key="ProfileListInset">6,6,12,6</Thickness>
+  <x:Double x:Key="ProfileTileSize">60</x:Double>
+  <x:Double x:Key="ProfileTileGap">2</x:Double>
+  <Thickness x:Key="ProfileRowPadding">8</Thickness>
+  <x:Double x:Key="ProfileCoverWidth">440</x:Double>
+  <Thickness x:Key="ProfileCoverOutset">0,0,-30,0</Thickness>
+  <Thickness x:Key="ProfileBannerInset">20,16,16,16</Thickness>
+  <x:Double x:Key="ProfileModCardWidth">160</x:Double>
+  <Thickness x:Key="ProfileModFootPadding">12,4,12,10</Thickness>
+  <Thickness x:Key="ProfileAlwaysPadding">5,5,12,5</Thickness>
+  <x:Double x:Key="ProfileAlwaysMaxWidth">260</x:Double>
   <Thickness x:Key="ScrollbarRoom">0,0,12,0</Thickness>
   <x:Double x:Key="ActivityRowsMaxHeight">624</x:Double>
   <x:Double x:Key="ActivityThumbWidth">128</x:Double>
@@ -410,6 +470,7 @@
 
   <SolidColorBrush x:Key="MediaPlateBrush" Color="#000000" Opacity="0.66" />
   <SolidColorBrush x:Key="OnMediaBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="OnMediaMutedBrush" Color="#C8C8C8" />
   <SolidColorBrush x:Key="OnMediaGreenBrush" Color="#7FD99A" />
   <SolidColorBrush x:Key="OnMediaRedBrush" Color="#FF8A80" />
   <SolidColorBrush x:Key="WindowCloseBrush" Color="#E22A27" />
@@ -438,21 +499,21 @@
     <GradientStop Offset="1" Color="#33161616" />
   </LinearGradientBrush>
   <LinearGradientBrush x:Key="StatsHeroVeilBrush" StartPoint="0%,0%" EndPoint="100%,0%">
-    <GradientStop Offset="0.36" Color="#FF161616" />
-    <GradientStop Offset="0.62" Color="#73161616" />
-    <GradientStop Offset="0.85" Color="#1A161616" />
+    <GradientStop Offset="0.34" Color="#FF161616" />
+    <GradientStop Offset="0.66" Color="#80161616" />
+    <GradientStop Offset="1" Color="#26161616" />
   </LinearGradientBrush>
-  <LinearGradientBrush x:Key="StatsBannerHeroMask" StartPoint="0%,0%" EndPoint="100%,0%">
-    <GradientStop Offset="0" Color="#00000000" />
-    <GradientStop Offset="0.16" Color="#FF000000" />
-    <GradientStop Offset="0.86" Color="#FF000000" />
-    <GradientStop Offset="1" Color="#00000000" />
+  <LinearGradientBrush x:Key="ProfileVeilBrush" StartPoint="0%,0%" EndPoint="100%,0%">
+    <GradientStop Offset="0.42" Color="#FF161616" />
+    <GradientStop Offset="0.72" Color="#B3161616" />
+    <GradientStop Offset="1" Color="#26161616" />
   </LinearGradientBrush>
+  <LinearGradientBrush x:Key="StatsMatchVeilBrush" StartPoint="0%,0%" EndPoint="100%,0%">
+    <GradientStop Offset="0.3" Color="#FF161616" />
+    <GradientStop Offset="1" Color="#B8161616" />
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="StatsMediaLineBrush" Color="#FFFFFF" Opacity="0.16" />
   <SolidColorBrush x:Key="StatsBannerStripBrush" Color="#99000000" />
-  <LinearGradientBrush x:Key="StatsPortraitMask" StartPoint="0%,0%" EndPoint="100%,0%">
-    <GradientStop Offset="0" Color="#00000000" />
-    <GradientStop Offset="0.5" Color="#FF000000" />
-  </LinearGradientBrush>
 
   <Thickness x:Key="OverlayFootPadding">0,12,0,0</Thickness>
   <x:Double x:Key="ReasonMaxWidth">360</x:Double>
@@ -460,13 +521,9 @@
   <x:Double x:Key="RecoveryFilesMaxHeight">233</x:Double>
   <Thickness x:Key="DisclosureOutdent">-8,0,0,0</Thickness>
 
-  <x:Double x:Key="ChoiceTileWidth">168</x:Double>
-  <x:Double x:Key="ChoiceArtHeight">76</x:Double>
-  <x:Double x:Key="ChoiceCheckSize">20</x:Double>
-  <x:Double x:Key="ChoiceGlyphSize">28</x:Double>
-  <Thickness x:Key="ChoiceCheckMargin">0,0,8,7</Thickness>
-  <Thickness x:Key="ChoiceLabelRoom">0,0,28,0</Thickness>
   <CornerRadius x:Key="RadiusBadge">10</CornerRadius>
+  <x:Double x:Key="ChoiceArtWidth">152</x:Double>
+  <x:Double x:Key="ChoiceArtHeight">76</x:Double>
   <GridLength x:Key="ChoicePreviewShellWidth">36</GridLength>
   <x:Double x:Key="ChoicePreviewLineHeight">4</x:Double>
   <x:Double x:Key="ChoicePreviewTitleWidth">40</x:Double>
@@ -478,46 +535,137 @@
   <Thickness x:Key="ChoicePreviewShellInset">6,10,6,0</Thickness>
   <CornerRadius x:Key="RadiusPreviewLine">2</CornerRadius>
 
-  <x:Double x:Key="StatsBannerHeight">280</x:Double>
-  <x:Double x:Key="StatsMatchHeaderHeight">196</x:Double>
-  <x:Double x:Key="StatsBannerArtWidth">840</x:Double>
-  <x:Double x:Key="StatsBannerHeroHeight">212</x:Double>
-  <Thickness x:Key="StatsBannerHeroInset">0,8,8,0</Thickness>
-  <Thickness x:Key="StatsBannerTextInset">20,20,0,20</Thickness>
-  <Thickness x:Key="StatsBannerActionsInset">0,16,16,0</Thickness>
-  <x:Double x:Key="StatsBannerStripHeight">60</x:Double>
-  <x:Double x:Key="StatsAvatarSize">96</x:Double>
-  <CornerRadius x:Key="RadiusStatsAvatar">48</CornerRadius>
+  <x:Double x:Key="StatsBannerHeight">196</x:Double>
+  <x:Double x:Key="StatsBannerTopHeight">128</x:Double>
+  <x:Double x:Key="StatsMatchHeaderHeight">96</x:Double>
+  <x:Double x:Key="StatsMatchHeadSize">62</x:Double>
+  <Thickness x:Key="StatsMatchHeaderPadding">24,10,8,10</Thickness>
+  <x:Double x:Key="StatsBannerArtWidth">900</x:Double>
+  <Thickness x:Key="StatsBannerTextInset">24,12,0,12</Thickness>
+  <Thickness x:Key="StatsBannerActionsInset">0,14,16,0</Thickness>
+  <x:Double x:Key="StatsBannerStripHeight">68</x:Double>
+  <x:Double x:Key="StatsAvatarSize">76</x:Double>
+  <CornerRadius x:Key="RadiusStatsAvatar">14</CornerRadius>
   <x:Double x:Key="StatsAccountsMinWidth">280</x:Double>
   <x:Double x:Key="StatsWaitingCardHeight">320</x:Double>
   <Thickness x:Key="StatsResultsInset">0,-12,0,0</Thickness>
-  <x:Double x:Key="StatsFormHeight">168</x:Double>
+  <x:Double x:Key="StatsFormHeight">236</x:Double>
+  <x:Double x:Key="StatsFormGutter">48</x:Double>
+  <Thickness x:Key="StatsFormInset">48,0,0,0</Thickness>
   <x:Double x:Key="StatsStripHeight">34</x:Double>
-  <x:Double x:Key="StatsSmallStripHeight">16</x:Double>
-  <x:Double x:Key="StatsSparkHeight">40</x:Double>
-  <x:Double x:Key="StatsRingSize">52</x:Double>
-  <x:Double x:Key="StatsSpotlightHeight">150</x:Double>
-  <x:Double x:Key="StatsLeadHeight">240</x:Double>
+  <x:Double x:Key="StatsSmallStripHeight">22</x:Double>
+  <x:Double x:Key="StatsSparkHeight">30</x:Double>
+  <x:Double x:Key="StatsSpotlightHeight">128</x:Double>
+  <x:Double x:Key="StatsSpotlightHeadSize">46</x:Double>
+  <x:Double x:Key="StatsHeroBannerHeight">112</x:Double>
+  <x:Double x:Key="StatsLeadHeight">236</x:Double>
+  <x:Double x:Key="StatsMinuteWidth">300</x:Double>
+  <x:Double x:Key="StatsObjectiveSize">20</x:Double>
+  <x:Double x:Key="StatsKillsHeight">26</x:Double>
+  <x:Double x:Key="StatsMarkHeadSize">24</x:Double>
+  <x:Double x:Key="StatsEventHeight">36</x:Double>
+  <x:Double x:Key="StatsPlaceStripHeight">14</x:Double>
+  <x:Double x:Key="StatsPurchaseSize">38</x:Double>
+  <x:Double x:Key="StatsPurchaseMarkSize">16</x:Double>
+  <Thickness x:Key="StatsPurchaseMarkOutset">0,-5,-4,0</Thickness>
+  <x:Double x:Key="StatsAbilitySize">26</x:Double>
+  <x:Double x:Key="StatsAbilityCellSize">22</x:Double>
+  <Thickness x:Key="StatsAbilityPadding">3</Thickness>
+  <x:Double x:Key="StatsAbilitiesHeight">122</x:Double>
+  <x:Double x:Key="StatsDuelWidth">42</x:Double>
+  <x:Double x:Key="StatsDuelHeight">26</x:Double>
+  <x:Double x:Key="StatsNumberRowHeight">30</x:Double>
+  <x:Double x:Key="StatsCellGap">3</x:Double>
+  <x:Double x:Key="StatsSwatchSize">10</x:Double>
+  <Thickness x:Key="StatsRingThickness">1.5</Thickness>
+  <Thickness x:Key="StatsHeadRingThickness">2</Thickness>
+  <Thickness x:Key="StatsTeamPadding">10</Thickness>
+  <Thickness x:Key="StatsRowPadding">10</Thickness>
+  <Thickness x:Key="StatsRowGap">0,0,0,8</Thickness>
+  <Thickness x:Key="StatsRowItemsInset">44,0,0,0</Thickness>
+  <Thickness x:Key="StatsDetailPadding">12,2,12,14</Thickness>
+  <Thickness x:Key="StatsFigurePadding">18,0</Thickness>
+  <Thickness x:Key="StatsTagPadding">8,1</Thickness>
+  <Thickness x:Key="StatsTeamHeaderGap">10,4,10,8</Thickness>
+  <Thickness x:Key="StatsColumnsInset">12,0,12,8</Thickness>
+  <Thickness x:Key="StatsChosenOutset">-2</Thickness>
+  <Thickness x:Key="StatsEventPadding">12,6</Thickness>
+  <Thickness x:Key="StatsCornerInset">70,4,6,24</Thickness>
+  <CornerRadius x:Key="RadiusStatsTeam">14</CornerRadius>
+  <CornerRadius x:Key="RadiusStatsSwitchItem">7</CornerRadius>
+  <Thickness x:Key="StatsSwitchPadding">3</Thickness>
+  <Thickness x:Key="StatsSwitchItemPadding">14,0</Thickness>
+  <Thickness x:Key="OptionSwitchItemPadding">12,0</Thickness>
+  <x:Double x:Key="StatsSwitchItemHeight">30</x:Double>
   <x:Double x:Key="StatsTrackHeight">20</x:Double>
   <x:Double x:Key="StatsBarHeight">6</x:Double>
   <x:Double x:Key="StatsHeadSize">36</x:Double>
+  <x:Double x:Key="StatsRowHeadSize">34</x:Double>
+  <x:Double x:Key="StatsFaceSize">32</x:Double>
   <x:Double x:Key="StatsSmallHeadSize">28</x:Double>
-  <x:Double x:Key="StatsItemSize">20</x:Double>
-  <x:Double x:Key="StatsBuildItemSize">32</x:Double>
-  <x:Double x:Key="StatsSessionHeight">122</x:Double>
-  <x:Double x:Key="StatsRankHeight">64</x:Double>
-  <x:Double x:Key="StatsPortraitWidth">96</x:Double>
-  <x:Double x:Key="StatsPortraitHeight">120</x:Double>
-  <x:Double x:Key="StatsMarkWidth">10</x:Double>
-  <x:Double x:Key="StatsTrackWidth">120</x:Double>
+  <x:Double x:Key="StatsItemSize">22</x:Double>
+  <x:Double x:Key="StatsBuildItemSize">40</x:Double>
+  <x:Double x:Key="StatsSessionHeight">96</x:Double>
+  <x:Double x:Key="StatsRankHeight">92</x:Double>
+  <CornerRadius x:Key="RadiusStatsRow">10</CornerRadius>
+  <x:Double x:Key="StatsRowSpacing">6</x:Double>
+  <Thickness x:Key="StatsPlatePadding">10,7</Thickness>
+  <Thickness x:Key="StatsColumnsPadding">10,0</Thickness>
+  <Thickness x:Key="StatsTightFigurePadding">14,0</Thickness>
+  <Thickness x:Key="StatsFlushFigurePadding">0,0,14,0</Thickness>
+  <x:Double x:Key="StatsEdgeWidth">4</x:Double>
+  <x:Double x:Key="StatsMarkHeight">11</x:Double>
+  <x:Double x:Key="StatsMarkStroke">2</x:Double>
+  <x:Double x:Key="StatsHalfStroke">1</x:Double>
+  <x:Double x:Key="StatsBandSample">16</x:Double>
   <x:Double x:Key="StatsResultsMaxHeight">320</x:Double>
   <Thickness x:Key="StatsNoteGap">0,4,0,0</Thickness>
+  <Thickness x:Key="StatsNestedMargin">12,0,0,0</Thickness>
+  <Thickness x:Key="StatsFootNoteGap">0,12,0,0</Thickness>
   <Thickness x:Key="StatsHeaderReserve">130,0</Thickness>
   <Thickness x:Key="StatsHeaderGap">0,0,0,16</Thickness>
-  <Thickness x:Key="StatsHeaderRowGap">0,0,0,4</Thickness>
-  <Thickness x:Key="StatsStripPadding">20,0,12,0</Thickness>
-  <Thickness x:Key="StatsStripTopPadding">8,8,8,0</Thickness>
-  <Thickness x:Key="StatsStripFiguresGap">0,6</Thickness>
-  <Thickness x:Key="Pad3H">12,0</Thickness>
-  <x:Double x:Key="StatsHeroBarWidth">72</x:Double>
+  <x:Double x:Key="StatsStripLabelWidth">96</x:Double>
+  <Thickness x:Key="StatsStripPadding">24,0,0,0</Thickness>
+  <Thickness x:Key="StatsStripTopPadding">18,8,8,0</Thickness>
+  <Thickness x:Key="StatsStripFiguresGap">0,8</Thickness>
+  <Thickness x:Key="StatsMainSwitchPadding">18,0</Thickness>
+  <x:Double x:Key="StatsMainSwitchHeight">36</x:Double>
+  <x:Double x:Key="StatsHeroBarWidth">84</x:Double>
+  <x:Double x:Key="StatsRivalStripWidth">100</x:Double>
+  <x:Double x:Key="StatsDayStripWidth">60</x:Double>
+
+  <Thickness x:Key="HomeStatusPadding">14,0,10,0</Thickness>
+  <Thickness x:Key="HomeStatusDotGap">4,0</Thickness>
+  <Thickness x:Key="HomeWaitingPadding">10,0</Thickness>
+  <Thickness x:Key="HomeWaitingGap">0,0,0,10</Thickness>
+  <x:Double x:Key="HomeWaitingMinHeight">72</x:Double>
+  <x:Double x:Key="HomePageRoom">186</x:Double>
+  <x:Double x:Key="HomeToolSize">34</x:Double>
+  <x:Double x:Key="HomeBannerHeight">300</x:Double>
+  <x:Double x:Key="HomeBannerImageMinWidth">640</x:Double>
+  <x:Double x:Key="HomeBannerImageMaxWidth">800</x:Double>
+  <x:Double x:Key="HomeBannerTextWidth">560</x:Double>
+  <Thickness x:Key="HomeBannerTextInset">24,0</Thickness>
+  <Thickness x:Key="HomeBannerTitleGap">0,10,0,16</Thickness>
+  <x:Double x:Key="HomeBannerButtonHeight">38</x:Double>
+  <Thickness x:Key="HomeDownloadPadding">18,0</Thickness>
+  <Thickness x:Key="HomePagePadding">14,0</Thickness>
+  <x:Double x:Key="HomeBadgeHeight">28</x:Double>
+  <x:Double x:Key="HomeBadgeHeadSize">22</x:Double>
+  <Thickness x:Key="HomeBadgePadding">5,0,11,0</Thickness>
+  <x:Double x:Key="HomeTabHeight">41</x:Double>
+  <x:Double x:Key="HomeTabGap">10</x:Double>
+  <x:Double x:Key="HomeTabLineHeight">3</x:Double>
+  <Thickness x:Key="HomeTabPadding">2,8,2,6</Thickness>
+  <x:Double x:Key="HomeHeroSearchWidth">216</x:Double>
+  <x:Double x:Key="HomeHeroMinWidth">140</x:Double>
+  <x:Double x:Key="HomeHeroRatio">0.736842105</x:Double>
+  <x:Double x:Key="HomeHeroHeadSize">84</x:Double>
+  <Thickness x:Key="HomeHeroHeadLift">0,0,0,36</Thickness>
+  <Thickness x:Key="HomeHeroNameInset">12,0,10,10</Thickness>
+  <Thickness x:Key="HomeHeroContour">2</Thickness>
+  <LinearGradientBrush x:Key="HomeHeroVeilBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0.52" Color="#00000000" />
+    <GradientStop Offset="1" Color="#E0000000" />
+  </LinearGradientBrush>
 </ResourceDictionary>

@@ -1,0 +1,85 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:stats="using:FrogLock.Desktop.Features.Stats"
+             xmlns:config="using:FrogLock.Desktop.Features.Config"
+             x:Class="FrogLock.Desktop.Features.Config.SettingView"
+             x:DataType="config:SettingViewModel">
+  <UserControl.Styles>
+    <Style Selector="Border.plate.command WrapPanel.names, Border.plate.setting StackPanel.names">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+  </UserControl.Styles>
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://FrogLock.Desktop/Features/Stats/StatsTemplates.axaml" />
+        <ResourceInclude Source="avares://FrogLock.Desktop/Features/Config/ConfigTemplates.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <StackPanel Spacing="{DynamicResource Space3}">
+    <ContentControl Content="{Binding Command}" ContentTemplate="{StaticResource CommandPlate}" IsVisible="{Binding Command, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    <ContentControl Content="{Binding Engine}" ContentTemplate="{StaticResource EnginePlate}" IsVisible="{Binding Engine, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    <TextBlock Classes="line" TextWrapping="Wrap" Text="{Binding Engine.What}" IsVisible="{Binding Engine.What, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue=False}" />
+    <TextBlock Classes="line" TextWrapping="Wrap" Text="{Binding Engine.Stock}" IsVisible="{Binding Engine, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    <TextBlock Classes="line" TextWrapping="Wrap" Text="{Binding Body}" IsVisible="{Binding Body, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+    <StackPanel Name="WhoElse" Spacing="{DynamicResource Space2}" Grid.IsSharedSizeScope="True">
+      <WrapPanel ItemSpacing="{DynamicResource Space2}" IsVisible="{Binding HasSetters}">
+        <TextBlock Classes="block-title" TextWrapping="Wrap" Text="{x:Static loc:Strings.Config_WhoElse}" />
+        <TextBlock Classes="sub" VerticalAlignment="Bottom" Text="{x:Static loc:Strings.Config_YoursWins}" IsVisible="{Binding ShowsYoursWins}" />
+      </WrapPanel>
+      <Border Padding="{DynamicResource StatsEventPadding}" IsVisible="{Binding HasSetters}">
+        <Grid ColumnSpacing="{DynamicResource Space2}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" SharedSizeGroup="Value" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" SharedSizeGroup="View" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Classes="column head" Text="{x:Static loc:Strings.Config_ColumnWho}" />
+          <TextBlock Grid.Column="1" Classes="column head" Text="{x:Static loc:Strings.Config_ColumnItsValue}" />
+          <TextBlock Grid.Column="2" Classes="column head" Text="{x:Static loc:Strings.Config_ColumnWhat}" />
+        </Grid>
+      </Border>
+      <ItemsControl Name="Setters" ItemsSource="{Binding Setters}" ItemsPanel="{StaticResource PlateRows}" IsVisible="{Binding HasSetters}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="config:SettingSetterRow">
+            <Border Classes="plate">
+              <Grid ColumnSpacing="{DynamicResource Space2}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" SharedSizeGroup="Value" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" SharedSizeGroup="View" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
+                  <TextBlock Classes="who" Text="{Binding Setter.Name}" />
+                  <Border Classes="tag soft" HorizontalAlignment="Left" IsVisible="{Binding Setter.IsInUse}">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                      <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconCheck}" /></Viewbox>
+                      <TextBlock Text="{x:Static loc:Strings.Config_InUse}" />
+                    </StackPanel>
+                  </Border>
+                </StackPanel>
+                <TextBlock Grid.Column="1" Classes="number" VerticalAlignment="Center" Text="{Binding Setter.Value}" />
+                <TextBlock Grid.Column="2" Classes="line" VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding Setter.What}" />
+                <Button Grid.Column="3" Classes="see-all" VerticalAlignment="Center" Content="{x:Static loc:Strings.Config_View}" IsVisible="{Binding IsPreset}"
+                        Command="{Binding $parent[config:SettingView].((config:SettingViewModel)DataContext).ViewCommand}" CommandParameter="{Binding}"
+                        AutomationProperties.Name="{Binding ViewName}" />
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <TextBlock Name="OthersLine" Classes="line muted" TextWrapping="Wrap" Text="{Binding OthersText}" IsVisible="{Binding OthersText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    </StackPanel>
+
+    <DockPanel Classes="note" IsVisible="{Binding Footer, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconInfo}" /></Viewbox>
+      <TextBlock Text="{Binding Footer}" />
+    </DockPanel>
+  </StackPanel>
+</UserControl>

@@ -21,6 +21,8 @@ public sealed partial class RecoveryState : ObservableObject
     private readonly SemaphoreSlim _gate = new(1, 1);
     private int _checks;
 
+    private GameRunState? _checkedWith;
+
     public RecoveryState(InstallationState installations, ProbeGameState probe, IOperationLog log, OperationQueue queue, ILogger<RecoveryState> logger)
     {
         _installations = installations;
@@ -32,6 +34,10 @@ public sealed partial class RecoveryState : ObservableObject
             if (e.PropertyName == nameof(InstallationState.Selected))
             {
                 Status = null;
+                Checking = CheckAsync(CancellationToken.None);
+            }
+            else if (e.PropertyName == nameof(InstallationState.Capabilities) && MayGoOn)
+            {
                 Checking = CheckAsync(CancellationToken.None);
             }
         };
@@ -59,6 +65,11 @@ public sealed partial class RecoveryState : ObservableObject
     [ObservableProperty]
     public partial string? Result { get; private set; }
 
+    [ObservableProperty]
+    public partial string? ConfigKeptAt { get; private set; }
+
+    public bool AwaitsConfigPermission { get; private set; }
+
     public bool IsPending => Status is { PausesApplyAndPlay: true };
 
     public bool PausesApplyAndPlay => _installations.Selected is not null && (Status is null || Status.PausesApplyAndPlay);
@@ -66,6 +77,9 @@ public sealed partial class RecoveryState : ObservableObject
     public string? PauseReason => !PausesApplyAndPlay ? null
         : Status is null ? Strings.Shell_CheckingWhetherAnOperationWas
         : Strings.Shell_AnOperationWasLeftHalffinished;
+
+    private bool MayGoOn => Status is RecoveryUnavailable { Obstacle: RecoveryObstacle.GameNotClosed } && !IsChecking
+        && _installations.Capabilities.Game is { } game && (game == GameRunState.Closed || game != _checkedWith);
 
     internal Task Checking { get; private set; } = Task.CompletedTask;
 
@@ -86,25 +100,28 @@ public sealed partial class RecoveryState : ObservableObject
 
         try
         {
+            _checkedWith = _installations.Capabilities.Game;
             if (_installations.Selected is not { } selected || _installations.Ports is not { } ports || IsDeploying(selected))
             {
                 return;
             }
 
-            if (choice is null && await Task.Run(() => NeverWritten(ports, _installations.ReadBuild()), cancellationToken))
+            if (choice is null && await Task.Run(() => NeverWritten(ports), cancellationToken))
             {
                 Show(new NothingPending(null));
                 return;
             }
 
+            var config = await Task.Run(() => RecoverConfigAsync(ports, cancellationToken), cancellationToken);
+
             if (WritesBlocked)
             {
-                Show(await Task.Run(() => LookWithoutLock(ports), cancellationToken));
+                Show(await Task.Run(() => Explained(LookWithoutLock(ports), ports, config), cancellationToken));
                 return;
             }
 
             var request = Request(selected, choice, gameClosedDeclared);
-            Show(await Task.Run(() => ports.Recover.ExecuteAsync(request, cancellationToken), cancellationToken));
+            Show(await Task.Run(async () => Explained(await ports.Recover.ExecuteAsync(request, cancellationToken), ports, config), cancellationToken));
         }
         finally
         {
@@ -115,6 +132,52 @@ public sealed partial class RecoveryState : ObservableObject
 
     private bool WritesBlocked =>
         _installations.Capabilities.Apply.Reason is CapabilityReason.RealInstallationPending or CapabilityReason.SteamLibrariesUnknown;
+
+    private bool ConfigWritesBlocked =>
+        _installations.Capabilities.Config.Reason is CapabilityReason.ConfigPending or CapabilityReason.SteamLibrariesUnknown;
+
+    private async Task<RecoveryUnavailable?> RecoverConfigAsync(InstallationPorts ports, CancellationToken cancellationToken)
+    {
+        if (ConfigWritesBlocked)
+        {
+            return null;
+        }
+
+        try
+        {
+            if (!(WritesBlocked ? ports.Journal.Scan().Any(entry => entry.Status == JournalStatus.Open) : HasOpenConfig(ports)))
+            {
+                return null;
+            }
+
+            var recovery = await ports.RecoverConfig.ExecuteAsync(cancellationToken);
+            if (recovery.KeptAt is { } kept)
+            {
+                Dispatcher.UIThread.Post(() => ConfigKeptAt = kept);
+            }
+
+            return recovery.WaitsForGame ? new RecoveryUnavailable(RecoveryObstacle.GameNotClosed, ports.Tree.ManagedRoot) : null;
+        }
+#pragma warning disable CA1031
+        catch (Exception exception) when (exception is not OperationCanceledException)
+#pragma warning restore CA1031
+        {
+            ConfigNotRecoveredLog(_logger, exception);
+            return new RecoveryUnavailable(RecoveryObstacle.Failed, ports.Tree.ManagedRoot) { Cause = Failure.Of(exception) };
+        }
+    }
+
+    private RecoveryStatus Explained(RecoveryStatus status, InstallationPorts ports, RecoveryUnavailable? config)
+    {
+        var isConfig = status is RecoveryUnavailable { Obstacle: RecoveryObstacle.WritesBlocked } && HasOpenConfig(ports);
+        AwaitsConfigPermission = isConfig && ConfigWritesBlocked;
+        return !isConfig || AwaitsConfigPermission ? status
+            : config ?? new RecoveryUnavailable(RecoveryObstacle.InstallationBusy, ports.Tree.ManagedRoot);
+    }
+
+    private static bool HasOpenConfig(InstallationPorts ports) =>
+        ports.Journal.Scan().Any(entry => entry is { Status: JournalStatus.Open, OperationId: { } operation }
+            && ports.Journal.Read(operation).OfType<ConfigFileRegistered>().Any());
 
     private static RecoveryStatus LookWithoutLock(InstallationPorts ports) =>
         ports.Journal.Scan().Any(entry => entry.Status != JournalStatus.Closed)
@@ -151,8 +214,7 @@ public sealed partial class RecoveryState : ObservableObject
 
     public void DismissResult() => Result = null;
 
-    private static bool NeverWritten(InstallationPorts ports, string build) =>
-        ports.Journal.Scan().Count == 0 && ports.Tree.Observe(build).Manifest is null;
+    private static bool NeverWritten(InstallationPorts ports) => ports.Journal.Scan().Count == 0 && ports.Tree.ReadManifest() is null;
 
     private bool IsDeploying(SelectedInstallation selected) =>
         _log.Unfinished().Any(operation => operation.Kind.WritesGame && operation.InstallationId == selected.Id.ToString());
@@ -183,6 +245,9 @@ public sealed partial class RecoveryState : ObservableObject
             Strings.Shell_TheHalffinishedOperationWasCompleted,
         _ => Strings.Shell_TheHalffinishedOperationWasClosed,
     };
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "No se pudo cerrar la operación a medias de Config")]
+    private static partial void ConfigNotRecoveredLog(ILogger logger, Exception exception);
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Recuperación: {Status}; Aplicar y Jugar en pausa: {Paused}")]
     private static partial void RecoveryLog(ILogger logger, string status, bool paused);

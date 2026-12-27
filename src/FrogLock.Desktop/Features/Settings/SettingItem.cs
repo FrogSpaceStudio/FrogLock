@@ -1,3 +1,4 @@
+using System.Data.Common;
 using System.Globalization;
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -10,30 +11,73 @@ namespace FrogLock.Desktop.Features.Settings;
 
 public enum SettingsSection
 {
+    General,
+    Look,
     Game,
-    Providers,
-    Downloads,
-    Startup,
-    Appearance,
-    Language,
-    Accessibility,
     Privacy,
-    Security,
-    Updates,
-    About,
+    Storage,
+    App,
 }
 
-public sealed record SectionEntry(SettingsSection Section, string Title, string? Intro = null);
-
-public abstract partial class SettingItem(SettingsSection section, string title, string consequence, string keywords) : ObservableObject
+public sealed partial class SettingsGroup(SettingsSection section, string title, string what, string note, string icon) : ObservableObject
 {
     public SettingsSection Section => section;
 
     public string Title => title;
 
-    public string Consequence => consequence;
+    public string What => what;
+
+    public string Note => note;
+
+    public string Icon => icon;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Spoken))]
+    public partial string Summary { get; internal set; } = "";
+
+    [ObservableProperty]
+    public partial bool NeedsAttention { get; internal set; }
+
+    public string Spoken => $"{Title}. {Summary}";
+}
+
+public abstract partial class SettingItem(SettingsSection section, string title, string line, string keywords) : ObservableObject
+{
+    public SettingsSection Section => section;
+
+    public string Title => title;
+
+    public string Icon { get; init; } = "";
+
+    public string? Heading { get; init; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Spoken))]
+    public partial string Line { get; internal set; } = line;
+
+    protected virtual string? Label => null;
+
+    public string Spoken => string.Join(". ", new[] { Label, Line }.Where(text => !string.IsNullOrEmpty(text)));
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsMore), nameof(CanFoldMore))]
+    public partial string? More { get; internal set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsMore))]
+    public partial bool IsMoreOpen { get; set; }
+
+    public virtual bool IsMorePinned => false;
+
+    public bool ShowsMore => More is not null && (IsMorePinned || IsMoreOpen);
+
+    public bool CanFoldMore => More is not null && !IsMorePinned;
+
+    public string MoreName => Localized.Format(Strings.Settings_MoreAbout, Title);
 
     public string Keywords => keywords;
+
+    internal string Place { get; set; } = "";
 
     [ObservableProperty]
     public partial bool IsRevealed { get; set; }
@@ -43,15 +87,27 @@ public abstract partial class SettingItem(SettingsSection section, string title,
         ArgumentNullException.ThrowIfNull(query);
         var words = query.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         return words.Length > 0 && words.All(word =>
-            new[] { Title, Consequence, Keywords }.Any(text => CultureInfo.CurrentCulture.CompareInfo.IndexOf(text, word, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) >= 0));
+            new[] { Title, Line, More ?? "", Keywords, Place }.Any(text => CultureInfo.CurrentCulture.CompareInfo.IndexOf(text, word, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) >= 0));
     }
+
+    [RelayCommand]
+    private void ToggleMore() => IsMoreOpen = !IsMoreOpen;
 }
 
 public sealed record ChoiceOption(string Text)
 {
     public object? Value { get; init; }
+}
 
-    public string? Mark { get; init; }
+public enum ChoiceKind
+{
+    Switch,
+
+    Segments,
+
+    Previews,
+
+    Menu,
 }
 
 public sealed partial class ChoiceSettingItem : SettingItem
@@ -60,15 +116,22 @@ public sealed partial class ChoiceSettingItem : SettingItem
     private readonly Func<int> _inUse;
     private readonly Func<int, Task> _choose;
     private readonly Func<string?>? _notice;
+    private readonly Func<string> _line;
+    private readonly string? _lineWhenOff;
+    private readonly string? _more;
     private bool _loading;
 
-    private ChoiceSettingItem(SettingsSection section, string title, string consequence, string keywords, IReadOnlyList<ChoiceOption> options,
-        bool requiresRestart, bool isTiled, Func<int> saved, Func<int> inUse, Func<int, Task> choose, Func<string?>? notice = null)
-        : base(section, title, consequence, keywords)
+    private ChoiceSettingItem(SettingsSection section, string title, Func<string> line, string keywords, IReadOnlyList<ChoiceOption> options,
+        bool requiresRestart, ChoiceKind kind, Func<int> saved, Func<int> inUse, Func<int, Task> choose, string? lineWhenOff = null, Func<string?>? notice = null,
+        string? more = null)
+        : base(section, title, "", keywords)
     {
         Options = options;
         RequiresRestart = requiresRestart;
-        IsTiled = isTiled;
+        Kind = kind;
+        _line = line;
+        _lineWhenOff = lineWhenOff;
+        _more = more;
         _saved = saved;
         _inUse = inUse;
         _choose = choose;
@@ -80,10 +143,25 @@ public sealed partial class ChoiceSettingItem : SettingItem
 
     public bool RequiresRestart { get; }
 
-    public bool IsTiled { get; }
+    public ChoiceKind Kind { get; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsOn), nameof(SpokenChoice))]
     public partial ChoiceOption? Selected { get; set; }
+
+    public string SpokenChoice => Localized.Format(Strings.Filters_Named, Title, Selected?.Text);
+
+    public bool IsOn
+    {
+        get => Kind == ChoiceKind.Switch && Selected == Options[1];
+        set
+        {
+            if (Kind == ChoiceKind.Switch)
+            {
+                Selected = Options[value ? 1 : 0];
+            }
+        }
+    }
 
     [ObservableProperty]
     public partial string? Pending { get; private set; }
@@ -97,7 +175,8 @@ public sealed partial class ChoiceSettingItem : SettingItem
     internal Task Saving { get; private set; } = Task.CompletedTask;
 
     public static ChoiceSettingItem For<T>(Setting<T> setting, CurrentSettings settings, UpdateSetting update, SettingsSection section,
-        string title, string consequence, string keywords, (T Value, ChoiceOption Option)[] choices, Action<T>? applied = null, bool tiled = false)
+        ChoiceKind kind, string icon, string title, string line, string keywords, (T Value, ChoiceOption Option)[] choices, Action<T>? applied = null,
+        string? lineWhenOff = null, string? heading = null, string? more = null)
         where T : notnull
     {
         ArgumentNullException.ThrowIfNull(setting);
@@ -105,19 +184,26 @@ public sealed partial class ChoiceSettingItem : SettingItem
         ArgumentNullException.ThrowIfNull(update);
         ArgumentNullException.ThrowIfNull(choices);
         int IndexOf(T value) => Array.FindIndex(choices, choice => EqualityComparer<T>.Default.Equals(choice.Value, value));
-        return new ChoiceSettingItem(section, title, consequence, keywords, [.. choices.Select(choice => choice.Option with { Value = choice.Value })], setting.RequiresRestart, tiled,
+        return new ChoiceSettingItem(section, title, () => line, keywords, [.. choices.Select(choice => choice.Option with { Value = choice.Value })], setting.RequiresRestart, kind,
             () => IndexOf(settings.Saved(setting)), () => IndexOf(settings.Get(setting)), async index =>
             {
                 var value = choices[index].Value;
                 await update.ExecuteAsync(setting, value, CancellationToken.None);
                 applied?.Invoke(value);
-            });
+            }, lineWhenOff, more: more)
+        {
+            Icon = icon,
+            Heading = heading,
+        };
     }
 
-    public static ChoiceSettingItem Switch(SettingsSection section, string title, string consequence, string keywords,
+    public static ChoiceSettingItem Switch(SettingsSection section, string icon, string title, Func<string> line, string lineWhenOff, string keywords,
         Func<bool> read, Action<bool> change, Func<string?> notice) =>
-        new(section, title, consequence, keywords, [new(Strings.Settings_Off) { Value = false }, new(Strings.Settings_On) { Value = true }],
-            requiresRestart: false, isTiled: false, () => read() ? 1 : 0, () => read() ? 1 : 0, index => Task.Run(() => change(index == 1)), notice);
+        new(section, title, line, keywords, [new(Strings.Settings_Off) { Value = false }, new(Strings.Settings_On) { Value = true }],
+            requiresRestart: false, ChoiceKind.Switch, () => read() ? 1 : 0, () => read() ? 1 : 0, index => Task.Run(() => change(index == 1)), lineWhenOff, notice)
+        {
+            Icon = icon,
+        };
 
     public void Refresh()
     {
@@ -130,6 +216,9 @@ public sealed partial class ChoiceSettingItem : SettingItem
             Pending = RequiresRestart && saved >= 0 && inUse >= 0 && saved != inUse
                 ? Localized.Format(Strings.Settings_RequiresRestartWillBeUsed, Options[saved].Text, Options[inUse].Text)
                 : null;
+            var off = saved == 0 ? _lineWhenOff : null;
+            Line = Pending ?? off ?? _line();
+            More = off is null ? _more : null;
             Notice = _notice?.Invoke();
         }
         finally
@@ -162,7 +251,7 @@ public sealed partial class ChoiceSettingItem : SettingItem
         {
             await _choose(index);
         }
-        catch (Exception exception) when (exception is InvalidOperationException or IOException or UnauthorizedAccessException)
+        catch (Exception exception) when (exception is InvalidOperationException or IOException or UnauthorizedAccessException or DbException)
         {
             Failure = Localized.Format(Strings.Settings_CouldNotSave, Options[index].Text, FailureTexts.Of(exception));
         }
@@ -173,27 +262,32 @@ public sealed partial class ChoiceSettingItem : SettingItem
     private static void Dispatch(Action action) => Avalonia.Threading.Dispatcher.UIThread.Post(action);
 }
 
-public sealed partial class StatusSettingItem(SettingsSection section, string title, string consequence, string keywords)
-    : SettingItem(section, title, consequence, keywords)
+public sealed partial class StatusSettingItem(SettingsSection section, string title, string line, string keywords)
+    : SettingItem(section, title, line, keywords)
 {
     [ObservableProperty]
     public partial StatusKind PillKind { get; private set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasPill))]
+    [NotifyPropertyChangedFor(nameof(HasPill), nameof(Spoken))]
     public partial string? PillText { get; private set; }
+
+    protected override string? Label => PillText;
 
     [ObservableProperty]
     public partial string? Value { get; set; }
 
     [ObservableProperty]
-    public partial string? Detail { get; set; }
+    public partial string? Figure { get; set; }
 
     [ObservableProperty]
     public partial string? Notice { get; set; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ActionName))]
     public partial string? ActionText { get; set; }
+
+    public string? ActionName => ActionText is null ? null : Localized.Format(Strings.Settings_ActionNamed, ActionText, Title);
 
     [ObservableProperty]
     public partial ICommand? Action { get; set; }
@@ -207,8 +301,8 @@ public sealed partial class StatusSettingItem(SettingsSection section, string ti
     }
 }
 
-public sealed partial class TextSettingItem(SettingsSection section, string title, string consequence, string keywords, Func<string> text)
-    : SettingItem(section, title, consequence, keywords)
+public sealed partial class TextSettingItem(SettingsSection section, string title, string line, string keywords, Func<string> text)
+    : SettingItem(section, title, line, keywords)
 {
     private string? _text;
 
@@ -218,7 +312,7 @@ public sealed partial class TextSettingItem(SettingsSection section, string titl
 
     public string ToggleText => IsExpanded ? Strings.Settings_HideTheText : Strings.Settings_ShowTheText;
 
-    public string ToggleAccessibleName => $"{ToggleText}: {Title}";
+    public string ToggleAccessibleName => Localized.Format(Strings.Settings_ActionNamed, ToggleText, Title);
 
     public string? Text => IsExpanded ? _text ??= text() : null;
 

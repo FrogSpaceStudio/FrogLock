@@ -195,6 +195,9 @@
   <data name="Capability_SteamLibrariesUnknown" xml:space="preserve">
     <value>Не вдалося прочитати список бібліотек Steam (libraryfolders.vdf), тому FrogLock не може визначити, чи ця папка є вашим встановленням Steam, і не записує в неї. Ваші зміни збережено в чернетці. Перевірте, чи працює Steam, і спробуйте ще раз.</value>
   </data>
+  <data name="Capability_ConfigPending" xml:space="preserve">
+    <value>FrogLock ще не має вашого дозволу записувати в autoexec.cfg і gameinfo.gi те, що ви вибираєте в Config. Нічого не змінено: надайте його тут або в Налаштування › Гра.</value>
+  </data>
   <data name="Capability_SteamUpdating" xml:space="preserve">
     <value>Steam оновлює Deadlock. Ваші зміни збережено, і ви зможете застосувати їх, коли оновлення завершиться.</value>
   </data>
@@ -354,9 +357,6 @@
   <data name="Common_Moved" xml:space="preserve">
     <value>Переміщено</value>
   </data>
-  <data name="Common_Name" xml:space="preserve">
-    <value>Назва</value>
-  </data>
   <data name="Common_NativeSteamBuild" xml:space="preserve">
     <value>Нативний Steam · збірка {0}</value>
   </data>
@@ -414,9 +414,6 @@
   <data name="Common_ReviewThePlan" xml:space="preserve">
     <value>Переглянути план</value>
   </data>
-  <data name="Common_SearchByNameCtrlF" xml:space="preserve">
-    <value>Пошук за назвою (Ctrl+F)</value>
-  </data>
   <data name="Common_Settings" xml:space="preserve">
     <value>Налаштування</value>
   </data>
@@ -452,6 +449,9 @@
   </data>
   <data name="Common_Verified" xml:space="preserve">
     <value>Перевірено</value>
+  </data>
+  <data name="Common_Version" xml:space="preserve">
+    <value>Версія</value>
   </data>
   <data name="Common_VersionIsAlreadyDownloadedAnd" xml:space="preserve">
     <value>Версію {0} уже завантажено, і вона чекає на ваш перегляд. Ваша копія залишається як була, доки ви не схвалите й не почнете використовувати її.</value>
@@ -829,7 +829,7 @@
     <value>Не вдалося повністю відновити «{0}» з його пакета: пакет уже не дає тих самих файлів. Ваш вибір не змінився; видаліть запис і додайте його знову.</value>
   </data>
   <data name="Failure_SetGone" xml:space="preserve">
-    <value>Цей набір уже не належить цьому запису. Нічого не змінено; відкрийте «{0}» знову.</value>
+    <value>Цей набір уже не належить цьому запису. Нічого не змінено; відкрийте сторінку мода й виберіть знову в розділі «Файли».</value>
   </data>
   <data name="Failure_SizeMismatch" xml:space="preserve">
     <value>розмір {0:N0} байт, а очікувалося {1:N0}</value>
@@ -891,17 +891,11 @@
   <data name="FilePicker_1Chunk" xml:space="preserve">
     <value>{0} + 1 частина</value>
   </data>
-  <data name="FilePicker_DownloadFiles" xml:space="preserve">
-    <value>Завантажити {0}</value>
-  </data>
   <data name="FilePicker_AnUnnumberedVersion" xml:space="preserve">
     <value>версію без номера</value>
   </data>
   <data name="FilePicker_Available" xml:space="preserve">
     <value>Доступно</value>
-  </data>
-  <data name="FilePicker_CannotBeChosen" xml:space="preserve">
-    <value>Не можна вибрати</value>
   </data>
   <data name="FilePicker_CheckedOnAt" xml:space="preserve">
     <value> Перевірено {0} о {1}.</value>
@@ -909,29 +903,11 @@
   <data name="FilePicker_CheckingTheNewVersion" xml:space="preserve">
     <value>Перевірка нової версії…</value>
   </data>
-  <data name="FilePicker_ChooseFiles" xml:space="preserve">
-    <value>Вибрати файли</value>
-  </data>
-  <data name="FilePicker_ChooseTheSetYouWant" xml:space="preserve">
-    <value>Виберіть набір, який хочете використовувати, або позначте файли для завантаження.</value>
-  </data>
   <data name="FilePicker_ChosenForUse" xml:space="preserve">
     <value>Вибрано для використання</value>
   </data>
   <data name="FilePicker_Chunks" xml:space="preserve">
     <value>{0} + частин: {1}</value>
-  </data>
-  <data name="FilePicker_CouldNotReadTheFile" xml:space="preserve">
-    <value>Не вдалося прочитати список файлів із GameBanana: {0} Ви можете змінити вибір уже завантаженого; завантаження вимкнено.</value>
-  </data>
-  <data name="FilePicker_Current" xml:space="preserve">
-    <value>Поточна</value>
-  </data>
-  <data name="FilePicker_Date" xml:space="preserve">
-    <value>Дата</value>
-  </data>
-  <data name="FilePicker_Deactivate" xml:space="preserve">
-    <value>Вимкнути</value>
   </data>
   <data name="FilePicker_Download1FileOfThe" xml:space="preserve">
     <value>Завантажити 1 файл нової версії</value>
@@ -945,26 +921,11 @@
   <data name="FilePicker_File" xml:space="preserve">
     <value>Файл {0}, {1}, {2}. {3}. {4}</value>
   </data>
-  <data name="FilePicker_FileVPKSet" xml:space="preserve">
-    <value>Файл · набір VPK</value>
-  </data>
-  <data name="FilePicker_FilesAndSetsFilesSets" xml:space="preserve">
-    <value>Файли й набори: файлів {0}, наборів {1}</value>
-  </data>
   <data name="FilePicker_FilesAndSetsOfThe" xml:space="preserve">
     <value>Файли й набори нової версії</value>
   </data>
-  <data name="FilePicker_FilesOf" xml:space="preserve">
-    <value>Файли «{0}»</value>
-  </data>
   <data name="FilePicker_GameBananaOffersAsCheckedOn" xml:space="preserve">
     <value>{0} GameBanana пропонує {1}, станом на {2} о {3}.{4}</value>
-  </data>
-  <data name="FilePicker_InGlobal" xml:space="preserve">
-    <value>у Глобальному</value>
-  </data>
-  <data name="FilePicker_InTheProfile" xml:space="preserve">
-    <value>у профілі «{0}»</value>
   </data>
   <data name="FilePicker_InstalledFiles" xml:space="preserve">
     <value>Встановлені файли</value>
@@ -981,26 +942,11 @@
   <data name="FilePicker_MarkTheSetsOfThe" xml:space="preserve">
     <value>Позначте набори VPK нової версії, які хочете використовувати.</value>
   </data>
-  <data name="FilePicker_MarkTheFilesYouWant" xml:space="preserve">
-    <value>Позначте файли, які хочете завантажити. Кожен перевіряється в ізоляції, перш ніж потрапити до вашої бібліотеки.</value>
-  </data>
-  <data name="FilePicker_MarkTheFilesYouWantTo" xml:space="preserve">
-    <value>Позначте файли, які хочете завантажити.</value>
-  </data>
-  <data name="FilePicker_MarkTheVPKSetYou" xml:space="preserve">
-    <value>Позначте набори VPK, які хочете використовувати, і за бажання інші файли для завантаження. Якщо мод увімкнено, збережене потрапить у гру автоматично.</value>
-  </data>
   <data name="FilePicker_MarkedForDownload" xml:space="preserve">
     <value>Позначено для завантаження</value>
   </data>
   <data name="FilePicker_NewVersionDownloaded" xml:space="preserve">
     <value>Нову версію завантажено</value>
-  </data>
-  <data name="FilePicker_NoSetMarkedDeactivates" xml:space="preserve">
-    <value>Якщо жоден набір не позначено, збереження вимкне «{0}» {1}, як і його перемикач у розділі «Мої моди». Ваш вибір наборів збережено, він повернеться, коли ви ввімкнете мод.</value>
-  </data>
-  <data name="FilePicker_NoSpace" xml:space="preserve">
-    <value>Немає місця: на диску завантажень потрібно ще {0}. Звільніть місце або зніміть позначку з файлу; нічого не додано до черги.</value>
   </data>
   <data name="FilePicker_NotChosenSpaceChoosesIt" xml:space="preserve">
     <value>Не вибрано; Space вибирає</value>
@@ -1008,29 +954,8 @@
   <data name="FilePicker_NotMarkedSpaceMarksIt" xml:space="preserve">
     <value>Не позначено; Space позначає для завантаження</value>
   </data>
-  <data name="FilePicker_NothingMarked" xml:space="preserve">
-    <value>Нічого не позначено</value>
-  </data>
-  <data name="FilePicker_OnePartMissing" xml:space="preserve">
-    <value>Бракує однієї частини</value>
-  </data>
   <data name="FilePicker_OnlyRarFiles" xml:space="preserve">
     <value>Решта файлів — RAR, і FrogLock їх не відкриває. Завантажте їх із GameBanana, розпакуйте іншою програмою та імпортуйте їхні .vpk або стисніть їхній вміст у ZIP.</value>
-  </data>
-  <data name="FilePicker_OrderListName" xml:space="preserve">
-    <value>Порядок використання: наборів {0}, перший має перевагу</value>
-  </data>
-  <data name="FilePicker_OrderOfUse" xml:space="preserve">
-    <value>Порядок використання</value>
-  </data>
-  <data name="FilePicker_OrderOfUseIntro" xml:space="preserve">
-    <value>Якщо два набори замінюють ті самі ресурси, перевагу має перший. Переміщуйте їх кнопками Вище й Нижче або клавішами Alt+Up і Alt+Down.</value>
-  </data>
-  <data name="FilePicker_OrderRow" xml:space="preserve">
-    <value>Позиція {0} з {1}: {2}. Alt+Up і Alt+Down переміщують її.</value>
-  </data>
-  <data name="FilePicker_PartsMissing" xml:space="preserve">
-    <value>Бракує частин: {0}</value>
   </data>
   <data name="FilePicker_Queued" xml:space="preserve">
     <value>У черзі</value>
@@ -1038,14 +963,8 @@
   <data name="FilePicker_RarNotSupported" xml:space="preserve">
     <value>RAR: не відкривається</value>
   </data>
-  <data name="FilePicker_ReadingTheFiles" xml:space="preserve">
-    <value>Читання файлів…</value>
-  </data>
   <data name="FilePicker_ReinstallCheckedFilesAllAre" xml:space="preserve">
     <value>Перевстановлення перевірило файли ({0}): усі на місці з правильним хешем. Нічого не змінено.</value>
-  </data>
-  <data name="FilePicker_RestoreTheAuthorsOrder" xml:space="preserve">
-    <value>Відновити порядок автора</value>
   </data>
   <data name="FilePicker_RestoredOfFilesFromThe" xml:space="preserve">
     <value>Відновлено {0} з {1} файлів із пакета, який у вас уже був, без мережі. Ваш вибір і профілі не змінюються.</value>
@@ -1053,17 +972,8 @@
   <data name="FilePicker_ReviewUpdate" xml:space="preserve">
     <value>Переглянути оновлення</value>
   </data>
-  <data name="FilePicker_SaveAndDownload" xml:space="preserve">
-    <value>Зберегти й завантажити {0}</value>
-  </data>
-  <data name="FilePicker_SaveSelection" xml:space="preserve">
-    <value>Зберегти вибір</value>
-  </data>
   <data name="FilePicker_Set" xml:space="preserve">
     <value>Набір {0}, {1}. {2}. {3}</value>
-  </data>
-  <data name="FilePicker_SpaceNeeded" xml:space="preserve">
-    <value>Потрібно {0} вільного місця: завантаження та його копія у вашій бібліотеці.</value>
   </data>
   <data name="FilePicker_ThatEntryIsNoLonger" xml:space="preserve">
     <value>Цього запису вже немає в бібліотеці.</value>
@@ -1092,9 +1002,6 @@
   <data name="FilePicker_TheseAreNewBytesReview" xml:space="preserve">
     <value>Це нові байти: перегляньте перевірку кожного нового файлу та схваліть його, щоб використовувати нову версію. Ваша копія залишається як була.</value>
   </data>
-  <data name="FilePicker_TheseTwoVariantsReplace" xml:space="preserve">
-    <value>Ці два варіанти замінюють ті самі ресурси: «{0}» і «{1}». Якщо використовувати обидва, перевагу має той, що йде першим у порядку; щоб використовувати лише один, зніміть позначку з іншого.</value>
-  </data>
   <data name="FilePicker_UpToDateYouHave" xml:space="preserve">
     <value>Актуально: у вас версія {0}.{1}</value>
   </data>
@@ -1122,41 +1029,119 @@
   <data name="FilePicker_YouHaveVersionItHas" xml:space="preserve">
     <value>У вас версія {0}. Ще не перевірено, чи є інша.</value>
   </data>
-  <data name="FilePicker_YouWillUse" xml:space="preserve">
-    <value>Ви використовуватимете «{0}».</value>
+  <data name="ModFiles_HintOwned" xml:space="preserve">
+    <value>Спочатку нові. Увімкніть ті, які має використовувати гра.</value>
   </data>
-  <data name="FilePicker_YouWillUseItsFile" xml:space="preserve">
-    <value>Ви використовуватимете «{0}». Його файл ще не схвалено: схваліть його на вкладці Перевірка, щоб мати змогу вибрати мод.</value>
+  <data name="ModFiles_HintOffered" xml:space="preserve">
+    <value>Що пропонує автор, спочатку нові</value>
   </data>
-  <data name="FilePicker_YouWillUseSets" xml:space="preserve">
-    <value>Ви використовуватимете наборів: {0}, у порядку з розділу «Порядок використання».</value>
+  <data name="ModFiles_Count" xml:space="preserve">
+    <value>Використовується: {0} · на вашому комп’ютері: {1} · усього: {2}</value>
   </data>
-  <data name="FilePicker_YouWillUseSetsOneFile" xml:space="preserve">
-    <value>Ви використовуватимете наборів: {0}, у порядку з розділу «Порядок використання». Один із їхніх файлів ще не схвалено: схваліть його на вкладці Перевірка, щоб мати змогу вибрати мод.</value>
+  <data name="ModFiles_CountOffered" xml:space="preserve">
+    <value>Усього: {0}</value>
   </data>
-  <data name="FilePicker_AllUploadedOn" xml:space="preserve">
-    <value>Завантажено на сайт {0}</value>
+  <data name="ModFiles_CountOwned" xml:space="preserve">
+    <value>Використовується: {0} · на вашому комп’ютері: {1}</value>
   </data>
-  <data name="FilePicker_Download" xml:space="preserve">
-    <value>Завантажити</value>
+  <data name="ModFiles_NotDownloaded" xml:space="preserve">
+    <value>Не завантажено</value>
   </data>
-  <data name="FilePicker_FileColumn" xml:space="preserve">
-    <value>Файл</value>
+  <data name="ModFiles_OnYourComputer" xml:space="preserve">
+    <value>На вашому комп’ютері</value>
   </data>
-  <data name="FilePicker_MarkAllFiles" xml:space="preserve">
-    <value>Позначити всі файли</value>
+  <data name="ModFiles_InUse" xml:space="preserve">
+    <value>Використовується</value>
   </data>
-  <data name="FilePicker_TallyFiles" xml:space="preserve">
-    <value>{0} з {1} файлів · {2}</value>
+  <data name="ModFiles_InUseOf" xml:space="preserve">
+    <value>Використовується · {0} з {1}</value>
   </data>
-  <data name="FilePicker_TallyOneFile" xml:space="preserve">
-    <value>1 файл · {0}</value>
+  <data name="ModFiles_Chosen" xml:space="preserve">
+    <value>Вибрано</value>
   </data>
-  <data name="FilePicker_TallyOneSet" xml:space="preserve">
-    <value>Вибрано 1 набір</value>
+  <data name="ModFiles_ToReview" xml:space="preserve">
+    <value>Потрібно переглянути</value>
   </data>
-  <data name="FilePicker_TallySets" xml:space="preserve">
-    <value>Вибрано наборів: {0}</value>
+  <data name="ModFiles_ChosenToReview" xml:space="preserve">
+    <value>Вибрано · потрібно переглянути</value>
+  </data>
+  <data name="ModFiles_Blocked" xml:space="preserve">
+    <value>Ви залишили його заблокованим</value>
+  </data>
+  <data name="ModFiles_MissingPart" xml:space="preserve">
+    <value>Бракує частини: використати не можна</value>
+  </data>
+  <data name="ModFiles_CannotDownload" xml:space="preserve">
+    <value>Не можна завантажити</value>
+  </data>
+  <data name="ModFiles_Rar" xml:space="preserve">
+    <value>Це RAR, а FrogLock їх не відкриває.</value>
+  </data>
+  <data name="ModFiles_NoLongerOffered" xml:space="preserve">
+    <value>Автор більше його не пропонує. Він лишається у вас, і ви можете використовувати його далі.</value>
+  </data>
+  <data name="ModFiles_BringsAProgram" xml:space="preserve">
+    <value>Містить програму. Не використовується, доки ви його не переглянете.</value>
+  </data>
+  <data name="ModFiles_BringsAScript" xml:space="preserve">
+    <value>Містить системний скрипт. Не використовується, доки ви його не переглянете.</value>
+  </data>
+  <data name="ModFiles_KeptBlockedProgram" xml:space="preserve">
+    <value>Містить програму. Не використовується, доки ви тримаєте його заблокованим.</value>
+  </data>
+  <data name="ModFiles_KeptBlockedScript" xml:space="preserve">
+    <value>Містить системний скрипт. Не використовується, доки ви тримаєте його заблокованим.</value>
+  </data>
+  <data name="ModFiles_UsedLine" xml:space="preserve">
+    <value>Ви використовуєте {0} з {1} файлів цього мода. Вибрати їх можна нижче, у розділі «Файли».</value>
+  </data>
+  <data name="ModFiles_VariantsInside" xml:space="preserve">
+    <value>варіантів усередині: {0}</value>
+  </data>
+  <data name="ModFiles_OfferChanged" xml:space="preserve">
+    <value>Автор змінив файли цього мода. Оновіть його, щоб побачити нові.</value>
+  </data>
+  <data name="ModFiles_FromAnotherManager" xml:space="preserve">
+    <value>Він з іншого менеджера: FrogLock знає лише той файл, який там був. Щоб використати інші файли автора, видаліть його з розділу «Мої моди» й завантажте з розділу «Огляд».</value>
+  </data>
+  <data name="ModFiles_Tile" xml:space="preserve">
+    <value>{0}. {1}. {2}.</value>
+  </data>
+  <data name="ModFiles_UseThis" xml:space="preserve">
+    <value>Використати цей</value>
+  </data>
+  <data name="ModFiles_OnlyOneInUse" xml:space="preserve">
+    <value>Це єдиний файл, який ви використовуєте. Щоб припинити його використовувати, вимкніть мод або виберіть інший.</value>
+  </data>
+  <data name="ModFiles_Overlap" xml:space="preserve">
+    <value>Обидва файли, які ви використовуєте, змінюють у грі те саме. Видно «{0}» під номером 1.</value>
+  </data>
+  <data name="ModFiles_OverlapOfSeveral" xml:space="preserve">
+    <value>«{0}» і «{1}» змінюють у грі те саме. Видно «{0}»: він стоїть раніше.</value>
+  </data>
+  <data name="ModFiles_Note" xml:space="preserve">
+    <value>Усе, що ви вмикаєте чи вимикаєте тут, саме потрапляє в гру, як і з перемикачем мода.</value>
+  </data>
+  <data name="ModFiles_NoteWaiting" xml:space="preserve">
+    <value>Файлів цього мода у вас: {0}, і жоден не використовується. Увімкніть будь-який, і мод увімкнеться сам.</value>
+  </data>
+  <data name="ModFiles_NoteOffered" xml:space="preserve">
+    <value>Кнопка «Завантажити» самого мода завантажує рекомендований файл і вмикає його. Якщо вам потрібен інший, завантажте його з його картки.</value>
+  </data>
+  <data name="ModFiles_StopUsing" xml:space="preserve">
+    <value>Більше не використовувати</value>
+  </data>
+  <data name="ModFiles_Title" xml:space="preserve">
+    <value>Файли</value>
+  </data>
+  <data name="ModFiles_Recommended" xml:space="preserve">
+    <value>Рекомендований</value>
+  </data>
+  <data name="ModFiles_PutFirst" xml:space="preserve">
+    <value>Поставити першим</value>
+  </data>
+  <data name="ModFiles_PutTheOtherFirst" xml:space="preserve">
+    <value>Поставити першим інший</value>
   </data>
   <data name="Format_DateTimeWithZone" xml:space="preserve">
     <value>{0}, {1} (UTC{2})</value>
@@ -1275,9 +1260,6 @@
   <data name="Library_SelectTheVisible" xml:space="preserve">
     <value>Вибрати видимі ({0})</value>
   </data>
-  <data name="Library_ExitSelection" xml:space="preserve">
-    <value>Вийти з вибору</value>
-  </data>
   <data name="Library_AnotherMod" xml:space="preserve">
     <value>Інший мод</value>
   </data>
@@ -1294,7 +1276,7 @@
     <value>схвалено</value>
   </data>
   <data name="Library_AwaitingSelectionThisPackageHas" xml:space="preserve">
-    <value>Очікує вибору: цей пакет має кілька наборів VPK. Виберіть, який використовувати, на вкладці Файли через «Керувати файлами…», щоб мати змогу його ввімкнути.</value>
+    <value>Очікує вибору: цей пакет має кілька наборів VPK. Виберіть, який використовувати, на його сторінці, у розділі «Файли», щоб мати змогу його ввімкнути.</value>
   </data>
   <data name="Library_ByFrogLocksOrderTheOne" xml:space="preserve">
     <value>За порядком FrogLock перевагу має той, що йде першим. Це може бути навмисно й не блокує застосування.</value>
@@ -1307,9 +1289,6 @@
   </data>
   <data name="Library_Chosen2" xml:space="preserve">
     <value>Увімкнено</value>
-  </data>
-  <data name="Library_Chosen3" xml:space="preserve">
-    <value>увімкнено</value>
   </data>
   <data name="Library_ChunkThatNoDirectoryVPK" xml:space="preserve">
     <value>частина, яку не використовує жоден каталожний VPK у пакеті</value>
@@ -1365,9 +1344,6 @@
   <data name="Library_ImportedOnFromTheLocal" xml:space="preserve">
     <value>Імпортовано {0} з локального файлу «{1}».</value>
   </data>
-  <data name="Library_InTheLibrarySince" xml:space="preserve">
-    <value>У бібліотеці з</value>
-  </data>
   <data name="Library_InUse" xml:space="preserve">
     <value> (використовується)</value>
   </data>
@@ -1376,9 +1352,6 @@
   </data>
   <data name="Library_InstalledOnFrom" xml:space="preserve">
     <value>Встановлено {0} з {1}, {2} {3}.</value>
-  </data>
-  <data name="Library_InstalledVersion" xml:space="preserve">
-    <value>Встановлена версія</value>
   </data>
   <data name="Library_ItIsNoLongerIn" xml:space="preserve">
     <value>Його вже немає в бібліотеці.</value>
@@ -1395,9 +1368,6 @@
   <data name="Library_LibraryMods" xml:space="preserve">
     <value>Моди бібліотеки</value>
   </data>
-  <data name="Library_ManageFiles" xml:space="preserve">
-    <value>Керувати файлами…</value>
-  </data>
   <data name="Library_Mods" xml:space="preserve">
     <value>Модів: {0}</value>
   </data>
@@ -1412,9 +1382,6 @@
   </data>
   <data name="Library_NoFileIsDeletedNow" xml:space="preserve">
     <value>Зараз жоден файл не видаляється: їхні посилання прибрано, а збирач видаляє те, що ніщо не утримує, через 7 днів і два проходи.{0} Щоб повернути їх, імпортуйте їх знову.</value>
-  </data>
-  <data name="Library_NoFileWasDeletedWhat" xml:space="preserve">
-    <value>Жоден файл не видалено: те, що ніщо не утримує, видаляється через 7 днів. Вибрані залишать гру під час наступного застосування.</value>
   </data>
   <data name="Library_NoFindingsThisIsNot" xml:space="preserve">
     <value>Без знахідок {0}. Це не гарантія того, як мод поводиться в грі.</value>
@@ -1431,9 +1398,6 @@
   <data name="Library_NotAnalyzed2" xml:space="preserve">
     <value>Не аналізовано: {0}.</value>
   </data>
-  <data name="Library_NotApplicableItIsA" xml:space="preserve">
-    <value>Не застосовується: це локальний файл</value>
-  </data>
   <data name="Library_NotChosen" xml:space="preserve">
     <value>Вимкнено</value>
   </data>
@@ -1442,9 +1406,6 @@
   </data>
   <data name="Library_NotInAnySavedRevision" xml:space="preserve">
     <value>Ще немає в жодній збереженій редакції.</value>
-  </data>
-  <data name="Library_Of" xml:space="preserve">
-    <value>{0} з {1} {2}.</value>
   </data>
   <data name="Library_Of1Failed" xml:space="preserve">
     <value>{0} з {1} {2} · 1 з помилкою.</value>
@@ -1488,11 +1449,8 @@
   <data name="Library_Reinstall" xml:space="preserve">
     <value>Перевстановити</value>
   </data>
-  <data name="Library_RemoveFromLibrary" xml:space="preserve">
-    <value>Видалити з бібліотеки</value>
-  </data>
   <data name="Library_RemoveFromMyMods" xml:space="preserve">
-    <value>Видалити з «Мої моди»…</value>
+    <value>Видалити з «Мої моди»</value>
   </data>
   <data name="Library_RemoveFromTheLibrary" xml:space="preserve">
     <value>Видалити {0} з бібліотеки</value>
@@ -1593,15 +1551,6 @@
   <data name="Library_ThereIsNoReportFromThe" xml:space="preserve">
     <value>Немає звіту поточної перевірки. Він залишається заблокованим; імпортуйте файл знову, щоб перевірити його ще раз.</value>
   </data>
-  <data name="Library_TheyAreInTheProfile" xml:space="preserve">
-    <value>Вони в профілі й самі потраплять у гру, щойно це буде можливо.</value>
-  </data>
-  <data name="Library_TheyCanNowBeChosen" xml:space="preserve">
-    <value>Тепер їх можна вибрати. Схвалення діє для цих файлів із поточною перевіркою.</value>
-  </data>
-  <data name="Library_TheyLeaveTheGameOn" xml:space="preserve">
-    <value>Вони залишать гру під час наступного застосування. Жоден файл не видалено.</value>
-  </data>
   <data name="Library_ThisEntryIsNoLonger" xml:space="preserve">
     <value>Цього запису вже немає в бібліотеці.</value>
   </data>
@@ -1609,7 +1558,7 @@
     <value>Цей мод має перевагу: завантажується першим.</value>
   </data>
   <data name="Library_ThisPackageHasVPKSets" xml:space="preserve">
-    <value>Цей пакет має наборів VPK: {0}. Виберіть, який використовувати, у «Керувати файлами…», перш ніж увімкнути його.</value>
+    <value>Цей пакет має наборів VPK: {0}. Виберіть, який використовувати, нижче, у розділі «Файли», перш ніж увімкнути його.</value>
   </data>
   <data name="Library_ThisPackageIsWaitingFor" xml:space="preserve">
     <value>Цей пакет чекає, поки ви виберете набір. Доти він не порівнюється з іншими модами.</value>
@@ -1677,11 +1626,20 @@
   <data name="ModDetail_CannotCheckLinkOutsideGameBanana" xml:space="preserve">
     <value>Неможливо перевірити: посилання поза GameBanana</value>
   </data>
-  <data name="ModDetail_ChooseFiles" xml:space="preserve">
-    <value>Вибрати файли…</value>
+  <data name="ModDetail_BringsFiles" xml:space="preserve">
+    <value>Файлів: {0}. Завантажується рекомендований, {1}.</value>
+  </data>
+  <data name="ModDetail_SeeTheFiles" xml:space="preserve">
+    <value>Переглянути файли ({0})</value>
+  </data>
+  <data name="ModDetail_WhatDownloadDoes" xml:space="preserve">
+    <value>Мод збережеться в розділі «Мої моди» й увімкнеться в «{0}», якщо в ньому немає що переглядати.</value>
+  </data>
+  <data name="ModDetail_WhatDownloadDoesNoProfile" xml:space="preserve">
+    <value>Мод збережеться в розділі «Мої моди».</value>
   </data>
   <data name="ModDetail_CouldNotInstallYourLibrary" xml:space="preserve">
-    <value>Не вдалося встановити «{0}». Ваша бібліотека не змінюється.</value>
+    <value>Не вдалося встановити «{0}». Ваша бібліотека не змінюється. Спробуйте ще раз.</value>
   </data>
   <data name="ModDetail_Description" xml:space="preserve">
     <value>Опис</value>
@@ -1699,13 +1657,13 @@
     <value>Автори</value>
   </data>
   <data name="ModDetail_Collaborators" xml:space="preserve">
-    <value>та учасників в Авторах: {0}</value>
+    <value>та ще людей в Авторах: {0}</value>
   </data>
   <data name="ModDetail_OnlyRarFiles" xml:space="preserve">
     <value>Цей мод має лише файли RAR, і FrogLock їх не відкриває. Завантажте його з GameBanana, розпакуйте іншою програмою та імпортуйте його .vpk або стисніть його вміст у ZIP.</value>
   </data>
   <data name="ModDetail_OneCollaborator" xml:space="preserve">
-    <value>та 1 учасник в Авторах</value>
+    <value>та ще 1 людина в Авторах</value>
   </data>
   <data name="ModDetail_DescriptionImage" xml:space="preserve">
     <value>Зображення з {0}</value>
@@ -1767,8 +1725,8 @@
   <data name="ModDetail_InYourLibrary" xml:space="preserve">
     <value>У вашій бібліотеці</value>
   </data>
-  <data name="ModDetail_InYourLibrarySinceWhether" xml:space="preserve">
-    <value>У вашій бібліотеці з {0}. Чи вибирати його, вирішується в розділі «Мої моди».</value>
+  <data name="ModDetail_InMyModsSince" xml:space="preserve">
+    <value>У розділі «Мої моди» з {0}.</value>
   </data>
   <data name="ModDetail_License" xml:space="preserve">
     <value>Ліцензія</value>
@@ -1845,12 +1803,6 @@
   <data name="ModDetail_ThisModWasWithdrawnBy" xml:space="preserve">
     <value>Автор відкликав цей мод. Ваша копія й далі працює.</value>
   </data>
-  <data name="ModDetail_Update" xml:space="preserve">
-    <value>Оновити</value>
-  </data>
-  <data name="ModDetail_UploadedOn" xml:space="preserve">
-    <value>Завантажено на сайт {0}</value>
-  </data>
   <data name="ModDetail_ViewInExplore" xml:space="preserve">
     <value>Показати в «Огляді»</value>
   </data>
@@ -1868,6 +1820,21 @@
   </data>
   <data name="ModDetail_YouHaveVersionGameBananaOffers" xml:space="preserve">
     <value>У вас версія {0}; GameBanana пропонує інші файли. «Оновити» завантажує їх, і ви переглядаєте їх перед використанням: нічого не змінюється само собою.</value>
+  </data>
+  <data name="ModPage_ChooseAFile" xml:space="preserve">
+    <value>Виберіть, який файл використовувати. Коли ви виберете файл, мод увімкнеться сам.</value>
+  </data>
+  <data name="ModPage_CouldNotRead" xml:space="preserve">
+    <value>Не вдалося прочитати сторінку мода на GameBanana.</value>
+  </data>
+  <data name="ModPage_Reading" xml:space="preserve">
+    <value>Читання сторінки мода на GameBanana</value>
+  </data>
+  <data name="ModPage_SeeItsFiles" xml:space="preserve">
+    <value>Переглянути його файли</value>
+  </data>
+  <data name="ModPage_TabWithCount" xml:space="preserve">
+    <value>{0}, {1}</value>
   </data>
   <data name="Onboarding_ChooseAnotherFolder" xml:space="preserve">
     <value>Вибрати іншу папку…</value>
@@ -1887,23 +1854,11 @@
   <data name="Onboarding_UseThisInstallation" xml:space="preserve">
     <value>Використати це встановлення</value>
   </data>
-  <data name="Order_MoveDown" xml:space="preserve">
-    <value>Нижче</value>
-  </data>
-  <data name="Order_MoveDownOnePositionAltDown" xml:space="preserve">
-    <value>Перемістити на одну позицію нижче, Alt+Down</value>
-  </data>
   <data name="Order_MoveToGlobal" xml:space="preserve">
     <value>До Глобального</value>
   </data>
   <data name="Order_MoveToProfile" xml:space="preserve">
     <value>До профілю</value>
-  </data>
-  <data name="Order_MoveUp" xml:space="preserve">
-    <value>Вище</value>
-  </data>
-  <data name="Order_MoveUpOnePositionAltUp" xml:space="preserve">
-    <value>Перемістити на одну позицію вище, Alt+Up</value>
   </data>
   <data name="Order_TheOrderDidNotChange" xml:space="preserve">
     <value>Порядок не змінився: Глобальне заповнено, {0} з {1}. Спочатку перемістіть один мод із Глобального до профілю.</value>
@@ -2352,59 +2307,17 @@
   <data name="Profile_OnlyProfile" xml:space="preserve">
     <value>Це ваш єдиний профіль: створіть інший, перш ніж видаляти цей. Нічого не видалено.</value>
   </data>
-  <data name="Profiles_1ModFromThatRevision" xml:space="preserve">
-    <value> 1 мода з тієї редакції вже немає в бібліотеці: нова редакція зберігає його, але його не можна вибрати.</value>
-  </data>
-  <data name="Profiles_Activate" xml:space="preserve">
-    <value>Активувати «{0}»</value>
-  </data>
   <data name="Profiles_Activating" xml:space="preserve">
-    <value>Активація «{0}» {1}.{2}</value>
+    <value>Використання «{0}» {1}.{2}</value>
   </data>
   <data name="Profiles_ActivatingMakesItTheSelected" xml:space="preserve">
-    <value>Активація робить «{0}» вибраним профілем і відкриває підсумок плану; вміст гри ще не перевірено.{1}</value>
-  </data>
-  <data name="Profiles_Added" xml:space="preserve">
-    <value>Додано</value>
-  </data>
-  <data name="Profiles_After" xml:space="preserve">
-    <value>Після</value>
-  </data>
-  <data name="Profiles_Alphabetical" xml:space="preserve">
-    <value>За абеткою</value>
-  </data>
-  <data name="Profiles_AndChooseTheSameMods" xml:space="preserve">
-    <value>{0} і {1} вибирають ті самі моди, з тим самим варіантом і в тому самому порядку.</value>
-  </data>
-  <data name="Profiles_Applied" xml:space="preserve">
-    <value>Застосовано</value>
-  </data>
-  <data name="Profiles_Before" xml:space="preserve">
-    <value>До</value>
+    <value>Вміст гри ще не прочитано, тому невідомо, що змінить «{0}».{1}</value>
   </data>
   <data name="Profiles_ChangeProfile" xml:space="preserve">
     <value>Змінити профіль</value>
   </data>
-  <data name="Profiles_ChooseAProfileFromThe" xml:space="preserve">
-    <value>Виберіть профіль зі списку.</value>
-  </data>
   <data name="Profiles_ChooseTheDeadlockInstallationTo" xml:space="preserve">
-    <value>Виберіть встановлення Deadlock, щоб активувати профіль.</value>
-  </data>
-  <data name="Profiles_Compare" xml:space="preserve">
-    <value>Порівняти</value>
-  </data>
-  <data name="Profiles_CompareAfter" xml:space="preserve">
-    <value>Порівняння: після</value>
-  </data>
-  <data name="Profiles_CompareBefore" xml:space="preserve">
-    <value>Порівняння: до</value>
-  </data>
-  <data name="Profiles_Content" xml:space="preserve">
-    <value>Вміст</value>
-  </data>
-  <data name="Profiles_CopyCreatedWithTheOriginals" xml:space="preserve">
-    <value>Копію створено з вибором і порядком оригіналу. Її історія починається порожньою.</value>
+    <value>Виберіть встановлення Deadlock, щоб використати профіль.</value>
   </data>
   <data name="Profiles_CopyOf" xml:space="preserve">
     <value>Копія {0}</value>
@@ -2424,35 +2337,17 @@
   <data name="Profiles_DeleteProfileDelete" xml:space="preserve">
     <value>Видалити профіль, Delete</value>
   </data>
-  <data name="Profiles_DeletedIsNowTheSelected" xml:space="preserve">
-    <value>«{0}» видалено. Тепер вибрано профіль «{1}»; гра не зміниться, доки ви не застосуєте.</value>
-  </data>
-  <data name="Profiles_DeletedTheLibraryAndThe" xml:space="preserve">
-    <value>«{0}» видалено. Бібліотека й гра не змінюються.</value>
-  </data>
   <data name="Profiles_Duplicate" xml:space="preserve">
     <value>Дублювати</value>
   </data>
   <data name="Profiles_DuplicateControlD" xml:space="preserve">
     <value>Дублювати, Control+D</value>
   </data>
-  <data name="Profiles_FromToAddedRemovedMoved" xml:space="preserve">
-    <value>З {0} до {1}: додано {2}, вилучено {3}, переміщено {4}, з іншим варіантом {5}.</value>
-  </data>
-  <data name="Profiles_GoingBackToARevision" xml:space="preserve">
-    <value>Повернення до редакції створює ідентичну в кінці історії та приводить чернетку у відповідність до неї. Жодна редакція не видаляється, гра не змінюється.</value>
-  </data>
   <data name="Profiles_InGameRev" xml:space="preserve">
     <value>У грі: ред. {0}</value>
   </data>
-  <data name="Profiles_Includes" xml:space="preserve">
-    <value>Містить</value>
-  </data>
   <data name="Profiles_ItIsTheSelectedProfile" xml:space="preserve">
-    <value> Це вибраний профіль: виберіть, який його замінить. Те, що є в грі, залишиться там, доки ви не застосуєте заміну після перегляду її плану.</value>
-  </data>
-  <data name="Profiles_ItIsYourOnlyProfile" xml:space="preserve">
-    <value>Це ваш єдиний профіль: створіть інший, перш ніж видаляти цей.</value>
+    <value> Він використовується: виберіть, який його замінить; моди того профілю потраплять у гру.</value>
   </data>
   <data name="Profiles_KeepThisProfile" xml:space="preserve">
     <value>Залишити цей профіль</value>
@@ -2462,15 +2357,6 @@
   </data>
   <data name="Profiles_ManageProfilesControl4" xml:space="preserve">
     <value>Керування профілями, Control+4</value>
-  </data>
-  <data name="Profiles_Mods" xml:space="preserve">
-    <value>Моди</value>
-  </data>
-  <data name="Profiles_ModsFromThatRevisionAre" xml:space="preserve">
-    <value> Модів із тієї редакції, яких уже немає в бібліотеці: {0}. Нова редакція зберігає їх, але їх не можна вибрати.</value>
-  </data>
-  <data name="Profiles_NameChangedItsContentAnd" xml:space="preserve">
-    <value>Назву змінено. Вміст та історія не змінюються.</value>
   </data>
   <data name="Profiles_NewProfile" xml:space="preserve">
     <value>Новий профіль</value>
@@ -2484,50 +2370,14 @@
   <data name="Profiles_NoFrogLockMods" xml:space="preserve">
     <value>без модів FrogLock</value>
   </data>
-  <data name="Profiles_NoLongerInTheLibrary" xml:space="preserve">
-    <value>Уже немає в бібліотеці ({0})</value>
-  </data>
-  <data name="Profiles_NoLongerInTheLibrary2" xml:space="preserve">
-    <value>Уже немає в бібліотеці</value>
-  </data>
   <data name="Profiles_NoMatchingSavedRevision" xml:space="preserve">
     <value>немає відповідної збереженої редакції</value>
-  </data>
-  <data name="Profiles_NoRevisionsYetTheyAre" xml:space="preserve">
-    <value>Редакцій ще немає. Вони зберігаються автоматично під час застосування й вручну через «Зберегти редакцію».</value>
-  </data>
-  <data name="Profiles_Now" xml:space="preserve">
-    <value>«{0}» зараз</value>
-  </data>
-  <data name="Profiles_Position" xml:space="preserve">
-    <value>позиція {0} → {1}</value>
-  </data>
-  <data name="Profiles_Position2" xml:space="preserve">
-    <value>позиція {0}</value>
-  </data>
-  <data name="Profiles_ProfileContents" xml:space="preserve">
-    <value>Вміст профілю</value>
-  </data>
-  <data name="Profiles_ProfileCreatedEmptyActivateIt" xml:space="preserve">
-    <value>Профіль створено, порожній. Активуйте його, щоб вибрати моди в розділі «Мої моди».</value>
-  </data>
-  <data name="Profiles_ProfileListOrder" xml:space="preserve">
-    <value>Порядок списку профілів</value>
   </data>
   <data name="Profiles_ProfileName" xml:space="preserve">
     <value>Назва профілю</value>
   </data>
-  <data name="Profiles_ProfileTabs" xml:space="preserve">
-    <value>Вкладки профілю</value>
-  </data>
   <data name="Profiles_ProfileThatTakesOverAs" xml:space="preserve">
-    <value>Профіль, який стане вибраним</value>
-  </data>
-  <data name="Profiles_Recent" xml:space="preserve">
-    <value>Нещодавні</value>
-  </data>
-  <data name="Profiles_Removed" xml:space="preserve">
-    <value>Вилучено</value>
+    <value>Профіль, який його замінить</value>
   </data>
   <data name="Profiles_Rename" xml:space="preserve">
     <value>Перейменувати</value>
@@ -2541,62 +2391,11 @@
   <data name="Profiles_Rev2" xml:space="preserve">
     <value>«{0}», ред. {1}</value>
   </data>
-  <data name="Profiles_RevertToRevision" xml:space="preserve">
-    <value>Повернутися до редакції {0}</value>
-  </data>
-  <data name="Profiles_RevertToThisRevision" xml:space="preserve">
-    <value>Повернутися до цієї редакції</value>
-  </data>
-  <data name="Profiles_RevertedToRevision" xml:space="preserve">
-    <value>Повернуто до редакції {0}</value>
-  </data>
-  <data name="Profiles_Revision" xml:space="preserve">
-    <value>«{0}», редакція {1}</value>
-  </data>
-  <data name="Profiles_Revision2" xml:space="preserve">
-    <value>Редакція</value>
-  </data>
-  <data name="Profiles_Revision3" xml:space="preserve">
-    <value>редакція</value>
-  </data>
-  <data name="Profiles_Revision4" xml:space="preserve">
-    <value>Редакція {0}</value>
-  </data>
-  <data name="Profiles_RevisionCreatedIdenticalToRevision" xml:space="preserve">
-    <value>Редакцію {0} створено ідентичною до редакції {1}; проміжні збережено. Чернетка тепер відповідає їй; гра не зміниться, доки ви не застосуєте.{2}</value>
-  </data>
-  <data name="Profiles_RevisionHistory" xml:space="preserve">
-    <value>Історія редакцій</value>
-  </data>
-  <data name="Profiles_RevisionNoteOptional" xml:space="preserve">
-    <value>Примітка до редакції (необов’язково)</value>
-  </data>
-  <data name="Profiles_RevisionNoteOptional2" xml:space="preserve">
-    <value>Примітка до редакції, необов’язково</value>
-  </data>
-  <data name="Profiles_RevisionSavedWithSavingDoes" xml:space="preserve">
-    <value>Редакцію {0} збережено з {1}. Збереження не застосовує: гра не змінюється.</value>
-  </data>
-  <data name="Profiles_Revisions" xml:space="preserve">
-    <value>редакцій</value>
-  </data>
   <data name="Profiles_SaveName" xml:space="preserve">
     <value>Зберегти назву</value>
   </data>
-  <data name="Profiles_SaveRevision" xml:space="preserve">
-    <value>Зберегти редакцію</value>
-  </data>
-  <data name="Profiles_SaveRevisionControlS" xml:space="preserve">
-    <value>Зберегти редакцію, Control+S</value>
-  </data>
   <data name="Profiles_Saved" xml:space="preserve">
     <value>Збережено</value>
-  </data>
-  <data name="Profiles_SavedManually" xml:space="preserve">
-    <value>Збережено вручну</value>
-  </data>
-  <data name="Profiles_SavedOnApplyTheOperation" xml:space="preserve">
-    <value>Збережено під час застосування; операцію не підтверджено</value>
   </data>
   <data name="Profiles_SearchProfiles" xml:space="preserve">
     <value>Пошук профілів</value>
@@ -2610,38 +2409,14 @@
   <data name="Profiles_SwitchTo" xml:space="preserve">
     <value>Вибрати «{0}»</value>
   </data>
-  <data name="Profiles_ThisProfileDoesNotChoose" xml:space="preserve">
-    <value>Цей профіль ще не вибирає жодного мода. Виберіть його й оберіть моди в розділі «Мої моди».</value>
-  </data>
-  <data name="Profiles_ThisProfileKeepsModsSelection" xml:space="preserve">
-    <value>Цей профіль зберігає моди, вибір і порядок. Глобальне та згенеровані налаштування належать встановленню й не змінюються, коли ви перемикаєте профілі.</value>
-  </data>
-  <data name="Profiles_VPKSet" xml:space="preserve">
-    <value>Набір VPK</value>
-  </data>
-  <data name="Profiles_VariantChanged" xml:space="preserve">
-    <value>Варіант змінено</value>
-  </data>
-  <data name="Profiles_WasPosition" xml:space="preserve">
-    <value>була позиція {0}</value>
-  </data>
-  <data name="Profiles_WhatIsChosenInAnd" xml:space="preserve">
-    <value>Вибір у «{0}» ({1}) та його історію ({2} {3}) буде втрачено. Жоден мод бібліотеки й жоден байт не видаляється: бібліотека чи будь-яка редакція, що досі їх використовує, зберігає їх.{4}</value>
-  </data>
-  <data name="Profiles_WhatIsInTheGame" xml:space="preserve">
-    <value>Що зараз у грі</value>
-  </data>
   <data name="Profiles_WhatIsInTheGameBelongs" xml:space="preserve">
-    <value> Те, що в грі, належить цьому профілю й залишиться там, доки ви не застосуєте «{0}» після перегляду його плану.</value>
-  </data>
-  <data name="Profiles_WhatThisProfileChoosesNow" xml:space="preserve">
-    <value>Що цей профіль вибирає зараз, за пріоритетом: позиція 1 має перевагу. Змінюйте це в розділі «Мої моди», коли вибрано цей профіль.</value>
+    <value> Його моди залишаться в грі, доки не буде застосовано «{0}».</value>
   </data>
   <data name="Profiles_WillAddToTheGame" xml:space="preserve">
     <value>додасть у гру: {0}</value>
   </data>
   <data name="Profiles_WillNotRemoveOrAdd" xml:space="preserve">
-    <value>не вилучатиме й не додаватиме моди в грі</value>
+    <value>не вилучить із гри й не додасть у неї моди</value>
   </data>
   <data name="Profiles_WillRemoveFromTheGame" xml:space="preserve">
     <value>вилучить із гри: {0}</value>
@@ -2650,7 +2425,7 @@
     <value>вилучить із гри: {0}, і додасть: {1}</value>
   </data>
   <data name="Profiles_YourProfileIsNotChanged" xml:space="preserve">
-    <value> Ваш профіль «{0}» не змінено.</value>
+    <value> «{0}» не змінюється: поверніться до нього, коли захочете.</value>
   </data>
   <data name="Recovery_AStepOfTheOperation" xml:space="preserve">
     <value>Крок операції не вдався.</value>
@@ -2838,26 +2613,14 @@
   <data name="Recovery_YouAskedToUndoThe" xml:space="preserve">
     <value>Ви попросили скасувати операцію під час її застосування.</value>
   </data>
-  <data name="Settings_About" xml:space="preserve">
-    <value>Про програму</value>
-  </data>
   <data name="Settings_AboutVersionBuild" xml:space="preserve">
-    <value>about version build про програму версія збірка</value>
-  </data>
-  <data name="Settings_Accessibility" xml:space="preserve">
-    <value>Доступність</value>
+    <value>about version build про програму версія збірка розроблено frogspace studio вільне програмне забезпечення ліцензією gnu gpl версії 3 або новішої</value>
   </data>
   <data name="Settings_AdultCatalogContent" xml:space="preserve">
-    <value>Вміст каталогу для дорослих</value>
+    <value>Вміст для дорослих</value>
   </data>
   <data name="Settings_Allow" xml:space="preserve">
     <value>Дозволити</value>
-  </data>
-  <data name="Settings_AllowNamed" xml:space="preserve">
-    <value>Дозволити: {0}</value>
-  </data>
-  <data name="Settings_Allowed" xml:space="preserve">
-    <value>Дозволено</value>
   </data>
   <data name="Settings_AnIsolatedTestProcessIs" xml:space="preserve">
     <value>Запускається ізольований тестовий процес, який пробує те, чого він не повинен мати змоги зробити.</value>
@@ -2866,31 +2629,22 @@
     <value>Вигляд</value>
   </data>
   <data name="Settings_AppearanceDarkLightModeColor" xml:space="preserve">
-    <value>appearance dark light mode color system вигляд темна світла режим колір система тема</value>
-  </data>
-  <data name="Settings_AppliesRightAwayWhenSystem" xml:space="preserve">
-    <value>Застосовується одразу. Коли в системі ввімкнено високу контрастність, FrogLock враховує її з будь-якою темою.</value>
+    <value>appearance dark light mode color system вигляд темна світла режим колір система тема застосовується одразу коли системі ввімкнено високу контрастність froglock враховує її будь-якою темою</value>
   </data>
   <data name="Settings_AppliesToWhatGameBananaMarks" xml:space="preserve">
     <value>Стосується того, що GameBanana позначає як вміст для дорослих у розділі «Огляд» та на сторінках модів. Жоден варіант не видаляє й не вимикає вже встановлене.</value>
-  </data>
-  <data name="Settings_BrowseTheGameBananaCatalog" xml:space="preserve">
-    <value>Переглядати каталог GameBanana</value>
   </data>
   <data name="Settings_CannotCheckWithoutAnOpen" xml:space="preserve">
     <value>Неможливо перевірити без відкритої бібліотеки.</value>
   </data>
   <data name="Settings_CatalogCache" xml:space="preserve">
-    <value>Кеш каталогу</value>
-  </data>
-  <data name="Settings_CatalogCacheCleared" xml:space="preserve">
-    <value>Кеш каталогу очищено</value>
-  </data>
-  <data name="Settings_CatalogImagesAlreadyDecodedClearing" xml:space="preserve">
-    <value>Уже декодовані зображення каталогу. Очищення не зачіпає вашу бібліотеку чи профілі: їх буде запитано знову під час показу.</value>
+    <value>Збережений каталог</value>
   </data>
   <data name="Settings_ChangeInstallation" xml:space="preserve">
-    <value>Змінити встановлення…</value>
+    <value>Змінити</value>
+  </data>
+  <data name="Settings_ChooseInstallation" xml:space="preserve">
+    <value>Вибрати</value>
   </data>
   <data name="Settings_ChangingItIsNotAvailable" xml:space="preserve">
     <value>Змінити неможливо: щоб перемістити без втрат, потрібне перевірене перенесення, якого в цій версії ще немає.</value>
@@ -2898,29 +2652,23 @@
   <data name="Settings_Checking" xml:space="preserve">
     <value>Перевірка…</value>
   </data>
+  <data name="Settings_Check" xml:space="preserve">
+    <value>Перевірити</value>
+  </data>
   <data name="Settings_CleanDeleteClearSpaceRegenerable" xml:space="preserve">
-    <value>clean delete clear space regenerable catalog.db explore очистити видалити місце кеш каталог огляд</value>
+    <value>clean delete clear space regenerable catalog.db explore очистити видалити місце кеш каталог огляд каталогу пошукові запити сторінки модів збережені для швидшого завантаження перегляду без мережі очищення не зачіпає вашу бібліотеку профілі</value>
   </data>
   <data name="Settings_CleanDeleteClearSpaceRegenerableImages" xml:space="preserve">
-    <value>clean delete clear space regenerable images previews thumbnails очистити видалити місце зображення мініатюри</value>
+    <value>clean delete clear space regenerable images previews thumbnails очистити видалити місце зображення мініатюри кеш уже декодовані каталогу очищення не зачіпає вашу бібліотеку профілі їх буде запитано знову під час показу</value>
   </data>
   <data name="Settings_CleanDeleteClearSpaceRegenerableIndexdb" xml:space="preserve">
-    <value>clean delete clear space regenerable index.db overlaps очистити видалити місце індекс перекриття</value>
-  </data>
-  <data name="Settings_ClearCatalogCache" xml:space="preserve">
-    <value>Очистити кеш каталогу</value>
+    <value>clean delete clear space regenerable index.db overlaps очистити видалити місце індекс перекриття vpk вміст кожного щоб знати які моди перекриваються очищення зачіпає вашу бібліотеку froglock фоновому режимі тим часом</value>
   </data>
   <data name="Settings_ClearTheSearch" xml:space="preserve">
     <value>Очистити пошук</value>
   </data>
-  <data name="Settings_ClearThumbnailCache" xml:space="preserve">
-    <value>Очистити кеш мініатюр</value>
-  </data>
-  <data name="Settings_ClearVPKIndex" xml:space="preserve">
-    <value>Очистити індекс VPK</value>
-  </data>
   <data name="Settings_CopyrightThirdpartyTrademarksAndThe" xml:space="preserve">
-    <value>Авторські права, сторонні торговельні марки та ліцензія шрифту IBM Plex.</value>
+    <value>Авторські права, сторонні торговельні марки та ліцензії шрифтів.</value>
   </data>
   <data name="Settings_CouldNotSave" xml:space="preserve">
     <value>Не вдалося зберегти «{0}». {1}</value>
@@ -2931,20 +2679,8 @@
   <data name="Settings_DataFolder" xml:space="preserve">
     <value>Папка даних</value>
   </data>
-  <data name="Settings_Destination" xml:space="preserve">
-    <value>Призначення</value>
-  </data>
-  <data name="Settings_DownloadModsFromGameBanana" xml:space="preserve">
-    <value>Завантажувати моди з GameBanana</value>
-  </data>
-  <data name="Settings_Downloads" xml:space="preserve">
-    <value>Завантаження</value>
-  </data>
   <data name="Settings_DownloadsInstallNetworkInternetPermission" xml:space="preserve">
-    <value>downloads install network internet permission consent завантаження встановлення мережа інтернет дозвіл згода</value>
-  </data>
-  <data name="Settings_EachFileIsUsedBy" xml:space="preserve">
-    <value>Кожен файл використовується записом у бібліотеці, профілем або операцією.</value>
+    <value>downloads install network internet permission consent завантаження встановлення мережа інтернет дозвіл згода завантажувати моди gamebanana надсилає</value>
   </data>
   <data name="Settings_EachModFileOpensIn" xml:space="preserve">
     <value>Кожен файл мода відкривається в ізольованому процесі, без мережі й без доступу до ваших папок. Без ізоляції FrogLock не відкриває архіви чи VPK.</value>
@@ -2956,10 +2692,10 @@
     <value>Порожній</value>
   </data>
   <data name="Settings_EveryComponentThatShipsWith" xml:space="preserve">
-    <value>Усі компоненти, що постачаються з FrogLock, з їхньою ліцензією та походженням.</value>
+    <value>Усі компоненти, що постачаються з FrogLock, з їхніми ліцензіями.</value>
   </data>
   <data name="Settings_ExploreSearchNetworkInternetPermission" xml:space="preserve">
-    <value>explore search network internet permission consent огляд пошук мережа інтернет дозвіл згода</value>
+    <value>explore search network internet permission consent огляд пошук мережа інтернет дозвіл згода переглядати provider catalog authorization постачальник авторизація надсилає</value>
   </data>
   <data name="Settings_ExploreShowsSyntheticResponsesWritten" xml:space="preserve">
     <value>Розділ «Огляд» показує синтетичні відповіді, написані для тестування FrogLock. Він нікуди не під’єднується.</value>
@@ -2968,73 +2704,61 @@
     <value>Не пройшла перевірку {0} о {1} ({2}): {3}. Імпорт вимкнено; ваша бібліотека й гра не змінюються.</value>
   </data>
   <data name="Settings_FilesAreNoLongerUsed" xml:space="preserve">
-    <value>Файли ({0}, {1}) більше не використовуються жодним записом, профілем чи операцією. Вони зберігаються щонайменше 7 днів без використання; після цього FrogLock видаляє їх під час запуску.</value>
+    <value>Файли ({0}, {1}) більше не використовуються ні вашою бібліотекою, ні грою. Вони зберігаються щонайменше 7 днів; після цього FrogLock видаляє їх під час запуску.</value>
   </data>
-  <data name="Settings_FreeSoftwareUnderTheGNU" xml:space="preserve">
-    <value>Розроблено FrogSpace Studio. Вільне програмне забезпечення за ліцензією GNU GPL версії 3 або новішої.</value>
-  </data>
-  <data name="Settings_FreedYourLibraryYourProfiles" xml:space="preserve">
-    <value>{0}: звільнено {1}. Ваша бібліотека, профілі та сховище не змінюються.</value>
+  <data name="Settings_FilesAreNoLongerUsedOne" xml:space="preserve">
+    <value>1 файл ({0}) більше не використовується ні вашою бібліотекою, ні грою. Він зберігається щонайменше 7 днів; після цього FrogLock видаляє його під час запуску.</value>
   </data>
   <data name="Settings_FrogLock" xml:space="preserve">
     <value>FrogLock {0}</value>
   </data>
-  <data name="Settings_FrogLock2" xml:space="preserve">
-    <value>FrogLock {0} ({1})</value>
-  </data>
-  <data name="Settings_FrogLockDoesNotCollectOr" xml:space="preserve">
-    <value>FrogLock не збирає й не надсилає дані про використання чи помилки та не зберігає черги подій для подальшого надсилання.</value>
+  <data name="Settings_Build" xml:space="preserve">
+    <value>збірка {0}</value>
   </data>
   <data name="Settings_FrogLockLicense" xml:space="preserve">
-    <value>Ліцензія FrogLock</value>
+    <value>Ліцензія</value>
   </data>
   <data name="Settings_GNUGeneralPublicLicenseVersion" xml:space="preserve">
     <value>GNU General Public License, версія 3.</value>
   </data>
   <data name="Settings_GameDeadlockSteamFolderPath" xml:space="preserve">
-    <value>game deadlock steam folder path build apply permissions гра папка шлях збірка застосувати дозволи</value>
+    <value>game deadlock steam folder path build apply permissions гра папка шлях збірка застосувати дозволи вибране встановлення froglock застосовує ваші профілі він записує лише свої папки froglock_ game\citadel searchpaths файлу gameinfo.gi</value>
   </data>
   <data name="Settings_HideTheText" xml:space="preserve">
-    <value>Сховати текст</value>
+    <value>Сховати</value>
   </data>
   <data name="Settings_HighContrast" xml:space="preserve">
     <value>Висока контрастність</value>
   </data>
   <data name="Settings_HighContrastKeywords" xml:space="preserve">
-    <value>contrast borders focus visibility theme контрастність межі фокус видимість тема</value>
-  </data>
-  <data name="Settings_HighContrastStrongerBorders" xml:space="preserve">
-    <value>Чіткіші межі й удвічі товща рамка фокуса, з будь-якою темою. «Як у системі» вмикає її, коли Windows використовує контрастну тему. Застосовується одразу.</value>
+    <value>contrast borders focus visibility theme контрастність межі фокус видимість тема удвічі з будь-якою темою системі вмикає її коли windows використовує контрастну тему застосовується одразу</value>
   </data>
   <data name="Settings_In" xml:space="preserve">
     <value>{0}, у {1}</value>
   </data>
-  <data name="Settings_InFiles" xml:space="preserve">
-    <value>{0} у файлах: {1}</value>
-  </data>
   <data name="Settings_InitialSetup" xml:space="preserve">
     <value>Початкове налаштування</value>
   </data>
-  <data name="Settings_InterfaceLanguage" xml:space="preserve">
-    <value>Мова інтерфейсу</value>
+  <data name="Settings_ToolsKeywords" xml:space="preserve">
+    <value>чужі файли зміни гра прийняти перемістити менеджери історія які до неї вносить якщо щось потребує вашої уваги з’являться на бічній панелі</value>
   </data>
   <data name="Settings_Language" xml:space="preserve">
     <value>Мова</value>
   </data>
   <data name="Settings_LanguageKeywords" xml:space="preserve">
-    <value>language english spanish inglés español idioma мова англійська іспанська українська</value>
+    <value>language english spanish inglés español idioma мова англійська іспанська українська інтерфейсу застосується після перезапуску froglock</value>
   </data>
   <data name="Settings_LicenseGplCopyleftFreeSoftware" xml:space="preserve">
-    <value>license gpl copyleft free software ліцензія вільне програмне забезпечення</value>
+    <value>license gpl copyleft free software ліцензія вільне програмне забезпечення froglock</value>
   </data>
   <data name="Settings_LicensesThirdPartyDependenciesAvalonia" xml:space="preserve">
-    <value>licenses third party dependencies avalonia sqlite ліцензії сторонні залежності</value>
+    <value>licenses third party dependencies avalonia sqlite ліцензії сторонні залежності їхньою ліцензією походженням</value>
   </data>
   <data name="Settings_Light" xml:space="preserve">
     <value>Світла</value>
   </data>
   <data name="Settings_ModStore" xml:space="preserve">
-    <value>Сховище модів</value>
+    <value>Ваші моди</value>
   </data>
   <data name="Settings_NoSettingMatches" xml:space="preserve">
     <value>Жоден параметр не відповідає «{0}».</value>
@@ -3042,23 +2766,20 @@
   <data name="Settings_None" xml:space="preserve">
     <value>Немає</value>
   </data>
-  <data name="Settings_NotAllowed" xml:space="preserve">
-    <value>Не дозволено</value>
-  </data>
   <data name="Settings_NotCheckedOnThisComputer" xml:space="preserve">
     <value>На цьому комп’ютері ще не перевірено. Імпорт чекає на цю перевірку; ваша бібліотека не змінюється.</value>
   </data>
   <data name="Settings_AllowedFromTheStart" xml:space="preserve">
-    <value>Дозволено від початку. Якщо ви відкличете дозвіл, FrogLock припинить ці запити й збереже вже отримане.</value>
+    <value>Дозволено від початку.</value>
   </data>
   <data name="Settings_NoticeNoticesTrademarksValveFonts" xml:space="preserve">
-    <value>notice notices trademarks valve fonts ofl повідомлення торговельні марки шрифти</value>
+    <value>notice notices trademarks valve fonts ofl повідомлення торговельні марки шрифти ліцензія шрифту ibm plex</value>
   </data>
   <data name="Settings_Notices" xml:space="preserve">
     <value>Повідомлення</value>
   </data>
   <data name="Settings_NsfwAdultHideBlurShow" xml:space="preserve">
-    <value>nsfw adult hide blur show explore дорослих сховати розмити показати огляд</value>
+    <value>nsfw adult hide blur show explore дорослих сховати розмити показати огляд каталогу</value>
   </data>
   <data name="Settings_Off" xml:space="preserve">
     <value>Вимк.</value>
@@ -3067,13 +2788,13 @@
     <value>Увімк.</value>
   </data>
   <data name="Settings_OnboardingWizardFirstRunStart" xml:space="preserve">
-    <value>onboarding wizard first run start setup початкове налаштування майстер перший запуск</value>
+    <value>onboarding wizard first run start setup початкове налаштування майстер перший запуск що ще актуально чи може froglock нього записувати та бібліотека профілі видаляються</value>
   </data>
-  <data name="Settings_OpenDataFolder" xml:space="preserve">
-    <value>Відкрити папку даних</value>
+  <data name="Settings_Open" xml:space="preserve">
+    <value>Відкрити</value>
   </data>
   <data name="Settings_PackageIsolation" xml:space="preserve">
-    <value>Ізоляція пакетів</value>
+    <value>Ізоляція модів</value>
   </data>
   <data name="Settings_PathDataFolderLibrarydbMove" xml:space="preserve">
     <value>path data folder library.db move logs шлях папка даних перемістити журнали</value>
@@ -3084,35 +2805,17 @@
   <data name="Settings_Privacy" xml:space="preserve">
     <value>Конфіденційність</value>
   </data>
-  <data name="Settings_ProviderCatalogPermissionAuthorizationExplore" xml:space="preserve">
-    <value>provider catalog permission authorization explore постачальник каталог дозвіл авторизація огляд</value>
-  </data>
-  <data name="Settings_Providers" xml:space="preserve">
-    <value>Постачальники</value>
-  </data>
   <data name="Settings_ReduceMotion" xml:space="preserve">
     <value>Зменшити рух</value>
   </data>
   <data name="Settings_ReduceMotionKeywords" xml:space="preserve">
-    <value>animations transitions motion dizziness анімації переходи рух запаморочення</value>
-  </data>
-  <data name="Settings_ReduceMotionRemovesAnimations" xml:space="preserve">
-    <value>Прибирає непотрібні анімації: смуги прокручування залишаються видимими, а не розгортаються. Застосовується одразу.</value>
+    <value>animations transitions motion dizziness анімації переходи рух запаморочення прибирає непотрібні смуги прокручування залишаються видимими розгортаються застосовується одразу</value>
   </data>
   <data name="Settings_RepeatInitialSetup" xml:space="preserve">
-    <value>Повторити початкове налаштування</value>
-  </data>
-  <data name="Settings_RepeatingItDoesNotDelete" xml:space="preserve">
-    <value>Знову запитує те, що ще актуально: де знаходиться Deadlock, чи може FrogLock у нього записувати та які моди перенести. Бібліотека й профілі не видаляються.</value>
-  </data>
-  <data name="Settings_RequestCatalogImages" xml:space="preserve">
-    <value>Запитувати зображення каталогу</value>
-  </data>
-  <data name="Settings_RequiresRestart" xml:space="preserve">
-    <value>Потрібен перезапуск</value>
+    <value>Повторити</value>
   </data>
   <data name="Settings_RequiresRestartWillBeUsed" xml:space="preserve">
-    <value>Потрібен перезапуск: «{0}» буде використано наступного разу, коли ви відкриєте FrogLock. Поки що використовується «{1}».</value>
+    <value>«{0}» буде використано наступного разу, коли ви відкриєте FrogLock. Поки що використовується «{1}».</value>
   </data>
   <data name="Settings_RequiresRestartingFrogLockTheChange" xml:space="preserve">
     <value>Застосується після перезапуску FrogLock.</value>
@@ -3120,17 +2823,8 @@
   <data name="Settings_Results" xml:space="preserve">
     <value>Результати</value>
   </data>
-  <data name="Settings_RevokePermission" xml:space="preserve">
-    <value>Відкликати дозвіл</value>
-  </data>
-  <data name="Settings_RevokePermissionNamed" xml:space="preserve">
-    <value>Відкликати дозвіл: {0}</value>
-  </data>
   <data name="Settings_SameAsSystem" xml:space="preserve">
     <value>Як у системі</value>
-  </data>
-  <data name="Settings_SampleData" xml:space="preserve">
-    <value>Демонстраційні дані</value>
   </data>
   <data name="Settings_SearchSettingsByTitleDescription" xml:space="preserve">
     <value>Пошук у Налаштуваннях за назвою, описом або ключовим словом</value>
@@ -3138,32 +2832,23 @@
   <data name="Settings_SearchSettingsCtrlF" xml:space="preserve">
     <value>Пошук налаштувань (Ctrl+F)</value>
   </data>
-  <data name="Settings_SearchesAndModPagesSaved" xml:space="preserve">
-    <value>Пошукові запити й сторінки модів, збережені для швидшого завантаження та перегляду без мережі. Очищення не зачіпає вашу бібліотеку чи профілі.</value>
-  </data>
-  <data name="Settings_Security" xml:space="preserve">
-    <value>Безпека</value>
-  </data>
   <data name="Settings_SecurityAppcontainerSelftestCheckSandbox" xml:space="preserve">
-    <value>security appcontainer self-test check sandbox process isolation безпека самоперевірка пісочниця процес ізоляція</value>
+    <value>security appcontainer self-test check sandbox process isolation безпека самоперевірка пісочниця процес ізоляція пакетів</value>
   </data>
   <data name="Settings_SelectedInstallation" xml:space="preserve">
-    <value>Вибране встановлення</value>
-  </data>
-  <data name="Settings_SendsTo" xml:space="preserve">
-    <value>Надсилає до {0}: {1}</value>
+    <value>Де розташовано Deadlock</value>
   </data>
   <data name="Settings_SettingsSections" xml:space="preserve">
     <value>Розділи налаштувань</value>
   </data>
   <data name="Settings_ShowTheText" xml:space="preserve">
-    <value>Показати текст</value>
+    <value>Показати</value>
   </data>
   <data name="Settings_SpaceDiskStoreCollectorUnused" xml:space="preserve">
-    <value>space disk store collector unused files місце диск сховище збирач невикористані файли</value>
+    <value>space disk store collector unused files місце диск сховище збирач невикористані файли модів байти ваших кожен збережений один раз кеш звідси він очищується</value>
   </data>
   <data name="Settings_StatisticsUsageAnalyticsErrorsData" xml:space="preserve">
-    <value>statistics usage analytics errors data privacy telemetry статистика використання аналітика помилки дані конфіденційність телеметрія</value>
+    <value>statistics usage analytics errors data privacy telemetry статистика використання аналітика помилки дані конфіденційність телеметрія надсилає зберігає черги подій для подальшого надсилання</value>
   </data>
   <data name="Settings_System" xml:space="preserve">
     <value>Системна</value>
@@ -3175,16 +2860,10 @@
     <value>Розмір тексту</value>
   </data>
   <data name="Settings_TextSizeKeywords" xml:space="preserve">
-    <value>letters font large scale zoom reading літери шрифт великий масштаб збільшення читання</value>
-  </data>
-  <data name="Settings_TextSizeScalesAllText" xml:space="preserve">
-    <value>Масштабує весь текст FrogLock. Застосовується одразу; рядки й елементи керування зберігають свою висоту.</value>
+    <value>letters font large scale zoom reading літери шрифт великий масштаб збільшення читання масштабує застосовується одразу рядки елементи керування зберігають свою висоту</value>
   </data>
   <data name="Settings_TheAddressOfEachImage" xml:space="preserve">
-    <value>Адреса кожного зображення, показаного в розділі «Огляд» та на сторінках модів. Зображення відкриваються в ізольованому процесі.</value>
-  </data>
-  <data name="Settings_TheCatalogExploreSearchesAnd" xml:space="preserve">
-    <value>Каталог, у якому розділ «Огляд» шукає й звідки завантажує моди. Без нього бібліотека так само працює з локальними файлами.</value>
+    <value>Адреса кожного зображення, показаного в розділах «Головна» й «Огляд» та на сторінках модів. Зображення відкриваються в ізольованому процесі.</value>
   </data>
   <data name="Settings_TheLibraryWorksReadonlyUntil" xml:space="preserve">
     <value>Бібліотека працює лише для читання, доки ви його не виберете.</value>
@@ -3202,55 +2881,25 @@
     <value>Ця збірка не містить «{0}».</value>
   </data>
   <data name="Settings_ThumbnailCache" xml:space="preserve">
-    <value>Кеш мініатюр</value>
-  </data>
-  <data name="Settings_ThumbnailCacheCleared" xml:space="preserve">
-    <value>Кеш мініатюр очищено</value>
+    <value>Мініатюри</value>
   </data>
   <data name="Settings_ThumbnailsImagesNetworkInternetPermission" xml:space="preserve">
-    <value>thumbnails images network internet permission consent мініатюри зображення мережа інтернет дозвіл згода</value>
+    <value>thumbnails images network internet permission consent мініатюри зображення мережа інтернет дозвіл згода запитувати надсилає</value>
   </data>
   <data name="Settings_VPKIndex" xml:space="preserve">
-    <value>Індекс VPK</value>
-  </data>
-  <data name="Settings_VPKIndexCleared" xml:space="preserve">
-    <value>Індекс VPK очищено</value>
+    <value>Індекс ваших модів</value>
   </data>
   <data name="Settings_VerifiedOnAt" xml:space="preserve">
-    <value>Перевірено {0} о {1} ({2}).</value>
-  </data>
-  <data name="Settings_Version" xml:space="preserve">
-    <value>Версія</value>
-  </data>
-  <data name="Settings_WhatEachVPKContainsTo" xml:space="preserve">
-    <value>Вміст кожного VPK, щоб знати, які моди перекриваються. Очищення не зачіпає вашу бібліотеку: FrogLock відновлює індекс із ваших модів у фоновому режимі, а тим часом перекриття показуються як не аналізовані.</value>
-  </data>
-  <data name="Settings_WhatFrogLockKeepsOnYour" xml:space="preserve">
-    <value>Що FrogLock зберігає на вашому комп’ютері. Кеші можна очистити без втрат; сховище зберігає ваші моди.</value>
-  </data>
-  <data name="Settings_WhatLeavesYourComputerToday" xml:space="preserve">
-    <value>Що залишає ваш комп’ютер: наразі лише запити до GameBanana, і кожна функція вирішується окремо. Ваша бібліотека, профілі й файли не надсилаються. Як і за будь-якого з’єднання, сайт бачить вашу IP-адресу, а кожен запит містить назву й версію FrogLock.</value>
+    <value>Перевірено {0} о {1} · {2}.</value>
   </data>
   <data name="Settings_WhatYouSearchForThe" xml:space="preserve">
-    <value>Те, що ви шукаєте, фільтри та номер кожної сторінки мода, яку ви відкриваєте. Використовується для розділу «Огляд» та сторінки кожного мода.</value>
-  </data>
-  <data name="Settings_WhereFrogLockAppliesYourProfiles" xml:space="preserve">
-    <value>Де FrogLock застосовує ваші профілі. Він записує лише у свої папки froglock_ у game\citadel і в SearchPaths файлу gameinfo.gi.</value>
-  </data>
-  <data name="Settings_YouCanStillUseIt" xml:space="preserve">
-    <value>Ви все одно можете ним користуватися: ваша бібліотека, профілі та чернетка працюють, а FrogLock нічого не записуватиме в цю папку.</value>
+    <value>Найновіші моди — під час відкриття FrogLock і після повернення до розділу «Головна». Крім того, те, що ви шукаєте, фільтри та номер кожної сторінки мода, яку ви відкриваєте.</value>
   </data>
   <data name="Settings_YouDecidedOnAt" xml:space="preserve">
     <value>Ви вирішили {0} о {1}.</value>
   </data>
-  <data name="Settings_YouDecidedOnAtNothing" xml:space="preserve">
-    <value>Ви вирішили {0} о {1}. Нічого не надсилається, і вас більше не питатимуть.</value>
-  </data>
   <data name="Settings_YourLibraryLibrarydbTheMod" xml:space="preserve">
     <value>Ваша бібліотека (library.db), сховище модів, кеші та журнали.</value>
-  </data>
-  <data name="Settings_YourModsBytesEachStored" xml:space="preserve">
-    <value>Байти ваших модів, кожен збережений один раз. Це не кеш: звідси він не очищується.</value>
   </data>
   <data name="Shell_ActivityControl5" xml:space="preserve">
     <value>Завантаження, Control+5</value>
@@ -3348,9 +2997,6 @@
   <data name="Shell_RecoveryPending" xml:space="preserve">
     <value>Очікує відновлення</value>
   </data>
-  <data name="Shell_SelectedProfileChangeProfile" xml:space="preserve">
-    <value>Вибраний профіль: {0}.{1} Змінити профіль</value>
-  </data>
   <data name="Shell_SettingsControlcomma" xml:space="preserve">
     <value>Налаштування, Control+кома</value>
   </data>
@@ -3359,9 +3005,6 @@
   </data>
   <data name="Shell_PutThemBack" xml:space="preserve">
     <value>Повернути їх</value>
-  </data>
-  <data name="Shell_ModsPutBack" xml:space="preserve">
-    <value>У грі не було рядків ваших модів, і FrogLock повернув їх.</value>
   </data>
   <data name="Shell_TheHalffinishedOperationWasClosed" xml:space="preserve">
     <value>Незавершену операцію закрито.</value>
@@ -3816,12 +3459,6 @@
   <data name="Startup_GameBananaDownloadsAreNotAuthorized" xml:space="preserve">
     <value>Не вдалося завантажити: ця версія не мала способу завантажувати з GameBanana. Нічого не додано; завантажте знову з розділу «Огляд».</value>
   </data>
-  <data name="Settings_CatalogAndImages" xml:space="preserve">
-    <value>Каталог і мініатюри</value>
-  </data>
-  <data name="Settings_GameBananaCatalogAndImagesDetail" xml:space="preserve">
-    <value>FrogLock надсилає запити до каталогу GameBanana та його мініатюр і завантажує файли мода, коли ви просите, — усе лише з вашого дозволу.</value>
-  </data>
   <data name="ModDetail_ViewOnGameBanana" xml:space="preserve">
     <value>Відкрити на GameBanana</value>
   </data>
@@ -3840,14 +3477,8 @@
   <data name="Profiles_SelectedChangesInGameRev" xml:space="preserve">
     <value>Вибрано · незастосовані зміни · у грі: ред. {0}</value>
   </data>
-  <data name="Profiles_ChoiceLine" xml:space="preserve">
-    <value>{0} · {1}{2}</value>
-  </data>
   <data name="Profiles_UnappliedChanges" xml:space="preserve">
-    <value> · Незастосовані зміни: {0}</value>
-  </data>
-  <data name="Profiles_AllApplied" xml:space="preserve">
-    <value> · застосовано</value>
+    <value>Незастосовані зміни: {0}</value>
   </data>
   <data name="Profiles_InGameLine" xml:space="preserve">
     <value>У грі: {0}</value>
@@ -3918,9 +3549,6 @@
   <data name="Tools_MountChip" xml:space="preserve">
     <value>Підключення: {0}</value>
   </data>
-  <data name="Profiles_ChosenAndInGame" xml:space="preserve">
-    <value>Вибрано й застосовано в грі · {0} · ред. {1}</value>
-  </data>
   <data name="Activity_AttentionHint" xml:space="preserve">
     <value>Те, що не вдалося або чекає на ваше рішення, показується тут із причиною та тим, що ви можете зробити.</value>
   </data>
@@ -3930,20 +3558,92 @@
   <data name="Explore_FiguresFrom" xml:space="preserve">
     <value>Дати й показники станом на {0}</value>
   </data>
-  <data name="ModDetail_MoreFacts" xml:space="preserve">
-    <value>Більше подробиць</value>
-  </data>
-  <data name="ModDetail_MoreFactsNamed" xml:space="preserve">
-    <value>Більше подробиць: перегляди й оцінка на GameBanana</value>
-  </data>
   <data name="ModDetail_FileHashes" xml:space="preserve">
     <value>Хеші MD5</value>
   </data>
-  <data name="Profiles_ChooseARevision" xml:space="preserve">
-    <value>Виберіть редакцію зі списку, щоб повернутися до неї.</value>
-  </data>
   <data name="Profiles_ChosenNotApplied" xml:space="preserve">
     <value>Вибрано · не застосовано</value>
+  </data>
+  <data name="Profiles_Always" xml:space="preserve">
+    <value>Завжди увімкнені</value>
+  </data>
+  <data name="Profiles_AlwaysHint" xml:space="preserve">
+    <value>Вони є в усіх ваших профілях</value>
+  </data>
+  <data name="Profiles_AppliedOn" xml:space="preserve">
+    <value>Застосовано: {0}</value>
+  </data>
+  <data name="Profiles_ChosenNote" xml:space="preserve">
+    <value>Те, що ви увімкнете чи вимкнете тут, саме застосовується в грі, як у розділі «Мої моди».</value>
+  </data>
+  <data name="Profiles_Count" xml:space="preserve">
+    <value>Профілі: {0}</value>
+  </data>
+  <data name="Profiles_CreatedOn" xml:space="preserve">
+    <value>Створено: {0}</value>
+  </data>
+  <data name="Profiles_Empty" xml:space="preserve">
+    <value>У цьому профілі ще немає модів</value>
+  </data>
+  <data name="Profiles_EmptyHint" xml:space="preserve">
+    <value>Увімкніть тут потрібні зі своєї бібліотеки або знайдіть нові в розділі «Огляд».</value>
+  </data>
+  <data name="Profiles_GameKeepsPrevious" xml:space="preserve">
+    <value>У грі поки що попередні моди</value>
+  </data>
+  <data name="Profiles_GameNotRead" xml:space="preserve">
+    <value>Вміст гри ще не прочитано</value>
+  </data>
+  <data name="Profiles_HeroCount" xml:space="preserve">
+    <value>героїв: {0}</value>
+  </data>
+  <data name="Profiles_InUse" xml:space="preserve">
+    <value>Використовується</value>
+  </data>
+  <data name="Profiles_ItsMods" xml:space="preserve">
+    <value>Його моди</value>
+  </data>
+  <data name="Profiles_ItsModsHint" xml:space="preserve">
+    <value>Те, що FrogLock додає в гру з цим профілем</value>
+  </data>
+  <data name="Profiles_ListHint" xml:space="preserve">
+    <value>Натисніть на профіль, щоб побачити його моди</value>
+  </data>
+  <data name="Profiles_ModsInGame" xml:space="preserve">
+    <value>У грі: {0}</value>
+  </data>
+  <data name="Profiles_NoneFound" xml:space="preserve">
+    <value>Профілю з такою назвою немає</value>
+  </data>
+  <data name="Profiles_NotAppliedYet" xml:space="preserve">
+    <value>не застосовано</value>
+  </data>
+  <data name="Profiles_NotInGame" xml:space="preserve">
+    <value>Не в грі</value>
+  </data>
+  <data name="Profiles_One" xml:space="preserve">
+    <value>1 профіль</value>
+  </data>
+  <data name="Profiles_OneHero" xml:space="preserve">
+    <value>1 герой</value>
+  </data>
+  <data name="Profiles_RestCount" xml:space="preserve">
+    <value>Є в бібліотеці, але не ввімкнено в цьому профілі: {0}</value>
+  </data>
+  <data name="Profiles_ShowRest" xml:space="preserve">
+    <value>Показати</value>
+  </data>
+  <data name="Profiles_StillInGame" xml:space="preserve">
+    <value>Його моди досі в грі</value>
+  </data>
+  <data name="Profiles_Use" xml:space="preserve">
+    <value>Використати профіль</value>
+  </data>
+  <data name="Profiles_WhatAProfileIs" xml:space="preserve">
+    <value>Профіль — це набір модів. Використовується лише один: той, чиї моди в грі.</value>
+  </data>
+  <data name="Profiles_WhatIsLost" xml:space="preserve">
+    <value>Перелік модів профілю «{0}» ({1}) і їхній порядок буде втрачено. Самі моди залишаться в бібліотеці: жоден не видаляється.{2}</value>
   </data>
   <data name="Shell_NoModsYet" xml:space="preserve">
     <value>Жодного мода не ввімкнено</value>
@@ -4153,19 +3853,13 @@
     <value>Дозвіл діє для будь-якого встановлення, яке ви виберете, навіть якщо Steam його перемістить або ви його перевстановите.</value>
   </data>
   <data name="Settings_WriteToYourInstallations" xml:space="preserve">
-    <value>Запис у ваші встановлення Deadlock</value>
+    <value>Додавати моди в гру</value>
   </data>
   <data name="Settings_WriteToYourInstallationsConsequence" xml:space="preserve">
     <value>FrogLock записує лише у свої папки froglock_* у game\citadel і в SearchPaths файлу gameinfo.gi: свій блок і, поки його моди в грі, рядки, що завантажують моди інших менеджерів. Файли цих модів лишаються недоторканими. Це діє для будь-якого встановлення, яке ви виберете.</value>
   </data>
   <data name="Settings_WriteToYourInstallationsKeywords" xml:space="preserve">
-    <value>permission write apply installation steam gameinfo searchpaths game folder дозвіл запис застосувати встановлення гра папка</value>
-  </data>
-  <data name="Settings_YouAllowedWritesOnAt" xml:space="preserve">
-    <value>Ви дозволили це {0} о {1}.</value>
-  </data>
-  <data name="Settings_FrogLockDoesNotWriteToYourInstallations" xml:space="preserve">
-    <value>FrogLock не записує у ваші встановлення Steam. Те, що ви вмикаєте, зберігається й застосується, щойно ви це дозволите.</value>
+    <value>permission write apply installation steam gameinfo searchpaths game folder дозвіл запис застосувати встановлення гра папка ваші deadlock</value>
   </data>
   <data name="Settings_WritePermissionWithdrawn" xml:space="preserve">
     <value>Дозвіл відкликано: FrogLock більше не записує у ваші встановлення. Уже застосовані моди залишаються в грі; щоб прибрати їх, дозвольте знову й вимкніть їх у розділі «Мої моди».</value>
@@ -4182,8 +3876,8 @@
   <data name="Shell_Crosshairs" xml:space="preserve">
     <value>Приціли</value>
   </data>
-  <data name="Shell_Autoexec" xml:space="preserve">
-    <value>Autoexec</value>
+  <data name="Shell_Config" xml:space="preserve">
+    <value>Config</value>
   </data>
   <data name="Shell_Soon" xml:space="preserve">
     <value>Скоро</value>
@@ -4242,9 +3936,6 @@
   <data name="Library_OnYourComputer" xml:space="preserve">
     <value>На вашому комп’ютері</value>
   </data>
-  <data name="Library_ReasonInterfaceCode" xml:space="preserve">
-    <value>Містить код інтерфейсу гри</value>
-  </data>
   <data name="Library_ReasonNoReport" xml:space="preserve">
     <value>Немає звіту перевірки</value>
   </data>
@@ -4262,6 +3953,9 @@
   </data>
   <data name="Library_ReviewExplanation" xml:space="preserve">
     <value>{0}. Ніщо з нього не запускається, і FrogLock не копіює його в гру, доки ви не вирішите. Схваліть ці файли, щоб використовувати його, або залиште заблокованим.</value>
+  </data>
+  <data name="Library_ReviewOfFile" xml:space="preserve">
+    <value>Перегляд «{0}»</value>
   </data>
   <data name="Library_Show" xml:space="preserve">
     <value>Показати</value>
@@ -4338,32 +4032,23 @@
   <data name="Explore_DownloadName" xml:space="preserve">
     <value>Завантажити {0}</value>
   </data>
-  <data name="Settings_Updates" xml:space="preserve">
-    <value>Оновлення</value>
-  </data>
-  <data name="Settings_CheckForFrogLockUpdates" xml:space="preserve">
-    <value>Перевірка оновлень FrogLock</value>
-  </data>
   <data name="AppUpdate_Sends" xml:space="preserve">
     <value>Ваша IP-адреса та версія FrogLock — під час запуску, після натискання «Перевірити зараз» і під час оновлення. Нічого з вашої бібліотеки.</value>
   </data>
   <data name="AppUpdate_ConsentKeywords" xml:space="preserve">
-    <value>оновлення github мережа інтернет дозвіл версія</value>
+    <value>оновлення github мережа інтернет дозвіл версія перевірка оновлень froglock надсилає</value>
   </data>
   <data name="AppUpdate_SidebarLabel" xml:space="preserve">
     <value>Нова версія</value>
   </data>
   <data name="AppUpdate_SidebarName" xml:space="preserve">
-    <value>Нова версія FrogLock: {0}. Відкриває Налаштування › Оновлення.</value>
-  </data>
-  <data name="AppUpdate_Title" xml:space="preserve">
-    <value>Версія FrogLock</value>
+    <value>Нова версія FrogLock: {0}. Відкриває Налаштування › FrogLock.</value>
   </data>
   <data name="AppUpdate_Consequence" xml:space="preserve">
     <value>FrogLock шукає нові версії на своїй сторінці GitHub і встановлює лише те, що підписала FrogSpace Studio. Оновлення не зачіпає ваші моди, профілі й налаштування.</value>
   </data>
   <data name="AppUpdate_Keywords" xml:space="preserve">
-    <value>оновити оновлення нова версія реліз github завантажити встановити</value>
+    <value>оновити оновлення нова версія реліз github завантажити встановити froglock about version build про програму збірка</value>
   </data>
   <data name="AppUpdate_NotChecked" xml:space="preserve">
     <value>Ще не перевірено</value>
@@ -4395,14 +4080,11 @@
   <data name="AppUpdate_NotConfigured" xml:space="preserve">
     <value>Недоступно в цій збірці</value>
   </data>
-  <data name="AppUpdate_YouHave" xml:space="preserve">
-    <value>У вас версія {0}.</value>
-  </data>
   <data name="AppUpdate_CheckedAt" xml:space="preserve">
-    <value>У вас версія {0}. Перевірено {1} о {2}.</value>
+    <value>Перевірено {0} о {1}.</value>
   </data>
   <data name="AppUpdate_ReleaseFacts" xml:space="preserve">
-    <value>У вас версія {0}. Опублікована {1} · {2} · підписана FrogSpace Studio.</value>
+    <value>Версія {0} опублікована {1} · {2} · підписана FrogSpace Studio.</value>
   </data>
   <data name="AppUpdate_ClosingDetail" xml:space="preserve">
     <value>Підпис і контрольну суму перевірено. FrogLock закриється, щоб встановити {0}, і знову відкриється сам.</value>
@@ -4420,7 +4102,7 @@
     <value>Повідомлення про версію відхилено: {0}. Нічого не встановлюється, ваш FrogLock лишається як є.</value>
   </data>
   <data name="AppUpdate_WithdrawnDetail" xml:space="preserve">
-    <value>Ви відкликали перевірку оновлень: до GitHub не надсилається жодного запиту. Дозвольте її нижче, щоб знову перевіряти.</value>
+    <value>Ви відкликали перевірку оновлень: до GitHub не надсилається жодного запиту. Дозвольте її в розділі «{0}», щоб знову перевіряти.</value>
   </data>
   <data name="AppUpdate_NotConfiguredDetail" xml:space="preserve">
     <value>У цій збірці немає ключів FrogSpace Studio, тому вона не приймає оновлень. Встановіть опубліковану версію з GitHub.</value>
@@ -4448,6 +4130,9 @@
   </data>
   <data name="AppUpdate_CheckNow" xml:space="preserve">
     <value>Перевірити зараз</value>
+  </data>
+  <data name="AppUpdate_ViewInPrivacy" xml:space="preserve">
+    <value>Відкрити «Конфіденційність»</value>
   </data>
   <data name="AppUpdate_UpdateHint" xml:space="preserve">
     <value>FrogLock закриється, встановить нову версію і знову відкриється.</value>
@@ -4758,6 +4443,18 @@
   <data name="Filters_ExcludedChip" xml:space="preserve">
     <value>Крім: {0}</value>
   </data>
+  <data name="Filters_Size" xml:space="preserve">
+    <value>Розмір</value>
+  </data>
+  <data name="Filters_AnySize" xml:space="preserve">
+    <value>Будь-який розмір</value>
+  </data>
+  <data name="Filters_SizeBetween" xml:space="preserve">
+    <value>Від {0} до {1} модів</value>
+  </data>
+  <data name="Filters_SizeFrom" xml:space="preserve">
+    <value>{0} модів і більше</value>
+  </data>
   <data name="Explore_LoadingMore" xml:space="preserve">
     <value>Завантажуємо ще…</value>
   </data>
@@ -4770,26 +4467,17 @@
   <data name="Explore_CouldNotLoadMore" xml:space="preserve">
     <value>Не вдалося завантажити продовження: {0}</value>
   </data>
-  <data name="Settings_StartupAndClosing" xml:space="preserve">
-    <value>Запуск і закриття</value>
-  </data>
   <data name="Settings_KeepInBackground" xml:space="preserve">
     <value>Продовжувати роботу у фоні</value>
   </data>
-  <data name="Settings_KeepInBackgroundConsequence" xml:space="preserve">
-    <value>Коли ви закриваєте вікно, FrogLock залишається біля годинника й відкривається швидше. Щоб закрити його повністю, виберіть «Вийти» в меню значка.</value>
-  </data>
   <data name="Settings_KeepInBackgroundKeywords" xml:space="preserve">
-    <value>фон трей значок годинник закрити вийти пам’ять</value>
+    <value>фон трей значок годинник закрити вийти пам’ять коли закриваєте вікно froglock залишається біля годинника відкривається швидше</value>
   </data>
   <data name="Settings_OpenWithWindows" xml:space="preserve">
-    <value>Відкривати FrogLock під час запуску Windows</value>
-  </data>
-  <data name="Settings_OpenWithWindowsConsequence" xml:space="preserve">
-    <value>Якщо роботу у фоні ввімкнено, FrogLock запускається без вікна, біля годинника.</value>
+    <value>Відкривати разом із Windows</value>
   </data>
   <data name="Settings_OpenWithWindowsKeywords" xml:space="preserve">
-    <value>автозапуск запуск вхід увімкнення</value>
+    <value>автозапуск запуск вхід увімкнення froglock під час запуску якщо роботу фоні ввімкнено запускається без вікна біля годинника</value>
   </data>
   <data name="Settings_OpenWithWindowsBlocked" xml:space="preserve">
     <value>У Windows це вимкнено. Увімкніть FrogLock у розділі «Параметри Windows › Програми › Автозапуск».</value>
@@ -4840,7 +4528,7 @@
     <value>Модів потрапить у профіль «{1}»: {0}, {2}. Інші профілі не зміняться.</value>
   </data>
   <data name="CollectionDownload_Recommended" xml:space="preserve">
-    <value>Модів з кількома версіями: {0}. Для кожного береться найпопулярніша.</value>
+    <value>Модів з кількома версіями: {0}. Для кожного береться найновіша.</value>
   </data>
   <data name="CollectionDownload_AlreadyHave" xml:space="preserve">
     <value>Модів, які вже є в моїх модах і не завантажаться знову: {0}.</value>
@@ -5075,6 +4763,15 @@
   </data>
   <data name="Library_MovedOnlyOne" xml:space="preserve">
     <value>Переміщено {0} з {1} модів; решта на своїх місцях. {2}</value>
+  </data>
+  <data name="Library_CouldNotSave" xml:space="preserve">
+    <value>FrogLock не вдалося це зберегти. Спробуйте ще раз.</value>
+  </data>
+  <data name="Library_DecisionNotChanged" xml:space="preserve">
+    <value>Ваше рішення не змінилося: {0}</value>
+  </data>
+  <data name="Library_SavedNotApplied" xml:space="preserve">
+    <value>Зміну збережено, але вона ще не потрапила в гру. Вона потрапить, коли ви натиснете «Грати з модами».</value>
   </data>
   <data name="Library_IdenticalNotCounted" xml:space="preserve">
     <value>Не враховуються збіги, які нічого не змінюють ({0}): однакові або порожні файли.</value>
@@ -5380,7 +5077,7 @@
     <value>Проти кожного суперника</value>
   </data>
   <data name="Stats_AgainstEachRivalHint" xml:space="preserve">
-    <value>Ваші вбивства суперника ідуть угору; його вбивства вас висять донизу.</value>
+    <value>Ваші вбивства йдуть угору, ваші смерті — донизу.</value>
   </data>
   <data name="Stats_AgainstHeroes" xml:space="preserve">
     <value>Проти героїв</value>
@@ -5413,19 +5110,16 @@
     <value>Порядок покупок</value>
   </data>
   <data name="Stats_BuildSummary" xml:space="preserve">
-    <value>Куплено {0} · продано {1} · наприкінці {2}</value>
+    <value>Куплено {0} · покращено {1} · продано {2} · наприкінці {3}</value>
   </data>
   <data name="Stats_ChangeAccount" xml:space="preserve">
     <value>Змінити обліковий запис</value>
   </data>
   <data name="Stats_ConsentKeywords" xml:space="preserve">
-    <value>статистика stats statistics deadlock-api steam обліковий запис матчі мережа інтернет дозвіл</value>
+    <value>статистика stats statistics deadlock-api steam обліковий запис матчі мережа інтернет дозвіл запитувати статистику deadlock-api.com надсилає</value>
   </data>
   <data name="Stats_ConsentSends" xml:space="preserve">
-    <value>Номери облікових записів Steam на цьому ПК, які грали в Deadlock, гравці, яких ви шукаєте або відкриваєте, матчі, які ви відкриваєте, і герої, яких ви переглядаєте. У цих облікових записів FrogLock читає лише назви папок, але не їхній вміст. Нічого з вашої бібліотеки чи профілів.</value>
-  </data>
-  <data name="Stats_ConsentTitle" xml:space="preserve">
-    <value>Запитувати статистику в deadlock-api.com</value>
+    <value>Під час відкриття FrogLock — список героїв та їхні портрети, без зазначення облікових записів. У розділі «Статистика» — номери облікових записів Steam на цьому ПК, які грали в Deadlock, гравці, яких ви шукаєте або відкриваєте, матчі, які ви відкриваєте, і герої, яких ви переглядаєте. У цих облікових записів FrogLock читає лише назви папок, але не їхній вміст. Нічого з вашої бібліотеки чи профілів.</value>
   </data>
   <data name="Stats_CritRate" xml:space="preserve">
     <value>Криті</value>
@@ -5451,9 +5145,6 @@
   <data name="Stats_Deaths" xml:space="preserve">
     <value>Смерті</value>
   </data>
-  <data name="Stats_DifferencePoints" xml:space="preserve">
-    <value>{0} в. п.</value>
-  </data>
   <data name="Stats_Duel" xml:space="preserve">
     <value>Вбивства: {0} · Смерті: {1}</value>
   </data>
@@ -5473,7 +5164,7 @@
     <value>deadlock-api.com відповів так, що FrogLock не зміг прочитати, і відповідь відкинуто. Повторіть пізніше.</value>
   </data>
   <data name="Stats_FailureWithdrawn" xml:space="preserve">
-    <value>Ви відкликали дозвіл запитувати статистику в deadlock-api.com, тому нічого не надіслано. Дозвольте тут або в Налаштування › Конфіденційність.</value>
+    <value>Ви відкликали дозвіл запитувати статистику в deadlock-api.com, тому нічого не надіслано. Дозвольте тут або в Налаштування › Конфіденційність і безпека.</value>
   </data>
   <data name="Stats_FewMatches" xml:space="preserve">
     <value>мало матчів</value>
@@ -5494,19 +5185,19 @@
     <value>Форма</value>
   </data>
   <data name="Stats_FormDown" xml:space="preserve">
-    <value>Ви здаєте позиції: виграно {0} з останніх {1}. 60 матчів тому було {2}.</value>
+    <value>Ви здаєте позиції: виграно {0} з останніх {1}. Раніше було {2} (матчів тому: {3}).</value>
   </data>
   <data name="Stats_FormFewMatches" xml:space="preserve">
     <value>Зіграйте ще кілька матчів, щоб побачити свою форму.</value>
   </data>
   <data name="Stats_FormSteady" xml:space="preserve">
-    <value>Стабільно: виграно {0} з останніх {1}, майже як 60 матчів тому ({2}).</value>
+    <value>Стабільно: виграно {0} з останніх {1}, майже як раніше ({2}; матчів тому: {3}).</value>
   </data>
   <data name="Stats_FormSubtitle" xml:space="preserve">
     <value>Відсоток перемог у кожній серії з {0} матчів · останні {1}</value>
   </data>
   <data name="Stats_FormUp" xml:space="preserve">
-    <value>Ви на підйомі: виграно {0} з останніх {1}. 60 матчів тому було {2}.</value>
+    <value>Ви на підйомі: виграно {0} з останніх {1}. Раніше було {2} (матчів тому: {3}).</value>
   </data>
   <data name="Stats_GoodAgainst" xml:space="preserve">
     <value>Добре проти</value>
@@ -5532,17 +5223,11 @@
   <data name="Stats_HeroAndLevel" xml:space="preserve">
     <value>{0} · Рів. {1}</value>
   </data>
-  <data name="Stats_HeroDamagePlace" xml:space="preserve">
-    <value>Шкода героям · #{0} у матчі</value>
-  </data>
-  <data name="Stats_HeroMatchesPlayed" xml:space="preserve">
-    <value>{0} матчів · {1}</value>
-  </data>
   <data name="Stats_HeroSpoken" xml:space="preserve">
     <value>{0}: {1} матчів, {2} перемог, KDA {3}</value>
   </data>
   <data name="Stats_HeroSummary" xml:space="preserve">
-    <value>{0} матчів · {1} перемог · {2}</value>
+    <value>{0} матчів · {1} перемог</value>
   </data>
   <data name="Stats_HeroVersusNote" xml:space="preserve">
     <value>З героєм {0} ви вирізняєтеся за показником «{1}».</value>
@@ -5598,8 +5283,8 @@
   <data name="Stats_Last20" xml:space="preserve">
     <value>Останні 20 · {0} пер. {1} пор.</value>
   </data>
-  <data name="Stats_Last60Name" xml:space="preserve">
-    <value>Останні 60 матчів: перемоги здіймаються над лінією, поразки висять під нею</value>
+  <data name="Stats_LatestMatchesName" xml:space="preserve">
+    <value>Останні матчі ({0}): перемоги здіймаються над лінією, поразки висять під нею</value>
   </data>
   <data name="Stats_LastHits" xml:space="preserve">
     <value>Добивання</value>
@@ -5613,29 +5298,23 @@
   <data name="Stats_Latest" xml:space="preserve">
     <value>Останній</value>
   </data>
-  <data name="Stats_LeadLegend" xml:space="preserve">
-    <value>М’ятна лінія: перевага вашої команди за душами · Затінення: поки ви були мертві · Кільця: ваші смерті · Квадрати: захоплені (м’ятні) та втрачені (помаранчеві) цілі</value>
-  </data>
   <data name="Stats_LeadNoteAhead" xml:space="preserve">
-    <value>Ваша команда жодного разу не відставала й завершила з перевагою в {0} душ.</value>
+    <value>{0}: жодного разу позаду, наприкінці перевага {1} душ.</value>
   </data>
   <data name="Stats_LeadNoteBehind" xml:space="preserve">
-    <value>Ваша команда завершила з відставанням у {0} душ.</value>
+    <value>{0}: наприкінці відставання {1} душ.</value>
   </data>
   <data name="Stats_LeadNoteComeback" xml:space="preserve">
-    <value>Ваша команда відставала до {0}; відтоді перевага зросла до {1} душ за {2}.</value>
+    <value>{0}: відставання до {1}; відтоді перевага зросла до {2} душ за {3}.</value>
   </data>
   <data name="Stats_LeadSummary" xml:space="preserve">
-    <value>Попереду {0} матчу · Вбивства {1} – {2} · Цілі {3} – {4} · Найбільше відставання {5} на {6}</value>
+    <value>Попереду {0} матчу · Вбивства {1} – {2} · Цілі {3} – {4}</value>
   </data>
   <data name="Stats_LeadUnavailable" xml:space="preserve">
     <value>deadlock-api.com не надав даних про душі впродовж цього матчу.</value>
   </data>
   <data name="Stats_LessThan" xml:space="preserve">
-    <value>Менше, ніж у {0}% гравців</value>
-  </data>
-  <data name="Stats_Level" xml:space="preserve">
-    <value>Рівень {0}</value>
+    <value>Менше, ніж у {0} гравців</value>
   </data>
   <data name="Stats_Loading" xml:space="preserve">
     <value>Запит до deadlock-api.com…</value>
@@ -5673,9 +5352,6 @@
   <data name="Stats_MatchesShort" xml:space="preserve">
     <value>Матчів: {0}</value>
   </data>
-  <data name="Stats_MatesLegend" xml:space="preserve">
-    <value>М’ятна точка: ваш відсоток перемог із цією людиною · Сіра позначка: без неї</value>
-  </data>
   <data name="Stats_MatesNoteBest" xml:space="preserve">
     <value>З {0} ви вигравали частіше ({1}), ніж у середньому.</value>
   </data>
@@ -5707,7 +5383,7 @@
     <value>Режими</value>
   </data>
   <data name="Stats_MoreThan" xml:space="preserve">
-    <value>Більше, ніж у {0}% гравців</value>
+    <value>Більше, ніж у {0} гравців</value>
   </data>
   <data name="Stats_MostPlayed" xml:space="preserve">
     <value>Найчастіше</value>
@@ -5766,9 +5442,6 @@
   <data name="Stats_PeriodStart" xml:space="preserve">
     <value>Початок періоду</value>
   </data>
-  <data name="Stats_PeriodSummary" xml:space="preserve">
-    <value>{0} матчів · {1} пер. {2} пор. · {3}</value>
-  </data>
   <data name="Stats_PeriodSummaryShort" xml:space="preserve">
     <value>{0} матчів · {1} пер. {2} пор.</value>
   </data>
@@ -5817,9 +5490,6 @@
   <data name="Stats_RankedAndNormal" xml:space="preserve">
     <value>Рейтингові та звичайні</value>
   </data>
-  <data name="Stats_RankedNote" xml:space="preserve">
-    <value>Серед {2} гравців ви вирізнилися за показником «{0}» і відстали за показником «{1}».</value>
-  </data>
   <data name="Stats_RecentMatches" xml:space="preserve">
     <value>Нещодавні матчі</value>
   </data>
@@ -5836,7 +5506,7 @@
     <value>У вашій команді</value>
   </data>
   <data name="Stats_SampleNote" xml:space="preserve">
-    <value>Дані з deadlock-api.com: вони беруться із записаних там матчів, а не з усіх, які ви зіграли. Ваш останній матч може з’явитися протягом доби.</value>
+    <value>Дані з deadlock-api.com: вони беруться із записаних там матчів, а не з усіх зіграних. Матч може з’явитися протягом доби.</value>
   </data>
   <data name="Stats_Scoreboard" xml:space="preserve">
     <value>Таблиця результатів</value>
@@ -5871,8 +5541,8 @@
   <data name="Stats_Showing" xml:space="preserve">
     <value>Показано {0} із {1}</value>
   </data>
-  <data name="Stats_SixtyAgo" xml:space="preserve">
-    <value>60 матчів тому</value>
+  <data name="Stats_MatchesAgo" xml:space="preserve">
+    <value>Матчів тому: {0}</value>
   </data>
   <data name="Stats_Solo" xml:space="preserve">
     <value>Наодинці</value>
@@ -5896,7 +5566,7 @@
     <value>{0} душ/хв</value>
   </data>
   <data name="Stats_StripLegend" xml:space="preserve">
-    <value>Перемога йде вгору · Поразка висить донизу</value>
+    <value>{0} — вгору · {1} — донизу</value>
   </data>
   <data name="Stats_StripNote" xml:space="preserve">
     <value>Ваш найкращий день — {0}: виграно {1} із {2}. Найдовша серія періоду: {3} перемог.</value>
@@ -5922,9 +5592,6 @@
   <data name="Stats_TeamLost" xml:space="preserve">
     <value>Програла</value>
   </data>
-  <data name="Stats_TeamSummary" xml:space="preserve">
-    <value>{0} вбивств · {1} душ</value>
-  </data>
   <data name="Stats_TeamWon" xml:space="preserve">
     <value>Перемогла</value>
   </data>
@@ -5948,9 +5615,6 @@
   </data>
   <data name="Stats_UsualBuild" xml:space="preserve">
     <value>Ваша звична збірка</value>
-  </data>
-  <data name="Stats_VersusLegend" xml:space="preserve">
-    <value>М’ятна точка: ви · Сіра позначка: медіана · Смуга: середня половина гравців</value>
   </data>
   <data name="Stats_VersusLoading" xml:space="preserve">
     <value>Порівняння з гравцями за останні 3 дні… це займе кілька секунд.</value>
@@ -5988,9 +5652,6 @@
   <data name="Stats_WonOf" xml:space="preserve">
     <value>{0} із {1}</value>
   </data>
-  <data name="Stats_YourFigures" xml:space="preserve">
-    <value>Ваші показники в матчі</value>
-  </data>
   <data name="Stats_YourHeroes" xml:space="preserve">
     <value>Ваші герої</value>
   </data>
@@ -5998,7 +5659,7 @@
     <value>Ваша команда</value>
   </data>
   <data name="Stats_FormLegend" xml:space="preserve">
-    <value>Пунктир: ваше середнє, {0}</value>
+    <value>Ваше середнє, {0}</value>
   </data>
   <data name="Stats_KdaLetters" xml:space="preserve">
     <value>В / С / П</value>
@@ -6021,9 +5682,6 @@
   <data name="Stats_OpenThisMatch" xml:space="preserve">
     <value>Відкрити матч із цим номером</value>
   </data>
-  <data name="Stats_LeadLegendWinner" xml:space="preserve">
-    <value>М’ятна лінія: перевага команди, що перемогла, за душами · Квадрати: захоплені (м’ятні) та втрачені (помаранчеві) цілі</value>
-  </data>
   <data name="Stats_TeamNumber" xml:space="preserve">
     <value>Команда {0}</value>
   </data>
@@ -6035,5 +5693,2027 @@
   </data>
   <data name="Stats_ThisIsMe" xml:space="preserve">
     <value>Це я</value>
+  </data>
+  <data name="Explore_Listen" xml:space="preserve">
+    <value>Слухати</value>
+  </data>
+  <data name="Explore_ListenName" xml:space="preserve">
+    <value>Слухати {0}</value>
+  </data>
+  <data name="Explore_PauseSoundName" xml:space="preserve">
+    <value>Призупинити {0}</value>
+  </data>
+  <data name="Explore_SoundLoading" xml:space="preserve">
+    <value>Завантаження</value>
+  </data>
+  <data name="Explore_SoundLoadingName" xml:space="preserve">
+    <value>Завантаження {0}. Натисніть, щоб скасувати.</value>
+  </data>
+  <data name="Explore_RetrySoundName" xml:space="preserve">
+    <value>Повторити: {0}</value>
+  </data>
+  <data name="Settings_RequestSoundsSends" xml:space="preserve">
+    <value>Адреса фрагмента кожного звуку, на якому ви натискаєте «Слухати». Фрагменти відкриваються в ізольованому процесі й не зберігаються.</value>
+  </data>
+  <data name="Settings_RequestSoundsKeywords" xml:space="preserve">
+    <value>sounds audio listen preview network internet permission consent звуки аудіо слухати фрагмент мережа інтернет дозвіл згода прослуховування звуків надсилає</value>
+  </data>
+  <data name="Failure_SoundsConsentDenied" xml:space="preserve">
+    <value>Ви не дозволили запитувати звуки. Дозвольте в розділі «Налаштування › Конфіденційність і безпека».</value>
+  </data>
+  <data name="Failure_SoundsNeedIsolation" xml:space="preserve">
+    <value>Звуки не відкриваються, доки ізоляція на цьому комп’ютері не пройде перевірку.</value>
+  </data>
+  <data name="Failure_SoundMissing" xml:space="preserve">
+    <value>Цей звук не має фрагмента на GameBanana.</value>
+  </data>
+  <data name="Failure_SoundNotDownloaded" xml:space="preserve">
+    <value>Фрагмент не надійшов із GameBanana. Перевірте з’єднання.</value>
+  </data>
+  <data name="Failure_SoundNotSupported" xml:space="preserve">
+    <value>FrogLock не відтворює формат цього фрагмента. На мод це не впливає.</value>
+  </data>
+  <data name="Failure_SoundNotReadable" xml:space="preserve">
+    <value>Не вдалося прочитати фрагмент. На мод це не впливає.</value>
+  </data>
+  <data name="Failure_NoSoundOutput" xml:space="preserve">
+    <value>Windows не має доступного виводу звуку. Під’єднайте його й спробуйте знову.</value>
+  </data>
+  <data name="Failure_AutoexecNotAllowed" xml:space="preserve">
+    <value>FrogLock не має вашого дозволу на запис у ваш autoexec.</value>
+  </data>
+  <data name="Failure_AutoexecInstallationBusy" xml:space="preserve">
+    <value>Інше вікно FrogLock зараз записує в гру. Спробуйте ще раз за мить.</value>
+  </data>
+  <data name="Failure_AutoexecUnfinishedOperation" xml:space="preserve">
+    <value>У грі є незавершена операція. Завершіть її у Відновленні й спробуйте ще раз.</value>
+  </data>
+  <data name="Failure_AutoexecUnreadable" xml:space="preserve">
+    <value>FrogLock не може прочитати autoexec.cfg і не чіпав його.</value>
+  </data>
+  <data name="Failure_AutoexecReadOnly" xml:space="preserve">
+    <value>Файл autoexec.cfg позначено як «лише для читання». Зніміть цю позначку в його властивостях і спробуйте ще раз.</value>
+  </data>
+  <data name="Failure_AutoexecChangedWhileSaving" xml:space="preserve">
+    <value>Інша програма змінила autoexec.cfg під час збереження. Нічого не зачеплено: спробуйте ще раз.</value>
+  </data>
+  <data name="Failure_AutoexecWriteFailed" xml:space="preserve">
+    <value>Не вдалося записати autoexec.cfg. Файл залишився таким, як був. {0}</value>
+  </data>
+  <data name="Failure_ConVarsNotAllowed" xml:space="preserve">
+    <value>FrogLock не має вашого дозволу записувати в gameinfo.gi те, що ви вибираєте в Config.</value>
+  </data>
+  <data name="Failure_ConVarsUnreadable" xml:space="preserve">
+    <value>FrogLock не розпізнає розділ ConVars у gameinfo.gi і не чіпав файл. Перевірте файли гри в Steam і спробуйте ще раз.</value>
+  </data>
+  <data name="Failure_ConVarsMissing" xml:space="preserve">
+    <value>У грі бракує файлу gameinfo.gi, а FrogLock його не створює. Перевірте файли гри в Steam і спробуйте ще раз.</value>
+  </data>
+  <data name="Failure_ConVarsReadOnly" xml:space="preserve">
+    <value>Файл gameinfo.gi позначено як «лише для читання». Зніміть цю позначку в його властивостях і спробуйте ще раз.</value>
+  </data>
+  <data name="Failure_ConVarsChangedWhileSaving" xml:space="preserve">
+    <value>Інша програма змінила gameinfo.gi під час збереження. Те, що вона записала, залишилося на місці: спробуйте ще раз.</value>
+  </data>
+  <data name="Failure_ConVarsWriteFailed" xml:space="preserve">
+    <value>Не вдалося записати gameinfo.gi. Ваш вибір і далі збережено у FrogLock. {0}</value>
+  </data>
+  <data name="Explore_SoundKeys" xml:space="preserve">
+    <value>Пробіл: слухати або призупинити.</value>
+  </data>
+  <data name="Stats_MatchLine" xml:space="preserve">
+    <value>{0} · {1} · Рівень {2} · {3}</value>
+  </data>
+  <data name="Stats_YourSouls" xml:space="preserve">
+    <value>Ваші душі</value>
+  </data>
+  <data name="Stats_YourSoulsOther" xml:space="preserve">
+    <value>Душі профілю</value>
+  </data>
+  <data name="Stats_YourDamage" xml:space="preserve">
+    <value>Ваша шкода</value>
+  </data>
+  <data name="Stats_YourDamageOther" xml:space="preserve">
+    <value>Шкода профілю</value>
+  </data>
+  <data name="Stats_ChartTabsName" xml:space="preserve">
+    <value>Що показує графік</value>
+  </data>
+  <data name="Stats_ScoreTabsName" xml:space="preserve">
+    <value>Які цифри показує таблиця рахунку</value>
+  </data>
+  <data name="Stats_TeamAhead" xml:space="preserve">
+    <value>{0} попереду</value>
+  </data>
+  <data name="Stats_LeadPeak" xml:space="preserve">
+    <value>Максимум {0} · {1}</value>
+  </data>
+  <data name="Stats_LeadEnd" xml:space="preserve">
+    <value>Підсумок {0}</value>
+  </data>
+  <data name="Stats_LegendYourTeam" xml:space="preserve">
+    <value>{0}, ваша команда</value>
+  </data>
+  <data name="Stats_LegendYourTeamOther" xml:space="preserve">
+    <value>{0}, команда цього профілю</value>
+  </data>
+  <data name="Stats_AverageOf" xml:space="preserve">
+    <value>Середнє по {0}</value>
+  </data>
+  <data name="Stats_OwnSummary" xml:space="preserve">
+    <value>Наприкінці {0} · Середнє по {1}: {2}</value>
+  </data>
+  <data name="Stats_LeadFurthest" xml:space="preserve">
+    <value>Найбільше відставання {0} на {1}</value>
+  </data>
+  <data name="Stats_Kills" xml:space="preserve">
+    <value>Вбивства</value>
+  </data>
+  <data name="Stats_Objectives" xml:space="preserve">
+    <value>Цілі</value>
+  </data>
+  <data name="Stats_You" xml:space="preserve">
+    <value>Ви</value>
+  </data>
+  <data name="Stats_ThisProfile" xml:space="preserve">
+    <value>Цей профіль</value>
+  </data>
+  <data name="Stats_KilledYou" xml:space="preserve">
+    <value>Вас убиває {0} ({1})</value>
+  </data>
+  <data name="Stats_KilledYouOther" xml:space="preserve">
+    <value>{0} ({1}) убиває: {2}</value>
+  </data>
+  <data name="Stats_YouKilled" xml:space="preserve">
+    <value>Ви вбиваєте: {0} ({1})</value>
+  </data>
+  <data name="Stats_YouKilledOther" xml:space="preserve">
+    <value>{2} убиває: {0} ({1})</value>
+  </data>
+  <data name="Stats_YouDied" xml:space="preserve">
+    <value>Ви загинули, але не від руки гравця</value>
+  </data>
+  <data name="Stats_YouDiedOther" xml:space="preserve">
+    <value>{0}: смерть не від руки гравця</value>
+  </data>
+  <data name="Stats_LeadAt" xml:space="preserve">
+    <value>На {0} попереду {1}, перевага {2}</value>
+  </data>
+  <data name="Stats_LeadAtEven" xml:space="preserve">
+    <value>На {0} команди йшли врівень</value>
+  </data>
+  <data name="Stats_MarksName" xml:space="preserve">
+    <value>Ваші вбивства та смерті за порядком</value>
+  </data>
+  <data name="Stats_MarksNameOther" xml:space="preserve">
+    <value>Вбивства та смерті цього профілю за порядком</value>
+  </data>
+  <data name="Stats_Guardian" xml:space="preserve">
+    <value>Вартовий</value>
+  </data>
+  <data name="Stats_Walker" xml:space="preserve">
+    <value>Крокохід</value>
+  </data>
+  <data name="Stats_BaseGuardian" xml:space="preserve">
+    <value>Вартовий бази</value>
+  </data>
+  <data name="Stats_Shrine" xml:space="preserve">
+    <value>Святилище</value>
+  </data>
+  <data name="Stats_Patron" xml:space="preserve">
+    <value>Покровитель</value>
+  </data>
+  <data name="Stats_MidBoss" xml:space="preserve">
+    <value>Центральний бос</value>
+  </data>
+  <data name="Stats_MidBossLine" xml:space="preserve">
+    <value>Центральний бос, зі своєю лінією</value>
+  </data>
+  <data name="Stats_TakenBy" xml:space="preserve">
+    <value>Хто забрав: {0}</value>
+  </data>
+  <data name="Stats_KillAbove" xml:space="preserve">
+    <value>Ваше вбивство, вгорі</value>
+  </data>
+  <data name="Stats_KillAboveOther" xml:space="preserve">
+    <value>Вбивство, вгорі</value>
+  </data>
+  <data name="Stats_DeathBelow" xml:space="preserve">
+    <value>Ваша смерть, внизу</value>
+  </data>
+  <data name="Stats_DeathBelowOther" xml:space="preserve">
+    <value>Смерть, внизу</value>
+  </data>
+  <data name="Stats_CannotPlay" xml:space="preserve">
+    <value>Очікування відродження</value>
+  </data>
+  <data name="Stats_WherePlaced" xml:space="preserve">
+    <value>Ваші місця</value>
+  </data>
+  <data name="Stats_WherePlacedOther" xml:space="preserve">
+    <value>Зайняті місця</value>
+  </data>
+  <data name="Stats_WherePlacedHint" xml:space="preserve">
+    <value>Ваше місце серед {0} у матчі</value>
+  </data>
+  <data name="Stats_WherePlacedHintOther" xml:space="preserve">
+    <value>Місце серед {0} у матчі</value>
+  </data>
+  <data name="Stats_Best" xml:space="preserve">
+    <value>Краще</value>
+  </data>
+  <data name="Stats_Worst" xml:space="preserve">
+    <value>Гірше</value>
+  </data>
+  <data name="Stats_WherePlacedNote" xml:space="preserve">
+    <value>Праворуч — хто посів 1-ше місце за цим показником.</value>
+  </data>
+  <data name="Stats_ScoreHint" xml:space="preserve">
+    <value>Натисніть на гравця, щоб побачити його матч</value>
+  </data>
+  <data name="Stats_Combat" xml:space="preserve">
+    <value>Бій</value>
+  </data>
+  <data name="Stats_Economy" xml:space="preserve">
+    <value>Економіка</value>
+  </data>
+  <data name="Stats_DamageTakenShort" xml:space="preserve">
+    <value>Отримано</value>
+  </data>
+  <data name="Stats_DamageMitigatedShort" xml:space="preserve">
+    <value>Знижено</value>
+  </data>
+  <data name="Stats_LastHitsDeniesShort" xml:space="preserve">
+    <value>Добив. / запер.</value>
+  </data>
+  <data name="Stats_TeamLine" xml:space="preserve">
+    <value>{0} душ · цілей: {1}</value>
+  </data>
+  <data name="Stats_YourTeamOther" xml:space="preserve">
+    <value>Команда цього профілю</value>
+  </data>
+  <data name="Stats_Mvp" xml:space="preserve">
+    <value>MVP</value>
+  </data>
+  <data name="Stats_BestOfMatch" xml:space="preserve">
+    <value>Найкращий у матчі</value>
+  </data>
+  <data name="Stats_YourMatch" xml:space="preserve">
+    <value>Ваш матч</value>
+  </data>
+  <data name="Stats_MatchOf" xml:space="preserve">
+    <value>Матч: {0}</value>
+  </data>
+  <data name="Stats_SeeYourProfile" xml:space="preserve">
+    <value>Відкрити ваш профіль</value>
+  </data>
+  <data name="Stats_SeeProfileOf" xml:space="preserve">
+    <value>Відкрити профіль: {0}</value>
+  </data>
+  <data name="Stats_ItemUpgraded" xml:space="preserve">
+    <value>покращено до іншого предмета</value>
+  </data>
+  <data name="Stats_ItemSold" xml:space="preserve">
+    <value>продано</value>
+  </data>
+  <data name="Stats_ItemsKept" xml:space="preserve">
+    <value>решта була до кінця</value>
+  </data>
+  <data name="Stats_AbilityOrder" xml:space="preserve">
+    <value>Порядок здібностей</value>
+  </data>
+  <data name="Stats_AbilityOrderHint" xml:space="preserve">
+    <value>З рамкою — відкрита; з числом — її покращення</value>
+  </data>
+  <data name="Stats_AbilitySpoken" xml:space="preserve">
+    <value>{0}: кроки {1}</value>
+  </data>
+  <data name="Stats_NoAbilities" xml:space="preserve">
+    <value>deadlock-api.com не передав здібності цього героя.</value>
+  </data>
+  <data name="Stats_AgainstEachRivalHintOther" xml:space="preserve">
+    <value>Вбивства йдуть угору, смерті — донизу.</value>
+  </data>
+  <data name="Stats_PlayerFigures" xml:space="preserve">
+    <value>Показники</value>
+  </data>
+  <data name="Stats_PlayerFiguresHint" xml:space="preserve">
+    <value>З місцем серед {0}</value>
+  </data>
+  <data name="Stats_CreepsAndNeutrals" xml:space="preserve">
+    <value>Солдати / нейтрали</value>
+  </data>
+  <data name="Stats_HeadshotShare" xml:space="preserve">
+    <value>Влучання в голову</value>
+  </data>
+  <data name="Stats_MatchSource" xml:space="preserve">
+    <value>Дані з deadlock-api.com. Про цілі та центрального боса відомі команда й час, але не гравець.</value>
+  </data>
+  <data name="Stats_FormLegendOther" xml:space="preserve">
+    <value>Середнє цього профілю, {0}</value>
+  </data>
+  <data name="Stats_FormChange" xml:space="preserve">
+    <value>{0} · матчів: {1}</value>
+  </data>
+  <data name="Stats_RankChip" xml:space="preserve">
+    <value>Ранг: {0}</value>
+  </data>
+  <data name="Stats_RankAbove" xml:space="preserve">
+    <value>Вище за {0} гравців</value>
+  </data>
+  <data name="Stats_OfWins" xml:space="preserve">
+    <value>Перемог</value>
+  </data>
+  <data name="Stats_AllMatches" xml:space="preserve">
+    <value>Показати всі</value>
+  </data>
+  <data name="Stats_AllMates" xml:space="preserve">
+    <value>Показати всіх</value>
+  </data>
+  <data name="Stats_Median" xml:space="preserve">
+    <value>Медіана</value>
+  </data>
+  <data name="Stats_MiddleHalf" xml:space="preserve">
+    <value>Середня половина гравців</value>
+  </data>
+  <data name="Stats_HeroesHint" xml:space="preserve">
+    <value>Натисніть на героя, щоб побачити подробиці</value>
+  </data>
+  <data name="Stats_FormUpOther" xml:space="preserve">
+    <value>На підйомі: виграно {0} з останніх {1}. Раніше було {2} (матчів тому: {3}).</value>
+  </data>
+  <data name="Stats_FormDownOther" xml:space="preserve">
+    <value>На спаді: виграно {0} з останніх {1}. Раніше було {2} (матчів тому: {3}).</value>
+  </data>
+  <data name="Stats_FormSteadyOther" xml:space="preserve">
+    <value>Стабільно: виграно {0} з останніх {1}, майже як раніше ({2}; матчів тому: {3}).</value>
+  </data>
+  <data name="Stats_FormFewMatchesOther" xml:space="preserve">
+    <value>Поки замало матчів, щоб побачити форму.</value>
+  </data>
+  <data name="Stats_YourHeroesOther" xml:space="preserve">
+    <value>Герої цього профілю</value>
+  </data>
+  <data name="Stats_VersusSubtitleOther" xml:space="preserve">
+    <value>Типовий матч цього профілю серед гравців за останні 3 дні</value>
+  </data>
+  <data name="Stats_VersusNoteOther" xml:space="preserve">
+    <value>Сильна сторона: «{0}», слабша: «{1}».</value>
+  </data>
+  <data name="Stats_SessionsSubtitleOther" xml:space="preserve">
+    <value>Відсоток перемог за номером матчу в ігровій сесії</value>
+  </data>
+  <data name="Stats_SessionsBestOther" xml:space="preserve">
+    <value>Найкращий момент — {0}-й матч сесії.</value>
+  </data>
+  <data name="Stats_SessionsBestAndDropOther" xml:space="preserve">
+    <value>Найкращий момент — {0}-й матч сесії. Починаючи з {1}-го поспіль виграно менше половини.</value>
+  </data>
+  <data name="Stats_SessionsFewMatchesOther" xml:space="preserve">
+    <value>Поки замало сесій, щоб побачити найкращий момент.</value>
+  </data>
+  <data name="Stats_RankNoteOther" xml:space="preserve">
+    <value>Ранг після останнього рейтингового матчу: {0}.</value>
+  </data>
+  <data name="Stats_RankNoteUnrankedOther" xml:space="preserve">
+    <value>Рейтингових матчів поки немає.</value>
+  </data>
+  <data name="Stats_MatesNoteBestOther" xml:space="preserve">
+    <value>З {0} відсоток перемог ({1}) вищий за середній.</value>
+  </data>
+  <data name="Stats_MatesNoteNoneOther" xml:space="preserve">
+    <value>Поки що ніхто з союзників не має 5 матчів із цим профілем, або ніхто не перевищує середнього.</value>
+  </data>
+  <data name="Stats_BestKdaOther" xml:space="preserve">
+    <value>Найкращий KDA</value>
+  </data>
+  <data name="Stats_StripNoteOther" xml:space="preserve">
+    <value>Найкращий день — {0}: виграно {1} із {2}. Найдовша серія періоду: {3} перемог.</value>
+  </data>
+  <data name="Stats_VersusYourAverageOther" xml:space="preserve">
+    <value>Проти власного середнього</value>
+  </data>
+  <data name="Stats_HeroesNoteOther" xml:space="preserve">
+    <value>З {0} відсоток перемог {1} у {2} матчах: це найкращий герой із достатньою кількістю матчів. Частіше у грі {3}.</value>
+  </data>
+  <data name="Stats_HeroesNoteSameOther" xml:space="preserve">
+    <value>{0} — і найчастіший герой, і найкращий: {1} у {2} матчах.</value>
+  </data>
+  <data name="Stats_HeroVersusNoteOther" xml:space="preserve">
+    <value>З героєм {0} сильна сторона: «{1}».</value>
+  </data>
+  <data name="Stats_ItemsNoteOther" xml:space="preserve">
+    <value>Найчастіше куплений предмет траплявся в {0} із {1} матчів.</value>
+  </data>
+  <data name="Stats_UsualBuildOther" xml:space="preserve">
+    <value>Звична збірка</value>
+  </data>
+  <data name="Stats_GoodAgainstOther" xml:space="preserve">
+    <value>Добре проти</value>
+  </data>
+  <data name="Stats_HardAgainstOther" xml:space="preserve">
+    <value>Важко проти</value>
+  </data>
+  <data name="Stats_GroupNoteBetterOther" xml:space="preserve">
+    <value>У групі відсоток перемог на {0} в. п. вищий, ніж наодинці.</value>
+  </data>
+  <data name="Stats_GroupNoteWorseOther" xml:space="preserve">
+    <value>У групі відсоток перемог на {0} в. п. нижчий, ніж наодинці.</value>
+  </data>
+  <data name="Stats_SameTeamOther" xml:space="preserve">
+    <value>У тій самій команді</value>
+  </data>
+  <data name="Stats_MetMostOther" xml:space="preserve">
+    <value>Найчастіші зустрічі</value>
+  </data>
+  <data name="Stats_PeersNoteOther" xml:space="preserve">
+    <value>З {0} відсоток перемог {1}: це найкраща компанія. Найчастіше разом: {2} ({3} матчів); середній показник {4}.</value>
+  </data>
+  <data name="Stats_WithThem" xml:space="preserve">
+    <value>Ваш відсоток перемог із цим гравцем</value>
+  </data>
+  <data name="Stats_WithThemOther" xml:space="preserve">
+    <value>Відсоток перемог із цим гравцем</value>
+  </data>
+  <data name="Stats_WithoutThem" xml:space="preserve">
+    <value>Без цього гравця</value>
+  </data>
+  <data name="Stats_Difference" xml:space="preserve">
+    <value>Різниця</value>
+  </data>
+  <data name="Home_PageOf" xml:space="preserve">
+    <value>{0} з {1}</value>
+  </data>
+  <data name="Home_Ready" xml:space="preserve">
+    <value>Можна грати</value>
+  </data>
+  <data name="Home_OneNewVersion" xml:space="preserve">
+    <value>1 мод має нову версію</value>
+  </data>
+  <data name="Home_NewVersions" xml:space="preserve">
+    <value>Модів із новою версією: {0}</value>
+  </data>
+  <data name="Home_OneNeedsAttention" xml:space="preserve">
+    <value>1 елемент у «Завантаженнях» потребує уваги</value>
+  </data>
+  <data name="Home_NeedAttention" xml:space="preserve">
+    <value>Завантаження, потребують уваги: {0}</value>
+  </data>
+  <data name="Home_AppNewVersion" xml:space="preserve">
+    <value>FrogLock {0}: нова версія</value>
+  </data>
+  <data name="Home_OneWaiting" xml:space="preserve">
+    <value>На вас чекає 1 справа</value>
+  </data>
+  <data name="Home_Waiting" xml:space="preserve">
+    <value>Чекають на вас: {0}</value>
+  </data>
+  <data name="Home_TrendsSub" xml:space="preserve">
+    <value>Що зараз набирає популярність на GameBanana</value>
+  </data>
+  <data name="Home_SeeAll" xml:space="preserve">
+    <value>Усі в «Огляді»</value>
+  </data>
+  <data name="Home_PauseCarousel" xml:space="preserve">
+    <value>Призупинити карусель</value>
+  </data>
+  <data name="Home_ResumeCarousel" xml:space="preserve">
+    <value>Відновити карусель</value>
+  </data>
+  <data name="Home_ViewPage" xml:space="preserve">
+    <value>Сторінка мода</value>
+  </data>
+  <data name="Home_ByHero" xml:space="preserve">
+    <value>За героями</value>
+  </data>
+  <data name="Home_ByHeroSub" xml:space="preserve">
+    <value>За абеткою. Виберіть героя, і «Огляд» відкриється з його модами.</value>
+  </data>
+  <data name="Home_PreviousHeroes" xml:space="preserve">
+    <value>Попередні герої</value>
+  </data>
+  <data name="Home_NextHeroes" xml:space="preserve">
+    <value>Наступні герої</value>
+  </data>
+  <data name="Home_NoHeroNamed" xml:space="preserve">
+    <value>Героя з таким ім’ям немає.</value>
+  </data>
+  <data name="Home_Blocked" xml:space="preserve">
+    <value>Ви вимкнули каталог GameBanana. Ваші моди залишилися як були. Щоб бачити тренди й героїв, дозвольте його в розділі «Налаштування › Конфіденційність і безпека».</value>
+  </data>
+  <data name="Home_Sources" xml:space="preserve">
+    <value>Моди взято з GameBanana, а портрети — з deadlock-api.com.</value>
+  </data>
+  <data name="Config_PermissionBody" xml:space="preserve">
+    <value>У game/citadel/cfg/autoexec.cfg він поміщає ваші команди, а в game/citadel/gameinfo.gi — налаштування, які ви вибираєте на вкладках «Рушій» і «Пресети». В обох записує лише між двома рядками, що це позначають, решту не змінює і зберігає копію перед кожною зміною. Якщо на вкладці «Рушій» змінити поле зору, написане вручну, він видалить цей рядок.</value>
+  </data>
+  <data name="Config_ConVarsNotRead" xml:space="preserve">
+    <value>Не вдалося прочитати gameinfo.gi, тому FrogLock не знає, що в ньому. Файл не змінено. {0}</value>
+  </data>
+  <data name="Activity_SaveAutoexec" xml:space="preserve">
+    <value>Збереження autoexec</value>
+  </data>
+  <data name="Activity_SaveAutoexecDetail" xml:space="preserve">
+    <value>FrogLock поміщає ваші команди в кінець game/citadel/cfg/autoexec.cfg, між двома рядками, що їх позначають. Те, що вже є у файлі, не змінюється, а перед кожною зміною зберігається копія.</value>
+  </data>
+  <data name="Activity_SaveConVars" xml:space="preserve">
+    <value>Збереження вибраного на вкладках «Рушій» і «Пресети»</value>
+  </data>
+  <data name="Activity_SaveConVarsDetail" xml:space="preserve">
+    <value>FrogLock записує його в game/citadel/gameinfo.gi, між двома рядками, що його позначають. Решта файлу не змінюється, а перед кожною зміною зберігається копія. Якщо на вкладці «Рушій» змінити поле зору, написане вручну, він видалить цей рядок.</value>
+  </data>
+  <data name="Activity_NotSaved" xml:space="preserve">
+    <value>Не збережено</value>
+  </data>
+  <data name="Recovery_AConfigOperationWasLeft" xml:space="preserve">
+    <value>Збереження того, що ви вибрали в Config, залишилося незавершеним, а FrogLock не має вашого дозволу на запис. Надайте його в Налаштування › Гра й перевірте знову.</value>
+  </data>
+  <data name="Recovery_ConfigWaitsForTheGame" xml:space="preserve">
+    <value>Збереження того, що ви вибрали в Config, залишилося незавершеним, і FrogLock не може закінчити його, поки Deadlock відкрито або Steam його оновлює. Попередню версію gameinfo.gi збережено в froglock_state. Закрийте Deadlock або дайте Steam закінчити, і FrogLock продовжить сам.</value>
+  </data>
+  <data name="Config_ListTitle" xml:space="preserve">
+    <value>Команди під час запуску</value>
+  </data>
+  <data name="Config_ListHint" xml:space="preserve">
+    <value>Deadlock виконує їх сам</value>
+  </data>
+  <data name="Config_GroupOn" xml:space="preserve">
+    <value>Увімкнені</value>
+  </data>
+  <data name="Config_GroupPerformance" xml:space="preserve">
+    <value>Продуктивність</value>
+  </data>
+  <data name="Config_GroupInterface" xml:space="preserve">
+    <value>Інтерфейс</value>
+  </data>
+  <data name="Config_GroupNetwork" xml:space="preserve">
+    <value>Мережа</value>
+  </data>
+  <data name="Config_GroupSound" xml:space="preserve">
+    <value>Звук</value>
+  </data>
+  <data name="Config_GroupMouse" xml:space="preserve">
+    <value>Миша</value>
+  </data>
+  <data name="Config_GroupCamera" xml:space="preserve">
+    <value>Камера</value>
+  </data>
+  <data name="Config_GroupCustom" xml:space="preserve">
+    <value>Власні</value>
+  </data>
+  <data name="Config_CountOn" xml:space="preserve">
+    <value>Увімкнено: {0}</value>
+  </data>
+  <data name="Config_OneOn" xml:space="preserve">
+    <value>Увімкнена 1</value>
+  </data>
+  <data name="Config_NoneOn" xml:space="preserve">
+    <value>Нічого не ввімкнено</value>
+  </data>
+  <data name="Config_Stock" xml:space="preserve">
+    <value>Типово: {0}</value>
+  </data>
+  <data name="Config_WriteCommand" xml:space="preserve">
+    <value>Записати {0} у ваш autoexec</value>
+  </data>
+  <data name="Config_ValueOf" xml:space="preserve">
+    <value>Значення {0}</value>
+  </data>
+  <data name="Config_Yes" xml:space="preserve">
+    <value>Так</value>
+  </data>
+  <data name="Config_No" xml:space="preserve">
+    <value>Ні</value>
+  </data>
+  <data name="Config_Smoothed" xml:space="preserve">
+    <value>Згладжений</value>
+  </data>
+  <data name="Config_ServerTime" xml:space="preserve">
+    <value>Час сервера</value>
+  </data>
+  <data name="Config_Never" xml:space="preserve">
+    <value>Ніколи</value>
+  </data>
+  <data name="Config_WhenPoor" xml:space="preserve">
+    <value>Коли погано</value>
+  </data>
+  <data name="Config_Always" xml:space="preserve">
+    <value>Завжди</value>
+  </data>
+  <data name="Config_UnitFps" xml:space="preserve">
+    <value>fps</value>
+  </data>
+  <data name="Config_UnitMilliseconds" xml:space="preserve">
+    <value>мс</value>
+  </data>
+  <data name="Config_UnitBytesPerSecond" xml:space="preserve">
+    <value>Б/с</value>
+  </data>
+  <data name="Config_UnitDegrees" xml:space="preserve">
+    <value>град.</value>
+  </data>
+  <data name="Config_Range" xml:space="preserve">
+    <value>Від {0} до {1}.</value>
+  </data>
+  <data name="Config_Saved" xml:space="preserve">
+    <value>Збережено · застосується під час наступного запуску Deadlock</value>
+  </data>
+  <data name="Config_SavedGameOpen" xml:space="preserve">
+    <value>Збережено · Deadlock відкрито: він прочитає це під час наступного запуску</value>
+  </data>
+  <data name="Config_SavedBeforeTheGameStarted" xml:space="preserve">
+    <value>Збережено · вже було в gameinfo.gi, коли запустився Deadlock</value>
+  </data>
+  <data name="Config_Saving" xml:space="preserve">
+    <value>Збереження…</value>
+  </data>
+  <data name="Config_NotSaved" xml:space="preserve">
+    <value>Не збережено. {0}</value>
+  </data>
+  <data name="Config_PermissionTitle" xml:space="preserve">
+    <value>Дозволяєте FrogLock записувати у файли конфігурації Deadlock?</value>
+  </data>
+  <data name="Config_Allow" xml:space="preserve">
+    <value>Дозволити</value>
+  </data>
+  <data name="Config_NotNow" xml:space="preserve">
+    <value>Не зараз</value>
+  </data>
+  <data name="Config_BlockEdited" xml:space="preserve">
+    <value>Хтось змінив команди FrogLock в autoexec.cfg. Нічого не змінено.</value>
+  </data>
+  <data name="Config_UseMine" xml:space="preserve">
+    <value>Узяти з FrogLock</value>
+  </data>
+  <data name="Config_KeepTheirs" xml:space="preserve">
+    <value>Лишити з файлу</value>
+  </data>
+  <data name="Config_BlockMissing" xml:space="preserve">
+    <value>Ваших команд більше немає в autoexec.cfg. FrogLock їх не прибирав.</value>
+  </data>
+  <data name="Config_WriteAgain" xml:space="preserve">
+    <value>Записати знову</value>
+  </data>
+  <data name="Config_TurnThemOff" xml:space="preserve">
+    <value>Вимкнути їх</value>
+  </data>
+  <data name="Config_AlsoByHand" xml:space="preserve">
+    <value>Вона є й в іншому рядку файлу, вище: діє рядок FrogLock.</value>
+  </data>
+  <data name="Config_OtherLineWins" xml:space="preserve">
+    <value>Інший рядок файлу, нижче, змінює її пізніше: діє той рядок.</value>
+  </data>
+  <data name="Config_TurnAllOff" xml:space="preserve">
+    <value>Вимкнути всі</value>
+  </data>
+  <data name="Config_TurnAllOffHint" xml:space="preserve">
+    <value>Прибирає з файлу команди FrogLock ({0}). Написане вручну лишається.</value>
+  </data>
+  <data name="Config_TurnOneOffHint" xml:space="preserve">
+    <value>Прибирає з файлу команду FrogLock. Написане вручну лишається.</value>
+  </data>
+  <data name="Config_Footer" xml:space="preserve">
+    <value>Перевірено з версією гри {0}. Вимкнена команда більше не записується, але гра зберігає багато з них у своїх налаштуваннях і може використовувати останнє значення: змініть його в меню гри.</value>
+  </data>
+  <data name="Config_CustomLabel" xml:space="preserve">
+    <value>Немає в списку?</value>
+  </data>
+  <data name="Config_CustomPrompt" xml:space="preserve">
+    <value>Введіть команду, наприклад cl_updaterate 60</value>
+  </data>
+  <data name="Config_CustomNotOne" xml:space="preserve">
+    <value>Одна команда та її значення, не більше.</value>
+  </data>
+  <data name="Config_CustomUnsupported" xml:space="preserve">
+    <value>bind, alias та exec пишуться у файлі вручну; FrogLock їх зберігає.</value>
+  </data>
+  <data name="Config_Add" xml:space="preserve">
+    <value>Додати</value>
+  </data>
+  <data name="Config_RemoveCommand" xml:space="preserve">
+    <value>Прибрати {0}</value>
+  </data>
+  <data name="Config_NotText" xml:space="preserve">
+    <value>autoexec.cfg збережено не як звичайний текст. FrogLock його не чіпає: збережіть його в UTF-8 і поверніться.</value>
+  </data>
+  <data name="Config_TooLarge" xml:space="preserve">
+    <value>autoexec.cfg більший за 4 МБ. FrogLock його не чіпає.</value>
+  </data>
+  <data name="Config_MarkersUnclear" xml:space="preserve">
+    <value>Позначки FrogLock в autoexec.cfg неповні. Нічого не змінено: видаліть рядки з froglock-autoexec і поверніться.</value>
+  </data>
+  <data name="Config_Link" xml:space="preserve">
+    <value>autoexec.cfg — це посилання на інший файл, а FrogLock не записує через посилання.</value>
+  </data>
+  <data name="Config_OutsideTitle" xml:space="preserve">
+    <value>Написане вручну та іншими менеджерами</value>
+  </data>
+  <data name="Config_OutsideHand" xml:space="preserve">
+    <value>Написано вручну</value>
+  </data>
+  <data name="Config_OutsideFrom" xml:space="preserve">
+    <value>З {0}</value>
+  </data>
+  <data name="Config_OutsideLines" xml:space="preserve">
+    <value>Рядків, які FrogLock зберігає як є: {0}</value>
+  </data>
+  <data name="Config_OutsideOneLine" xml:space="preserve">
+    <value>1 рядок, який FrogLock зберігає як є</value>
+  </data>
+  <data name="Config_OutsideNone" xml:space="preserve">
+    <value>У файлі більше нічого немає</value>
+  </data>
+  <data name="Config_View" xml:space="preserve">
+    <value>Показати</value>
+  </data>
+  <data name="Config_ViewAsText" xml:space="preserve">
+    <value>Показати як текст</value>
+  </data>
+  <data name="Config_OpenFolder" xml:space="preserve">
+    <value>Відкрити папку</value>
+  </data>
+  <data name="Config_OpenEditor" xml:space="preserve">
+    <value>Відкрити в редакторі</value>
+  </data>
+  <data name="Config_Copied" xml:space="preserve">
+    <value>Скопійовано.</value>
+  </data>
+  <data name="Config_FileMissing" xml:space="preserve">
+    <value>autoexec.cfg ще не існує. FrogLock створить його, коли ви ввімкнете першу команду.</value>
+  </data>
+  <data name="Config_KeptAt" xml:space="preserve">
+    <value>Інша програма змінила {0} одночасно. Її версію збережено в {1}.</value>
+  </data>
+  <data name="Config_SectionsName" xml:space="preserve">
+    <value>Розділи Config</value>
+  </data>
+  <data name="Config_SectionCommands" xml:space="preserve">
+    <value>Команди</value>
+  </data>
+  <data name="Config_SectionEngine" xml:space="preserve">
+    <value>Рушій</value>
+  </data>
+  <data name="Config_SectionPresets" xml:space="preserve">
+    <value>Пресети</value>
+  </data>
+  <data name="Config_FromPreset" xml:space="preserve">
+    <value>З пресета</value>
+  </data>
+  <data name="Config_GroupSpoken" xml:space="preserve">
+    <value>Команди: {0}. {1}</value>
+  </data>
+  <data name="Config_SettingsTitle" xml:space="preserve">
+    <value>Налаштування гри</value>
+  </data>
+  <data name="Config_FieldOfView" xml:space="preserve">
+    <value>Поле зору</value>
+  </data>
+  <data name="Config_FieldOfViewWhat" xml:space="preserve">
+    <value>Розширює огляд з боків і трохи розтягує зображення. Що вище значення, то більше видно.</value>
+  </data>
+  <data name="Config_FieldOfViewStock" xml:space="preserve">
+    <value>Типово це 0: формат вашого екрана, 1,78 для 16:9 і близько 2,4 для 21:9. Нижче цього числа видно менше.</value>
+  </data>
+  <data name="Config_On" xml:space="preserve">
+    <value>Увімкнено · {0}</value>
+  </data>
+  <data name="Config_Off" xml:space="preserve">
+    <value>Вимкнено</value>
+  </data>
+  <data name="Config_ByHandValue" xml:space="preserve">
+    <value>Задано вручну · {0}</value>
+  </data>
+  <data name="Config_SetByHand" xml:space="preserve">
+    <value>Воно вже є в gameinfo.gi, написане вручну: {0}. Щоб змінювати його звідси, видаліть цей рядок і поверніться.</value>
+  </data>
+  <data name="Config_ByHandUntilChanged" xml:space="preserve">
+    <value>Воно написане вручну в gameinfo.gi: {0}. FrogLock залишає його як є. Якщо змінити його тут, FrogLock видалить цей рядок.</value>
+  </data>
+  <data name="Config_SetByManager" xml:space="preserve">
+    <value>{0} уже задає його в gameinfo.gi: {1}. Приберіть його там і поверніться.</value>
+  </data>
+  <data name="Config_OtherManagersConfig" xml:space="preserve">
+    <value>{0} тримає свій конфіг продуктивності в gameinfo.gi. Приберіть його там і поверніться.</value>
+  </data>
+  <data name="Config_FieldOfViewEdited" xml:space="preserve">
+    <value>Хтось змінив те, що FrogLock записав у gameinfo.gi. Нічого не змінено.</value>
+  </data>
+  <data name="Config_UseFrogLocks" xml:space="preserve">
+    <value>Узяти з FrogLock</value>
+  </data>
+  <data name="Config_KeepTheFiles" xml:space="preserve">
+    <value>Лишити з файлу</value>
+  </data>
+  <data name="Config_FieldOfViewUnknown" xml:space="preserve">
+    <value>У gameinfo.gi є поле зору FrogLock, про яке ця бібліотека не знає: {0}. Нічого не змінено.</value>
+  </data>
+  <data name="Config_BlockUnknown" xml:space="preserve">
+    <value>У gameinfo.gi є блок FrogLock, про який ця бібліотека не знає. Нічого не змінено.</value>
+  </data>
+  <data name="Config_RemoveIt" xml:space="preserve">
+    <value>Прибрати</value>
+  </data>
+  <data name="Config_KeepIt" xml:space="preserve">
+    <value>Лишити</value>
+  </data>
+  <data name="Config_TakenAway" xml:space="preserve">
+    <value>FrogLock повернув ваші налаштування, а інша програма знову прибрала їх з gameinfo.gi. Сам FrogLock цього не повторює.</value>
+  </data>
+  <data name="Config_SavesWhenDeadlockCloses" xml:space="preserve">
+    <value>Збережеться, коли Deadlock закриється.</value>
+  </data>
+  <data name="Config_SavesWhenSteamEnds" xml:space="preserve">
+    <value>Збережеться, коли Steam закінчить оновлювати Deadlock.</value>
+  </data>
+  <data name="Config_AnswerLater" xml:space="preserve">
+    <value>Відповісти можна буде, коли ви закриєте Deadlock або Steam закінчить його оновлювати.</value>
+  </data>
+  <data name="Config_ConVar_citadel_camera_wobble_disable" xml:space="preserve">
+    <value>Прибрати похитування камери</value>
+  </data>
+  <data name="Config_ConVar_citadel_melee_shake_amplitude" xml:space="preserve">
+    <value>Сила тряски в ближньому бою</value>
+  </data>
+  <data name="Config_ConVar_citadel_melee_shake_duration" xml:space="preserve">
+    <value>Тривалість тряски в ближньому бою</value>
+  </data>
+  <data name="Config_ConVar_citadel_camera_soft_collision" xml:space="preserve">
+    <value>М’яке зіткнення камери зі стінами</value>
+  </data>
+  <data name="Config_ConVar_cam_idealdelta" xml:space="preserve">
+    <value>Швидкість вирівнювання камери</value>
+  </data>
+  <data name="Config_ConVar_cam_ideallag" xml:space="preserve">
+    <value>Затримка вирівнювання камери</value>
+  </data>
+  <data name="Config_ConVar_citadel_camera_height" xml:space="preserve">
+    <value>Висота точки погляду камери</value>
+  </data>
+  <data name="Config_ConVar_citadel_camera_pitch_default" xml:space="preserve">
+    <value>Типовий нахил камери</value>
+  </data>
+  <data name="Config_ConVar_citadel_camera_use_vmdl_flatten_horizontal" xml:space="preserve">
+    <value>Зменшити заколисування від камери</value>
+  </data>
+  <data name="Config_ConVar_default_fov" xml:space="preserve">
+    <value>Типове поле зору</value>
+  </data>
+  <data name="Config_ConVar_viewmodel_fov" xml:space="preserve">
+    <value>Поле зору зброї в руках</value>
+  </data>
+  <data name="Config_ConVar_r_drawviewmodel" xml:space="preserve">
+    <value>Показувати зброю в руках</value>
+  </data>
+  <data name="Config_ConVar_citadel_boss_glow_disabled" xml:space="preserve">
+    <value>Прибрати світіння босів</value>
+  </data>
+  <data name="Config_ConVar_citadel_trooper_glow_disabled" xml:space="preserve">
+    <value>Прибрати світіння солдатів</value>
+  </data>
+  <data name="Config_ConVar_citadel_trooper_outline_enabled" xml:space="preserve">
+    <value>Контур солдатів</value>
+  </data>
+  <data name="Config_ConVar_cl_glow_brightness" xml:space="preserve">
+    <value>Яскравість світіння гравців</value>
+  </data>
+  <data name="Config_ConVar_cl_ragdoll_limit" xml:space="preserve">
+    <value>Ліміт видимих тіл</value>
+  </data>
+  <data name="Config_ConVar_r_drawtracers_firstperson" xml:space="preserve">
+    <value>Трасери від першої особи</value>
+  </data>
+  <data name="Config_ConVar_r_farz" xml:space="preserve">
+    <value>Максимальна дальність промальовування</value>
+  </data>
+  <data name="Config_ConVar_r_mapextents" xml:space="preserve">
+    <value>Дальність промальовування карти</value>
+  </data>
+  <data name="Config_ConVar_r_size_cull_threshold" xml:space="preserve">
+    <value>Мінімальний розмір видимих об’єктів</value>
+  </data>
+  <data name="Config_ConVar_r_particle_max_draw_distance" xml:space="preserve">
+    <value>Максимальна дальність частинок</value>
+  </data>
+  <data name="Config_ConVar_r_particle_timescale" xml:space="preserve">
+    <value>Швидкість частинок</value>
+  </data>
+  <data name="Config_ConVar_sv_pvs_max_distance" xml:space="preserve">
+    <value>Максимальний радіус видимості</value>
+  </data>
+  <data name="Config_ConVar_fog_enable" xml:space="preserve">
+    <value>Туман</value>
+  </data>
+  <data name="Config_ConVar_r_decals" xml:space="preserve">
+    <value>Ліміт декалей</value>
+  </data>
+  <data name="Config_ConVar_r_light_sensitivity_mode" xml:space="preserve">
+    <value>Зменшити ефекти спалахів</value>
+  </data>
+  <data name="Config_ConVar_citadel_per_weapon_per_surface_impact_effects" xml:space="preserve">
+    <value>Влучання з урахуванням зброї й поверхні</value>
+  </data>
+  <data name="Config_ConVar_citadel_hud_objective_health_idle_timeout" xml:space="preserve">
+    <value>Час показу здоров’я цілі</value>
+  </data>
+  <data name="Config_ConVar_citadel_unit_status_healthbar_highlight_speed" xml:space="preserve">
+    <value>Швидкість підсвічування смуги здоров’я</value>
+  </data>
+  <data name="Config_ConVar_citadel_unit_status_hide_names" xml:space="preserve">
+    <value>Сховати імена біля смуг здоров’я</value>
+  </data>
+  <data name="Config_ConVar_citadel_damage_text_lifetime_new" xml:space="preserve">
+    <value>Час показу чисел шкоди</value>
+  </data>
+  <data name="Config_ConVar_citadel_damage_indicator_height" xml:space="preserve">
+    <value>Висота індикатора шкоди</value>
+  </data>
+  <data name="Config_ConVar_citadel_damage_indicator_width" xml:space="preserve">
+    <value>Ширина індикатора шкоди</value>
+  </data>
+  <data name="Config_ConVar_citadel_damage_indicator_radius" xml:space="preserve">
+    <value>Радіус індикатора шкоди</value>
+  </data>
+  <data name="Config_ConVar_citadel_minimap_trooper_size" xml:space="preserve">
+    <value>Розмір солдатів на мінікарті</value>
+  </data>
+  <data name="Config_ConVar_citadel_show_old_neutral_camp_icons" xml:space="preserve">
+    <value>Старі значки нейтральних таборів</value>
+  </data>
+  <data name="Config_ConVar_citadel_in_world_item_panel_dpi" xml:space="preserve">
+    <value>Роздільність панелей предметів</value>
+  </data>
+  <data name="Config_ConVar_r_citadel_shadow_quality" xml:space="preserve">
+    <value>Якість тіней</value>
+  </data>
+  <data name="Config_ConVar_lb_enable_shadow_casting" xml:space="preserve">
+    <value>Тіні від джерел світла</value>
+  </data>
+  <data name="Config_ConVar_csm_max_visible_dist" xml:space="preserve">
+    <value>Дальність сонячних тіней</value>
+  </data>
+  <data name="Config_ConVar_lb_dynamic_shadow_resolution_base" xml:space="preserve">
+    <value>Роздільність динамічних тіней</value>
+  </data>
+  <data name="Config_ConVar_r_citadel_fog_quality" xml:space="preserve">
+    <value>Якість туману</value>
+  </data>
+  <data name="Config_ConVar_r_citadel_disable_particle_lights" xml:space="preserve">
+    <value>Прибрати світло від частинок</value>
+  </data>
+  <data name="Config_ConVar_r_rendersun" xml:space="preserve">
+    <value>Сонячне світло</value>
+  </data>
+  <data name="Config_ConVar_r_ssao" xml:space="preserve">
+    <value>Фонове затінення</value>
+  </data>
+  <data name="Config_ConVar_r_citadel_ssao_quality" xml:space="preserve">
+    <value>Якість фонового затінення</value>
+  </data>
+  <data name="Config_ConVar_r_depth_of_field" xml:space="preserve">
+    <value>Глибина різкості</value>
+  </data>
+  <data name="Config_ConVar_r_effects_bloom" xml:space="preserve">
+    <value>Світіння ефектів</value>
+  </data>
+  <data name="Config_ConVar_r_citadel_antialiasing" xml:space="preserve">
+    <value>Згладжування</value>
+  </data>
+  <data name="Config_ConVar_r_particle_max_detail_level" xml:space="preserve">
+    <value>Максимальна деталізація частинок</value>
+  </data>
+  <data name="Config_ConVar_fx_drawmetalspark" xml:space="preserve">
+    <value>Іскри на металі</value>
+  </data>
+  <data name="Config_ConVar_violence_hblood" xml:space="preserve">
+    <value>Людська кров</value>
+  </data>
+  <data name="Config_ConVar_violence_ablood" xml:space="preserve">
+    <value>Кров прибульців</value>
+  </data>
+  <data name="Config_ConVar_r_texture_stream_max_resolution" xml:space="preserve">
+    <value>Максимальна роздільність текстур</value>
+  </data>
+  <data name="Config_ConVar_r_texturefilteringquality" xml:space="preserve">
+    <value>Фільтрація текстур</value>
+  </data>
+  <data name="Config_ConVar_r_texture_pool_size" xml:space="preserve">
+    <value>Пам’ять для текстур у МБ</value>
+  </data>
+  <data name="Config_ConVar_citadel_video_preset" xml:space="preserve">
+    <value>Якість рендерингу</value>
+  </data>
+  <data name="Config_ConVar_r_grass_quality" xml:space="preserve">
+    <value>Якість трави</value>
+  </data>
+  <data name="Config_ConVar_sc_clutter_enable" xml:space="preserve">
+    <value>Дрібні деталі оточення</value>
+  </data>
+  <data name="Config_ConVar_r_world_wind_strength" xml:space="preserve">
+    <value>Сила вітру</value>
+  </data>
+  <data name="Config_ConVar_r_render_hair" xml:space="preserve">
+    <value>Волосся персонажів</value>
+  </data>
+  <data name="Config_ConVar_violence_hgibs" xml:space="preserve">
+    <value>Людські рештки</value>
+  </data>
+  <data name="Config_ConVar_violence_agibs" xml:space="preserve">
+    <value>Рештки прибульців</value>
+  </data>
+  <data name="Config_ConVar_citadel_player_model_force_highest_lod" xml:space="preserve">
+    <value>Ваш персонаж у найвищій деталізації</value>
+  </data>
+  <data name="Config_ConVar_panorama_allow_transitions" xml:space="preserve">
+    <value>Переходи інтерфейсу</value>
+  </data>
+  <data name="Config_ConVar_panorama_disable_blur" xml:space="preserve">
+    <value>Прибрати розмиття інтерфейсу</value>
+  </data>
+  <data name="Capability_ConfigSteamUnknown" xml:space="preserve">
+    <value>Не вдалося прочитати список бібліотек Steam, тому FrogLock не знає, чи це ваше встановлення. Файли autoexec.cfg і gameinfo.gi не змінено: надайте дозвіл на запис у них.</value>
+  </data>
+  <data name="Capability_ConfigReadOnly" xml:space="preserve">
+    <value>FrogLock не може записувати в папку гри. Файли autoexec.cfg і gameinfo.gi не змінено: перевірте дозволи цієї папки.</value>
+  </data>
+  <data name="Capability_ConfigLimitedDurability" xml:space="preserve">
+    <value>Папка гри розташована на диску, де вимкнення живлення може залишити файл записаним наполовину, тому FrogLock не записує ні в autoexec.cfg, ні в gameinfo.gi.</value>
+  </data>
+  <data name="Settings_WriteToConfigFiles" xml:space="preserve">
+    <value>Зберігати ваш Config у грі</value>
+  </data>
+  <data name="Settings_WriteToConfigFilesConsequence" xml:space="preserve">
+    <value>Ваші команди в autoexec.cfg, а в gameinfo.gi — налаштування, які ви вибираєте на вкладках «Рушій» і «Пресети»: FrogLock записує в кожен із них лише свій блок. Якщо на вкладці «Рушій» змінити поле зору, написане вручну, він видалить цей рядок. Якщо відкликати дозвіл, те, що вже є у файлах, лишиться.</value>
+  </data>
+  <data name="Settings_WriteToConfigFilesKeywords" xml:space="preserve">
+    <value>autoexec gameinfo field of view fov поле зору console commands config permission консоль команди конфіг дозвіл запис файли конфігурації deadlock</value>
+  </data>
+  <data name="Settings_ConfigPermissionWithdrawn" xml:space="preserve">
+    <value>Дозвіл відкликано. Те, що FrogLock записав в autoexec.cfg і gameinfo.gi, лишається як є.</value>
+  </data>
+  <data name="Activity_ViewConfig" xml:space="preserve">
+    <value>Відкрити Config</value>
+  </data>
+  <data name="AutoexecName_fps_max" xml:space="preserve">
+    <value>Ліміт FPS у матчі</value>
+  </data>
+  <data name="AutoexecWhat_fps_max" xml:space="preserve">
+    <value>Межа кадрів під час гри. 0 знімає її.</value>
+  </data>
+  <data name="AutoexecName_fps_max_ui" xml:space="preserve">
+    <value>Ліміт FPS у меню</value>
+  </data>
+  <data name="AutoexecWhat_fps_max_ui" xml:space="preserve">
+    <value>Щоб меню не навантажували відеокарту. 0 знімає його.</value>
+  </data>
+  <data name="AutoexecName_engine_no_focus_sleep" xml:space="preserve">
+    <value>Пауза у фоні</value>
+  </data>
+  <data name="AutoexecWhat_engine_no_focus_sleep" xml:space="preserve">
+    <value>Скільки гра чекає на кожному кадрі, коли вона не на передньому плані. 0 — без пауз.</value>
+  </data>
+  <data name="AutoexecName_engine_low_latency_sleep_after_client_tick" xml:space="preserve">
+    <value>Очікування після тіку</value>
+  </data>
+  <data name="AutoexecWhat_engine_low_latency_sleep_after_client_tick" xml:space="preserve">
+    <value>З увімкненою в меню низькою затримкою може ще трохи її зменшити.</value>
+  </data>
+  <data name="AutoexecName_cl_showfps" xml:space="preserve">
+    <value>Лічильник FPS</value>
+  </data>
+  <data name="AutoexecWhat_cl_showfps" xml:space="preserve">
+    <value>Показує кадри вгорі.</value>
+  </data>
+  <data name="AutoexecName_cl_hud_telemetry_frametime_show" xml:space="preserve">
+    <value>Час кадру</value>
+  </data>
+  <data name="AutoexecWhat_cl_hud_telemetry_frametime_show" xml:space="preserve">
+    <value>Показує його поруч із мережевими даними.</value>
+  </data>
+  <data name="AutoexecName_citadel_hint_system_disable" xml:space="preserve">
+    <value>Прибрати підказки</value>
+  </data>
+  <data name="AutoexecWhat_citadel_hint_system_disable" xml:space="preserve">
+    <value>Поради під час матчу більше не показуються.</value>
+  </data>
+  <data name="AutoexecName_citadel_always_show_active_hud_stats" xml:space="preserve">
+    <value>Характеристики завжди на виду</value>
+  </data>
+  <data name="AutoexecWhat_citadel_always_show_active_hud_stats" xml:space="preserve">
+    <value>Закріплює їх в інтерфейсі.</value>
+  </data>
+  <data name="AutoexecName_citadel_show_all_purchase_toasts" xml:space="preserve">
+    <value>Сповіщати про кожну покупку</value>
+  </data>
+  <data name="AutoexecWhat_citadel_show_all_purchase_toasts" xml:space="preserve">
+    <value>Сповіщення про кожен предмет, а не лише з вашої черги.</value>
+  </data>
+  <data name="AutoexecName_citadel_show_active_slot_popup" xml:space="preserve">
+    <value>Сповіщення про активний предмет</value>
+  </data>
+  <data name="AutoexecWhat_citadel_show_active_slot_popup" xml:space="preserve">
+    <value>Показує сповіщення зі слотом активного предмета.</value>
+  </data>
+  <data name="AutoexecName_citadel_hide_replay_hud" xml:space="preserve">
+    <value>Сховати керування повтором</value>
+  </data>
+  <data name="AutoexecWhat_citadel_hide_replay_hud" xml:space="preserve">
+    <value>Прибирає інтерфейс під час перегляду повтору.</value>
+  </data>
+  <data name="AutoexecName_deadlock_disable_post_match_survey" xml:space="preserve">
+    <value>Прибрати опитування після матчу</value>
+  </data>
+  <data name="AutoexecWhat_deadlock_disable_post_match_survey" xml:space="preserve">
+    <value>Не питає після завершення.</value>
+  </data>
+  <data name="AutoexecName_citadel_minimap_player_width" xml:space="preserve">
+    <value>Герої на мінікарті</value>
+  </data>
+  <data name="AutoexecWhat_citadel_minimap_player_width" xml:space="preserve">
+    <value>Розмір значків героїв.</value>
+  </data>
+  <data name="AutoexecName_citadel_minimap_local_player_width" xml:space="preserve">
+    <value>Ваш значок на мінікарті</value>
+  </data>
+  <data name="AutoexecWhat_citadel_minimap_local_player_width" xml:space="preserve">
+    <value>Розмір вашого значка.</value>
+  </data>
+  <data name="AutoexecName_cl_auto_cursor_scale" xml:space="preserve">
+    <value>Підганяти розмір курсора</value>
+  </data>
+  <data name="AutoexecWhat_cl_auto_cursor_scale" xml:space="preserve">
+    <value>Масштабує його за роздільністю.</value>
+  </data>
+  <data name="AutoexecName_citadel_auto_queue_build" xml:space="preserve">
+    <value>Збірку в чергу</value>
+  </data>
+  <data name="AutoexecWhat_citadel_auto_queue_build" xml:space="preserve">
+    <value>На початку додає предмети вибраної збірки.</value>
+  </data>
+  <data name="AutoexecName_cl_hud_telemetry_net_quality_graph_show" xml:space="preserve">
+    <value>Графік з’єднання</value>
+  </data>
+  <data name="AutoexecWhat_cl_hud_telemetry_net_quality_graph_show" xml:space="preserve">
+    <value>Показує коливання та втрати в мережі.</value>
+  </data>
+  <data name="AutoexecName_cl_hud_telemetry_net_misdelivery_show" xml:space="preserve">
+    <value>Втрачені пакети</value>
+  </data>
+  <data name="AutoexecWhat_cl_hud_telemetry_net_misdelivery_show" xml:space="preserve">
+    <value>Показує, яка частина даних не надходить вчасно.</value>
+  </data>
+  <data name="AutoexecName_rate" xml:space="preserve">
+    <value>Даних за секунду</value>
+  </data>
+  <data name="AutoexecWhat_rate" xml:space="preserve">
+    <value>Найбільше, що сервер надсилає вам щосекунди.</value>
+  </data>
+  <data name="AutoexecName_volume" xml:space="preserve">
+    <value>Загальна гучність</value>
+  </data>
+  <data name="AutoexecWhat_volume" xml:space="preserve">
+    <value>Від 0 до 1.</value>
+  </data>
+  <data name="AutoexecName_snd_gamevolume" xml:space="preserve">
+    <value>Гучність гри</value>
+  </data>
+  <data name="AutoexecWhat_snd_gamevolume" xml:space="preserve">
+    <value>Від 0 до 1.</value>
+  </data>
+  <data name="AutoexecName_snd_musicvolume" xml:space="preserve">
+    <value>Гучність музики</value>
+  </data>
+  <data name="AutoexecWhat_snd_musicvolume" xml:space="preserve">
+    <value>Від 0 до 1.</value>
+  </data>
+  <data name="AutoexecName_snd_gamevoicevolume" xml:space="preserve">
+    <value>Голоси героїв</value>
+  </data>
+  <data name="AutoexecWhat_snd_gamevoicevolume" xml:space="preserve">
+    <value>Від 0 до 1.</value>
+  </data>
+  <data name="AutoexecName_snd_voipvolume" xml:space="preserve">
+    <value>Голоси гравців</value>
+  </data>
+  <data name="AutoexecWhat_snd_voipvolume" xml:space="preserve">
+    <value>Від 0 до 2.</value>
+  </data>
+  <data name="AutoexecName_snd_mute_losefocus" xml:space="preserve">
+    <value>Тиша у фоні</value>
+  </data>
+  <data name="AutoexecWhat_snd_mute_losefocus" xml:space="preserve">
+    <value>Вимикає звук, коли гра не на передньому плані.</value>
+  </data>
+  <data name="AutoexecName_voice_modenable" xml:space="preserve">
+    <value>Голосовий чат</value>
+  </data>
+  <data name="AutoexecWhat_voice_modenable" xml:space="preserve">
+    <value>Вмикає або вимикає його повністю.</value>
+  </data>
+  <data name="AutoexecName_voice_vox" xml:space="preserve">
+    <value>Відкритий мікрофон</value>
+  </data>
+  <data name="AutoexecWhat_voice_vox" xml:space="preserve">
+    <value>Передає голос, коли ви говорите, без клавіші.</value>
+  </data>
+  <data name="AutoexecName_zoom_sensitivity_ratio" xml:space="preserve">
+    <value>Швидкість під час прицілювання</value>
+  </data>
+  <data name="AutoexecWhat_zoom_sensitivity_ratio" xml:space="preserve">
+    <value>Частка звичайної швидкості під час прицілювання.</value>
+  </data>
+  <data name="AutoexecName_cl_citadel_zoom_is_toggle" xml:space="preserve">
+    <value>Приціл натисканням</value>
+  </data>
+  <data name="AutoexecWhat_cl_citadel_zoom_is_toggle" xml:space="preserve">
+    <value>Прицілювання лишається, доки не натиснете знову.</value>
+  </data>
+  <data name="AutoexecName_citadel_camera_hero_fov" xml:space="preserve">
+    <value>Поле зору з меню</value>
+  </data>
+  <data name="AutoexecWhat_citadel_camera_hero_fov" xml:space="preserve">
+    <value>Той самий повзунок, що в меню, від 75 до 90. Щоб бачити більше з боків, скористайтеся «Поле зору» на вкладці «Рушій».</value>
+  </data>
+  <data name="AutoexecName_citadel_reduce_camera_shake" xml:space="preserve">
+    <value>Зменшити тряску камери</value>
+  </data>
+  <data name="AutoexecWhat_citadel_reduce_camera_shake" xml:space="preserve">
+    <value>Прибирає тремтіння екрана.</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="Config_Remove" xml:space="preserve">
+    <value>Прибрати</value>
+  </data>
+  <data name="Config_InUse" xml:space="preserve">
+    <value>Використовується</value>
+  </data>
+  <data name="Config_CommunityTitle" xml:space="preserve">
+    <value>Пресети спільноти</value>
+  </data>
+  <data name="Config_CommunityHint" xml:space="preserve">
+    <value>Від найменшого урізання до найбільшого</value>
+  </data>
+  <data name="Config_CommunityNote" xml:space="preserve">
+    <value>Вони розташовані за тим, скільки прибирають, а не за виміряним FPS. Використовувати можна лише один.</value>
+  </data>
+  <data name="Config_NoConfig" xml:space="preserve">
+    <value>Без пресета</value>
+  </data>
+  <data name="Config_NoConfigContext" xml:space="preserve">
+    <value>Власні значення Deadlock</value>
+  </data>
+  <data name="Config_NoConfigBody" xml:space="preserve">
+    <value>Без пресета Deadlock використовує власні значення. Виберіть пресет у списку, щоб до застосування побачити, що він змінює.</value>
+  </data>
+  <data name="Config_ByStep" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Config_Origin" xml:space="preserve">
+    <value>{0} · {1} · {2}</value>
+  </data>
+  <data name="Config_StepLight" xml:space="preserve">
+    <value>Легкий</value>
+  </data>
+  <data name="Config_StepBalanced" xml:space="preserve">
+    <value>Збалансований</value>
+  </data>
+  <data name="Config_StepStrong" xml:space="preserve">
+    <value>Сильний</value>
+  </data>
+  <data name="Config_StepMaximum" xml:space="preserve">
+    <value>Максимальний</value>
+  </data>
+  <data name="Config_CatalogVersion" xml:space="preserve">
+    <value>Каталог версії {0}</value>
+  </data>
+  <data name="Config_CatalogOlder" xml:space="preserve">
+    <value>Каталог версії {0}, а у вашої гри — {1}. Застосовується за тим, що відомо.</value>
+  </data>
+  <data name="Config_ApplyConfig" xml:space="preserve">
+    <value>Застосувати цей пресет</value>
+  </data>
+  <data name="Config_Apply" xml:space="preserve">
+    <value>Застосувати</value>
+  </data>
+  <data name="Config_ViewOnGitHub" xml:space="preserve">
+    <value>Переглянути весь пресет на GitHub</value>
+  </data>
+  <data name="Config_Replaces" xml:space="preserve">
+    <value>Замінить {0}.</value>
+  </data>
+  <data name="Config_NowInUse" xml:space="preserve">
+    <value>Використовується: {0}</value>
+  </data>
+  <data name="Config_FirstTime" xml:space="preserve">
+    <value>Деякі гравці пишуть, що зі зміненими налаштуваннями в gameinfo.gi Deadlock не дає шукати матч. Якщо таке станеться у вас, натисніть «Прибрати» і спробуйте ще раз.</value>
+  </data>
+  <data name="Config_FigureAuthor" xml:space="preserve">
+    <value>Значень від автора</value>
+  </data>
+  <data name="Config_FigureApplied" xml:space="preserve">
+    <value>Застосовується</value>
+  </data>
+  <data name="Config_FigureCamera" xml:space="preserve">
+    <value>Камера й огляд</value>
+  </data>
+  <data name="Config_FigureIgnored" xml:space="preserve">
+    <value>Ігнорує Valve</value>
+  </data>
+  <data name="Config_FigureGone" xml:space="preserve">
+    <value>Більше не існує</value>
+  </data>
+  <data name="Config_FigureOutside" xml:space="preserve">
+    <value>Рушій і поза списком</value>
+  </data>
+  <data name="Config_Changes" xml:space="preserve">
+    <value>Що змінюється</value>
+  </data>
+  <data name="Config_SeeAll" xml:space="preserve">
+    <value>Показати всі: {0}</value>
+  </data>
+  <data name="Config_SeeFewer" xml:space="preserve">
+    <value>Показати менше</value>
+  </data>
+  <data name="Config_ColumnSetting" xml:space="preserve">
+    <value>Налаштування</value>
+  </data>
+  <data name="Config_ColumnGame" xml:space="preserve">
+    <value>Гра</value>
+  </data>
+  <data name="Config_ColumnConfig" xml:space="preserve">
+    <value>Пресет</value>
+  </data>
+  <data name="Config_ByHandKeeps" xml:space="preserve">
+    <value>Уже є в gameinfo.gi з іншим значенням: {0}. Лишається ваше.</value>
+  </data>
+  <data name="Config_ByHandCount" xml:space="preserve">
+    <value>Уже задані в gameinfo.gi: {0}. Пресет їх не змінює.</value>
+  </data>
+  <data name="Config_AlsoInAutoexec" xml:space="preserve">
+    <value>Його задає і одна з ваших команд.</value>
+  </data>
+  <data name="Config_CameraTitle" xml:space="preserve">
+    <value>Камера й те, що ви бачите</value>
+  </data>
+  <data name="Config_CameraWhy" xml:space="preserve">
+    <value>Вони вимкнені, бо змінюють те, що ви бачите в матчі, а не лише FPS.</value>
+  </data>
+  <data name="Config_CameraOn" xml:space="preserve">
+    <value>Увімкнено {0} із {1}</value>
+  </data>
+  <data name="Config_CameraNeedsUse" xml:space="preserve">
+    <value>Їх можна ввімкнути, коли цей пресет використовується.</value>
+  </data>
+  <data name="Config_OneByOne" xml:space="preserve">
+    <value>Показати по одному</value>
+  </data>
+  <data name="Config_LeftOut" xml:space="preserve">
+    <value>Без ефекту або поза списком</value>
+  </data>
+  <data name="Config_LeftOutHint" xml:space="preserve">
+    <value>Значення автора, які FrogLock не записує</value>
+  </data>
+  <data name="Config_IgnoredSince" xml:space="preserve">
+    <value>Valve ігнорує його з версії {0}</value>
+  </data>
+  <data name="Config_Ignored" xml:space="preserve">
+    <value>Valve ігнорує його</value>
+  </data>
+  <data name="Config_Gone" xml:space="preserve">
+    <value>Його більше немає в грі</value>
+  </data>
+  <data name="Config_Development" xml:space="preserve">
+    <value>Це інструмент розробника</value>
+  </data>
+  <data name="Config_DarkensTheMap" xml:space="preserve">
+    <value>Може зробити мапу майже чорною: FrogLock його не записує</value>
+  </data>
+  <data name="Config_EngineLines" xml:space="preserve">
+    <value>Крім того, він змінює значення рушія поза ConVars: {0}. FrogLock ніколи їх не записує.</value>
+  </data>
+  <data name="Config_ConfigChanged" xml:space="preserve">
+    <value>Цей пресет змінився</value>
+  </data>
+  <data name="Config_ConfigChangedBody" xml:space="preserve">
+    <value>FrogLock приніс іншу версію. У вашій грі лишається та, яку ви застосували, доки ви її не оновите.</value>
+  </data>
+  <data name="Config_ColumnBefore" xml:space="preserve">
+    <value>Зараз</value>
+  </data>
+  <data name="Config_ColumnAfter" xml:space="preserve">
+    <value>З новою</value>
+  </data>
+  <data name="Config_NotSet" xml:space="preserve">
+    <value>Не задано</value>
+  </data>
+  <data name="Config_Update" xml:space="preserve">
+    <value>Оновити</value>
+  </data>
+  <data name="Config_ConfigTakenAway" xml:space="preserve">
+    <value>FrogLock повернув ваш пресет, а інша програма знову прибрала його з gameinfo.gi. Сам FrogLock цього не повторює.</value>
+  </data>
+  <data name="Config_ConfigNote" xml:space="preserve">
+    <value>Записується в окремий блок gameinfo.gi і повертається сам, якщо Steam відновить файл. Deadlock читає його під час запуску. Деякі гравці пишуть, що зі зміненими налаштуваннями в цьому файлі він не дає шукати матч: якщо таке станеться у вас, натисніть «Прибрати».</value>
+  </data>
+  <data name="Config_CategoryShadows" xml:space="preserve">
+    <value>Тіні</value>
+  </data>
+  <data name="Config_CategoryLighting" xml:space="preserve">
+    <value>Світло</value>
+  </data>
+  <data name="Config_CategoryEffects" xml:space="preserve">
+    <value>Ефекти</value>
+  </data>
+  <data name="Config_CategoryTextures" xml:space="preserve">
+    <value>Текстури</value>
+  </data>
+  <data name="Config_CategoryWorld" xml:space="preserve">
+    <value>Світ</value>
+  </data>
+  <data name="Config_CategoryCharacters" xml:space="preserve">
+    <value>Персонажі</value>
+  </data>
+  <data name="Config_CategoryProcessor" xml:space="preserve">
+    <value>Процесор</value>
+  </data>
+  <data name="Config_CategoryOther" xml:space="preserve">
+    <value>Інше</value>
+  </data>
+  <data name="Config_NotInCatalog" xml:space="preserve">
+    <value>Більше немає в каталозі FrogLock</value>
+  </data>
+  <data name="Config_NotInCatalogBody" xml:space="preserve">
+    <value>FrogLock більше не містить цього пресета й не може сказати, що він змінює. У вашій грі лишається той, який ви застосували. Якщо ви його приберете, застосувати його звідси знову не вийде.</value>
+  </data>
+  <data name="Config_BothTakenAway" xml:space="preserve">
+    <value>FrogLock повернув ваші налаштування й пресет, а інша програма знову прибрала їх з gameinfo.gi. Сам FrogLock цього не повторює.</value>
+  </data>
+  <data name="Config_OwnValues" xml:space="preserve">
+    <value>У ньому є значення не від автора</value>
+  </data>
+  <data name="Config_OwnValuesBody" xml:space="preserve">
+    <value>Це ті, що були в gameinfo.gi, коли ви вирішили залишити вміст файлу. Вони лишаться, доки ви їх не зміните.</value>
+  </data>
+  <data name="Config_ColumnAuthor" xml:space="preserve">
+    <value>Автор</value>
+  </data>
+  <data name="Config_BackToAuthors" xml:space="preserve">
+    <value>Повернути авторські</value>
+  </data>
+  <data name="Config_ByHandSame" xml:space="preserve">
+    <value>Уже є в gameinfo.gi з таким самим значенням.</value>
+  </data>
+  <data name="Config_ByHandOther" xml:space="preserve">
+    <value>Уже є в gameinfo.gi з іншим значенням: {0}.</value>
+  </data>
+  <data name="Config_ReadingFile" xml:space="preserve">
+    <value>Читаємо gameinfo.gi…</value>
+  </data>
+  <data name="Config_SearchPrompt" xml:space="preserve">
+    <value>Знайти налаштування: fps_max</value>
+  </data>
+  <data name="Config_SearchName" xml:space="preserve">
+    <value>Знайти налаштування</value>
+  </data>
+  <data name="Config_ResultsName" xml:space="preserve">
+    <value>Результати</value>
+  </data>
+  <data name="Config_OneResult" xml:space="preserve">
+    <value>Результатів: 1</value>
+  </data>
+  <data name="Config_Results" xml:space="preserve">
+    <value>Результатів: {0}</value>
+  </data>
+  <data name="Config_InPresets" xml:space="preserve">
+    <value>у {0} з {1}</value>
+  </data>
+  <data name="Config_OnlyInPresets" xml:space="preserve">
+    <value>У пресетах</value>
+  </data>
+  <data name="Config_SetByPresets" xml:space="preserve">
+    <value>{0} з {1}</value>
+  </data>
+  <data name="Config_SetByPresetsSpoken" xml:space="preserve">
+    <value>Задають пресети: {0} з {1}</value>
+  </data>
+  <data name="Config_NothingMatches" xml:space="preserve">
+    <value>Нічого не знайдено за запитом «{0}».</value>
+  </data>
+  <data name="Config_AddAsCustom" xml:space="preserve">
+    <value>Додати як власну команду</value>
+  </data>
+  <data name="Config_MatchesOf" xml:space="preserve">
+    <value>{0} з {1} з «{2}»</value>
+  </data>
+  <data name="Config_NothingInPreset" xml:space="preserve">
+    <value>У цьому пресеті немає налаштувань за запитом «{0}».</value>
+  </data>
+  <data name="Config_MatchesNote" xml:space="preserve">
+    <value>Число показує, скільки налаштувань кожного пресету відповідає вашому запиту.</value>
+  </data>
+  <data name="Config_MatchesSpoken" xml:space="preserve">
+    <value>Збігів: {0}</value>
+  </data>
+  <data name="Config_WhoElse" xml:space="preserve">
+    <value>Хто ще його задає</value>
+  </data>
+  <data name="Config_YoursWins" xml:space="preserve">
+    <value>Якщо збігаються, діє ваше</value>
+  </data>
+  <data name="Config_ColumnWho" xml:space="preserve">
+    <value>Хто</value>
+  </data>
+  <data name="Config_ColumnItsValue" xml:space="preserve">
+    <value>Значення</value>
+  </data>
+  <data name="Config_ColumnWhat" xml:space="preserve">
+    <value>Що відбувається</value>
+  </data>
+  <data name="Config_SetsItNow" xml:space="preserve">
+    <value>Задає зараз</value>
+  </data>
+  <data name="Config_SetsItWhenSaved" xml:space="preserve">
+    <value>Задасть після збереження</value>
+  </data>
+  <data name="Config_OffInPreset" xml:space="preserve">
+    <value>Вимкнено в пресеті</value>
+  </data>
+  <data name="Config_YoursStays" xml:space="preserve">
+    <value>Лишається ваше, {0}</value>
+  </data>
+  <data name="Config_SetsItWhenApplied" xml:space="preserve">
+    <value>Задасть після застосування</value>
+  </data>
+  <data name="Config_ComesOff" xml:space="preserve">
+    <value>Входить вимкненим</value>
+  </data>
+  <data name="Config_ByHandIn" xml:space="preserve">
+    <value>Вручну в {0}</value>
+  </data>
+  <data name="Config_LineStays" xml:space="preserve">
+    <value>FrogLock не чіпає цей рядок</value>
+  </data>
+  <data name="Config_LineStaysUntilChanged" xml:space="preserve">
+    <value>Залишається, доки ви не зміните його тут</value>
+  </data>
+  <data name="Config_OthersDoNot" xml:space="preserve">
+    <value>Решта пресетів ({0}) його не чіпають.</value>
+  </data>
+  <data name="Config_OtherDoesNot" xml:space="preserve">
+    <value>Інший пресет його не чіпає.</value>
+  </data>
+  <data name="Config_NoPresetTouchesIt" xml:space="preserve">
+    <value>Жоден пресет його не чіпає.</value>
+  </data>
+  <data name="Config_ChosenNotInFile" xml:space="preserve">
+    <value>Вибрано, але у файлі немає цього значення</value>
+  </data>
+  <data name="Config_Default" xml:space="preserve">
+    <value>Типово</value>
+  </data>
+  <data name="Config_FromPresetValue" xml:space="preserve">
+    <value>З пресета: {0}</value>
+  </data>
+  <data name="Config_Other" xml:space="preserve">
+    <value>Інше…</value>
+  </data>
+  <data name="Config_ChangedOf" xml:space="preserve">
+    <value>Змінено: {0} з {1}</value>
+  </data>
+  <data name="Config_AllDefault" xml:space="preserve">
+    <value>Усе типове</value>
+  </data>
+  <data name="Config_GroupLighting" xml:space="preserve">
+    <value>Світло та ефекти</value>
+  </data>
+  <data name="Config_GroupWorld" xml:space="preserve">
+    <value>Мапа та персонажі</value>
+  </data>
+  <data name="Config_GroupMenus" xml:space="preserve">
+    <value>Меню</value>
+  </data>
+  <data name="Config_Bilinear" xml:space="preserve">
+    <value>Білінійна</value>
+  </data>
+  <data name="Config_Trilinear" xml:space="preserve">
+    <value>Трилінійна</value>
+  </data>
+  <data name="Config_Anisotropic" xml:space="preserve">
+    <value>Анізо {0}x</value>
+  </data>
+  <data name="Config_GrassNone" xml:space="preserve">
+    <value>Немає</value>
+  </data>
+  <data name="Config_GrassLow" xml:space="preserve">
+    <value>Низька</value>
+  </data>
+  <data name="Config_GrassMedium" xml:space="preserve">
+    <value>Середня</value>
+  </data>
+  <data name="Config_GrassHigh" xml:space="preserve">
+    <value>Висока</value>
+  </data>
+  <data name="Config_GrassUltra" xml:space="preserve">
+    <value>Ультра</value>
+  </data>
+  <data name="Config_NoLimit" xml:space="preserve">
+    <value>Без обмежень</value>
+  </data>
+  <data name="Config_Pixels" xml:space="preserve">
+    <value>{0} пкс</value>
+  </data>
+  <data name="Config_ParticleLights" xml:space="preserve">
+    <value>Світло від частинок</value>
+  </data>
+  <data name="Config_InterfaceBlur" xml:space="preserve">
+    <value>Розмиття меню</value>
+  </data>
+  <data name="Config_InVideoMenu" xml:space="preserve">
+    <value>Воно також є у відеоменю Deadlock, і вибране там може мати перевагу.</value>
+  </data>
+  <data name="Config_VideoMenuNote" xml:space="preserve">
+    <value>Якість тіней, туман, фонове затінення, глибину різкості та світіння змінюють у відеоменю Deadlock, і перевага може бути за ним. Тут вони в розділі «Додатково».</value>
+  </data>
+  <data name="Config_EngineNote" xml:space="preserve">
+    <value>Те, що ви вибираєте тут, записується в gameinfo.gi, а не в autoexec, і FrogLock поверне це, якщо Steam відновить файл. Деякі гравці пишуть, що зі зміненими налаштуваннями в цьому файлі Deadlock не дає шукати матч: якщо таке станеться у вас, поверніть їх до типових.</value>
+  </data>
+  <data name="Config_GroupCombat" xml:space="preserve">
+    <value>Бій</value>
+  </data>
+  <data name="Config_Advanced" xml:space="preserve">
+    <value>Додатково</value>
+  </data>
+  <data name="Config_AdvancedHint" xml:space="preserve">
+    <value>Усі інші, за кодом</value>
+  </data>
+  <data name="Config_AdvancedNote" xml:space="preserve">
+    <value>Це значення з пресетів. FrogLock не знає, що робить кожне з них: якщо щось виглядає не так, поверніться до першого варіанта.</value>
+  </data>
+  <data name="Config_PresetInUse" xml:space="preserve">
+    <value>Використовується пресет: {0}</value>
+  </data>
+  <data name="Config_ChangedByYou" xml:space="preserve">
+    <value>змінено вами: {0}</value>
+  </data>
+  <data name="Config_OneChangedByYou" xml:space="preserve">
+    <value>змінено вами: 1</value>
+  </data>
+  <data name="Config_AllAuthors" xml:space="preserve">
+    <value>усі авторські</value>
+  </data>
+  <data name="Config_NumberOfSettings" xml:space="preserve">
+    <value>налаштувань: {0}</value>
+  </data>
+  <data name="Config_ColumnNow" xml:space="preserve">
+    <value>У вашій грі</value>
+  </data>
+  <data name="Config_Yours" xml:space="preserve">
+    <value>{0} · ваше</value>
+  </data>
+  <data name="Config_ChangeSetting" xml:space="preserve">
+    <value>Змінити: {0}</value>
+  </data>
+  <data name="Config_ChoiceWins" xml:space="preserve">
+    <value>Ваш вибір важливіший за пресет і видимий також у розділі «Рушій».</value>
+  </data>
+  <data name="Config_Half" xml:space="preserve">
+    <value>Половина</value>
+  </data>
+  <data name="Config_Reduce" xml:space="preserve">
+    <value>Зменшити</value>
+  </data>
+  <data name="Config_Seconds" xml:space="preserve">
+    <value>{0} с</value>
+  </data>
+  <data name="Config_Hertz" xml:space="preserve">
+    <value>{0} Гц</value>
+  </data>
+  <data name="Config_AtLeast" xml:space="preserve">
+    <value>{0} або більше.</value>
+  </data>
+  <data name="Config_AtMost" xml:space="preserve">
+    <value>{0} або менше.</value>
+  </data>
+  <data name="Config_AnyNumber" xml:space="preserve">
+    <value>Число.</value>
+  </data>
+  <data name="Config_MayDarkenTheMap" xml:space="preserve">
+    <value>Може зробити мапу майже чорною</value>
+  </data>
+  <data name="Config_VideoMenuMayWin" xml:space="preserve">
+    <value>Перевагу може мати відеоменю Deadlock</value>
+  </data>
+  <data name="Config_CameraWobble" xml:space="preserve">
+    <value>Похитування камери</value>
+  </data>
+  <data name="Config_MeleeShake" xml:space="preserve">
+    <value>Тряска в ближньому бою</value>
+  </data>
+  <data name="Config_Flashes" xml:space="preserve">
+    <value>Ефекти спалахів</value>
+  </data>
+  <data name="Config_Ragdolls" xml:space="preserve">
+    <value>Видимі тіла</value>
+  </data>
+  <data name="Config_Decals" xml:space="preserve">
+    <value>Декалі</value>
+  </data>
+  <data name="Config_Cockroaches" xml:space="preserve">
+    <value>Таргани</value>
+  </data>
+  <data name="Config_MenuShadows" xml:space="preserve">
+    <value>Тіні меню</value>
+  </data>
+  <data name="Config_ConVar_r_light_flickering_enabled" xml:space="preserve">
+    <value>Мерехтіння світла</value>
+  </data>
+  <data name="Config_ConVar_cl_show_splashes" xml:space="preserve">
+    <value>Бризки води</value>
+  </data>
+  <data name="Config_ConVar_citadel_death_ragdoll_duration" xml:space="preserve">
+    <value>Скільки залишаються тіла</value>
+  </data>
+  <data name="Config_ConVar_cl_impacteffects" xml:space="preserve">
+    <value>Ефекти влучань</value>
+  </data>
+  <data name="Config_ConVar_r_drawropes" xml:space="preserve">
+    <value>Мотузки й кабелі</value>
+  </data>
+  <data name="Config_ConVar_r_draw3dskybox" xml:space="preserve">
+    <value>Далеке тло мапи</value>
+  </data>
+  <data name="Config_ConVar_func_break_max_pieces" xml:space="preserve">
+    <value>Уламки розбитих об’єктів</value>
+  </data>
+  <data name="Config_ConVar_citadel_npc_disable_cockroaches" xml:space="preserve">
+    <value>Прибрати тарганів</value>
+  </data>
+  <data name="Config_ConVar_panorama_disable_box_shadow" xml:space="preserve">
+    <value>Прибрати тіні меню</value>
+  </data>
+  <data name="Config_ConVar_minimap_update_rate_hz" xml:space="preserve">
+    <value>Частота оновлення мінімапи</value>
+  </data>
+  <data name="Settings_General" xml:space="preserve">
+    <value>Загальні</value>
+  </data>
+  <data name="Settings_GeneralWhat" xml:space="preserve">
+    <value>Мова, запуск і те, що показує розділ «Огляд».</value>
+  </data>
+  <data name="Settings_GeneralNote" xml:space="preserve">
+    <value>Зміни зберігаються самі.</value>
+  </data>
+  <data name="Settings_AppearanceWhat" xml:space="preserve">
+    <value>Який вигляд має FrogLock і як він рухається.</value>
+  </data>
+  <data name="Settings_AppearanceNote" xml:space="preserve">
+    <value>Усе застосовується одразу.</value>
+  </data>
+  <data name="Settings_GameWhat" xml:space="preserve">
+    <value>Де розташовано Deadlock і що FrogLock може в ньому змінювати.</value>
+  </data>
+  <data name="Settings_GameNote" xml:space="preserve">
+    <value>Відкликання дозволу нічого не вилучає з гри: уже застосоване залишається.</value>
+  </data>
+  <data name="Settings_PrivacyAndSecurity" xml:space="preserve">
+    <value>Конфіденційність і безпека</value>
+  </data>
+  <data name="Settings_PrivacyWhat" xml:space="preserve">
+    <value>Ваша бібліотека, профілі й файли не залишають ваш комп’ютер.</value>
+  </data>
+  <data name="Settings_PrivacyNote" xml:space="preserve">
+    <value>Як і за будь-якого з’єднання, кожен сайт бачить вашу IP-адресу, а кожен запит містить назву й версію FrogLock. Коли ви відкликаєте дозвіл, FrogLock припиняє запити й зберігає те, що вже мав.</value>
+  </data>
+  <data name="Settings_Storage" xml:space="preserve">
+    <value>Сховище</value>
+  </data>
+  <data name="Settings_StorageWhat" xml:space="preserve">
+    <value>Що FrogLock зберігає на вашому комп’ютері.</value>
+  </data>
+  <data name="Settings_StorageNote" xml:space="preserve">
+    <value>Очищення кешу не зачіпає вашу бібліотеку й профілі.</value>
+  </data>
+  <data name="Settings_AppWhat" xml:space="preserve">
+    <value>Ваша версія та її ліцензії.</value>
+  </data>
+  <data name="Settings_AppNote" xml:space="preserve">
+    <value>Розроблено FrogSpace Studio. Вільне програмне забезпечення за ліцензією GNU GPL 3.</value>
+  </data>
+  <data name="Settings_VersionNumber" xml:space="preserve">
+    <value>Версія {0}</value>
+  </data>
+  <data name="Settings_FlowCatalog" xml:space="preserve">
+    <value>Каталог GameBanana</value>
+  </data>
+  <data name="Settings_FlowDownloads" xml:space="preserve">
+    <value>Завантаження модів</value>
+  </data>
+  <data name="Settings_FlowImages" xml:space="preserve">
+    <value>Зображення каталогу</value>
+  </data>
+  <data name="Settings_FlowSounds" xml:space="preserve">
+    <value>Звуки в розділі «Огляд»</value>
+  </data>
+  <data name="Settings_FlowStats" xml:space="preserve">
+    <value>Статистика</value>
+  </data>
+  <data name="Settings_FlowUpdates" xml:space="preserve">
+    <value>Пошук нових версій</value>
+  </data>
+  <data name="Settings_Accessibility" xml:space="preserve">
+    <value>Доступність</value>
+  </data>
+  <data name="Settings_WhatLeavesYourComputer" xml:space="preserve">
+    <value>Що залишає ваш комп’ютер</value>
+  </data>
+  <data name="Settings_Security" xml:space="preserve">
+    <value>Безпека</value>
+  </data>
+  <data name="Settings_MoreAbout" xml:space="preserve">
+    <value>Докладніше: {0}</value>
+  </data>
+  <data name="Settings_Always" xml:space="preserve">
+    <value>Завжди</value>
+  </data>
+  <data name="Settings_KeepInBackgroundOn" xml:space="preserve">
+    <value>Залишається біля годинника й відкривається швидше.</value>
+  </data>
+  <data name="Settings_KeepInBackgroundOff" xml:space="preserve">
+    <value>Коли ви закриваєте вікно, FrogLock закривається повністю.</value>
+  </data>
+  <data name="Settings_KeepInBackgroundMore" xml:space="preserve">
+    <value>Щоб закрити його повністю, виберіть «Вийти» в меню значка.</value>
+  </data>
+  <data name="Settings_OpenWithWindowsOn" xml:space="preserve">
+    <value>Запускається без вікна, біля годинника.</value>
+  </data>
+  <data name="Settings_OpenWithWindowsOnWithWindow" xml:space="preserve">
+    <value>FrogLock відкривається під час запуску Windows.</value>
+  </data>
+  <data name="Settings_OpenWithWindowsOff" xml:space="preserve">
+    <value>FrogLock відкривається, лише коли ви самі його відкриваєте.</value>
+  </data>
+  <data name="Settings_AdultContentLine" xml:space="preserve">
+    <value>Те, що GameBanana позначає як вміст для дорослих.</value>
+  </data>
+  <data name="Settings_TextSizeLine" xml:space="preserve">
+    <value>Збільшує весь текст FrogLock.</value>
+  </data>
+  <data name="Settings_HighContrastLine" xml:space="preserve">
+    <value>Чіткіші межі й товща рамка фокуса.</value>
+  </data>
+  <data name="Settings_ReduceMotionOn" xml:space="preserve">
+    <value>Без непотрібних анімацій.</value>
+  </data>
+  <data name="Settings_ReduceMotionOff" xml:space="preserve">
+    <value>З анімаціями.</value>
+  </data>
+  <data name="Settings_SteamBuild" xml:space="preserve">
+    <value>Steam · збірка {0}</value>
+  </data>
+  <data name="Settings_AllowedOn" xml:space="preserve">
+    <value>Дозволено {0}.</value>
+  </data>
+  <data name="Settings_WritesNotAllowed" xml:space="preserve">
+    <value>Не дозволено. Те, що ви ввімкнете, чекає на ваш дозвіл.</value>
+  </data>
+  <data name="Settings_ConfigWritesNotAllowed" xml:space="preserve">
+    <value>Не дозволено. Config лишається лише для читання.</value>
+  </data>
+  <data name="Settings_SetupLine" xml:space="preserve">
+    <value>Знову запитує, де знаходиться Deadlock і які моди перенести. Нічого не видаляється.</value>
+  </data>
+  <data name="Settings_ToolsLine" xml:space="preserve">
+    <value>Що є у грі, крім файлів FrogLock.</value>
+  </data>
+  <data name="Settings_FlowCatalogLine" xml:space="preserve">
+    <value>Що ви шукаєте та які сторінки модів відкриваєте.</value>
+  </data>
+  <data name="Settings_FlowDownloadsLine" xml:space="preserve">
+    <value>Мод і файл, які ви вибираєте.</value>
+  </data>
+  <data name="Settings_FlowImagesLine" xml:space="preserve">
+    <value>Адреса кожного зображення, яке ви бачите.</value>
+  </data>
+  <data name="Settings_FlowSoundsLine" xml:space="preserve">
+    <value>Фрагмент звуку, на якому ви натискаєте «Слухати».</value>
+  </data>
+  <data name="Settings_FlowStatsLine" xml:space="preserve">
+    <value>Номер вашого акаунта Steam і того, кого ви переглядаєте.</value>
+  </data>
+  <data name="Settings_FlowUpdatesLine" xml:space="preserve">
+    <value>Версія FrogLock, яку ви маєте.</value>
+  </data>
+  <data name="Settings_TelemetryLine" xml:space="preserve">
+    <value>FrogLock не збирає дані про використання чи помилки.</value>
+  </data>
+  <data name="Settings_StoreLine" xml:space="preserve">
+    <value>Файлів: {0}. Це не кеш: звідси він не очищується.</value>
+  </data>
+  <data name="Settings_StoreLineOne" xml:space="preserve">
+    <value>1 файл. Це не кеш: звідси він не очищується.</value>
+  </data>
+  <data name="Settings_ThumbnailsLine" xml:space="preserve">
+    <value>Запитуються знову під час показу.</value>
+  </data>
+  <data name="Settings_CatalogLine" xml:space="preserve">
+    <value>Пошукові запити й сторінки модів: швидше й без мережі.</value>
+  </data>
+  <data name="Settings_IndexLine" xml:space="preserve">
+    <value>Щоб знати, які моди конфліктують. Відновлюється сам.</value>
+  </data>
+  <data name="Settings_IndexMore" xml:space="preserve">
+    <value>Поки він відновлюється, перекриття показуються як не аналізовані.</value>
+  </data>
+  <data name="Settings_Freed" xml:space="preserve">
+    <value>Звільнено {0}.</value>
+  </data>
+  <data name="Settings_Measuring" xml:space="preserve">
+    <value>Вимірювання…</value>
+  </data>
+  <data name="Settings_SummaryBackground" xml:space="preserve">
+    <value>{0} · працює у фоні</value>
+  </data>
+  <data name="Settings_SummaryQuits" xml:space="preserve">
+    <value>{0} · закривається повністю</value>
+  </data>
+  <data name="Settings_SummaryLook" xml:space="preserve">
+    <value>{0} · текст {1}</value>
+  </data>
+  <data name="Settings_SummaryWithPermission" xml:space="preserve">
+    <value>Deadlock знайдено · з дозволом</value>
+  </data>
+  <data name="Settings_SummaryWithoutPermission" xml:space="preserve">
+    <value>Deadlock знайдено · без дозволу</value>
+  </data>
+  <data name="Settings_SummaryConnections" xml:space="preserve">
+    <value>Дозволено з’єднань: {0} з {1}</value>
+  </data>
+  <data name="Settings_SummaryIsolation" xml:space="preserve">
+    <value>Ізоляція недоступна · з’єднань: {0} з {1}</value>
+  </data>
+  <data name="Settings_SummaryStorage" xml:space="preserve">
+    <value>{0} — моди та кеші</value>
+  </data>
+  <data name="Settings_InModsAndCaches" xml:space="preserve">
+    <value>моди та кеші</value>
+  </data>
+  <data name="Settings_StorageSpoken" xml:space="preserve">
+    <value>{0} — моди та кеші: {1}, {2}; {3}, {4}; {5}, {6}; {7}, {8}.</value>
+  </data>
+  <data name="Settings_Clear" xml:space="preserve">
+    <value>Очистити</value>
+  </data>
+  <data name="Settings_ActionNamed" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Settings_SummaryUpToDate" xml:space="preserve">
+    <value>{0} · актуальна версія</value>
+  </data>
+  <data name="Settings_SummaryNotChecked" xml:space="preserve">
+    <value>{0} · не перевірено</value>
+  </data>
+  <data name="Settings_PermissionMissing" xml:space="preserve">
+    <value>Потрібен дозвіл</value>
+  </data>
+  <data name="Settings_GivePermissionBelow" xml:space="preserve">
+    <value>Щоб застосовувати тут, FrogLock потрібен ваш дозвіл. Те, що ви активуєте, зберігається й застосується, коли ви ввімкнете «{0}» трохи нижче.</value>
+  </data>
+  <data name="Settings_SteamLibrariesUnreadable" xml:space="preserve">
+    <value>Не вдалося прочитати список бібліотек Steam (libraryfolders.vdf), тому FrogLock не може визначити, чи ця папка є вашим встановленням Steam.</value>
+  </data>
+  <data name="Settings_FlowCatalogWithdrawn" xml:space="preserve">
+    <value>Відкликано. Розділ «Огляд» нічого не шукає, і FrogLock не знає, чи є у ваших модів нова версія.</value>
+  </data>
+  <data name="Settings_FlowDownloadsWithdrawn" xml:space="preserve">
+    <value>Відкликано. Завантажувати моди через FrogLock не можна.</value>
+  </data>
+  <data name="Settings_FlowImagesWithdrawn" xml:space="preserve">
+    <value>Відкликано. Кожен мод показує ініціали замість зображення.</value>
+  </data>
+  <data name="Settings_FlowSoundsWithdrawn" xml:space="preserve">
+    <value>Відкликано. Звуки в розділі «Огляд» не можна прослухати.</value>
+  </data>
+  <data name="Settings_FlowStatsWithdrawn" xml:space="preserve">
+    <value>Відкликано. «Статистика» не показує ні матчів, ні гравців.</value>
+  </data>
+  <data name="Settings_FlowUpdatesWithdrawn" xml:space="preserve">
+    <value>Відкликано. FrogLock не знає, чи є нова версія.</value>
+  </data>
+  <data name="Library_FigureOnDisk" xml:space="preserve">
+    <value>На диску</value>
+  </data>
+  <data name="Library_FigureSince" xml:space="preserve">
+    <value>У розділі «Мої моди» з</value>
+  </data>
+  <data name="Library_FigurePlace" xml:space="preserve">
+    <value>У порядку завантаження</value>
+  </data>
+  <data name="Library_PlaceOf" xml:space="preserve">
+    <value>{0} з {1}</value>
+  </data>
+  <data name="Library_LookForANewVersion" xml:space="preserve">
+    <value>Шукати нову версію</value>
   </data>
 </root>

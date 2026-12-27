@@ -1,48 +1,16 @@
+using System.ComponentModel;
 using System.Runtime.Versioning;
 using System.Security.Cryptography;
 using FrogLock.Core.Deployment;
+using FrogLock.Core.Deployment.ConfigFiles;
+using FrogLock.Core.Deployment.ConVars;
 
 namespace FrogLock.Infrastructure.Deployment;
 
 [SupportedOSPlatform("windows")]
 internal static class GameInfoFile
 {
-    public const string CopiesFolder = WritableGameRoot.StateFolder + "/gameinfo";
-
-    public const int KeptCopies = 10;
-
-    private const string CopyExtension = ".gi";
-
-    public static string CopyOf(string sha256) => $"{CopiesFolder}/{sha256}{CopyExtension}";
-
-    public static void KeepCopy(WritableGameRoot root, ReadOnlySpan<byte> content)
-    {
-        var sha256 = Convert.ToHexStringLower(SHA256.HashData(content));
-        var copy = CopyOf(sha256);
-        if (root.IdentityOf(copy) is not null && root.Sha256Of(copy) != sha256)
-        {
-            throw new InvalidDataException($"«{copy}» no tiene la huella de su nombre y no se sobrescribe. Apártalo antes de aplicar.");
-        }
-
-        root.Write(copy, content);
-        if (root.Sha256Of(copy) != sha256)
-        {
-            throw new InvalidDataException($"La copia «{copy}» no coincide al releerla: no se toca gameinfo.gi.");
-        }
-
-        var older = root.ListFiles(CopiesFolder)
-            .Where(file => file.Path != copy && file.Path.EndsWith(CopyExtension, StringComparison.Ordinal))
-            .OrderByDescending(file => file.Identity.LastWriteUtc)
-            .Skip(KeptCopies - 1)
-            .ToList();
-        foreach (var file in older)
-        {
-            if (root.Sha256Of(file.Path) == file.Path[(CopiesFolder.Length + 1)..^CopyExtension.Length])
-            {
-                root.DeleteIfUnchanged(file.Path, file.Identity);
-            }
-        }
-    }
+    public static ContentCopies Copies { get; } = new(WritableGameRoot.StateFolder + "/gameinfo", ".gi");
 
     public static DisplacedGameInfo Replace(WritableGameRoot root, string staged, string displaced, string setAside, string expectedSha256)
     {
@@ -55,5 +23,58 @@ internal static class GameInfoFile
 
         root.Move(displaced, setAside, expected: null);
         return new DisplacedGameInfo(sha256, root.IdentityOf(setAside)!.Value, AsExpected: false);
+    }
+
+    public static void ReplaceConVars(WritableGameRoot root, string staged, string displaced, ConVarSetting? takeOver)
+    {
+        var current = Parse(root, WritableGameRoot.GameInfo);
+        var next = Parse(root, staged);
+        if (!ConVarsPatcher.Apply(current, next.Block?.Settings ?? [], takeOver).Bytes.AsSpan().SequenceEqual(next.Bytes.Span))
+        {
+            throw new InvalidDataException("El gameinfo.gi nuevo cambia algo más que el bloque de FrogLock en ConVars: no se escribe.");
+        }
+
+        root.ReplaceConfigFile(ConfigFile.GameInfo, staged, displaced);
+    }
+
+    public static void PutBack(WritableGameRoot root, string displaced, string undone, string sha256)
+    {
+        var current = root.ReadConfigFile(ConfigFile.GameInfo);
+        if (!current.Exists)
+        {
+            try
+            {
+                root.PlaceConfigFile(ConfigFile.GameInfo, displaced);
+            }
+            catch (Win32Exception exception) when (exception.NativeErrorCode == Native.FileSystem.ErrorAlreadyExists)
+            {
+            }
+
+            return;
+        }
+
+        if (current.IsLink || current.IsReadOnly || current.TooLarge || Convert.ToHexStringLower(SHA256.HashData(current.Bytes.Span)) != sha256)
+        {
+            return;
+        }
+
+        Swap(root, displaced, undone, sha256);
+    }
+
+    internal static void Swap(WritableGameRoot root, string displaced, string undone, string sha256)
+    {
+        root.ReplaceConfigFile(ConfigFile.GameInfo, displaced, undone);
+        if (root.Sha256Of(undone) != sha256)
+        {
+            root.ReplaceConfigFile(ConfigFile.GameInfo, undone, displaced);
+        }
+    }
+
+    private static ConVarsDocument Parse(WritableGameRoot root, string path)
+    {
+        var bytes = root.ReadAll(path, ConfigFile.GameInfo.MaxBytes) ?? throw new FileNotFoundException($"No está «{path}».", path);
+        return ConVarsDocument.TryParse(bytes, out var document, out var rejection)
+            ? document
+            : throw new InvalidDataException($"«{path}» no se entiende: {rejection}.");
     }
 }

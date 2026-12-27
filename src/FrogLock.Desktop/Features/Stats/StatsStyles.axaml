@@ -2,28 +2,399 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="using:FrogLock.Desktop.Controls"
         xmlns:charts="using:FrogLock.Desktop.Controls.Charts">
+  <Style Selector="TextBlock.block-title, TextBlock.figure, TextBlock.team-name, TextBlock.place, TextBlock.hero-name, TextBlock.player-name, TextBlock.kills, TextBlock.initials">
+    <Setter Property="FontFamily" Value="{DynamicResource StatsDisplayFamily}" />
+    <Setter Property="FontStyle" Value="{DynamicResource StatsLeanStyle}" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="ClipToBounds" Value="False" />
+  </Style>
+  <Style Selector="TextBlock.block-title">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeStatsTitle}" />
+  </Style>
+  <Style Selector="TextBlock.block-title.small">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeStat}" />
+  </Style>
+  <Style Selector="TextBlock.figure">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeStatsFigure}" />
+  </Style>
+  <Style Selector="TextBlock.figure.row">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeStatsLine}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.figure.big">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeStatsBig}" />
+    <Setter Property="FontWeight" Value="Heavy" />
+  </Style>
+  <Style Selector="TextBlock.team-name, TextBlock.initials">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeStatsTeam}" />
+  </Style>
+  <Style Selector="TextBlock.initials">
+    <Setter Property="Foreground" Value="{DynamicResource OnMediaBrush}" />
+  </Style>
+  <Style Selector="TextBlock.place">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeStatsPlace}" />
+    <Setter Property="FontWeight" Value="Heavy" />
+  </Style>
+  <Style Selector="TextBlock.place.mine">
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+  </Style>
+  <Style Selector="TextBlock.hero-name">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeStatsHero}" />
+  </Style>
+  <Style Selector="TextBlock.player-name">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeStatsPlayer}" />
+  </Style>
+  <Style Selector="TextBlock.kills">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeStatsKills}" />
+    <Setter Property="FontWeight" Value="Heavy" />
+  </Style>
+  <Style Selector="TextBlock.who">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeCardTitle}" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+  <Style Selector="TextBlock.who.unknown">
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="TextBlock.number">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="FontFeatures" Value="tnum" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.number.soft">
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="TextBlock.number.quiet">
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+  </Style>
+  <Style Selector="TextBlock.number.small">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+  </Style>
+  <Style Selector="TextBlock.number.triple">
+    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    <Setter Property="FontWeight" Value="Normal" />
+  </Style>
+  <Style Selector="TextBlock.number.podium">
+    <Setter Property="Foreground" Value="{DynamicResource TextYellowBrush}" />
+  </Style>
+  <Style Selector="TextBlock.context">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+    <Setter Property="FontStyle" Value="{DynamicResource StatsLeanStyle}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+  <Style Selector="TextBlock.column">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+  <Style Selector="TextBlock.column.head">
+    <Setter Property="TextTrimming" Value="None" />
+    <Setter Property="TextWrapping" Value="WrapWithOverflow" />
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+  </Style>
+  <Style Selector="TextBlock.sub">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeLabel}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.standing">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeLabel}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="TextAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.standing.ahead">
+    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+  </Style>
+  <Style Selector="TextBlock.line">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeLabel}" />
+  </Style>
+  <Style Selector="TextBlock.legend">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.lane">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    <Setter Property="Width" Value="{DynamicResource StatsGutter}" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.corner">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Margin" Value="{DynamicResource StatsCornerInset}" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+  </Style>
+  <Style Selector="Border.event-line">
+    <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusPanel}" />
+    <Setter Property="Padding" Value="{DynamicResource StatsEventPadding}" />
+    <Setter Property="MinHeight" Value="{DynamicResource StatsEventHeight}" />
+  </Style>
+  <Style Selector="Border.minute">
+    <Setter Property="Width" Value="{DynamicResource StatsMinuteWidth}" />
+    <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource BorderThin}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusPanel}" />
+    <Setter Property="Padding" Value="{DynamicResource Pad3}" />
+  </Style>
+  <Style Selector="TextBlock.event-time">
+    <Setter Property="FontFamily" Value="{DynamicResource StatsDisplayFamily}" />
+    <Setter Property="FontStyle" Value="{DynamicResource StatsLeanStyle}" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeStat}" />
+  </Style>
+  <Style Selector="Border.inline-figure">
+    <Setter Property="BorderBrush" Value="{DynamicResource StatsMediaLineBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource HairlineLeft}" />
+    <Setter Property="Padding" Value="{DynamicResource StatsFigurePadding}" />
+  </Style>
+  <Style Selector="Border.inline-figure.plain">
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+  </Style>
+  <Style Selector="Border.inline-figure.tight">
+    <Setter Property="Padding" Value="{DynamicResource StatsTightFigurePadding}" />
+  </Style>
+  <Style Selector="ItemsControl.flush > ContentPresenter:nth-child(1) > Border.inline-figure">
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="{DynamicResource StatsFlushFigurePadding}" />
+  </Style>
+  <Style Selector="TextBlock.strong">
+    <Setter Property="FontWeight" Value="ExtraBold" />
+  </Style>
+  <Style Selector="TextBlock.blue">
+    <Setter Property="Foreground" Value="{DynamicResource TextBlueBrush}" />
+  </Style>
+  <Style Selector="TextBlock.orange">
+    <Setter Property="Foreground" Value="{DynamicResource TextOrangeBrush}" />
+  </Style>
+  <Style Selector="TextBlock.podium">
+    <Setter Property="Foreground" Value="{DynamicResource TextYellowBrush}" />
+  </Style>
+  <Style Selector="Run.strong">
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="FontStyle" Value="Normal" />
+    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+  </Style>
+  <Style Selector="Run.soft">
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="Run.win, Run.loss">
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="FontStyle" Value="{DynamicResource StatsLeanStyle}" />
+  </Style>
+  <Style Selector="Run.win">
+    <Setter Property="Foreground" Value="{DynamicResource TextGreenBrush}" />
+  </Style>
+  <Style Selector="Run.loss, Run.bad">
+    <Setter Property="Foreground" Value="{DynamicResource TextRedBrush}" />
+  </Style>
+  <Style Selector="Run.good">
+    <Setter Property="Foreground" Value="{DynamicResource TextGreenBrush}" />
+  </Style>
+  <Style Selector="Run.good, Run.bad, Run.blue, Run.orange">
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="FontStyle" Value="Normal" />
+  </Style>
+  <Style Selector="Run.blue">
+    <Setter Property="Foreground" Value="{DynamicResource TextBlueBrush}" />
+  </Style>
+  <Style Selector="Run.orange">
+    <Setter Property="Foreground" Value="{DynamicResource TextOrangeBrush}" />
+  </Style>
+  <Style Selector="TextBlock.figure > Run">
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="FontStyle" Value="{DynamicResource StatsLeanStyle}" />
+  </Style>
+  <Style Selector="TextBlock.figure.big > Run">
+    <Setter Property="FontWeight" Value="Heavy" />
+  </Style>
+  <Style Selector="TextBlock.number > Run.soft">
+    <Setter Property="FontStyle" Value="Normal" />
+  </Style>
+  <Style Selector="TextBlock.on-media > Run.strong, TextBlock.on-media > Run.soft, TextBlock.on-media-muted > Run.strong, Border.media-plate TextBlock > Run.strong">
+    <Setter Property="Foreground" Value="{DynamicResource OnMediaBrush}" />
+  </Style>
+  <Style Selector="TextBlock.on-media > Run.win, TextBlock.on-media > Run.good, Border.media-plate TextBlock > Run.good">
+    <Setter Property="Foreground" Value="{DynamicResource OnMediaGreenBrush}" />
+  </Style>
+  <Style Selector="TextBlock.on-media > Run.loss, TextBlock.on-media > Run.bad">
+    <Setter Property="Foreground" Value="{DynamicResource OnMediaRedBrush}" />
+  </Style>
+  <Style Selector="TextBlock.label">
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Border.tag">
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusBadge}" />
+    <Setter Property="Padding" Value="{DynamicResource StatsTagPadding}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+  <Style Selector="Border.tag > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+  </Style>
+  <Style Selector="Border.tag.white">
+    <Setter Property="Background" Value="{DynamicResource TextBrush}" />
+  </Style>
+  <Style Selector="Border.tag.white > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource BgBrush}" />
+  </Style>
+  <Style Selector="Border.tag.gold">
+    <Setter Property="Background" Value="{DynamicResource TintYellowBrush}" />
+  </Style>
+  <Style Selector="Border.tag.gold TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource TextYellowBrush}" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+  </Style>
+  <Style Selector="Border.tag.soft">
+    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
+    <Setter Property="Padding" Value="{DynamicResource MediaPlatePadding}" />
+  </Style>
+  <Style Selector="Border.tag.soft TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+  </Style>
+  <Style Selector="Border.tag.won, Border.tag.lost">
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusMark}" />
+  </Style>
+  <Style Selector="Border.tag > TextBlock">
+    <Setter Property="ClipToBounds" Value="False" />
+  </Style>
+  <Style Selector="Border.tag.won > TextBlock, Border.tag.lost > TextBlock">
+    <Setter Property="FontStyle" Value="{DynamicResource StatsLeanStyle}" />
+  </Style>
+  <Style Selector="Border.tag.won">
+    <Setter Property="Background" Value="{DynamicResource TextGreenBrush}" />
+  </Style>
+  <Style Selector="Border.tag.won > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource BgBrush}" />
+  </Style>
+  <Style Selector="Border.tag.lost">
+    <Setter Property="Background" Value="{DynamicResource StatsRowBrush}" />
+  </Style>
+  <Style Selector="Border.tag.lost > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource TextRedBrush}" />
+  </Style>
+  <Style Selector="Viewbox.crown">
+    <Setter Property="Width" Value="{DynamicResource IconMark}" />
+    <Setter Property="Height" Value="{DynamicResource IconMark}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Viewbox.crown > Path">
+    <Setter Property="Data" Value="{DynamicResource IconCrown}" />
+    <Setter Property="Fill" Value="{DynamicResource TextYellowBrush}" />
+  </Style>
+  <Style Selector="Border.swatch">
+    <Setter Property="Width" Value="{DynamicResource StatsSwatchSize}" />
+    <Setter Property="Height" Value="{DynamicResource StatsSwatchSize}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusMark}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.swatch.blue">
+    <Setter Property="Background" Value="{DynamicResource TextBlueBrush}" />
+  </Style>
+  <Style Selector="Border.swatch.orange">
+    <Setter Property="Background" Value="{DynamicResource TextOrangeBrush}" />
+  </Style>
+  <Style Selector="Border.swatch.faded.blue">
+    <Setter Property="Background" Value="{DynamicResource StatsFadedBlueBrush}" />
+  </Style>
+  <Style Selector="Border.swatch.faded.orange">
+    <Setter Property="Background" Value="{DynamicResource StatsFadedOrangeBrush}" />
+  </Style>
+  <Style Selector="Border.swatch.line, Border.swatch.dot">
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+  </Style>
+  <Style Selector="Border.swatch.dot">
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusRadio}" />
+  </Style>
+  <Style Selector="Border.swatch.mark, Border.swatch.half">
+    <Setter Property="Width" Value="{DynamicResource StatsMarkStroke}" />
+    <Setter Property="Height" Value="{DynamicResource StatsMarkHeight}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusNone}" />
+    <Setter Property="Background" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="Border.swatch.half">
+    <Setter Property="Width" Value="{DynamicResource StatsHalfStroke}" />
+    <Setter Property="Background" Value="{DynamicResource BorderStrongBrush}" />
+  </Style>
+  <Style Selector="Border.swatch.band">
+    <Setter Property="Width" Value="{DynamicResource StatsBandSample}" />
+    <Setter Property="Height" Value="{DynamicResource StatsBarHeight}" />
+    <Setter Property="Background" Value="{DynamicResource StatsBandBrush}" />
+  </Style>
+  <Style Selector="Line.dashed">
+    <Setter Property="StartPoint" Value="0,0" />
+    <Setter Property="EndPoint" Value="14,0" />
+    <Setter Property="Stroke" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="StrokeThickness" Value="{DynamicResource IconStroke}" />
+    <Setter Property="StrokeDashArray" Value="2,2" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.swatch.dead">
+    <Setter Property="Background" Value="{DynamicResource TintRedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TextRedBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource BorderThin}" />
+  </Style>
+  <Style Selector="Border.kill-ring">
+    <Setter Property="BorderBrush" Value="{DynamicResource TextGreenBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource StatsHeadRingThickness}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusRadio}" />
+    <Setter Property="Background" Value="{DynamicResource StatsRowBrush}" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector="Border.kill-ring.sample">
+    <Setter Property="Width" Value="{DynamicResource IconMark}" />
+    <Setter Property="Height" Value="{DynamicResource IconMark}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.kill-ring.death">
+    <Setter Property="BorderBrush" Value="{DynamicResource TextRedBrush}" />
+  </Style>
   <Style Selector="Border.card">
-    <Setter Property="Padding" Value="{DynamicResource SectionCardPadding}" />
+    <Setter Property="Padding" Value="{DynamicResource Pad4}" />
   </Style>
   <Style Selector="TextBlock.muted">
     <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
-  </Style>
-  <Style Selector="TextBlock.stat.big">
-    <Setter Property="FontSize" Value="{DynamicResource FontSizeDisplay}" />
-    <Setter Property="LineHeight" Value="NaN" />
   </Style>
   <Style Selector="TextBlock.on-media">
     <Setter Property="Foreground" Value="{DynamicResource OnMediaBrush}" />
   </Style>
   <Style Selector="TextBlock.on-media-muted">
-    <Setter Property="Foreground" Value="{DynamicResource OnMediaBrush}" />
-    <Setter Property="Opacity" Value="0.78" />
+    <Setter Property="Foreground" Value="{DynamicResource OnMediaMutedBrush}" />
+  </Style>
+  <Style Selector="Border.media-plate TextBlock">
+    <Setter Property="FontWeight" Value="Normal" />
   </Style>
   <Style Selector="Button.on-media">
     <Setter Property="Theme" Value="{DynamicResource FlatButton}" />
     <Setter Property="Background" Value="{DynamicResource MediaPlateBrush}" />
     <Setter Property="Foreground" Value="{DynamicResource OnMediaBrush}" />
     <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
+  </Style>
+  <Style Selector="Button.on-media /template/ Border#PART_FocusRing, controls|Dropdown.on-media /template/ ToggleButton#PART_Toggle /template/ Border#PART_FocusRing">
+    <Setter Property="BorderBrush" Value="{DynamicResource OnMediaFocusBrush}" />
   </Style>
   <Style Selector="controls|Dropdown.on-media">
     <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
@@ -46,16 +417,11 @@
   <Style Selector="Button.on-media:pointerover Viewbox.glyph > Path, controls|Dropdown.on-media /template/ ToggleButton#PART_Toggle:pointerover Path#PART_Arrow">
     <Setter Property="Stroke" Value="{DynamicResource OnAccentBrush}" />
   </Style>
-  <Style Selector="Button.person">
-    <Setter Property="Theme" Value="{DynamicResource FlatButton}" />
-    <Setter Property="HorizontalAlignment" Value="Stretch" />
-    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-  </Style>
-  <Style Selector="Button.person.you">
-    <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
-  </Style>
   <Style Selector="DockPanel.note">
     <Setter Property="Margin" Value="{DynamicResource StatsNoteGap}" />
+  </Style>
+  <Style Selector="DockPanel.note[(DockPanel.Dock)=Bottom]">
+    <Setter Property="Margin" Value="{DynamicResource StatsFootNoteGap}" />
   </Style>
   <Style Selector="DockPanel.note > Viewbox">
     <Setter Property="Margin" Value="{DynamicResource IconGap}" />
@@ -63,41 +429,99 @@
   </Style>
   <Style Selector="DockPanel.note > TextBlock">
     <Setter Property="TextWrapping" Value="Wrap" />
-    <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+    <Setter Property="FontStyle" Value="{DynamicResource StatsLeanStyle}" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeLabel}" />
     <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
   </Style>
-  <Style Selector="TextBlock.win">
-    <Setter Property="Foreground" Value="{DynamicResource TextGreenBrush}" />
-    <Setter Property="FontWeight" Value="Medium" />
+  <Style Selector="DockPanel.note.plain > TextBlock">
+    <Setter Property="FontStyle" Value="Normal" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
   </Style>
-  <Style Selector="TextBlock.loss">
-    <Setter Property="Foreground" Value="{DynamicResource TextRedBrush}" />
-    <Setter Property="FontWeight" Value="Medium" />
+  <Style Selector="Button.see-all">
+    <Setter Property="Theme" Value="{DynamicResource FlatButton}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
   </Style>
-  <Style Selector="Border.media-plate TextBlock.win">
-    <Setter Property="Foreground" Value="{DynamicResource OnMediaGreenBrush}" />
+  <Style Selector="controls|StatusPill.notice /template/ TextBlock#PART_Text">
+    <Setter Property="FontFamily" Value="{DynamicResource StatsDisplayFamily}" />
+    <Setter Property="FontStyle" Value="{DynamicResource StatsLeanStyle}" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeStat}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    <Setter Property="ClipToBounds" Value="False" />
   </Style>
-  <Style Selector="Border.media-plate TextBlock.loss">
-    <Setter Property="Foreground" Value="{DynamicResource OnMediaRedBrush}" />
-  </Style>
-  <Style Selector="Border.media-plate charts|ResultStrip">
-    <Setter Property="WinBrush" Value="{DynamicResource OnMediaGreenBrush}" />
-    <Setter Property="LossBrush" Value="{DynamicResource OnMediaRedBrush}" />
+  <Style Selector="controls|Island /template/ TextBlock#PART_Text">
+    <Setter Property="FontWeight" Value="SemiBold" />
   </Style>
   <Style Selector="Button.stats-row">
     <Setter Property="Theme" Value="{DynamicResource FlatButton}" />
+    <Setter Property="Background" Value="{DynamicResource StatsRowBrush}" />
     <Setter Property="HorizontalAlignment" Value="Stretch" />
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-    <Setter Property="MinHeight" Value="{DynamicResource StatsMatchRowHeight}" />
-    <Setter Property="Padding" Value="{DynamicResource CellPadding}" />
+    <Setter Property="MinHeight" Value="{DynamicResource StatsHeroRowHeight}" />
+    <Setter Property="Padding" Value="{DynamicResource StatsPlatePadding}" />
   </Style>
-  <Style Selector="ListBox.segments TextBlock">
-    <Setter Property="Margin" Value="{DynamicResource Pad3H}" />
+  <Style Selector="Button.stats-row /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusStatsRow}" />
+  </Style>
+  <Style Selector="Button.stats-row /template/ Border#PART_FocusRing">
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusStatsRow}" />
+  </Style>
+  <Style Selector="Border.edge">
+    <Setter Property="Width" Value="{DynamicResource StatsEdgeWidth}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusPreviewLine}" />
+    <Setter Property="Background" Value="{DynamicResource TextRedBrush}" />
+  </Style>
+  <Style Selector="Border.edge.won">
+    <Setter Property="Background" Value="{DynamicResource TextGreenBrush}" />
+  </Style>
+  <Style Selector="Border.face">
+    <Setter Property="Width" Value="{DynamicResource StatsFaceSize}" />
+    <Setter Property="Height" Value="{DynamicResource StatsFaceSize}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusPanel}" />
+    <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector="Border.face TextBlock">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="charts|LevelBars">
+    <Setter Property="Width" Value="{DynamicResource StatsAbilitySize}" />
+    <Setter Property="Height" Value="{DynamicResource IconRow}" />
+    <Setter Property="Gap" Value="{DynamicResource ProfileTileGap}" />
+    <Setter Property="OnBrush" Value="{DynamicResource TextBrush}" />
+    <Setter Property="OffBrush" Value="{DynamicResource StatsBandBrush}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="charts|ShareBar">
+    <Setter Property="Height" Value="{DynamicResource SettingsShareBarHeight}" />
+    <Setter Property="Gap" Value="{DynamicResource ProfileTileGap}" />
+    <Setter Property="FirstBrush" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="SecondBrush" Value="{DynamicResource TextBrush}" />
+    <Setter Property="ThirdBrush" Value="{DynamicResource TextMutedBrush}" />
+    <Setter Property="FourthBrush" Value="{DynamicResource TextDisabledBrush}" />
+    <Setter Property="TrackBrush" Value="{DynamicResource SelectionBrush}" />
+  </Style>
+  <Style Selector="ListBox.main ListBoxItem">
+    <Setter Property="MinHeight" Value="{DynamicResource StatsMainSwitchHeight}" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeCardTitle}" />
+    <Setter Property="Padding" Value="{DynamicResource StatsMainSwitchPadding}" />
   </Style>
   <Style Selector="Border.head">
     <Setter Property="Width" Value="{DynamicResource StatsHeadSize}" />
     <Setter Property="Height" Value="{DynamicResource StatsHeadSize}" />
     <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.head.row">
+    <Setter Property="Width" Value="{DynamicResource StatsRowHeadSize}" />
+    <Setter Property="Height" Value="{DynamicResource StatsRowHeadSize}" />
   </Style>
   <Style Selector="Border.head.small">
     <Setter Property="Width" Value="{DynamicResource StatsSmallHeadSize}" />
@@ -114,20 +538,145 @@
     <Setter Property="Width" Value="{DynamicResource StatsBuildItemSize}" />
     <Setter Property="Height" Value="{DynamicResource StatsBuildItemSize}" />
   </Style>
+  <Style Selector="Border.score-row">
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusCard}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource StatsRingThickness}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BackgroundSizing" Value="OuterBorderEdge" />
+  </Style>
+  <Style Selector="Border.score-row.blue">
+    <Setter Property="Background" Value="{DynamicResource StatsRowBlueBrush}" />
+  </Style>
+  <Style Selector="Border.score-row.orange">
+    <Setter Property="Background" Value="{DynamicResource StatsRowOrangeBrush}" />
+  </Style>
+  <Style Selector="Border.score-row.mine">
+    <Setter Property="Background" Value="{DynamicResource StatsRowMineBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+  </Style>
+  <Style Selector="Border.team">
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusStatsTeam}" />
+    <Setter Property="Padding" Value="{DynamicResource StatsTeamPadding}" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+  </Style>
+  <Style Selector="Border.team.blue">
+    <Setter Property="Background" Value="{DynamicResource TintBlueBrush}" />
+  </Style>
+  <Style Selector="Border.team.orange">
+    <Setter Property="Background" Value="{DynamicResource TintOrangeBrush}" />
+  </Style>
+  <Style Selector="Border.objective">
+    <Setter Property="Width" Value="{DynamicResource StatsObjectiveSize}" />
+    <Setter Property="Height" Value="{DynamicResource StatsObjectiveSize}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource StatsRingThickness}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="Border.objective.blue">
+    <Setter Property="Background" Value="{DynamicResource TintBlueBrush}" />
+  </Style>
+  <Style Selector="Border.objective.orange">
+    <Setter Property="Background" Value="{DynamicResource TintOrangeBrush}" />
+  </Style>
+  <Style Selector="Border.objective.blue.boss">
+    <Setter Property="BorderBrush" Value="{DynamicResource TextBlueBrush}" />
+  </Style>
+  <Style Selector="Border.objective.orange.boss">
+    <Setter Property="BorderBrush" Value="{DynamicResource TextOrangeBrush}" />
+  </Style>
+  <Style Selector="Border.objective.plain.boss">
+    <Setter Property="BorderBrush" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="Border.objective > Path">
+    <Setter Property="Width" Value="{DynamicResource IconMark}" />
+    <Setter Property="Height" Value="{DynamicResource IconMark}" />
+    <Setter Property="Stretch" Value="Uniform" />
+    <Setter Property="StrokeThickness" Value="{DynamicResource IconStroke}" />
+    <Setter Property="StrokeJoin" Value="Round" />
+    <Setter Property="StrokeLineCap" Value="Round" />
+    <Setter Property="Stroke" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="Border.objective.blue > Path">
+    <Setter Property="Stroke" Value="{DynamicResource TextBlueBrush}" />
+  </Style>
+  <Style Selector="Border.objective.orange > Path">
+    <Setter Property="Stroke" Value="{DynamicResource TextOrangeBrush}" />
+  </Style>
+  <Style Selector="Border.purchase">
+    <Setter Property="Width" Value="{DynamicResource StatsPurchaseSize}" />
+    <Setter Property="Height" Value="{DynamicResource StatsPurchaseSize}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusPanel}" />
+    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector="Border.purchase.gone">
+    <Setter Property="Opacity" Value="{DynamicResource DimmedOpacity}" />
+  </Style>
+  <Style Selector="Border.fate">
+    <Setter Property="Width" Value="{DynamicResource StatsPurchaseMarkSize}" />
+    <Setter Property="Height" Value="{DynamicResource StatsPurchaseMarkSize}" />
+    <Setter Property="Margin" Value="{DynamicResource StatsPurchaseMarkOutset}" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusRadio}" />
+    <Setter Property="Background" Value="{DynamicResource BgBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource BorderThin}" />
+  </Style>
+  <Style Selector="Border.fate > TextBlock">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeStatsMark}" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.ability">
+    <Setter Property="Width" Value="{DynamicResource StatsAbilitySize}" />
+    <Setter Property="Height" Value="{DynamicResource StatsAbilitySize}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
+    <Setter Property="Background" Value="{DynamicResource StatsBannerBrush}" />
+    <Setter Property="Padding" Value="{DynamicResource StatsAbilityPadding}" />
+  </Style>
+  <Style Selector="Border.step">
+    <Setter Property="Width" Value="{DynamicResource StatsAbilityCellSize}" />
+    <Setter Property="Height" Value="{DynamicResource StatsAbilityCellSize}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusMark}" />
+    <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.step.unlock">
+    <Setter Property="BorderThickness" Value="{DynamicResource StatsHeadRingThickness}" />
+  </Style>
+  <Style Selector="Border.step.unlock.blue">
+    <Setter Property="BorderBrush" Value="{DynamicResource TextBlueBrush}" />
+  </Style>
+  <Style Selector="Border.step.unlock.orange">
+    <Setter Property="BorderBrush" Value="{DynamicResource TextOrangeBrush}" />
+  </Style>
+  <Style Selector="Border.step.upgrade.blue">
+    <Setter Property="Background" Value="{DynamicResource TextBlueBrush}" />
+  </Style>
+  <Style Selector="Border.step.upgrade.orange">
+    <Setter Property="Background" Value="{DynamicResource TextOrangeBrush}" />
+  </Style>
+  <Style Selector="Border.step > TextBlock">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="FontStyle" Value="{DynamicResource StatsLeanStyle}" />
+    <Setter Property="Foreground" Value="{DynamicResource BgBrush}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
   <Style Selector="ProgressBar.damage">
     <Setter Property="MinWidth" Value="0" />
     <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
   </Style>
-  <Style Selector="ProgressBar.damage.rival">
+  <Style Selector="ProgressBar.damage.blue">
+    <Setter Property="Foreground" Value="{DynamicResource TextBlueBrush}" />
+  </Style>
+  <Style Selector="ProgressBar.damage.orange">
     <Setter Property="Foreground" Value="{DynamicResource TextOrangeBrush}" />
   </Style>
   <Style Selector="ProgressBar.damage.you">
     <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
-  </Style>
-  <Style Selector="Border.bar">
-    <Setter Property="Height" Value="{DynamicResource StatsBarHeight}" />
-    <Setter Property="CornerRadius" Value="{DynamicResource RadiusProgress}" />
-    <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
-    <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
 </Styles>

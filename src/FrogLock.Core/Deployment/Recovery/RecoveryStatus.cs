@@ -45,6 +45,8 @@ public enum RecoveryObstacle
     Failed,
 
     WritesBlocked,
+
+    GameNotClosed,
 }
 
 public sealed record RecoveryRequest(Func<GameRunState> ProbeGame, Func<string> ReadBuild, RecoveryDirection? Choice = null, bool GameClosedDeclared = false);

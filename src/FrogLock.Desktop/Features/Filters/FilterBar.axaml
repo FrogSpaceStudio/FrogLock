@@ -122,6 +122,18 @@
         </StackPanel>
       </controls:Dropdown>
 
+      <controls:Dropdown Name="SizeMenu" Icon="{StaticResource IconArchive}" Text="{Binding Size.Text}" SpokenName="{Binding SizeName}"
+                         IsMarked="{Binding HasSize}" ClosesOnPick="True" IsVisible="{Binding ShowsSizes}">
+        <ListBox Name="SizeList" Theme="{DynamicResource RadioList}" MinWidth="{DynamicResource SortMenuMinWidth}"
+                 ItemsSource="{x:Static filters:FilterBarViewModel.SizeOptions}" SelectedItem="{Binding Size}" AutomationProperties.Name="{x:Static loc:Strings.Filters_Size}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="filters:SizeOption">
+              <TextBlock Text="{Binding Text}" />
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </controls:Dropdown>
+
       <controls:Dropdown Name="CategoriesMenu" Icon="{StaticResource IconTag}" Text="{Binding CategoriesText}" SpokenName="{Binding CategoriesName}"
                          IsMarked="{Binding HasCategories}" IsVisible="{Binding ShowsCategories}">
         <StackPanel Classes="menu">

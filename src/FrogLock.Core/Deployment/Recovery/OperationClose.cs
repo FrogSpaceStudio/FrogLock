@@ -6,14 +6,17 @@ namespace FrogLock.Core.Deployment.Recovery;
 
 internal sealed class OperationClose(IManagedTree tree, IBlobStore store, IWriteBatch writes, TimeProvider time)
 {
-    public async Task ExecuteAsync(Guid operation, IJournalWriter journal, CloseOutcome outcome, string? expectedDisplaced)
+    public async Task<StepPath?> ExecuteAsync(Guid operation, IJournalWriter journal, CloseOutcome outcome, string? expectedDisplaced)
     {
+        StepPath? setAside = null;
         foreach (var file in tree.List(operation, PathArea.Staging))
         {
             var path = new StepPath(PathArea.Staging, file.Path);
             if (path == GameInfoFiles.Displaced && tree.Sha256Of(operation, path) != expectedDisplaced)
             {
-                tree.Move(operation, new FileStep(StepKind.SetAside, path, tree.FreeName(operation, GameInfoFiles.SetAside), null, file.Identity.Size, file.Identity));
+                var free = tree.FreeName(operation, GameInfoFiles.SetAside);
+                tree.Move(operation, new FileStep(StepKind.SetAside, path, free, null, file.Identity.Size, file.Identity));
+                setAside = free;
                 continue;
             }
 
@@ -31,6 +34,7 @@ internal sealed class OperationClose(IManagedTree tree, IBlobStore store, IWrite
             }
         }, CancellationToken.None).ConfigureAwait(false);
         journal.Append(new OperationClosed(outcome, time.GetUtcNow()));
+        return setAside;
     }
 }
 

@@ -1,6 +1,6 @@
-using System.ComponentModel;
 using System.Globalization;
 using System.Windows.Input;
+using CommunityToolkit.Mvvm.Input;
 using FrogLock.Core.AppUpdate;
 using FrogLock.Desktop.Controls;
 using FrogLock.Desktop.Localization;
@@ -12,25 +12,39 @@ public sealed class AppUpdateSettingItem : SettingItem
 {
     private static readonly string[] _derived =
     [
-        nameof(PillKind), nameof(PillText), nameof(Detail), nameof(Notes), nameof(HasNotes), nameof(Notice), nameof(HasNotice),
-        nameof(ShowsUpdate), nameof(CanUpdate), nameof(IsDownloading), nameof(ProgressValue), nameof(ProgressText), nameof(CanCheck),
+        nameof(PillKind), nameof(PillText), nameof(Notes), nameof(HasNotes), nameof(Notice), nameof(HasNotice),
+        nameof(ShowsUpdate), nameof(CanUpdate), nameof(IsDownloading), nameof(ProgressValue), nameof(ProgressText), nameof(ShowsCheck),
+        nameof(ShowsViewInPrivacy), nameof(Spoken),
     ];
 
-    public AppUpdateSettingItem(AppUpdateState state)
-        : base(SettingsSection.Updates, Strings.AppUpdate_Title, Strings.AppUpdate_Consequence, Strings.AppUpdate_Keywords)
+    public AppUpdateSettingItem(AppUpdateState state, Action viewInPrivacy, string? build = null)
+        : base(SettingsSection.App, Localized.Format(Strings.Settings_VersionNumber, (state ?? throw new ArgumentNullException(nameof(state))).Installed.Text),
+            "", Strings.AppUpdate_Keywords)
     {
-        State = state ?? throw new ArgumentNullException(nameof(state));
-        state.PropertyChanged += OnStateChanged;
+        Icon = "IconLayers";
+        More = Strings.AppUpdate_Consequence;
+        State = state;
+        ViewInPrivacyCommand = new RelayCommand(viewInPrivacy);
+        Build = build;
+        Line = Known;
+        state.PropertyChanged += (_, _) => Refresh();
     }
 
     public AppUpdateState State { get; }
 
-    private ReleaseManifest? Available => State.Available;
+    public string? Build { get; }
+
+    public ReleaseManifest? Available => State.Available;
+
+    public bool ShowsViewInPrivacy => State.IsWithdrawn;
+
+    private AppUpdateCheck? Last => State.Last is { Status: AppUpdateStatus.Withdrawn } ? null : State.Last;
 
     public StatusKind PillKind => State.Phase switch
     {
+        _ when ShowsViewInPrivacy => StatusKind.Prepared,
         AppUpdatePhase.Checking or AppUpdatePhase.Downloading or AppUpdatePhase.Closing => StatusKind.InProgress,
-        _ => State.Last?.Status switch
+        _ => Last?.Status switch
         {
             null => StatusKind.Unchecked,
             AppUpdateStatus.UpToDate => StatusKind.Applied,
@@ -43,37 +57,43 @@ public sealed class AppUpdateSettingItem : SettingItem
 
     public string PillText => State.Phase switch
     {
+        _ when ShowsViewInPrivacy => Strings.AppUpdate_Withdrawn,
         AppUpdatePhase.Checking => Strings.AppUpdate_Checking,
         AppUpdatePhase.Downloading => Localized.Format(Strings.AppUpdate_Downloading, Available?.Version.Text ?? ""),
         AppUpdatePhase.Closing => Localized.Format(Strings.AppUpdate_Closing, Available?.Version.Text ?? ""),
-        _ => State.Last?.Status switch
+        _ => Last?.Status switch
         {
             null => Strings.AppUpdate_NotChecked,
             AppUpdateStatus.UpToDate => Strings.AppUpdate_UpToDate,
             AppUpdateStatus.Available => Localized.Format(Strings.AppUpdate_Available, Available?.Version.Text ?? ""),
             AppUpdateStatus.Unavailable => Strings.AppUpdate_CouldNotCheck,
             AppUpdateStatus.Rejected => Strings.AppUpdate_Rejected,
-            AppUpdateStatus.Withdrawn => Strings.AppUpdate_Withdrawn,
             _ => Strings.AppUpdate_NotConfigured,
         },
     };
 
-    public string Detail
+    protected override string? Label => PillText;
+
+    private string Known
     {
         get
         {
-            var installed = State.Installed.Text;
+            if (ShowsViewInPrivacy)
+            {
+                return Localized.Format(Strings.AppUpdate_WithdrawnDetail, Strings.Settings_PrivacyAndSecurity);
+            }
+
             if (State.Phase == AppUpdatePhase.Closing)
             {
                 return Localized.Format(Strings.AppUpdate_ClosingDetail, Available?.Version.Text ?? "");
             }
 
-            return State.Last switch
+            return Last switch
             {
-                null => Localized.Format(Strings.AppUpdate_YouHave, installed),
-                { Status: AppUpdateStatus.Available, Manifest: { } manifest } => Localized.Format(Strings.AppUpdate_ReleaseFacts, installed,
-                    Formats.LongDate(manifest.Published), Formats.Size(manifest.Setup.Size)),
-                { Status: AppUpdateStatus.UpToDate } check => Localized.Format(Strings.AppUpdate_CheckedAt, installed, Formats.LongDate(check.CheckedAt),
+                null => "",
+                { Status: AppUpdateStatus.Available, Manifest: { } manifest } => Localized.Format(Strings.AppUpdate_ReleaseFacts,
+                    manifest.Version.Text, Formats.LongDate(manifest.Published), Formats.Size(manifest.Setup.Size)),
+                { Status: AppUpdateStatus.UpToDate } check => Localized.Format(Strings.AppUpdate_CheckedAt, Formats.LongDate(check.CheckedAt),
                     Formats.Time(check.CheckedAt)),
                 { Status: AppUpdateStatus.Unavailable } check => check.Unavailable switch
                 {
@@ -82,7 +102,6 @@ public sealed class AppUpdateSettingItem : SettingItem
                     _ => Strings.AppUpdate_Unreachable,
                 },
                 { Status: AppUpdateStatus.Rejected } check => Localized.Format(Strings.AppUpdate_RejectedDetail, Rejection(check.Rejection)),
-                { Status: AppUpdateStatus.Withdrawn } => Strings.AppUpdate_WithdrawnDetail,
                 _ => Strings.AppUpdate_NotConfiguredDetail,
             };
         }
@@ -105,7 +124,6 @@ public sealed class AppUpdateSettingItem : SettingItem
             {
                 AppUpdateOutcome.GameOpen => Strings.AppUpdate_GameOpen,
                 AppUpdateOutcome.GameOperationPending => Strings.AppUpdate_GameOperationPending,
-                AppUpdateOutcome.Withdrawn => Strings.AppUpdate_WithdrawnDetail,
                 AppUpdateOutcome.CorruptDownload => Strings.AppUpdate_CorruptDownload,
                 _ => State.DownloadFailure is null ? null : Strings.AppUpdate_DownloadFailed,
             };
@@ -124,7 +142,11 @@ public sealed class AppUpdateSettingItem : SettingItem
 
     public string ProgressText => Localized.Format(Strings.AppUpdate_Received, Formats.Size(State.Received), Formats.Size(Available?.Setup.Size ?? 0));
 
-    public bool CanCheck => State.Phase == AppUpdatePhase.Idle && State.Last?.Status is not AppUpdateStatus.NotConfigured;
+    public bool CanCheck => !ShowsViewInPrivacy && State.Phase == AppUpdatePhase.Idle && Last?.Status is not AppUpdateStatus.NotConfigured;
+
+    public bool ShowsCheck => CanCheck && !ShowsUpdate;
+
+    public ICommand ViewInPrivacyCommand { get; }
 
     public ICommand UpdateCommand => State.UpdateCommand;
 
@@ -144,8 +166,9 @@ public sealed class AppUpdateSettingItem : SettingItem
         _ => Strings.AppUpdate_RejectMalformed,
     };
 
-    private void OnStateChanged(object? sender, PropertyChangedEventArgs e)
+    private void Refresh()
     {
+        Line = Known;
         foreach (var name in _derived)
         {
             OnPropertyChanged(name);

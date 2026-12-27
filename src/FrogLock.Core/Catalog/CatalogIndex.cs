@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using FrogLock.Core.Settings;
 
@@ -44,6 +45,10 @@ public sealed class CatalogIndex
     private readonly int[][] _ranks;
 
     private long? _skins;
+
+    private IReadOnlyDictionary<long, IReadOnlyList<long>> _collectionHeroes = new Dictionary<long, IReadOnlyList<long>>();
+
+    private long _week;
 
     private Recommendation? _recommended;
 
@@ -108,6 +113,10 @@ public sealed class CatalogIndex
 
     internal const long NewcomerViews = 1000;
 
+    internal const int FeaturedPerWeek = 5;
+
+    internal const int FeaturedMinItems = 20;
+
     private const int MaxWaitingScan = 64;
 
     public CatalogSection Section { get; }
@@ -119,11 +128,16 @@ public sealed class CatalogIndex
     public IReadOnlyList<CatalogCategory> Heroes { get; private init; } = [];
 
     public static CatalogIndex Build(CatalogSection section, IReadOnlyList<CatalogItem> items, IReadOnlyList<CatalogCategory> categories,
-        CatalogIndex? previous = null, CancellationToken cancellationToken = default)
+        CatalogIndex? previous = null, IReadOnlyDictionary<long, IReadOnlyList<long>>? collectionHeroes = null, DateTimeOffset? now = null,
+        CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(items);
         ArgumentNullException.ThrowIfNull(categories);
         var (tree, byId) = Merge(categories, items);
+        var skins = categories.FirstOrDefault(category => CatalogTag.IsRoot(category, CatalogKind.Skin));
+        IReadOnlyList<CatalogCategory> heroes = skins is null ? [] : [.. categories.Where(category => category.ParentId == skins.Id)];
+        var heroNames = section == CatalogSection.Collection ? NamesOf(heroes) : [];
+        collectionHeroes ??= new Dictionary<long, IReadOnlyList<long>>();
         Dictionary<long, int>? reusable = null;
         if (previous is not null && previous.Section == section)
         {
@@ -207,7 +221,8 @@ public sealed class CatalogIndex
                 tokens[word] = idOf[word < title.Count ? title[word] : author[word - title.Count]];
             }
 
-            var path = Start(item) is { } start ? paths[start] : _noPath;
+            var path = section == CatalogSection.Collection ? new CategoryPath(HeroesOf(item, title, heroNames, collectionHeroes))
+                : Start(item) is { } start ? paths[start] : _noPath;
             foreach (var id in tokens)
             {
                 if (lastSeen[id] != at)
@@ -228,20 +243,94 @@ public sealed class CatalogIndex
             documents[at] = new Document(item, tokens, title.Count, path, authorKey);
         }
 
-        var skins = categories.FirstOrDefault(category => CatalogTag.IsRoot(category, CatalogKind.Skin));
         return new CatalogIndex(section, tree, vocabulary, frequency, documents, authors, [.. authorNames])
         {
             _byId = byId,
             _skins = skins?.Id,
-            Heroes = skins is null ? [] : [.. categories.Where(category => category.ParentId == skins.Id)],
+            _collectionHeroes = collectionHeroes,
+            _week = FeaturedWeek(now ?? DateTimeOffset.UnixEpoch),
+            Heroes = heroes,
         };
+    }
+
+    private static List<(long Id, List<string> Words)> NamesOf(IReadOnlyList<CatalogCategory> heroes) =>
+        [.. heroes.Select(hero => (hero.Id, Words: SearchText.Tokens(hero.Name)))
+            .Select(hero => hero.Words is ["the", _, ..] ? hero with { Words = hero.Words[1..] } : hero)
+            .Where(hero => hero.Words.Count > 0)];
+
+    private static long[] HeroesOf(CatalogItem collection, List<string> title, List<(long Id, List<string> Words)> names,
+        IReadOnlyDictionary<long, IReadOnlyList<long>> read)
+    {
+        var named = names.Where(hero => Names(title, hero.Words)).Select(hero => hero.Id);
+        return [.. read.GetValueOrDefault(collection.Id.Id, []).Concat(named).Distinct()];
+
+        static bool Names(List<string> title, List<string> hero)
+        {
+            for (var at = 0; at + hero.Count <= title.Count; at++)
+            {
+                var word = 0;
+                while (word < hero.Count && title[at + word] == hero[word])
+                {
+                    word++;
+                }
+
+                if (word == hero.Count)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+    }
+
+    public bool KnowsHeroesOf(ProviderItemId collection)
+    {
+        ArgumentNullException.ThrowIfNull(collection);
+        return _collectionHeroes.ContainsKey(collection.Id);
+    }
+
+    public IReadOnlyDictionary<long, long?> HeroesOf(IReadOnlySet<long> ids)
+    {
+        ArgumentNullException.ThrowIfNull(ids);
+        var found = new Dictionary<long, long?>();
+        foreach (ref readonly var document in _documents.AsSpan())
+        {
+            if (ids.Contains(document.Item.Id.Id) && document.Path.Ids is { Length: > 0 } path)
+            {
+                var hero = HeroIn(path);
+                if (hero is not null || !path.Contains(_skins ?? 0))
+                {
+                    found[document.Item.Id.Id] = hero;
+                }
+            }
+        }
+
+        return found;
+    }
+
+    public long? HeroOf(CatalogCategory? category, CatalogCategory? parent) =>
+        new[] { category, parent }.OfType<CatalogCategory>().Select(one => HeroIn(Ancestors(one.Id, _byId))).FirstOrDefault(hero => hero is not null);
+
+    private long? HeroIn(long[] path)
+    {
+        foreach (var id in path)
+        {
+            if (Heroes.Any(hero => hero.Id == id))
+            {
+                return id;
+            }
+        }
+
+        return null;
     }
 
     public bool Accepts(CatalogItem item, CatalogFilters filters)
     {
         ArgumentNullException.ThrowIfNull(item);
         ArgumentNullException.ThrowIfNull(filters);
-        var path = Start(item) is { } start ? Ancestors(start, _byId) : [];
+        var path = Section == CatalogSection.Collection ? HeroesOf(item, SearchText.Tokens(item.Name), NamesOf(Heroes), _collectionHeroes)
+            : Start(item) is { } start ? Ancestors(start, _byId) : [];
         path = item.Root is { } root && !path.Contains(root.Id) ? [.. path, root.Id] : path;
         var author = item.Author is null ? "" : SearchText.Fold(item.Author);
         return (filters.Author.Length == 0 || author == SearchText.Fold(filters.Author)) && Accepts(item, path, filters);
@@ -264,18 +353,31 @@ public sealed class CatalogIndex
         var skip = (long)(query.Page - 1) * CatalogQuery.PageSize;
         var words = SearchText.Words(query.Text);
         return words.Count == 0
-            ? Browse(OrderFor(query, words), filter, policy, skip, cancellationToken)
+            ? Browse(OrderFor(query, words).Order, filter, policy, skip, cancellationToken)
             : Match(words, query, filter, policy, tolerateTypos, skip, cancellationToken);
     }
 
     internal IEnumerable<CatalogItem> Recommended(OwnedItems owned) => Recommend(owned).Order.Select(at => _documents[at].Item);
 
-    private int[] OrderFor(CatalogQuery query, IReadOnlyList<string> words) => query.Sort switch
+    private (int[] Order, int[] Ranks) OrderFor(CatalogQuery query, IReadOnlyList<string> words)
     {
-        CatalogSort.Recommended => Recommend(query.Owned).Order,
-        CatalogSort.Relevance => _orders[(int)(words.Count == 0 ? Order.Newest : Order.Ties)],
-        var sort => _orders[(int)OrderOf(sort)],
-    };
+        if (query.Sort != CatalogSort.Recommended)
+        {
+            var known = (int)(query.Sort != CatalogSort.Relevance ? OrderOf(query.Sort) : words.Count == 0 ? Order.Newest : Order.Ties);
+            return (_orders[known], _ranks[known]);
+        }
+
+        var recommended = Recommend(query.Owned);
+        if (Section != CatalogSection.Collection || query.Filters.Include.Count == 0)
+        {
+            return (recommended.Order, recommended.Ranks);
+        }
+
+        int[] byHero = [.. recommended.Order.OrderBy(at => Place(_documents[at].Path.Ids, query.Filters.Include))];
+        return (byHero, Ranks(byHero));
+
+        static int Place(long[] heroes, IReadOnlyList<long> wanted) => Array.FindIndex(heroes, wanted.Contains) is >= 0 and var place ? place : int.MaxValue;
+    }
 
     private LocalSearchResult Browse(int[] order, Filter filter, AdultContentPolicy policy, long skip, CancellationToken cancellationToken)
     {
@@ -351,8 +453,7 @@ public sealed class CatalogIndex
         }
 
         var relevance = query.Sort == CatalogSort.Relevance;
-        var order = OrderFor(query, words);
-        var ranks = query.Sort == CatalogSort.Recommended ? Recommend(query.Owned).Ranks : _ranks[(int)(relevance ? Order.Ties : OrderOf(query.Sort))];
+        var (order, ranks) = OrderFor(query, words);
         var keys = new List<long>();
         var hidden = 0;
         for (var at = 0; at < _documents.Length; at++)
@@ -639,8 +740,36 @@ public sealed class CatalogIndex
             return known;
         }
 
-        var order = Recommended(_documents, _skins, owned);
+        var order = Section == CatalogSection.Collection ? Collections(_documents, _week) : Recommended(_documents, _skins, owned);
         return _recommended = new Recommendation(owned, order, Ranks(order));
+    }
+
+    private static int[] Collections(Document[] documents, long week)
+    {
+        var featured = documents.Select(document => document.Item)
+            .Where(item => item.ItemCount >= FeaturedMinItems && item.Rating != ContentRating.Adult && !item.Name.Contains("nsfw", StringComparison.OrdinalIgnoreCase))
+            .OrderBy(item => Draw(week, item.Id.Id))
+            .Take(FeaturedPerWeek)
+            .Select(item => item.Id.Id)
+            .ToHashSet();
+        return [.. Enumerable.Range(0, documents.Length)
+            .OrderByDescending(at => featured.Contains(documents[at].Item.Id.Id))
+            .ThenByDescending(at => documents[at].Item.ItemCount ?? 0)
+            .ThenBy(at => documents[at].Item.Name, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(at => documents[at].Item.Id.Id)];
+    }
+
+    internal static long FeaturedWeek(DateTimeOffset now) => (now.ToUnixTimeSeconds() / 86_400 + 3) / 7;
+
+    internal static ulong Draw(long week, long collection)
+    {
+        var hash = 0xcbf29ce484222325UL;
+        foreach (var letter in Encoding.UTF8.GetBytes(string.Create(CultureInfo.InvariantCulture, $"{week}:{collection}")))
+        {
+            hash = unchecked((hash ^ letter) * 0x100000001b3UL);
+        }
+
+        return hash;
     }
 
     private static int[] Recommended(Document[] documents, long? skins, OwnedItems owned)
@@ -882,6 +1011,8 @@ public sealed class CatalogIndex
         && (filters.Exclude.Count == 0 || !Intersects(path, filters.Exclude))
         && (!filters.AdultOnly || item.Rating == ContentRating.Adult)
         && !(filters.HideObsolete && item.IsObsolete)
+        && (filters.MinItems is not { } min || item.ItemCount >= min)
+        && (filters.MaxItems is not { } max || item.ItemCount <= max)
         && (filters.AddedSince is not { } added || item.Added >= added)
         && (filters.UpdatedSince is not { } updated || item.Updated >= updated);
 

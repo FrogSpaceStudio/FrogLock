@@ -294,6 +294,7 @@ internal static class GameBananaMapping
         {
             Work = section == CatalogSection.Wip ? Work(record) : null,
             ItemCount = section == CatalogSection.Collection && record.ItemCount is >= 0 ? record.ItemCount : null,
+            Audio = section == CatalogSection.Sound ? Audio(record.PreviewMedia) : null,
         };
     }
 
@@ -344,6 +345,9 @@ internal static class GameBananaMapping
             && uri.IsDefaultPort && ImageHosts.Contains(uri.IdnHost, StringComparer.Ordinal)
                 ? uri
                 : null;
+
+    private static Uri? Audio(GbPreviewMedia? media) =>
+        DescriptionSanitizer.SafeLink(media?.Metadata?.AudioUrl) is { } uri && GameBananaSounds.Accepts(uri) ? uri : null;
 
     public static IReadOnlyList<string> ImageHosts { get; } = ["images.gamebanana.com"];
 

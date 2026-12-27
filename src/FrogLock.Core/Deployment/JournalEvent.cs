@@ -1,3 +1,5 @@
+using FrogLock.Core.Deployment.ConfigFiles;
+
 namespace FrogLock.Core.Deployment;
 
 public abstract record JournalEvent;
@@ -7,6 +9,8 @@ public sealed record OperationBegun(Guid OperationId, string InstallationId, str
 public sealed record StepsRegistered(IReadOnlyList<FileStep> Steps, GameInfoChange? GameInfo, ManagedManifest Manifest, bool GameClosedDeclared) : JournalEvent;
 
 public sealed record GameInfoChange(string ExpectedSha256, string Sha256);
+
+public sealed record ConfigFileRegistered(ConfigFile File, string? ExpectedSha256, string Sha256) : JournalEvent;
 
 public sealed record StepDone(int Index) : JournalEvent;
 

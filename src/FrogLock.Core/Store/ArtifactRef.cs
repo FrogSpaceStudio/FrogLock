@@ -10,7 +10,7 @@ public enum HolderKind
 {
     LibraryEntry,
 
-    ProfileRevision,
+    Installation,
 
     Operation,
 

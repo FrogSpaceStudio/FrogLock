@@ -33,6 +33,14 @@ public enum CardState
 
 internal static class CardStates
 {
+    public static void MarkChosen(IReadOnlyCollection<CatalogCard> cards, AppSnapshot snapshot)
+    {
+        if (cards.Count > 0)
+        {
+            Mark(cards, snapshot, snapshot.Facts.Values.Where(facts => facts.Chosen is not null).Select(facts => facts.EntryId).ToHashSet());
+        }
+    }
+
     public static void Mark(IEnumerable<CatalogCard> cards, AppSnapshot snapshot, IReadOnlySet<Guid> activeEntries,
         IReadOnlyDictionary<ProviderItemId, CollectionHold>? holds = null)
     {

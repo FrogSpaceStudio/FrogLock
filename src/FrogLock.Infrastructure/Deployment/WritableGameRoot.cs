@@ -6,6 +6,7 @@ using System.Runtime.Versioning;
 using System.Security.Cryptography;
 using FrogLock.Core.Common;
 using FrogLock.Core.Deployment;
+using FrogLock.Core.Deployment.ConfigFiles;
 using FrogLock.Core.Installations;
 using FrogLock.Core.Store;
 using FrogLock.Infrastructure.FileSystem;
@@ -38,6 +39,8 @@ internal sealed class WritableGameRoot
     private static readonly ConcurrentDictionary<string, Lock> _turns = new(StringComparer.OrdinalIgnoreCase);
 
     private readonly string? _realInstallation;
+
+    private readonly WriteScope? _onlyScope;
 
     private readonly IReadOnlyList<string> _userSteamRoots;
 
@@ -76,7 +79,7 @@ internal sealed class WritableGameRoot
 
         _userSteamRoots = [.. userSteamRoots];
         _alsoSteamRoots = [.. alsoSteamRoots];
-        _realInstallation = BlockAt(Path, realWrites, inTheApp);
+        (_realInstallation, _onlyScope) = AccessAt(Path, realWrites, inTheApp);
         _turn = _turns.GetOrAdd(TurnKey(Path), static _ => new Lock());
     }
 
@@ -103,21 +106,21 @@ internal sealed class WritableGameRoot
 
     internal const string AppAssembly = "FrogLock.Desktop";
 
-    private string? BlockAt(string folder, RealInstallationWrites? realWrites, bool inTheApp)
+    private (string? Block, WriteScope? OnlyScope) AccessAt(string folder, RealInstallationWrites? realWrites, bool inTheApp)
     {
         if (Reason(folder, [.. _userSteamRoots, .. _alsoSteamRoots]) is not { } block)
         {
-            return null;
+            return (null, null);
         }
 
         if (realWrites is null)
         {
-            return block;
+            return (block, null);
         }
 
         return !inTheApp && SteamLibraries.Of(_userSteamRoots).Locate(folder).Listing != SteamListing.Unlisted
-            ? $"No se escribió nada en «{folder}»: es una instalación de Steam de este equipo, y fuera de la app FrogLock (un test, una herramienta) no se escribe ahí aunque el jugador lo haya permitido."
-            : null;
+            ? ($"No se escribió nada en «{folder}»: es una instalación de Steam de este equipo, y fuera de la app FrogLock (un test, una herramienta) no se escribe ahí aunque el jugador lo haya permitido.", null)
+            : (null, realWrites.Scope);
     }
 
     internal static string? WriteBlockAt(string folder, IEnumerable<string> alsoSteamRoots) =>
@@ -215,6 +218,40 @@ internal sealed class WritableGameRoot
         }
     }
 
+    public ConfigFileContent ReadConfigFile(ConfigFile file)
+    {
+        lock (_turn)
+        {
+            SafeFileHandle handle;
+            try
+            {
+                handle = SafePath.OpenFile(Path, file.Current.Path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            }
+            catch (Win32Exception exception) when (exception.NativeErrorCode is Native.FileSystem.ErrorFileNotFound or Native.FileSystem.ErrorPathNotFound)
+            {
+                return new ConfigFileContent(Exists: false, IsReadOnly: false, IsLink: false, TooLarge: false, default);
+            }
+            catch (UnsafePathException)
+            {
+                return new ConfigFileContent(Exists: true, IsReadOnly: false, IsLink: true, TooLarge: false, default);
+            }
+
+            using (handle)
+            {
+                var isReadOnly = IsReadOnly(handle);
+                using var stream = new FileStream(handle, FileAccess.Read, 0);
+                if (stream.Length > file.MaxBytes)
+                {
+                    return new ConfigFileContent(Exists: true, isReadOnly, IsLink: false, TooLarge: true, default);
+                }
+
+                var content = new byte[stream.Length];
+                stream.ReadExactly(content);
+                return new ConfigFileContent(Exists: true, isReadOnly, IsLink: false, TooLarge: false, content);
+            }
+        }
+    }
+
     public string Sha256Of(string relativePath)
     {
         using var handle = SafePath.OpenFile(Path, relativePath, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
@@ -276,11 +313,7 @@ internal sealed class WritableGameRoot
 
     public (string Sha256, bool Reused) CopyOut(string relativePath, string destination, Identity expected)
     {
-        if (_realInstallation is { } reason)
-        {
-            throw new RealInstallationWriteException(reason);
-        }
-
+        CheckPermission(WriteScope.Mods);
         var target = System.IO.Path.GetFullPath(destination);
         CheckOutsideInstallation(target);
         if (Reason(System.IO.Path.GetDirectoryName(target) ?? target, [.. _userSteamRoots, .. _alsoSteamRoots]) is { } destinationReason)
@@ -339,11 +372,7 @@ internal sealed class WritableGameRoot
 
     public async Task<RecycledOriginal> RecycleOriginalAsync(string relativePath, Func<Sha256, Task<bool>> isStored, CancellationToken cancellationToken)
     {
-        if (_realInstallation is { } reason)
-        {
-            throw new RealInstallationWriteException(reason);
-        }
-
+        CheckPermission(WriteScope.Mods);
         if (!relativePath.Contains('/', StringComparison.Ordinal) || relativePath.StartsWith("froglock_", StringComparison.OrdinalIgnoreCase)
             || !relativePath.EndsWith(".vpk", StringComparison.OrdinalIgnoreCase))
         {
@@ -460,24 +489,95 @@ internal sealed class WritableGameRoot
 
     public void ReplaceGameInfo(string replacement, string backup)
     {
+        CheckPermission(WriteScope.Mods);
+        Replace(GameInfo, replacement, backup);
+    }
+
+    public void ReplaceConfigFile(ConfigFile file, string replacement, string backup)
+    {
+        CheckPermission(WriteScope.Config);
+        Replace(file.Current.Path, replacement, backup);
+    }
+
+    private void Replace(string target, string replacement, string backup)
+    {
         CheckWritable(replacement);
         CheckWritable(backup);
         if (IdentityOf(backup) is not null)
         {
-            throw new IOException($"«{backup}» ya existe: no se sustituye gameinfo.gi encima de otra copia.");
+            throw new IOException($"«{backup}» ya existe: no se sustituye «{target}» encima de otra copia.");
         }
 
-        SafePath.Open(Path, GameInfo, FileMode.Open, Native.FileSystem.ReadAttributes, Native.FileSystem.ShareAll, 0).Dispose();
-        var gameInfo = SafePath.ContainedPath(Path, GameInfo, createParents: false);
+        SafePath.Open(Path, target, FileMode.Open, Native.FileSystem.ReadAttributes, Native.FileSystem.ShareAll, 0).Dispose();
+        var current = SafePath.ContainedPath(Path, target, createParents: false);
         var displaced = SafePath.ContainedPath(Path, backup, createParents: true);
-        try
+        lock (_turn)
         {
-            AtomicReplace.Replace(gameInfo, SafePath.ContainedPath(Path, replacement, createParents: false), displaced);
+            try
+            {
+                AtomicReplace.Replace(current, SafePath.ContainedPath(Path, replacement, createParents: false), displaced);
+            }
+            catch (Win32Exception exception) when (exception.NativeErrorCode == Native.FileSystem.ErrorUnableToMoveReplacement2)
+            {
+                Native.FileSystem.MoveWriteThrough(displaced, current, replaceExisting: false);
+                throw new IOException($"No se pudo poner el nuevo «{target}» y se devolvió el anterior: {exception.Message}", exception);
+            }
         }
-        catch (Win32Exception exception) when (exception.NativeErrorCode == Native.FileSystem.ErrorUnableToMoveReplacement2)
+    }
+
+    public void PlaceConfigFile(ConfigFile file, string from)
+    {
+        CheckPermission(WriteScope.Config);
+        CheckWritable(from);
+        DurableFile.Move(SafePath.ContainedPath(Path, from, createParents: false), SafePath.ContainedPath(Path, file.Current.Path, createParents: true));
+    }
+
+    public void PutAutoexecBack(string displaced, string sha256)
+    {
+        CheckPermission(WriteScope.Config);
+        CheckWritable(displaced);
+        lock (_turn)
         {
-            Native.FileSystem.MoveWriteThrough(displaced, gameInfo, replaceExisting: false);
-            throw new IOException($"No se pudo poner el nuevo gameinfo.gi y se devolvió el anterior: {exception.Message}", exception);
+            FileStream? current;
+            try
+            {
+                current = new FileStream(
+                    SafePath.Open(Path, ConfigFile.Autoexec.Current.Path, FileMode.Open, Native.FileSystem.GenericRead | Native.FileSystem.Delete, Native.FileSystem.ShareReadDelete, 0),
+                    FileAccess.Read, BufferSize);
+            }
+            catch (Win32Exception exception) when (exception.NativeErrorCode is Native.FileSystem.ErrorFileNotFound or Native.FileSystem.ErrorPathNotFound)
+            {
+                current = null;
+            }
+            catch (UnsafePathException)
+            {
+                return;
+            }
+
+            using (current)
+            {
+                if (current is not null && (IsReadOnly(current.SafeFileHandle) || Convert.ToHexStringLower(SHA256.HashData(current)) != sha256))
+                {
+                    return;
+                }
+
+                using var held = SafePath.Open(Path, displaced, FileMode.Open, Native.FileSystem.Delete | Native.FileSystem.ReadAttributes, Native.FileSystem.ShareReadDelete, 0);
+                var from = SafePath.ContainedPath(Path, displaced, createParents: false);
+                var to = SafePath.ContainedPath(Path, ConfigFile.Autoexec.Current.Path, createParents: true);
+                if (current is not null)
+                {
+                    Native.FileSystem.DeleteFreeingName(current.SafeFileHandle);
+                    current.Dispose();
+                }
+
+                try
+                {
+                    DurableFile.Move(from, to);
+                }
+                catch (Win32Exception exception) when (exception.NativeErrorCode == Native.FileSystem.ErrorAlreadyExists)
+                {
+                }
+            }
         }
     }
 
@@ -497,17 +597,27 @@ internal sealed class WritableGameRoot
 
     public void RestoreGameInfo(string from)
     {
+        CheckPermission(WriteScope.Mods);
         CheckWritable(from);
         DurableFile.Move(SafePath.ContainedPath(Path, from, createParents: false), SafePath.ContainedPath(Path, GameInfo, createParents: false));
     }
 
-    private void CheckWritable(string relativePath)
+    private void CheckPermission(WriteScope? needed)
     {
         if (_realInstallation is { } reason)
         {
             throw new RealInstallationWriteException(reason);
         }
 
+        if (needed is not null && _onlyScope is not null && needed != _onlyScope)
+        {
+            throw new RealInstallationWriteException($"No se escribió nada en «{Path}»: el permiso de {_onlyScope} del jugador no abre lo de {needed}.");
+        }
+    }
+
+    private void CheckWritable(string relativePath)
+    {
+        CheckPermission(relativePath.StartsWith(StateFolder + "/", StringComparison.OrdinalIgnoreCase) ? null : WriteScope.Mods);
         if (!IsOwned(relativePath))
         {
             throw new ArgumentException($"«{relativePath}» no es una ruta de FrogLock: solo se escribe en froglock_global, froglock_addonsNN y froglock_state.", nameof(relativePath));
@@ -554,6 +664,8 @@ internal sealed class WritableGameRoot
         using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, BufferSize, FileOptions.SequentialScan);
         return Convert.ToHexStringLower(SHA256.HashData(stream));
     }
+
+    private static bool IsReadOnly(SafeFileHandle handle) => ((FileAttributes)Native.FileSystem.Query(handle).Attributes & FileAttributes.ReadOnly) != 0;
 
     private static Identity IdentityOf(SafeFileHandle handle)
     {

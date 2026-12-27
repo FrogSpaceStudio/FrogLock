@@ -111,21 +111,29 @@ internal sealed class SqliteInstallationStore(SqliteConnectionFactory database) 
         return capabilities;
     }
 
-    public RealInstallationWrites? RealInstallationWrites()
+    public RealInstallationWrites? RealInstallationWrites() =>
+        GrantedAt("real_installation_writes") is { } at ? Core.Installations.RealInstallationWrites.Granted(at) : null;
+
+    public void SaveRealInstallationWrites(WriteTransaction batch, DateTimeOffset? grantedAt) => SaveGrantedAt(batch, "real_installation_writes", grantedAt);
+
+    public RealInstallationWrites? ConfigWrites() =>
+        GrantedAt("config_writes") is { } at ? Core.Installations.RealInstallationWrites.GrantedForConfig(at) : null;
+
+    public void SaveConfigWrites(WriteTransaction batch, DateTimeOffset? grantedAt) => SaveGrantedAt(batch, "config_writes", grantedAt);
+
+    private DateTimeOffset? GrantedAt(string table)
     {
         using var connection = database.OpenRead();
         using var command = connection.CreateCommand();
-        command.CommandText = "SELECT granted_at FROM real_installation_writes WHERE id = 1;";
-        return command.ExecuteScalar() is long grantedAt
-            ? Core.Installations.RealInstallationWrites.Granted(DateTimeOffset.FromUnixTimeMilliseconds(grantedAt))
-            : null;
+        command.CommandText = $"SELECT granted_at FROM {table} WHERE id = 1;";
+        return command.ExecuteScalar() is long grantedAt ? DateTimeOffset.FromUnixTimeMilliseconds(grantedAt) : null;
     }
 
-    public void SaveRealInstallationWrites(WriteTransaction batch, DateTimeOffset? grantedAt)
+    private static void SaveGrantedAt(WriteTransaction batch, string table, DateTimeOffset? grantedAt)
     {
         using var command = SqliteWriteQueue.Command(batch, grantedAt is null
-            ? "DELETE FROM real_installation_writes;"
-            : "INSERT INTO real_installation_writes (id, granted_at) VALUES (1, $at) ON CONFLICT (id) DO UPDATE SET granted_at = excluded.granted_at;");
+            ? $"DELETE FROM {table};"
+            : $"INSERT INTO {table} (id, granted_at) VALUES (1, $at) ON CONFLICT (id) DO UPDATE SET granted_at = excluded.granted_at;");
         if (grantedAt is { } at)
         {
             command.Parameters.AddWithValue("$at", at.ToUnixTimeMilliseconds());

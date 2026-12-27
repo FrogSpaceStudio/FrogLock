@@ -37,14 +37,15 @@ Team roles:
 FrogLock does not collect or send usage or error data, and it has no account.
 
 Your library works without a network connection. FrogLock connects to GameBanana for mods, to deadlock-api.com and Steam’s
-avatar server for statistics, and to GitHub for its own updates. These connections are on by default. You can turn off the
-last one in **Settings › Updates** and all the others in **Settings › Privacy**:
+avatar server for statistics, and to GitHub for its own updates. These connections are on by default. You can turn off
+each one in **Settings › Privacy and security**:
 
 | What | Where | What is sent |
 | --- | --- | --- |
 | Browse the GameBanana catalog | `gamebanana.com` | What you search for, the filters and the number of each mod page you open |
 | Download mods from GameBanana | `gamebanana.com`, `files.gamebanana.com`, `filecacheNN.gamebanana.com` | The number of the mod and of the file you choose to download |
 | Request catalog images | `images.gamebanana.com` | The address of each image shown in Explore and on mod pages |
+| Listen to sounds in Explore | `files.gamebanana.com` | The address of the sample of each sound you press Listen on |
 | Show statistics | `api.deadlock-api.com` | When you open Stats: the numbers of the Steam accounts on this PC that played Deadlock, the players you look up or open, the matches you open and the heroes you look at |
 | Request statistics images | `assets-bucket.deadlock-api.com`, `avatars.steamstatic.com` | The address of each hero, item and player picture shown in Stats |
 | Check for FrogLock updates | `github.com`, `release-assets.githubusercontent.com` | FrogLock’s version, when you open its window, when you press Check now and when you update |

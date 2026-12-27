@@ -443,9 +443,13 @@ internal static class Smoke
         }
 
         var data = Directory.CreateTempSubdirectory("froglock-smoke-").FullName;
+        var catalog = Directory.CreateDirectory(Path.Combine(data, "empty-catalog")).FullName;
+        File.WriteAllText(Path.Combine(catalog, "mod-index.json"), """{"_aRecords":[]}""");
         var start = new ProcessStartInfo(executable) { UseShellExecute = false, WorkingDirectory = folder };
         start.ArgumentList.Add("--data-root");
         start.ArgumentList.Add(data);
+        start.ArgumentList.Add("--catalog-fixtures");
+        start.ArgumentList.Add(catalog);
         foreach (var variable in start.Environment.Keys.Where(key => key.StartsWith("DOTNET_", StringComparison.OrdinalIgnoreCase)
             || key.StartsWith("MSBuild", StringComparison.OrdinalIgnoreCase)).ToList())
         {

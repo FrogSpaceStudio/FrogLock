@@ -1,4 +1,3 @@
-using FrogLock.Desktop.Controls;
 using FrogLock.Desktop.Localization;
 
 namespace FrogLock.Desktop.Features.Library;
@@ -23,42 +22,38 @@ public sealed record BulkItemResult(Guid EntryId, string Name, string? Failure)
 
 public sealed record BulkOutcome(BulkAction Action, IReadOnlyList<BulkItemResult> Items)
 {
+    private const int NamedFailures = 3;
+
     public IReadOnlyList<BulkItemResult> Failed => [.. Items.Where(item => !item.Succeeded)];
 
     public int Done => Items.Count(item => item.Succeeded);
 
     public bool HasFailures => Items.Any(item => !item.Succeeded);
 
-    public StatusKind Kind => !HasFailures ? StatusKind.Applied : Done > 0 ? StatusKind.Pending : StatusKind.Failed;
-
-    public string Summary
+    public string? FailureText
     {
         get
         {
             if (!HasFailures)
             {
-                return Localized.Format(Strings.Library_Of, Items.Count, Items.Count, Verb);
+                return null;
             }
 
-            var failed = Failed.Count;
-            return failed == 1
+            var failed = Failed;
+            var summary = failed.Count == 1
                 ? Localized.Format(Strings.Library_Of1Failed, Done, Items.Count, Verb)
-                : Localized.Format(Strings.Library_OfFailed, Done, Items.Count, Verb, failed);
+                : Localized.Format(Strings.Library_OfFailed, Done, Items.Count, Verb, failed.Count);
+            var lines = new List<string> { summary };
+            lines.AddRange(failed.Take(NamedFailures).Select(item => item.Text));
+            if (failed.Count > NamedFailures)
+            {
+                lines.Add(Localized.Format(Strings.Migration_AndMore, failed.Count - NamedFailures));
+            }
+
+            lines.Add(Detail);
+            return string.Join(Environment.NewLine, lines);
         }
     }
-
-    public string Detail => (Action, HasFailures) switch
-    {
-        (BulkAction.Activate, false) => Strings.Library_TheyAreInTheProfile,
-        (BulkAction.Activate, true) => Strings.Library_TheOnesThatFailedStay,
-        (BulkAction.Deactivate, false) => Strings.Library_TheyLeaveTheGameOn,
-        (BulkAction.Deactivate, true) => Strings.Library_TheOnesThatFailedStayChosen,
-        (BulkAction.Approve, false) => Strings.Library_TheyCanNowBeChosen,
-        (BulkAction.Approve, true) => Strings.Library_TheOnesThatFailedStayBlocked,
-        (BulkAction.Remove, false) => Strings.Library_NoFileWasDeletedWhat,
-        (_, true) => Strings.Library_TheOnesThatFailedStayIn,
-        _ => "",
-    };
 
     public BulkOutcome Merge(IReadOnlyList<BulkItemResult> retried)
     {
@@ -66,6 +61,14 @@ public sealed record BulkOutcome(BulkAction Action, IReadOnlyList<BulkItemResult
         var latest = retried.ToDictionary(item => item.EntryId);
         return this with { Items = [.. Items.Select(item => latest.GetValueOrDefault(item.EntryId, item))] };
     }
+
+    private string Detail => Action switch
+    {
+        BulkAction.Activate => Strings.Library_TheOnesThatFailedStay,
+        BulkAction.Deactivate => Strings.Library_TheOnesThatFailedStayChosen,
+        BulkAction.Approve => Strings.Library_TheOnesThatFailedStayBlocked,
+        _ => Strings.Library_TheOnesThatFailedStayIn,
+    };
 
     private string Verb => Action switch
     {

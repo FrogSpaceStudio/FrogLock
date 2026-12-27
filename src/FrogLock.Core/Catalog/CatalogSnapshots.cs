@@ -27,13 +27,13 @@ public sealed class CatalogSnapshots(ILocalCatalog local, TimeProvider time) : I
             try
             {
                 var content = await local.ReadAsync(section, cancellationToken).ConfigureAwait(false);
-                var index = await Task.Run(() => CatalogIndex.Build(section, content.Items, content.Categories, known?.Index, cancellationToken),
+                var index = await Task.Run(() => CatalogIndex.Build(section, content.Items, content.Categories, known?.Index, content.CollectionHeroes, now, cancellationToken),
                     cancellationToken).ConfigureAwait(false);
                 built = new CatalogSnapshot(index, content.State, version, now);
             }
             catch (CatalogStorageException)
             {
-                built = new CatalogSnapshot(CatalogIndex.Build(section, [], [], null, CancellationToken.None), new CatalogSyncState(section), version, now);
+                built = new CatalogSnapshot(CatalogIndex.Build(section, [], [], cancellationToken: CancellationToken.None), new CatalogSyncState(section), version, now);
             }
 
             lock (_gate)

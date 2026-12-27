@@ -10,6 +10,7 @@ using FrogLock.Core.Operations;
 using FrogLock.Core.Settings;
 using FrogLock.Desktop.Controls;
 using FrogLock.Desktop.Features.Filters;
+using FrogLock.Desktop.Features.ModFiles;
 using FrogLock.Desktop.Localization;
 using FrogLock.Desktop.Navigation;
 using FrogLock.Desktop.Shell;
@@ -33,6 +34,10 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
 
     private const int FewCards = 12;
 
+    private const int Tries = 2;
+
+    private const int HeroTries = 6;
+
     public static readonly TimeSpan SkeletonDelay = TimeSpan.FromMilliseconds(150);
 
     public static readonly TimeSpan StaleAfter = TimeSpan.FromHours(24);
@@ -49,10 +54,11 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
     private readonly RequestThumbnail? _thumbnails;
     private readonly GetCardFacts? _facts;
     private readonly AppState? _library;
-    private readonly Overlays? _overlays;
+    private readonly DownloadRecommended? _download;
     private readonly GetCategories? _categories;
     private readonly GetCollectionCover? _covers;
     private readonly OperationQueue? _queue;
+    private readonly SoundPlayer? _sounds;
 
     private readonly Dictionary<CatalogSection, Task> _syncs = [];
     private readonly HashSet<CatalogSection> _resuming = [];
@@ -83,10 +89,11 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
 
     public ExploreViewModel(SearchCatalog search, ComplementSearch complement, SyncCatalog sync, CatalogAccess access, RecordConsent consent,
         UpdateSetting update, CurrentSettings settings, INavigator navigator, TimeProvider time, RequestThumbnail? thumbnails = null, AppState? library = null,
-        GetCardFacts? facts = null, Overlays? overlays = null, GetCategories? categories = null, GetCollectionCover? covers = null,
-        OperationQueue? queue = null)
+        GetCardFacts? facts = null, DownloadRecommended? download = null, GetCategories? categories = null, GetCollectionCover? covers = null,
+        OperationQueue? queue = null, SoundPlayer? sounds = null)
     {
         ArgumentNullException.ThrowIfNull(settings);
+        _sounds = sounds;
         _settings = settings;
         _categories = categories;
         _covers = covers;
@@ -94,7 +101,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         _thumbnails = thumbnails;
         _facts = facts;
         _library = library;
-        _overlays = overlays;
+        _download = download;
         if (library is not null)
         {
             _held = Held(library.Snapshot);
@@ -137,13 +144,12 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
     public ObservableCollection<ExploreStatus> Statuses { get; } = [];
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(SearchPlaceholder), nameof(CanSync))]
+    [NotifyPropertyChangedFor(nameof(SearchPlaceholder))]
     [NotifyCanExecuteChangedFor(nameof(RefreshCommand))]
     public partial SectionOption SelectedSection { get; set; }
 
     public CatalogSection Section => SelectedSection?.Value ?? CatalogSection.Mod;
 
-    public bool CanSync => SyncCatalog.Covers(Section);
 
     public string SearchPlaceholder => Section switch
     {
@@ -221,6 +227,8 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
 
     public double ScrollOffset { get; set; }
 
+    public bool IsScrolled { get; set; }
+
     public CatalogCard? LastOpened { get; private set; }
 
     public int LastOpenedIndex { get; private set; } = -1;
@@ -293,6 +301,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         _lifetime.Dispose();
         _typing?.Dispose();
         _inflight?.Dispose();
+        _inflight = null;
     }
 
     protected override void OnSuspended()
@@ -311,6 +320,8 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
             CardStates.CatchUp(_library);
         }
 
+        _download?.Mark(Cards);
+
         var nsfw = NsfwOf(_settings.Get(SettingsRegistry.AdultContent));
         var policyChanged = _policyShown is { } shown && shown != _settings.Get(SettingsRegistry.AdultContent);
         if (Filters.Nsfw != NsfwFilter.Only && Filters.Nsfw != nsfw)
@@ -325,7 +336,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
             return;
         }
 
-        if (Results is null || Phase != ExplorePhase.Ready)
+        if (Results is null || Phase != ExplorePhase.Ready || (_requested is { } asked && Results.Page.Query != asked))
         {
             Load();
         }
@@ -340,6 +351,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
             _queue.ProgressChanged -= OnProgress;
         }
 
+        _sounds?.Stop();
         _typing?.Cancel();
         _inflight?.Cancel();
         Interlocked.Increment(ref _generation);
@@ -348,6 +360,39 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         IsLoadingMore = false;
         IsSkeletonVisible = false;
     }
+
+    internal override void ReturnToStart() => StartOver(BarSort.Default);
+
+    internal void StartOver(BarSort sort)
+    {
+        ScrollOffset = 0;
+        LastOpened = null;
+        LastOpenedIndex = -1;
+        var before = Query();
+        _applying = true;
+        _typing?.Cancel();
+        Search = "";
+        Filters.OfferRelevance(false);
+        Filters.OfferLocalSorts(true, relevance: false);
+        Filters.Sort = Filters.SortOptions.First(option => option.Value == sort);
+        Filters.Reset();
+        Filters.ShowNsfw(NsfwOf(_settings.Get(SettingsRegistry.AdultContent)));
+        _applying = false;
+        OnPropertyChanged(nameof(ClearText));
+        if (Section != Sections[0].Value)
+        {
+            SelectedSection = Sections[0];
+        }
+        else if (Query() != before)
+        {
+            Load();
+        }
+    }
+
+    internal void ShowHero(string hero) => Filters.ShowOnlyHero(hero, NsfwOf(_settings.Get(SettingsRegistry.AdultContent)));
+
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task PlayAsync(CatalogCard card) => _sounds?.ToggleAsync(card) ?? Task.CompletedTask;
 
     [RelayCommand]
     private void Open(CatalogCard card)
@@ -369,8 +414,8 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         (_navigator.Current as CollectionViewModel)?.Introduce(card.Item);
     }
 
-    [RelayCommand]
-    private void Download(CatalogCard card)
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private async Task DownloadAsync(CatalogCard card)
     {
         LastOpened = card;
         LastOpenedIndex = card.Index;
@@ -381,13 +426,10 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
             return;
         }
 
-        if (_overlays is null)
+        if (_download is null || !await _download.ExecuteAsync(card, _loads))
         {
             _navigator.NavigateTo(new ModDetailRoute(card.Item.Id));
-            return;
         }
-
-        _overlays.Open(new FilePickerRoute(card.Item.Id, null));
     }
 
     [RelayCommand]
@@ -460,7 +502,8 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
 
     private async Task FillAsync(long generation, CancellationToken cancellationToken)
     {
-        for (var tries = 0; tries < 2 && IsCurrent(generation) && Phase == ExplorePhase.Ready && !_isEnd && MoreFailure is null && Cards.Count < FewCards; tries++)
+        var limit = Section == CatalogSection.Collection && Filters.HasHeroes ? HeroTries : Tries;
+        for (var tries = 0; tries < limit && IsCurrent(generation) && Phase == ExplorePhase.Ready && !_isEnd && MoreFailure is null && Cards.Count < FewCards; tries++)
         {
             await MoreAsync(generation, cancellationToken);
             CanKeepLooking = false;
@@ -502,7 +545,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         await Loading;
     }
 
-    private bool CanRefresh() => Phase != ExplorePhase.Blocked && !IsSyncing && CanSync;
+    private bool CanRefresh() => Phase != ExplorePhase.Blocked && !IsSyncing;
 
     [RelayCommand]
     private void AskProvider()
@@ -571,6 +614,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
             return;
         }
 
+        _sounds?.Stop();
         Filters.Reset();
         Filters.ShowNsfw(NsfwOf(_settings.Get(SettingsRegistry.AdultContent)));
         _tree = Section == CatalogSection.Mod ? _modTree : [];
@@ -586,7 +630,8 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
 
     private void ShowsFor(CatalogSection section)
     {
-        Filters.ShowsHeroes = section == CatalogSection.Mod;
+        Filters.ShowsHeroes = section is CatalogSection.Mod or CatalogSection.Collection;
+        Filters.ShowsSizes = section == CatalogSection.Collection;
         Filters.ShowsCategories = section != CatalogSection.Collection;
         Filters.ShowsFilters = section != CatalogSection.Collection;
         Filters.OfferLocalSorts(section != CatalogSection.Collection, Search.Trim().Length > 0);
@@ -609,13 +654,12 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
 
     private void MarkHeld(IReadOnlyCollection<CatalogCard> cards)
     {
-        if (_library is null || cards.Count == 0)
+        if (_library is not null)
         {
-            return;
+            CardStates.MarkChosen(cards, _library.Snapshot);
         }
 
-        var snapshot = _library.Snapshot;
-        CardStates.Mark(cards, snapshot, snapshot.Facts.Values.Where(facts => facts.Chosen is not null).Select(facts => facts.EntryId).ToHashSet());
+        _download?.Mark(cards);
     }
 
     partial void OnLastSyncChanged(CatalogSyncOutcome? value) => UpdateStatuses();
@@ -679,7 +723,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
 
         List<long> chosen = [.. heroes, .. categories];
         return new(excludes ? null : chosen, excludes ? chosen : null, null, Filters.Nsfw == NsfwFilter.Only, Filters.HideOutdated,
-            Filters.AddedSince, Filters.UpdatedSince);
+            Filters.AddedSince, Filters.UpdatedSince, Filters.Size.Min, Filters.Size.Max);
 
         static long Id(string key) => long.Parse(key, CultureInfo.InvariantCulture);
     }
@@ -690,7 +734,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         BarSort.Trending => CatalogSort.Trending,
         BarSort.Newest => CatalogSort.Newest,
         BarSort.MostDownloaded => CatalogSort.MostDownloaded,
-        _ => Section == CatalogSection.Collection ? CatalogSort.Updated : CatalogSort.Recommended,
+        _ => CatalogSort.Recommended,
     };
 
     private CatalogQuery Query() => new(Section, Search, SortOf, 1, AllFilters())
@@ -901,7 +945,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
 
     private void StartSync(CatalogSection section, bool force)
     {
-        if (_access.Blocked() is not null || !SyncCatalog.Covers(section))
+        if (_access.Blocked() is not null)
         {
             return;
         }
@@ -974,6 +1018,12 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
             }
 
             await AdoptSavedTreeAsync(section, lifetime);
+
+            if (section == CatalogSection.Collection && Section == section && IsActive && outcome.State.Complete && !IsScrolled
+                && Phase == ExplorePhase.Ready && Results is { Coverage.State: not CoverageState.Complete })
+            {
+                Load();
+            }
         }
         catch (OperationCanceledException)
         {
@@ -1007,6 +1057,23 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
 
     private void Show(CatalogResults results, bool renew = false)
     {
+        var generation = Interlocked.Read(ref _generation);
+        var tree = results.Categories.Count > 0 ? results.Categories : Seen(results.Visible, _tree);
+        if (!ReferenceEquals(_tree, tree))
+        {
+            _tree = tree;
+            if (results.Page.Query.Section is CatalogSection.Mod or CatalogSection.Collection)
+            {
+                AdoptModTree(tree, results.Heroes);
+            }
+        }
+
+        OfferFilters();
+        if (!IsCurrent(generation))
+        {
+            return;
+        }
+
         var concealAdult = results.Policy == AdultContentPolicy.Blur;
         _policyShown = _settings.Get(SettingsRegistry.AdultContent);
         var visible = results.Visible;
@@ -1037,6 +1104,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
             Cards.RemoveAt(Cards.Count - 1);
         }
 
+        _sounds?.StopUnlessIn(Cards);
         MarkHeld(entered);
         _shown.Clear();
         _shown.UnionWith(visible.Select(item => item.Id));
@@ -1052,21 +1120,10 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
 
         ImagesNotice = Cards.Any(card => card.HasMedia) && _thumbnails?.Blocked() is { } blocked ? FailureTexts.Of(blocked) : null;
         ShowsImages = ImagesNotice is null && Cards.Any(card => card.HasMedia);
-        var tree = results.Categories.Count > 0 ? results.Categories : Seen(results.Visible, _tree);
-        if (!ReferenceEquals(_tree, tree))
-        {
-            _tree = tree;
-            if (results.Page.Query.Section == CatalogSection.Mod)
-            {
-                AdoptModTree(tree, results.Heroes);
-            }
-        }
-
         CardsChanged();
         Failure = null;
         Results = results;
         Phase = ExplorePhase.Ready;
-        OfferFilters();
         if (LastOpened is not null && !Cards.Any(card => card.Item.Id == LastOpened.Item.Id))
         {
             LastOpened = null;
@@ -1235,7 +1292,7 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
         static FilterChoice Choice(CatalogCategory category, string text) => new(category.Id.ToString(CultureInfo.InvariantCulture), text, category.Icon);
 
         Filters.Offer(
-            Section == CatalogSection.Mod ? [.. _heroTree.Select(hero => Choice(hero, hero.Name))] : [],
+            Filters.ShowsHeroes ? [.. _heroTree.Select(hero => Choice(hero, hero.Name))] : [],
             [.. _tree.Where(category => category.ParentId is null).Select(root => Choice(root with { Icon = null }, CatalogCard.CategoryText(root)))]);
     }
 

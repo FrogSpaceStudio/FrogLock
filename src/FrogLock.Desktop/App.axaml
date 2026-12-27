@@ -1,5 +1,6 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:home="using:FrogLock.Desktop.Features.Home"
              xmlns:library="using:FrogLock.Desktop.Features.Library"
              xmlns:activity="using:FrogLock.Desktop.Features.Activity"
              xmlns:onboarding="using:FrogLock.Desktop.Features.Onboarding"
@@ -10,6 +11,7 @@
              xmlns:detail="using:FrogLock.Desktop.Features.ModDetail"
              xmlns:picker="using:FrogLock.Desktop.Features.FilePicker"
              xmlns:profiles="using:FrogLock.Desktop.Features.Profiles"
+             xmlns:config="using:FrogLock.Desktop.Features.Config"
              xmlns:tools="using:FrogLock.Desktop.Features.Tools"
              xmlns:settings="using:FrogLock.Desktop.Features.Settings"
              xmlns:stats="using:FrogLock.Desktop.Features.Stats"
@@ -17,6 +19,9 @@
              x:Class="FrogLock.Desktop.App"
              RequestedThemeVariant="Default">
   <Application.DataTemplates>
+    <DataTemplate DataType="home:HomeViewModel">
+      <home:HomeView />
+    </DataTemplate>
     <DataTemplate DataType="library:LibraryViewModel">
       <library:LibraryView />
     </DataTemplate>
@@ -32,14 +37,14 @@
     <DataTemplate DataType="detail:ModDetailViewModel">
       <detail:ModDetailView />
     </DataTemplate>
-    <DataTemplate DataType="picker:FilePickerViewModel">
-      <picker:FilePickerView />
-    </DataTemplate>
     <DataTemplate DataType="picker:UpdateReviewViewModel">
       <picker:UpdateReviewView />
     </DataTemplate>
     <DataTemplate DataType="profiles:ProfilesViewModel">
       <profiles:ProfilesView />
+    </DataTemplate>
+    <DataTemplate DataType="config:ConfigViewModel">
+      <config:ConfigView />
     </DataTemplate>
     <DataTemplate DataType="profiles:ProfileSwitchViewModel">
       <profiles:ProfileSwitchView />
@@ -76,6 +81,9 @@
     </DataTemplate>
     <DataTemplate DataType="stats:StatsMatchViewModel">
       <stats:StatsMatchView />
+    </DataTemplate>
+    <DataTemplate DataType="profiles:ProfileDeleteViewModel">
+      <profiles:ProfileDeleteView />
     </DataTemplate>
     <DataTemplate DataType="launch:LaunchConfirmViewModel">
       <launch:LaunchConfirmView />

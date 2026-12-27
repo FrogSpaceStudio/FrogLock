@@ -7,6 +7,7 @@ using FrogLock.Desktop.Controls;
 using FrogLock.Desktop.Localization;
 using FrogLock.Desktop.Navigation;
 using FrogLock.Desktop.Shell;
+using Microsoft.Extensions.Logging;
 
 namespace FrogLock.Desktop.Features.FilePicker;
 
@@ -17,18 +18,28 @@ public sealed partial class EntryFilesViewModel : ObservableObject
     private readonly ReinstallEntry _reinstall;
     private readonly Overlays _overlays;
     private readonly AppState _state;
+    private readonly ILogger<EntryFilesViewModel> _logger;
     private Guid? _entryId;
 
-    public EntryFilesViewModel(ILibraryStore library, UpdateChecks updates, ReinstallEntry reinstall, Overlays overlays, AppState state)
+    private UpdateOffer? _known;
+
+    public EntryFilesViewModel(ILibraryStore library, UpdateChecks updates, ReinstallEntry reinstall, Overlays overlays, AppState state,
+        ILogger<EntryFilesViewModel> logger)
     {
         _library = library;
         _updates = updates;
         _reinstall = reinstall;
         _overlays = overlays;
         _state = state;
+        _logger = logger;
         updates.Changed += () =>
         {
-            Refresh();
+            if (_entryId is { } id && !ReferenceEquals(updates.For(id), _known))
+            {
+                CheckOutcome = null;
+            }
+
+            Follow(another: false);
             OffersChanged?.Invoke();
         };
     }
@@ -37,6 +48,9 @@ public sealed partial class EntryFilesViewModel : ObservableObject
 
     [ObservableProperty]
     public partial string? UpdateText { get; private set; }
+
+    [ObservableProperty]
+    public partial string? CheckOutcome { get; private set; }
 
     [ObservableProperty]
     public partial string? Outcome { get; private set; }
@@ -63,13 +77,15 @@ public sealed partial class EntryFilesViewModel : ObservableObject
 
     public void Show(Guid? entryId)
     {
-        if (entryId != _entryId)
+        var another = entryId != _entryId;
+        if (another)
         {
+            CheckOutcome = null;
             Outcome = null;
         }
 
         _entryId = entryId;
-        Refresh();
+        Follow(another);
     }
 
     [RelayCommand(CanExecute = nameof(CanCheck))]
@@ -84,14 +100,30 @@ public sealed partial class EntryFilesViewModel : ObservableObject
         try
         {
             var offer = await _updates.CheckAsync(id, cancellationToken);
-            Outcome = offer is { State: UpdateState.CouldNotCheck, Fallback: { } fallback }
-                ? Localized.Format(Strings.Update_CouldNotCheck, FailureTexts.Catalog(fallback))
-                : null;
+            if (_entryId == id)
+            {
+                _known = _updates.For(id);
+                CheckOutcome = offer is { State: UpdateState.CouldNotCheck, Fallback: { } fallback }
+                    ? Localized.Format(Strings.Update_CouldNotCheck, FailureTexts.Catalog(fallback))
+                    : null;
+            }
+
+            Refresh();
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            CheckFailedLog(_logger, exception);
+            if (_entryId == id)
+            {
+                _known = _updates.For(id);
+                CheckOutcome = Localized.Format(Strings.Update_CouldNotCheck, FailureTexts.Of(exception));
+            }
         }
         finally
         {
             IsBusy = false;
-            Refresh();
         }
     }
 
@@ -115,10 +147,11 @@ public sealed partial class EntryFilesViewModel : ObservableObject
         }
 
         IsBusy = true;
+        string outcome;
         try
         {
             var result = await _reinstall.ExecuteAsync(id, cancellationToken);
-            Outcome = result.Outcome switch
+            outcome = result.Outcome switch
             {
                 ReinstallOutcome.Intact => Localized.Format(Strings.FilePicker_ReinstallCheckedFilesAllAre, result.Checked),
                 ReinstallOutcome.Restored => Localized.Format(Strings.FilePicker_RestoredOfFilesFromThe, result.Repaired, result.Checked),
@@ -128,16 +161,46 @@ public sealed partial class EntryFilesViewModel : ObservableObject
         }
         catch (Exception exception) when (exception is InvalidOperationException or ArgumentException or IsolationUnavailableException)
         {
-            Outcome = FailureTexts.Of(exception);
+            outcome = FailureTexts.Of(exception);
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            ReinstallFailedLog(_logger, exception);
+            outcome = Strings.Library_CouldNotSave;
         }
         finally
         {
             IsBusy = false;
             _state.Refresh();
         }
+
+        if (_entryId == id)
+        {
+            Outcome = outcome;
+        }
     }
 
     private bool CanReinstall() => _entryId is not null && !IsBusy;
+
+    private void Follow(bool another)
+    {
+        try
+        {
+            Refresh();
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            ReadFailedLog(_logger, exception);
+            if (another)
+            {
+                (IsProvided, CanReview, UpdateText) = (false, false, null);
+            }
+        }
+    }
 
     private void Refresh()
     {
@@ -167,4 +230,13 @@ public sealed partial class EntryFilesViewModel : ObservableObject
             _ => Localized.Format(Strings.FilePicker_YouHaveVersion, have),
         };
     }
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "No se pudo leer qué se sabe de las versiones del mod abierto")]
+    private static partial void ReadFailedLog(ILogger logger, Exception exception);
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "No se pudo buscar si el mod tiene una versión nueva")]
+    private static partial void CheckFailedLog(ILogger logger, Exception exception);
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "No se pudo reinstalar el mod")]
+    private static partial void ReinstallFailedLog(ILogger logger, Exception exception);
 }

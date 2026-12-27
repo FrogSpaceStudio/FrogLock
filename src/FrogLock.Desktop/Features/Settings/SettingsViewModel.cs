@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Data.Common;
 using System.Reflection;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -10,6 +11,7 @@ using FrogLock.Desktop.Features.PlanReview;
 using FrogLock.Desktop.Localization;
 using FrogLock.Desktop.Navigation;
 using FrogLock.Desktop.Shell;
+using Microsoft.Extensions.Logging;
 
 namespace FrogLock.Desktop.Features.Settings;
 
@@ -17,151 +19,239 @@ public sealed partial class SettingsViewModel : ScreenViewModel
 {
     private readonly InstallationState _installations;
     private readonly IsolationState? _isolation;
-    private readonly CatalogAccess _access;
     private readonly StorageReadings _storage;
     private readonly Overlays _overlays;
     private readonly ApplyWaiting _applyWaiting;
     private readonly UpdateSetting _update;
     private readonly RepeatSetup _repeat;
+    private readonly INavigator _navigator;
+    private readonly AppUpdateState? _appUpdate;
+    private readonly ILogger<SettingsViewModel> _logger;
 
     private readonly StatusSettingItem _installation = SettingItems.Installation();
-    private readonly StatusSettingItem _writes = SettingItems.Writes();
+    private readonly GamePermissionSettingItem _writes;
+    private readonly GamePermissionSettingItem _configWrites;
     private readonly StatusSettingItem _setup = new(SettingsSection.Game, Strings.Settings_InitialSetup,
-        Strings.Settings_RepeatingItDoesNotDelete, Strings.Settings_OnboardingWizardFirstRunStart);
-    private readonly StatusSettingItem _gameBanana = new(SettingsSection.Providers, "GameBanana",
-        Strings.Settings_TheCatalogExploreSearchesAnd,
-        Strings.Settings_ProviderCatalogPermissionAuthorizationExplore);
+        Strings.Settings_SetupLine, Strings.Settings_OnboardingWizardFirstRunStart) { Icon = "IconUpdated" };
+    private readonly StatusSettingItem _tools = new(SettingsSection.Game, Strings.Common_Tools,
+        Strings.Settings_ToolsLine, Strings.Settings_ToolsKeywords) { Icon = "IconTools" };
+    private readonly ChoiceSettingItem _language;
+    private readonly ChoiceSettingItem _keepInBackground;
+    private readonly ChoiceSettingItem? _openWithWindows;
+    private readonly ChoiceSettingItem _theme;
+    private readonly ChoiceSettingItem _textSize;
     private readonly ChoiceSettingItem[] _choices;
     private readonly CacheSetting[] _caches;
-    private readonly StatusSettingItem _store = new(SettingsSection.Downloads, Strings.Settings_ModStore,
-        Strings.Settings_YourModsBytesEachStored,
-        Strings.Settings_SpaceDiskStoreCollectorUnused);
+    private readonly StatusSettingItem _store = new(SettingsSection.Storage, Strings.Settings_ModStore,
+        Strings.Settings_Measuring, Strings.Settings_SpaceDiskStoreCollectorUnused) { Icon = "IconPackage" };
     private readonly ConsentSettingItem[] _consents;
     private readonly StatusSettingItem _telemetry = new(SettingsSection.Privacy, Strings.Settings_Telemetry,
-        Strings.Settings_FrogLockDoesNotCollectOr,
-        Strings.Settings_StatisticsUsageAnalyticsErrorsData);
+        Strings.Settings_TelemetryLine, Strings.Settings_StatisticsUsageAnalyticsErrorsData) { Icon = "IconCloudOff" };
     private readonly StatusSettingItem _isolationItem = SettingItems.Isolation();
-    private readonly StatusSettingItem _version = new(SettingsSection.About, Strings.Settings_Version,
-        Strings.Settings_FreeSoftwareUnderTheGNU, Strings.Settings_AboutVersionBuild);
-    private readonly StatusSettingItem _dataFolder = new(SettingsSection.About, Strings.Settings_DataFolder,
-        Strings.Settings_YourLibraryLibrarydbTheMod, Strings.Settings_PathDataFolderLibrarydbMove);
+    private readonly string _installed;
+    private readonly SettingItem _version;
+    private readonly StatusSettingItem _dataFolder = new(SettingsSection.Storage, Strings.Settings_DataFolder, "", Strings.Settings_PathDataFolderLibrarydbMove)
+    {
+        Icon = "IconFolder",
+        More = $"{Strings.Settings_YourLibraryLibrarydbTheMod} {Strings.Settings_ChangingItIsNotAvailable}",
+    };
 
     private CancellationToken _loads;
+    private SettingItem? _toReveal;
 
     public SettingsViewModel(InstallationState installations, IsolationState? isolation, CurrentSettings settings, UpdateSetting update,
         RecordConsent consent, CatalogAccess access, StorageReadings storage, Overlays overlays, ApplyWaiting applyWaiting, RepeatSetup repeat,
-        AppUpdateState? appUpdate = null, ILoginStartup? loginStartup = null)
+        INavigator navigator, ILogger<SettingsViewModel> logger, AppUpdateState? appUpdate = null, ILoginStartup? loginStartup = null)
     {
         _installations = installations;
         _applyWaiting = applyWaiting;
         _update = update;
         _isolation = isolation;
         _repeat = repeat;
-        _access = access;
+        _navigator = navigator;
         _storage = storage;
         _overlays = overlays;
+        _appUpdate = appUpdate;
+        _logger = logger;
+        _writes = SettingItems.Writes(installations, DecideWritesAsync);
+        _configWrites = SettingItems.ConfigWrites(installations, DecideConfigWritesAsync);
+        _language = SettingItems.Language(settings, update);
+        _keepInBackground = SettingItems.KeepInBackground(settings, update);
+        _openWithWindows = loginStartup is null ? null : SettingItems.OpenWithWindows(loginStartup, _keepInBackground);
+        _theme = SettingItems.Theme(settings, update);
+        _textSize = SettingItems.TextSize(settings, update);
         _choices =
         [
-            SettingItems.AdultContent(settings, update), SettingItems.Theme(settings, update), SettingItems.TextSize(settings, update),
-            SettingItems.Language(settings, update), SettingItems.Contrast(settings, update), SettingItems.Motion(settings, update),
-            SettingItems.KeepInBackground(settings, update),
-            .. loginStartup is null ? Array.Empty<ChoiceSettingItem>() : [SettingItems.OpenWithWindows(loginStartup)],
+            _language, _keepInBackground,
+            .. _openWithWindows is null ? Array.Empty<ChoiceSettingItem>() : [_openWithWindows],
+            SettingItems.AdultContent(settings, update),
+            _theme, _textSize, SettingItems.Contrast(settings, update), SettingItems.Motion(settings, update),
         ];
-        _consents = [.. DataFlowDisclosure.All.Select(disclosure => new ConsentSettingItem(disclosure, settings, consent))];
+        _consents =
+        [
+            .. DataFlowDisclosure.OnScreen.Select((disclosure, index) => new ConsentSettingItem(disclosure, settings, consent)
+            {
+                Heading = index == 0 ? Strings.Settings_WhatLeavesYourComputer : null,
+            }),
+        ];
         _caches =
         [
-            new(this, storage.Catalog, Strings.Settings_CatalogCache,
-                Strings.Settings_SearchesAndModPagesSaved,
-                Strings.Settings_CleanDeleteClearSpaceRegenerable, Strings.Settings_ClearCatalogCache, Strings.Settings_CatalogCacheCleared, Strings.Settings_Empty),
-            new(this, storage.Thumbnails, Strings.Settings_ThumbnailCache,
-                Strings.Settings_CatalogImagesAlreadyDecodedClearing,
-                Strings.Settings_CleanDeleteClearSpaceRegenerableImages, Strings.Settings_ClearThumbnailCache, Strings.Settings_ThumbnailCacheCleared, Strings.Settings_Empty),
-            new(this, storage.VpkIndex, Strings.Settings_VPKIndex,
-                Strings.Settings_WhatEachVPKContainsTo,
-                Strings.Settings_CleanDeleteClearSpaceRegenerableIndexdb, Strings.Settings_ClearVPKIndex, Strings.Settings_VPKIndexCleared, Strings.Settings_Empty2),
+            new(this, storage.Thumbnails, "IconPicture", Strings.Settings_ThumbnailCache, Strings.Settings_ThumbnailsLine,
+                Strings.Settings_CleanDeleteClearSpaceRegenerableImages, Strings.Settings_Empty),
+            new(this, storage.Catalog, "IconCollection", Strings.Settings_CatalogCache, Strings.Settings_CatalogLine,
+                Strings.Settings_CleanDeleteClearSpaceRegenerable, Strings.Settings_Empty),
+            new(this, storage.VpkIndex, "IconRows", Strings.Settings_VPKIndex, Strings.Settings_IndexLine,
+                Strings.Settings_CleanDeleteClearSpaceRegenerableIndexdb, Strings.Settings_Empty2, Strings.Settings_IndexMore),
         ];
 
-        _installation.ActionText = Strings.Settings_ChangeInstallation;
         _installation.Action = ChangeInstallationCommand;
-        _writes.Action = DecideWritesCommand;
         _setup.ActionText = Strings.Settings_RepeatInitialSetup;
         _setup.Action = RunSetupCommand;
+        _tools.ActionText = Strings.Settings_Open;
+        _tools.Action = OpenToolsCommand;
         _telemetry.SetPill(StatusKind.Prepared, Strings.Settings_None);
-        _version.Value = VersionText();
+        _installed = appUpdate?.Installed.Text ?? InformationalVersion().Split('+')[0];
+        _version = appUpdate is null
+            ? new StatusSettingItem(SettingsSection.App, Localized.Format(Strings.Settings_VersionNumber, _installed), "", Strings.Settings_AboutVersionBuild)
+            {
+                Icon = "IconLayers",
+                Value = Build(),
+            }
+            : new AppUpdateSettingItem(appUpdate, () => ShowFlow(DataFlow.AppUpdates), Build());
         _dataFolder.Value = storage.DataRoot;
-        _dataFolder.Detail = Strings.Settings_ChangingItIsNotAvailable;
-        _dataFolder.ActionText = Strings.Settings_OpenDataFolder;
+        _dataFolder.ActionText = Strings.Settings_Open;
         _dataFolder.Action = OpenDataFolderCommand;
 
         Items =
         [
-            _installation, _writes, _setup,
-            _gameBanana, _choices[0],
-            .. _caches.Select(cache => cache.Item), _store,
-            .. _choices[6..],
-            _choices[1], _choices[2],
-            _choices[3],
-            _choices[4], _choices[5],
-            .. _consents.Where(item => item.Section == SettingsSection.Privacy), _telemetry,
-            _isolationItem,
-            .. appUpdate is null ? Array.Empty<SettingItem>() : [new AppUpdateSettingItem(appUpdate)],
-            .. _consents.Where(item => item.Section == SettingsSection.Updates),
-            _version, _dataFolder,
-            new TextSettingItem(SettingsSection.About, Strings.Settings_FrogLockLicense, Strings.Settings_GNUGeneralPublicLicenseVersion,
-                Strings.Settings_LicenseGplCopyleftFreeSoftware, () => Licenses.Read(Licenses.License)),
-            new TextSettingItem(SettingsSection.About, Strings.Settings_Notices, Strings.Settings_CopyrightThirdpartyTrademarksAndThe,
-                Strings.Settings_NoticeNoticesTrademarksValveFonts, () => Licenses.Read(Licenses.Notice)),
-            new TextSettingItem(SettingsSection.About, Strings.Settings_ThirdpartyComponents,
+            .. _choices,
+            _installation, _writes, _configWrites, _setup, _tools,
+            .. _consents, _telemetry, _isolationItem,
+            _store, .. _caches.Select(cache => cache.Item), _dataFolder,
+            _version,
+            new TextSettingItem(SettingsSection.App, Strings.Settings_FrogLockLicense, Strings.Settings_GNUGeneralPublicLicenseVersion,
+                Strings.Settings_LicenseGplCopyleftFreeSoftware, () => Licenses.Read(Licenses.License)) { Icon = "IconLicense" },
+            new TextSettingItem(SettingsSection.App, Strings.Settings_Notices, Strings.Settings_CopyrightThirdpartyTrademarksAndThe,
+                Strings.Settings_NoticeNoticesTrademarksValveFonts, () => Licenses.Read(Licenses.Notice)) { Icon = "IconCopyright" },
+            new TextSettingItem(SettingsSection.App, Strings.Settings_ThirdpartyComponents,
                 Strings.Settings_EveryComponentThatShipsWith, Strings.Settings_LicensesThirdPartyDependenciesAvalonia,
-                () => Licenses.Read(Licenses.ThirdParty)),
+                () => Licenses.Read(Licenses.ThirdParty)) { Icon = "IconArchive" },
         ];
-        SelectedSection = Sections[0];
+        Groups =
+        [
+            new(SettingsSection.General, Strings.Settings_General, Strings.Settings_GeneralWhat, Strings.Settings_GeneralNote, "IconSliders"),
+            new(SettingsSection.Look, Strings.Settings_Appearance, Strings.Settings_AppearanceWhat, Strings.Settings_AppearanceNote, "IconAppearance"),
+            new(SettingsSection.Game, Strings.Common_Game, Strings.Settings_GameWhat, Strings.Settings_GameNote, "IconGamepad"),
+            new(SettingsSection.Privacy, Strings.Settings_PrivacyAndSecurity,
+                access.IsSample ? $"{Strings.Settings_PrivacyWhat} {Strings.Settings_ExploreShowsSyntheticResponsesWritten}" : Strings.Settings_PrivacyWhat,
+                Strings.Settings_PrivacyNote, "IconEyeOff"),
+            new(SettingsSection.Storage, Strings.Settings_Storage, Strings.Settings_StorageWhat, Strings.Settings_StorageNote, "IconDrive"),
+            new(SettingsSection.App, "FrogLock", Strings.Settings_AppWhat, Strings.Settings_AppNote, "IconWindow"),
+        ];
+        SelectedGroup = Groups[0];
+        foreach (var group in Groups)
+        {
+            var part = "";
+            foreach (var item in Items.Where(item => item.Section == group.Section))
+            {
+                part = item.Heading ?? part;
+                item.Place = $"{group.Title} {part}";
+            }
+        }
+
+        foreach (var item in _choices.Concat<SettingItem>(_consents))
+        {
+            item.PropertyChanged += OnDecided;
+        }
+
+        Summarize();
     }
 
-    public static IReadOnlyList<SectionEntry> Sections =>
-    [
-        new(SettingsSection.Game, Strings.Common_Game),
-        new(SettingsSection.Providers, Strings.Settings_Providers),
-        new(SettingsSection.Downloads, Strings.Settings_Downloads,
-            Strings.Settings_WhatFrogLockKeepsOnYour),
-        new(SettingsSection.Startup, Strings.Settings_StartupAndClosing),
-        new(SettingsSection.Appearance, Strings.Settings_Appearance),
-        new(SettingsSection.Language, Strings.Settings_Language),
-        new(SettingsSection.Accessibility, Strings.Settings_Accessibility),
-        new(SettingsSection.Privacy, Strings.Settings_Privacy,
-            Strings.Settings_WhatLeavesYourComputerToday),
-        new(SettingsSection.Security, Strings.Settings_Security),
-        new(SettingsSection.Updates, Strings.Settings_Updates),
-        new(SettingsSection.About, Strings.Settings_About),
-    ];
+    public IReadOnlyList<SettingsGroup> Groups { get; }
+
+    public StorageShares Storage { get; } = new();
 
     public IReadOnlyList<SettingItem> Items { get; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(VisibleItems))]
-    public partial SectionEntry SelectedSection { get; set; }
-
-    public IReadOnlyList<SettingItem> VisibleItems => [.. Items.Where(item => item.Section == SelectedSection.Section)];
+    [NotifyPropertyChangedFor(nameof(VisibleItems), nameof(ShowsStorage), nameof(ListSelection))]
+    public partial SettingsGroup SelectedGroup { get; private set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Results), nameof(IsSearching), nameof(HasNoResults), nameof(NoResultsText))]
+    [NotifyPropertyChangedFor(nameof(ShowsList), nameof(ShowsPage), nameof(ListSelection))]
+    public partial bool IsOneColumn { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsList), nameof(ShowsPage), nameof(ListSelection))]
+    public partial bool IsPageOpen { get; private set; }
+
+    public bool ShowsList => !IsOneColumn || !(IsPageOpen || IsSearching);
+
+    public bool ShowsPage => !IsOneColumn || IsPageOpen || IsSearching;
+
+    public SettingsGroup? ListSelection
+    {
+        get => IsSearching || (IsOneColumn && !IsPageOpen) ? null : SelectedGroup;
+        set
+        {
+            if (value is not null)
+            {
+                ShowSection(value.Section);
+            }
+        }
+    }
+
+    public bool ShowsStorage => SelectedGroup.Section == SettingsSection.Storage;
+
+    public IReadOnlyList<SettingItem> VisibleItems => [.. Items.Where(item => item.Section == SelectedGroup.Section)];
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Results), nameof(IsSearching), nameof(HasNoResults), nameof(NoResultsText), nameof(CountText), nameof(ListSelection),
+        nameof(ShowsList), nameof(ShowsPage))]
     public partial string Search { get; set; } = "";
 
     public bool IsSearching => Search.Trim().Length > 0;
 
     public IReadOnlyList<SearchResult> Results => IsSearching
-        ? [.. Items.Where(item => item.Matches(Search)).Select(item => new SearchResult(item, Sections.First(section => section.Section == item.Section).Title, RevealCommand))]
+        ? [.. Items.Where(item => item.Matches(Search)).Select(item => new SearchResult(item, GroupOf(item.Section).Title, RevealCommand))]
         : [];
 
     public bool HasNoResults => IsSearching && Results.Count == 0;
 
     public string NoResultsText => Localized.Format(Strings.Settings_NoSettingMatches, Search.Trim());
 
-    public event Action<SettingItem>? RevealRequested;
+    public string CountText => Results.Count == 1 ? Strings.Config_OneResult : Localized.Format(Strings.Config_Results, Formats.Count(Results.Count));
+
+    public event Action? RevealRequested;
 
     public Func<string, Task>? OpenFolder { get; set; }
 
     internal Task Loading { get; private set; } = Task.CompletedTask;
+
+    internal override object? Whereabouts => IsOneColumn && IsPageOpen ? SelectedGroup.Section : null;
+
+    internal override void ReturnToPlace(object? place)
+    {
+        if (Equals(place, Whereabouts))
+        {
+            return;
+        }
+
+        if (place is SettingsSection section)
+        {
+            Enter(section);
+        }
+        else if (IsOneColumn)
+        {
+            CloseToList();
+        }
+    }
+
+    internal override void ReturnToStart()
+    {
+        Enter(Groups[0].Section);
+        IsPageOpen = false;
+    }
 
     protected override void OnActivated(CancellationToken loads)
     {
@@ -171,6 +261,21 @@ public sealed partial class SettingsViewModel : ScreenViewModel
         if (_isolation is not null)
         {
             _isolation.PropertyChanged += OnIsolationChanged;
+        }
+
+        if (_appUpdate is not null)
+        {
+            _appUpdate.PropertyChanged += OnAppUpdateChanged;
+        }
+
+        foreach (var cache in _caches)
+        {
+            cache.Describe();
+        }
+
+        foreach (var permission in Items.OfType<PermissionSettingItem>())
+        {
+            permission.ForgetFailure();
         }
 
         Refresh();
@@ -184,26 +289,79 @@ public sealed partial class SettingsViewModel : ScreenViewModel
         {
             _isolation.PropertyChanged -= OnIsolationChanged;
         }
+
+        if (_appUpdate is not null)
+        {
+            _appUpdate.PropertyChanged -= OnAppUpdateChanged;
+        }
     }
 
-    public void ShowSection(SettingsSection section)
+    public void ShowSection(SettingsSection section) => OpenPage(section);
+
+    internal void StayOnPage() => IsPageOpen |= !IsOneColumn && !IsSearching;
+
+    private void OpenPage(SettingsSection section, SettingItem? revealed = null)
     {
-        Search = "";
-        SelectedSection = Sections.First(entry => entry.Section == section);
+        if (IsOneColumn)
+        {
+            _navigator.NavigateTo(new SettingsRoute(), section);
+        }
+
+        Enter(section, revealed);
     }
+
+    private void Enter(SettingsSection section, SettingItem? revealed = null)
+    {
+        MarkRevealed(revealed);
+        SelectedGroup = GroupOf(section);
+        IsPageOpen = true;
+        Search = "";
+    }
+
+    [RelayCommand]
+    private void ClosePage()
+    {
+        if (!_navigator.GoBackTo(new SettingsRoute(), null))
+        {
+            CloseToList();
+        }
+    }
+
+    private void CloseToList()
+    {
+        MarkRevealed(null);
+        Search = "";
+        IsPageOpen = false;
+    }
+
+    public void ShowVersion() => Reveal(_version);
+
+    public void ShowFlow(DataFlow flow) => Reveal(_consents.Single(item => item.Disclosure.Flow == flow));
+
+    internal SettingItem? TakeRevealed()
+    {
+        var item = _toReveal;
+        _toReveal = null;
+        return item;
+    }
+
+    private void MarkRevealed(SettingItem? item)
+    {
+        _toReveal = item;
+        foreach (var each in Items)
+        {
+            each.IsRevealed = each == item;
+        }
+    }
+
+    private SettingsGroup GroupOf(SettingsSection section) => Groups.First(group => group.Section == section);
 
     [RelayCommand]
     private void Reveal(SettingItem item)
     {
         ArgumentNullException.ThrowIfNull(item);
-        foreach (var other in Items)
-        {
-            other.IsRevealed = other == item;
-        }
-
-        Search = "";
-        SelectedSection = Sections.First(section => section.Section == item.Section);
-        RevealRequested?.Invoke(item);
+        OpenPage(item.Section, item);
+        RevealRequested?.Invoke();
     }
 
     [RelayCommand]
@@ -221,6 +379,9 @@ public sealed partial class SettingsViewModel : ScreenViewModel
     [RelayCommand]
     private void ChangeInstallation() => _overlays.Open(new OnboardingRoute());
 
+    [RelayCommand]
+    private void OpenTools() => _navigator.NavigateTo(new ToolsRoute());
+
     [RelayCommand(AllowConcurrentExecutions = false)]
     private async Task RunSetupAsync()
     {
@@ -231,19 +392,31 @@ public sealed partial class SettingsViewModel : ScreenViewModel
         }
     }
 
-    [RelayCommand(AllowConcurrentExecutions = false)]
-    private async Task DecideWritesAsync()
+    private async Task DecideWritesAsync(bool granted)
     {
-        var granted = _installations.Writes is null;
-        await _installations.DecideWritesAsync(granted, _loads);
-        await _update.ExecuteAsync(SettingsRegistry.WritePermissionAnswered, true, CancellationToken.None);
-        _writes.Notice = granted ? null : Strings.Settings_WritePermissionWithdrawn;
-        SettingItems.ShowWrites(_writes, _installations);
-        if (granted)
+        if (!granted)
         {
-            await _applyWaiting.ExecuteAsync();
+            await AnswerAsync();
+            await _installations.DecideWritesAsync(granted: false, CancellationToken.None);
+            return;
         }
+
+        await _installations.DecideWritesAsync(granted: true, CancellationToken.None);
+        try
+        {
+            await AnswerAsync();
+        }
+        catch (Exception exception) when (exception is InvalidOperationException or IOException or UnauthorizedAccessException or DbException)
+        {
+            AnswerNotSavedLog(_logger, exception);
+        }
+
+        await _applyWaiting.ExecuteAsync();
     }
+
+    private Task AnswerAsync() => _update.ExecuteAsync(SettingsRegistry.WritePermissionAnswered, true, CancellationToken.None);
+
+    private Task DecideConfigWritesAsync(bool granted) => _installations.DecideConfigWritesAsync(granted, CancellationToken.None);
 
     [RelayCommand]
     private Task OpenDataFolderAsync() => OpenFolder?.Invoke(_storage.DataRoot) ?? Task.CompletedTask;
@@ -251,9 +424,9 @@ public sealed partial class SettingsViewModel : ScreenViewModel
     private void Refresh()
     {
         SettingItems.ShowInstallation(_installation, _installations);
-        SettingItems.ShowWrites(_writes, _installations);
+        _writes.Refresh();
+        _configWrites.Refresh();
         SettingItems.ShowIsolation(_isolationItem, _isolation);
-        ShowProvider();
         foreach (var choice in _choices)
         {
             choice.Refresh();
@@ -264,70 +437,112 @@ public sealed partial class SettingsViewModel : ScreenViewModel
             consent.Refresh();
         }
 
+        Summarize();
         Loading = MeasureAsync(_loads);
     }
 
     private async Task MeasureAsync(CancellationToken cancellationToken)
     {
         var (caches, store) = await Task.Run(() => (_caches.Select(cache => cache.Cache.Measure()).ToList(), _storage.Store()), cancellationToken);
-        foreach (var (cache, bytes) in _caches.Zip(caches))
+        Storage.Show(store.Bytes, thumbnails: caches[0], catalog: caches[1], index: caches[2]);
+        _store.Figure = Storage.Shares[0].Size;
+        foreach (var (cache, share) in _caches.Zip(Storage.Shares.Skip(1)))
         {
-            cache.Show(bytes);
+            cache.Show(share);
         }
 
-        _store.Value = Localized.Format(Strings.Settings_InFiles, Formats.Size(store.Bytes), Formats.Count(store.Artifacts));
-        _store.Detail = store.Unreferenced == 0
-            ? Strings.Settings_EachFileIsUsedBy
-            : Localized.Format(Strings.Settings_FilesAreNoLongerUsed, Formats.Count(store.Unreferenced), Formats.Size(store.UnreferencedBytes));
+        _store.Line = store.Artifacts == 1 ? Strings.Settings_StoreLineOne : Localized.Format(Strings.Settings_StoreLine, Formats.Count(store.Artifacts));
+        _store.More = store.Unreferenced switch
+        {
+            0 => null,
+            1 => Localized.Format(Strings.Settings_FilesAreNoLongerUsedOne, Formats.Size(store.UnreferencedBytes)),
+            _ => Localized.Format(Strings.Settings_FilesAreNoLongerUsed, Formats.Count(store.Unreferenced), Formats.Size(store.UnreferencedBytes)),
+        };
+        Summarize();
     }
 
-    private void ShowProvider()
+    private void Summarize()
     {
-        if (_access.IsSample)
+        foreach (var group in Groups)
         {
-            _gameBanana.SetPill(StatusKind.Prepared, Strings.Settings_SampleData);
-            _gameBanana.Detail = Strings.Settings_ExploreShowsSyntheticResponsesWritten;
-        }
-        else
-        {
-            _gameBanana.SetPill(StatusKind.Applied, Strings.Settings_CatalogAndImages);
-            _gameBanana.Detail = Strings.Settings_GameBananaCatalogAndImagesDetail;
+            (group.Summary, group.NeedsAttention) = group.Section switch
+            {
+                SettingsSection.General => (GroupSummaries.General(_language, _keepInBackground), false),
+                SettingsSection.Look => (GroupSummaries.Look(_theme, _textSize), false),
+                SettingsSection.Game => GroupSummaries.Game(_installations),
+                SettingsSection.Privacy => GroupSummaries.Privacy(_consents, _isolation),
+                SettingsSection.Storage => (GroupSummaries.Storage(Storage), false),
+                _ => GroupSummaries.App(_version, _installed),
+            };
         }
     }
 
-    private static string VersionText()
-    {
-        var assembly = typeof(SettingsViewModel).Assembly;
-        var version = assembly.GetName().Version?.ToString(3) ?? "0.0.0";
-        var informational = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
-        var commit = informational?.Split('+') is [_, var revision, ..] && revision.Length >= 8 ? revision[..8] : null;
-        return commit is null ? Localized.Format(Strings.Settings_FrogLock, version) : Localized.Format(Strings.Settings_FrogLock2, version, commit);
-    }
+    private static string InformationalVersion() =>
+        typeof(SettingsViewModel).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "0.0.0";
+
+    private static string? Build() => InformationalVersion().Split('+') is [_, { Length: >= 8 } commit, ..]
+        ? Localized.Format(Strings.Settings_Build, commit[..8])
+        : null;
 
     private void OnInstallationsChanged(object? sender, PropertyChangedEventArgs e)
     {
         SettingItems.ShowInstallation(_installation, _installations);
-        SettingItems.ShowWrites(_writes, _installations);
+        _writes.Refresh();
+        _configWrites.Refresh();
+        Summarize();
     }
 
-    private void OnIsolationChanged(object? sender, PropertyChangedEventArgs e) => SettingItems.ShowIsolation(_isolationItem, _isolation);
+    private void OnIsolationChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        SettingItems.ShowIsolation(_isolationItem, _isolation);
+        Summarize();
+    }
+
+    private void OnAppUpdateChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(AppUpdateState.Last) or nameof(AppUpdateState.Phase))
+        {
+            Summarize();
+        }
+    }
+
+    private void OnDecided(object? sender, PropertyChangedEventArgs e)
+    {
+        if (sender == _keepInBackground && e.PropertyName == nameof(ChoiceSettingItem.Selected))
+        {
+            _openWithWindows?.Refresh();
+        }
+
+        if (e.PropertyName is nameof(ChoiceSettingItem.Selected) or nameof(ConsentSettingItem.IsAllowed))
+        {
+            if (sender is ConsentSettingItem { Disclosure.Flow: DataFlow.AppUpdates })
+            {
+                _appUpdate?.PermissionChanged();
+            }
+
+            Summarize();
+        }
+    }
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "El permiso para escribir en el juego quedó dado, pero no se pudo guardar que ya se respondió.")]
+    private static partial void AnswerNotSavedLog(ILogger logger, Exception exception);
 
     private sealed class CacheSetting
     {
         private readonly SettingsViewModel _screen;
-        private readonly string _done;
+        private readonly string _line;
         private readonly string _empty;
         private long _bytes;
 
-        public CacheSetting(SettingsViewModel screen, RegenerableCache cache, string title, string consequence, string keywords, string actionText, string done,
-            string empty)
+        public CacheSetting(SettingsViewModel screen, RegenerableCache cache, string icon, string title, string line, string keywords, string empty,
+            string? more = null)
         {
             _screen = screen;
-            _done = done;
+            _line = line;
             _empty = empty;
             Cache = cache;
             Clear = new AsyncRelayCommand(ClearAsync, () => _bytes > 0);
-            Item = new StatusSettingItem(SettingsSection.Downloads, title, consequence, keywords) { ActionText = actionText, Action = Clear };
+            Item = new StatusSettingItem(SettingsSection.Storage, title, line, keywords) { Icon = icon, More = more, ActionText = Strings.Settings_Clear, Action = Clear };
         }
 
         public RegenerableCache Cache { get; }
@@ -336,17 +551,19 @@ public sealed partial class SettingsViewModel : ScreenViewModel
 
         public AsyncRelayCommand Clear { get; }
 
-        public void Show(long bytes)
+        public void Describe() => Item.Line = _line;
+
+        public void Show(StorageShare share)
         {
-            _bytes = bytes;
-            Item.Value = bytes > 0 ? Formats.Size(bytes) : _empty;
+            _bytes = share.Bytes;
+            Item.Figure = share.Bytes > 0 ? share.Size : _empty;
             Clear.NotifyCanExecuteChanged();
         }
 
         private async Task ClearAsync()
         {
             var freed = await Cache.Clear(_screen._loads);
-            Item.Detail = Localized.Format(Strings.Settings_FreedYourLibraryYourProfiles, _done, Formats.Size(freed));
+            Item.Line = Localized.Format(Strings.Settings_Freed, Formats.Size(freed));
             await _screen.MeasureAsync(_screen._loads);
         }
     }

@@ -9,7 +9,8 @@ public sealed class EvaluateCapabilities(
     IFileSystemProbe fileSystems,
     ProbeGameState game,
     TimeProvider time,
-    Func<RealInstallationWrites?>? realWrites = null)
+    Func<RealInstallationWrites?>? realWrites = null,
+    Func<RealInstallationWrites?>? configWrites = null)
 {
     public InstallationCapabilities Execute(GameInstallation? installation) =>
         installation is null ? WithoutInstallation(time.GetUtcNow()) : Evaluate(folders.Probe(installation.Root));
@@ -43,7 +44,10 @@ public sealed class EvaluateCapabilities(
         var state = game.Execute(found.Installation);
         var evidence = string.Create(CultureInfo.InvariantCulture,
             $"{found.ManagedRoot}; Steam {found.Listing}; {fileSystemEvidence}; build {found.Installation.BuildId}; gameinfo.gi {found.GameInfo} ({found.Detail}); juego {state}");
-        return new InstallationCapabilities(Apply(found, fileSystem, state, evidence, now), Launch(state, evidence, now), state);
+        return new InstallationCapabilities(Apply(found, fileSystem, state, evidence, now), Launch(state, evidence, now), state)
+        {
+            Config = Config(found, fileSystem, evidence, now),
+        };
     }
 
     private Capability Apply(GameFolderFound found, FileSystemProbeResult? fileSystem, GameRunState state, string evidence, DateTimeOffset now)
@@ -58,29 +62,42 @@ public sealed class EvaluateCapabilities(
         return new Capability(InstallationCapabilities.ApplyKey, CapabilityState.Available, CapabilityReason.None, evidence, now) { Warnings = warnings };
     }
 
-    private (CapabilityState State, CapabilityReason Reason, string Detail, Failure? Cause)? FirstApplyBlock(GameFolderFound found, FileSystemProbeResult? fileSystem, GameRunState state)
+    private Capability Config(GameFolderFound found, FileSystemProbeResult? fileSystem, string evidence, DateTimeOffset now) =>
+        FirstWriteBlock(found, fileSystem, configWrites, WriteScope.Config) is { } block
+            ? Blocked(InstallationCapabilities.ConfigKey, block.State, block.Reason, evidence, now, block.Detail)
+            : new Capability(InstallationCapabilities.ConfigKey, CapabilityState.Available, CapabilityReason.None, evidence, now);
+
+    private static (CapabilityState State, CapabilityReason Reason, string Detail)? FirstWriteBlock(
+        GameFolderFound found, FileSystemProbeResult? fileSystem, Func<RealInstallationWrites?>? permission, WriteScope needed)
     {
-        if (found.Listing != SteamListing.Unlisted && realWrites?.Invoke() is null)
+        if (found.Listing != SteamListing.Unlisted && permission?.Invoke()?.Scope != needed)
         {
             return found.Listing == SteamListing.Listed
-                ? (CapabilityState.PendingValidation, CapabilityReason.RealInstallationPending, "", null)
-                : (CapabilityState.TemporarilyBlocked, CapabilityReason.SteamLibrariesUnknown, "", null);
+                ? (CapabilityState.PendingValidation, needed == WriteScope.Config ? CapabilityReason.ConfigPending : CapabilityReason.RealInstallationPending, "")
+                : (CapabilityState.TemporarilyBlocked, CapabilityReason.SteamLibrariesUnknown, "");
         }
 
         if (fileSystem is null)
         {
-            return (CapabilityState.TemporarilyBlocked, CapabilityReason.WriteCheckFailed, "", null);
+            return (CapabilityState.TemporarilyBlocked, CapabilityReason.WriteCheckFailed, "");
         }
 
         if (!fileSystem.CanWrite)
         {
-            return (CapabilityState.ReadOnly, CapabilityReason.FolderReadOnly, "", null);
+            return (CapabilityState.ReadOnly, CapabilityReason.FolderReadOnly, "");
         }
 
-        if (fileSystem.Durability == Durability.Limited)
+        return fileSystem.Durability == Durability.Limited
+            ? (CapabilityState.Unsupported,
+                fileSystem.IsNetworkDrive ? CapabilityReason.LimitedDurabilityNetworkDrive : CapabilityReason.LimitedDurability, fileSystem.FileSystem)
+            : null;
+    }
+
+    private (CapabilityState State, CapabilityReason Reason, string Detail, Failure? Cause)? FirstApplyBlock(GameFolderFound found, FileSystemProbeResult? fileSystem, GameRunState state)
+    {
+        if (FirstWriteBlock(found, fileSystem, realWrites, WriteScope.Mods) is { } block)
         {
-            return (CapabilityState.Unsupported,
-                fileSystem.IsNetworkDrive ? CapabilityReason.LimitedDurabilityNetworkDrive : CapabilityReason.LimitedDurability, fileSystem.FileSystem, null);
+            return (block.State, block.Reason, block.Detail, null);
         }
 
         if (found.GameInfo == GameInfoShape.Unrecognized)

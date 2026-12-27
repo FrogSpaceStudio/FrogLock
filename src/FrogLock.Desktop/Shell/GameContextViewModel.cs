@@ -7,6 +7,7 @@ using FrogLock.Core.Installations;
 using FrogLock.Core.Operations;
 using FrogLock.Core.Profiles;
 using FrogLock.Desktop.Controls;
+using FrogLock.Desktop.Features.Config;
 using FrogLock.Desktop.Features.Launch;
 using FrogLock.Desktop.Features.Profiles;
 using FrogLock.Desktop.Features.PlanReview;
@@ -69,11 +70,15 @@ public sealed partial class GameContextViewModel : ObservableObject
     private readonly OperationQueue? _queue;
     private readonly LaunchRequests? _requests;
     private readonly ApplyChosen? _apply;
+    private readonly AutoexecState? _autoexec;
 
     public GameContextViewModel(InstallationState? installations, AppState? state, RecoveryState? recovery, Overlays overlays,
-        ChooseProfile? choose = null, OperationQueue? queue = null, LaunchRequests? requests = null, ApplyChosen? apply = null)
+        ChooseProfile? choose = null, OperationQueue? queue = null, LaunchRequests? requests = null, ApplyChosen? apply = null,
+        AutoexecState? autoexec = null, ConVarsState? conVars = null)
     {
         _apply = apply;
+        _autoexec = autoexec;
+        ConVars = conVars;
         Installations = installations;
         State = state;
         Recovery = recovery;
@@ -105,6 +110,8 @@ public sealed partial class GameContextViewModel : ObservableObject
 
     public RecoveryState? Recovery { get; }
 
+    public ConVarsState? ConVars { get; }
+
     private SelectedInstallation? Selected => Installations?.Selected;
 
     private GameRunState? Game => Selected is null ? null : Installations!.Capabilities.Game;
@@ -120,7 +127,7 @@ public sealed partial class GameContextViewModel : ObservableObject
 
     private int ProfileCount => Snapshot?.Profiles.Count ?? 0;
 
-    public bool ShowsProfileButton => ProfileCount <= 1;
+    public bool ShowsSingleProfile => ProfileCount <= 1;
 
     public bool ShowsProfileList => ProfileCount > 1;
 
@@ -209,9 +216,6 @@ public sealed partial class GameContextViewModel : ObservableObject
             return same ? null : Localized.Format(Strings.Shell_InGame, ProfileTexts.InGame(snapshot.InGame, chosen.Id));
         }
     }
-
-    public string ProfileName => Localized.Format(Strings.Shell_SelectedProfileChangeProfile, ProfileText,
-        string.Concat(ProfileMeta is { } meta ? " " + Sentence(meta) : "", SentenceOf(ChosenStatus) is { } status ? " " + Sentence(status) : ""));
 
     public ObservableCollection<ProfileChoice> ProfileChoices { get; } = [];
 
@@ -390,7 +394,20 @@ public sealed partial class GameContextViewModel : ObservableObject
     private bool CanPlay() => PlayReason is null && _queue is not null && _requests is not null
         && Snapshot?.Unfinished.Any(operation => operation.Kind == OperationKind.Launch) != true;
 
-    private Task EnqueueLaunchAsync(string mode) => EnqueueAsync(OperationKind.Launch, mode);
+    private async Task EnqueueLaunchAsync(string mode)
+    {
+        if (_autoexec is not null)
+        {
+            await _autoexec.FlushAsync();
+        }
+
+        if (ConVars is not null)
+        {
+            await ConVars.FlushAsync();
+        }
+
+        await EnqueueAsync(OperationKind.Launch, mode);
+    }
 
     [RelayCommand(CanExecute = nameof(CanRestoreAddons))]
     private async Task RestoreAddonsAsync()
@@ -431,8 +448,6 @@ public sealed partial class GameContextViewModel : ObservableObject
     private static string ModsChosen(int count) => Localized.Format(count == 1 ? Strings.Shell_OneModChosen : Strings.Shell_ModsChosen, count);
 
     private static string Capitalized(string text) => text.Length == 0 ? text : char.ToUpper(text[0], CultureInfo.CurrentCulture) + text[1..];
-
-    private static string Sentence(string text) => text.EndsWith('.') ? text : text + ".";
 
     private void OnChanged(object? sender, PropertyChangedEventArgs e)
     {

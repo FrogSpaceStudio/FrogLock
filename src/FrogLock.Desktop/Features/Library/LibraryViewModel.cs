@@ -5,6 +5,7 @@ using Avalonia.Controls.Selection;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FrogLock.Core.Catalog;
+using FrogLock.Core.Common;
 using FrogLock.Core.Deployment;
 using FrogLock.Core.Deployment.ForeignContent;
 using FrogLock.Core.Inspection;
@@ -16,10 +17,14 @@ using FrogLock.Desktop.Controls;
 using FrogLock.Desktop.Features.Explore;
 using FrogLock.Desktop.Features.FilePicker;
 using FrogLock.Desktop.Features.Filters;
+using FrogLock.Desktop.Features.ModFiles;
+using FrogLock.Desktop.Features.ModPage;
 using FrogLock.Desktop.Features.PlanReview;
+using FrogLock.Desktop.Features.Stats;
 using FrogLock.Desktop.Localization;
 using FrogLock.Desktop.Navigation;
 using FrogLock.Desktop.Shell;
+using Microsoft.Extensions.Logging;
 
 namespace FrogLock.Desktop.Features.Library;
 
@@ -38,6 +43,8 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     private readonly Overlays _overlays;
     private readonly INavigator _navigator;
     private readonly LibraryUpdates _updates;
+    private readonly SwitchMod _switch;
+    private readonly ILogger<LibraryViewModel> _logger;
     private readonly Dictionary<Guid, LibraryRow> _rows = [];
     private IReadOnlySet<string> _foreignDismissed = new HashSet<string>();
     private readonly Action _offersChanged;
@@ -47,7 +54,12 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     private CancellationToken _loads;
 
     private int _detailsRequest;
-    private (Guid Entry, Guid? Profile, bool Chosen)? _detailsContext;
+    private (Guid Entry, Guid? Profile, bool Chosen, Sha256? Reviewing)? _detailsContext;
+
+    private (Guid Entry, Sha256 Package)? _reviewing;
+    private string? _reviewReason;
+
+    private Guid? _shown;
 
     private bool _quiet;
 
@@ -57,9 +69,13 @@ public sealed partial class LibraryViewModel : ScreenViewModel
 
     public LibraryViewModel(IsolationState isolation, AppState state, InstallationState installations, EditDraft edit, LibraryDetails details,
         RemoveEntry remove, OperationQueue operations, Overlays overlays, EntryFilesViewModel entryFiles, OverlapState overlapIndex, INavigator navigator,
-        ApplyChosen apply, LibraryImages images, ReadLoadRanks ranks, LibraryUpdates updates, TimeProvider time, FrogLock.Core.Inspection.Media.RequestThumbnail? thumbnails = null)
+        ApplyChosen apply, LibraryImages images, ReadLoadRanks ranks, LibraryUpdates updates, ModPageViewModel modPage, ModFilesViewModel files, TimeProvider time,
+        SwitchMod switchMod, ILogger<LibraryViewModel> logger,
+        FrogLock.Core.Inspection.Media.RequestThumbnail? thumbnails = null)
     {
         _updates = updates;
+        _switch = switchMod;
+        _logger = logger;
         _apply = apply;
         _images = images;
         _ranks = ranks;
@@ -73,11 +89,24 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         _operations = operations;
         _overlays = overlays;
         EntryFiles = entryFiles;
+        EntryFiles.PropertyChanged += OnEntryFilesChanged;
+        ModPage = modPage;
+        ModPage.PageRead += OnPageRead;
+        Files = files;
+        Files.ReviewRequested += package =>
+        {
+            if (SelectedRow is { } row)
+            {
+                ReviewFile(row.EntryId, package);
+            }
+        };
+        Files.UpdateRequested += _updates.OpenReview;
         _offersChanged = () => Show(_state.Snapshot);
         Filters = new FilterBarViewModel(NsfwFilter.Show, time, thumbnails, LibrarySorts);
         Filters.Changed += OnFiltersChanged;
         Filters.SortChanged += OnFiltersChanged;
         _updates.Changed += () => ShowStages(_state.Snapshot);
+        _updates.NotSaved += () => Notice = Strings.Library_CouldNotSave;
         Selection = new SelectionModel<LibraryRow>(Rows) { SingleSelect = false };
         Selection.SelectionChanged += (_, _) => OnSelectionChanged();
         Selection.PropertyChanged += (_, e) =>
@@ -162,6 +191,8 @@ public sealed partial class LibraryViewModel : ScreenViewModel
 
     public event Action<LibraryRow>? Moved;
 
+    internal event Action? FilesRequested;
+
     [ObservableProperty]
     public partial string? Announcement { get; private set; }
 
@@ -196,6 +227,10 @@ public sealed partial class LibraryViewModel : ScreenViewModel
 
     public EntryFilesViewModel EntryFiles { get; }
 
+    public ModPageViewModel ModPage { get; }
+
+    public ModFilesViewModel Files { get; }
+
     public ReplaceableCollection<LibraryRow> Rows { get; } = [];
 
     public SelectionModel<LibraryRow> Selection { get; }
@@ -227,7 +262,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasSelection), nameof(OrderText), nameof(PageUpdateText), nameof(ReviewExplanation), nameof(PageChooseReason), nameof(CanViewInExplore), nameof(ProfileText), nameof(MoveLayerText))]
+    [NotifyPropertyChangedFor(nameof(HasSelection), nameof(OrderText), nameof(PageUpdateText), nameof(ReviewExplanation), nameof(ReviewSpoken), nameof(Figures), nameof(CheckLine), nameof(ProfileText), nameof(MoveLayerText))]
     public partial LibraryRow? SelectedRow { get; set; }
 
     [ObservableProperty]
@@ -256,31 +291,40 @@ public sealed partial class LibraryViewModel : ScreenViewModel
 
     public string? PageUpdateText => SelectedRow is { Stage: UpdateStage.Available } ? EntryFiles.UpdateText : null;
 
+    public string? CheckLine => EntryFiles.CheckOutcome ?? (PageUpdateText is null ? EntryFiles.UpdateText : null);
+
+    public IReadOnlyList<StatsFigure> Figures => SelectedRow is { } row && EntryOf(row) is { } entry
+        ?
+        [
+            new(entry.Release?.Version ?? Strings.Common_Unnumbered, Strings.Common_Version),
+            new(row.Size, Strings.Library_FigureOnDisk),
+            new(Formats.Date(entry.ImportedAt), Strings.Library_FigureSince),
+            row.LoadNumber is { } place
+                ? new(Localized.Format(Strings.Library_PlaceOf, place, _rows.Values.Count(other => other.LoadNumber is not null)), Strings.Library_FigurePlace)
+                : new(RichText.Plain(Strings.Library_Deactivated), Strings.Library_FigurePlace, IsWord: true),
+        ]
+        : [];
+
+    private LibraryEntry? EntryOf(LibraryRow row) => _state.Snapshot.Entries.FirstOrDefault(entry => entry.Id == row.EntryId);
+
     public string? ProfileText => _state.Snapshot.Chosen is { } profile ? Localized.Format(Strings.Library_InProfile, profile.Name) : null;
 
     public string ReviewExplanation => Details is { Report: null } details && details.EntryId == SelectedRow?.EntryId
         ? details.OutcomeText
-        : Localized.Format(Strings.Library_ReviewExplanation, SelectedRow?.ReviewReason ?? Strings.Common_ReviewRequired);
+        : Localized.Format(Strings.Library_ReviewExplanation, (ReviewedFile is null ? SelectedRow?.ReviewReason : _reviewReason) ?? Strings.Common_ReviewRequired);
 
-    public string? PageChooseReason => SelectedRow is { NeedsApproval: false, ChooseReason: { } reason } ? reason : null;
+    public string ReviewSpoken => ReviewedFile is { } file ? $"{Localized.Format(Strings.Library_ReviewOfFile, file)}. {ReviewExplanation}" : ReviewExplanation;
 
-    public bool CanViewInExplore => SelectedRow?.Origin == EntryOrigin.GameBanana;
-
-    [RelayCommand]
-    private void ViewInExplore()
-    {
-        if (SelectedRow is { } row && _state.Snapshot.Entries.FirstOrDefault(entry => entry.Id == row.EntryId)?.Release is { } release)
-        {
-            _navigator.NavigateTo(new ModDetailRoute(release.Item));
-        }
-    }
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ReviewExplanation), nameof(ReviewSpoken))]
+    public partial string? ReviewedFile { get; private set; }
 
     public string? OrderText => SelectedRow?.ChosenAt is { } at
         ? Localized.Format(Strings.Library_PositionOf, at.Position + 1, _rows.Values.Count(row => row.ChosenAt?.Layer == at.Layer), (at.Layer == Layer.Global ? Strings.Common_InGlobal : Strings.Common_InTheProfile))
         : null;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ReviewExplanation))]
+    [NotifyPropertyChangedFor(nameof(ReviewExplanation), nameof(ReviewSpoken))]
     [NotifyCanExecuteChangedFor(nameof(ApproveCommand), nameof(KeepBlockedCommand))]
     public partial EntryDetails? Details { get; private set; }
 
@@ -330,9 +374,6 @@ public sealed partial class LibraryViewModel : ScreenViewModel
 
     public bool IsFilteredEmpty => _rows.Count > 0 && Rows.Count == 0;
 
-    public string Totals => string.Create(CultureInfo.InvariantCulture,
-        $"{_rows.Count} {(_rows.Count == 1 ? Strings.Common_Mod : Strings.Common_Mods)} · {ChosenCount} {(ChosenCount == 1 ? Strings.Library_Chosen3 : Strings.Library_Chosen)}");
-
     public Func<CancellationToken, Task<IReadOnlyList<string>>>? PickFiles { get; set; }
 
     public string? ImportReason => _isolation.ImportBlockedReason;
@@ -349,8 +390,6 @@ public sealed partial class LibraryViewModel : ScreenViewModel
 
     internal Task Loading { get; private set; } = Task.CompletedTask;
 
-    private int ChosenCount => _rows.Values.Count(row => row.IsChosen);
-
     protected override void OnActivated(CancellationToken loads)
     {
         _loads = loads;
@@ -362,6 +401,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         _frozen = null;
         AskMissing(_state.Snapshot);
         Show(_state.Snapshot);
+        ShowMod();
         _state.Refresh();
     }
 
@@ -404,6 +444,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         _state.PropertyChanged -= OnStateChanged;
         _installations.PropertyChanged -= OnInstallationChanged;
         EntryFiles.OffersChanged -= _offersChanged;
+        ShowMod();
         _updates.ForgetDone();
         Announcement = null;
     }
@@ -460,10 +501,17 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     [RelayCommand]
     private void ShowLoadOrder()
     {
+        var opened = IsPageOpen ? SelectedRow : null;
         LeaveOverlaps();
         IsListView = true;
         Filters.Sort = Filters.SortOptions.First(option => option.Value == BarSort.Default);
         IsPageOpen = false;
+
+        if (opened is not null && !Rows.Contains(opened))
+        {
+            ClearFilters();
+            SelectedRow = opened;
+        }
     }
 
     [RelayCommand]
@@ -587,13 +635,14 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         }
 
         var moved = 0;
+        var loads = _loads;
         _ownMoves++;
         try
         {
             ChosenLayers? chosen = null;
             for (var i = 0; i < rows.Count; i++)
             {
-                chosen = await _edit.ExecuteAsync(new MoveEntry(rows[i].EntryId, to(i).Layer, to(i).Position), _loads);
+                chosen = await _edit.ExecuteAsync(new MoveEntry(rows[i].EntryId, to(i).Layer, to(i).Position), loads);
                 moved++;
             }
 
@@ -613,42 +662,77 @@ public sealed partial class LibraryViewModel : ScreenViewModel
                 };
                 Announcement = _orderAnnouncement = Localized.Format(text, row.Name, number);
             }
-
-            _frozen = null;
-            await _apply.RequestAsync();
         }
-        catch (InvalidOperationException exception)
+        catch (OperationCanceledException) when (loads.IsCancellationRequested)
         {
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            var reason = ReasonOf(exception);
             Notice = moved == 0
-                ? Localized.Format(Strings.Order_TheOrderDidNotChange2, FailureTexts.Of(exception))
-                : Localized.Format(moved == 1 ? Strings.Library_MovedOnlyOne : Strings.Library_MovedOnly, moved, rows.Count, FailureTexts.Of(exception));
+                ? Localized.Format(Strings.Order_TheOrderDidNotChange2, reason)
+                : Localized.Format(moved == 1 ? Strings.Library_MovedOnlyOne : Strings.Library_MovedOnly, moved, rows.Count, reason);
             if (moved > 0)
             {
-                if (Announcement is not null && Announcement == _orderAnnouncement)
-                {
-                    Announcement = null;
-                }
-
-                _frozen = null;
-                await _apply.RequestAsync();
+                ForgetOrderAnnouncement();
             }
         }
-        finally
-        {
-            if (done is null)
-            {
-                SelectedRow = row;
-            }
 
-            _state.Refresh();
-            await _state.Refreshing;
-            _ownMoves--;
+        if (moved > 0)
+        {
+            _frozen = null;
+            await ApplyOrderAsync();
         }
 
         if (done is null)
         {
+            SelectedRow = row;
+        }
+
+        _state.Refresh();
+        await _state.Refreshing;
+        _ownMoves--;
+        if (done is null)
+        {
             Moved?.Invoke(row);
         }
+    }
+
+    private async Task ApplyOrderAsync()
+    {
+        try
+        {
+            await _apply.RequestAsync();
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            NotAppliedLog(_logger, exception);
+            Notice = Notice is { } said ? said + " " + Strings.Library_SavedNotApplied : Strings.Library_SavedNotApplied;
+            ForgetOrderAnnouncement();
+        }
+    }
+
+    private void ForgetOrderAnnouncement()
+    {
+        if (Announcement is not null && Announcement == _orderAnnouncement)
+        {
+            Announcement = null;
+        }
+    }
+
+    private string ReasonOf(Exception exception)
+    {
+        if (exception is InvalidOperationException)
+        {
+            return FailureTexts.Of(exception);
+        }
+
+        NotSavedLog(_logger, exception);
+        return Strings.Library_CouldNotSave;
     }
 
     [RelayCommand(AllowConcurrentExecutions = true)]
@@ -793,12 +877,72 @@ public sealed partial class LibraryViewModel : ScreenViewModel
 
     private bool CanKeepBlocked() => Details is { Report: not null, Trust: not TrustState.Rejected };
 
-    [RelayCommand]
-    private void ManageFiles()
+    public void ReviewFile(Guid entryId, Sha256 package)
     {
-        if (SelectedRow is { } row)
+        if (!IsPageOpen || SelectedRow?.EntryId != entryId)
         {
-            _overlays.Open(new FilePickerRoute(_state.Snapshot.Entries.FirstOrDefault(entry => entry.Id == row.EntryId)?.Release?.Item, row.EntryId));
+            Reveal(entryId);
+        }
+
+        if (IsPageOpen && SelectedRow is { } row && row.EntryId == entryId)
+        {
+            _reviewing = (entryId, package);
+            ReviewedFile = null;
+            Loading = LoadDetailsAsync(row);
+        }
+    }
+
+    private void CloseReview()
+    {
+        _reviewing = null;
+        ReviewedFile = null;
+    }
+
+    private void ShowMod()
+    {
+        var row = IsActive && IsPageOpen ? SelectedRow : null;
+        if (row?.EntryId == _shown)
+        {
+            return;
+        }
+
+        _shown = row?.EntryId;
+        if (row is null)
+        {
+            ModPage.Stop();
+            Files.Show(null, null);
+            return;
+        }
+
+        ModPage.Show(SeedOf(row));
+        Files.Show(row.EntryId, ModPage.Item, ModPage.Detail?.Profile);
+    }
+
+    private ModPageSeed SeedOf(LibraryRow row) => new(EntryOf(row)?.Release?.Item)
+    {
+        Name = row.Name,
+        Author = row.Author,
+        Tag = row.Tag,
+        HeroIcon = row.Hero is null ? null : row.HeroIcon,
+        Cover = row.Thumbnail,
+        Initials = row.Initials,
+        IsSound = row.IsSound,
+    };
+
+    private void OnPageRead(ModProfile page)
+    {
+        if (_shown is { } shown && page.Item.Id == ModPage.Item)
+        {
+            Files.Show(shown, ModPage.Item, page);
+        }
+    }
+
+    private void OnEntryFilesChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(EntryFilesViewModel.CheckOutcome) or nameof(EntryFilesViewModel.UpdateText))
+        {
+            OnPropertyChanged(nameof(PageUpdateText));
+            OnPropertyChanged(nameof(CheckLine));
         }
     }
 
@@ -899,8 +1043,39 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         ClearFilters();
         if (_rows.GetValueOrDefault(entryId) is { } row)
         {
-            OpenPage(row);
+            ShowPage(row);
         }
+    }
+
+    internal override object? Whereabouts => IsPageOpen ? SelectedRow?.EntryId : null;
+
+    internal override void ReturnToPlace(object? place)
+    {
+        if (place is not Guid entryId || _rows.GetValueOrDefault(entryId) is not { } row)
+        {
+            IsPageOpen = false;
+            return;
+        }
+
+        if (IsSelecting)
+        {
+            LeaveSelecting();
+        }
+
+        if (!Rows.Contains(row))
+        {
+            ClearFilters();
+        }
+
+        ShowPage(row);
+    }
+
+    internal override void ReturnToStart()
+    {
+        IsPageOpen = false;
+        LeaveSelecting();
+        Filters.Sort = Filters.SortOptions.First(option => option.Value == BarSort.Default);
+        ClearFilters();
     }
 
     private void LeaveSelecting()
@@ -919,16 +1094,27 @@ public sealed partial class LibraryViewModel : ScreenViewModel
             return;
         }
 
-        if (SelectedRow != target)
+        _navigator.NavigateTo(new LibraryRoute(), target.EntryId);
+    }
+
+    private void ShowPage(LibraryRow row)
+    {
+        if (SelectedRow != row)
         {
-            SelectedRow = target;
+            SelectedRow = row;
         }
 
         IsPageOpen = true;
     }
 
     [RelayCommand]
-    private void ClosePage() => IsPageOpen = false;
+    private void ClosePage()
+    {
+        if (!_navigator.GoBackTo(new LibraryRoute(), null))
+        {
+            IsPageOpen = false;
+        }
+    }
 
     [RelayCommand]
     private void ToggleSelecting()
@@ -946,12 +1132,16 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     private void SelectAllVisible() => Selection.SelectAll();
 
     [RelayCommand]
-    private Task UpdateRowAsync(LibraryRow? row) =>
-        (row ?? SelectedRow) is { } target ? _updates.UpdateAsync(target.EntryId) : Task.CompletedTask;
+    private Task UpdateRowAsync(LibraryRow? row) => (row ?? SelectedRow) is { } target ? UpdateAsync([target.EntryId]) : Task.CompletedTask;
 
     [RelayCommand]
-    private Task UpdateAllAsync() =>
-        _updates.UpdateAsync([.. _order.Select(id => _rows[id]).Where(row => row.Stage == UpdateStage.Available).Select(row => row.EntryId)]);
+    private Task UpdateAllAsync() => UpdateAsync([.. _order.Select(id => _rows[id]).Where(row => row.Stage == UpdateStage.Available).Select(row => row.EntryId)]);
+
+    private Task UpdateAsync(IReadOnlyList<Guid> entryIds)
+    {
+        Notice = null;
+        return _updates.UpdateAsync(entryIds);
+    }
 
     [RelayCommand]
     private void ForgetUpdates() => _updates.Forget();
@@ -968,11 +1158,15 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     [RelayCommand]
     private void PickSets(LibraryRow? row)
     {
-        if ((row ?? SelectedRow) is { } target)
+        OpenPage(row);
+        if (IsPageOpen)
         {
-            _overlays.Open(new FilePickerRoute(_state.Snapshot.Entries.FirstOrDefault(entry => entry.Id == target.EntryId)?.Release?.Item, target.EntryId));
+            FilesRequested?.Invoke();
         }
     }
+
+    [RelayCommand]
+    private void SeeFiles() => FilesRequested?.Invoke();
 
     [RelayCommand]
     private void RemoveShown()
@@ -1012,7 +1206,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
             present.Add(entry.Id);
             if (!_rows.TryGetValue(entry.Id, out var row))
             {
-                row = new LibraryRow(entry.Id, entry.Name, entry.Sets.Sum(set => set.Size))
+                row = new LibraryRow(entry.Id, entry.Name)
                 {
                     Origin = entry.Release is null ? EntryOrigin.Local : EntryOrigin.GameBanana,
                     IsSound = entry.Release?.Item.Section == CatalogSection.Sound,
@@ -1028,6 +1222,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
                 }
             }
 
+            row.Bytes = entry.Sets.Sum(set => set.Size);
             row.ChangedAt = entry.Release?.InstalledAt ?? entry.ImportedAt;
             var before = row.CannotChoose;
             row.Update(snapshot.Facts.GetValueOrDefault(entry.Id), snapshot.ObservedAt, snapshot.IsWriting);
@@ -1070,7 +1265,6 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         OnPropertyChanged(nameof(CanArrange));
         OnPropertyChanged(nameof(NoModsText));
         OnPropertyChanged(nameof(ActivateInText));
-        OnPropertyChanged(nameof(Totals));
         OnPropertyChanged(nameof(OrderText));
         if (SelectedRow is { } selected && _rows.ContainsKey(selected.EntryId))
         {
@@ -1105,6 +1299,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         OnPropertyChanged(nameof(IsUpdating));
         OnPropertyChanged(nameof(UpdatingText));
         OnPropertyChanged(nameof(PageUpdateText));
+        OnPropertyChanged(nameof(CheckLine));
         RefreshTabs();
     }
 
@@ -1254,9 +1449,38 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         ShowRows();
     }
 
+    partial void OnIsPageOpenChanged(bool value)
+    {
+        if (!value)
+        {
+            ShowRows();
+        }
+
+        ShowMod();
+        if (!value)
+        {
+            ModPage.Show(null);
+        }
+
+        if (!value && _reviewing is not null)
+        {
+            CloseReview();
+            Loading = LoadDetailsAsync(SelectedRow);
+        }
+    }
+
     partial void OnSelectedRowChanged(LibraryRow? value)
     {
         EntryFiles.Show(value?.EntryId);
+        if (!_quiet)
+        {
+            ShowMod();
+            if (_reviewing?.Entry != value?.EntryId)
+            {
+                CloseReview();
+            }
+        }
+
         Loading = LoadDetailsAsync(value);
         if (_syncing)
         {
@@ -1292,26 +1516,48 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     private async Task RunAsync(BulkAction action, IReadOnlyList<(Guid EntryId, string Name)> targets, bool retry = false)
     {
         IsBusy = true;
+        Notice = null;
         try
         {
-            var ranks = action == BulkAction.Activate ? await _ranks.ExecuteAsync(CancellationToken.None) : null;
+            var (ranks, unread) = action == BulkAction.Activate ? await RanksAsync() : default;
             var failures = new Dictionary<Guid, string?>(targets.Count);
             foreach (var target in targets)
             {
-                failures[target.EntryId] = await FailureOfAsync(action, target.EntryId, ranks?.Activate(target.EntryId));
+                failures[target.EntryId] = unread ?? await FailureOfAsync(action, target.EntryId, ranks?.Activate(target.EntryId));
             }
 
             var results = targets.Select(target => new BulkItemResult(target.EntryId, target.Name, failures[target.EntryId])).ToList();
             Outcome = retry && Outcome is { } previous ? previous.Merge(results) : new BulkOutcome(action, results);
-            if (action != BulkAction.Approve)
+            if (action != BulkAction.Approve && results.Any(item => item.Succeeded))
             {
                 await _apply.RequestAsync();
             }
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            NotAppliedLog(_logger, exception);
+            Notice = Strings.Library_SavedNotApplied;
         }
         finally
         {
             IsBusy = false;
             _state.Refresh();
+        }
+    }
+
+    private async Task<(LoadRanks? Ranks, string? Unread)> RanksAsync()
+    {
+        try
+        {
+            return (await _ranks.ExecuteAsync(CancellationToken.None), null);
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            return (null, ReasonOf(exception));
         }
     }
 
@@ -1376,14 +1622,29 @@ public sealed partial class LibraryViewModel : ScreenViewModel
             return;
         }
 
+        var loads = _loads;
         try
         {
-            await _details.DecideAsync(report, verdict, _loads);
+            await _details.DecideAsync(report, verdict, loads);
             Notice = null;
+            if (_reviewing?.Package == report.Artifact)
+            {
+                CloseReview();
+            }
         }
-        catch (InvalidOperationException exception)
+        catch (OperationCanceledException) when (loads.IsCancellationRequested)
+        {
+            return;
+        }
+        catch (FailureException exception)
         {
             Notice = FailureTexts.Of(exception);
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            Notice = Localized.Format(Strings.Library_DecisionNotChanged, ReasonOf(exception));
         }
 
         _state.Refresh();
@@ -1393,42 +1654,15 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         }
     }
 
-    private async void OnChosenToggled(LibraryRow row, bool chosen)
-    {
-        await (Toggling = ToggleAsync(Toggling, row, chosen));
-    }
+    private void OnChosenToggled(LibraryRow row, bool chosen) => Toggling = SwitchAsync(row, chosen);
 
-    private async Task ToggleAsync(Task before, LibraryRow row, bool chosen)
+    private async Task SwitchAsync(LibraryRow row, bool chosen)
     {
-        await before.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing | ConfigureAwaitOptions.ContinueOnCapturedContext);
-        if (!await RunOrderAsync(chosen ? (await _ranks.ExecuteAsync(CancellationToken.None)).Activate(row.EntryId) : new DeactivateEntry(row.EntryId)))
+        var result = await _switch.ExecuteAsync(row.EntryId, chosen);
+        Notice = result.Notice;
+        if (!result.IsSaved)
         {
             row.Revert(!chosen);
-        }
-    }
-
-    private async Task<bool> RunOrderAsync(DraftOrder order)
-    {
-        try
-        {
-            await _edit.ExecuteAsync(order, CancellationToken.None);
-            Notice = null;
-            await _apply.RequestAsync();
-            return true;
-        }
-        catch (EntryNotChoosableException exception)
-        {
-            Notice = FailureTexts.Of(exception);
-            return false;
-        }
-        catch (InvalidOperationException exception)
-        {
-            Notice = Localized.Format(Strings.Library_YourSelectionWasNotChanged, FailureTexts.Of(exception));
-            return false;
-        }
-        finally
-        {
-            _state.Refresh();
         }
     }
 
@@ -1481,15 +1715,22 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         if (sender == SelectedRow && e.PropertyName is nameof(LibraryRow.ReviewReason) or nameof(LibraryRow.Stage) or nameof(LibraryRow.CannotChoose) or nameof(LibraryRow.IsChosen))
         {
             OnPropertyChanged(nameof(ReviewExplanation));
-            OnPropertyChanged(nameof(PageChooseReason));
+            OnPropertyChanged(nameof(ReviewSpoken));
             OnPropertyChanged(nameof(PageUpdateText));
+            OnPropertyChanged(nameof(CheckLine));
+        }
+
+        if (sender is LibraryRow row && row.EntryId == _shown
+            && e.PropertyName is nameof(LibraryRow.Thumbnail) or nameof(LibraryRow.Hero) or nameof(LibraryRow.HeroIcon) or nameof(LibraryRow.Kind) or nameof(LibraryRow.Author))
+        {
+            ModPage.Show(SeedOf(row));
         }
     }
 
     private void ShowRows()
     {
         _frozen ??= _rows.Values.ToDictionary(row => row.EntryId, row => (row.IsChosen, row.ChosenAt));
-        var visible = Query.Apply(_order.Select(id => _rows[id]), _frozen, sortsNow: IsListView);
+        var visible = Query.Apply(_order.Select(id => _rows[id]), _frozen, sortsNow: IsListView, open: IsPageOpen ? SelectedRow : null);
         for (var i = 0; i < visible.Count; i++)
         {
             visible[i].Position = i + 1;
@@ -1535,6 +1776,8 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         {
             SelectedRow = current;
         }
+
+        ShowMod();
     }
 
     private void ShowPlaces(IReadOnlyList<LibraryRow> visible)
@@ -1555,6 +1798,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
             off.StartsDeactivated = true;
         }
 
+        OnPropertyChanged(nameof(Figures));
         LibraryRow? previous = null;
         foreach (var row in visible.Where(row => reorder && row.ChosenAt is not null))
         {
@@ -1607,7 +1851,8 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     private async Task LoadDetailsAsync(LibraryRow? row)
     {
         var request = ++_detailsRequest;
-        (Guid Entry, Guid? Profile, bool Chosen)? context = row is null ? null : (row.EntryId, _state.Snapshot.Chosen?.Id, row.IsChosen);
+        var reviewing = _reviewing?.Package;
+        (Guid Entry, Guid? Profile, bool Chosen, Sha256? Reviewing)? context = row is null ? null : (row.EntryId, _state.Snapshot.Chosen?.Id, row.IsChosen, reviewing);
         if (_detailsContext != context)
         {
             _detailsContext = context;
@@ -1620,10 +1865,28 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         }
 
         var activate = row.IsChosen ? null : (await _ranks.ExecuteAsync(_loads)).Activate(row.EntryId);
-        var details = await Task.Run(() => _details.Read(row.EntryId, activate), _loads);
-        if (request == _detailsRequest && SelectedRow == row && !_loads.IsCancellationRequested)
+        var (details, file, reason) = await Task.Run(() => (_details.Read(row.EntryId, activate, reviewing),
+            reviewing is null ? null : Files.NameOf(row.EntryId, reviewing), reviewing is null ? null : _details.ReviewReasonOf(row.EntryId, reviewing)), _loads);
+        if (request != _detailsRequest || SelectedRow != row || _loads.IsCancellationRequested)
         {
-            Details = details;
+            return;
         }
+
+        if (reviewing is not null && details is null)
+        {
+            CloseReview();
+            await LoadDetailsAsync(row);
+            return;
+        }
+
+        _reviewReason = reason;
+        Details = details;
+        ReviewedFile = file;
     }
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "No se pudo guardar un cambio de Mis mods")]
+    private static partial void NotSavedLog(ILogger logger, Exception exception);
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "El orden quedó guardado, pero no se pudo pedir que se aplique")]
+    private static partial void NotAppliedLog(ILogger logger, Exception exception);
 }

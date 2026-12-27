@@ -66,13 +66,10 @@ public sealed class MatchHistory
     public IReadOnlyList<double> Form()
     {
         var chronological = Matches.Take(FormSpan + FormWindow - 1).Reverse().ToList();
-        var start = Math.Max(0, chronological.Count - FormSpan);
         var form = new List<double>();
-        for (var i = start; i < chronological.Count; i++)
+        for (var from = 0; from + FormWindow <= chronological.Count; from++)
         {
-            var from = Math.Max(0, i - FormWindow + 1);
-            var span = chronological.Skip(from).Take(i - from + 1).ToList();
-            form.Add(span.Count(match => match.Won) / (double)span.Count);
+            form.Add(chronological.Skip(from).Take(FormWindow).Count(match => match.Won) / (double)FormWindow);
         }
 
         return form;
@@ -112,7 +109,7 @@ public sealed class MatchHistory
     public PeriodAverages Averages() => Count == 0
         ? new PeriodAverages(0, 0, 0, 0, 0)
         : new PeriodAverages(Matches.Average(match => match.Kills), Matches.Average(match => match.Deaths), Matches.Average(match => match.Assists),
-            Matches.Sum(match => match.Souls) / Math.Max(1e-9, TimePlayed.TotalMinutes), Matches.Average(match => match.LastHits));
+            Matches.Sum(match => (long)match.Souls) / Math.Max(1e-9, TimePlayed.TotalMinutes), Matches.Average(match => match.LastHits));
 }
 
 public sealed record SessionPosition(int Position, bool AndLater, int Matches, int Wins)

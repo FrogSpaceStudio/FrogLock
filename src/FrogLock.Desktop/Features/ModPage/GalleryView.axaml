@@ -1,0 +1,99 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             xmlns:page="using:FrogLock.Desktop.Features.ModPage"
+             x:Class="FrogLock.Desktop.Features.ModPage.GalleryView"
+             x:DataType="page:ModPageViewModel"
+             FontFamily="{DynamicResource StatsFamily}">
+  <UserControl.Styles>
+    <StyleInclude Source="avares://FrogLock.Desktop/Features/ModPage/ModPageStyles.axaml" />
+    <Style Selector="Border.hero-media">
+      <Setter Property="Background" Value="{DynamicResource StatsRowBrush}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusStatsRow}" />
+      <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <Style Selector="Border.hero-media TextBlock.initials">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeStatsBig}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.gallery-arrow">
+      <Setter Property="Width" Value="{DynamicResource GalleryArrowSize}" />
+      <Setter Property="Height" Value="{DynamicResource GalleryArrowSize}" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Margin" Value="{DynamicResource GalleryArrowInset}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="Background" Value="{DynamicResource MediaPlateBrush}" />
+    </Style>
+    <Style Selector="Button.gallery-arrow:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource DimmedOpacity}" />
+    </Style>
+    <Style Selector="Border.gallery-counter">
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+      <Setter Property="Margin" Value="{DynamicResource GalleryArrowInset}" />
+    </Style>
+    <Style Selector="ListBox#GalleryStrip ListBoxItem" x:DataType="page:GalleryImage">
+      <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
+    </Style>
+  </UserControl.Styles>
+
+  <Border Name="GalleryRegion" Classes="card">
+    <StackPanel Spacing="{DynamicResource Space2}" VerticalAlignment="Top">
+      <Border Classes="hero-media">
+        <Panel>
+          <controls:ImageSlot Source="{Binding SelectedImage.Thumbnail}" Ratio="{StaticResource CardMediaRatio}" AutomationProperties.AccessibilityView="Raw">
+            <Panel>
+              <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="{DynamicResource Space2}" Margin="{DynamicResource GalleryWordsInset}"
+                          IsVisible="{Binding HeroPlaceholder, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <Viewbox Classes="glyph" HorizontalAlignment="Center">
+                  <Path Data="{DynamicResource IconPicture}" />
+                </Viewbox>
+                <TextBlock Classes="line muted" Text="{Binding HeroPlaceholder}" TextWrapping="Wrap" TextAlignment="Center" />
+              </StackPanel>
+              <Panel IsVisible="{Binding HeroPlaceholder, Converter={x:Static ObjectConverters.IsNull}}">
+                <TextBlock Classes="initials" Text="{Binding Initials}" IsVisible="{Binding !IsSound}" />
+                <Viewbox Classes="glyph large" HorizontalAlignment="Center" IsVisible="{Binding IsSound}"><Path Data="{DynamicResource IconNote}" /></Viewbox>
+              </Panel>
+            </Panel>
+          </controls:ImageSlot>
+          <controls:ImageSlot Source="{Binding HeroPreview}" Ratio="{StaticResource CardMediaRatio}" AutomationProperties.AccessibilityView="Raw" />
+          <controls:ImageSlot Source="{Binding Hero}" Ratio="{StaticResource CardMediaRatio}" AutomationProperties.AccessibilityView="Raw" />
+          <Button Name="PreviousImageButton" Theme="{DynamicResource FlatButton}" Classes="gallery-arrow" HorizontalAlignment="Left" Command="{Binding PreviousImageCommand}"
+                  IsVisible="{Binding HasGallery}" AutomationProperties.Name="{x:Static loc:Strings.ModDetail_PreviousImage}">
+            <Viewbox Classes="glyph on-media"><Path Data="{DynamicResource IconBack}" /></Viewbox>
+          </Button>
+          <Button Name="NextImageButton" Theme="{DynamicResource FlatButton}" Classes="gallery-arrow" HorizontalAlignment="Right" Command="{Binding NextImageCommand}"
+                  IsVisible="{Binding HasGallery}" AutomationProperties.Name="{x:Static loc:Strings.ModDetail_NextImage}">
+            <Viewbox Classes="glyph on-media"><Path Data="{DynamicResource IconChevronRight}" /></Viewbox>
+          </Button>
+          <Border Classes="media-plate gallery-counter" IsVisible="{Binding HasGallery}" AutomationProperties.AccessibilityView="Raw">
+            <TextBlock Text="{Binding ImageCounter}" />
+          </Border>
+        </Panel>
+      </Border>
+      <ListBox Name="GalleryStrip" Theme="{DynamicResource GalleryStrip}" ItemsSource="{Binding Gallery}" SelectedItem="{Binding SelectedImage}"
+               IsVisible="{Binding HasGallery}" Margin="{DynamicResource GalleryStripOutdent}" AutomationProperties.Name="{Binding GalleryName}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="page:GalleryImage">
+            <controls:ImageSlot Source="{Binding Thumbnail}" AutomationProperties.Name="{Binding Name}">
+              <Viewbox Classes="glyph small" HorizontalAlignment="Center"><Path Data="{DynamicResource IconPicture}" /></Viewbox>
+            </controls:ImageSlot>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <Border Name="StripRoom" Height="{DynamicResource GalleryThumbHeight}" Margin="{DynamicResource GalleryStripRoom}">
+        <Border.IsVisible>
+          <MultiBinding Converter="{x:Static BoolConverters.And}">
+            <Binding Path="KeepsPageRoom" />
+            <Binding Path="!HasGallery" />
+          </MultiBinding>
+        </Border.IsVisible>
+      </Border>
+    </StackPanel>
+  </Border>
+</UserControl>

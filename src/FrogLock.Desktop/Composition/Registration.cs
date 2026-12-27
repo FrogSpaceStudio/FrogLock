@@ -4,6 +4,7 @@ using FrogLock.Core.AppUpdate;
 using FrogLock.Core.Catalog;
 using FrogLock.Core.Common;
 using FrogLock.Core.Deployment;
+using FrogLock.Core.Deployment.ConfigFiles;
 using FrogLock.Core.Deployment.Drift;
 using FrogLock.Core.Deployment.ForeignContent;
 using FrogLock.Core.Deployment.GameInfo;
@@ -20,18 +21,25 @@ using FrogLock.Core.Library.Dependencies;
 using FrogLock.Core.Library.Overlaps;
 using FrogLock.Core.Library.Updates;
 using FrogLock.Core.Operations;
+using FrogLock.Core.Personalization.Autoexec;
+using FrogLock.Core.Personalization.Performance;
+using FrogLock.Core.Preview;
 using FrogLock.Core.Profiles;
 using FrogLock.Core.Settings;
 using FrogLock.Core.Stats;
 using FrogLock.Core.Store;
 using FrogLock.Desktop.Controls;
 using FrogLock.Desktop.Features.Activity;
+using FrogLock.Desktop.Features.Config;
 using FrogLock.Desktop.Features.Explore;
 using FrogLock.Desktop.Features.FilePicker;
+using FrogLock.Desktop.Features.Home;
 using FrogLock.Desktop.Features.Launch;
 using FrogLock.Desktop.Features.Library;
 using FrogLock.Desktop.Features.Migration;
 using FrogLock.Desktop.Features.ModDetail;
+using FrogLock.Desktop.Features.ModFiles;
+using FrogLock.Desktop.Features.ModPage;
 using FrogLock.Desktop.Features.Onboarding;
 using FrogLock.Desktop.Features.PlanReview;
 using FrogLock.Desktop.Features.Profiles;
@@ -56,7 +64,9 @@ using FrogLock.Infrastructure.Library;
 using FrogLock.Infrastructure.Operations;
 using FrogLock.Infrastructure.OtherManagers;
 using FrogLock.Infrastructure.Persistence;
+using FrogLock.Infrastructure.Personalization;
 using FrogLock.Infrastructure.Platform;
+using FrogLock.Infrastructure.Preview;
 using FrogLock.Infrastructure.Profiles;
 using FrogLock.Infrastructure.Settings;
 using FrogLock.Infrastructure.Stats;
@@ -144,8 +154,18 @@ internal static partial class Registration
         services.AddSingleton<IImageSource>(provider => new GameBananaImages(provider.GetRequiredKeyedService<BoundedHttpClient>(ImagesClient),
             provider.GetRequiredService<ILogger<GameBananaImages>>()));
 
+        services.AddKeyedSingleton(SoundsClient, (provider, _) => new BoundedHttpClient(new HostAllowlist(GameBananaSounds.Hosts),
+            RequestBudget.Conservative(provider.GetRequiredService<TimeProvider>()), UserAgent.Of(typeof(Registration).Assembly), HttpLimits.Default,
+            RetryPolicy.Default, provider.GetRequiredService<TimeProvider>(), provider.GetRequiredService<ILogger<BoundedHttpClient>>(),
+            provider.GetRequiredKeyedService<HttpMessageHandler>(GameBananaTransport)));
+        services.AddSingleton<ISoundSource>(provider => new GameBananaSounds(provider.GetRequiredKeyedService<BoundedHttpClient>(SoundsClient),
+            provider.GetRequiredService<ILogger<GameBananaSounds>>()));
+        services.AddSingleton<GetSoundSample>();
+
         services.AddSingleton<CatalogSnapshots>();
+        services.AddSingleton<ReadCollectionHeroes>();
         services.AddSingleton<SearchCatalog>();
+        services.AddSingleton<GetTrends>();
         services.AddSingleton<ComplementSearch>();
         services.AddSingleton<SyncCatalog>();
         services.AddSingleton<GetModDetail>();
@@ -166,6 +186,8 @@ internal static partial class Registration
     internal const string DownloadsClient = "GameBanana.Downloads";
 
     internal const string ImagesClient = "GameBanana.Images";
+
+    internal const string SoundsClient = "GameBanana.Sounds";
 
     public static IServiceCollection AddOperations(this IServiceCollection services)
     {
@@ -261,6 +283,7 @@ internal static partial class Registration
         services.AddSingleton<DecideTrust>();
         services.AddSingleton<IsolationState>();
         AddThumbnails(services, paths, MediaContainer(containerName));
+        AddSounds(services, MediaContainer(containerName));
         return services;
     }
 
@@ -281,6 +304,22 @@ internal static partial class Registration
                 settings.Allows(DataFlow.GameBananaImages) ? null : new Failure(FailureCode.ImagesConsentDenied));
         });
         services.AddSingleton<RequestThumbnail>();
+    }
+
+    private static void AddSounds(IServiceCollection services, string mediaContainer)
+    {
+        services.AddSingleton<ISoundWorker>(provider => new SoundWorkerClient(
+            new SoundWorkerOptions { WorkerDirectory = Path.Combine(AppContext.BaseDirectory, "worker"), ContainerName = mediaContainer },
+            provider.GetRequiredService<TimeProvider>(), provider.GetRequiredService<ILogger<SoundWorkerClient>>()));
+        services.AddSingleton<ISoundOutput, SoundOutputWindows>();
+        services.AddSingleton(provider =>
+        {
+            var settings = provider.GetRequiredService<CurrentSettings>();
+            return new SoundOptions(() =>
+                settings.Allows(DataFlow.GameBananaSounds) ? null : new Failure(FailureCode.SoundsConsentDenied));
+        });
+        services.AddSingleton<PrepareSound>();
+        services.AddSingleton<SoundPlayer>();
     }
 
     public static IServiceCollection AddLibrary(this IServiceCollection services)
@@ -314,7 +353,8 @@ internal static partial class Registration
                 throw;
             }
 
-            await provider.GetRequiredService<ActivateDownloaded>().ExecuteAsync(entry.Id, cancellationToken).ConfigureAwait(false);
+            var arrived = provider.GetRequiredService<IDownloadStore>().Find(job)?.Source.File;
+            await provider.GetRequiredService<ActivateDownloaded>().ExecuteAsync(entry.Id, arrived, cancellationToken).ConfigureAwait(false);
         }));
         services.AddSingleton(provider => new CheckApproval(
             provider.GetRequiredService<IInspectionStore>(), provider.GetRequiredService<IPackageWorker>().Inspector));
@@ -361,8 +401,9 @@ internal static partial class Registration
         services.AddSingleton<ProbeGameState>();
         services.AddSingleton(provider => new EvaluateCapabilities(provider.GetRequiredService<IGameFolderProbe>(),
             provider.GetRequiredService<IFileSystemProbe>(), provider.GetRequiredService<ProbeGameState>(), provider.GetRequiredService<TimeProvider>(),
-            provider.GetRequiredService<IInstallationStore>().RealInstallationWrites));
+            provider.GetRequiredService<IInstallationStore>().RealInstallationWrites, provider.GetRequiredService<IInstallationStore>().ConfigWrites));
         services.AddSingleton<DecideRealInstallationWrites>();
+        services.AddSingleton<DecideConfigWrites>();
         services.AddSingleton<SelectInstallation>();
         services.AddSingleton<InstallationState>();
         return services;
@@ -379,9 +420,7 @@ internal static partial class Registration
         services.AddSingleton<RenameProfile>();
         services.AddSingleton<ChooseProfile>();
         services.AddSingleton<DeleteProfile>();
-        services.AddSingleton<RevertToRevision>();
         services.AddSingleton<ApplyModUpdate>();
-        services.AddSingleton<CompareRevisions>();
         services.AddSingleton<ReadInGameProfile>();
         services.AddSingleton<EditDraft>();
         services.AddSingleton<SaveRevision>();
@@ -414,6 +453,17 @@ internal static partial class Registration
             var apply = new ApplyDeployment(tree, journal, installationLock, store, receipts, writes, time);
             var planner = provider.GetRequiredService<DeploymentPlanner>();
             var mounts = new ReapplyMounts(apply);
+            var configWrites = provider.GetRequiredService<IInstallationStore>().ConfigWrites();
+            var configTree = new ManagedTree(citadel, store.PathOf, configWrites);
+            var configJournal = new JournalFile(citadel, configWrites);
+            var configLock = new InstallationLock(configWrites);
+            var commands = provider.GetRequiredService<IAutoexecStore>();
+            var conVars = provider.GetRequiredService<IConVarStore>();
+            var performance = provider.GetRequiredService<IPerformanceStore>();
+            var probe = provider.GetRequiredService<ProbeGameState>();
+            GameRunState ProbeGame() => probe.Execute(installation);
+            var replaceConfig = new ReplaceConfigFile(configTree, configTree, configJournal, configLock, store, writes, time);
+            var recoverConfig = new RecoverConfigFiles(configTree, configTree, configJournal, configLock, store, writes, time, ProbeGame);
             return new InstallationPorts(
                 tree,
                 journal,
@@ -426,6 +476,12 @@ internal static partial class Registration
                 Launch = new LaunchGame(provider.GetRequiredService<IGameLauncher>(), journal, new DetectDrift(tree, time), planner, mounts, tree, time),
                 Remount = new CompleteRemount(tree, tree, planner, mounts),
                 Remounts = tree,
+                Autoexec = new AutoexecPorts(
+                    new ReadAutoexec(commands, configTree), new SaveAutoexec(commands, writes, configTree, replaceConfig, recoverConfig)),
+                ConVars = new ConVarsPorts(
+                    new ReadConVars(conVars, performance, configTree, PerformanceCatalog.FindConfig, () => SteamInfReader.ReadVersion(citadel)),
+                    new SaveConVars(conVars, performance, writes, configTree, replaceConfig, recoverConfig, ProbeGame)),
+                RecoverConfig = recoverConfig,
             };
         });
         services.AddSingleton<ReviewedPlans>();
@@ -456,6 +512,25 @@ internal static partial class Registration
         services.AddSingleton<RemountOnClose>();
         services.AddSingleton(provider => new QueuedWork(OperationKind.Launch, provider.GetRequiredService<LaunchWork>().ExecuteAsync));
         services.AddSingleton(provider => new QueuedWork(OperationKind.Remount, provider.GetRequiredService<RemountWork>().ExecuteAsync));
+        return services;
+    }
+
+    public static IServiceCollection AddConfig(this IServiceCollection services)
+    {
+        services.AddSingleton<IAutoexecStore, SqliteAutoexecStore>();
+        services.AddSingleton<EditAutoexec>();
+        services.AddSingleton<AutoexecWork>();
+        services.AddSingleton<AutoexecState>();
+        services.AddSingleton<IConVarStore, SqliteConVarStore>();
+        services.AddSingleton<EditConVars>();
+        services.AddSingleton<IPerformanceStore, SqlitePerformanceStore>();
+        services.AddSingleton(provider => new EditPerformance(
+            provider.GetRequiredService<IPerformanceStore>(), provider.GetRequiredService<IWriteBatch>(), PerformanceCatalog.FindConfig));
+        services.AddSingleton<ConVarsWork>();
+        services.AddSingleton<ConVarsState>();
+        services.AddSingleton<ConfigViewModel>();
+        services.AddSingleton(provider => new QueuedWork(OperationKind.Autoexec, provider.GetRequiredService<AutoexecWork>().ExecuteAsync));
+        services.AddSingleton(provider => new QueuedWork(OperationKind.ConVars, provider.GetRequiredService<ConVarsWork>().ExecuteAsync));
         return services;
     }
 
@@ -497,7 +572,7 @@ internal static partial class Registration
             provider.GetRequiredService<TimeProvider>()));
         services.AddSingleton(provider => new InstallAppUpdate(provider.GetRequiredService<GitHubReleases>(), new QuietSetup(), provider.GetRequiredService<CurrentSettings>()));
         services.AddSingleton(provider => new AppUpdateState(provider.GetRequiredService<CheckForAppUpdate>(),
-            provider.GetRequiredService<InstallAppUpdate>(), InstalledVersion(),
+            provider.GetRequiredService<InstallAppUpdate>(), provider.GetRequiredService<CurrentSettings>(), InstalledVersion(),
             () => provider.GetRequiredService<GameContextViewModel>().UpdateGate,
             () => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
                 (Avalonia.Application.Current?.ApplicationLifetime as Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime)?.Shutdown()),
@@ -531,6 +606,9 @@ internal static partial class Registration
                 provider.GetRequiredService<IInspectionStore>(), provider.GetRequiredService<IWriteBatch>(),
                 new ThumbnailOptions(() => settings.Allows(DataFlow.DeadlockApiStats) ? null : new Failure(FailureCode.ImagesConsentDenied)));
         });
+        services.AddSingleton<IHeroRosterStore>(provider => new HeroRosterFile(provider.GetRequiredService<AppPaths>().Root,
+            provider.GetRequiredService<ILogger<HeroRosterFile>>()));
+        services.AddSingleton<GetHeroRoster>();
         services.AddSingleton<FindLocalAccounts>();
         services.AddSingleton<NameAccounts>();
         services.AddSingleton<SearchPlayers>();
@@ -538,6 +616,7 @@ internal static partial class Registration
         services.AddSingleton<ReadStatsOverview>();
         services.AddSingleton<ReadPopulation>();
         services.AddSingleton<ReadMatch>();
+        services.AddSingleton<ReadAbilities>();
         services.AddSingleton<ReadHeroDetail>();
         services.AddSingleton<ReadPeers>();
         services.AddSingleton(provider => new StatsImages(provider.GetKeyedService<RequestThumbnail>(StatsThumbnails)));
@@ -565,15 +644,16 @@ internal static partial class Registration
             PlanReviewRoute => provider.GetRequiredService<PlanReviewViewModel>(),
             RecoveryRoute => provider.GetRequiredService<RecoveryViewModel>(),
             ProfileSwitchRoute => provider.GetRequiredService<ProfileSwitchViewModel>(),
+            ProfileDeleteRoute deletion => new ProfileDeleteViewModel(deletion, provider.GetRequiredService<Overlays>()),
             LaunchConfirmRoute launch => new LaunchConfirmViewModel(launch, provider.GetRequiredService<Overlays>()),
             CollectionDownloadRoute collection => ActivatorUtilities.CreateInstance<CollectionDownloadViewModel>(provider, collection),
-            FilePickerRoute picker => ActivatorUtilities.CreateInstance<FilePickerViewModel>(provider, picker),
             UpdateReviewRoute review => new UpdateReviewViewModel(review, provider.GetRequiredService<ILibraryStore>(),
                 provider.GetRequiredService<IDownloadStore>(), provider.GetRequiredService<IInspectionStore>(),
                 provider.GetRequiredService<IPackageWorker>(), provider.GetRequiredService<UpdateChecks>(),
                 provider.GetRequiredService<InstallFromProvider>(), provider.GetRequiredService<DecideTrust>(),
                 provider.GetRequiredService<ApplyModUpdate>(), provider.GetRequiredService<KeepCurrentFiles>(),
-                provider.GetRequiredService<AppState>(), provider.GetRequiredService<Overlays>()),
+                provider.GetRequiredService<AppState>(), provider.GetRequiredService<Overlays>(),
+                provider.GetRequiredService<ILogger<UpdateReviewViewModel>>()),
             _ => throw new ArgumentOutOfRangeException(nameof(route), route, "Superpuesto sin pantalla registrada."),
         }));
         services.AddSingleton(provider => new GameContextViewModel(
@@ -584,8 +664,16 @@ internal static partial class Registration
             provider.GetService<ChooseProfile>(),
             provider.GetService<OperationQueue>(),
             provider.GetService<LaunchRequests>(),
-            provider.GetService<ApplyChosen>()));
+            provider.GetService<ApplyChosen>(),
+            provider.GetService<AutoexecState>(),
+            provider.GetService<ConVarsState>()));
+        services.AddSingleton<HomeStatus>();
+        services.AddSingleton<HomeViewModel>();
         services.AddSingleton<EntryFilesViewModel>();
+        services.AddTransient<ModFilesViewModel>();
+        services.AddTransient<ModPageViewModel>();
+        services.AddSingleton<DownloadRecommended>();
+        services.AddSingleton<SwitchMod>();
         services.AddSingleton<LibraryViewModel>();
         services.AddSingleton<ExploreViewModel>();
         services.AddSingleton<ActivityViewModel>();
@@ -596,22 +684,24 @@ internal static partial class Registration
         services.AddTransient<RecoveryViewModel>();
         services.AddSingleton<INavigator>(provider => new Navigator(route => route switch
         {
+            HomeRoute => provider.GetRequiredService<HomeViewModel>(),
             LibraryRoute => provider.GetRequiredService<LibraryViewModel>(),
             ExploreRoute => provider.GetRequiredService<ExploreViewModel>(),
             CollectionRoute opened => ActivatorUtilities.CreateInstance<CollectionViewModel>(provider, opened.Item),
-            ModDetailRoute detail => new ModDetailViewModel(detail.Item, provider.GetRequiredService<GetModDetail>(),
-                provider.GetRequiredService<CatalogAccess>(), provider.GetRequiredService<INavigator>(),
+            ModDetailRoute detail => new ModDetailViewModel(detail.Item, provider.GetRequiredService<ModPageViewModel>(), provider.GetRequiredService<INavigator>(),
                 provider.GetRequiredService<InstallFromProvider>(), provider.GetRequiredService<CurrentSettings>(),
                 provider.GetRequiredService<AppState>(), provider.GetService<IsolationState>(),
                 provider.GetRequiredService<Overlays>(), provider.GetRequiredService<UpdateChecks>(), provider.GetRequiredService<ResolveRequirements>(),
-                provider.GetService<RequestThumbnail>(), provider.GetRequiredService<GetCardFacts>(), provider.GetRequiredService<GetModUpdates>(),
+                provider.GetRequiredService<ModFilesViewModel>(), provider.GetRequiredService<SwitchMod>(), provider.GetRequiredService<ILogger<ModDetailViewModel>>(),
                 provider.GetRequiredService<OperationQueue>(), provider.GetRequiredService<CancelDownload>()),
             ProfilesRoute => provider.GetRequiredService<ProfilesViewModel>(),
             ActivityRoute => provider.GetRequiredService<ActivityViewModel>(),
             ToolsRoute => provider.GetRequiredService<ToolsViewModel>(),
             SettingsRoute => provider.GetRequiredService<SettingsViewModel>(),
+            ConfigRoute => provider.GetRequiredService<ConfigViewModel>(),
             StatsRoute => provider.GetRequiredService<StatsViewModel>(),
-            StatsMatchRoute match => new StatsMatchViewModel(match.MatchId, new SteamAccountId(match.Account), provider.GetRequiredService<ReadMatch>(),
+            StatsMatchRoute match => new StatsMatchViewModel(match.MatchId, new SteamAccountId(match.Account), match.Self is { } self ? new SteamAccountId(self) : null,
+                provider.GetRequiredService<ReadMatch>(), provider.GetRequiredService<ReadAbilities>(),
                 provider.GetRequiredService<StatsImages>(), provider.GetRequiredService<INavigator>()),
             _ => throw new ArgumentOutOfRangeException(nameof(route), route, "Destino sin pantalla registrada."),
         }));

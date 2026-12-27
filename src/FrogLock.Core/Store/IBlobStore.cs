@@ -16,6 +16,8 @@ public interface IBlobStore
 
     void RemoveReference(WriteTransaction batch, ArtifactRef reference);
 
+    void HoldExactly(WriteTransaction batch, ArtifactHolder holder, IEnumerable<Sha256> artifacts);
+
     IReadOnlyList<ArtifactHolder> HoldersOf(Sha256 artifact);
 
     IReadOnlyList<ArtifactRef> ReferencesHeldBy(HolderKind kind);

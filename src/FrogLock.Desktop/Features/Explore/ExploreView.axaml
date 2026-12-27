@@ -6,6 +6,7 @@
              xmlns:controls="using:FrogLock.Desktop.Controls"
              xmlns:shell="using:FrogLock.Desktop.Shell"
              x:Class="FrogLock.Desktop.Features.Explore.ExploreView"
+             ClipToBounds="False"
              x:DataType="explore:ExploreViewModel">
   <UserControl.Styles>
     <Style Selector="Border.mod-frame">
@@ -22,6 +23,15 @@
     </Style>
     <Style Selector="Panel#ResultsArea[(shell|WindowLayout.Mode)=Narrow]">
       <Setter Property="MaxHeight" Value="{Binding $parent[ScrollViewer].Viewport.Height}" />
+    </Style>
+    <Style Selector="Grid#Footer">
+      <Setter Property="Margin" Value="{DynamicResource FooterRise}" />
+    </Style>
+    <Style Selector="DockPanel#Page">
+      <Setter Property="Margin" Value="{DynamicResource FooterReach}" />
+    </Style>
+    <Style Selector="DockPanel#Page[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Margin" Value="{DynamicResource FooterReachNarrow}" />
     </Style>
     <Style Selector="WrapPanel#FootNotes">
       <Setter Property="Grid.Column" Value="1" />
@@ -46,7 +56,7 @@
     </Style>
   </UserControl.Styles>
 
-  <DockPanel>
+  <DockPanel Name="Page">
   <controls:Banner Name="SampleNote"
                    DockPanel.Dock="Bottom"
                    Margin="{DynamicResource FootGap}"
@@ -147,6 +157,7 @@
                            Cards="{Binding Cards}"
                            OpenCommand="{Binding OpenCommand}"
                            DownloadCommand="{Binding DownloadCommand}"
+                           PlayCommand="{Binding PlayCommand}"
                            LoadMoreCommand="{Binding LoadMoreCommand}"
                            ShowsImages="{Binding ShowsImages}"
                            IsSwitching="{Binding IsSwitching}"
@@ -192,7 +203,6 @@
         <Button Name="RefreshButton"
                 Content="{x:Static loc:Strings.Explore_Refresh}"
                 Command="{Binding RefreshCommand}"
-                IsVisible="{Binding CanSync}"
                 AutomationProperties.Name="{x:Static loc:Strings.Explore_RefreshCatalog}" />
       </WrapPanel>
     </Grid>

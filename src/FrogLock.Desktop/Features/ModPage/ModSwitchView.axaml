@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             xmlns:library="using:FrogLock.Desktop.Features.Library"
+             xmlns:page="using:FrogLock.Desktop.Features.ModPage"
+             x:Class="FrogLock.Desktop.Features.ModPage.ModSwitchView"
+             x:DataType="library:LibraryRow"
+             FontFamily="{DynamicResource StatsFamily}">
+  <UserControl.Styles>
+    <StyleInclude Source="avares://FrogLock.Desktop/Features/ModPage/ModPageStyles.axaml" />
+    <Style Selector="Border.plate.action">
+      <Setter Property="MinHeight" Value="{DynamicResource ActionPlateHeight}" />
+      <Setter Property="Padding" Value="{DynamicResource StatsEventPadding}" />
+    </Style>
+    <Style Selector="Border.plate.action CheckBox">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeCardTitle}" />
+      <Setter Property="FontWeight" Value="ExtraBold" />
+    </Style>
+    <Style Selector="Border.plate.warn">
+      <Setter Property="Background" Value="{DynamicResource TintYellowBrush}" />
+    </Style>
+    <Style Selector="Path.warn">
+      <Setter Property="Stroke" Value="{DynamicResource WarnBrush}" />
+    </Style>
+  </UserControl.Styles>
+
+  <StackPanel Spacing="{DynamicResource Space2}">
+    <Border Classes="plate action" IsVisible="{Binding !ShowsPick}">
+      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+        <CheckBox Name="PageSwitch" Theme="{DynamicResource Switch}" VerticalAlignment="Center"
+                  IsChecked="{Binding IsChosen}" IsEnabled="{Binding CanChoose}" Content="{Binding SwitchText}"
+                  AutomationProperties.Name="{Binding Name}" />
+        <TextBlock Grid.Column="1" Classes="line muted" Text="{Binding $parent[page:ModSwitchView].ProfileText}" TextWrapping="Wrap" TextAlignment="Right"
+                   VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+    <Border Name="PickPlate" Classes="plate warn" IsVisible="{Binding ShowsPick}">
+      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
+        <Viewbox Classes="glyph first-line"><Path Classes="warn" Data="{DynamicResource IconTriangle}" /></Viewbox>
+        <StackPanel Grid.Column="1" Spacing="{DynamicResource Space1}">
+          <TextBlock Classes="line strong" Text="{x:Static loc:Strings.ModPage_ChooseAFile}" TextWrapping="Wrap" />
+          <Button Classes="text-link" Command="{Binding $parent[page:ModSwitchView].SeeFilesCommand}" AutomationProperties.Name="{x:Static loc:Strings.ModPage_SeeItsFiles}">
+            <TextBlock Text="{x:Static loc:Strings.ModPage_SeeItsFiles}" />
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <controls:CapabilityNotice Reason="{Binding SwitchReason}" IsVisible="{Binding SwitchReason, Converter={x:Static ObjectConverters.IsNotNull}}" />
+  </StackPanel>
+</UserControl>

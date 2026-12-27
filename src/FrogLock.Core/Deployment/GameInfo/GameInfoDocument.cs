@@ -35,7 +35,7 @@ public sealed class GameInfoDocument
             return false;
         }
 
-        var parser = new Parser(bytes);
+        var parser = new SearchPathsParser(bytes);
         rejection = parser.Run();
         if (rejection is not null)
         {
@@ -48,7 +48,7 @@ public sealed class GameInfoDocument
 
     internal static string Text(ReadOnlySpan<byte> bytes) => Encoding.UTF8.GetString(bytes);
 
-    private enum TokenKind
+    internal enum TokenKind
     {
         End,
         Invalid,
@@ -59,12 +59,13 @@ public sealed class GameInfoDocument
         Unquoted,
     }
 
-    private enum Role
+    internal enum Role
     {
         Other,
         GameInfo,
         FileSystem,
         SearchPaths,
+        ConVars,
     }
 
     private enum State
@@ -74,7 +75,7 @@ public sealed class GameInfoDocument
         AfterValue,
     }
 
-    private readonly record struct Token(TokenKind Kind, int Start, int End, int Line)
+    internal readonly record struct Token(TokenKind Kind, int Start, int End, int Line)
     {
         public int ContentStart => Kind == TokenKind.Quoted ? Start + 1 : Start;
 
@@ -83,23 +84,18 @@ public sealed class GameInfoDocument
 
     private readonly record struct Frame(Role Role, int Line);
 
-    private sealed class Parser(ReadOnlyMemory<byte> bytes)
+    internal abstract class Parser(ReadOnlyMemory<byte> bytes)
     {
         private readonly List<Frame> _frames = [];
         private int _position = StartAfterBom(bytes.Span);
         private int _line = 1;
         private GameInfoRejection? _lexicalRejection;
-        private int _gameInfoKeys;
-        private int _fileSystemKeys;
-        private int _searchPathsKeys;
-        private int _duplicateLine;
-        private bool _searchPathsBlock;
 
-        public List<SearchPathEntry> Entries { get; } = [];
+        protected ReadOnlySpan<byte> Source => bytes.Span;
 
-        public List<BlockMarker> Markers { get; } = [];
+        protected int Depth => _frames.Count;
 
-        private Role Current => _frames.Count == 0 ? Role.Other : _frames[^1].Role;
+        protected Role Current => _frames.Count == 0 ? Role.Other : _frames[^1].Role;
 
         public GameInfoRejection? Run()
         {
@@ -167,7 +163,9 @@ public sealed class GameInfoDocument
                     case TokenKind.Close when _frames.Count == 0:
                         return GameInfoRejection.At(GameInfoRejectionKind.UnbalancedBraces, token.Line, FailureCode.GameInfoBraceNotOpened);
                     case TokenKind.Close:
+                        var closed = Current;
                         _frames.RemoveAt(_frames.Count - 1);
+                        LeaveBlock(closed, token);
                         break;
                     case TokenKind.Open:
                         return GameInfoRejection.At(GameInfoRejectionKind.Malformed, token.Line, FailureCode.GameInfoBlockWithoutKey);
@@ -187,38 +185,26 @@ public sealed class GameInfoDocument
 
         private bool IsCondition(Token token) => token.Kind == TokenKind.Unquoted && bytes.Span[token.Start] == (byte)'[';
 
-        private bool Is(Token token, string word) =>
+        protected bool Is(Token token, string word) =>
             Ascii.EqualsIgnoreCase(bytes.Span[token.ContentStart..token.ContentEnd], word);
 
-        private GameInfoRejection? Finish()
-        {
-            if (_gameInfoKeys > 1 || _fileSystemKeys > 1 || _searchPathsKeys > 1)
-            {
-                var which = _gameInfoKeys > 1 ? "GameInfo" : _fileSystemKeys > 1 ? "FileSystem" : "SearchPaths";
-                return GameInfoRejection.At(GameInfoRejectionKind.SearchPathsDuplicated, _duplicateLine, FailureCode.GameInfoDuplicated, which);
-            }
+        protected abstract GameInfoRejection? Mark(Token comment);
 
-            return _searchPathsBlock
-                ? null
-                : GameInfoRejection.At(GameInfoRejectionKind.SearchPathsMissing, 0, FailureCode.GameInfoSearchPathsMissing);
+        protected abstract GameInfoRejection? EnterBlock(Token key);
+
+        protected virtual void LeaveBlock(Role closed, Token close)
+        {
         }
 
-        private void CountKey(Token key)
-        {
-            if ((_frames.Count == 0 && Is(key, "GameInfo") && ++_gameInfoKeys > 1)
-                || (Current == Role.GameInfo && Is(key, "FileSystem") && ++_fileSystemKeys > 1)
-                || (Is(key, "SearchPaths") && ++_searchPathsKeys > 1))
-            {
-                _duplicateLine = _duplicateLine == 0 ? key.Line : _duplicateLine;
-            }
-        }
+        protected abstract void FinishPair(Token key, Token value, Token? condition);
+
+        protected abstract GameInfoRejection? Finish();
 
         private GameInfoRejection? OpenBlock(Token key, Token open)
         {
-            CountKey(key);
-            if (Current == Role.SearchPaths)
+            if (EnterBlock(key) is { } rejection)
             {
-                return GameInfoRejection.At(GameInfoRejectionKind.Malformed, key.Line, FailureCode.GameInfoBlockInSearchPaths);
+                return rejection;
             }
 
             if (_frames.Count >= MaxDepth)
@@ -231,51 +217,10 @@ public sealed class GameInfoDocument
                 (_, 0) when Is(key, "GameInfo") => Role.GameInfo,
                 (Role.GameInfo, _) when Is(key, "FileSystem") => Role.FileSystem,
                 (Role.FileSystem, _) when Is(key, "SearchPaths") => Role.SearchPaths,
+                (Role.GameInfo, _) when Is(key, "ConVars") => Role.ConVars,
                 _ => Role.Other,
             };
-            _searchPathsBlock |= role == Role.SearchPaths;
             _frames.Add(new Frame(role, open.Line));
-            return null;
-        }
-
-        private void FinishPair(Token key, Token value, Token? condition)
-        {
-            CountKey(key);
-            if (Current != Role.SearchPaths)
-            {
-                return;
-            }
-
-            var span = bytes.Span;
-            Entries.Add(new SearchPathEntry(
-                Text(span[key.ContentStart..key.ContentEnd]),
-                Text(span[value.ContentStart..value.ContentEnd]),
-                condition is { } c ? Text(span[c.Start..c.End]) : null,
-                key.Line)
-            {
-                Start = key.Start,
-                End = (condition ?? value).End,
-            });
-        }
-
-        private GameInfoRejection? Mark(Token comment)
-        {
-            var text = bytes.Span[(comment.Start + 2)..comment.End].Trim(" \t"u8);
-            var prefix = GameInfoPatcher.MarkerPrefix;
-            if (text.Length < prefix.Length || !Ascii.EqualsIgnoreCase(text[..prefix.Length], prefix))
-            {
-                return null;
-            }
-
-            MarkerKind? kind = Ascii.EqualsIgnoreCase(text, GameInfoPatcher.BeginMarkerText) ? MarkerKind.Begin
-                : Ascii.EqualsIgnoreCase(text, GameInfoPatcher.EndMarkerText) ? MarkerKind.End
-                : null;
-            if (kind is null)
-            {
-                return GameInfoRejection.At(GameInfoRejectionKind.UnknownMarker, comment.Line, FailureCode.GameInfoUnknownMarker, Text(text));
-            }
-
-            Markers.Add(new BlockMarker(kind.Value, comment.Start, comment.End, comment.Line, Current == Role.SearchPaths));
             return null;
         }
 
@@ -347,6 +292,95 @@ public sealed class GameInfoDocument
         {
             _lexicalRejection = GameInfoRejection.At(GameInfoRejectionKind.UnbalancedQuotes, _line, problem);
             return new Token(TokenKind.Invalid, _position, _position, _line);
+        }
+    }
+
+    private sealed class SearchPathsParser(ReadOnlyMemory<byte> bytes) : Parser(bytes)
+    {
+        private int _gameInfoKeys;
+        private int _fileSystemKeys;
+        private int _searchPathsKeys;
+        private int _duplicateLine;
+        private bool _searchPathsBlock;
+
+        public List<SearchPathEntry> Entries { get; } = [];
+
+        public List<BlockMarker> Markers { get; } = [];
+
+        protected override GameInfoRejection? Finish()
+        {
+            if (_gameInfoKeys > 1 || _fileSystemKeys > 1 || _searchPathsKeys > 1)
+            {
+                var which = _gameInfoKeys > 1 ? "GameInfo" : _fileSystemKeys > 1 ? "FileSystem" : "SearchPaths";
+                return GameInfoRejection.At(GameInfoRejectionKind.SearchPathsDuplicated, _duplicateLine, FailureCode.GameInfoDuplicated, which);
+            }
+
+            return _searchPathsBlock
+                ? null
+                : GameInfoRejection.At(GameInfoRejectionKind.SearchPathsMissing, 0, FailureCode.GameInfoSearchPathsMissing);
+        }
+
+        private void CountKey(Token key)
+        {
+            if ((Depth == 0 && Is(key, "GameInfo") && ++_gameInfoKeys > 1)
+                || (Current == Role.GameInfo && Is(key, "FileSystem") && ++_fileSystemKeys > 1)
+                || (Is(key, "SearchPaths") && ++_searchPathsKeys > 1))
+            {
+                _duplicateLine = _duplicateLine == 0 ? key.Line : _duplicateLine;
+            }
+        }
+
+        protected override GameInfoRejection? EnterBlock(Token key)
+        {
+            CountKey(key);
+            if (Current == Role.SearchPaths)
+            {
+                return GameInfoRejection.At(GameInfoRejectionKind.Malformed, key.Line, FailureCode.GameInfoBlockInSearchPaths);
+            }
+
+            _searchPathsBlock |= Current == Role.FileSystem && Is(key, "SearchPaths");
+            return null;
+        }
+
+        protected override void FinishPair(Token key, Token value, Token? condition)
+        {
+            CountKey(key);
+            if (Current != Role.SearchPaths)
+            {
+                return;
+            }
+
+            var span = Source;
+            Entries.Add(new SearchPathEntry(
+                Text(span[key.ContentStart..key.ContentEnd]),
+                Text(span[value.ContentStart..value.ContentEnd]),
+                condition is { } c ? Text(span[c.Start..c.End]) : null,
+                key.Line)
+            {
+                Start = key.Start,
+                End = (condition ?? value).End,
+            });
+        }
+
+        protected override GameInfoRejection? Mark(Token comment)
+        {
+            var text = Source[(comment.Start + 2)..comment.End].Trim(" \t"u8);
+            var prefix = GameInfoPatcher.MarkerPrefix;
+            if (text.Length < prefix.Length || !Ascii.EqualsIgnoreCase(text[..prefix.Length], prefix))
+            {
+                return null;
+            }
+
+            MarkerKind? kind = Ascii.EqualsIgnoreCase(text, GameInfoPatcher.BeginMarkerText) ? MarkerKind.Begin
+                : Ascii.EqualsIgnoreCase(text, GameInfoPatcher.EndMarkerText) ? MarkerKind.End
+                : null;
+            if (kind is null)
+            {
+                return GameInfoRejection.At(GameInfoRejectionKind.UnknownMarker, comment.Line, FailureCode.GameInfoUnknownMarker, Text(text));
+            }
+
+            Markers.Add(new BlockMarker(kind.Value, comment.Start, comment.End, comment.Line, Current == Role.SearchPaths));
+            return null;
         }
     }
 }

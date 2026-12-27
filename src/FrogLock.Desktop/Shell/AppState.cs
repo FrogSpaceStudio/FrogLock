@@ -43,9 +43,12 @@ public sealed record AppSnapshot(
 
     public int PendingEntries => Facts.Values.Count(facts => facts.Pending is PendingChange.Add or PendingChange.Remove or PendingChange.Move);
 
-    public bool IsDeploying => Unfinished.Any(operation => operation.Kind.WritesGame && operation.Kind != OperationKind.Launch);
+    public bool IsDeploying => Unfinished.Any(operation => ChangesMods(operation) && operation.Kind != OperationKind.Launch);
 
-    public bool IsWriting => Unfinished.Any(operation => operation.Kind.WritesGame && operation.State == OperationState.Running);
+    public bool IsWriting => Unfinished.Any(operation => ChangesMods(operation) && operation.State == OperationState.Running);
+
+    internal static bool ChangesMods(Operation operation) =>
+        operation.Kind.WritesGame && operation.Kind != OperationKind.Autoexec && operation.Kind != OperationKind.ConVars;
 
     public IReadOnlyList<Operation> FailedOperations { get; init; } = [];
 

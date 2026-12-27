@@ -1,0 +1,273 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             xmlns:stats="using:FrogLock.Desktop.Features.Stats"
+             xmlns:config="using:FrogLock.Desktop.Features.Config"
+             x:Class="FrogLock.Desktop.Features.Config.CommunityConfigView"
+             x:DataType="config:CommunityConfigViewModel">
+  <UserControl.Styles>
+    <Style Selector="Border.change">
+      <Setter Property="Background" Value="{DynamicResource StatsRowBrush}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusStatsRow}" />
+      <Setter Property="Padding" Value="{DynamicResource StatsEventPadding}" />
+      <Setter Property="Margin" Value="{DynamicResource StatsRowGap}" />
+      <Setter Property="MinHeight" Value="{DynamicResource RowHeightComfortable}" />
+    </Style>
+    <Style Selector="TextBlock.game, TextBlock.ours, TextBlock.now">
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.replaced">
+      <Setter Property="TextDecorations" Value="Strikethrough" />
+      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    </Style>
+    <Style Selector="ToggleButton.now, TextBlock.now">
+      <Setter Property="Width" Value="{DynamicResource ConfigNowWidth}" />
+    </Style>
+    <Style Selector="ToggleButton.now">
+      <Setter Property="Theme" Value="{DynamicResource FlatToggle}" />
+      <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="ToggleButton.now.mine">
+      <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+    </Style>
+    <Style Selector="ToggleButton.now.mine Path.disclosure">
+      <Setter Property="Stroke" Value="{DynamicResource OnAccentBrush}" />
+    </Style>
+    <Style Selector="TextBlock.game">
+      <Setter Property="Width" Value="{DynamicResource StatsDifferenceWidth}" />
+    </Style>
+    <Style Selector="TextBlock.ours">
+      <Setter Property="Width" Value="{DynamicResource ColumnSizeWidth}" />
+    </Style>
+  </UserControl.Styles>
+
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://FrogLock.Desktop/Features/Config/ConfigTemplates.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    <ItemsPanelTemplate x:Key="LongRows">
+      <VirtualizingStackPanel />
+    </ItemsPanelTemplate>
+    <DataTemplate x:Key="RowNote" x:DataType="config:ConVarRow">
+      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space1}">
+        <Viewbox Classes="glyph small first-line" AutomationProperties.AccessibilityView="Raw"><Path Data="{DynamicResource IconInfo}" /></Viewbox>
+        <TextBlock Grid.Column="1" Classes="line strong" TextWrapping="Wrap" Text="{Binding Note}" />
+      </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="NowButton" x:DataType="config:ConVarRow">
+      <ToggleButton Classes="now" Classes.mine="{Binding IsOwn}" IsChecked="{Binding IsOpen}" AutomationProperties.Name="{Binding ToggleName}">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space1}">
+          <TextBlock Classes="number" TextWrapping="Wrap" Text="{Binding NowText}" />
+          <Path Grid.Column="1" Classes="disclosure" VerticalAlignment="Center" />
+        </Grid>
+      </ToggleButton>
+    </DataTemplate>
+    <DataTemplate x:Key="RowValues" x:DataType="config:ConVarRow">
+      <Grid ColumnDefinitions="Auto,Auto,Auto" ColumnSpacing="{DynamicResource Space2}">
+        <TextBlock Classes="number soft game" VerticalAlignment="Center" Text="{Binding Stock}" />
+        <TextBlock Grid.Column="1" Classes="number soft ours" Classes.replaced="{Binding IsOwn}" VerticalAlignment="Center" Text="{Binding Value}" />
+        <ContentControl Grid.Column="2" Content="{Binding}" ContentTemplate="{StaticResource NowButton}" />
+      </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="RowChoice" x:DataType="config:EngineRow">
+      <StackPanel Spacing="{DynamicResource Space1}" Margin="{DynamicResource StatsNoteGap}">
+        <controls:BalancedColumns FitsContent="True" Spacing="{DynamicResource Space3}" RowSpacing="{DynamicResource Space1}">
+          <TextBlock Classes="line muted" VerticalAlignment="Center" TextWrapping="Wrap" Text="{x:Static loc:Strings.Config_ChoiceWins}" />
+          <ContentControl HorizontalAlignment="Right" VerticalAlignment="Center" Content="{Binding}" ContentTemplate="{StaticResource EngineOptions}" />
+        </controls:BalancedColumns>
+        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource EngineNote}" IsVisible="{Binding IsWrong}" />
+      </StackPanel>
+    </DataTemplate>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <Panel>
+    <TextBlock Classes="line" TextWrapping="Wrap" Text="{Binding Body}" IsVisible="{Binding !HasConfig}" />
+
+    <StackPanel Spacing="{DynamicResource Space4}" IsVisible="{Binding HasConfig}">
+      <Border Name="UpdateRegion" Classes="event-line" IsVisible="{Binding Updates, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <StackPanel Spacing="{DynamicResource Space2}">
+          <TextBlock Classes="block-title small" TextWrapping="Wrap" Text="{Binding Updates.Title}" />
+          <TextBlock Classes="line" TextWrapping="Wrap" Text="{Binding Updates.Body}" />
+          <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="{DynamicResource Space2}">
+            <TextBlock Classes="column head" Text="{x:Static loc:Strings.Config_ColumnSetting}" />
+            <TextBlock Grid.Column="1" Classes="column head ours" Text="{x:Static loc:Strings.Config_ColumnBefore}" />
+            <TextBlock Grid.Column="2" Classes="column head ours" Text="{Binding Updates.AfterColumn}" />
+          </Grid>
+          <ItemsControl ItemsSource="{Binding Updates.Rows.Shown}" ItemsPanel="{StaticResource LongRows}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="config:ConVarChangeRow">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="{DynamicResource Space2}">
+                  <TextBlock Classes="code" VerticalAlignment="Center" Text="{Binding ShownName}" AutomationProperties.Name="{Binding Name}" />
+                  <TextBlock Grid.Column="1" Classes="number soft ours" Text="{Binding Before}" />
+                  <TextBlock Grid.Column="2" Classes="number ours" Text="{Binding After}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+            <Button Content="{Binding Updates.UpdateText}" Command="{Binding UpdateCommand}" />
+            <Button Classes="see-all" Content="{Binding Updates.Rows.ToggleText}" Command="{Binding Updates.Rows.ToggleCommand}" IsVisible="{Binding Updates.Rows.CanToggle}"
+                    AutomationProperties.Name="{Binding Updates.Rows.ToggleName}" />
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <ItemsControl Classes="flush" ItemsSource="{Binding Figures}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel LineSpacing="{DynamicResource Space2}" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="stats:StatsFigure">
+            <Border Classes="inline-figure plain tight">
+              <StackPanel>
+                <stats:RichTextBlock Classes="figure" Phrase="{Binding Value}" />
+                <TextBlock Classes="line muted" Text="{Binding Label}" />
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <StackPanel Name="NothingFound" Spacing="{DynamicResource Space2}" IsVisible="{Binding NothingFound, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <TextBlock Classes="line" TextWrapping="Wrap" Text="{Binding NothingFound}" />
+        <Button Classes="see-all" HorizontalAlignment="Left" Content="{x:Static loc:Strings.Settings_ClearTheSearch}" Command="{Binding ClearSearchCommand}" />
+      </StackPanel>
+
+      <StackPanel Spacing="{DynamicResource Space2}" IsVisible="{Binding Changes, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <controls:BalancedColumns FitsContent="True" Spacing="{DynamicResource Space2}" RowSpacing="{DynamicResource Space1}">
+          <WrapPanel ItemSpacing="{DynamicResource Space2}">
+            <TextBlock Classes="block-title" Text="{x:Static loc:Strings.Config_Changes}" />
+            <TextBlock Name="ChangesLine" Classes="sub" VerticalAlignment="Bottom" Text="{Binding ChangesText}" IsVisible="{Binding !IsFiltered}" />
+            <stats:RichTextBlock Classes="sub" VerticalAlignment="Bottom" Phrase="{Binding ChangesFound}" IsVisible="{Binding IsFiltered}" />
+          </WrapPanel>
+          <Button Name="ResetButton" Classes="see-all" HorizontalAlignment="Right" VerticalAlignment="Top" Content="{x:Static loc:Strings.Config_BackToAuthors}" Command="{Binding ResetCommand}">
+            <Button.IsVisible>
+              <MultiBinding Converter="{x:Static BoolConverters.And}">
+                <Binding Path="ShowsReset" />
+                <Binding Path="!IsFiltered" />
+              </MultiBinding>
+            </Button.IsVisible>
+          </Button>
+        </controls:BalancedColumns>
+        <TextBlock Classes="line strong" TextWrapping="Wrap" Text="{Binding ByHandText}" IsVisible="{Binding ByHandText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <Border Padding="{DynamicResource StatsEventPadding}">
+          <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="{DynamicResource Space2}">
+            <TextBlock Classes="column head" Text="{x:Static loc:Strings.Config_ColumnSetting}" />
+            <TextBlock Grid.Column="1" Classes="column head game" Text="{x:Static loc:Strings.Config_ColumnGame}" />
+            <TextBlock Grid.Column="2" Classes="column head ours" Text="{x:Static loc:Strings.Config_ColumnConfig}" />
+            <TextBlock Grid.Column="3" Classes="column head now" Text="{x:Static loc:Strings.Config_ColumnNow}" />
+          </Grid>
+        </Border>
+        <ItemsControl Name="Changes" DataContext="{Binding Changes}" x:DataType="config:FoldedRows" ItemsSource="{Binding Shown}" ItemsPanel="{StaticResource LongRows}">
+          <ItemsControl.DataTemplates>
+            <DataTemplate x:DataType="config:ConVarHeading">
+              <Border Padding="{DynamicResource StatsEventPadding}"><TextBlock Classes="line strong muted" Text="{Binding Name}" /></Border>
+            </DataTemplate>
+            <DataTemplate x:DataType="config:ConVarRow">
+              <Border Classes="change">
+                <StackPanel VerticalAlignment="Center">
+                  <controls:BalancedColumns FitsContent="True" Spacing="{DynamicResource Space2}" RowSpacing="{DynamicResource Space1}">
+                    <StackPanel VerticalAlignment="Center">
+                      <TextBlock Classes="line strong" TextWrapping="Wrap" Text="{Binding Title}" IsVisible="{Binding Title, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                      <config:FoundTextBlock Classes="code" Found="{Binding Found}" AutomationProperties.Name="{Binding Name}" />
+                    </StackPanel>
+                    <ContentControl HorizontalAlignment="Right" VerticalAlignment="Center" Content="{Binding}" ContentTemplate="{StaticResource RowValues}" />
+                  </controls:BalancedColumns>
+                  <ContentControl Content="{Binding Choice}" ContentTemplate="{StaticResource RowChoice}" IsVisible="{Binding IsOpen}" />
+                  <ContentControl Content="{Binding}" ContentTemplate="{StaticResource RowNote}" IsVisible="{Binding Note, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.DataTemplates>
+        </ItemsControl>
+        <Button Classes="see-all" HorizontalAlignment="Left" Content="{Binding Changes.ToggleText}" Command="{Binding Changes.ToggleCommand}"
+                IsVisible="{Binding Changes.CanToggle, FallbackValue=False}" AutomationProperties.Name="{Binding Changes.ToggleName}" />
+      </StackPanel>
+
+      <StackPanel Name="OptionalRegion" Spacing="{DynamicResource StatsRowSpacing}" IsVisible="{Binding HasOptional}">
+        <Border Classes="plate">
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space3}">
+            <CheckBox Theme="{DynamicResource Switch}" Margin="{DynamicResource BareSwitchMargin}" VerticalAlignment="Center" IsEnabled="{Binding CanSwitchOptional}" IsChecked="{Binding IsOptionalOn}"
+                      IsVisible="{Binding !IsFiltered}" AutomationProperties.Name="{x:Static loc:Strings.Config_CameraTitle}" />
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+              <WrapPanel ItemSpacing="{DynamicResource Space2}">
+                <TextBlock Classes="who" Text="{x:Static loc:Strings.Config_CameraTitle}" />
+                <stats:RichTextBlock Classes="line muted" VerticalAlignment="Center" Phrase="{Binding OptionalFound}" IsVisible="{Binding IsFiltered}" />
+                <TextBlock Classes="line muted" VerticalAlignment="Center" Text="{Binding OptionalText}" IsVisible="{Binding IsInUse}" />
+              </WrapPanel>
+              <TextBlock Classes="line muted" TextWrapping="Wrap" Text="{x:Static loc:Strings.Config_CameraWhy}" />
+              <TextBlock Classes="line strong" TextWrapping="Wrap" Text="{x:Static loc:Strings.Config_CameraNeedsUse}" IsVisible="{Binding !IsInUse}" />
+            </StackPanel>
+            <Button Grid.Column="2" Classes="see-all" VerticalAlignment="Center" Content="{Binding OptionalToggleText}" Command="{Binding ToggleOptionalCommand}"
+                    AutomationProperties.Name="{Binding OptionalToggleName}" />
+          </Grid>
+        </Border>
+        <ItemsControl Name="OptionalRows" ItemsSource="{Binding ShownOptional}" ItemsPanel="{StaticResource PlateRows}" IsVisible="{Binding ShowsOptionalRows}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="config:ConVarSwitchRow">
+              <Border Classes="plate">
+                <StackPanel>
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
+                    <CheckBox Theme="{DynamicResource Switch}" Margin="{DynamicResource BareSwitchMargin}" VerticalAlignment="Center" IsEnabled="{Binding CanSwitch}" IsChecked="{Binding IsOn}"
+                              AutomationProperties.Name="{Binding SwitchName}" />
+                    <controls:BalancedColumns Grid.Column="1" FitsContent="True" Spacing="{DynamicResource Space2}" RowSpacing="{DynamicResource Space1}">
+                      <StackPanel VerticalAlignment="Center">
+                        <TextBlock Classes="line strong" TextWrapping="Wrap" Text="{Binding Title}" IsVisible="{Binding Title, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                        <config:FoundTextBlock Classes="code" Found="{Binding Found}" AutomationProperties.Name="{Binding Name}" />
+                      </StackPanel>
+                      <ContentControl HorizontalAlignment="Right" VerticalAlignment="Center" Content="{Binding}" ContentTemplate="{StaticResource RowValues}" />
+                    </controls:BalancedColumns>
+                  </Grid>
+                  <ContentControl Content="{Binding Choice}" ContentTemplate="{StaticResource RowChoice}" IsVisible="{Binding IsOpen}" />
+                  <ContentControl Content="{Binding}" ContentTemplate="{StaticResource RowNote}" IsVisible="{Binding Note, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+
+      <StackPanel Spacing="{DynamicResource Space2}" IsVisible="{Binding LeftOut, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space2}">
+          <WrapPanel ItemSpacing="{DynamicResource Space2}">
+            <TextBlock Classes="block-title" Text="{x:Static loc:Strings.Config_LeftOut}" />
+            <TextBlock Classes="sub" VerticalAlignment="Bottom" Text="{x:Static loc:Strings.Config_LeftOutHint}" IsVisible="{Binding !IsFiltered}" />
+            <stats:RichTextBlock Classes="sub" VerticalAlignment="Bottom" Phrase="{Binding LeftOutFound}" IsVisible="{Binding IsFiltered}" />
+          </WrapPanel>
+          <Button Grid.Column="1" Classes="see-all" VerticalAlignment="Top" Content="{Binding LeftOut.ToggleText}" Command="{Binding LeftOut.ToggleCommand}"
+                  IsVisible="{Binding LeftOut.CanToggle}" AutomationProperties.Name="{Binding LeftOut.ToggleName}" />
+        </Grid>
+        <ItemsControl Name="LeftOut" DataContext="{Binding LeftOut}" x:DataType="config:FoldedRows" ItemsSource="{Binding Shown}" ItemsPanel="{StaticResource LongRows}">
+          <ItemsControl.DataTemplates>
+            <DataTemplate x:DataType="config:ConVarRow">
+              <Border Classes="change">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
+                  <Viewbox Classes="glyph small" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw"><Path Data="{DynamicResource IconTurnOff}" /></Viewbox>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Classes="line strong" TextWrapping="Wrap" Text="{Binding Title}" IsVisible="{Binding Title, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    <config:FoundTextBlock Classes="code" Found="{Binding Found}" AutomationProperties.Name="{Binding Name}" />
+                    <TextBlock Classes="line muted" TextWrapping="Wrap" Text="{Binding Reason}" />
+                  </StackPanel>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.DataTemplates>
+        </ItemsControl>
+        <TextBlock Classes="line" TextWrapping="Wrap" Text="{Binding EngineText}" IsVisible="{Binding !IsFiltered}" />
+      </StackPanel>
+
+      <DockPanel Classes="note">
+        <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconInfo}" /></Viewbox>
+        <TextBlock Text="{x:Static loc:Strings.Config_ConfigNote}" />
+      </DockPanel>
+    </StackPanel>
+  </Panel>
+</UserControl>

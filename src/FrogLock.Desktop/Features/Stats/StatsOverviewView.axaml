@@ -17,203 +17,247 @@
     </ResourceDictionary>
   </UserControl.Resources>
 
-  <StackPanel Spacing="{DynamicResource Space3}">
-    <controls:BalancedColumns Weights="2.1,1" MinColumnWidth="{DynamicResource StatsAsideMinWidth}" Spacing="{DynamicResource Space3}">
+  <StackPanel Spacing="{DynamicResource Space4}">
+    <controls:BalancedColumns Weights="2.25,1" MinColumnWidth="{DynamicResource StatsPlacesMinWidth}" Spacing="{DynamicResource Space4}">
       <Border Classes="card">
-        <Grid RowDefinitions="Auto,Auto,*,Auto,Auto,Auto" RowSpacing="{DynamicResource Space2}">
-          <WrapPanel ItemSpacing="{DynamicResource Space2}">
-            <TextBlock Classes="panel-title" Text="{x:Static loc:Strings.Stats_Form}" />
-            <TextBlock Classes="meta muted" VerticalAlignment="Bottom" Text="{Binding FormSubtitle}" />
-          </WrapPanel>
-          <TextBlock Grid.Row="1" Classes="meta muted" Text="{Binding FormLegend}" />
-          <charts:FormChart Grid.Row="2" MinHeight="{DynamicResource StatsFormHeight}" Values="{Binding Form}" Reference="{Binding FormReference}"
-                            AutomationProperties.Name="{Binding FormNote}" />
-          <charts:ResultStrip Grid.Row="3" Height="{DynamicResource StatsStripHeight}" Results="{Binding Last60}"
-                              AutomationProperties.Name="{x:Static loc:Strings.Stats_Last60Name}" />
-          <Grid Grid.Row="4" ColumnDefinitions="*,Auto,*">
-            <TextBlock Classes="meta muted" Text="{x:Static loc:Strings.Stats_SixtyAgo}" />
-            <TextBlock Grid.Column="1" Classes="meta muted" Text="{x:Static loc:Strings.Stats_StripLegend}" />
-            <TextBlock Grid.Column="2" Classes="meta muted" HorizontalAlignment="Right" Text="{x:Static loc:Strings.Stats_Latest}" />
+        <Grid RowDefinitions="Auto,*,Auto,Auto,Auto" RowSpacing="{DynamicResource Space2}">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space3}">
+            <StackPanel Spacing="{DynamicResource Space1}">
+              <WrapPanel ItemSpacing="{DynamicResource Space2}">
+              <TextBlock Classes="block-title" Text="{x:Static loc:Strings.Stats_Form}" />
+              <TextBlock Classes="sub" VerticalAlignment="Bottom" Text="{Binding FormSubtitle}" />
+            </WrapPanel>
+              <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                <Line Classes="dashed" />
+                <TextBlock Classes="legend" Text="{Binding FormLegend}" />
+              </StackPanel>
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+              <TextBlock Classes="figure big" HorizontalAlignment="Right" Text="{Binding FormNow}" />
+              <stats:RichTextBlock Classes="line muted" HorizontalAlignment="Right" Phrase="{Binding FormChange}" />
+            </StackPanel>
           </Grid>
-          <DockPanel Grid.Row="5" Classes="note">
+          <charts:FormChart Grid.Row="1" MinHeight="{DynamicResource StatsFormHeight}" Values="{Binding Form}" Reference="{Binding FormReference}"
+                            Gutter="{DynamicResource StatsFormGutter}" AutomationProperties.Name="{Binding FormNote}" />
+          <charts:ResultStrip Grid.Row="2" Height="{DynamicResource StatsStripHeight}" Margin="{DynamicResource StatsFormInset}" Results="{Binding Last60}"
+                              AutomationProperties.Name="{Binding FormStripName}" />
+          <Grid Grid.Row="3" ColumnDefinitions="*,Auto,*" ColumnSpacing="{DynamicResource Space2}" Margin="{DynamicResource StatsFormInset}">
+            <TextBlock Classes="legend" Text="{Binding FormStart}" />
+            <stats:RichTextBlock Grid.Column="1" Classes="legend" TextWrapping="Wrap" TextAlignment="Center" Phrase="{x:Static stats:StatsFormat.StripLegend}" />
+            <TextBlock Grid.Column="2" Classes="legend" HorizontalAlignment="Right" Text="{x:Static loc:Strings.Stats_Latest}" />
+          </Grid>
+          <DockPanel Classes="note" Grid.Row="4">
             <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconPencil}" /></Viewbox>
-            <TextBlock Text="{Binding FormNote}" />
+            <stats:RichTextBlock Phrase="{Binding FormNote}" />
           </DockPanel>
         </Grid>
       </Border>
 
       <Border Classes="card">
-        <StackPanel Spacing="{DynamicResource Space2}">
-          <TextBlock Classes="panel-title" Text="{x:Static loc:Strings.Stats_YourHeroes}" />
-          <Border Height="{DynamicResource StatsSpotlightHeight}" CornerRadius="{DynamicResource RadiusPanel}" Background="{DynamicResource StatsBannerBrush}"
-                  ClipToBounds="True" IsVisible="{Binding HasSpotlight}">
+        <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="{DynamicResource Space2}">
+          <TextBlock Classes="block-title" Text="{Binding HeroesTitle}" />
+          <Border Name="Spotlight" Grid.Row="1" MinHeight="{DynamicResource StatsSpotlightHeight}" CornerRadius="{DynamicResource RadiusStatsRow}"
+                  Background="{DynamicResource StatsBannerBrush}" ClipToBounds="True" IsVisible="{Binding HasSpotlight}">
             <Panel>
               <controls:ImageSlot Source="{Binding SpotlightBackdrop}" AutomationProperties.AccessibilityView="Raw"><Panel /></controls:ImageSlot>
               <Border Background="{DynamicResource StatsBannerVeilBrush}" />
-              <controls:ImageSlot Source="{Binding SpotlightPortrait}" HorizontalAlignment="Right" Width="{DynamicResource StatsPortraitWidth}" OpacityMask="{DynamicResource StatsPortraitMask}"
-                                  AutomationProperties.AccessibilityView="Raw"><Panel /></controls:ImageSlot>
-              <StackPanel Margin="{DynamicResource Pad3}" Spacing="{DynamicResource Space1}">
-                <TextBlock Classes="meta on-media-muted" Text="{x:Static loc:Strings.Stats_MostPlayed}" />
-                <TextBlock Classes="panel-title on-media" Text="{Binding SpotlightName}" />
-                <TextBlock Classes="meta on-media-muted" Text="{Binding SpotlightMatches}" />
-                <ItemsControl ItemsSource="{Binding SpotlightFigures}" Margin="{DynamicResource StatsNoteGap}">
+              <Grid RowDefinitions="*,Auto" Margin="{DynamicResource Pad3}" RowSpacing="{DynamicResource Space2}">
+                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}" VerticalAlignment="Center">
+                  <Border Width="{DynamicResource StatsSpotlightHeadSize}" Height="{DynamicResource StatsSpotlightHeadSize}">
+                    <controls:ImageSlot Source="{Binding SpotlightHead}" AutomationProperties.AccessibilityView="Raw"><Panel /></controls:ImageSlot>
+                  </Border>
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Classes="line on-media-muted" Text="{x:Static loc:Strings.Stats_MostPlayed}" />
+                    <TextBlock Classes="team-name on-media" Text="{Binding SpotlightName}" />
+                  </StackPanel>
+                </StackPanel>
+                <ItemsControl Classes="flush" Grid.Row="1" ItemsSource="{Binding SpotlightFigures}">
                   <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
-                      <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space3}" />
+                      <WrapPanel LineSpacing="{DynamicResource Space1}" />
                     </ItemsPanelTemplate>
                   </ItemsControl.ItemsPanel>
                   <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="stats:StatsFigure">
-                      <StackPanel>
-                        <TextBlock Classes="stat on-media" Text="{Binding Value}" />
-                        <TextBlock Classes="meta on-media-muted" Text="{Binding Label}" />
-                      </StackPanel>
+                      <Border Classes="inline-figure tight">
+                        <StackPanel>
+                          <stats:RichTextBlock Classes="figure row on-media" Phrase="{Binding Value}" />
+                          <TextBlock Classes="legend on-media-muted" Text="{Binding Label}" />
+                        </StackPanel>
+                      </Border>
                     </DataTemplate>
                   </ItemsControl.ItemTemplate>
                 </ItemsControl>
-              </StackPanel>
+              </Grid>
             </Panel>
           </Border>
-          <ItemsControl ItemsSource="{Binding OtherHeroes}" ItemTemplate="{StaticResource HeroMiniRow}" />
-          <TextBlock Classes="meta muted" Text="{x:Static loc:Strings.Stats_SectionUnavailable}" IsVisible="{Binding !HasSpotlight}" />
-          <TextBlock Classes="meta muted" Text="{Binding SpotlightMods}" IsVisible="{Binding HasSpotlightMods}" />
-          <Button Theme="{DynamicResource FlatButton}" HorizontalAlignment="Left" Command="{Binding FindSkins}" IsVisible="{Binding HasSpotlight}">
-            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
-              <Viewbox Classes="glyph small"><Path Data="{DynamicResource IconFindMods}" /></Viewbox>
-              <TextBlock Text="{Binding FindSkinsText}" />
-            </StackPanel>
-          </Button>
-        </StackPanel>
-      </Border>
-    </controls:BalancedColumns>
-
-    <controls:BalancedColumns Weights="1,4" MinColumnWidth="{DynamicResource StatsFigureMinWidth}" Spacing="{DynamicResource Space3}">
-      <Border Classes="card">
-        <StackPanel Spacing="{DynamicResource Space1}">
-          <Grid ColumnDefinitions="*,Auto">
-            <TextBlock Classes="label muted" Text="{x:Static loc:Strings.Stats_WinRate}" />
-            <TextBlock Grid.Column="1" Classes="mono muted" Text="{Binding WinDelta}" />
-          </Grid>
-          <Grid ColumnDefinitions="*,Auto">
-            <StackPanel>
-              <TextBlock Classes="stat big" Text="{Binding WinRate}" />
-              <TextBlock Classes="meta muted" Text="{Binding WinsLosses}" />
-            </StackPanel>
-            <charts:RingGauge Grid.Column="1" Width="{DynamicResource StatsRingSize}" Height="{DynamicResource StatsRingSize}" Fraction="{Binding WinFraction}"
-                              AutomationProperties.Name="{Binding WinRate}" />
-          </Grid>
-          <charts:ResultStrip Height="{DynamicResource StatsSmallStripHeight}" Results="{Binding Last20}" AutomationProperties.Name="{Binding Last20Text}" />
-          <TextBlock Classes="meta muted" Text="{Binding Last20Text}" />
-        </StackPanel>
-      </Border>
-      <ItemsControl ItemsSource="{Binding Figures}">
-        <ItemsControl.ItemsPanel>
-          <ItemsPanelTemplate>
-            <controls:BalancedColumns MinColumnWidth="{DynamicResource StatsFigureMinWidth}" Spacing="{DynamicResource Space3}" />
-          </ItemsPanelTemplate>
-        </ItemsControl.ItemsPanel>
-        <ItemsControl.ItemTemplate>
-          <DataTemplate x:DataType="stats:FigureCard">
-            <Border Classes="card">
-              <StackPanel Spacing="{DynamicResource Space1}">
-                <Grid ColumnDefinitions="*,Auto">
-                  <TextBlock Classes="label muted" Text="{Binding Label}" />
-                  <TextBlock Grid.Column="1" Classes="mono muted" Text="{Binding Delta}" />
-                </Grid>
-                <TextBlock Classes="stat big" Text="{Binding Value}" />
-                <TextBlock Classes="meta muted" Text="{Binding Detail}" TextWrapping="Wrap" />
-                <charts:Sparkline Height="{DynamicResource StatsSparkHeight}" Values="{Binding Series}" Reference="{Binding Reference}"
-                                  IsVisible="{Binding HasSeries}" AutomationProperties.AccessibilityView="Raw" />
-                <TextBlock Classes="meta muted" TextWrapping="Wrap" Text="{Binding Median}" IsVisible="{Binding HasMedian}" />
+          <Panel Grid.Row="2">
+            <ItemsControl ItemsSource="{Binding OtherHeroes}" ItemTemplate="{StaticResource HeroMiniRow}" ItemsPanel="{StaticResource PlateRows}" />
+            <TextBlock Classes="sub" Text="{x:Static loc:Strings.Stats_SectionUnavailable}" IsVisible="{Binding !HasSpotlight}" />
+          </Panel>
+          <DockPanel Grid.Row="4" HorizontalSpacing="{DynamicResource Space2}" IsVisible="{Binding HasSpotlight}">
+            <Button DockPanel.Dock="Right" Command="{Binding FindSkins}">
+              <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                <Viewbox Classes="glyph small"><Path Data="{DynamicResource IconFindMods}" /></Viewbox>
+                <TextBlock Text="{Binding FindSkinsText}" />
               </StackPanel>
-            </Border>
-          </DataTemplate>
-        </ItemsControl.ItemTemplate>
-      </ItemsControl>
-    </controls:BalancedColumns>
-
-    <controls:BalancedColumns Weights="1,1.1" MinColumnWidth="{DynamicResource StatsPairMinWidth}" Spacing="{DynamicResource Space3}">
-      <Border Classes="card">
-        <StackPanel Spacing="{DynamicResource Space1}">
-          <WrapPanel ItemSpacing="{DynamicResource Space2}">
-            <TextBlock Classes="panel-title" Text="{x:Static loc:Strings.Stats_RecentMatches}" />
-            <TextBlock Classes="meta muted" VerticalAlignment="Bottom" Text="{x:Static loc:Strings.Stats_RankedAndNormal}" />
-          </WrapPanel>
-          <ItemsControl ItemsSource="{Binding Recent}" ItemTemplate="{StaticResource MatchRowCompact}" />
-          <TextBlock Classes="meta muted" Text="{x:Static loc:Strings.Stats_NoMatchesInPeriod}" IsVisible="{Binding !HasRecent}" />
-        </StackPanel>
-      </Border>
-      <Border Classes="card">
-        <StackPanel Spacing="{DynamicResource Space1}">
-          <WrapPanel ItemSpacing="{DynamicResource Space2}">
-            <TextBlock Classes="panel-title" Text="{x:Static loc:Strings.Stats_VersusTitle}" />
-            <TextBlock Classes="meta muted" VerticalAlignment="Bottom" TextWrapping="Wrap" Text="{x:Static loc:Strings.Stats_VersusSubtitle}" />
-          </WrapPanel>
-          <TextBlock Classes="meta muted" TextWrapping="Wrap" Text="{x:Static loc:Strings.Stats_VersusLegend}" IsVisible="{Binding HasVersus}" />
-          <ItemsControl ItemsSource="{Binding Versus}" ItemTemplate="{StaticResource VersusRowTemplate}" />
-          <DockPanel Classes="note">
-            <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconPencil}" /></Viewbox>
-            <TextBlock Text="{Binding VersusNote}" />
+            </Button>
+            <TextBlock Classes="sub" VerticalAlignment="Center" Text="{Binding SpotlightMods}" IsVisible="{Binding HasSpotlightMods}" />
+            <Panel />
           </DockPanel>
-        </StackPanel>
+        </Grid>
       </Border>
     </controls:BalancedColumns>
 
-    <controls:BalancedColumns Weights="1.25,1,1" MinColumnWidth="{DynamicResource StatsTrioMinWidth}" Spacing="{DynamicResource Space3}">
+    <ItemsControl Name="FigureCards" ItemsSource="{Binding Figures}">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <controls:BalancedColumns MinColumnWidth="{DynamicResource StatsFigureMinWidth}" Spacing="{DynamicResource Space4}" />
+        </ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="stats:FigureCard">
+          <Border Classes="card">
+            <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" RowSpacing="{DynamicResource Space1}">
+              <DockPanel HorizontalSpacing="{DynamicResource Space2}">
+                <stats:RichTextBlock DockPanel.Dock="Right" Classes="line" Phrase="{Binding Delta}" />
+                <TextBlock Classes="label muted" TextTrimming="CharacterEllipsis" Text="{Binding Label}" />
+              </DockPanel>
+              <TextBlock Grid.Row="1" Classes="figure big" Text="{Binding Value}" />
+              <stats:RichTextBlock Grid.Row="2" Classes="line muted" TextWrapping="Wrap" Phrase="{Binding Detail}" />
+              <Panel Grid.Row="4" Height="{DynamicResource StatsSparkHeight}">
+                <charts:Sparkline Values="{Binding Series}" Reference="{Binding Reference}" IsVisible="{Binding HasSeries}" AutomationProperties.AccessibilityView="Raw" />
+                <charts:ResultStrip Results="{Binding Results}" IsVisible="{Binding HasResults}" AutomationProperties.AccessibilityView="Raw" />
+              </Panel>
+              <stats:RichTextBlock Grid.Row="5" Classes="legend" TextWrapping="Wrap" Phrase="{Binding Foot}" IsVisible="{Binding HasFoot}" />
+            </Grid>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <controls:BalancedColumns Weights="1,1.1" MinColumnWidth="{DynamicResource StatsPairMinWidth}" Spacing="{DynamicResource Space4}">
       <Border Classes="card">
-        <StackPanel Spacing="{DynamicResource Space2}">
-          <WrapPanel ItemSpacing="{DynamicResource Space2}">
-            <TextBlock Classes="panel-title" Text="{x:Static loc:Strings.Stats_Sessions}" />
-            <TextBlock Classes="meta muted" VerticalAlignment="Bottom" TextWrapping="Wrap" Text="{x:Static loc:Strings.Stats_SessionsSubtitle}" />
-          </WrapPanel>
-          <charts:SessionBars Height="{DynamicResource StatsSessionHeight}" Bars="{Binding Sessions}" AutomationProperties.Name="{Binding SessionsNote}" />
-          <ItemsControl ItemsSource="{Binding SessionLabels}">
-            <ItemsControl.ItemsPanel>
-              <ItemsPanelTemplate>
-                <UniformGrid Rows="1" />
-              </ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
-            <ItemsControl.ItemTemplate>
-              <DataTemplate x:DataType="stats:SessionLabel">
-                <StackPanel HorizontalAlignment="Center" AutomationProperties.Name="{Binding Spoken}">
-                  <TextBlock Classes="label" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Text="{Binding Position}" />
-                  <TextBlock Classes="mono" HorizontalAlignment="Center" Text="{Binding WinRate}" />
-                  <TextBlock Classes="mono muted" HorizontalAlignment="Center" Text="{Binding Matches}" />
+        <StackPanel Spacing="{DynamicResource Space3}">
+          <DockPanel HorizontalSpacing="{DynamicResource Space2}">
+            <Button DockPanel.Dock="Right" Classes="see-all" Command="{Binding SeeMatches}" VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                <TextBlock Text="{x:Static loc:Strings.Stats_AllMatches}" />
+                <Viewbox Classes="glyph small"><Path Data="{DynamicResource IconChevronRight}" /></Viewbox>
+              </StackPanel>
+            </Button>
+            <WrapPanel ItemSpacing="{DynamicResource Space2}">
+              <TextBlock Classes="block-title" Text="{x:Static loc:Strings.Stats_RecentMatches}" />
+              <TextBlock Classes="sub" VerticalAlignment="Bottom" Text="{x:Static loc:Strings.Stats_RankedAndNormal}" />
+            </WrapPanel>
+          </DockPanel>
+          <ItemsControl ItemsSource="{Binding Recent}" ItemTemplate="{StaticResource MatchRowCompact}" ItemsPanel="{StaticResource PlateRows}" />
+          <TextBlock Classes="sub" Text="{x:Static loc:Strings.Stats_NoMatchesInPeriod}" IsVisible="{Binding !HasRecent}" />
+        </StackPanel>
+      </Border>
+      <Border Classes="card">
+        <DockPanel>
+          <DockPanel Classes="note" DockPanel.Dock="Bottom">
+            <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconPencil}" /></Viewbox>
+            <stats:RichTextBlock Phrase="{Binding VersusNote}" />
+          </DockPanel>
+          <StackPanel Spacing="{DynamicResource Space2}">
+            <WrapPanel ItemSpacing="{DynamicResource Space2}">
+              <TextBlock Classes="block-title" Text="{x:Static loc:Strings.Stats_VersusTitle}" />
+              <TextBlock Classes="sub" VerticalAlignment="Bottom" Text="{Binding VersusSubtitle}" />
+            </WrapPanel>
+            <WrapPanel ItemSpacing="{DynamicResource Space3}" LineSpacing="{DynamicResource Space1}" IsVisible="{Binding HasVersus}">
+              <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                <Border Classes="swatch dot" />
+                <TextBlock Classes="legend" Text="{Binding Me}" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                <Border Classes="swatch mark" />
+                <TextBlock Classes="legend" Text="{x:Static loc:Strings.Stats_Median}" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                <Border Classes="swatch band" />
+                <TextBlock Classes="legend" Text="{x:Static loc:Strings.Stats_MiddleHalf}" />
+              </StackPanel>
+            </WrapPanel>
+            <ItemsControl ItemsSource="{Binding Versus}" ItemTemplate="{StaticResource VersusRowTemplate}" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+    </controls:BalancedColumns>
+
+    <controls:BalancedColumns Weights="1.25,1,1" MinColumnWidth="{DynamicResource StatsTrioMinWidth}" Spacing="{DynamicResource Space4}">
+      <Border Classes="card">
+        <DockPanel>
+          <DockPanel Classes="note" DockPanel.Dock="Bottom">
+            <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconPencil}" /></Viewbox>
+            <stats:RichTextBlock Phrase="{Binding SessionsNote}" />
+          </DockPanel>
+          <StackPanel Spacing="{DynamicResource Space2}">
+            <WrapPanel ItemSpacing="{DynamicResource Space2}">
+              <TextBlock Classes="block-title" Text="{x:Static loc:Strings.Stats_Sessions}" />
+              <TextBlock Classes="sub" VerticalAlignment="Bottom" Text="{Binding SessionsSubtitle}" />
+            </WrapPanel>
+            <charts:SessionBars Height="{DynamicResource StatsSessionHeight}" Bars="{Binding Sessions}" AutomationProperties.Name="{Binding SessionsNote}" />
+            <ItemsControl ItemsSource="{Binding SessionLabels}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <UniformGrid Rows="1" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="stats:SessionLabel">
+                  <StackPanel HorizontalAlignment="Center" AutomationProperties.Name="{Binding Spoken}">
+                    <TextBlock Classes="line strong" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Text="{Binding Position}" />
+                    <stats:RichTextBlock Classes="figure row" HorizontalAlignment="Center" Phrase="{Binding WinRate}" />
+                    <TextBlock Classes="legend" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Text="{Binding Matches}" />
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Border Classes="card">
+        <DockPanel>
+          <DockPanel Classes="note" DockPanel.Dock="Bottom">
+            <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconPencil}" /></Viewbox>
+            <stats:RichTextBlock Phrase="{Binding RankNote}" />
+          </DockPanel>
+          <StackPanel Spacing="{DynamicResource Space2}">
+            <TextBlock Classes="block-title" Text="{x:Static loc:Strings.Stats_Rank}" />
+            <WrapPanel ItemSpacing="{DynamicResource Space2}">
+              <TextBlock Classes="place" Classes.mine="{Binding HasRank}" Text="{Binding RankName}" />
+              <TextBlock Classes="sub" VerticalAlignment="Bottom" Text="{Binding RankAbove}" />
+            </WrapPanel>
+            <charts:RankHistogram Height="{DynamicResource StatsRankHeight}" Shares="{Binding RankShares}" Highlight="{Binding RankHighlight}"
+                                  AutomationProperties.Name="{Binding RankNote}" IsVisible="{Binding HasRankShares}" />
+            <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding HasRankShares}">
+              <TextBlock Classes="legend" Text="{x:Static loc:Strings.Stats_RankLowest}" />
+              <TextBlock Grid.Column="1" Classes="legend" Text="{x:Static loc:Strings.Stats_RankHighest}" />
+            </Grid>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Border Classes="card">
+        <DockPanel>
+          <DockPanel Classes="note" DockPanel.Dock="Bottom">
+            <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconPencil}" /></Viewbox>
+            <stats:RichTextBlock Phrase="{Binding MatesNote}" />
+          </DockPanel>
+          <StackPanel Spacing="{DynamicResource Space2}">
+            <DockPanel HorizontalSpacing="{DynamicResource Space2}">
+              <Button DockPanel.Dock="Right" Classes="see-all" Command="{Binding SeeMates}" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                  <TextBlock Text="{x:Static loc:Strings.Stats_AllMates}" />
+                  <Viewbox Classes="glyph small"><Path Data="{DynamicResource IconChevronRight}" /></Viewbox>
                 </StackPanel>
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
-          <DockPanel Classes="note">
-            <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconPencil}" /></Viewbox>
-            <TextBlock Text="{Binding SessionsNote}" />
-          </DockPanel>
-        </StackPanel>
-      </Border>
-      <Border Classes="card">
-        <StackPanel Spacing="{DynamicResource Space2}">
-          <TextBlock Classes="panel-title" Text="{x:Static loc:Strings.Stats_Rank}" />
-          <TextBlock Classes="card-title" Text="{Binding RankName}" />
-          <charts:RankHistogram Height="{DynamicResource StatsRankHeight}" Shares="{Binding RankShares}" Highlight="{Binding RankHighlight}"
-                                AutomationProperties.Name="{Binding RankNote}" />
-          <Grid ColumnDefinitions="*,*">
-            <TextBlock Classes="meta muted" Text="{x:Static loc:Strings.Stats_RankLowest}" />
-            <TextBlock Grid.Column="1" Classes="meta muted" HorizontalAlignment="Right" Text="{x:Static loc:Strings.Stats_RankHighest}" />
-          </Grid>
-          <DockPanel Classes="note">
-            <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconPencil}" /></Viewbox>
-            <TextBlock Text="{Binding RankNote}" />
-          </DockPanel>
-        </StackPanel>
-      </Border>
-      <Border Classes="card">
-        <StackPanel Spacing="{DynamicResource Space2}">
-          <TextBlock Classes="panel-title" Text="{x:Static loc:Strings.Stats_TabPeers}" />
-          <ItemsControl ItemsSource="{Binding Mates}" ItemTemplate="{StaticResource PeerMiniRow}" />
-          <DockPanel Classes="note">
-            <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconPencil}" /></Viewbox>
-            <TextBlock Text="{Binding MatesNote}" />
-          </DockPanel>
-        </StackPanel>
+              </Button>
+              <TextBlock Classes="block-title" TextTrimming="CharacterEllipsis" Text="{x:Static loc:Strings.Stats_TabPeers}" />
+            </DockPanel>
+            <ItemsControl ItemsSource="{Binding Mates}" ItemTemplate="{StaticResource PeerMiniRow}" ItemsPanel="{StaticResource PlateRows}" />
+          </StackPanel>
+        </DockPanel>
       </Border>
     </controls:BalancedColumns>
   </StackPanel>

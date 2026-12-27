@@ -278,8 +278,8 @@ internal sealed class SqliteProfileStore(SqliteConnectionFactory database) : IPr
     {
         ArgumentNullException.ThrowIfNull(revision);
         using (var command = SqliteWriteQueue.Command(batch, """
-            INSERT INTO profile_revision (id, profile_id, sequence, content_hash, saved_at, operation_id, note, reverted_from)
-            VALUES ($id, $profile, $sequence, $hash, $at, $operation, $note, $reverted);
+            INSERT INTO profile_revision (id, profile_id, sequence, content_hash, saved_at, operation_id, note)
+            VALUES ($id, $profile, $sequence, $hash, $at, $operation, $note);
             """))
         {
             command.Parameters.AddWithValue("$id", revision.Id.ToString());
@@ -289,7 +289,6 @@ internal sealed class SqliteProfileStore(SqliteConnectionFactory database) : IPr
             command.Parameters.AddWithValue("$at", revision.SavedAt.ToUnixTimeMilliseconds());
             command.Parameters.AddWithValue("$operation", (object?)revision.OperationId?.ToString() ?? DBNull.Value);
             command.Parameters.AddWithValue("$note", (object?)revision.Note ?? DBNull.Value);
-            command.Parameters.AddWithValue("$reverted", (object?)revision.RevertedFrom ?? DBNull.Value);
             command.ExecuteNonQuery();
         }
 
@@ -405,7 +404,7 @@ internal sealed class SqliteProfileStore(SqliteConnectionFactory database) : IPr
     {
         command.CommandText = """
             SELECT revision.id, revision.sequence, revision.content_hash, revision.saved_at, revision.operation_id,
-                   item.entry_id, item.package_sha256, item.set_id, item.members, revision.note, revision.reverted_from
+                   item.entry_id, item.package_sha256, item.set_id, item.members, revision.note
             FROM profile_revision AS revision
             LEFT JOIN profile_revision_item AS item ON item.revision_id = revision.id
             WHERE revision.profile_id = $profile
@@ -421,7 +420,7 @@ internal sealed class SqliteProfileStore(SqliteConnectionFactory database) : IPr
             {
                 var revision = new ProfileRevision(id, profileId, reader.GetInt32(1), DateTimeOffset.FromUnixTimeMilliseconds(reader.GetInt64(3)),
                     reader.IsDBNull(4) ? null : Guid.Parse(reader.GetString(4), CultureInfo.InvariantCulture), [],
-                    reader.IsDBNull(9) ? null : reader.GetString(9), reader.IsDBNull(10) ? null : reader.GetInt32(10));
+                    reader.IsDBNull(9) ? null : reader.GetString(9));
                 rows.Add((revision, reader.GetString(2), []));
             }
 

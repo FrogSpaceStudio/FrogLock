@@ -14,7 +14,7 @@ public sealed class RunDownload(
     DownloadOptions options,
     TimeProvider time)
 {
-    public static long SpaceNeeded(long size, long partial = 0) => size - Math.Min(partial, size) + size;
+    private static long SpaceNeeded(long size, long partial) => size - Math.Min(partial, size) + size;
 
     public async Task<DownloadJob> ExecuteAsync(Guid jobId, IProgress<OperationProgress> progress, CancellationToken cancellationToken)
     {

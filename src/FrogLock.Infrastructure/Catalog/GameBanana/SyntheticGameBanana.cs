@@ -73,6 +73,11 @@ internal sealed class SyntheticGameBanana(string directory, long bytesPerSecond 
         ArgumentNullException.ThrowIfNull(request);
         var uri = request.RequestUri!;
         var segments = uri.AbsolutePath.Split('/', StringSplitOptions.RemoveEmptyEntries);
+        if (segments is ["preview", "sounds", _] && GameBananaSounds.Accepts(uri))
+        {
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(SyntheticSound.Bytes), RequestMessage = request };
+        }
+
         if (GameBananaMapping.ImageHosts.Contains(uri.IdnHost, StringComparer.Ordinal))
         {
             return segments switch

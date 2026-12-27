@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
              xmlns:loc="using:FrogLock.Desktop.Localization"
              xmlns:onboarding="using:FrogLock.Desktop.Features.Onboarding"
              x:Class="FrogLock.Desktop.Features.Onboarding.WritePermissionView"
@@ -25,12 +26,15 @@
       </StackPanel>
     </ScrollViewer>
 
-    <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="{DynamicResource Space2}" HorizontalAlignment="Right">
-      <Button Name="NotNowButton"
-              Content="{x:Static loc:Strings.Onboarding_AllowNotNow}"
-              Command="{Binding NotNowCommand}"
-              AutomationProperties.HelpText="{x:Static loc:Strings.Onboarding_AllowTitle}" />
-      <Button Name="AllowButton" Classes="accent" Content="{x:Static loc:Strings.Settings_Allow}" Command="{Binding AllowCommand}" />
+    <StackPanel Grid.Row="2" Spacing="{DynamicResource Space4}">
+      <controls:CapabilityNotice Reason="{Binding Failure}" IsVisible="{Binding Failure, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}" HorizontalAlignment="Right">
+        <Button Name="NotNowButton"
+                Content="{x:Static loc:Strings.Onboarding_AllowNotNow}"
+                Command="{Binding NotNowCommand}"
+                AutomationProperties.HelpText="{x:Static loc:Strings.Onboarding_AllowTitle}" />
+        <Button Name="AllowButton" Classes="accent" Content="{x:Static loc:Strings.Settings_Allow}" Command="{Binding AllowCommand}" />
+      </StackPanel>
     </StackPanel>
 
     <TextBlock Grid.Row="3" Classes="meta" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}"

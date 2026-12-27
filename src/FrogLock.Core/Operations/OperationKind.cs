@@ -29,7 +29,11 @@ public sealed class OperationKind
 
     public static OperationKind Remount { get; } = new("remount", "deployment", perInstallation: true, isIdempotent: false);
 
-    private static readonly OperationKind[] _all = [Import, Migration, Deployment, Download, MoveOut, RemoveOriginals, Launch, Remount];
+    public static OperationKind Autoexec { get; } = new("autoexec", "deployment", perInstallation: true, isIdempotent: true);
+
+    public static OperationKind ConVars { get; } = new("convars", "deployment", perInstallation: true, isIdempotent: true);
+
+    private static readonly OperationKind[] _all = [Import, Migration, Deployment, Download, MoveOut, RemoveOriginals, Launch, Remount, Autoexec, ConVars];
 
     public string Name { get; }
 

@@ -99,6 +99,15 @@ internal sealed class GbPreviewMedia
 {
     [JsonPropertyName("_aImages")]
     public IReadOnlyList<GbImage>? Images { get; init; }
+
+    [JsonPropertyName("_aMetadata")]
+    public GbPreviewMetadata? Metadata { get; init; }
+}
+
+internal sealed class GbPreviewMetadata
+{
+    [JsonPropertyName("_sAudioUrl")]
+    public string? AudioUrl { get; init; }
 }
 
 internal sealed class GbImage

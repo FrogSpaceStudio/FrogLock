@@ -26,23 +26,21 @@ public sealed partial class LibraryRow : ObservableObject
 
     private bool _updating;
 
-    public LibraryRow(Guid entryId, string name, string size)
+    public LibraryRow(Guid entryId, string name)
     {
         EntryId = entryId;
         Name = name;
-        Size = size;
     }
-
-    public LibraryRow(Guid entryId, string name, long bytes)
-        : this(entryId, name, Formats.Size(bytes)) => Bytes = bytes;
 
     public Guid EntryId { get; }
 
     public string Name { get; }
 
-    public string Size { get; }
+    public string Size => Formats.Size(Bytes);
 
-    public long Bytes { get; }
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Size))]
+    public partial long Bytes { get; set; }
 
     public EntryOrigin Origin { get; init; }
 
@@ -52,7 +50,7 @@ public sealed partial class LibraryRow : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(AccessibleName), nameof(Status), nameof(StatusText), nameof(CanChoose), nameof(SwitchText), nameof(ShowsCardStatus), nameof(ShowsTag))]
-    [NotifyPropertyChangedFor(nameof(ShowsSwitch), nameof(ShowsReview), nameof(ShowsPick))]
+    [NotifyPropertyChangedFor(nameof(ShowsSwitch), nameof(ShowsReview), nameof(ShowsPick), nameof(SwitchReason))]
     public partial bool IsChosen { get; set; }
 
     [ObservableProperty]
@@ -62,7 +60,8 @@ public sealed partial class LibraryRow : ObservableObject
     [NotifyPropertyChangedFor(nameof(Tag), nameof(HasTag), nameof(ShowsTag))]
     public partial string? Hero { get; set; }
 
-    public Uri? HeroIcon { get; set; }
+    [ObservableProperty]
+    public partial Uri? HeroIcon { get; set; }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Tag), nameof(HasTag), nameof(ShowsTag), nameof(KindKey))]
@@ -168,7 +167,7 @@ public sealed partial class LibraryRow : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanChoose), nameof(Status), nameof(ChooseReason), nameof(AccessibleName), nameof(ShowsCardStatus), nameof(ShowsTag))]
-    [NotifyPropertyChangedFor(nameof(ShowsSwitch), nameof(ShowsReview), nameof(ShowsPick), nameof(NeedsApproval))]
+    [NotifyPropertyChangedFor(nameof(ShowsSwitch), nameof(ShowsReview), nameof(ShowsPick), nameof(NeedsApproval), nameof(SwitchReason))]
     public partial ChoiceBlock? CannotChoose { get; private set; }
 
     [ObservableProperty]
@@ -224,6 +223,8 @@ public sealed partial class LibraryRow : ObservableObject
 
     public string? ChooseReason => CannotChoose is { } block ? ReasonOf(block) : null;
 
+    public string? SwitchReason => NeedsApproval || ShowsPick ? null : ChooseReason;
+
     public event Action<LibraryRow, bool>? ChosenToggled;
 
     public StatusKind Status => Observed switch
@@ -256,12 +257,12 @@ public sealed partial class LibraryRow : ObservableObject
         + (IsInGlobal ? ". " + Strings.Common_Global : "")
         + (ConflictText is { } conflict ? ". " + conflict : "");
 
-    internal void Update(EntryFacts? facts, DateTimeOffset? observedAt, bool writing = false)
+    internal void Update(EntryFacts? facts, DateTimeOffset? observedAt, bool writing = false, bool? asked = null)
     {
         _updating = true;
         try
         {
-            IsChosen = facts?.Chosen is not null;
+            IsChosen = asked ?? (facts?.Chosen is not null);
             ChosenAt = facts?.Chosen;
             Pending = facts?.Pending;
             CannotChoose = facts?.CannotChoose;

@@ -372,7 +372,7 @@ internal sealed class LoadOrderMotion
         }
     }
 
-    private double RowHeight() => _list.FindResource("LibraryListRowHeight") is double height ? height : 0;
+    private double RowHeight() => _list.GetRealizedContainers().FirstOrDefault()?.Height ?? 0;
 }
 
 public static class LoadOrderLook

@@ -195,6 +195,9 @@
   <data name="Capability_SteamLibrariesUnknown" xml:space="preserve">
     <value>Steam'in kütüphane listesi (libraryfolders.vdf) okunamadı; bu yüzden FrogLock bu klasörün Steam kurulumunuz olup olmadığını anlayamaz ve ona yazmaz. Değişiklikleriniz taslakta korunur. Steam'in çalıştığını denetleyin ve yeniden deneyin.</value>
   </data>
+  <data name="Capability_ConfigPending" xml:space="preserve">
+    <value>FrogLock'un Config'de seçtiklerinizi autoexec.cfg ve gameinfo.gi dosyalarına yazma izni henüz yok. Hiçbir şeye dokunulmadı: izni buradan veya Ayarlar › Oyun bölümünden verin.</value>
+  </data>
   <data name="Capability_SteamUpdating" xml:space="preserve">
     <value>Steam, Deadlock'u güncelliyor. Değişiklikleriniz kaydedildi; güncelleme bitince uygulayabilirsiniz.</value>
   </data>
@@ -354,9 +357,6 @@
   <data name="Common_Moved" xml:space="preserve">
     <value>Taşındı</value>
   </data>
-  <data name="Common_Name" xml:space="preserve">
-    <value>Ad</value>
-  </data>
   <data name="Common_NativeSteamBuild" xml:space="preserve">
     <value>Yerel Steam · sürüm {0}</value>
   </data>
@@ -414,9 +414,6 @@
   <data name="Common_ReviewThePlan" xml:space="preserve">
     <value>Planı incele</value>
   </data>
-  <data name="Common_SearchByNameCtrlF" xml:space="preserve">
-    <value>Ada göre ara (Ctrl+F)</value>
-  </data>
   <data name="Common_Settings" xml:space="preserve">
     <value>Ayarlar</value>
   </data>
@@ -452,6 +449,9 @@
   </data>
   <data name="Common_Verified" xml:space="preserve">
     <value>Doğrulandı</value>
+  </data>
+  <data name="Common_Version" xml:space="preserve">
+    <value>Sürüm</value>
   </data>
   <data name="Common_VersionIsAlreadyDownloadedAnd" xml:space="preserve">
     <value>{0} sürümü zaten indirildi ve incelemenizi bekliyor. Kopyanız, siz onaylayıp kullanana kadar olduğu gibi kalır.</value>
@@ -829,7 +829,7 @@
     <value>“{0}” paketinden tamamen geri yüklenemedi: paket artık aynı dosyaları vermiyor. Seçiminiz değişmedi; öğeyi kaldırıp yeniden ekleyin.</value>
   </data>
   <data name="Failure_SetGone" xml:space="preserve">
-    <value>Bu set artık bu öğeye ait değil. Hiçbir şey değiştirilmedi; “{0}” öğesini yeniden açın.</value>
+    <value>Bu set artık bu öğeye ait değil. Hiçbir şey değiştirilmedi; modun sayfasını açın ve Dosyalar bölümünde yeniden seçin.</value>
   </data>
   <data name="Failure_SizeMismatch" xml:space="preserve">
     <value>boyutu {0:N0} bayt, beklenen ise {1:N0}</value>
@@ -891,17 +891,11 @@
   <data name="FilePicker_1Chunk" xml:space="preserve">
     <value>{0} + 1 parça</value>
   </data>
-  <data name="FilePicker_DownloadFiles" xml:space="preserve">
-    <value>İndir: {0}</value>
-  </data>
   <data name="FilePicker_AnUnnumberedVersion" xml:space="preserve">
     <value>numarasız bir sürüm</value>
   </data>
   <data name="FilePicker_Available" xml:space="preserve">
     <value>Mevcut</value>
-  </data>
-  <data name="FilePicker_CannotBeChosen" xml:space="preserve">
-    <value>Seçilemez</value>
   </data>
   <data name="FilePicker_CheckedOnAt" xml:space="preserve">
     <value> Denetlenme: {0} {1}.</value>
@@ -909,29 +903,11 @@
   <data name="FilePicker_CheckingTheNewVersion" xml:space="preserve">
     <value>Yeni sürüm denetleniyor…</value>
   </data>
-  <data name="FilePicker_ChooseFiles" xml:space="preserve">
-    <value>Dosya seç</value>
-  </data>
-  <data name="FilePicker_ChooseTheSetYouWant" xml:space="preserve">
-    <value>Kullanmak istediğiniz seti seçin veya indirilecek dosyaları işaretleyin.</value>
-  </data>
   <data name="FilePicker_ChosenForUse" xml:space="preserve">
     <value>Kullanım için seçili</value>
   </data>
   <data name="FilePicker_Chunks" xml:space="preserve">
     <value>{0} + {1} parça</value>
-  </data>
-  <data name="FilePicker_CouldNotReadTheFile" xml:space="preserve">
-    <value>GameBanana'dan dosya listesi okunamadı: {0} Zaten indirilenlerin seçimini değiştirebilirsiniz; indirme devre dışı.</value>
-  </data>
-  <data name="FilePicker_Current" xml:space="preserve">
-    <value>Geçerli</value>
-  </data>
-  <data name="FilePicker_Date" xml:space="preserve">
-    <value>Tarih</value>
-  </data>
-  <data name="FilePicker_Deactivate" xml:space="preserve">
-    <value>Devre dışı bırak</value>
   </data>
   <data name="FilePicker_Download1FileOfThe" xml:space="preserve">
     <value>Yeni sürümden 1 dosya indir</value>
@@ -945,26 +921,11 @@
   <data name="FilePicker_File" xml:space="preserve">
     <value>Dosya {0}, {1}, {2}. {3}. {4}</value>
   </data>
-  <data name="FilePicker_FileVPKSet" xml:space="preserve">
-    <value>Dosya · VPK seti</value>
-  </data>
-  <data name="FilePicker_FilesAndSetsFilesSets" xml:space="preserve">
-    <value>Dosyalar ve setler: {0} dosya, {1} set</value>
-  </data>
   <data name="FilePicker_FilesAndSetsOfThe" xml:space="preserve">
     <value>Yeni sürümün dosyaları ve setleri</value>
   </data>
-  <data name="FilePicker_FilesOf" xml:space="preserve">
-    <value>“{0}” dosyaları</value>
-  </data>
   <data name="FilePicker_GameBananaOffersAsCheckedOn" xml:space="preserve">
     <value>{0} GameBanana şunu sunuyor: {1} ({2} {3} denetimine göre).{4}</value>
-  </data>
-  <data name="FilePicker_InGlobal" xml:space="preserve">
-    <value>Global'de</value>
-  </data>
-  <data name="FilePicker_InTheProfile" xml:space="preserve">
-    <value>“{0}” profilinde</value>
   </data>
   <data name="FilePicker_InstalledFiles" xml:space="preserve">
     <value>Kurulu dosyalar</value>
@@ -981,26 +942,11 @@
   <data name="FilePicker_MarkTheSetsOfThe" xml:space="preserve">
     <value>Yeni sürümden kullanmak istediğiniz VPK setlerini işaretleyin.</value>
   </data>
-  <data name="FilePicker_MarkTheFilesYouWant" xml:space="preserve">
-    <value>İndirmek istediğiniz dosyaları işaretleyin. Her biri kütüphanenize girmeden önce yalıtılmış olarak incelenir.</value>
-  </data>
-  <data name="FilePicker_MarkTheFilesYouWantTo" xml:space="preserve">
-    <value>İndirmek istediğiniz dosyaları işaretleyin.</value>
-  </data>
-  <data name="FilePicker_MarkTheVPKSetYou" xml:space="preserve">
-    <value>Kullanmak istediğiniz VPK setlerini ve isterseniz indirilecek diğer dosyaları işaretleyin. Mod etkinse kaydettikleriniz oyuna kendiliğinden ulaşır.</value>
-  </data>
   <data name="FilePicker_MarkedForDownload" xml:space="preserve">
     <value>İndirme için işaretli</value>
   </data>
   <data name="FilePicker_NewVersionDownloaded" xml:space="preserve">
     <value>Yeni sürüm indirildi</value>
-  </data>
-  <data name="FilePicker_NoSetMarkedDeactivates" xml:space="preserve">
-    <value>Hiçbir set işaretli değilken kaydetmek, Modlarım'daki anahtarı gibi “{0}” modunu {1} devre dışı bırakır. Set seçiminiz korunur ve etkinleştirdiğinizde geri gelir.</value>
-  </data>
-  <data name="FilePicker_NoSpace" xml:space="preserve">
-    <value>Yer yok: indirme diskinde {0} daha gerekiyor. Yer açın veya bir dosyanın işaretini kaldırın; hiçbir şey sıraya alınmadı.</value>
   </data>
   <data name="FilePicker_NotChosenSpaceChoosesIt" xml:space="preserve">
     <value>Seçili değil; Space seçer</value>
@@ -1008,29 +954,8 @@
   <data name="FilePicker_NotMarkedSpaceMarksIt" xml:space="preserve">
     <value>İşaretli değil; Space indirme için işaretler</value>
   </data>
-  <data name="FilePicker_NothingMarked" xml:space="preserve">
-    <value>Hiçbir şey işaretli değil</value>
-  </data>
-  <data name="FilePicker_OnePartMissing" xml:space="preserve">
-    <value>Bir parça eksik</value>
-  </data>
   <data name="FilePicker_OnlyRarFiles" xml:space="preserve">
     <value>Kalan dosyalar RAR ve FrogLock onları açmaz. GameBanana'dan indirin, başka bir programla çıkarın ve .vpk dosyalarını içe aktarın ya da içeriklerini bir ZIP olarak sıkıştırın.</value>
-  </data>
-  <data name="FilePicker_OrderListName" xml:space="preserve">
-    <value>Kullanım sırası: {0} set, ilki kazanır</value>
-  </data>
-  <data name="FilePicker_OrderOfUse" xml:space="preserve">
-    <value>Kullanım sırası</value>
-  </data>
-  <data name="FilePicker_OrderOfUseIntro" xml:space="preserve">
-    <value>İki set aynı kaynakları değiştirdiğinde ilki kazanır. Yukarı taşı ve Aşağı taşı ile veya Alt+Up ve Alt+Down ile taşıyın.</value>
-  </data>
-  <data name="FilePicker_OrderRow" xml:space="preserve">
-    <value>Konum {0}/{1}: {2}. Alt+Up ve Alt+Down ile taşınır.</value>
-  </data>
-  <data name="FilePicker_PartsMissing" xml:space="preserve">
-    <value>{0} parça eksik</value>
   </data>
   <data name="FilePicker_Queued" xml:space="preserve">
     <value>Sırada</value>
@@ -1038,14 +963,8 @@
   <data name="FilePicker_RarNotSupported" xml:space="preserve">
     <value>RAR: açılmaz</value>
   </data>
-  <data name="FilePicker_ReadingTheFiles" xml:space="preserve">
-    <value>Dosyalar okunuyor…</value>
-  </data>
   <data name="FilePicker_ReinstallCheckedFilesAllAre" xml:space="preserve">
     <value>Yeniden kurma {0} dosyayı denetledi: hepsi özetleriyle yerinde. Hiçbir şey değişmedi.</value>
-  </data>
-  <data name="FilePicker_RestoreTheAuthorsOrder" xml:space="preserve">
-    <value>Yazarın sırasını geri yükle</value>
   </data>
   <data name="FilePicker_RestoredOfFilesFromThe" xml:space="preserve">
     <value>Zaten sahip olduğunuz paketten, ağ olmadan {0}/{1} dosya geri yüklendi. Seçiminiz ve profilleriniz değişmez.</value>
@@ -1053,17 +972,8 @@
   <data name="FilePicker_ReviewUpdate" xml:space="preserve">
     <value>Güncellemeyi incele</value>
   </data>
-  <data name="FilePicker_SaveAndDownload" xml:space="preserve">
-    <value>Kaydet ve indir: {0}</value>
-  </data>
-  <data name="FilePicker_SaveSelection" xml:space="preserve">
-    <value>Seçimi kaydet</value>
-  </data>
   <data name="FilePicker_Set" xml:space="preserve">
     <value>Set {0}, {1}. {2}. {3}</value>
-  </data>
-  <data name="FilePicker_SpaceNeeded" xml:space="preserve">
-    <value>{0} boş alan gerekiyor: indirme ve kütüphanenizdeki kopyası.</value>
   </data>
   <data name="FilePicker_ThatEntryIsNoLonger" xml:space="preserve">
     <value>Bu öğe artık kütüphanede değil.</value>
@@ -1092,9 +1002,6 @@
   <data name="FilePicker_TheseAreNewBytesReview" xml:space="preserve">
     <value>Bunlar yeni baytlar: yeni sürümü kullanmak için her yeni dosyanın incelemesini gözden geçirip onaylayın. Kopyanız olduğu gibi kalır.</value>
   </data>
-  <data name="FilePicker_TheseTwoVariantsReplace" xml:space="preserve">
-    <value>Bu iki varyant aynı kaynakları değiştiriyor: “{0}” ve “{1}”. Üst üste kullanıldığında sırada önce gelen kazanır; yalnızca birini kullanmak için diğerinin işaretini kaldırın.</value>
-  </data>
   <data name="FilePicker_UpToDateYouHave" xml:space="preserve">
     <value>Güncel: {0} sürümüne sahipsiniz.{1}</value>
   </data>
@@ -1122,41 +1029,119 @@
   <data name="FilePicker_YouHaveVersionItHas" xml:space="preserve">
     <value>{0} sürümüne sahipsiniz. Başka bir sürüm olup olmadığı henüz denetlenmedi.</value>
   </data>
-  <data name="FilePicker_YouWillUse" xml:space="preserve">
-    <value>“{0}” kullanılacak.</value>
+  <data name="ModFiles_HintOwned" xml:space="preserve">
+    <value>En yeniden en eskiye. Oyunun kullanmasını istediklerinizi açın.</value>
   </data>
-  <data name="FilePicker_YouWillUseItsFile" xml:space="preserve">
-    <value>“{0}” kullanılacak. Dosyası henüz onaylanmadı: modu seçebilmek için İnceleme sekmesinde onaylayın.</value>
+  <data name="ModFiles_HintOffered" xml:space="preserve">
+    <value>Yazarın sundukları, en yeniden en eskiye</value>
   </data>
-  <data name="FilePicker_YouWillUseSets" xml:space="preserve">
-    <value>“Kullanım sırası” altındaki sırayla {0} set kullanılacak.</value>
+  <data name="ModFiles_Count" xml:space="preserve">
+    <value>{0} kullanımda · {1} bilgisayarınızda · toplam {2}</value>
   </data>
-  <data name="FilePicker_YouWillUseSetsOneFile" xml:space="preserve">
-    <value>“Kullanım sırası” altındaki sırayla {0} set kullanılacak. Dosyalarından biri henüz onaylanmadı: modu seçebilmek için İnceleme sekmesinde onaylayın.</value>
+  <data name="ModFiles_CountOffered" xml:space="preserve">
+    <value>Toplam {0}</value>
   </data>
-  <data name="FilePicker_AllUploadedOn" xml:space="preserve">
-    <value>Yüklenme: {0}</value>
+  <data name="ModFiles_CountOwned" xml:space="preserve">
+    <value>{0} kullanımda · {1} bilgisayarınızda</value>
   </data>
-  <data name="FilePicker_Download" xml:space="preserve">
-    <value>İndir</value>
+  <data name="ModFiles_NotDownloaded" xml:space="preserve">
+    <value>İndirilmedi</value>
   </data>
-  <data name="FilePicker_FileColumn" xml:space="preserve">
-    <value>Dosya</value>
+  <data name="ModFiles_OnYourComputer" xml:space="preserve">
+    <value>Bilgisayarınızda</value>
   </data>
-  <data name="FilePicker_MarkAllFiles" xml:space="preserve">
-    <value>Tüm dosyaları işaretle</value>
+  <data name="ModFiles_InUse" xml:space="preserve">
+    <value>Kullanımda</value>
   </data>
-  <data name="FilePicker_TallyFiles" xml:space="preserve">
-    <value>{0}/{1} dosya · {2}</value>
+  <data name="ModFiles_InUseOf" xml:space="preserve">
+    <value>Kullanımda · {0}/{1}</value>
   </data>
-  <data name="FilePicker_TallyOneFile" xml:space="preserve">
-    <value>1 dosya · {0}</value>
+  <data name="ModFiles_Chosen" xml:space="preserve">
+    <value>Seçili</value>
   </data>
-  <data name="FilePicker_TallyOneSet" xml:space="preserve">
-    <value>1 set seçili</value>
+  <data name="ModFiles_ToReview" xml:space="preserve">
+    <value>İncelenecek</value>
   </data>
-  <data name="FilePicker_TallySets" xml:space="preserve">
-    <value>{0} set seçili</value>
+  <data name="ModFiles_ChosenToReview" xml:space="preserve">
+    <value>Seçili · incelenecek</value>
+  </data>
+  <data name="ModFiles_Blocked" xml:space="preserve">
+    <value>Engelli tutuyorsunuz</value>
+  </data>
+  <data name="ModFiles_MissingPart" xml:space="preserve">
+    <value>Bir parçası eksik: kullanılamaz</value>
+  </data>
+  <data name="ModFiles_CannotDownload" xml:space="preserve">
+    <value>İndirilemez</value>
+  </data>
+  <data name="ModFiles_Rar" xml:space="preserve">
+    <value>Bu bir RAR ve FrogLock onları açmaz.</value>
+  </data>
+  <data name="ModFiles_NoLongerOffered" xml:space="preserve">
+    <value>Yazarı artık sunmuyor. Sizde kalır ve kullanmaya devam edebilirsiniz.</value>
+  </data>
+  <data name="ModFiles_BringsAProgram" xml:space="preserve">
+    <value>Bir program içeriyor. Siz inceleyene kadar kullanılmaz.</value>
+  </data>
+  <data name="ModFiles_BringsAScript" xml:space="preserve">
+    <value>Bir sistem betiği içeriyor. Siz inceleyene kadar kullanılmaz.</value>
+  </data>
+  <data name="ModFiles_KeptBlockedProgram" xml:space="preserve">
+    <value>Bir program içeriyor. Engelli tuttuğunuz sürece kullanılmaz.</value>
+  </data>
+  <data name="ModFiles_KeptBlockedScript" xml:space="preserve">
+    <value>Bir sistem betiği içeriyor. Engelli tuttuğunuz sürece kullanılmaz.</value>
+  </data>
+  <data name="ModFiles_UsedLine" xml:space="preserve">
+    <value>Bu modun {1} dosyasından {0} tanesini kullanıyorsunuz. Aşağıda, Dosyalar bölümünden seçin.</value>
+  </data>
+  <data name="ModFiles_VariantsInside" xml:space="preserve">
+    <value>içinde {0} çeşit var</value>
+  </data>
+  <data name="ModFiles_OfferChanged" xml:space="preserve">
+    <value>Yazar bu modun dosyalarını değiştirdi. Yenilerini görmek için güncelleyin.</value>
+  </data>
+  <data name="ModFiles_FromAnotherManager" xml:space="preserve">
+    <value>Başka bir yöneticiden geldi: FrogLock yalnızca onunla gelen dosyayı biliyor. Yazarın diğer dosyalarını kullanmak için modu Modlarım bölümünden kaldırıp Keşfet bölümünden indirin.</value>
+  </data>
+  <data name="ModFiles_Tile" xml:space="preserve">
+    <value>{0}. {1}. {2}.</value>
+  </data>
+  <data name="ModFiles_UseThis" xml:space="preserve">
+    <value>Bunu kullan</value>
+  </data>
+  <data name="ModFiles_OnlyOneInUse" xml:space="preserve">
+    <value>Kullandığınız tek dosya bu. Kullanmayı bırakmak için modu devre dışı bırakın veya başka bir dosya seçin.</value>
+  </data>
+  <data name="ModFiles_Overlap" xml:space="preserve">
+    <value>Kullandığınız iki dosya oyunda aynı şeyi değiştiriyor. 1 numaralı “{0}” görünür.</value>
+  </data>
+  <data name="ModFiles_OverlapOfSeveral" xml:space="preserve">
+    <value>“{0}” ve “{1}” oyunda aynı şeyi değiştiriyor. Sırada önce gelen “{0}” görünür.</value>
+  </data>
+  <data name="ModFiles_Note" xml:space="preserve">
+    <value>Burada açtıklarınız ve kapattıklarınız, modun anahtarında olduğu gibi oyuna kendiliğinden ulaşır.</value>
+  </data>
+  <data name="ModFiles_NoteWaiting" xml:space="preserve">
+    <value>Bu modun {0} dosyası sizde var ve hiçbirini kullanmıyorsunuz. Birini açın, mod kendiliğinden etkinleşsin.</value>
+  </data>
+  <data name="ModFiles_NoteOffered" xml:space="preserve">
+    <value>Modun “İndir” düğmesi önerilen dosyayı indirir ve etkinleştirir. Başka birini tercih ederseniz onu kendi kartından indirin.</value>
+  </data>
+  <data name="ModFiles_StopUsing" xml:space="preserve">
+    <value>Kullanmayı bırak</value>
+  </data>
+  <data name="ModFiles_Title" xml:space="preserve">
+    <value>Dosyalar</value>
+  </data>
+  <data name="ModFiles_Recommended" xml:space="preserve">
+    <value>Önerilen</value>
+  </data>
+  <data name="ModFiles_PutFirst" xml:space="preserve">
+    <value>Başa al</value>
+  </data>
+  <data name="ModFiles_PutTheOtherFirst" xml:space="preserve">
+    <value>Diğerini başa al</value>
   </data>
   <data name="Format_DateTimeWithZone" xml:space="preserve">
     <value>{0} {1} (UTC{2})</value>
@@ -1275,9 +1260,6 @@
   <data name="Library_SelectTheVisible" xml:space="preserve">
     <value>Görünen {0} modu seç</value>
   </data>
-  <data name="Library_ExitSelection" xml:space="preserve">
-    <value>Seçimden çık</value>
-  </data>
   <data name="Library_AnotherMod" xml:space="preserve">
     <value>Başka bir mod</value>
   </data>
@@ -1294,7 +1276,7 @@
     <value>onaylandı</value>
   </data>
   <data name="Library_AwaitingSelectionThisPackageHas" xml:space="preserve">
-    <value>Seçim bekleniyor: bu pakette birden fazla VPK seti var. Etkinleştirebilmek için Dosyalar sekmesinde “Dosyaları yönet…” ile hangisini kullanacağınızı seçin.</value>
+    <value>Seçim bekleniyor: bu pakette birden fazla VPK seti var. Etkinleştirebilmek için sayfasındaki Dosyalar bölümünde hangisini kullanacağınızı seçin.</value>
   </data>
   <data name="Library_ByFrogLocksOrderTheOne" xml:space="preserve">
     <value>FrogLock'un sırasına göre önce gelen kazanır. Bu bilinçli olabilir ve uygulamayı engellemez.</value>
@@ -1307,9 +1289,6 @@
   </data>
   <data name="Library_Chosen2" xml:space="preserve">
     <value>Etkin</value>
-  </data>
-  <data name="Library_Chosen3" xml:space="preserve">
-    <value>etkin</value>
   </data>
   <data name="Library_ChunkThatNoDirectoryVPK" xml:space="preserve">
     <value>paketteki hiçbir dizin VPK'sinin kullanmadığı parça</value>
@@ -1365,9 +1344,6 @@
   <data name="Library_ImportedOnFromTheLocal" xml:space="preserve">
     <value>{0} tarihinde “{1}” yerel dosyasından içe aktarıldı.</value>
   </data>
-  <data name="Library_InTheLibrarySince" xml:space="preserve">
-    <value>Kütüphaneye ekleniş</value>
-  </data>
   <data name="Library_InUse" xml:space="preserve">
     <value> (kullanımda)</value>
   </data>
@@ -1376,9 +1352,6 @@
   </data>
   <data name="Library_InstalledOnFrom" xml:space="preserve">
     <value>{0} tarihinde {1} kaynağından kuruldu, {2} {3}.</value>
-  </data>
-  <data name="Library_InstalledVersion" xml:space="preserve">
-    <value>Kurulu sürüm</value>
   </data>
   <data name="Library_ItIsNoLongerIn" xml:space="preserve">
     <value>Artık kütüphanede değil.</value>
@@ -1395,9 +1368,6 @@
   <data name="Library_LibraryMods" xml:space="preserve">
     <value>Kütüphane modları</value>
   </data>
-  <data name="Library_ManageFiles" xml:space="preserve">
-    <value>Dosyaları yönet…</value>
-  </data>
   <data name="Library_Mods" xml:space="preserve">
     <value>{0} mod</value>
   </data>
@@ -1412,9 +1382,6 @@
   </data>
   <data name="Library_NoFileIsDeletedNow" xml:space="preserve">
     <value>Şimdi hiçbir dosya silinmez: başvuruları kaldırılır ve hiçbir şeyin tutmadığı dosyaları toplayıcı 7 gün ve iki geçişten sonra siler.{0} Geri almak için yeniden içe aktarın.</value>
-  </data>
-  <data name="Library_NoFileWasDeletedWhat" xml:space="preserve">
-    <value>Hiçbir dosya silinmedi: hiçbir şeyin tutmadığı dosyalar 7 gün sonra silinir. Seçili olanlar bir sonraki uygulamada oyundan çıkar.</value>
   </data>
   <data name="Library_NoFindingsThisIsNot" xml:space="preserve">
     <value>Bulgu yok {0}. Bu, modun oyunda nasıl davranacağının bir garantisi değildir.</value>
@@ -1431,9 +1398,6 @@
   <data name="Library_NotAnalyzed2" xml:space="preserve">
     <value>Analiz edilmedi: {0}.</value>
   </data>
-  <data name="Library_NotApplicableItIsA" xml:space="preserve">
-    <value>Geçerli değil: yerel bir dosya</value>
-  </data>
   <data name="Library_NotChosen" xml:space="preserve">
     <value>Devre dışı</value>
   </data>
@@ -1442,9 +1406,6 @@
   </data>
   <data name="Library_NotInAnySavedRevision" xml:space="preserve">
     <value>Henüz kayıtlı hiçbir revizyonda yok.</value>
-  </data>
-  <data name="Library_Of" xml:space="preserve">
-    <value>{0}/{1} {2}.</value>
   </data>
   <data name="Library_Of1Failed" xml:space="preserve">
     <value>{0}/{1} {2} · 1 başarısız.</value>
@@ -1488,11 +1449,8 @@
   <data name="Library_Reinstall" xml:space="preserve">
     <value>Yeniden kur</value>
   </data>
-  <data name="Library_RemoveFromLibrary" xml:space="preserve">
-    <value>Kütüphaneden kaldır</value>
-  </data>
   <data name="Library_RemoveFromMyMods" xml:space="preserve">
-    <value>Modlarım’dan kaldır…</value>
+    <value>Modlarım’dan kaldır</value>
   </data>
   <data name="Library_RemoveFromTheLibrary" xml:space="preserve">
     <value>Kütüphaneden kaldır: {0}</value>
@@ -1593,15 +1551,6 @@
   <data name="Library_ThereIsNoReportFromThe" xml:space="preserve">
     <value>Geçerli incelemeden rapor yok. Engelli kalır; yeniden incelemek için dosyayı yeniden içe aktarın.</value>
   </data>
-  <data name="Library_TheyAreInTheProfile" xml:space="preserve">
-    <value>Profildeler ve mümkün olur olmaz oyuna kendiliğinden geçerler.</value>
-  </data>
-  <data name="Library_TheyCanNowBeChosen" xml:space="preserve">
-    <value>Artık seçilebilirler. Onay, geçerli incelemeyle bu dosyalar için geçerlidir.</value>
-  </data>
-  <data name="Library_TheyLeaveTheGameOn" xml:space="preserve">
-    <value>Bir sonraki uygulamada oyundan çıkarlar. Hiçbir dosya silinmedi.</value>
-  </data>
   <data name="Library_ThisEntryIsNoLonger" xml:space="preserve">
     <value>Bu öğe artık kütüphanede değil.</value>
   </data>
@@ -1609,7 +1558,7 @@
     <value>Bu mod kazanır: önce yüklenir.</value>
   </data>
   <data name="Library_ThisPackageHasVPKSets" xml:space="preserve">
-    <value>Bu pakette {0} VPK seti var. Etkinleştirmeden önce “Dosyaları yönet…” içinde hangisini kullanacağınızı seçin.</value>
+    <value>Bu pakette {0} VPK seti var. Etkinleştirmeden önce aşağıdaki Dosyalar bölümünde hangisini kullanacağınızı seçin.</value>
   </data>
   <data name="Library_ThisPackageIsWaitingFor" xml:space="preserve">
     <value>Bu paket hangi seti kullanacağınızı seçmenizi bekliyor. O zamana kadar diğer modlarla karşılaştırılmaz.</value>
@@ -1677,11 +1626,20 @@
   <data name="ModDetail_CannotCheckLinkOutsideGameBanana" xml:space="preserve">
     <value>Denetlenemez: GameBanana dışında bağlantı</value>
   </data>
-  <data name="ModDetail_ChooseFiles" xml:space="preserve">
-    <value>Dosya seç…</value>
+  <data name="ModDetail_BringsFiles" xml:space="preserve">
+    <value>{0} dosyası var. Önerilen dosya ({1}) indirilir.</value>
+  </data>
+  <data name="ModDetail_SeeTheFiles" xml:space="preserve">
+    <value>{0} dosyayı gör</value>
+  </data>
+  <data name="ModDetail_WhatDownloadDoes" xml:space="preserve">
+    <value>Modlarım'a kaydedilir ve incelenecek bir şey yoksa “{0}” profilinde açılır.</value>
+  </data>
+  <data name="ModDetail_WhatDownloadDoesNoProfile" xml:space="preserve">
+    <value>Modlarım'a kaydedilir.</value>
   </data>
   <data name="ModDetail_CouldNotInstallYourLibrary" xml:space="preserve">
-    <value>“{0}” kurulamadı. Kütüphaneniz değişmez.</value>
+    <value>“{0}” kurulamadı. Kütüphaneniz değişmez. Yeniden deneyin.</value>
   </data>
   <data name="ModDetail_Description" xml:space="preserve">
     <value>Açıklama</value>
@@ -1699,13 +1657,13 @@
     <value>Emeği geçenler</value>
   </data>
   <data name="ModDetail_Collaborators" xml:space="preserve">
-    <value>ve Emeği geçenler bölümünde {0} katkıda bulunan</value>
+    <value>ve Emeği geçenler bölümünde {0} kişi daha</value>
   </data>
   <data name="ModDetail_OnlyRarFiles" xml:space="preserve">
     <value>Bu modun yalnızca RAR dosyaları var ve FrogLock onları açmaz. GameBanana'dan indirin, başka bir programla çıkarın ve .vpk dosyasını içe aktarın ya da içeriğini bir ZIP olarak sıkıştırın.</value>
   </data>
   <data name="ModDetail_OneCollaborator" xml:space="preserve">
-    <value>ve Emeği geçenler bölümünde 1 katkıda bulunan</value>
+    <value>ve Emeği geçenler bölümünde 1 kişi daha</value>
   </data>
   <data name="ModDetail_DescriptionImage" xml:space="preserve">
     <value>Görsel kaynağı: {0}</value>
@@ -1767,8 +1725,8 @@
   <data name="ModDetail_InYourLibrary" xml:space="preserve">
     <value>Kütüphanenizde</value>
   </data>
-  <data name="ModDetail_InYourLibrarySinceWhether" xml:space="preserve">
-    <value>{0} tarihinden beri kütüphanenizde. Seçilip seçilmeyeceğine Modlarım'da karar verilir.</value>
+  <data name="ModDetail_InMyModsSince" xml:space="preserve">
+    <value>{0} tarihinden beri Modlarım'da.</value>
   </data>
   <data name="ModDetail_License" xml:space="preserve">
     <value>Lisans</value>
@@ -1845,12 +1803,6 @@
   <data name="ModDetail_ThisModWasWithdrawnBy" xml:space="preserve">
     <value>Bu mod yazarı tarafından geri çekildi. Kopyanız çalışmaya devam eder.</value>
   </data>
-  <data name="ModDetail_Update" xml:space="preserve">
-    <value>Güncelle</value>
-  </data>
-  <data name="ModDetail_UploadedOn" xml:space="preserve">
-    <value>Yüklenme: {0}</value>
-  </data>
   <data name="ModDetail_ViewInExplore" xml:space="preserve">
     <value>“Keşfet” bölümünde gör</value>
   </data>
@@ -1868,6 +1820,21 @@
   </data>
   <data name="ModDetail_YouHaveVersionGameBananaOffers" xml:space="preserve">
     <value>{0} sürümüne sahipsiniz; GameBanana başka dosyalar sunuyor. “Güncelle” onları indirir ve kullanmadan önce incelersiniz: hiçbir şey kendiliğinden değişmez.</value>
+  </data>
+  <data name="ModPage_ChooseAFile" xml:space="preserve">
+    <value>Hangi dosyanın kullanılacağını seçin. Birini seçtiğinizde mod kendiliğinden etkinleşir.</value>
+  </data>
+  <data name="ModPage_CouldNotRead" xml:space="preserve">
+    <value>GameBanana sayfası okunamadı.</value>
+  </data>
+  <data name="ModPage_Reading" xml:space="preserve">
+    <value>GameBanana sayfası okunuyor</value>
+  </data>
+  <data name="ModPage_SeeItsFiles" xml:space="preserve">
+    <value>Dosyalarını gör</value>
+  </data>
+  <data name="ModPage_TabWithCount" xml:space="preserve">
+    <value>{0}, {1}</value>
   </data>
   <data name="Onboarding_ChooseAnotherFolder" xml:space="preserve">
     <value>Başka klasör seç…</value>
@@ -1887,23 +1854,11 @@
   <data name="Onboarding_UseThisInstallation" xml:space="preserve">
     <value>Bu kurulumu kullan</value>
   </data>
-  <data name="Order_MoveDown" xml:space="preserve">
-    <value>Aşağı taşı</value>
-  </data>
-  <data name="Order_MoveDownOnePositionAltDown" xml:space="preserve">
-    <value>Bir konum aşağı taşı, Alt+Down</value>
-  </data>
   <data name="Order_MoveToGlobal" xml:space="preserve">
     <value>Global'e taşı</value>
   </data>
   <data name="Order_MoveToProfile" xml:space="preserve">
     <value>Profile taşı</value>
-  </data>
-  <data name="Order_MoveUp" xml:space="preserve">
-    <value>Yukarı taşı</value>
-  </data>
-  <data name="Order_MoveUpOnePositionAltUp" xml:space="preserve">
-    <value>Bir konum yukarı taşı, Alt+Up</value>
   </data>
   <data name="Order_TheOrderDidNotChange" xml:space="preserve">
     <value>Sıra değişmedi: Global dolu, {0}/{1}. Önce Global'den birini profile taşıyın.</value>
@@ -2352,59 +2307,17 @@
   <data name="Profile_OnlyProfile" xml:space="preserve">
     <value>Tek profiliniz bu: silmeden önce başka bir profil oluşturun. Hiçbir şey silinmedi.</value>
   </data>
-  <data name="Profiles_1ModFromThatRevision" xml:space="preserve">
-    <value> O revizyondaki 1 mod artık kütüphanede değil: yeni revizyon onu tutar ama seçilemez.</value>
-  </data>
-  <data name="Profiles_Activate" xml:space="preserve">
-    <value>Etkinleştir: “{0}”</value>
-  </data>
   <data name="Profiles_Activating" xml:space="preserve">
-    <value>“{0}” etkinleştiriliyor {1}.{2}</value>
+    <value>“{0}” profilini kullanmak {1}.{2}</value>
   </data>
   <data name="Profiles_ActivatingMakesItTheSelected" xml:space="preserve">
-    <value>“{0}” profilini etkinleştirmek onu seçili profil yapar ve plan özetini açar; oyunda olanlar henüz denetlenmedi.{1}</value>
-  </data>
-  <data name="Profiles_Added" xml:space="preserve">
-    <value>Eklendi</value>
-  </data>
-  <data name="Profiles_After" xml:space="preserve">
-    <value>Sonra</value>
-  </data>
-  <data name="Profiles_Alphabetical" xml:space="preserve">
-    <value>Alfabetik</value>
-  </data>
-  <data name="Profiles_AndChooseTheSameMods" xml:space="preserve">
-    <value>{0} ve {1} aynı modları, aynı varyantla ve aynı sırada seçiyor.</value>
-  </data>
-  <data name="Profiles_Applied" xml:space="preserve">
-    <value>Uygulandı</value>
-  </data>
-  <data name="Profiles_Before" xml:space="preserve">
-    <value>Önce</value>
+    <value>Oyunda ne olduğu henüz okunmadı; “{0}” profilinin neyi değiştireceği bilinmiyor.{1}</value>
   </data>
   <data name="Profiles_ChangeProfile" xml:space="preserve">
     <value>Profil değiştir</value>
   </data>
-  <data name="Profiles_ChooseAProfileFromThe" xml:space="preserve">
-    <value>Listeden bir profil seçin.</value>
-  </data>
   <data name="Profiles_ChooseTheDeadlockInstallationTo" xml:space="preserve">
-    <value>Bir profili etkinleştirmek için Deadlock kurulumunu seçin.</value>
-  </data>
-  <data name="Profiles_Compare" xml:space="preserve">
-    <value>Karşılaştır</value>
-  </data>
-  <data name="Profiles_CompareAfter" xml:space="preserve">
-    <value>Karşılaştır: sonra</value>
-  </data>
-  <data name="Profiles_CompareBefore" xml:space="preserve">
-    <value>Karşılaştır: önce</value>
-  </data>
-  <data name="Profiles_Content" xml:space="preserve">
-    <value>İçerik</value>
-  </data>
-  <data name="Profiles_CopyCreatedWithTheOriginals" xml:space="preserve">
-    <value>Kopya, özgün profilin seçimleri ve sırasıyla oluşturuldu. Geçmişi boş başlar.</value>
+    <value>Bir profil kullanmak için Deadlock kurulumunu seçin.</value>
   </data>
   <data name="Profiles_CopyOf" xml:space="preserve">
     <value>{0} kopyası</value>
@@ -2424,35 +2337,17 @@
   <data name="Profiles_DeleteProfileDelete" xml:space="preserve">
     <value>Profili sil, Delete</value>
   </data>
-  <data name="Profiles_DeletedIsNowTheSelected" xml:space="preserve">
-    <value>“{0}” silindi. Seçili profil artık “{1}”; siz uygulayana kadar oyun değişmez.</value>
-  </data>
-  <data name="Profiles_DeletedTheLibraryAndThe" xml:space="preserve">
-    <value>“{0}” silindi. Kütüphane ve oyun değişmez.</value>
-  </data>
   <data name="Profiles_Duplicate" xml:space="preserve">
     <value>Çoğalt</value>
   </data>
   <data name="Profiles_DuplicateControlD" xml:space="preserve">
     <value>Çoğalt, Control+D</value>
   </data>
-  <data name="Profiles_FromToAddedRemovedMoved" xml:space="preserve">
-    <value>{0} → {1}: {2} eklendi, {3} kaldırıldı, {4} taşındı ve {5} başka varyantla.</value>
-  </data>
-  <data name="Profiles_GoingBackToARevision" xml:space="preserve">
-    <value>Bir revizyona dönmek, geçmişin sonunda aynısını oluşturur ve taslağı ona eşitler. Hiçbir revizyon silinmez ve oyun değişmez.</value>
-  </data>
   <data name="Profiles_InGameRev" xml:space="preserve">
     <value>Oyunda: rev. {0}</value>
   </data>
-  <data name="Profiles_Includes" xml:space="preserve">
-    <value>İçerir</value>
-  </data>
   <data name="Profiles_ItIsTheSelectedProfile" xml:space="preserve">
-    <value> Seçili profil bu: yerine hangisinin geçeceğini seçin. Oyunda olanlar, yerine geçenin planını inceleyip uygulayana kadar orada kalır.</value>
-  </data>
-  <data name="Profiles_ItIsYourOnlyProfile" xml:space="preserve">
-    <value>Tek profiliniz bu: silmeden önce başka bir profil oluşturun.</value>
+    <value> Kullanımda: yerine hangisinin geçeceğini seçin; onun modları oyuna gider.</value>
   </data>
   <data name="Profiles_KeepThisProfile" xml:space="preserve">
     <value>Bu profili koru</value>
@@ -2462,15 +2357,6 @@
   </data>
   <data name="Profiles_ManageProfilesControl4" xml:space="preserve">
     <value>Profilleri yönet, Control+4</value>
-  </data>
-  <data name="Profiles_Mods" xml:space="preserve">
-    <value>Modlar</value>
-  </data>
-  <data name="Profiles_ModsFromThatRevisionAre" xml:space="preserve">
-    <value> O revizyondaki {0} mod artık kütüphanede değil: yeni revizyon onları tutar ama seçilemezler.</value>
-  </data>
-  <data name="Profiles_NameChangedItsContentAnd" xml:space="preserve">
-    <value>Ad değişti. İçeriği ve geçmişi değişmez.</value>
   </data>
   <data name="Profiles_NewProfile" xml:space="preserve">
     <value>Yeni profil</value>
@@ -2484,50 +2370,14 @@
   <data name="Profiles_NoFrogLockMods" xml:space="preserve">
     <value>FrogLock modu yok</value>
   </data>
-  <data name="Profiles_NoLongerInTheLibrary" xml:space="preserve">
-    <value>Artık kütüphanede değil ({0})</value>
-  </data>
-  <data name="Profiles_NoLongerInTheLibrary2" xml:space="preserve">
-    <value>Artık kütüphanede değil</value>
-  </data>
   <data name="Profiles_NoMatchingSavedRevision" xml:space="preserve">
     <value>eşleşen kayıtlı revizyon yok</value>
-  </data>
-  <data name="Profiles_NoRevisionsYetTheyAre" xml:space="preserve">
-    <value>Henüz revizyon yok. Uyguladığınızda otomatik olarak, “Revizyonu kaydet” ile de elle kaydedilir.</value>
-  </data>
-  <data name="Profiles_Now" xml:space="preserve">
-    <value>“{0}” şimdi</value>
-  </data>
-  <data name="Profiles_Position" xml:space="preserve">
-    <value>konum {0} → {1}</value>
-  </data>
-  <data name="Profiles_Position2" xml:space="preserve">
-    <value>konum {0}</value>
-  </data>
-  <data name="Profiles_ProfileContents" xml:space="preserve">
-    <value>Profil içeriği</value>
-  </data>
-  <data name="Profiles_ProfileCreatedEmptyActivateIt" xml:space="preserve">
-    <value>Profil boş olarak oluşturuldu. Modlarım'da modlarını seçmek için etkinleştirin.</value>
-  </data>
-  <data name="Profiles_ProfileListOrder" xml:space="preserve">
-    <value>Profil listesi sırası</value>
   </data>
   <data name="Profiles_ProfileName" xml:space="preserve">
     <value>Profil adı</value>
   </data>
-  <data name="Profiles_ProfileTabs" xml:space="preserve">
-    <value>Profil sekmeleri</value>
-  </data>
   <data name="Profiles_ProfileThatTakesOverAs" xml:space="preserve">
-    <value>Seçili olarak yerine geçecek profil</value>
-  </data>
-  <data name="Profiles_Recent" xml:space="preserve">
-    <value>Son kullanılan</value>
-  </data>
-  <data name="Profiles_Removed" xml:space="preserve">
-    <value>Kaldırıldı</value>
+    <value>Yerine geçecek profil</value>
   </data>
   <data name="Profiles_Rename" xml:space="preserve">
     <value>Yeniden adlandır</value>
@@ -2541,62 +2391,11 @@
   <data name="Profiles_Rev2" xml:space="preserve">
     <value>“{0}”, rev. {1}</value>
   </data>
-  <data name="Profiles_RevertToRevision" xml:space="preserve">
-    <value>{0} revizyonuna dön</value>
-  </data>
-  <data name="Profiles_RevertToThisRevision" xml:space="preserve">
-    <value>Bu revizyona dön</value>
-  </data>
-  <data name="Profiles_RevertedToRevision" xml:space="preserve">
-    <value>{0} revizyonuna dönüldü</value>
-  </data>
-  <data name="Profiles_Revision" xml:space="preserve">
-    <value>“{0}”, revizyon {1}</value>
-  </data>
-  <data name="Profiles_Revision2" xml:space="preserve">
-    <value>Revizyon</value>
-  </data>
-  <data name="Profiles_Revision3" xml:space="preserve">
-    <value>revizyon</value>
-  </data>
-  <data name="Profiles_Revision4" xml:space="preserve">
-    <value>Revizyon {0}</value>
-  </data>
-  <data name="Profiles_RevisionCreatedIdenticalToRevision" xml:space="preserve">
-    <value>{1} revizyonunun aynısı olarak {0} revizyonu oluşturuldu; aradakiler korunur. Taslak artık onunla eşleşiyor; siz uygulayana kadar oyun değişmez.{2}</value>
-  </data>
-  <data name="Profiles_RevisionHistory" xml:space="preserve">
-    <value>Revizyon geçmişi</value>
-  </data>
-  <data name="Profiles_RevisionNoteOptional" xml:space="preserve">
-    <value>Revizyon notu (isteğe bağlı)</value>
-  </data>
-  <data name="Profiles_RevisionNoteOptional2" xml:space="preserve">
-    <value>Revizyon notu, isteğe bağlı</value>
-  </data>
-  <data name="Profiles_RevisionSavedWithSavingDoes" xml:space="preserve">
-    <value>{0} revizyonu kaydedildi: {1}. Kaydetmek uygulamaz: oyun değişmez.</value>
-  </data>
-  <data name="Profiles_Revisions" xml:space="preserve">
-    <value>revizyon</value>
-  </data>
   <data name="Profiles_SaveName" xml:space="preserve">
     <value>Adı kaydet</value>
   </data>
-  <data name="Profiles_SaveRevision" xml:space="preserve">
-    <value>Revizyonu kaydet</value>
-  </data>
-  <data name="Profiles_SaveRevisionControlS" xml:space="preserve">
-    <value>Revizyonu kaydet, Control+S</value>
-  </data>
   <data name="Profiles_Saved" xml:space="preserve">
     <value>Kaydedildi</value>
-  </data>
-  <data name="Profiles_SavedManually" xml:space="preserve">
-    <value>Elle kaydedildi</value>
-  </data>
-  <data name="Profiles_SavedOnApplyTheOperation" xml:space="preserve">
-    <value>Uygularken kaydedildi; işlem onaylanmadı</value>
   </data>
   <data name="Profiles_SearchProfiles" xml:space="preserve">
     <value>Profillerde ara</value>
@@ -2610,38 +2409,14 @@
   <data name="Profiles_SwitchTo" xml:space="preserve">
     <value>Seç: “{0}”</value>
   </data>
-  <data name="Profiles_ThisProfileDoesNotChoose" xml:space="preserve">
-    <value>Bu profil henüz hiç mod seçmiyor. Profili seçin ve modlarını Modlarım'da seçin.</value>
-  </data>
-  <data name="Profiles_ThisProfileKeepsModsSelection" xml:space="preserve">
-    <value>Bu profil modları, seçimi ve sırayı tutar. Global ve oluşturulan ayarlar kuruluma aittir ve profil değiştirdiğinizde değişmez.</value>
-  </data>
-  <data name="Profiles_VPKSet" xml:space="preserve">
-    <value>VPK seti</value>
-  </data>
-  <data name="Profiles_VariantChanged" xml:space="preserve">
-    <value>Varyant değişti</value>
-  </data>
-  <data name="Profiles_WasPosition" xml:space="preserve">
-    <value>önceki konum {0}</value>
-  </data>
-  <data name="Profiles_WhatIsChosenInAnd" xml:space="preserve">
-    <value>“{0}” içinde seçili olanlar ({1}) ve geçmişi ({2} {3}) kaybolur. Hiçbir kütüphane modu ve hiçbir bayt silinmez: kütüphane veya onları hâlâ kullanan bir revizyon onları tutar.{4}</value>
-  </data>
-  <data name="Profiles_WhatIsInTheGame" xml:space="preserve">
-    <value>Şu anda oyunda olanlar</value>
-  </data>
   <data name="Profiles_WhatIsInTheGameBelongs" xml:space="preserve">
-    <value> Oyunda olanlar bu profile ait ve planını inceleyip “{0}” profilini uygulayana kadar orada kalır.</value>
-  </data>
-  <data name="Profiles_WhatThisProfileChoosesNow" xml:space="preserve">
-    <value>Bu profilin şu anda seçtikleri, önceliğe göre: 1. konum kazanır. Bu profil seçiliyken Modlarım'da düzenleyin.</value>
+    <value> “{0}” uygulanana kadar modları oyunda kalır.</value>
   </data>
   <data name="Profiles_WillAddToTheGame" xml:space="preserve">
     <value>oyuna {0} ekler</value>
   </data>
   <data name="Profiles_WillNotRemoveOrAdd" xml:space="preserve">
-    <value>oyunda mod kaldırmaz veya eklemez</value>
+    <value>oyundan mod kaldırmaz, oyuna mod eklemez</value>
   </data>
   <data name="Profiles_WillRemoveFromTheGame" xml:space="preserve">
     <value>oyundan {0} kaldırır</value>
@@ -2650,7 +2425,7 @@
     <value>oyundan {0} kaldırır ve {1} ekler</value>
   </data>
   <data name="Profiles_YourProfileIsNotChanged" xml:space="preserve">
-    <value> “{0}” profiliniz değiştirilmez.</value>
+    <value> “{0}” değişmez: istediğiniz zaman ona dönersiniz.</value>
   </data>
   <data name="Recovery_AStepOfTheOperation" xml:space="preserve">
     <value>İşlemin bir adımı başarısız oldu.</value>
@@ -2838,26 +2613,14 @@
   <data name="Recovery_YouAskedToUndoThe" xml:space="preserve">
     <value>İşlem uygulanırken geri alınmasını istediniz.</value>
   </data>
-  <data name="Settings_About" xml:space="preserve">
-    <value>Hakkında</value>
-  </data>
   <data name="Settings_AboutVersionBuild" xml:space="preserve">
-    <value>hakkında sürüm derleme about version build</value>
-  </data>
-  <data name="Settings_Accessibility" xml:space="preserve">
-    <value>Erişilebilirlik</value>
+    <value>hakkında sürüm derleme about version build frogspace studio tarafından geliştirildi gnu gpl lisansı 3 veya sonrası altında özgür yazılım</value>
   </data>
   <data name="Settings_AdultCatalogContent" xml:space="preserve">
-    <value>Yetişkin katalog içeriği</value>
+    <value>Yetişkin içeriği</value>
   </data>
   <data name="Settings_Allow" xml:space="preserve">
     <value>İzin ver</value>
-  </data>
-  <data name="Settings_AllowNamed" xml:space="preserve">
-    <value>İzin ver: {0}</value>
-  </data>
-  <data name="Settings_Allowed" xml:space="preserve">
-    <value>İzin verildi</value>
   </data>
   <data name="Settings_AnIsolatedTestProcessIs" xml:space="preserve">
     <value>Yalıtılmış bir test işlemi başlatılır ve yapamaması gerekenleri dener.</value>
@@ -2866,31 +2629,22 @@
     <value>Görünüm</value>
   </data>
   <data name="Settings_AppearanceDarkLightModeColor" xml:space="preserve">
-    <value>görünüm koyu açık mod renk sistem appearance dark light mode color system</value>
-  </data>
-  <data name="Settings_AppliesRightAwayWhenSystem" xml:space="preserve">
-    <value>Hemen uygulanır. Sistemin yüksek karşıtlığı açıkken FrogLock her temada buna uyar.</value>
+    <value>görünüm koyu açık mod renk sistem appearance dark light mode color system hemen uygulanır sistemin yüksek karşıtlığı açıkken froglock her temada buna uyar</value>
   </data>
   <data name="Settings_AppliesToWhatGameBananaMarks" xml:space="preserve">
     <value>“Keşfet” bölümünde ve mod sayfalarında GameBanana'nın yetişkin olarak işaretlediklerine uygulanır. Hiçbir seçenek zaten kurulu olanları silmez veya devre dışı bırakmaz.</value>
-  </data>
-  <data name="Settings_BrowseTheGameBananaCatalog" xml:space="preserve">
-    <value>GameBanana kataloğuna göz at</value>
   </data>
   <data name="Settings_CannotCheckWithoutAnOpen" xml:space="preserve">
     <value>Açık bir kütüphane olmadan denetlenemez.</value>
   </data>
   <data name="Settings_CatalogCache" xml:space="preserve">
-    <value>Katalog önbelleği</value>
-  </data>
-  <data name="Settings_CatalogCacheCleared" xml:space="preserve">
-    <value>Katalog önbelleği temizlendi</value>
-  </data>
-  <data name="Settings_CatalogImagesAlreadyDecodedClearing" xml:space="preserve">
-    <value>Önceden çözülmüş katalog görselleri. Temizlemek kütüphanenize veya profillerinize dokunmaz: gösterildiklerinde yeniden istenirler.</value>
+    <value>Kayıtlı katalog</value>
   </data>
   <data name="Settings_ChangeInstallation" xml:space="preserve">
-    <value>Kurulumu değiştir…</value>
+    <value>Değiştir</value>
+  </data>
+  <data name="Settings_ChooseInstallation" xml:space="preserve">
+    <value>Seç</value>
   </data>
   <data name="Settings_ChangingItIsNotAvailable" xml:space="preserve">
     <value>Değiştirmek mümkün değil: hiçbir şey kaybetmeden taşımak, bu sürümde henüz olmayan doğrulanmış bir aktarım gerektirir.</value>
@@ -2898,29 +2652,23 @@
   <data name="Settings_Checking" xml:space="preserve">
     <value>Denetleniyor…</value>
   </data>
+  <data name="Settings_Check" xml:space="preserve">
+    <value>Denetle</value>
+  </data>
   <data name="Settings_CleanDeleteClearSpaceRegenerable" xml:space="preserve">
-    <value>temizle sil boşalt alan yeniden oluşturulabilir keşfet clean delete clear space regenerable catalog.db explore</value>
+    <value>temizle sil boşalt alan yeniden oluşturulabilir keşfet clean delete clear space regenerable catalog.db explore önbelleği daha hızlı yüklemek ve çevrimdışı göz atmak için kaydedilen aramalar mod sayfaları temizlemek kütüphanenize veya profillerinize dokunmaz</value>
   </data>
   <data name="Settings_CleanDeleteClearSpaceRegenerableImages" xml:space="preserve">
-    <value>temizle sil boşalt alan yeniden oluşturulabilir görseller önizlemeler küçük resimler clean delete clear space regenerable images previews thumbnails</value>
+    <value>temizle sil boşalt alan yeniden oluşturulabilir görseller önizlemeler küçük resimler clean delete clear space regenerable images previews thumbnails önbelleği önceden çözülmüş katalog görselleri temizlemek kütüphanenize veya profillerinize dokunmaz gösterildiklerinde istenirler</value>
   </data>
   <data name="Settings_CleanDeleteClearSpaceRegenerableIndexdb" xml:space="preserve">
-    <value>temizle sil boşalt alan yeniden oluşturulabilir çakışmalar clean delete clear space regenerable index.db overlaps</value>
-  </data>
-  <data name="Settings_ClearCatalogCache" xml:space="preserve">
-    <value>Katalog önbelleğini temizle</value>
+    <value>temizle sil boşalt alan yeniden oluşturulabilir çakışmalar clean delete clear space regenerable index.db overlaps vpk hangi çakıştığını bilmek için her vpk'nin içeriği temizlemek kütüphanenize dokunmaz froglock onu arka planda modlarınızdan oluşturur bu sırada</value>
   </data>
   <data name="Settings_ClearTheSearch" xml:space="preserve">
     <value>Aramayı temizle</value>
   </data>
-  <data name="Settings_ClearThumbnailCache" xml:space="preserve">
-    <value>Küçük resim önbelleğini temizle</value>
-  </data>
-  <data name="Settings_ClearVPKIndex" xml:space="preserve">
-    <value>VPK dizinini temizle</value>
-  </data>
   <data name="Settings_CopyrightThirdpartyTrademarksAndThe" xml:space="preserve">
-    <value>Telif hakkı, üçüncü taraf ticari markaları ve IBM Plex yazı tipi lisansı.</value>
+    <value>Telif hakkı, üçüncü taraf ticari markaları ve yazı tipi lisansları.</value>
   </data>
   <data name="Settings_CouldNotSave" xml:space="preserve">
     <value>“{0}” kaydedilemedi. {1}</value>
@@ -2931,20 +2679,8 @@
   <data name="Settings_DataFolder" xml:space="preserve">
     <value>Veri klasörü</value>
   </data>
-  <data name="Settings_Destination" xml:space="preserve">
-    <value>Hedef</value>
-  </data>
-  <data name="Settings_DownloadModsFromGameBanana" xml:space="preserve">
-    <value>GameBanana'dan mod indir</value>
-  </data>
-  <data name="Settings_Downloads" xml:space="preserve">
-    <value>İndirmeler</value>
-  </data>
   <data name="Settings_DownloadsInstallNetworkInternetPermission" xml:space="preserve">
-    <value>indirmeler kur ağ internet izin onay downloads install network internet permission consent</value>
-  </data>
-  <data name="Settings_EachFileIsUsedBy" xml:space="preserve">
-    <value>Her dosya kütüphanenizdeki bir öğe, bir profil veya bir işlem tarafından kullanılır.</value>
+    <value>indirmeler kur ağ internet izin onay downloads install network internet permission consent gamebanana'dan adresine gönderir</value>
   </data>
   <data name="Settings_EachModFileOpensIn" xml:space="preserve">
     <value>Her mod dosyası ağı ve klasörlerinize erişimi olmayan yalıtılmış bir işlemde açılır. Yalıtım olmadan FrogLock arşivleri veya VPK'leri açmaz.</value>
@@ -2956,10 +2692,10 @@
     <value>Boş</value>
   </data>
   <data name="Settings_EveryComponentThatShipsWith" xml:space="preserve">
-    <value>FrogLock ile birlikte gelen her bileşen, lisansı ve kökeniyle.</value>
+    <value>FrogLock ile birlikte gelen her bileşen, lisansıyla.</value>
   </data>
   <data name="Settings_ExploreSearchNetworkInternetPermission" xml:space="preserve">
-    <value>keşfet ara ağ internet izin onay explore search network internet permission consent</value>
+    <value>keşfet ara ağ internet izin onay explore search network internet permission consent kataloğuna göz sağlayıcı katalog yetkilendirme provider catalog authorization adresine gönderir</value>
   </data>
   <data name="Settings_ExploreShowsSyntheticResponsesWritten" xml:space="preserve">
     <value>“Keşfet”, FrogLock'u test etmek için yazılmış yapay yanıtlar gösterir. Hiçbir yere bağlanmaz.</value>
@@ -2968,73 +2704,61 @@
     <value>{0} {1} tarihinde denetimi geçemedi ({2}): {3}. İçe aktarma kapalı; kütüphaneniz ve oyun değişmez.</value>
   </data>
   <data name="Settings_FilesAreNoLongerUsed" xml:space="preserve">
-    <value>{0} dosya ({1}) artık hiçbir öğe, profil veya işlem tarafından kullanılmıyor. Kullanılmadan en az 7 gün tutulurlar; sonra FrogLock onları başlangıçta siler.</value>
+    <value>{0} dosya ({1}) artık kütüphaneniz veya oyun tarafından kullanılmıyor. En az 7 gün tutulurlar; sonra FrogLock onları başlangıçta siler.</value>
   </data>
-  <data name="Settings_FreeSoftwareUnderTheGNU" xml:space="preserve">
-    <value>FrogSpace Studio tarafından geliştirildi. GNU GPL lisansı, sürüm 3 veya sonrası altında özgür yazılım.</value>
-  </data>
-  <data name="Settings_FreedYourLibraryYourProfiles" xml:space="preserve">
-    <value>{0}: {1} boşaltıldı. Kütüphaneniz, profilleriniz ve depo değişmez.</value>
+  <data name="Settings_FilesAreNoLongerUsedOne" xml:space="preserve">
+    <value>1 dosya ({0}) artık kütüphaneniz veya oyun tarafından kullanılmıyor. En az 7 gün tutulur; sonra FrogLock onu başlangıçta siler.</value>
   </data>
   <data name="Settings_FrogLock" xml:space="preserve">
     <value>FrogLock {0}</value>
   </data>
-  <data name="Settings_FrogLock2" xml:space="preserve">
-    <value>FrogLock {0} ({1})</value>
-  </data>
-  <data name="Settings_FrogLockDoesNotCollectOr" xml:space="preserve">
-    <value>FrogLock kullanım veya hata verisi toplamaz ya da göndermez ve sonra gönderilecek bir olay kuyruğu tutmaz.</value>
+  <data name="Settings_Build" xml:space="preserve">
+    <value>derleme {0}</value>
   </data>
   <data name="Settings_FrogLockLicense" xml:space="preserve">
-    <value>FrogLock lisansı</value>
+    <value>Lisans</value>
   </data>
   <data name="Settings_GNUGeneralPublicLicenseVersion" xml:space="preserve">
     <value>GNU Genel Kamu Lisansı, sürüm 3.</value>
   </data>
   <data name="Settings_GameDeadlockSteamFolderPath" xml:space="preserve">
-    <value>oyun klasör yol sürüm uygula izinler game deadlock steam folder path build apply permissions</value>
+    <value>oyun klasör yol sürüm uygula izinler game deadlock steam folder path build apply permissions seçili kurulum froglock'un profillerinizi uyguladığı yer yalnızca game\citadel içindeki froglock_ klasörlerine ve gameinfo.gi dosyasının searchpaths bölümüne yazar</value>
   </data>
   <data name="Settings_HideTheText" xml:space="preserve">
-    <value>Metni gizle</value>
+    <value>Gizle</value>
   </data>
   <data name="Settings_HighContrast" xml:space="preserve">
     <value>Yüksek karşıtlık</value>
   </data>
   <data name="Settings_HighContrastKeywords" xml:space="preserve">
-    <value>karşıtlık kontrast kenarlıklar odak görünürlük tema contrast borders focus visibility theme</value>
-  </data>
-  <data name="Settings_HighContrastStrongerBorders" xml:space="preserve">
-    <value>Her temada daha belirgin kenarlıklar ve iki kat kalın bir odak halkası. “Sistemle aynı”, Windows bir karşıtlık teması kullandığında bunu açar. Hemen uygulanır.</value>
+    <value>karşıtlık kontrast kenarlıklar odak görünürlük tema contrast borders focus visibility theme her temada iki kat sistemle aynı windows teması kullandığında bunu açar hemen uygulanır</value>
   </data>
   <data name="Settings_In" xml:space="preserve">
     <value>{0}, konum: {1}</value>
   </data>
-  <data name="Settings_InFiles" xml:space="preserve">
-    <value>{1} dosyada {0}</value>
-  </data>
   <data name="Settings_InitialSetup" xml:space="preserve">
     <value>İlk kurulum</value>
   </data>
-  <data name="Settings_InterfaceLanguage" xml:space="preserve">
-    <value>Arayüz dili</value>
+  <data name="Settings_ToolsKeywords" xml:space="preserve">
+    <value>yabancı dosyalar oyun değişiklikleri benimse taşı yöneticiler geçmiş ve froglock'un orada yaptığı bir şey ilgini gerektirirse kenar çubuğunda görünür</value>
   </data>
   <data name="Settings_Language" xml:space="preserve">
     <value>Dil</value>
   </data>
   <data name="Settings_LanguageKeywords" xml:space="preserve">
-    <value>language english spanish inglés español idioma dil türkçe ingilizce ispanyolca</value>
+    <value>language english spanish inglés español idioma dil türkçe ingilizce ispanyolca arayüz dili froglock yeniden başlatıldıktan sonra uygulanır</value>
   </data>
   <data name="Settings_LicenseGplCopyleftFreeSoftware" xml:space="preserve">
-    <value>lisans özgür yazılım license gpl copyleft free software</value>
+    <value>lisans özgür yazılım license gpl copyleft free software froglock lisansı</value>
   </data>
   <data name="Settings_LicensesThirdPartyDependenciesAvalonia" xml:space="preserve">
-    <value>lisanslar üçüncü taraf bağımlılıklar licenses third party dependencies avalonia sqlite</value>
+    <value>lisanslar üçüncü taraf bağımlılıklar licenses third party dependencies avalonia sqlite ve kökeniyle</value>
   </data>
   <data name="Settings_Light" xml:space="preserve">
     <value>Açık</value>
   </data>
   <data name="Settings_ModStore" xml:space="preserve">
-    <value>Mod deposu</value>
+    <value>Modlarınız</value>
   </data>
   <data name="Settings_NoSettingMatches" xml:space="preserve">
     <value>“{0}” ile eşleşen ayar yok.</value>
@@ -3042,23 +2766,20 @@
   <data name="Settings_None" xml:space="preserve">
     <value>Hiçbiri</value>
   </data>
-  <data name="Settings_NotAllowed" xml:space="preserve">
-    <value>İzin verilmedi</value>
-  </data>
   <data name="Settings_NotCheckedOnThisComputer" xml:space="preserve">
     <value>Bu bilgisayarda henüz denetlenmedi. İçe aktarma bu denetimi bekler; kütüphaneniz değişmez.</value>
   </data>
   <data name="Settings_AllowedFromTheStart" xml:space="preserve">
-    <value>Başlangıçtan beri izinli. İzni geri alırsanız FrogLock bu istekleri durdurur ve zaten aldıklarını korur.</value>
+    <value>Başlangıçtan beri izinli.</value>
   </data>
   <data name="Settings_NoticeNoticesTrademarksValveFonts" xml:space="preserve">
-    <value>bildirim bildirimler ticari markalar yazı tipleri notice notices trademarks valve fonts ofl</value>
+    <value>bildirim bildirimler ticari markalar yazı tipleri notice notices trademarks valve fonts ofl ibm plex lisansı</value>
   </data>
   <data name="Settings_Notices" xml:space="preserve">
     <value>Bildirimler</value>
   </data>
   <data name="Settings_NsfwAdultHideBlurShow" xml:space="preserve">
-    <value>yetişkin gizle bulanıklaştır göster keşfet nsfw adult hide blur show explore</value>
+    <value>yetişkin gizle bulanıklaştır göster keşfet nsfw adult hide blur show explore katalog</value>
   </data>
   <data name="Settings_Off" xml:space="preserve">
     <value>Kapalı</value>
@@ -3067,13 +2788,13 @@
     <value>Açık</value>
   </data>
   <data name="Settings_OnboardingWizardFirstRunStart" xml:space="preserve">
-    <value>ilk kurulum sihirbaz ilk çalıştırma başla onboarding wizard first run start setup</value>
+    <value>ilk kurulum sihirbaz ilk çalıştırma başla onboarding wizard first run start setup hâlâ geçerli olanları froglock'un ona yazıp yazamayacağı kütüphanenizi veya profillerinizi</value>
   </data>
-  <data name="Settings_OpenDataFolder" xml:space="preserve">
-    <value>Veri klasörünü aç</value>
+  <data name="Settings_Open" xml:space="preserve">
+    <value>Aç</value>
   </data>
   <data name="Settings_PackageIsolation" xml:space="preserve">
-    <value>Paket yalıtımı</value>
+    <value>Mod yalıtımı</value>
   </data>
   <data name="Settings_PathDataFolderLibrarydbMove" xml:space="preserve">
     <value>yol veri klasör taşı günlükler path data folder library.db move logs</value>
@@ -3084,35 +2805,17 @@
   <data name="Settings_Privacy" xml:space="preserve">
     <value>Gizlilik</value>
   </data>
-  <data name="Settings_ProviderCatalogPermissionAuthorizationExplore" xml:space="preserve">
-    <value>sağlayıcı katalog izin yetkilendirme keşfet provider catalog permission authorization explore</value>
-  </data>
-  <data name="Settings_Providers" xml:space="preserve">
-    <value>Sağlayıcılar</value>
-  </data>
   <data name="Settings_ReduceMotion" xml:space="preserve">
     <value>Hareketi azalt</value>
   </data>
   <data name="Settings_ReduceMotionKeywords" xml:space="preserve">
-    <value>animasyonlar geçişler hareket baş dönmesi animations transitions motion dizziness</value>
-  </data>
-  <data name="Settings_ReduceMotionRemovesAnimations" xml:space="preserve">
-    <value>Gerekli olmayan animasyonları kaldırır: kaydırma çubukları genişlemek yerine görünür kalır. Hemen uygulanır.</value>
+    <value>animasyonlar geçişler hareket baş dönmesi animations transitions motion dizziness gerekli olmayan animasyonları kaldırır kaydırma çubukları genişlemek yerine görünür kalır hemen uygulanır</value>
   </data>
   <data name="Settings_RepeatInitialSetup" xml:space="preserve">
-    <value>İlk kurulumu yinele</value>
-  </data>
-  <data name="Settings_RepeatingItDoesNotDelete" xml:space="preserve">
-    <value>Hâlâ geçerli olanları yeniden sorar: Deadlock'un nerede olduğu, FrogLock'un ona yazıp yazamayacağı ve hangi modların getirileceği. Kütüphanenizi veya profillerinizi silmez.</value>
-  </data>
-  <data name="Settings_RequestCatalogImages" xml:space="preserve">
-    <value>Katalog görsellerini iste</value>
-  </data>
-  <data name="Settings_RequiresRestart" xml:space="preserve">
-    <value>Yeniden başlatma gerekir</value>
+    <value>Yinele</value>
   </data>
   <data name="Settings_RequiresRestartWillBeUsed" xml:space="preserve">
-    <value>Yeniden başlatma gerekir: FrogLock'u bir sonraki açışınızda “{0}” kullanılacak. Şimdilik “{1}” kullanımda kalır.</value>
+    <value>FrogLock'u bir sonraki açışınızda “{0}” kullanılacak. Şimdilik “{1}” kullanımda kalır.</value>
   </data>
   <data name="Settings_RequiresRestartingFrogLockTheChange" xml:space="preserve">
     <value>FrogLock yeniden başlatıldıktan sonra uygulanır.</value>
@@ -3120,17 +2823,8 @@
   <data name="Settings_Results" xml:space="preserve">
     <value>Sonuçlar</value>
   </data>
-  <data name="Settings_RevokePermission" xml:space="preserve">
-    <value>İzni geri al</value>
-  </data>
-  <data name="Settings_RevokePermissionNamed" xml:space="preserve">
-    <value>İzni geri al: {0}</value>
-  </data>
   <data name="Settings_SameAsSystem" xml:space="preserve">
     <value>Sistemle aynı</value>
-  </data>
-  <data name="Settings_SampleData" xml:space="preserve">
-    <value>Örnek veriler</value>
   </data>
   <data name="Settings_SearchSettingsByTitleDescription" xml:space="preserve">
     <value>Ayarlar'da başlık, açıklama veya anahtar sözcüğe göre ara</value>
@@ -3138,32 +2832,23 @@
   <data name="Settings_SearchSettingsCtrlF" xml:space="preserve">
     <value>Ayarlarda ara (Ctrl+F)</value>
   </data>
-  <data name="Settings_SearchesAndModPagesSaved" xml:space="preserve">
-    <value>Daha hızlı yüklemek ve çevrimdışı göz atmak için kaydedilen aramalar ve mod sayfaları. Temizlemek kütüphanenize veya profillerinize dokunmaz.</value>
-  </data>
-  <data name="Settings_Security" xml:space="preserve">
-    <value>Güvenlik</value>
-  </data>
   <data name="Settings_SecurityAppcontainerSelftestCheckSandbox" xml:space="preserve">
-    <value>güvenlik öz test denetim korumalı alan işlem yalıtım security appcontainer self-test check sandbox process isolation</value>
+    <value>güvenlik öz test denetim korumalı alan işlem yalıtım security appcontainer self-test check sandbox process isolation paket</value>
   </data>
   <data name="Settings_SelectedInstallation" xml:space="preserve">
-    <value>Seçili kurulum</value>
-  </data>
-  <data name="Settings_SendsTo" xml:space="preserve">
-    <value>{0} adresine gönderir: {1}</value>
+    <value>Deadlock nerede</value>
   </data>
   <data name="Settings_SettingsSections" xml:space="preserve">
     <value>Ayarlar bölümleri</value>
   </data>
   <data name="Settings_ShowTheText" xml:space="preserve">
-    <value>Metni göster</value>
+    <value>Göster</value>
   </data>
   <data name="Settings_SpaceDiskStoreCollectorUnused" xml:space="preserve">
-    <value>alan disk depo toplayıcı kullanılmayan dosyalar space disk store collector unused files</value>
+    <value>alan disk depo toplayıcı kullanılmayan dosyalar space disk store collector unused files deposu modlarınızın baytları her biri kez saklanır önbellek değildir buradan temizlenmez</value>
   </data>
   <data name="Settings_StatisticsUsageAnalyticsErrorsData" xml:space="preserve">
-    <value>istatistik kullanım analiz hatalar veri gizlilik telemetri statistics usage analytics errors data privacy telemetry</value>
+    <value>istatistik kullanım analiz hatalar veri gizlilik telemetri statistics usage analytics errors data privacy telemetry göndermez sonra gönderilecek bir olay kuyruğu tutmaz</value>
   </data>
   <data name="Settings_System" xml:space="preserve">
     <value>Sistem</value>
@@ -3175,16 +2860,10 @@
     <value>Metin boyutu</value>
   </data>
   <data name="Settings_TextSizeKeywords" xml:space="preserve">
-    <value>harfler yazı tipi büyük ölçek yakınlaştır okuma letters font large scale zoom reading</value>
-  </data>
-  <data name="Settings_TextSizeScalesAllText" xml:space="preserve">
-    <value>FrogLock'taki tüm metni ölçekler. Hemen uygulanır; satırlar ve denetimler yüksekliklerini korur.</value>
+    <value>harfler yazı tipi büyük ölçek yakınlaştır okuma letters font large scale zoom reading ölçekler hemen uygulanır satırlar ve denetimler yüksekliklerini korur</value>
   </data>
   <data name="Settings_TheAddressOfEachImage" xml:space="preserve">
-    <value>“Keşfet” bölümünde ve mod sayfalarında gösterilen her görselin adresi. Görseller yalıtılmış bir işlemde açılır.</value>
-  </data>
-  <data name="Settings_TheCatalogExploreSearchesAnd" xml:space="preserve">
-    <value>“Keşfet” bölümünün mod aradığı ve indirdiği katalog. O olmadan kütüphane yerel dosyalarla aynı şekilde çalışır.</value>
+    <value>“Ana sayfa” ve “Keşfet” bölümlerinde ve mod sayfalarında gösterilen her görselin adresi. Görseller yalıtılmış bir işlemde açılır.</value>
   </data>
   <data name="Settings_TheLibraryWorksReadonlyUntil" xml:space="preserve">
     <value>Siz bir kurulum seçene kadar kütüphane salt okunur çalışır.</value>
@@ -3202,55 +2881,25 @@
     <value>Bu derleme “{0}” içermiyor.</value>
   </data>
   <data name="Settings_ThumbnailCache" xml:space="preserve">
-    <value>Küçük resim önbelleği</value>
-  </data>
-  <data name="Settings_ThumbnailCacheCleared" xml:space="preserve">
-    <value>Küçük resim önbelleği temizlendi</value>
+    <value>Küçük resimler</value>
   </data>
   <data name="Settings_ThumbnailsImagesNetworkInternetPermission" xml:space="preserve">
-    <value>küçük resimler görseller ağ internet izin onay thumbnails images network internet permission consent</value>
+    <value>küçük resimler görseller ağ internet izin onay thumbnails images network internet permission consent görsellerini iste adresine gönderir</value>
   </data>
   <data name="Settings_VPKIndex" xml:space="preserve">
-    <value>VPK dizini</value>
-  </data>
-  <data name="Settings_VPKIndexCleared" xml:space="preserve">
-    <value>VPK dizini temizlendi</value>
+    <value>Modlarınızın dizini</value>
   </data>
   <data name="Settings_VerifiedOnAt" xml:space="preserve">
-    <value>{0} {1} tarihinde doğrulandı ({2}).</value>
-  </data>
-  <data name="Settings_Version" xml:space="preserve">
-    <value>Sürüm</value>
-  </data>
-  <data name="Settings_WhatEachVPKContainsTo" xml:space="preserve">
-    <value>Hangi modların çakıştığını bilmek için her VPK'nin içeriği. Temizlemek kütüphanenize dokunmaz: FrogLock onu arka planda modlarınızdan yeniden oluşturur ve bu sırada çakışmalar analiz edilmedi olarak görünür.</value>
-  </data>
-  <data name="Settings_WhatFrogLockKeepsOnYour" xml:space="preserve">
-    <value>FrogLock'un bilgisayarınızda tuttukları. Önbellekler hiçbir şey kaybetmeden temizlenebilir; depo modlarınızı tutar.</value>
-  </data>
-  <data name="Settings_WhatLeavesYourComputerToday" xml:space="preserve">
-    <value>Bilgisayarınızdan çıkanlar: bugün yalnızca GameBanana'ya yapılan istekler ve her özellik ayrı ayrı belirlenir. Kütüphaneniz, profilleriniz ve dosyalarınız gönderilmez. Her bağlantıda olduğu gibi site IP adresinizi görür ve her istek FrogLock'un adını ve sürümünü taşır.</value>
+    <value>{0} {1} tarihinde doğrulandı · {2}.</value>
   </data>
   <data name="Settings_WhatYouSearchForThe" xml:space="preserve">
-    <value>Aradıklarınız, filtreler ve açtığınız her mod sayfasının numarası. “Keşfet” bölümü ve her modun sayfası için kullanılır.</value>
-  </data>
-  <data name="Settings_WhereFrogLockAppliesYourProfiles" xml:space="preserve">
-    <value>FrogLock'un profillerinizi uyguladığı yer. Yalnızca game\citadel içindeki froglock_ klasörlerine ve gameinfo.gi dosyasının SearchPaths bölümüne yazar.</value>
-  </data>
-  <data name="Settings_YouCanStillUseIt" xml:space="preserve">
-    <value>Yine de kullanabilirsiniz: kütüphaneniz, profilleriniz ve taslak çalışır ve FrogLock bu klasöre hiçbir şey yazmaz.</value>
+    <value>FrogLock açıldığında ve “Ana sayfa” bölümüne döndüğünüzde en yeni modlar. Ayrıca aradıklarınız, filtreler ve açtığınız her mod sayfasının numarası.</value>
   </data>
   <data name="Settings_YouDecidedOnAt" xml:space="preserve">
     <value>{0} {1} tarihinde karar verdiniz.</value>
   </data>
-  <data name="Settings_YouDecidedOnAtNothing" xml:space="preserve">
-    <value>{0} {1} tarihinde karar verdiniz. Hiçbir şey gönderilmez ve size yeniden sorulmaz.</value>
-  </data>
   <data name="Settings_YourLibraryLibrarydbTheMod" xml:space="preserve">
     <value>Kütüphaneniz (library.db), mod deposu, önbellekler ve günlükler.</value>
-  </data>
-  <data name="Settings_YourModsBytesEachStored" xml:space="preserve">
-    <value>Modlarınızın baytları, her biri bir kez saklanır. Önbellek değildir: buradan temizlenmez.</value>
   </data>
   <data name="Shell_ActivityControl5" xml:space="preserve">
     <value>İndirilenler, Control+5</value>
@@ -3348,9 +2997,6 @@
   <data name="Shell_RecoveryPending" xml:space="preserve">
     <value>Kurtarma bekliyor</value>
   </data>
-  <data name="Shell_SelectedProfileChangeProfile" xml:space="preserve">
-    <value>Seçili profil: {0}.{1} Profil değiştir</value>
-  </data>
   <data name="Shell_SettingsControlcomma" xml:space="preserve">
     <value>Ayarlar, Control+virgül</value>
   </data>
@@ -3359,9 +3005,6 @@
   </data>
   <data name="Shell_PutThemBack" xml:space="preserve">
     <value>Geri koy</value>
-  </data>
-  <data name="Shell_ModsPutBack" xml:space="preserve">
-    <value>Oyunda modlarınızın satırları eksikti ve FrogLock onları geri koydu.</value>
   </data>
   <data name="Shell_TheHalffinishedOperationWasClosed" xml:space="preserve">
     <value>Yarım kalan işlem kapatıldı.</value>
@@ -3816,12 +3459,6 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Startup_GameBananaDownloadsAreNotAuthorized" xml:space="preserve">
     <value>İndirilemedi: bu sürümün GameBanana'dan indirme yolu yoktu. Hiçbir şey eklenmedi; “Keşfet” bölümünden yeniden indirin.</value>
   </data>
-  <data name="Settings_CatalogAndImages" xml:space="preserve">
-    <value>Katalog ve küçük resimler</value>
-  </data>
-  <data name="Settings_GameBananaCatalogAndImagesDetail" xml:space="preserve">
-    <value>FrogLock, GameBanana kataloğunu ve küçük resimlerini sorgular ve siz istediğinizde bir modun dosyalarını indirir; her biri yalnızca izninizle.</value>
-  </data>
   <data name="ModDetail_ViewOnGameBanana" xml:space="preserve">
     <value>GameBanana'da gör</value>
   </data>
@@ -3840,14 +3477,8 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Profiles_SelectedChangesInGameRev" xml:space="preserve">
     <value>Seçili · uygulanmamış değişiklikler · oyunda: rev. {0}</value>
   </data>
-  <data name="Profiles_ChoiceLine" xml:space="preserve">
-    <value>{0} · {1}{2}</value>
-  </data>
   <data name="Profiles_UnappliedChanges" xml:space="preserve">
-    <value> · Uygulanmamış değişiklikler: {0}</value>
-  </data>
-  <data name="Profiles_AllApplied" xml:space="preserve">
-    <value> · uygulandı</value>
+    <value>Uygulanmamış değişiklikler: {0}</value>
   </data>
   <data name="Profiles_InGameLine" xml:space="preserve">
     <value>Oyunda: {0}</value>
@@ -3918,9 +3549,6 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Tools_MountChip" xml:space="preserve">
     <value>Bağlama: {0}</value>
   </data>
-  <data name="Profiles_ChosenAndInGame" xml:space="preserve">
-    <value>Seçili ve oyunda uygulandı · {0} · rev. {1}</value>
-  </data>
   <data name="Activity_AttentionHint" xml:space="preserve">
     <value>Başarısız olan veya kararınızı bekleyenler nedeni ve yapabilecekleriniz ile burada görünür.</value>
   </data>
@@ -3930,20 +3558,92 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Explore_FiguresFrom" xml:space="preserve">
     <value>Tarihler ve rakamlar: {0}</value>
   </data>
-  <data name="ModDetail_MoreFacts" xml:space="preserve">
-    <value>Diğer ayrıntılar</value>
-  </data>
-  <data name="ModDetail_MoreFactsNamed" xml:space="preserve">
-    <value>Diğer ayrıntılar: GameBanana görüntülenme ve derecesi</value>
-  </data>
   <data name="ModDetail_FileHashes" xml:space="preserve">
     <value>MD5 özetleri</value>
   </data>
-  <data name="Profiles_ChooseARevision" xml:space="preserve">
-    <value>Geri dönmek için listeden bir revizyon seçin.</value>
-  </data>
   <data name="Profiles_ChosenNotApplied" xml:space="preserve">
     <value>Seçili · uygulanmadı</value>
+  </data>
+  <data name="Profiles_Always" xml:space="preserve">
+    <value>Her zaman açık</value>
+  </data>
+  <data name="Profiles_AlwaysHint" xml:space="preserve">
+    <value>Tüm profillerinizde yer alır</value>
+  </data>
+  <data name="Profiles_AppliedOn" xml:space="preserve">
+    <value>Uygulandı: {0}</value>
+  </data>
+  <data name="Profiles_ChosenNote" xml:space="preserve">
+    <value>Burada açıp kapattıklarınız, Modlarım'daki gibi oyuna kendiliğinden uygulanır.</value>
+  </data>
+  <data name="Profiles_Count" xml:space="preserve">
+    <value>{0} profil</value>
+  </data>
+  <data name="Profiles_CreatedOn" xml:space="preserve">
+    <value>Oluşturuldu: {0}</value>
+  </data>
+  <data name="Profiles_Empty" xml:space="preserve">
+    <value>Bu profilde henüz mod yok</value>
+  </data>
+  <data name="Profiles_EmptyHint" xml:space="preserve">
+    <value>Kütüphanenizden istediklerinizi burada açın veya Keşfet'te arayın.</value>
+  </data>
+  <data name="Profiles_GameKeepsPrevious" xml:space="preserve">
+    <value>Oyunda hâlâ önceki modlar var</value>
+  </data>
+  <data name="Profiles_GameNotRead" xml:space="preserve">
+    <value>Oyunda ne olduğu henüz okunmadı</value>
+  </data>
+  <data name="Profiles_HeroCount" xml:space="preserve">
+    <value>{0} kahraman</value>
+  </data>
+  <data name="Profiles_InUse" xml:space="preserve">
+    <value>Kullanımda</value>
+  </data>
+  <data name="Profiles_ItsMods" xml:space="preserve">
+    <value>Modları</value>
+  </data>
+  <data name="Profiles_ItsModsHint" xml:space="preserve">
+    <value>FrogLock'un bu profille oyuna koydukları</value>
+  </data>
+  <data name="Profiles_ListHint" xml:space="preserve">
+    <value>Modlarını görmek için birine basın</value>
+  </data>
+  <data name="Profiles_ModsInGame" xml:space="preserve">
+    <value>Oyunda {0}</value>
+  </data>
+  <data name="Profiles_NoneFound" xml:space="preserve">
+    <value>Bu adda bir profil yok</value>
+  </data>
+  <data name="Profiles_NotAppliedYet" xml:space="preserve">
+    <value>uygulanmadı</value>
+  </data>
+  <data name="Profiles_NotInGame" xml:space="preserve">
+    <value>Oyunda değil</value>
+  </data>
+  <data name="Profiles_One" xml:space="preserve">
+    <value>1 profil</value>
+  </data>
+  <data name="Profiles_OneHero" xml:space="preserve">
+    <value>1 kahraman</value>
+  </data>
+  <data name="Profiles_RestCount" xml:space="preserve">
+    <value>Kütüphanenizde, bu profilde açık olmayan {0} daha</value>
+  </data>
+  <data name="Profiles_ShowRest" xml:space="preserve">
+    <value>Göster</value>
+  </data>
+  <data name="Profiles_StillInGame" xml:space="preserve">
+    <value>Modları hâlâ oyunda</value>
+  </data>
+  <data name="Profiles_Use" xml:space="preserve">
+    <value>Bu profili kullan</value>
+  </data>
+  <data name="Profiles_WhatAProfileIs" xml:space="preserve">
+    <value>Profil, bir mod kümesidir. Yalnızca biri kullanımdadır: modlarını oyuna koyan.</value>
+  </data>
+  <data name="Profiles_WhatIsLost" xml:space="preserve">
+    <value>“{0}” profilindeki modların listesi ({1}) ve sırası kaybolur. Modlar kütüphanenizde kalır: hiçbiri silinmez.{2}</value>
   </data>
   <data name="Shell_NoModsYet" xml:space="preserve">
     <value>Etkin mod yok</value>
@@ -4153,19 +3853,13 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>İzin, seçtiğiniz her kurulum için geçerlidir; Steam onu taşısa veya yeniden kursanız bile.</value>
   </data>
   <data name="Settings_WriteToYourInstallations" xml:space="preserve">
-    <value>Deadlock kurulumlarınıza yaz</value>
+    <value>Oyuna mod koyma</value>
   </data>
   <data name="Settings_WriteToYourInstallationsConsequence" xml:space="preserve">
     <value>FrogLock yalnızca game\citadel içindeki froglock_* klasörlerine ve gameinfo.gi dosyasının SearchPaths bölümüne yazar: kendi bloğu ve modları oyundayken, başka yöneticilerin modlarını yükleyen satırlar. O modların dosyalarına dokunulmaz. Seçtiğiniz her kurulum için geçerlidir.</value>
   </data>
   <data name="Settings_WriteToYourInstallationsKeywords" xml:space="preserve">
-    <value>izin yaz uygula kurulum oyun klasör permission write apply installation steam gameinfo searchpaths game folder</value>
-  </data>
-  <data name="Settings_YouAllowedWritesOnAt" xml:space="preserve">
-    <value>{0} {1} tarihinde izin verdiniz.</value>
-  </data>
-  <data name="Settings_FrogLockDoesNotWriteToYourInstallations" xml:space="preserve">
-    <value>FrogLock Steam kurulumlarınıza yazmıyor. Etkinleştirdikleriniz korunur ve izin verdiğiniz anda uygulanır.</value>
+    <value>izin yaz uygula kurulum oyun klasör permission write apply installation steam gameinfo searchpaths game folder deadlock kurulumlarınıza</value>
   </data>
   <data name="Settings_WritePermissionWithdrawn" xml:space="preserve">
     <value>İzin geri alındı: FrogLock artık kurulumlarınıza yazmıyor. Zaten uygulanmış modlar oyunda kalır; kaldırmak için yeniden izin verin ve onları Modlarım'da kapatın.</value>
@@ -4182,8 +3876,8 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Shell_Crosshairs" xml:space="preserve">
     <value>Nişangâhlar</value>
   </data>
-  <data name="Shell_Autoexec" xml:space="preserve">
-    <value>Autoexec</value>
+  <data name="Shell_Config" xml:space="preserve">
+    <value>Config</value>
   </data>
   <data name="Shell_Soon" xml:space="preserve">
     <value>Yakında</value>
@@ -4242,9 +3936,6 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Library_OnYourComputer" xml:space="preserve">
     <value>Bilgisayarınızda</value>
   </data>
-  <data name="Library_ReasonInterfaceCode" xml:space="preserve">
-    <value>Oyun arayüzü kodu içeriyor</value>
-  </data>
   <data name="Library_ReasonNoReport" xml:space="preserve">
     <value>İnceleme raporu yok</value>
   </data>
@@ -4262,6 +3953,9 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   </data>
   <data name="Library_ReviewExplanation" xml:space="preserve">
     <value>{0}. İçindeki hiçbir şey çalıştırılmaz ve siz karar verene kadar FrogLock onu oyuna kopyalamaz. Kullanmak için bu dosyaları onaylayın veya engelli bırakın.</value>
+  </data>
+  <data name="Library_ReviewOfFile" xml:space="preserve">
+    <value>“{0}” incelemesi</value>
   </data>
   <data name="Library_Show" xml:space="preserve">
     <value>Göster</value>
@@ -4338,32 +4032,23 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Explore_DownloadName" xml:space="preserve">
     <value>{0} indir</value>
   </data>
-  <data name="Settings_Updates" xml:space="preserve">
-    <value>Güncellemeler</value>
-  </data>
-  <data name="Settings_CheckForFrogLockUpdates" xml:space="preserve">
-    <value>FrogLock güncellemelerini denetle</value>
-  </data>
   <data name="AppUpdate_Sends" xml:space="preserve">
     <value>IP adresiniz ve FrogLock sürümü; açılışta, “Şimdi denetle”ye bastığınızda ve güncellerken. Kitaplığınızdan hiçbir şey.</value>
   </data>
   <data name="AppUpdate_ConsentKeywords" xml:space="preserve">
-    <value>güncellemeler github ağ internet izin sürüm</value>
+    <value>güncellemeler github ağ internet izin sürüm froglock güncellemelerini denetle adresine gönderir</value>
   </data>
   <data name="AppUpdate_SidebarLabel" xml:space="preserve">
     <value>Yeni sürüm</value>
   </data>
   <data name="AppUpdate_SidebarName" xml:space="preserve">
-    <value>Yeni FrogLock sürümü: {0}. Ayarlar › Güncellemeler’i açar.</value>
-  </data>
-  <data name="AppUpdate_Title" xml:space="preserve">
-    <value>FrogLock sürümü</value>
+    <value>Yeni FrogLock sürümü: {0}. Ayarlar › FrogLock’u açar.</value>
   </data>
   <data name="AppUpdate_Consequence" xml:space="preserve">
     <value>FrogLock yeni sürümleri GitHub sayfasında arar ve yalnızca FrogSpace Studio’nun imzaladığını kurar. Güncelleme modlarınıza, profillerinize ve ayarlarınıza dokunmaz.</value>
   </data>
   <data name="AppUpdate_Keywords" xml:space="preserve">
-    <value>güncelle güncelleme yeni sürüm sürüm github indir kur</value>
+    <value>güncelle güncelleme yeni sürüm sürüm github indir kur froglock sürümü hakkında derleme about version build</value>
   </data>
   <data name="AppUpdate_NotChecked" xml:space="preserve">
     <value>Henüz denetlenmedi</value>
@@ -4395,14 +4080,11 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="AppUpdate_NotConfigured" xml:space="preserve">
     <value>Bu derlemede kullanılamaz</value>
   </data>
-  <data name="AppUpdate_YouHave" xml:space="preserve">
-    <value>Sizdeki sürüm: {0}.</value>
-  </data>
   <data name="AppUpdate_CheckedAt" xml:space="preserve">
-    <value>Sizdeki sürüm: {0}. {1}, {2} itibarıyla denetlendi.</value>
+    <value>{0}, {1} itibarıyla denetlendi.</value>
   </data>
   <data name="AppUpdate_ReleaseFacts" xml:space="preserve">
-    <value>Sizdeki sürüm: {0}. Yayın: {1} · {2} · FrogSpace Studio imzalı.</value>
+    <value>{0} yayın tarihi: {1} · {2} · FrogSpace Studio imzalı.</value>
   </data>
   <data name="AppUpdate_ClosingDetail" xml:space="preserve">
     <value>İmza ve sağlama toplamı doğrulandı. FrogLock {0} sürümünü kurmak için kapanır ve kendiliğinden yeniden açılır.</value>
@@ -4420,7 +4102,7 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>Sürüm bildirimi reddedildi: {0}. Hiçbir şey kurulmaz ve FrogLock’unuz olduğu gibi kalır.</value>
   </data>
   <data name="AppUpdate_WithdrawnDetail" xml:space="preserve">
-    <value>Güncelleme denetimini geri aldınız: GitHub’dan hiçbir şey istenmez. Yeniden denetlemek için aşağıdan izin verin.</value>
+    <value>Güncelleme denetimini geri aldınız: GitHub’dan hiçbir şey istenmez. Yeniden denetlemek için “{0}” bölümünde izin verin.</value>
   </data>
   <data name="AppUpdate_NotConfiguredDetail" xml:space="preserve">
     <value>Bu derleme FrogSpace Studio anahtarlarını içermediği için güncelleme kabul etmez. GitHub’dan yayımlanmış bir sürüm kurun.</value>
@@ -4448,6 +4130,9 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   </data>
   <data name="AppUpdate_CheckNow" xml:space="preserve">
     <value>Şimdi denetle</value>
+  </data>
+  <data name="AppUpdate_ViewInPrivacy" xml:space="preserve">
+    <value>Gizlilik bölümünde gör</value>
   </data>
   <data name="AppUpdate_UpdateHint" xml:space="preserve">
     <value>FrogLock kapanır, yeni sürümü kurar ve yeniden açılır.</value>
@@ -4758,6 +4443,18 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Filters_ExcludedChip" xml:space="preserve">
     <value>{0} hariç</value>
   </data>
+  <data name="Filters_Size" xml:space="preserve">
+    <value>Boyut</value>
+  </data>
+  <data name="Filters_AnySize" xml:space="preserve">
+    <value>Herhangi bir boyut</value>
+  </data>
+  <data name="Filters_SizeBetween" xml:space="preserve">
+    <value>{0} ile {1} arası mod</value>
+  </data>
+  <data name="Filters_SizeFrom" xml:space="preserve">
+    <value>{0} mod veya daha fazla</value>
+  </data>
   <data name="Explore_LoadingMore" xml:space="preserve">
     <value>Daha fazlası yükleniyor…</value>
   </data>
@@ -4770,26 +4467,17 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Explore_CouldNotLoadMore" xml:space="preserve">
     <value>Devamı yüklenemedi: {0}</value>
   </data>
-  <data name="Settings_StartupAndClosing" xml:space="preserve">
-    <value>Başlatma ve kapatma</value>
-  </data>
   <data name="Settings_KeepInBackground" xml:space="preserve">
     <value>Kapatınca arka planda çalışmayı sürdür</value>
   </data>
-  <data name="Settings_KeepInBackgroundConsequence" xml:space="preserve">
-    <value>Pencereyi kapattığınızda FrogLock saatin yanında kalır ve daha hızlı açılır. Tamamen kapatmak için simgesindeki Çıkış seçeneğini kullanın.</value>
-  </data>
   <data name="Settings_KeepInBackgroundKeywords" xml:space="preserve">
-    <value>arka plan tepsi simge saat kapat çıkış bellek</value>
+    <value>arka plan tepsi simge saat kapat çıkış bellek pencereyi kapattığınızda froglock saatin yanında kalır ve daha hızlı açılır</value>
   </data>
   <data name="Settings_OpenWithWindows" xml:space="preserve">
-    <value>Windows başlarken FrogLock&apos;u aç</value>
-  </data>
-  <data name="Settings_OpenWithWindowsConsequence" xml:space="preserve">
-    <value>Arka planda çalışmayı sürdürüyorsa penceresiz, saatin yanında başlar.</value>
+    <value>Windows ile birlikte aç</value>
   </data>
   <data name="Settings_OpenWithWindowsKeywords" xml:space="preserve">
-    <value>başlangıç açılış oturum otomatik</value>
+    <value>başlangıç açılış oturum otomatik başlarken froglock'u arka planda çalışmayı sürdürüyorsa penceresiz saatin yanında</value>
   </data>
   <data name="Settings_OpenWithWindowsBlocked" xml:space="preserve">
     <value>Windows bunu kapatmış. FrogLock&apos;u Windows Ayarları › Uygulamalar › Başlangıç bölümünden açın.</value>
@@ -4840,7 +4528,7 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>{0} mod “{1}” profiline girer, {2}. Diğer profillerin değişmez.</value>
   </data>
   <data name="CollectionDownload_Recommended" xml:space="preserve">
-    <value>Birden çok sürümü olan modlar: {0}. Her birinin en çok indirilen sürümü kullanılır.</value>
+    <value>Birden çok sürümü olan modlar: {0}. Her birinin en yeni sürümü kullanılır.</value>
   </data>
   <data name="CollectionDownload_AlreadyHave" xml:space="preserve">
     <value>Zaten Modlarımda olan ve yeniden indirilmeyecek modlar: {0}.</value>
@@ -5075,6 +4763,15 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   </data>
   <data name="Library_MovedOnlyOne" xml:space="preserve">
     <value>{1} moddan {0} tanesi taşındı; kalanlar yerinde duruyor. {2}</value>
+  </data>
+  <data name="Library_CouldNotSave" xml:space="preserve">
+    <value>FrogLock bunu kaydedemedi. Yeniden deneyin.</value>
+  </data>
+  <data name="Library_DecisionNotChanged" xml:space="preserve">
+    <value>Kararınız değişmedi: {0}</value>
+  </data>
+  <data name="Library_SavedNotApplied" xml:space="preserve">
+    <value>Değişiklik kaydedildi ama henüz oyuna ulaşmadı. “Modlu oyna” düğmesine bastığınızda ulaşacak.</value>
   </data>
   <data name="Library_IdenticalNotCounted" xml:space="preserve">
     <value>Hiçbir şeyi değiştirmeyen {0} eşleşme sayılmaz: aynı veya boş dosyalar.</value>
@@ -5380,7 +5077,7 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>Her rakibe karşı</value>
   </data>
   <data name="Stats_AgainstEachRivalHint" xml:space="preserve">
-    <value>Ona yaptığınız öldürmeler yukarı çıkar; onun size yaptıkları aşağı sarkar.</value>
+    <value>Öldürmeleriniz yukarı, ölümleriniz aşağı uzanır.</value>
   </data>
   <data name="Stats_AgainstHeroes" xml:space="preserve">
     <value>Kahramanlara karşı</value>
@@ -5413,19 +5110,16 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>Satın alma sırası</value>
   </data>
   <data name="Stats_BuildSummary" xml:space="preserve">
-    <value>{0} alındı · {1} satıldı · sonda {2}</value>
+    <value>Alınan {0} · yükseltilen {1} · satılan {2} · sonda {3}</value>
   </data>
   <data name="Stats_ChangeAccount" xml:space="preserve">
     <value>Hesabı değiştir</value>
   </data>
   <data name="Stats_ConsentKeywords" xml:space="preserve">
-    <value>istatistikler stats statistics deadlock-api steam hesap maçlar ağ internet izin</value>
+    <value>istatistikler stats statistics deadlock-api steam hesap maçlar ağ internet izin deadlock-api.com'dan iste adresine gönderir</value>
   </data>
   <data name="Stats_ConsentSends" xml:space="preserve">
-    <value>Bu bilgisayarda Deadlock oynamış Steam hesaplarının numaraları, aradığınız veya açtığınız oyuncular, açtığınız maçlar ve baktığınız kahramanlar. FrogLock bu hesapların yalnızca klasör adlarını okur, içindekileri asla okumaz. Kütüphanenizden veya profillerinizden hiçbir şey.</value>
-  </data>
-  <data name="Stats_ConsentTitle" xml:space="preserve">
-    <value>deadlock-api.com'dan istatistik iste</value>
+    <value>FrogLock açıldığında, hiçbir hesap belirtilmeden kahraman listesi ve portreleri. “İstatistik” bölümünde, bu bilgisayarda Deadlock oynamış Steam hesaplarının numaraları, aradığınız veya açtığınız oyuncular, açtığınız maçlar ve baktığınız kahramanlar. FrogLock bu hesapların yalnızca klasör adlarını okur, içindekileri asla okumaz. Kütüphanenizden veya profillerinizden hiçbir şey.</value>
   </data>
   <data name="Stats_CritRate" xml:space="preserve">
     <value>Kritikler</value>
@@ -5451,9 +5145,6 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Stats_Deaths" xml:space="preserve">
     <value>Ölümler</value>
   </data>
-  <data name="Stats_DifferencePoints" xml:space="preserve">
-    <value>{0} puan</value>
-  </data>
   <data name="Stats_Duel" xml:space="preserve">
     <value>Öldürme: {0} · Ölüm: {1}</value>
   </data>
@@ -5473,7 +5164,7 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>deadlock-api.com, FrogLock'un okuyamadığı bir yanıt verdi ve yanıt atıldı. Daha sonra yeniden deneyin.</value>
   </data>
   <data name="Stats_FailureWithdrawn" xml:space="preserve">
-    <value>deadlock-api.com'dan istatistik isteme iznini geri çektiniz, bu yüzden hiçbir şey gönderilmedi. Burada veya Ayarlar › Gizlilik bölümünde izin verin.</value>
+    <value>deadlock-api.com'dan istatistik isteme iznini geri çektiniz, bu yüzden hiçbir şey gönderilmedi. Burada veya Ayarlar › Gizlilik ve güvenlik bölümünde izin verin.</value>
   </data>
   <data name="Stats_FewMatches" xml:space="preserve">
     <value>az maç</value>
@@ -5494,19 +5185,19 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>Form</value>
   </data>
   <data name="Stats_FormDown" xml:space="preserve">
-    <value>Düşüştesiniz: son {1} maçın {0} tanesini kazandınız. 60 maç önce {2} idiniz.</value>
+    <value>Düşüştesiniz: son {1} maçın {0} tanesini kazandınız. {3} maç önce {2} idiniz.</value>
   </data>
   <data name="Stats_FormFewMatches" xml:space="preserve">
     <value>Formunuzu görmek için birkaç maç daha oynayın.</value>
   </data>
   <data name="Stats_FormSteady" xml:space="preserve">
-    <value>Dengeli: son {1} maçın {0} tanesini kazandınız, 60 maç öncesine ({2}) çok yakın.</value>
+    <value>Dengeli: son {1} maçın {0} tanesini kazandınız, {3} maç öncesine ({2}) çok yakın.</value>
   </data>
   <data name="Stats_FormSubtitle" xml:space="preserve">
     <value>Her {0} maçta galibiyet oranı · son {1}</value>
   </data>
   <data name="Stats_FormUp" xml:space="preserve">
-    <value>Yükselişteşiniz: son {1} maçın {0} tanesini kazandınız. 60 maç önce {2} idiniz.</value>
+    <value>Yükselişteşiniz: son {1} maçın {0} tanesini kazandınız. {3} maç önce {2} idiniz.</value>
   </data>
   <data name="Stats_GoodAgainst" xml:space="preserve">
     <value>Karşısında iyisiniz</value>
@@ -5532,17 +5223,11 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Stats_HeroAndLevel" xml:space="preserve">
     <value>{0} · Sv. {1}</value>
   </data>
-  <data name="Stats_HeroDamagePlace" xml:space="preserve">
-    <value>Kahramanlara hasar · maçta {0}.</value>
-  </data>
-  <data name="Stats_HeroMatchesPlayed" xml:space="preserve">
-    <value>{0} maç · {1}</value>
-  </data>
   <data name="Stats_HeroSpoken" xml:space="preserve">
     <value>{0}: {1} maç, {2} galibiyet, KDA {3}</value>
   </data>
   <data name="Stats_HeroSummary" xml:space="preserve">
-    <value>{0} maç · {1} galibiyet · {2}</value>
+    <value>{0} maç · {1} galibiyet</value>
   </data>
   <data name="Stats_HeroVersusNote" xml:space="preserve">
     <value>{0} ile {1} alanında öne çıkıyorsunuz.</value>
@@ -5598,8 +5283,8 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Stats_Last20" xml:space="preserve">
     <value>Son 20 · {0} G {1} M</value>
   </data>
-  <data name="Stats_Last60Name" xml:space="preserve">
-    <value>Son 60 maç: galibiyetler çizginin üstüne çıkar, mağlubiyetler altına sarkar</value>
+  <data name="Stats_LatestMatchesName" xml:space="preserve">
+    <value>Son maçlar ({0}): galibiyetler çizginin üstüne çıkar, mağlubiyetler altına sarkar</value>
   </data>
   <data name="Stats_LastHits" xml:space="preserve">
     <value>Son vuruşlar</value>
@@ -5613,29 +5298,23 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Stats_Latest" xml:space="preserve">
     <value>Sonuncusu</value>
   </data>
-  <data name="Stats_LeadLegend" xml:space="preserve">
-    <value>Nane çizgisi: takımınızın ruh farkı · Gölgeli alan: siz ölüyken · Halkalar: ölümleriniz · Kareler: alınan (nane) ve kaybedilen (turuncu) hedefler</value>
-  </data>
   <data name="Stats_LeadNoteAhead" xml:space="preserve">
-    <value>Takımınız hiç geride kalmadı ve {0} ruh önde bitirdi.</value>
+    <value>{0} hiç geride kalmadı ve {1} ruh önde bitirdi.</value>
   </data>
   <data name="Stats_LeadNoteBehind" xml:space="preserve">
-    <value>Takımınız {0} ruh geride bitirdi.</value>
+    <value>{0} {1} ruh geride bitirdi.</value>
   </data>
   <data name="Stats_LeadNoteComeback" xml:space="preserve">
-    <value>Takımınız {0} noktasına kadar geride kaldı; oradan itibaren fark {2} içinde {1} ruha çıktı.</value>
+    <value>{0}, {1} noktasına kadar gerideydi; oradan itibaren fark {3} içinde {2} ruha çıktı.</value>
   </data>
   <data name="Stats_LeadSummary" xml:space="preserve">
-    <value>Maçın {0} kadarında önde · Öldürmeler {1} – {2} · Hedefler {3} – {4} · En büyük fark {5}, {6} anında</value>
+    <value>Maçın {0} kadarında önde · Öldürmeler {1} – {2} · Hedefler {3} – {4}</value>
   </data>
   <data name="Stats_LeadUnavailable" xml:space="preserve">
     <value>deadlock-api.com bu maç için zamana göre ruh verisini vermedi.</value>
   </data>
   <data name="Stats_LessThan" xml:space="preserve">
-    <value>Oyuncuların %{0} kadarından az</value>
-  </data>
-  <data name="Stats_Level" xml:space="preserve">
-    <value>Seviye {0}</value>
+    <value>Oyuncuların {0} kadarından az</value>
   </data>
   <data name="Stats_Loading" xml:space="preserve">
     <value>deadlock-api.com'dan isteniyor…</value>
@@ -5673,9 +5352,6 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Stats_MatchesShort" xml:space="preserve">
     <value>{0} maç</value>
   </data>
-  <data name="Stats_MatesLegend" xml:space="preserve">
-    <value>Nane noktası: o kişiyle galibiyet oranınız · Gri işaret: onsuz</value>
-  </data>
   <data name="Stats_MatesNoteBest" xml:space="preserve">
     <value>{0} ile ortalamadan daha çok kazanıyorsunuz ({1}).</value>
   </data>
@@ -5707,7 +5383,7 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>Modlar</value>
   </data>
   <data name="Stats_MoreThan" xml:space="preserve">
-    <value>Oyuncuların %{0} kadarından fazla</value>
+    <value>Oyuncuların {0} kadarından fazla</value>
   </data>
   <data name="Stats_MostPlayed" xml:space="preserve">
     <value>En çok oynanan</value>
@@ -5766,9 +5442,6 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Stats_PeriodStart" xml:space="preserve">
     <value>Dönem başı</value>
   </data>
-  <data name="Stats_PeriodSummary" xml:space="preserve">
-    <value>{0} maç · {1} G {2} M · {3}</value>
-  </data>
   <data name="Stats_PeriodSummaryShort" xml:space="preserve">
     <value>{0} maç · {1} G {2} M</value>
   </data>
@@ -5817,9 +5490,6 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Stats_RankedAndNormal" xml:space="preserve">
     <value>Dereceli ve normal</value>
   </data>
-  <data name="Stats_RankedNote" xml:space="preserve">
-    <value>{2} oyuncu arasında {0} alanında öne çıktınız, {1} alanında geride kaldınız.</value>
-  </data>
   <data name="Stats_RecentMatches" xml:space="preserve">
     <value>Son maçlar</value>
   </data>
@@ -5836,7 +5506,7 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>Takımınızda</value>
   </data>
   <data name="Stats_SampleNote" xml:space="preserve">
-    <value>Veriler deadlock-api.com'dan: oynadığınız tüm maçlardan değil, orada kayıtlı maçlardan gelir. Son maçınızın görünmesi bir güne kadar sürebilir.</value>
+    <value>Veriler deadlock-api.com'dan: oynanan tüm maçlardan değil, orada kayıtlı maçlardan gelir. Bir maçın görünmesi bir güne kadar sürebilir.</value>
   </data>
   <data name="Stats_Scoreboard" xml:space="preserve">
     <value>Skor tablosu</value>
@@ -5871,8 +5541,8 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Stats_Showing" xml:space="preserve">
     <value>{1} içinden {0} gösteriliyor</value>
   </data>
-  <data name="Stats_SixtyAgo" xml:space="preserve">
-    <value>60 maç önce</value>
+  <data name="Stats_MatchesAgo" xml:space="preserve">
+    <value>{0} maç önce</value>
   </data>
   <data name="Stats_Solo" xml:space="preserve">
     <value>Solo</value>
@@ -5896,7 +5566,7 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>{0} ruh/dk</value>
   </data>
   <data name="Stats_StripLegend" xml:space="preserve">
-    <value>Galibiyet yukarı çıkar · Mağlubiyet aşağı sarkar</value>
+    <value>{0} yukarı · {1} aşağı</value>
   </data>
   <data name="Stats_StripNote" xml:space="preserve">
     <value>En iyi gününüz {0} oldu: {2} maçın {1} tanesini kazandınız. Dönemin en uzun serisi: {3} galibiyet.</value>
@@ -5922,9 +5592,6 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Stats_TeamLost" xml:space="preserve">
     <value>Kaybetti</value>
   </data>
-  <data name="Stats_TeamSummary" xml:space="preserve">
-    <value>{0} öldürme · {1} ruh</value>
-  </data>
   <data name="Stats_TeamWon" xml:space="preserve">
     <value>Kazandı</value>
   </data>
@@ -5948,9 +5615,6 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   </data>
   <data name="Stats_UsualBuild" xml:space="preserve">
     <value>Alışılmış build'iniz</value>
-  </data>
-  <data name="Stats_VersusLegend" xml:space="preserve">
-    <value>Nane noktası: siz · Gri işaret: medyan · Bant: oyuncuların orta yarısı</value>
   </data>
   <data name="Stats_VersusLoading" xml:space="preserve">
     <value>Son 3 günün oyuncularıyla karşılaştırılıyor… birkaç saniye sürer.</value>
@@ -5988,9 +5652,6 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Stats_WonOf" xml:space="preserve">
     <value>{1} içinden {0}</value>
   </data>
-  <data name="Stats_YourFigures" xml:space="preserve">
-    <value>Maçtaki rakamlarınız</value>
-  </data>
   <data name="Stats_YourHeroes" xml:space="preserve">
     <value>Kahramanlarınız</value>
   </data>
@@ -5998,7 +5659,7 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>Takımınız</value>
   </data>
   <data name="Stats_FormLegend" xml:space="preserve">
-    <value>Kesikli çizgi: ortalamanız, {0}</value>
+    <value>Ortalamanız, {0}</value>
   </data>
   <data name="Stats_KdaLetters" xml:space="preserve">
     <value>K / D / A</value>
@@ -6007,7 +5668,7 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>Oyuncu</value>
   </data>
   <data name="Stats_HeroDamage" xml:space="preserve">
-    <value>Kahramanlara hasar</value>
+    <value>Kahraman hasarı</value>
   </data>
   <data name="Stats_VersusYourAverage" xml:space="preserve">
     <value>Ortalamanıza göre</value>
@@ -6021,9 +5682,6 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Stats_OpenThisMatch" xml:space="preserve">
     <value>Bu numaralı maçı aç</value>
   </data>
-  <data name="Stats_LeadLegendWinner" xml:space="preserve">
-    <value>Nane çizgisi: kazanan takımın ruh farkı · Kareler: aldığı (nane) ve kaybettiği (turuncu) hedefler</value>
-  </data>
   <data name="Stats_TeamNumber" xml:space="preserve">
     <value>Takım {0}</value>
   </data>
@@ -6035,5 +5693,2027 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   </data>
   <data name="Stats_ThisIsMe" xml:space="preserve">
     <value>Bu benim</value>
+  </data>
+  <data name="Explore_Listen" xml:space="preserve">
+    <value>Dinle</value>
+  </data>
+  <data name="Explore_ListenName" xml:space="preserve">
+    <value>Dinle: {0}</value>
+  </data>
+  <data name="Explore_PauseSoundName" xml:space="preserve">
+    <value>Duraklat: {0}</value>
+  </data>
+  <data name="Explore_SoundLoading" xml:space="preserve">
+    <value>Yükleniyor</value>
+  </data>
+  <data name="Explore_SoundLoadingName" xml:space="preserve">
+    <value>Yükleniyor: {0}. İptal etmek için basın.</value>
+  </data>
+  <data name="Explore_RetrySoundName" xml:space="preserve">
+    <value>Yeniden dene: {0}</value>
+  </data>
+  <data name="Settings_RequestSoundsSends" xml:space="preserve">
+    <value>“Dinle”ye bastığınız her sesin örneğinin adresi. Örnekler yalıtılmış bir işlemde açılır ve saklanmaz.</value>
+  </data>
+  <data name="Settings_RequestSoundsKeywords" xml:space="preserve">
+    <value>sesler dinle örnek önizleme ağ internet izin onay sounds audio listen preview network permission consent bölümünde adresine gönderir</value>
+  </data>
+  <data name="Failure_SoundsConsentDenied" xml:space="preserve">
+    <value>Seslerin istenmesine izin vermediniz. Ayarlar › Gizlilik ve güvenlik bölümünden izin verin.</value>
+  </data>
+  <data name="Failure_SoundsNeedIsolation" xml:space="preserve">
+    <value>Bu bilgisayardaki yalıtım denetimi geçene kadar sesler açılmaz.</value>
+  </data>
+  <data name="Failure_SoundMissing" xml:space="preserve">
+    <value>Bu sesin GameBanana’da örneği yok.</value>
+  </data>
+  <data name="Failure_SoundNotDownloaded" xml:space="preserve">
+    <value>Örnek GameBanana’dan gelmedi. Bağlantınızı denetleyin.</value>
+  </data>
+  <data name="Failure_SoundNotSupported" xml:space="preserve">
+    <value>FrogLock bu örneğin biçimini çalamaz. Mod bundan etkilenmez.</value>
+  </data>
+  <data name="Failure_SoundNotReadable" xml:space="preserve">
+    <value>Örnek okunamadı. Mod bundan etkilenmez.</value>
+  </data>
+  <data name="Failure_NoSoundOutput" xml:space="preserve">
+    <value>Windows’ta kullanılabilir ses çıkışı yok. Birini bağlayıp yeniden deneyin.</value>
+  </data>
+  <data name="Failure_AutoexecNotAllowed" xml:space="preserve">
+    <value>FrogLock'un autoexec dosyanıza yazma izniniz yok.</value>
+  </data>
+  <data name="Failure_AutoexecInstallationBusy" xml:space="preserve">
+    <value>Başka bir FrogLock penceresi oyuna yazıyor. Biraz sonra yeniden deneyin.</value>
+  </data>
+  <data name="Failure_AutoexecUnfinishedOperation" xml:space="preserve">
+    <value>Oyunda yarım kalmış bir işlem var. Kurtarma'da kapatın ve yeniden deneyin.</value>
+  </data>
+  <data name="Failure_AutoexecUnreadable" xml:space="preserve">
+    <value>FrogLock autoexec.cfg dosyasını okuyamıyor ve ona dokunmadı.</value>
+  </data>
+  <data name="Failure_AutoexecReadOnly" xml:space="preserve">
+    <value>autoexec.cfg salt okunur olarak işaretli. Dosyanın özelliklerinden bu işareti kaldırın ve yeniden deneyin.</value>
+  </data>
+  <data name="Failure_AutoexecChangedWhileSaving" xml:space="preserve">
+    <value>Kaydedilirken başka bir program autoexec.cfg dosyasını değiştirdi. Hiçbir şeye dokunulmadı: yeniden deneyin.</value>
+  </data>
+  <data name="Failure_AutoexecWriteFailed" xml:space="preserve">
+    <value>autoexec.cfg yazılamadı. Dosya olduğu gibi duruyor. {0}</value>
+  </data>
+  <data name="Failure_ConVarsNotAllowed" xml:space="preserve">
+    <value>FrogLock'un Config'de seçtiklerinizi gameinfo.gi dosyasına yazma izni yok.</value>
+  </data>
+  <data name="Failure_ConVarsUnreadable" xml:space="preserve">
+    <value>FrogLock, gameinfo.gi dosyasındaki ConVars bölümünü tanımıyor ve dosyaya dokunmadı. Steam'de oyun dosyalarını doğrulayın ve yeniden deneyin.</value>
+  </data>
+  <data name="Failure_ConVarsMissing" xml:space="preserve">
+    <value>Oyunda gameinfo.gi eksik ve FrogLock bu dosyayı oluşturmaz. Steam'de oyun dosyalarını doğrulayın ve yeniden deneyin.</value>
+  </data>
+  <data name="Failure_ConVarsReadOnly" xml:space="preserve">
+    <value>gameinfo.gi salt okunur olarak işaretli. Dosyanın özelliklerinden bu işareti kaldırın ve yeniden deneyin.</value>
+  </data>
+  <data name="Failure_ConVarsChangedWhileSaving" xml:space="preserve">
+    <value>Kaydedilirken başka bir program gameinfo.gi dosyasını değiştirdi. O programın yazdıkları yerinde duruyor: yeniden deneyin.</value>
+  </data>
+  <data name="Failure_ConVarsWriteFailed" xml:space="preserve">
+    <value>gameinfo.gi yazılamadı. Seçiminiz FrogLock'ta kayıtlı duruyor. {0}</value>
+  </data>
+  <data name="Explore_SoundKeys" xml:space="preserve">
+    <value>Boşluk: dinle veya duraklat.</value>
+  </data>
+  <data name="Stats_MatchLine" xml:space="preserve">
+    <value>{0} · {1} · Seviye {2} · {3}</value>
+  </data>
+  <data name="Stats_YourSouls" xml:space="preserve">
+    <value>Ruhlarınız</value>
+  </data>
+  <data name="Stats_YourSoulsOther" xml:space="preserve">
+    <value>Ruhları</value>
+  </data>
+  <data name="Stats_YourDamage" xml:space="preserve">
+    <value>Hasarınız</value>
+  </data>
+  <data name="Stats_YourDamageOther" xml:space="preserve">
+    <value>Hasarı</value>
+  </data>
+  <data name="Stats_ChartTabsName" xml:space="preserve">
+    <value>Grafiğin gösterdiği</value>
+  </data>
+  <data name="Stats_ScoreTabsName" xml:space="preserve">
+    <value>Skor tablosunun gösterdiği değerler</value>
+  </data>
+  <data name="Stats_TeamAhead" xml:space="preserve">
+    <value>{0} önde</value>
+  </data>
+  <data name="Stats_LeadPeak" xml:space="preserve">
+    <value>En yüksek {0} · {1}</value>
+  </data>
+  <data name="Stats_LeadEnd" xml:space="preserve">
+    <value>Son {0}</value>
+  </data>
+  <data name="Stats_LegendYourTeam" xml:space="preserve">
+    <value>{0}, takımınız</value>
+  </data>
+  <data name="Stats_LegendYourTeamOther" xml:space="preserve">
+    <value>{0}, takımı</value>
+  </data>
+  <data name="Stats_AverageOf" xml:space="preserve">
+    <value>{0} oyuncunun ortalaması</value>
+  </data>
+  <data name="Stats_OwnSummary" xml:space="preserve">
+    <value>Sonda {0} · {1} oyuncunun ortalaması: {2}</value>
+  </data>
+  <data name="Stats_LeadFurthest" xml:space="preserve">
+    <value>En çok geride: {0}, {1} anında</value>
+  </data>
+  <data name="Stats_Kills" xml:space="preserve">
+    <value>Öldürmeler</value>
+  </data>
+  <data name="Stats_Objectives" xml:space="preserve">
+    <value>Hedefler</value>
+  </data>
+  <data name="Stats_You" xml:space="preserve">
+    <value>Siz</value>
+  </data>
+  <data name="Stats_ThisProfile" xml:space="preserve">
+    <value>Bu profil</value>
+  </data>
+  <data name="Stats_KilledYou" xml:space="preserve">
+    <value>{0} ({1}) sizi öldürdü</value>
+  </data>
+  <data name="Stats_KilledYouOther" xml:space="preserve">
+    <value>{0} ({1}), {2} adlı oyuncuyu öldürdü</value>
+  </data>
+  <data name="Stats_YouKilled" xml:space="preserve">
+    <value>{0} ({1}) adlı oyuncuyu öldürdünüz</value>
+  </data>
+  <data name="Stats_YouKilledOther" xml:space="preserve">
+    <value>{2}, {0} ({1}) adlı oyuncuyu öldürdü</value>
+  </data>
+  <data name="Stats_YouDied" xml:space="preserve">
+    <value>Öldünüz, ama bir oyuncu öldürmedi</value>
+  </data>
+  <data name="Stats_YouDiedOther" xml:space="preserve">
+    <value>{0} öldü, ama bir oyuncu öldürmedi</value>
+  </data>
+  <data name="Stats_LeadAt" xml:space="preserve">
+    <value>{0} anında {1} {2} öndeydi</value>
+  </data>
+  <data name="Stats_LeadAtEven" xml:space="preserve">
+    <value>{0} anında iki takım eşitti</value>
+  </data>
+  <data name="Stats_MarksName" xml:space="preserve">
+    <value>Öldürmeleriniz ve ölümleriniz, sırayla</value>
+  </data>
+  <data name="Stats_MarksNameOther" xml:space="preserve">
+    <value>Öldürmeleri ve ölümleri, sırayla</value>
+  </data>
+  <data name="Stats_Guardian" xml:space="preserve">
+    <value>Muhafız</value>
+  </data>
+  <data name="Stats_Walker" xml:space="preserve">
+    <value>Yürüyen</value>
+  </data>
+  <data name="Stats_BaseGuardian" xml:space="preserve">
+    <value>Üs muhafızı</value>
+  </data>
+  <data name="Stats_Shrine" xml:space="preserve">
+    <value>Tapınak</value>
+  </data>
+  <data name="Stats_Patron" xml:space="preserve">
+    <value>Hami</value>
+  </data>
+  <data name="Stats_MidBoss" xml:space="preserve">
+    <value>Orta boss</value>
+  </data>
+  <data name="Stats_MidBossLine" xml:space="preserve">
+    <value>Orta boss, çizgisiyle</value>
+  </data>
+  <data name="Stats_TakenBy" xml:space="preserve">
+    <value>Alan: {0}</value>
+  </data>
+  <data name="Stats_KillAbove" xml:space="preserve">
+    <value>Öldürmeniz, yukarıda</value>
+  </data>
+  <data name="Stats_KillAboveOther" xml:space="preserve">
+    <value>Öldürmesi, yukarıda</value>
+  </data>
+  <data name="Stats_DeathBelow" xml:space="preserve">
+    <value>Ölümünüz, aşağıda</value>
+  </data>
+  <data name="Stats_DeathBelowOther" xml:space="preserve">
+    <value>Ölümü, aşağıda</value>
+  </data>
+  <data name="Stats_CannotPlay" xml:space="preserve">
+    <value>Yeniden doğmayı bekliyor</value>
+  </data>
+  <data name="Stats_WherePlaced" xml:space="preserve">
+    <value>Sıralamanız</value>
+  </data>
+  <data name="Stats_WherePlacedOther" xml:space="preserve">
+    <value>Sıralaması</value>
+  </data>
+  <data name="Stats_WherePlacedHint" xml:space="preserve">
+    <value>Maçtaki {0} oyuncu arasında yeriniz</value>
+  </data>
+  <data name="Stats_WherePlacedHintOther" xml:space="preserve">
+    <value>Maçtaki {0} oyuncu arasında yeri</value>
+  </data>
+  <data name="Stats_Best" xml:space="preserve">
+    <value>En iyi</value>
+  </data>
+  <data name="Stats_Worst" xml:space="preserve">
+    <value>En kötü</value>
+  </data>
+  <data name="Stats_WherePlacedNote" xml:space="preserve">
+    <value>Sağda, o değerde 1. olan.</value>
+  </data>
+  <data name="Stats_ScoreHint" xml:space="preserve">
+    <value>Maçını görmek için bir oyuncuya basın</value>
+  </data>
+  <data name="Stats_Combat" xml:space="preserve">
+    <value>Çatışma</value>
+  </data>
+  <data name="Stats_Economy" xml:space="preserve">
+    <value>Ekonomi</value>
+  </data>
+  <data name="Stats_DamageTakenShort" xml:space="preserve">
+    <value>Alınan</value>
+  </data>
+  <data name="Stats_DamageMitigatedShort" xml:space="preserve">
+    <value>Azaltılan</value>
+  </data>
+  <data name="Stats_LastHitsDeniesShort" xml:space="preserve">
+    <value>Vuruş / engel</value>
+  </data>
+  <data name="Stats_TeamLine" xml:space="preserve">
+    <value>{0} ruh · {1} hedef</value>
+  </data>
+  <data name="Stats_YourTeamOther" xml:space="preserve">
+    <value>Takımı</value>
+  </data>
+  <data name="Stats_Mvp" xml:space="preserve">
+    <value>MVP</value>
+  </data>
+  <data name="Stats_BestOfMatch" xml:space="preserve">
+    <value>Maçın en iyisi</value>
+  </data>
+  <data name="Stats_YourMatch" xml:space="preserve">
+    <value>Maçınız</value>
+  </data>
+  <data name="Stats_MatchOf" xml:space="preserve">
+    <value>{0} oyuncusunun maçı</value>
+  </data>
+  <data name="Stats_SeeYourProfile" xml:space="preserve">
+    <value>Profilinizi görün</value>
+  </data>
+  <data name="Stats_SeeProfileOf" xml:space="preserve">
+    <value>{0} profilini görün</value>
+  </data>
+  <data name="Stats_ItemUpgraded" xml:space="preserve">
+    <value>başka bir eşyaya yükseltildi</value>
+  </data>
+  <data name="Stats_ItemSold" xml:space="preserve">
+    <value>satıldı</value>
+  </data>
+  <data name="Stats_ItemsKept" xml:space="preserve">
+    <value>diğerleri sona kadar kaldı</value>
+  </data>
+  <data name="Stats_AbilityOrder" xml:space="preserve">
+    <value>Yetenek sırası</value>
+  </data>
+  <data name="Stats_AbilityOrderHint" xml:space="preserve">
+    <value>Çerçeveli: açıldı; numaralı: yükseltmesi</value>
+  </data>
+  <data name="Stats_AbilitySpoken" xml:space="preserve">
+    <value>{0}: adımlar {1}</value>
+  </data>
+  <data name="Stats_NoAbilities" xml:space="preserve">
+    <value>deadlock-api.com bu kahramanın yeteneklerini vermedi.</value>
+  </data>
+  <data name="Stats_AgainstEachRivalHintOther" xml:space="preserve">
+    <value>Öldürmeleri yukarı, ölümleri aşağı uzanır.</value>
+  </data>
+  <data name="Stats_PlayerFigures" xml:space="preserve">
+    <value>Değerler</value>
+  </data>
+  <data name="Stats_PlayerFiguresHint" xml:space="preserve">
+    <value>{0} oyuncu arasındaki yeriyle</value>
+  </data>
+  <data name="Stats_CreepsAndNeutrals" xml:space="preserve">
+    <value>Askerler / tarafsızlar</value>
+  </data>
+  <data name="Stats_HeadshotShare" xml:space="preserve">
+    <value>Kafa vuruşları</value>
+  </data>
+  <data name="Stats_MatchSource" xml:space="preserve">
+    <value>Veriler deadlock-api.com'dan. Hedefler ve orta boss için takım ve zaman bilinir, oyuncu bilinmez.</value>
+  </data>
+  <data name="Stats_FormLegendOther" xml:space="preserve">
+    <value>Ortalaması, {0}</value>
+  </data>
+  <data name="Stats_FormChange" xml:space="preserve">
+    <value>{1} maçta {0}</value>
+  </data>
+  <data name="Stats_RankChip" xml:space="preserve">
+    <value>Derece: {0}</value>
+  </data>
+  <data name="Stats_RankAbove" xml:space="preserve">
+    <value>Oyuncuların {0} kadarının üstünde</value>
+  </data>
+  <data name="Stats_OfWins" xml:space="preserve">
+    <value>Galibiyet oranı</value>
+  </data>
+  <data name="Stats_AllMatches" xml:space="preserve">
+    <value>Tümünü gör</value>
+  </data>
+  <data name="Stats_AllMates" xml:space="preserve">
+    <value>Tümünü gör</value>
+  </data>
+  <data name="Stats_Median" xml:space="preserve">
+    <value>Medyan</value>
+  </data>
+  <data name="Stats_MiddleHalf" xml:space="preserve">
+    <value>Oyuncuların orta yarısı</value>
+  </data>
+  <data name="Stats_HeroesHint" xml:space="preserve">
+    <value>Ayrıntısını görmek için bir kahramana basın</value>
+  </data>
+  <data name="Stats_FormUpOther" xml:space="preserve">
+    <value>Yükselişte: son {1} maçın {0} tanesini kazandı. {3} maç önce {2} idi.</value>
+  </data>
+  <data name="Stats_FormDownOther" xml:space="preserve">
+    <value>Düşüşte: son {1} maçın {0} tanesini kazandı. {3} maç önce {2} idi.</value>
+  </data>
+  <data name="Stats_FormSteadyOther" xml:space="preserve">
+    <value>Dengeli: son {1} maçın {0} tanesini kazandı, {3} maç öncesine ({2}) çok yakın.</value>
+  </data>
+  <data name="Stats_FormFewMatchesOther" xml:space="preserve">
+    <value>Formunu görmek için henüz yeterli maç yok.</value>
+  </data>
+  <data name="Stats_YourHeroesOther" xml:space="preserve">
+    <value>Kahramanları</value>
+  </data>
+  <data name="Stats_VersusSubtitleOther" xml:space="preserve">
+    <value>Tipik maçı, son 3 günün oyuncuları arasında</value>
+  </data>
+  <data name="Stats_VersusNoteOther" xml:space="preserve">
+    <value>{0} alanında öne çıkıyor, {1} alanında geride kalıyor.</value>
+  </data>
+  <data name="Stats_SessionsSubtitleOther" xml:space="preserve">
+    <value>Bir oyun oturumundaki sıraya göre galibiyet oranı</value>
+  </data>
+  <data name="Stats_SessionsBestOther" xml:space="preserve">
+    <value>En iyi anı bir oturumun {0}. maçı.</value>
+  </data>
+  <data name="Stats_SessionsBestAndDropOther" xml:space="preserve">
+    <value>En iyi anı bir oturumun {0}. maçı. Üst üste {1}. maçtan itibaren yarıdan azını kazanıyor.</value>
+  </data>
+  <data name="Stats_SessionsFewMatchesOther" xml:space="preserve">
+    <value>En iyi ne zaman oynadığını görmek için henüz yeterli oturum yok.</value>
+  </data>
+  <data name="Stats_RankNoteOther" xml:space="preserve">
+    <value>Son dereceli maçından sonraki derecesi: {0}.</value>
+  </data>
+  <data name="Stats_RankNoteUnrankedOther" xml:space="preserve">
+    <value>Henüz dereceli maç yok.</value>
+  </data>
+  <data name="Stats_MatesNoteBestOther" xml:space="preserve">
+    <value>{0} ile ortalamasından daha çok kazanıyor ({1}).</value>
+  </data>
+  <data name="Stats_MatesNoteNoneOther" xml:space="preserve">
+    <value>Henüz hiçbir takım arkadaşının bu profille 5 maçı yok ya da hiçbiri ortalamasını geçmiyor.</value>
+  </data>
+  <data name="Stats_BestKdaOther" xml:space="preserve">
+    <value>En iyi KDA'sı</value>
+  </data>
+  <data name="Stats_StripNoteOther" xml:space="preserve">
+    <value>En iyi günü {0} oldu: {2} maçın {1} tanesini kazandı. Dönemin en uzun serisi: {3} galibiyet.</value>
+  </data>
+  <data name="Stats_VersusYourAverageOther" xml:space="preserve">
+    <value>Ortalamasına göre</value>
+  </data>
+  <data name="Stats_HeroesNoteOther" xml:space="preserve">
+    <value>{0} ile {2} maçta {1} kazanıyor: yeterli maçı olan en iyi kahramanı. {3} ile daha çok oynuyor.</value>
+  </data>
+  <data name="Stats_HeroesNoteSameOther" xml:space="preserve">
+    <value>{0} hem en çok oynadığı hem de en iyi kahramanı: {2} maçta {1}.</value>
+  </data>
+  <data name="Stats_HeroVersusNoteOther" xml:space="preserve">
+    <value>{0} ile {1} alanında öne çıkıyor.</value>
+  </data>
+  <data name="Stats_ItemsNoteOther" xml:space="preserve">
+    <value>En çok aldığı eşya {1} maçın {0} tanesinde çıktı.</value>
+  </data>
+  <data name="Stats_UsualBuildOther" xml:space="preserve">
+    <value>Alışılmış build'i</value>
+  </data>
+  <data name="Stats_GoodAgainstOther" xml:space="preserve">
+    <value>Karşısında iyi</value>
+  </data>
+  <data name="Stats_HardAgainstOther" xml:space="preserve">
+    <value>Karşısında zorlanıyor</value>
+  </data>
+  <data name="Stats_GroupNoteBetterOther" xml:space="preserve">
+    <value>Grupta tek başına oynamaya göre {0} puan daha fazla kazanıyor.</value>
+  </data>
+  <data name="Stats_GroupNoteWorseOther" xml:space="preserve">
+    <value>Grupta tek başına oynamaya göre {0} puan daha az kazanıyor.</value>
+  </data>
+  <data name="Stats_SameTeamOther" xml:space="preserve">
+    <value>Takımında</value>
+  </data>
+  <data name="Stats_MetMostOther" xml:space="preserve">
+    <value>En çok karşılaştığı oyuncular</value>
+  </data>
+  <data name="Stats_PeersNoteOther" xml:space="preserve">
+    <value>{0} ile {1} kazanıyor: en iyi eşlikçisi. En çok {2} ile oynuyor ({3} maç); ortalaması {4}.</value>
+  </data>
+  <data name="Stats_WithThem" xml:space="preserve">
+    <value>Bu kişiyle galibiyet oranınız</value>
+  </data>
+  <data name="Stats_WithThemOther" xml:space="preserve">
+    <value>Bu kişiyle galibiyet oranı</value>
+  </data>
+  <data name="Stats_WithoutThem" xml:space="preserve">
+    <value>Bu kişi olmadan</value>
+  </data>
+  <data name="Stats_Difference" xml:space="preserve">
+    <value>Fark</value>
+  </data>
+  <data name="Home_PageOf" xml:space="preserve">
+    <value>{0}/{1}</value>
+  </data>
+  <data name="Home_Ready" xml:space="preserve">
+    <value>Oynamaya hazır</value>
+  </data>
+  <data name="Home_OneNewVersion" xml:space="preserve">
+    <value>1 modun yeni sürümü var</value>
+  </data>
+  <data name="Home_NewVersions" xml:space="preserve">
+    <value>{0} modun yeni sürümü var</value>
+  </data>
+  <data name="Home_OneNeedsAttention" xml:space="preserve">
+    <value>İndirilenler’de 1 öğe ilgi bekliyor</value>
+  </data>
+  <data name="Home_NeedAttention" xml:space="preserve">
+    <value>İndirilenler’de {0} öğe ilgi bekliyor</value>
+  </data>
+  <data name="Home_AppNewVersion" xml:space="preserve">
+    <value>FrogLock {0}: yeni sürüm</value>
+  </data>
+  <data name="Home_OneWaiting" xml:space="preserve">
+    <value>Sizi 1 şey bekliyor</value>
+  </data>
+  <data name="Home_Waiting" xml:space="preserve">
+    <value>Sizi {0} şey bekliyor</value>
+  </data>
+  <data name="Home_TrendsSub" xml:space="preserve">
+    <value>Bu günlerde GameBanana'da en çok yükselenler</value>
+  </data>
+  <data name="Home_SeeAll" xml:space="preserve">
+    <value>Tümü “Keşfet” bölümünde</value>
+  </data>
+  <data name="Home_PauseCarousel" xml:space="preserve">
+    <value>Karuseli duraklat</value>
+  </data>
+  <data name="Home_ResumeCarousel" xml:space="preserve">
+    <value>Karuseli sürdür</value>
+  </data>
+  <data name="Home_ViewPage" xml:space="preserve">
+    <value>Mod sayfasını gör</value>
+  </data>
+  <data name="Home_ByHero" xml:space="preserve">
+    <value>Kahramana göre</value>
+  </data>
+  <data name="Home_ByHeroSub" xml:space="preserve">
+    <value>A'dan Z'ye. Birini seçtiğinizde “Keşfet” onun modlarıyla açılır.</value>
+  </data>
+  <data name="Home_PreviousHeroes" xml:space="preserve">
+    <value>Önceki kahramanlar</value>
+  </data>
+  <data name="Home_NextHeroes" xml:space="preserve">
+    <value>Sonraki kahramanlar</value>
+  </data>
+  <data name="Home_NoHeroNamed" xml:space="preserve">
+    <value>Bu adda bir kahraman yok.</value>
+  </data>
+  <data name="Home_Blocked" xml:space="preserve">
+    <value>GameBanana kataloğunu kapattınız. Modlarınız olduğu gibi duruyor. Trendleri ve kahramanları görmek için Ayarlar › Gizlilik ve güvenlik bölümünden izin verin.</value>
+  </data>
+  <data name="Home_Sources" xml:space="preserve">
+    <value>Modlar GameBanana'dan, portreler deadlock-api.com'dan gelir.</value>
+  </data>
+  <data name="Config_PermissionBody" xml:space="preserve">
+    <value>game/citadel/cfg/autoexec.cfg dosyasına komutlarınızı, game/citadel/gameinfo.gi dosyasına Motor ve Ön ayarlar sekmelerinde seçtiğiniz ayarları koyar. İkisinde de yalnızca onu işaretleyen iki satırın arasına yazar, geri kalanı olduğu gibi bırakır ve her değişiklikten önce bir kopya kaydeder. Elle yazılmış bir görüş alanını Motor sekmesinde değiştirirseniz o satırı siler.</value>
+  </data>
+  <data name="Config_ConVarsNotRead" xml:space="preserve">
+    <value>gameinfo.gi okunamadı, bu yüzden FrogLock içinde ne olduğunu bilmiyor. Dosyaya dokunulmadı. {0}</value>
+  </data>
+  <data name="Activity_SaveAutoexec" xml:space="preserve">
+    <value>Autoexec'inizi kaydetme</value>
+  </data>
+  <data name="Activity_SaveAutoexecDetail" xml:space="preserve">
+    <value>FrogLock komutlarınızı game/citadel/cfg/autoexec.cfg dosyasının sonuna, onları işaretleyen iki satırın arasına koyar. Dosyada zaten olanlar aynı kalır ve her değişiklikten önce bir kopya kaydedilir.</value>
+  </data>
+  <data name="Activity_SaveConVars" xml:space="preserve">
+    <value>Motor ve Ön ayarlar sekmelerinde seçtiklerinizi kaydetme</value>
+  </data>
+  <data name="Activity_SaveConVarsDetail" xml:space="preserve">
+    <value>FrogLock bunu game/citadel/gameinfo.gi dosyasına, onu işaretleyen iki satırın arasına yazar. Dosyanın geri kalanı aynı kalır ve her değişiklikten önce bir kopya kaydedilir. Elle yazılmış bir görüş alanını Motor sekmesinde değiştirirseniz o satırı siler.</value>
+  </data>
+  <data name="Activity_NotSaved" xml:space="preserve">
+    <value>Kaydedilmedi</value>
+  </data>
+  <data name="Recovery_AConfigOperationWasLeft" xml:space="preserve">
+    <value>Config'de seçtiklerinizin kaydedilmesi yarım kaldı ve FrogLock'un bunları yazma izni yok. İzni Ayarlar › Oyun bölümünden verin ve yeniden denetleyin.</value>
+  </data>
+  <data name="Recovery_ConfigWaitsForTheGame" xml:space="preserve">
+    <value>Config'de seçtiklerinizin kaydedilmesi yarım kaldı ve FrogLock, Deadlock açıkken veya Steam onu güncellerken işlemi bitiremez. gameinfo.gi dosyasının önceki sürümü froglock_state içinde saklanıyor. Deadlock'u kapatın veya Steam'in bitirmesini bekleyin; FrogLock kendiliğinden devam eder.</value>
+  </data>
+  <data name="Config_ListTitle" xml:space="preserve">
+    <value>Açılıştaki komutlar</value>
+  </data>
+  <data name="Config_ListHint" xml:space="preserve">
+    <value>Deadlock bunları kendisi çalıştırır</value>
+  </data>
+  <data name="Config_GroupOn" xml:space="preserve">
+    <value>Açık olanlar</value>
+  </data>
+  <data name="Config_GroupPerformance" xml:space="preserve">
+    <value>Performans</value>
+  </data>
+  <data name="Config_GroupInterface" xml:space="preserve">
+    <value>Arayüz</value>
+  </data>
+  <data name="Config_GroupNetwork" xml:space="preserve">
+    <value>Ağ</value>
+  </data>
+  <data name="Config_GroupSound" xml:space="preserve">
+    <value>Ses</value>
+  </data>
+  <data name="Config_GroupMouse" xml:space="preserve">
+    <value>Fare</value>
+  </data>
+  <data name="Config_GroupCamera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="Config_GroupCustom" xml:space="preserve">
+    <value>Sizinkiler</value>
+  </data>
+  <data name="Config_CountOn" xml:space="preserve">
+    <value>{0} açık</value>
+  </data>
+  <data name="Config_OneOn" xml:space="preserve">
+    <value>1 açık</value>
+  </data>
+  <data name="Config_NoneOn" xml:space="preserve">
+    <value>Açık komut yok</value>
+  </data>
+  <data name="Config_Stock" xml:space="preserve">
+    <value>Varsayılan: {0}</value>
+  </data>
+  <data name="Config_WriteCommand" xml:space="preserve">
+    <value>{0} komutunu autoexec'inize yaz</value>
+  </data>
+  <data name="Config_ValueOf" xml:space="preserve">
+    <value>{0} değeri</value>
+  </data>
+  <data name="Config_Yes" xml:space="preserve">
+    <value>Evet</value>
+  </data>
+  <data name="Config_No" xml:space="preserve">
+    <value>Hayır</value>
+  </data>
+  <data name="Config_Smoothed" xml:space="preserve">
+    <value>Yumuşatılmış</value>
+  </data>
+  <data name="Config_ServerTime" xml:space="preserve">
+    <value>Sunucu süresi</value>
+  </data>
+  <data name="Config_Never" xml:space="preserve">
+    <value>Asla</value>
+  </data>
+  <data name="Config_WhenPoor" xml:space="preserve">
+    <value>Sorunda</value>
+  </data>
+  <data name="Config_Always" xml:space="preserve">
+    <value>Her zaman</value>
+  </data>
+  <data name="Config_UnitFps" xml:space="preserve">
+    <value>fps</value>
+  </data>
+  <data name="Config_UnitMilliseconds" xml:space="preserve">
+    <value>ms</value>
+  </data>
+  <data name="Config_UnitBytesPerSecond" xml:space="preserve">
+    <value>B/sn</value>
+  </data>
+  <data name="Config_UnitDegrees" xml:space="preserve">
+    <value>derece</value>
+  </data>
+  <data name="Config_Range" xml:space="preserve">
+    <value>{0} ile {1} arası.</value>
+  </data>
+  <data name="Config_Saved" xml:space="preserve">
+    <value>Kaydedildi · Deadlock bir sonraki açılışında geçerli olur</value>
+  </data>
+  <data name="Config_SavedGameOpen" xml:space="preserve">
+    <value>Kaydedildi · Deadlock açık: bir sonraki açılışında okuyacak</value>
+  </data>
+  <data name="Config_SavedBeforeTheGameStarted" xml:space="preserve">
+    <value>Kaydedildi · Deadlock başladığında zaten gameinfo.gi dosyasındaydı</value>
+  </data>
+  <data name="Config_Saving" xml:space="preserve">
+    <value>Kaydediliyor…</value>
+  </data>
+  <data name="Config_NotSaved" xml:space="preserve">
+    <value>Kaydedilmedi. {0}</value>
+  </data>
+  <data name="Config_PermissionTitle" xml:space="preserve">
+    <value>FrogLock'un Deadlock'un yapılandırma dosyalarına yazmasına izin veriyor musunuz?</value>
+  </data>
+  <data name="Config_Allow" xml:space="preserve">
+    <value>İzin ver</value>
+  </data>
+  <data name="Config_NotNow" xml:space="preserve">
+    <value>Şimdi değil</value>
+  </data>
+  <data name="Config_BlockEdited" xml:space="preserve">
+    <value>Birisi autoexec.cfg içindeki FrogLock komutlarını değiştirmiş. Hiçbir şeye dokunulmadı.</value>
+  </data>
+  <data name="Config_UseMine" xml:space="preserve">
+    <value>FrogLock'unkileri kullan</value>
+  </data>
+  <data name="Config_KeepTheirs" xml:space="preserve">
+    <value>Dosyadakileri koru</value>
+  </data>
+  <data name="Config_BlockMissing" xml:space="preserve">
+    <value>Komutlarınız artık autoexec.cfg içinde değil. Onları FrogLock kaldırmadı.</value>
+  </data>
+  <data name="Config_WriteAgain" xml:space="preserve">
+    <value>Yeniden yaz</value>
+  </data>
+  <data name="Config_TurnThemOff" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Config_AlsoByHand" xml:space="preserve">
+    <value>Dosyanın daha yukarıdaki başka bir satırında da var: FrogLock'unki geçerli.</value>
+  </data>
+  <data name="Config_OtherLineWins" xml:space="preserve">
+    <value>Dosyanın daha aşağıdaki başka bir satırı onu sonradan değiştiriyor: geçerli olan o satır.</value>
+  </data>
+  <data name="Config_TurnAllOff" xml:space="preserve">
+    <value>Tümünü kapat</value>
+  </data>
+  <data name="Config_TurnAllOffHint" xml:space="preserve">
+    <value>FrogLock'un {0} komutunu dosyadan kaldırır. Elle yazılanlar kalır.</value>
+  </data>
+  <data name="Config_TurnOneOffHint" xml:space="preserve">
+    <value>FrogLock'un komutunu dosyadan kaldırır. Elle yazılanlar kalır.</value>
+  </data>
+  <data name="Config_Footer" xml:space="preserve">
+    <value>Oyunun {0} sürümüyle denetlendi. Bir komutu kapatmak onu yazmayı bırakır, ancak oyun birçoğunu kendi ayarlarında saklar ve son değerle devam edebilir: onu oyunun menüsünden değiştirin.</value>
+  </data>
+  <data name="Config_CustomLabel" xml:space="preserve">
+    <value>Listede yok mu?</value>
+  </data>
+  <data name="Config_CustomPrompt" xml:space="preserve">
+    <value>Bir komut yazın, örneğin cl_updaterate 60</value>
+  </data>
+  <data name="Config_CustomNotOne" xml:space="preserve">
+    <value>Bir komut ve değeri, başka bir şey değil.</value>
+  </data>
+  <data name="Config_CustomUnsupported" xml:space="preserve">
+    <value>bind, alias ve exec dosyaya elle yazılır; FrogLock onları korur.</value>
+  </data>
+  <data name="Config_Add" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="Config_RemoveCommand" xml:space="preserve">
+    <value>{0} komutunu kaldır</value>
+  </data>
+  <data name="Config_NotText" xml:space="preserve">
+    <value>autoexec.cfg normal metin olarak kaydedilmemiş. FrogLock ona dokunmaz: UTF-8 olarak kaydedip geri dönün.</value>
+  </data>
+  <data name="Config_TooLarge" xml:space="preserve">
+    <value>autoexec.cfg 4 MB'tan büyük. FrogLock ona dokunmaz.</value>
+  </data>
+  <data name="Config_MarkersUnclear" xml:space="preserve">
+    <value>autoexec.cfg içindeki FrogLock işaretleri eksik. Hiçbir şeye dokunulmadı: froglock-autoexec yazan satırları silip geri dönün.</value>
+  </data>
+  <data name="Config_Link" xml:space="preserve">
+    <value>autoexec.cfg başka bir dosyaya bir bağlantı ve FrogLock bağlantılar üzerinden yazmaz.</value>
+  </data>
+  <data name="Config_OutsideTitle" xml:space="preserve">
+    <value>Elle ve başka yöneticilerce yazılanlar</value>
+  </data>
+  <data name="Config_OutsideHand" xml:space="preserve">
+    <value>Elle yazılan</value>
+  </data>
+  <data name="Config_OutsideFrom" xml:space="preserve">
+    <value>{0} tarafından</value>
+  </data>
+  <data name="Config_OutsideLines" xml:space="preserve">
+    <value>FrogLock'un olduğu gibi koruduğu {0} satır</value>
+  </data>
+  <data name="Config_OutsideOneLine" xml:space="preserve">
+    <value>FrogLock'un olduğu gibi koruduğu 1 satır</value>
+  </data>
+  <data name="Config_OutsideNone" xml:space="preserve">
+    <value>Dosyada başka bir şey yok</value>
+  </data>
+  <data name="Config_View" xml:space="preserve">
+    <value>Gör</value>
+  </data>
+  <data name="Config_ViewAsText" xml:space="preserve">
+    <value>Metin olarak gör</value>
+  </data>
+  <data name="Config_OpenFolder" xml:space="preserve">
+    <value>Klasörü aç</value>
+  </data>
+  <data name="Config_OpenEditor" xml:space="preserve">
+    <value>Düzenleyicide aç</value>
+  </data>
+  <data name="Config_Copied" xml:space="preserve">
+    <value>Kopyalandı.</value>
+  </data>
+  <data name="Config_FileMissing" xml:space="preserve">
+    <value>autoexec.cfg henüz yok. İlk komutu açtığınızda FrogLock onu oluşturur.</value>
+  </data>
+  <data name="Config_KeptAt" xml:space="preserve">
+    <value>Başka bir program aynı anda {0} dosyasını değiştirdi. Onun sürümü {1} konumuna kaydedildi.</value>
+  </data>
+  <data name="Config_SectionsName" xml:space="preserve">
+    <value>Config bölümleri</value>
+  </data>
+  <data name="Config_SectionCommands" xml:space="preserve">
+    <value>Komutlar</value>
+  </data>
+  <data name="Config_SectionEngine" xml:space="preserve">
+    <value>Motor</value>
+  </data>
+  <data name="Config_SectionPresets" xml:space="preserve">
+    <value>Ön ayarlar</value>
+  </data>
+  <data name="Config_FromPreset" xml:space="preserve">
+    <value>Ön ayardan</value>
+  </data>
+  <data name="Config_GroupSpoken" xml:space="preserve">
+    <value>Komutlar: {0}. {1}</value>
+  </data>
+  <data name="Config_SettingsTitle" xml:space="preserve">
+    <value>Oyun ayarları</value>
+  </data>
+  <data name="Config_FieldOfView" xml:space="preserve">
+    <value>Görüş alanı</value>
+  </data>
+  <data name="Config_FieldOfViewWhat" xml:space="preserve">
+    <value>Yanlarda gördüğünüzü genişletir ve görüntüyü biraz esnetir. Ne kadar yüksekse o kadar çok görürsünüz.</value>
+  </data>
+  <data name="Config_FieldOfViewStock" xml:space="preserve">
+    <value>Varsayılan 0'dır: ekranınızın oranı, 16:9'da 1,78 ve 21:9'da yaklaşık 2,4. Bu sayının altında daha az görürsünüz.</value>
+  </data>
+  <data name="Config_On" xml:space="preserve">
+    <value>Açık · {0}</value>
+  </data>
+  <data name="Config_Off" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="Config_ByHandValue" xml:space="preserve">
+    <value>Elle ayarlanmış · {0}</value>
+  </data>
+  <data name="Config_SetByHand" xml:space="preserve">
+    <value>Zaten gameinfo.gi içinde, elle yazılmış: {0}. Buradan değiştirmek için o satırı silip geri dönün.</value>
+  </data>
+  <data name="Config_ByHandUntilChanged" xml:space="preserve">
+    <value>gameinfo.gi içinde elle yazılmış: {0}. FrogLock onu olduğu gibi bırakır. Buradan değiştirirseniz FrogLock o satırı siler.</value>
+  </data>
+  <data name="Config_SetByManager" xml:space="preserve">
+    <value>{0} bunu gameinfo.gi içinde zaten ayarlıyor: {1}. Orada kaldırıp geri dönün.</value>
+  </data>
+  <data name="Config_OtherManagersConfig" xml:space="preserve">
+    <value>{0} kendi performans yapılandırmasını gameinfo.gi içinde tutuyor. Orada kaldırıp geri dönün.</value>
+  </data>
+  <data name="Config_FieldOfViewEdited" xml:space="preserve">
+    <value>Birisi FrogLock'un gameinfo.gi içine koyduğunu değiştirmiş. Hiçbir şeye dokunulmadı.</value>
+  </data>
+  <data name="Config_UseFrogLocks" xml:space="preserve">
+    <value>FrogLock'unkini kullan</value>
+  </data>
+  <data name="Config_KeepTheFiles" xml:space="preserve">
+    <value>Dosyadakini koru</value>
+  </data>
+  <data name="Config_FieldOfViewUnknown" xml:space="preserve">
+    <value>gameinfo.gi içinde bu kütüphanenin tanımadığı bir FrogLock görüş alanı var: {0}. Hiçbir şeye dokunulmadı.</value>
+  </data>
+  <data name="Config_BlockUnknown" xml:space="preserve">
+    <value>gameinfo.gi içinde bu kütüphanenin tanımadığı bir FrogLock bloğu var. Hiçbir şeye dokunulmadı.</value>
+  </data>
+  <data name="Config_RemoveIt" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="Config_KeepIt" xml:space="preserve">
+    <value>Koru</value>
+  </data>
+  <data name="Config_TakenAway" xml:space="preserve">
+    <value>FrogLock ayarlarınızı geri koydu ve başka bir program onları gameinfo.gi içinden yeniden kaldırdı. FrogLock bunu kendiliğinden yinelemez.</value>
+  </data>
+  <data name="Config_SavesWhenDeadlockCloses" xml:space="preserve">
+    <value>Deadlock kapanınca kaydedilir.</value>
+  </data>
+  <data name="Config_SavesWhenSteamEnds" xml:space="preserve">
+    <value>Steam, Deadlock'u güncellemeyi bitirince kaydedilir.</value>
+  </data>
+  <data name="Config_AnswerLater" xml:space="preserve">
+    <value>Deadlock'u kapattığınızda veya Steam güncellemeyi bitirdiğinde yanıtlayabilirsiniz.</value>
+  </data>
+  <data name="Config_ConVar_citadel_camera_wobble_disable" xml:space="preserve">
+    <value>Kamera salınımını kaldır</value>
+  </data>
+  <data name="Config_ConVar_citadel_melee_shake_amplitude" xml:space="preserve">
+    <value>Yakın dövüş sarsıntısının gücü</value>
+  </data>
+  <data name="Config_ConVar_citadel_melee_shake_duration" xml:space="preserve">
+    <value>Yakın dövüş sarsıntısının süresi</value>
+  </data>
+  <data name="Config_ConVar_citadel_camera_soft_collision" xml:space="preserve">
+    <value>Kameranın duvara yumuşak çarpması</value>
+  </data>
+  <data name="Config_ConVar_cam_idealdelta" xml:space="preserve">
+    <value>Kamera hizalama hızı</value>
+  </data>
+  <data name="Config_ConVar_cam_ideallag" xml:space="preserve">
+    <value>Kamera hizalama gecikmesi</value>
+  </data>
+  <data name="Config_ConVar_citadel_camera_height" xml:space="preserve">
+    <value>Kameranın baktığı yükseklik</value>
+  </data>
+  <data name="Config_ConVar_citadel_camera_pitch_default" xml:space="preserve">
+    <value>Varsayılan kamera eğimi</value>
+  </data>
+  <data name="Config_ConVar_citadel_camera_use_vmdl_flatten_horizontal" xml:space="preserve">
+    <value>Kamera kaynaklı mide bulantısını azalt</value>
+  </data>
+  <data name="Config_ConVar_default_fov" xml:space="preserve">
+    <value>Varsayılan görüş alanı</value>
+  </data>
+  <data name="Config_ConVar_viewmodel_fov" xml:space="preserve">
+    <value>Eldeki silahın görüş alanı</value>
+  </data>
+  <data name="Config_ConVar_r_drawviewmodel" xml:space="preserve">
+    <value>Eldeki silahı göster</value>
+  </data>
+  <data name="Config_ConVar_citadel_boss_glow_disabled" xml:space="preserve">
+    <value>Boss parıltısını kaldır</value>
+  </data>
+  <data name="Config_ConVar_citadel_trooper_glow_disabled" xml:space="preserve">
+    <value>Asker parıltısını kaldır</value>
+  </data>
+  <data name="Config_ConVar_citadel_trooper_outline_enabled" xml:space="preserve">
+    <value>Asker dış çizgisi</value>
+  </data>
+  <data name="Config_ConVar_cl_glow_brightness" xml:space="preserve">
+    <value>Oyuncu parıltısının parlaklığı</value>
+  </data>
+  <data name="Config_ConVar_cl_ragdoll_limit" xml:space="preserve">
+    <value>Görünen ceset sınırı</value>
+  </data>
+  <data name="Config_ConVar_r_drawtracers_firstperson" xml:space="preserve">
+    <value>Birinci şahısta iz mermileri</value>
+  </data>
+  <data name="Config_ConVar_r_farz" xml:space="preserve">
+    <value>Azami çizim mesafesi</value>
+  </data>
+  <data name="Config_ConVar_r_mapextents" xml:space="preserve">
+    <value>Harita çizim mesafesi</value>
+  </data>
+  <data name="Config_ConVar_r_size_cull_threshold" xml:space="preserve">
+    <value>Çizilen nesnelerin en küçük boyutu</value>
+  </data>
+  <data name="Config_ConVar_r_particle_max_draw_distance" xml:space="preserve">
+    <value>Azami parçacık mesafesi</value>
+  </data>
+  <data name="Config_ConVar_r_particle_timescale" xml:space="preserve">
+    <value>Parçacık hızı</value>
+  </data>
+  <data name="Config_ConVar_sv_pvs_max_distance" xml:space="preserve">
+    <value>Azami görünürlük menzili</value>
+  </data>
+  <data name="Config_ConVar_fog_enable" xml:space="preserve">
+    <value>Sis</value>
+  </data>
+  <data name="Config_ConVar_r_decals" xml:space="preserve">
+    <value>Yüzeylerdeki iz sınırı</value>
+  </data>
+  <data name="Config_ConVar_r_light_sensitivity_mode" xml:space="preserve">
+    <value>Yanıp sönme efektlerini azalt</value>
+  </data>
+  <data name="Config_ConVar_citadel_per_weapon_per_surface_impact_effects" xml:space="preserve">
+    <value>Silaha ve yüzeye göre isabet efekti</value>
+  </data>
+  <data name="Config_ConVar_citadel_hud_objective_health_idle_timeout" xml:space="preserve">
+    <value>Hedef canının görünme süresi</value>
+  </data>
+  <data name="Config_ConVar_citadel_unit_status_healthbar_highlight_speed" xml:space="preserve">
+    <value>Can çubuğu vurgusunun hızı</value>
+  </data>
+  <data name="Config_ConVar_citadel_unit_status_hide_names" xml:space="preserve">
+    <value>Can çubuklarındaki adları gizle</value>
+  </data>
+  <data name="Config_ConVar_citadel_damage_text_lifetime_new" xml:space="preserve">
+    <value>Hasar sayılarının süresi</value>
+  </data>
+  <data name="Config_ConVar_citadel_damage_indicator_height" xml:space="preserve">
+    <value>Hasar göstergesinin yüksekliği</value>
+  </data>
+  <data name="Config_ConVar_citadel_damage_indicator_width" xml:space="preserve">
+    <value>Hasar göstergesinin genişliği</value>
+  </data>
+  <data name="Config_ConVar_citadel_damage_indicator_radius" xml:space="preserve">
+    <value>Hasar göstergesinin yarıçapı</value>
+  </data>
+  <data name="Config_ConVar_citadel_minimap_trooper_size" xml:space="preserve">
+    <value>Mini haritadaki asker boyutu</value>
+  </data>
+  <data name="Config_ConVar_citadel_show_old_neutral_camp_icons" xml:space="preserve">
+    <value>Eski tarafsız kamp simgeleri</value>
+  </data>
+  <data name="Config_ConVar_citadel_in_world_item_panel_dpi" xml:space="preserve">
+    <value>Eşya panellerinin çözünürlüğü</value>
+  </data>
+  <data name="Config_ConVar_r_citadel_shadow_quality" xml:space="preserve">
+    <value>Gölge kalitesi</value>
+  </data>
+  <data name="Config_ConVar_lb_enable_shadow_casting" xml:space="preserve">
+    <value>Işık kaynaklarının gölgeleri</value>
+  </data>
+  <data name="Config_ConVar_csm_max_visible_dist" xml:space="preserve">
+    <value>Güneş gölgelerinin mesafesi</value>
+  </data>
+  <data name="Config_ConVar_lb_dynamic_shadow_resolution_base" xml:space="preserve">
+    <value>Dinamik gölge çözünürlüğü</value>
+  </data>
+  <data name="Config_ConVar_r_citadel_fog_quality" xml:space="preserve">
+    <value>Sis kalitesi</value>
+  </data>
+  <data name="Config_ConVar_r_citadel_disable_particle_lights" xml:space="preserve">
+    <value>Parçacık ışıklarını kaldır</value>
+  </data>
+  <data name="Config_ConVar_r_rendersun" xml:space="preserve">
+    <value>Güneş ışığı</value>
+  </data>
+  <data name="Config_ConVar_r_ssao" xml:space="preserve">
+    <value>Ortam gölgelendirmesi</value>
+  </data>
+  <data name="Config_ConVar_r_citadel_ssao_quality" xml:space="preserve">
+    <value>Ortam gölgelendirmesi kalitesi</value>
+  </data>
+  <data name="Config_ConVar_r_depth_of_field" xml:space="preserve">
+    <value>Alan derinliği</value>
+  </data>
+  <data name="Config_ConVar_r_effects_bloom" xml:space="preserve">
+    <value>Efekt parıltısı</value>
+  </data>
+  <data name="Config_ConVar_r_citadel_antialiasing" xml:space="preserve">
+    <value>Kenar yumuşatma</value>
+  </data>
+  <data name="Config_ConVar_r_particle_max_detail_level" xml:space="preserve">
+    <value>Azami parçacık ayrıntısı</value>
+  </data>
+  <data name="Config_ConVar_fx_drawmetalspark" xml:space="preserve">
+    <value>Metal kıvılcımları</value>
+  </data>
+  <data name="Config_ConVar_violence_hblood" xml:space="preserve">
+    <value>İnsan kanı</value>
+  </data>
+  <data name="Config_ConVar_violence_ablood" xml:space="preserve">
+    <value>Uzaylı kanı</value>
+  </data>
+  <data name="Config_ConVar_r_texture_stream_max_resolution" xml:space="preserve">
+    <value>Azami doku çözünürlüğü</value>
+  </data>
+  <data name="Config_ConVar_r_texturefilteringquality" xml:space="preserve">
+    <value>Doku filtreleme</value>
+  </data>
+  <data name="Config_ConVar_r_texture_pool_size" xml:space="preserve">
+    <value>Dokular için bellek (MB)</value>
+  </data>
+  <data name="Config_ConVar_citadel_video_preset" xml:space="preserve">
+    <value>İşleme kalitesi</value>
+  </data>
+  <data name="Config_ConVar_r_grass_quality" xml:space="preserve">
+    <value>Çimen kalitesi</value>
+  </data>
+  <data name="Config_ConVar_sc_clutter_enable" xml:space="preserve">
+    <value>Küçük çevre ayrıntıları</value>
+  </data>
+  <data name="Config_ConVar_r_world_wind_strength" xml:space="preserve">
+    <value>Rüzgâr gücü</value>
+  </data>
+  <data name="Config_ConVar_r_render_hair" xml:space="preserve">
+    <value>Karakter saçları</value>
+  </data>
+  <data name="Config_ConVar_violence_hgibs" xml:space="preserve">
+    <value>İnsan kalıntıları</value>
+  </data>
+  <data name="Config_ConVar_violence_agibs" xml:space="preserve">
+    <value>Uzaylı kalıntıları</value>
+  </data>
+  <data name="Config_ConVar_citadel_player_model_force_highest_lod" xml:space="preserve">
+    <value>Karakterin en yüksek ayrıntıda</value>
+  </data>
+  <data name="Config_ConVar_panorama_allow_transitions" xml:space="preserve">
+    <value>Arayüz geçişleri</value>
+  </data>
+  <data name="Config_ConVar_panorama_disable_blur" xml:space="preserve">
+    <value>Arayüz bulanıklığını kaldır</value>
+  </data>
+  <data name="Capability_ConfigSteamUnknown" xml:space="preserve">
+    <value>Steam kütüphanelerinin listesi okunamadı, bu yüzden FrogLock bu kurulumun sizin olup olmadığını bilemiyor. autoexec.cfg ve gameinfo.gi dosyalarına dokunulmadı: onlara yazma izni verin.</value>
+  </data>
+  <data name="Capability_ConfigReadOnly" xml:space="preserve">
+    <value>FrogLock oyun klasörüne yazamıyor. autoexec.cfg ve gameinfo.gi dosyalarına dokunulmadı: o klasörün izinlerini kontrol edin.</value>
+  </data>
+  <data name="Capability_ConfigLimitedDurability" xml:space="preserve">
+    <value>Oyun klasörü, elektrik kesintisinin bir dosyayı yarım bırakabileceği bir sürücüde, bu yüzden FrogLock ne autoexec.cfg ne de gameinfo.gi dosyasına yazıyor.</value>
+  </data>
+  <data name="Settings_WriteToConfigFiles" xml:space="preserve">
+    <value>Config’inizi oyuna kaydetme</value>
+  </data>
+  <data name="Settings_WriteToConfigFilesConsequence" xml:space="preserve">
+    <value>Komutlarınız autoexec.cfg, Motor ve Ön ayarlar sekmelerinde seçtiğiniz ayarlar gameinfo.gi içinde: FrogLock her birine yalnızca kendi bloğunu yazar. Elle yazılmış bir görüş alanını Motor sekmesinde değiştirirseniz o satırı siler. İzni geri alırsanız dosyalarda zaten olanlar kalır.</value>
+  </data>
+  <data name="Settings_WriteToConfigFilesKeywords" xml:space="preserve">
+    <value>autoexec gameinfo field of view fov görüş alanı console commands config permission konsol komut yapılandırma izin deadlock'un dosyalarına yaz</value>
+  </data>
+  <data name="Settings_ConfigPermissionWithdrawn" xml:space="preserve">
+    <value>İzin geri alındı. FrogLock'un autoexec.cfg ve gameinfo.gi içine yazdıkları olduğu gibi kalır.</value>
+  </data>
+  <data name="Activity_ViewConfig" xml:space="preserve">
+    <value>Config'i gör</value>
+  </data>
+  <data name="AutoexecName_fps_max" xml:space="preserve">
+    <value>Maçta FPS sınırı</value>
+  </data>
+  <data name="AutoexecWhat_fps_max" xml:space="preserve">
+    <value>Oynarken kare üst sınırı. 0 sınırı kaldırır.</value>
+  </data>
+  <data name="AutoexecName_fps_max_ui" xml:space="preserve">
+    <value>Menülerde FPS sınırı</value>
+  </data>
+  <data name="AutoexecWhat_fps_max_ui" xml:space="preserve">
+    <value>Menüler ekran kartını zorlamasın diye. 0 sınırı kaldırır.</value>
+  </data>
+  <data name="AutoexecName_engine_no_focus_sleep" xml:space="preserve">
+    <value>Arka planda bekleme</value>
+  </data>
+  <data name="AutoexecWhat_engine_no_focus_sleep" xml:space="preserve">
+    <value>Oyun önde değilken her karede ne kadar beklediği. 0 tam hızda bırakır.</value>
+  </data>
+  <data name="AutoexecName_engine_low_latency_sleep_after_client_tick" xml:space="preserve">
+    <value>Tick sonrası bekle</value>
+  </data>
+  <data name="AutoexecWhat_engine_low_latency_sleep_after_client_tick" xml:space="preserve">
+    <value>Menüde düşük gecikme açıkken gecikmeyi biraz daha azaltabilir.</value>
+  </data>
+  <data name="AutoexecName_cl_showfps" xml:space="preserve">
+    <value>FPS sayacı</value>
+  </data>
+  <data name="AutoexecWhat_cl_showfps" xml:space="preserve">
+    <value>Kare sayısını üstte gösterir.</value>
+  </data>
+  <data name="AutoexecName_cl_hud_telemetry_frametime_show" xml:space="preserve">
+    <value>Kare süresi</value>
+  </data>
+  <data name="AutoexecWhat_cl_hud_telemetry_frametime_show" xml:space="preserve">
+    <value>Ağ verilerinin yanında gösterir.</value>
+  </data>
+  <data name="AutoexecName_citadel_hint_system_disable" xml:space="preserve">
+    <value>İpuçlarını kaldır</value>
+  </data>
+  <data name="AutoexecWhat_citadel_hint_system_disable" xml:space="preserve">
+    <value>Maçta ipucu göstermeyi bırakır.</value>
+  </data>
+  <data name="AutoexecName_citadel_always_show_active_hud_stats" xml:space="preserve">
+    <value>İstatistikleriniz hep görünür</value>
+  </data>
+  <data name="AutoexecWhat_citadel_always_show_active_hud_stats" xml:space="preserve">
+    <value>Onları arayüzde sabit tutar.</value>
+  </data>
+  <data name="AutoexecName_citadel_show_all_purchase_toasts" xml:space="preserve">
+    <value>Her satın almayı bildir</value>
+  </data>
+  <data name="AutoexecWhat_citadel_show_all_purchase_toasts" xml:space="preserve">
+    <value>Yalnızca sıradakiler için değil, her eşya için bir bildirim.</value>
+  </data>
+  <data name="AutoexecName_citadel_show_active_slot_popup" xml:space="preserve">
+    <value>Aktif eşya bildirimi</value>
+  </data>
+  <data name="AutoexecWhat_citadel_show_active_slot_popup" xml:space="preserve">
+    <value>Aktif eşyanın yuvasını gösteren bir bildirim çıkarır.</value>
+  </data>
+  <data name="AutoexecName_citadel_hide_replay_hud" xml:space="preserve">
+    <value>Tekrar kontrollerini gizle</value>
+  </data>
+  <data name="AutoexecWhat_citadel_hide_replay_hud" xml:space="preserve">
+    <value>Tekrar izlerken arayüzü kaldırır.</value>
+  </data>
+  <data name="AutoexecName_deadlock_disable_post_match_survey" xml:space="preserve">
+    <value>Maç sonu anketini kaldır</value>
+  </data>
+  <data name="AutoexecWhat_deadlock_disable_post_match_survey" xml:space="preserve">
+    <value>Maç bitince soru sormaz.</value>
+  </data>
+  <data name="AutoexecName_citadel_minimap_player_width" xml:space="preserve">
+    <value>Mini haritada kahramanlar</value>
+  </data>
+  <data name="AutoexecWhat_citadel_minimap_player_width" xml:space="preserve">
+    <value>Kahraman simgelerinin boyutu.</value>
+  </data>
+  <data name="AutoexecName_citadel_minimap_local_player_width" xml:space="preserve">
+    <value>Mini haritada simgeniz</value>
+  </data>
+  <data name="AutoexecWhat_citadel_minimap_local_player_width" xml:space="preserve">
+    <value>Kendi simgenizin boyutu.</value>
+  </data>
+  <data name="AutoexecName_cl_auto_cursor_scale" xml:space="preserve">
+    <value>İmleç boyutunu ayarla</value>
+  </data>
+  <data name="AutoexecWhat_cl_auto_cursor_scale" xml:space="preserve">
+    <value>Çözünürlüğe göre ölçekler.</value>
+  </data>
+  <data name="AutoexecName_citadel_auto_queue_build" xml:space="preserve">
+    <value>Build'inizi sıraya koy</value>
+  </data>
+  <data name="AutoexecWhat_citadel_auto_queue_build" xml:space="preserve">
+    <value>Başlangıçta seçili build'in eşyalarını ekler.</value>
+  </data>
+  <data name="AutoexecName_cl_hud_telemetry_net_quality_graph_show" xml:space="preserve">
+    <value>Bağlantı grafiği</value>
+  </data>
+  <data name="AutoexecWhat_cl_hud_telemetry_net_quality_graph_show" xml:space="preserve">
+    <value>Ağdaki dalgalanmayı ve kayıpları gösterir.</value>
+  </data>
+  <data name="AutoexecName_cl_hud_telemetry_net_misdelivery_show" xml:space="preserve">
+    <value>Kayıp paketler</value>
+  </data>
+  <data name="AutoexecWhat_cl_hud_telemetry_net_misdelivery_show" xml:space="preserve">
+    <value>Verinin ne kadarının zamanında ulaşmadığını gösterir.</value>
+  </data>
+  <data name="AutoexecName_rate" xml:space="preserve">
+    <value>Saniyelik veri</value>
+  </data>
+  <data name="AutoexecWhat_rate" xml:space="preserve">
+    <value>Sunucunun size saniyede en fazla gönderdiği veri.</value>
+  </data>
+  <data name="AutoexecName_volume" xml:space="preserve">
+    <value>Genel ses</value>
+  </data>
+  <data name="AutoexecWhat_volume" xml:space="preserve">
+    <value>0 ile 1 arası.</value>
+  </data>
+  <data name="AutoexecName_snd_gamevolume" xml:space="preserve">
+    <value>Oyun sesi</value>
+  </data>
+  <data name="AutoexecWhat_snd_gamevolume" xml:space="preserve">
+    <value>0 ile 1 arası.</value>
+  </data>
+  <data name="AutoexecName_snd_musicvolume" xml:space="preserve">
+    <value>Müzik sesi</value>
+  </data>
+  <data name="AutoexecWhat_snd_musicvolume" xml:space="preserve">
+    <value>0 ile 1 arası.</value>
+  </data>
+  <data name="AutoexecName_snd_gamevoicevolume" xml:space="preserve">
+    <value>Kahraman sesleri</value>
+  </data>
+  <data name="AutoexecWhat_snd_gamevoicevolume" xml:space="preserve">
+    <value>0 ile 1 arası.</value>
+  </data>
+  <data name="AutoexecName_snd_voipvolume" xml:space="preserve">
+    <value>Diğerlerinin sesi</value>
+  </data>
+  <data name="AutoexecWhat_snd_voipvolume" xml:space="preserve">
+    <value>0 ile 2 arası.</value>
+  </data>
+  <data name="AutoexecName_snd_mute_losefocus" xml:space="preserve">
+    <value>Arka planda sessize al</value>
+  </data>
+  <data name="AutoexecWhat_snd_mute_losefocus" xml:space="preserve">
+    <value>Oyun önde değilken sesi kapatır.</value>
+  </data>
+  <data name="AutoexecName_voice_modenable" xml:space="preserve">
+    <value>Sesli sohbet</value>
+  </data>
+  <data name="AutoexecWhat_voice_modenable" xml:space="preserve">
+    <value>Tamamen açar veya kapatır.</value>
+  </data>
+  <data name="AutoexecName_voice_vox" xml:space="preserve">
+    <value>Sürekli açık mikrofon</value>
+  </data>
+  <data name="AutoexecWhat_voice_vox" xml:space="preserve">
+    <value>Konuştuğunuzda sesinizi tuşsuz iletir.</value>
+  </data>
+  <data name="AutoexecName_zoom_sensitivity_ratio" xml:space="preserve">
+    <value>Nişan alma hızı</value>
+  </data>
+  <data name="AutoexecWhat_zoom_sensitivity_ratio" xml:space="preserve">
+    <value>Nişan alırken normal hızınızın oranı.</value>
+  </data>
+  <data name="AutoexecName_cl_citadel_zoom_is_toggle" xml:space="preserve">
+    <value>Tek dokunuşla nişan</value>
+  </data>
+  <data name="AutoexecWhat_cl_citadel_zoom_is_toggle" xml:space="preserve">
+    <value>Yeniden basana kadar nişan açık kalır.</value>
+  </data>
+  <data name="AutoexecName_citadel_camera_hero_fov" xml:space="preserve">
+    <value>Menüdeki görüş alanı</value>
+  </data>
+  <data name="AutoexecWhat_citadel_camera_hero_fov" xml:space="preserve">
+    <value>Menüdeki sürgünün aynısı, 75 ile 90 arası. Yanlarda daha fazlasını görmek için Motor sekmesindeki Görüş alanı ayarını kullanın.</value>
+  </data>
+  <data name="AutoexecName_citadel_reduce_camera_shake" xml:space="preserve">
+    <value>Kamera sarsıntısını azalt</value>
+  </data>
+  <data name="AutoexecWhat_citadel_reduce_camera_shake" xml:space="preserve">
+    <value>Ekran titremesini kaldırır.</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Geri</value>
+  </data>
+  <data name="Config_Remove" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="Config_InUse" xml:space="preserve">
+    <value>Kullanımda</value>
+  </data>
+  <data name="Config_CommunityTitle" xml:space="preserve">
+    <value>Topluluk ön ayarları</value>
+  </data>
+  <data name="Config_CommunityHint" xml:space="preserve">
+    <value>En az kısandan en çok kısana</value>
+  </data>
+  <data name="Config_CommunityNote" xml:space="preserve">
+    <value>Ölçülen FPS'ye göre değil, ne kadar kıstıklarına göre sıralanır. Yalnızca biri kullanımda olabilir.</value>
+  </data>
+  <data name="Config_NoConfig" xml:space="preserve">
+    <value>Ön ayar yok</value>
+  </data>
+  <data name="Config_NoConfigContext" xml:space="preserve">
+    <value>Deadlock'un kendi değerleri</value>
+  </data>
+  <data name="Config_NoConfigBody" xml:space="preserve">
+    <value>Ön ayar yokken Deadlock kendi değerlerini kullanır. Uygulamadan önce neyi değiştirdiğini görmek için listeden birini seçin.</value>
+  </data>
+  <data name="Config_ByStep" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Config_Origin" xml:space="preserve">
+    <value>{0} · {1} · {2}</value>
+  </data>
+  <data name="Config_StepLight" xml:space="preserve">
+    <value>Hafif</value>
+  </data>
+  <data name="Config_StepBalanced" xml:space="preserve">
+    <value>Dengeli</value>
+  </data>
+  <data name="Config_StepStrong" xml:space="preserve">
+    <value>Güçlü</value>
+  </data>
+  <data name="Config_StepMaximum" xml:space="preserve">
+    <value>En yüksek</value>
+  </data>
+  <data name="Config_CatalogVersion" xml:space="preserve">
+    <value>{0} sürümünün kataloğu</value>
+  </data>
+  <data name="Config_CatalogOlder" xml:space="preserve">
+    <value>{0} sürümünün kataloğu; oyununuz {1}. Bilinenlerle uygulanır.</value>
+  </data>
+  <data name="Config_ApplyConfig" xml:space="preserve">
+    <value>Bu ön ayarı uygula</value>
+  </data>
+  <data name="Config_Apply" xml:space="preserve">
+    <value>Uygula</value>
+  </data>
+  <data name="Config_ViewOnGitHub" xml:space="preserve">
+    <value>Tüm ön ayarı GitHub'da gör</value>
+  </data>
+  <data name="Config_Replaces" xml:space="preserve">
+    <value>{0} yerine geçer.</value>
+  </data>
+  <data name="Config_NowInUse" xml:space="preserve">
+    <value>Kullanımda: {0}</value>
+  </data>
+  <data name="Config_FirstTime" xml:space="preserve">
+    <value>Bazı oyuncular, gameinfo.gi içinde değiştirilmiş ayarlar varken Deadlock'un maç aramaya izin vermediğini anlatıyor. Başınıza gelirse Kaldır'a basıp yeniden deneyin.</value>
+  </data>
+  <data name="Config_FigureAuthor" xml:space="preserve">
+    <value>Yazarının değerleri</value>
+  </data>
+  <data name="Config_FigureApplied" xml:space="preserve">
+    <value>Uygulanan</value>
+  </data>
+  <data name="Config_FigureCamera" xml:space="preserve">
+    <value>Kamera ve görüş</value>
+  </data>
+  <data name="Config_FigureIgnored" xml:space="preserve">
+    <value>Valve'ın yok saydığı</value>
+  </data>
+  <data name="Config_FigureGone" xml:space="preserve">
+    <value>Artık olmayan</value>
+  </data>
+  <data name="Config_FigureOutside" xml:space="preserve">
+    <value>Motor ve dışarıda kalan</value>
+  </data>
+  <data name="Config_Changes" xml:space="preserve">
+    <value>Ne değişir</value>
+  </data>
+  <data name="Config_SeeAll" xml:space="preserve">
+    <value>{0} tanesini gör</value>
+  </data>
+  <data name="Config_SeeFewer" xml:space="preserve">
+    <value>Daha az gör</value>
+  </data>
+  <data name="Config_ColumnSetting" xml:space="preserve">
+    <value>Ayar</value>
+  </data>
+  <data name="Config_ColumnGame" xml:space="preserve">
+    <value>Oyun</value>
+  </data>
+  <data name="Config_ColumnConfig" xml:space="preserve">
+    <value>Ön ayar</value>
+  </data>
+  <data name="Config_ByHandKeeps" xml:space="preserve">
+    <value>Zaten gameinfo.gi içinde başka bir değerle var: {0}. Sizinki kalır.</value>
+  </data>
+  <data name="Config_ByHandCount" xml:space="preserve">
+    <value>gameinfo.gi içinde zaten ayarlanmış: {0}. Ön ayar bunları değiştirmez.</value>
+  </data>
+  <data name="Config_AlsoInAutoexec" xml:space="preserve">
+    <value>Komutlarınızdan biri de bunu ayarlıyor.</value>
+  </data>
+  <data name="Config_CameraTitle" xml:space="preserve">
+    <value>Kamera ve gördükleriniz</value>
+  </data>
+  <data name="Config_CameraWhy" xml:space="preserve">
+    <value>Kapalıdırlar çünkü yalnızca FPS'yi değil, maçta gördüklerinizi de değiştirirler.</value>
+  </data>
+  <data name="Config_CameraOn" xml:space="preserve">
+    <value>{1} ayardan {0} tanesi açık</value>
+  </data>
+  <data name="Config_CameraNeedsUse" xml:space="preserve">
+    <value>Bu ön ayar kullanımdayken bunları açabilirsiniz.</value>
+  </data>
+  <data name="Config_OneByOne" xml:space="preserve">
+    <value>Tek tek gör</value>
+  </data>
+  <data name="Config_LeftOut" xml:space="preserve">
+    <value>Etkisiz veya dışarıda</value>
+  </data>
+  <data name="Config_LeftOutHint" xml:space="preserve">
+    <value>Yazarının, FrogLock'un yazmadığı değerleri</value>
+  </data>
+  <data name="Config_IgnoredSince" xml:space="preserve">
+    <value>Valve bunu {0} sürümünden beri yok sayıyor</value>
+  </data>
+  <data name="Config_Ignored" xml:space="preserve">
+    <value>Valve bunu yok sayıyor</value>
+  </data>
+  <data name="Config_Gone" xml:space="preserve">
+    <value>Artık oyunda yok</value>
+  </data>
+  <data name="Config_Development" xml:space="preserve">
+    <value>Bu bir geliştirme aracı</value>
+  </data>
+  <data name="Config_DarkensTheMap" xml:space="preserve">
+    <value>Haritayı neredeyse simsiyah yapabilir: FrogLock bunu yazmaz</value>
+  </data>
+  <data name="Config_EngineLines" xml:space="preserve">
+    <value>Ayrıca ConVars dışında {0} motor değerini değiştirir. FrogLock bunları asla yazmaz.</value>
+  </data>
+  <data name="Config_ConfigChanged" xml:space="preserve">
+    <value>Bu ön ayar değişti</value>
+  </data>
+  <data name="Config_ConfigChangedBody" xml:space="preserve">
+    <value>FrogLock başka bir sürümünü getiriyor. Siz güncelleyene kadar oyununuzda uyguladığınız kalır.</value>
+  </data>
+  <data name="Config_ColumnBefore" xml:space="preserve">
+    <value>Şimdi</value>
+  </data>
+  <data name="Config_ColumnAfter" xml:space="preserve">
+    <value>Yenisiyle</value>
+  </data>
+  <data name="Config_NotSet" xml:space="preserve">
+    <value>Ayarlamıyor</value>
+  </data>
+  <data name="Config_Update" xml:space="preserve">
+    <value>Güncelle</value>
+  </data>
+  <data name="Config_ConfigTakenAway" xml:space="preserve">
+    <value>FrogLock ön ayarınızı geri koydu ve başka bir program onu gameinfo.gi içinden yeniden kaldırdı. FrogLock bunu kendiliğinden yinelemez.</value>
+  </data>
+  <data name="Config_ConfigNote" xml:space="preserve">
+    <value>gameinfo.gi içinde kendi bloğuna yazılır ve Steam dosyayı geri yüklerse kendiliğinden geri gelir. Deadlock onu başlarken okur. Bazı oyuncular, bu dosyada değiştirilmiş ayarlar varken maç aramaya izin vermediğini anlatıyor: başınıza gelirse Kaldır'a basın.</value>
+  </data>
+  <data name="Config_CategoryShadows" xml:space="preserve">
+    <value>Gölgeler</value>
+  </data>
+  <data name="Config_CategoryLighting" xml:space="preserve">
+    <value>Işıklar</value>
+  </data>
+  <data name="Config_CategoryEffects" xml:space="preserve">
+    <value>Efektler</value>
+  </data>
+  <data name="Config_CategoryTextures" xml:space="preserve">
+    <value>Dokular</value>
+  </data>
+  <data name="Config_CategoryWorld" xml:space="preserve">
+    <value>Dünya</value>
+  </data>
+  <data name="Config_CategoryCharacters" xml:space="preserve">
+    <value>Karakterler</value>
+  </data>
+  <data name="Config_CategoryProcessor" xml:space="preserve">
+    <value>İşlemci</value>
+  </data>
+  <data name="Config_CategoryOther" xml:space="preserve">
+    <value>Diğer</value>
+  </data>
+  <data name="Config_NotInCatalog" xml:space="preserve">
+    <value>Artık FrogLock kataloğunda yok</value>
+  </data>
+  <data name="Config_NotInCatalogBody" xml:space="preserve">
+    <value>FrogLock bu ön ayarı artık getirmiyor, bu yüzden neyi değiştirdiğini söyleyemez. Uyguladığınız oyununuzda kalır. Kaldırırsanız buradan yeniden uygulayamazsınız.</value>
+  </data>
+  <data name="Config_BothTakenAway" xml:space="preserve">
+    <value>FrogLock ayarlarınızı ve ön ayarınızı geri koydu ve başka bir program onları gameinfo.gi içinden yeniden kaldırdı. FrogLock bunu kendiliğinden yinelemez.</value>
+  </data>
+  <data name="Config_OwnValues" xml:space="preserve">
+    <value>Yazarınınkinden farklı değerleri var</value>
+  </data>
+  <data name="Config_OwnValuesBody" xml:space="preserve">
+    <value>Dosyadakini tutmayı seçtiğinizde gameinfo.gi içinde olanlardır. Siz değiştirene kadar öyle kalırlar.</value>
+  </data>
+  <data name="Config_ColumnAuthor" xml:space="preserve">
+    <value>Yazarı</value>
+  </data>
+  <data name="Config_BackToAuthors" xml:space="preserve">
+    <value>Yazarınınkine dön</value>
+  </data>
+  <data name="Config_ByHandSame" xml:space="preserve">
+    <value>Zaten gameinfo.gi içinde aynı değerle var.</value>
+  </data>
+  <data name="Config_ByHandOther" xml:space="preserve">
+    <value>Zaten gameinfo.gi içinde başka bir değerle var: {0}.</value>
+  </data>
+  <data name="Config_ReadingFile" xml:space="preserve">
+    <value>gameinfo.gi okunuyor…</value>
+  </data>
+  <data name="Config_SearchPrompt" xml:space="preserve">
+    <value>Bir ayar ara: fps_max</value>
+  </data>
+  <data name="Config_SearchName" xml:space="preserve">
+    <value>Bir ayar ara</value>
+  </data>
+  <data name="Config_ResultsName" xml:space="preserve">
+    <value>Sonuçlar</value>
+  </data>
+  <data name="Config_OneResult" xml:space="preserve">
+    <value>1 sonuç</value>
+  </data>
+  <data name="Config_Results" xml:space="preserve">
+    <value>{0} sonuç</value>
+  </data>
+  <data name="Config_InPresets" xml:space="preserve">
+    <value>{0}/{1} içinde</value>
+  </data>
+  <data name="Config_OnlyInPresets" xml:space="preserve">
+    <value>Ön ayarlarda</value>
+  </data>
+  <data name="Config_SetByPresets" xml:space="preserve">
+    <value>{0}/{1}</value>
+  </data>
+  <data name="Config_SetByPresetsSpoken" xml:space="preserve">
+    <value>{1} ön ayarın {0} tanesi ayarlıyor</value>
+  </data>
+  <data name="Config_NothingMatches" xml:space="preserve">
+    <value>“{0}” ile eşleşen bir şey yok.</value>
+  </data>
+  <data name="Config_AddAsCustom" xml:space="preserve">
+    <value>Kendi komutunuz olarak ekle</value>
+  </data>
+  <data name="Config_MatchesOf" xml:space="preserve">
+    <value>“{2}” içeren: {0}/{1}</value>
+  </data>
+  <data name="Config_NothingInPreset" xml:space="preserve">
+    <value>Bu ön ayarda “{0}” ile eşleşen bir ayar yok.</value>
+  </data>
+  <data name="Config_MatchesNote" xml:space="preserve">
+    <value>Sayı, her ön ayarda aradığınızla eşleşen ayarların sayısıdır.</value>
+  </data>
+  <data name="Config_MatchesSpoken" xml:space="preserve">
+    <value>Eşleşme: {0}</value>
+  </data>
+  <data name="Config_WhoElse" xml:space="preserve">
+    <value>Bunu ayarlayan diğerleri</value>
+  </data>
+  <data name="Config_YoursWins" xml:space="preserve">
+    <value>Çakışırsa sizinki geçerli</value>
+  </data>
+  <data name="Config_ColumnWho" xml:space="preserve">
+    <value>Kim</value>
+  </data>
+  <data name="Config_ColumnItsValue" xml:space="preserve">
+    <value>Değeri</value>
+  </data>
+  <data name="Config_ColumnWhat" xml:space="preserve">
+    <value>Ne oluyor</value>
+  </data>
+  <data name="Config_SetsItNow" xml:space="preserve">
+    <value>Şu anda ayarlıyor</value>
+  </data>
+  <data name="Config_SetsItWhenSaved" xml:space="preserve">
+    <value>Kaydedilince ayarlar</value>
+  </data>
+  <data name="Config_OffInPreset" xml:space="preserve">
+    <value>Ön ayarda kapalı</value>
+  </data>
+  <data name="Config_YoursStays" xml:space="preserve">
+    <value>Sizinki kalır, {0}</value>
+  </data>
+  <data name="Config_SetsItWhenApplied" xml:space="preserve">
+    <value>Uygulanınca ayarlar</value>
+  </data>
+  <data name="Config_ComesOff" xml:space="preserve">
+    <value>Kapalı gelir</value>
+  </data>
+  <data name="Config_ByHandIn" xml:space="preserve">
+    <value>{0} içinde elle</value>
+  </data>
+  <data name="Config_LineStays" xml:space="preserve">
+    <value>FrogLock bu satıra dokunmaz</value>
+  </data>
+  <data name="Config_LineStaysUntilChanged" xml:space="preserve">
+    <value>Siz buradan değiştirene kadar kalır</value>
+  </data>
+  <data name="Config_OthersDoNot" xml:space="preserve">
+    <value>Diğer {0} ön ayar buna dokunmaz.</value>
+  </data>
+  <data name="Config_OtherDoesNot" xml:space="preserve">
+    <value>Diğer ön ayar buna dokunmaz.</value>
+  </data>
+  <data name="Config_NoPresetTouchesIt" xml:space="preserve">
+    <value>Hiçbir ön ayar buna dokunmuyor.</value>
+  </data>
+  <data name="Config_ChosenNotInFile" xml:space="preserve">
+    <value>Seçili, ama bu değer dosyada yok</value>
+  </data>
+  <data name="Config_Default" xml:space="preserve">
+    <value>Varsayılan</value>
+  </data>
+  <data name="Config_FromPresetValue" xml:space="preserve">
+    <value>Ön ayardan: {0}</value>
+  </data>
+  <data name="Config_Other" xml:space="preserve">
+    <value>Diğer…</value>
+  </data>
+  <data name="Config_ChangedOf" xml:space="preserve">
+    <value>{1} ayardan {0} tanesi değişti</value>
+  </data>
+  <data name="Config_AllDefault" xml:space="preserve">
+    <value>Tümü varsayılan</value>
+  </data>
+  <data name="Config_GroupLighting" xml:space="preserve">
+    <value>Işık ve efektler</value>
+  </data>
+  <data name="Config_GroupWorld" xml:space="preserve">
+    <value>Harita ve karakterler</value>
+  </data>
+  <data name="Config_GroupMenus" xml:space="preserve">
+    <value>Menüler</value>
+  </data>
+  <data name="Config_Bilinear" xml:space="preserve">
+    <value>Çift doğrusal</value>
+  </data>
+  <data name="Config_Trilinear" xml:space="preserve">
+    <value>Üç doğrusal</value>
+  </data>
+  <data name="Config_Anisotropic" xml:space="preserve">
+    <value>Aniso {0}x</value>
+  </data>
+  <data name="Config_GrassNone" xml:space="preserve">
+    <value>Yok</value>
+  </data>
+  <data name="Config_GrassLow" xml:space="preserve">
+    <value>Düşük</value>
+  </data>
+  <data name="Config_GrassMedium" xml:space="preserve">
+    <value>Orta</value>
+  </data>
+  <data name="Config_GrassHigh" xml:space="preserve">
+    <value>Yüksek</value>
+  </data>
+  <data name="Config_GrassUltra" xml:space="preserve">
+    <value>Ultra</value>
+  </data>
+  <data name="Config_NoLimit" xml:space="preserve">
+    <value>Sınırsız</value>
+  </data>
+  <data name="Config_Pixels" xml:space="preserve">
+    <value>{0} px</value>
+  </data>
+  <data name="Config_ParticleLights" xml:space="preserve">
+    <value>Parçacık ışıkları</value>
+  </data>
+  <data name="Config_InterfaceBlur" xml:space="preserve">
+    <value>Menü bulanıklığı</value>
+  </data>
+  <data name="Config_InVideoMenu" xml:space="preserve">
+    <value>Deadlock'un video menüsünde de var ve orada seçtiğiniz geçerli olabilir.</value>
+  </data>
+  <data name="Config_VideoMenuNote" xml:space="preserve">
+    <value>Gölge kalitesi, sis, ortam gölgelendirmesi, alan derinliği ve parıltı Deadlock'un video menüsünden değiştirilir ve geçerli olan o olabilir. Burada Gelişmiş bölümündeler.</value>
+  </data>
+  <data name="Config_EngineNote" xml:space="preserve">
+    <value>Burada seçtikleriniz autoexec'e değil gameinfo.gi dosyasına yazılır ve Steam dosyayı geri yüklerse FrogLock bunları yeniden ekler. Bazı oyuncular, bu dosyada değiştirilmiş ayarlar varken Deadlock'un maç aramaya izin vermediğini anlatıyor: başınıza gelirse hepsini varsayılana döndürün.</value>
+  </data>
+  <data name="Config_GroupCombat" xml:space="preserve">
+    <value>Dövüş</value>
+  </data>
+  <data name="Config_Advanced" xml:space="preserve">
+    <value>Gelişmiş</value>
+  </data>
+  <data name="Config_AdvancedHint" xml:space="preserve">
+    <value>Diğerlerinin tümü, koduyla</value>
+  </data>
+  <data name="Config_AdvancedNote" xml:space="preserve">
+    <value>Değerler, ön ayarların kullandıklarıdır. FrogLock her birinin ne yaptığını bilmez: bir şey kötü görünürse ilk seçeneğe dönün.</value>
+  </data>
+  <data name="Config_PresetInUse" xml:space="preserve">
+    <value>Kullanılan ön ayar: {0}</value>
+  </data>
+  <data name="Config_ChangedByYou" xml:space="preserve">
+    <value>{0} tanesini siz değiştirdiniz</value>
+  </data>
+  <data name="Config_OneChangedByYou" xml:space="preserve">
+    <value>1 tanesini siz değiştirdiniz</value>
+  </data>
+  <data name="Config_AllAuthors" xml:space="preserve">
+    <value>hepsi yazarınki</value>
+  </data>
+  <data name="Config_NumberOfSettings" xml:space="preserve">
+    <value>{0} ayar</value>
+  </data>
+  <data name="Config_ColumnNow" xml:space="preserve">
+    <value>Sizin oyununuzda</value>
+  </data>
+  <data name="Config_Yours" xml:space="preserve">
+    <value>{0} · sizin</value>
+  </data>
+  <data name="Config_ChangeSetting" xml:space="preserve">
+    <value>Değiştir: {0}</value>
+  </data>
+  <data name="Config_ChoiceWins" xml:space="preserve">
+    <value>Seçtiğiniz, ön ayarın önüne geçer ve Motor bölümünde de görünür.</value>
+  </data>
+  <data name="Config_Half" xml:space="preserve">
+    <value>Yarısı</value>
+  </data>
+  <data name="Config_Reduce" xml:space="preserve">
+    <value>Azalt</value>
+  </data>
+  <data name="Config_Seconds" xml:space="preserve">
+    <value>{0} sn</value>
+  </data>
+  <data name="Config_Hertz" xml:space="preserve">
+    <value>{0} Hz</value>
+  </data>
+  <data name="Config_AtLeast" xml:space="preserve">
+    <value>{0} veya üstü.</value>
+  </data>
+  <data name="Config_AtMost" xml:space="preserve">
+    <value>{0} veya altı.</value>
+  </data>
+  <data name="Config_AnyNumber" xml:space="preserve">
+    <value>Bir sayı.</value>
+  </data>
+  <data name="Config_MayDarkenTheMap" xml:space="preserve">
+    <value>Haritayı neredeyse simsiyah yapabilir</value>
+  </data>
+  <data name="Config_VideoMenuMayWin" xml:space="preserve">
+    <value>Deadlock'un video menüsü geçerli olabilir</value>
+  </data>
+  <data name="Config_CameraWobble" xml:space="preserve">
+    <value>Kamera salınımı</value>
+  </data>
+  <data name="Config_MeleeShake" xml:space="preserve">
+    <value>Yakın dövüş sarsıntısı</value>
+  </data>
+  <data name="Config_Flashes" xml:space="preserve">
+    <value>Yanıp sönme efektleri</value>
+  </data>
+  <data name="Config_Ragdolls" xml:space="preserve">
+    <value>Görünen cesetler</value>
+  </data>
+  <data name="Config_Decals" xml:space="preserve">
+    <value>Yüzeylerdeki izler</value>
+  </data>
+  <data name="Config_Cockroaches" xml:space="preserve">
+    <value>Hamam böcekleri</value>
+  </data>
+  <data name="Config_MenuShadows" xml:space="preserve">
+    <value>Menü gölgeleri</value>
+  </data>
+  <data name="Config_ConVar_r_light_flickering_enabled" xml:space="preserve">
+    <value>Işıkların titremesi</value>
+  </data>
+  <data name="Config_ConVar_cl_show_splashes" xml:space="preserve">
+    <value>Su sıçramaları</value>
+  </data>
+  <data name="Config_ConVar_citadel_death_ragdoll_duration" xml:space="preserve">
+    <value>Cesetlerin kalma süresi</value>
+  </data>
+  <data name="Config_ConVar_cl_impacteffects" xml:space="preserve">
+    <value>Çarpma efektleri</value>
+  </data>
+  <data name="Config_ConVar_r_drawropes" xml:space="preserve">
+    <value>Halatlar ve kablolar</value>
+  </data>
+  <data name="Config_ConVar_r_draw3dskybox" xml:space="preserve">
+    <value>Haritanın uzak arka planı</value>
+  </data>
+  <data name="Config_ConVar_func_break_max_pieces" xml:space="preserve">
+    <value>Kırılan nesnelerin parçaları</value>
+  </data>
+  <data name="Config_ConVar_citadel_npc_disable_cockroaches" xml:space="preserve">
+    <value>Hamam böceklerini kaldır</value>
+  </data>
+  <data name="Config_ConVar_panorama_disable_box_shadow" xml:space="preserve">
+    <value>Menü gölgelerini kaldır</value>
+  </data>
+  <data name="Config_ConVar_minimap_update_rate_hz" xml:space="preserve">
+    <value>Mini harita yenileme hızı</value>
+  </data>
+  <data name="Settings_General" xml:space="preserve">
+    <value>Genel</value>
+  </data>
+  <data name="Settings_GeneralWhat" xml:space="preserve">
+    <value>Dil, nasıl başladığı ve “Keşfet” bölümünün neyi gösterdiği.</value>
+  </data>
+  <data name="Settings_GeneralNote" xml:space="preserve">
+    <value>Değişiklikler kendiliğinden kaydedilir.</value>
+  </data>
+  <data name="Settings_AppearanceWhat" xml:space="preserve">
+    <value>FrogLock’un nasıl göründüğü ve hareket ettiği.</value>
+  </data>
+  <data name="Settings_AppearanceNote" xml:space="preserve">
+    <value>Her şey hemen uygulanır.</value>
+  </data>
+  <data name="Settings_GameWhat" xml:space="preserve">
+    <value>Deadlock’un nerede olduğu ve FrogLock’un onda neyi değiştirebileceği.</value>
+  </data>
+  <data name="Settings_GameNote" xml:space="preserve">
+    <value>Bir izni geri çekmek oyundan hiçbir şey kaldırmaz: uygulananlar kalır.</value>
+  </data>
+  <data name="Settings_PrivacyAndSecurity" xml:space="preserve">
+    <value>Gizlilik ve güvenlik</value>
+  </data>
+  <data name="Settings_PrivacyWhat" xml:space="preserve">
+    <value>Kütüphaneniz, profilleriniz ve dosyalarınız bilgisayarınızdan çıkmaz.</value>
+  </data>
+  <data name="Settings_PrivacyNote" xml:space="preserve">
+    <value>Her bağlantıda olduğu gibi her site IP adresinizi görür ve her istek FrogLock'un adını ve sürümünü taşır. Bir izni geri çektiğinizde FrogLock istek göndermeyi bırakır ve elindekileri korur.</value>
+  </data>
+  <data name="Settings_Storage" xml:space="preserve">
+    <value>Depolama</value>
+  </data>
+  <data name="Settings_StorageWhat" xml:space="preserve">
+    <value>FrogLock’un bilgisayarınızda tuttukları.</value>
+  </data>
+  <data name="Settings_StorageNote" xml:space="preserve">
+    <value>Bir önbelleği temizlemek kütüphanenize ve profillerinize dokunmaz.</value>
+  </data>
+  <data name="Settings_AppWhat" xml:space="preserve">
+    <value>Sahip olduğunuz sürüm ve lisansları.</value>
+  </data>
+  <data name="Settings_AppNote" xml:space="preserve">
+    <value>FrogSpace Studio tarafından geliştirildi. GNU GPL 3 altında özgür yazılım.</value>
+  </data>
+  <data name="Settings_VersionNumber" xml:space="preserve">
+    <value>Sürüm {0}</value>
+  </data>
+  <data name="Settings_FlowCatalog" xml:space="preserve">
+    <value>GameBanana kataloğu</value>
+  </data>
+  <data name="Settings_FlowDownloads" xml:space="preserve">
+    <value>Mod indirme</value>
+  </data>
+  <data name="Settings_FlowImages" xml:space="preserve">
+    <value>Katalog görselleri</value>
+  </data>
+  <data name="Settings_FlowSounds" xml:space="preserve">
+    <value>“Keşfet” sesleri</value>
+  </data>
+  <data name="Settings_FlowStats" xml:space="preserve">
+    <value>İstatistik</value>
+  </data>
+  <data name="Settings_FlowUpdates" xml:space="preserve">
+    <value>Yeni sürüm arama</value>
+  </data>
+  <data name="Settings_Accessibility" xml:space="preserve">
+    <value>Erişilebilirlik</value>
+  </data>
+  <data name="Settings_WhatLeavesYourComputer" xml:space="preserve">
+    <value>Bilgisayarınızdan çıkanlar</value>
+  </data>
+  <data name="Settings_Security" xml:space="preserve">
+    <value>Güvenlik</value>
+  </data>
+  <data name="Settings_MoreAbout" xml:space="preserve">
+    <value>{0} hakkında daha fazla</value>
+  </data>
+  <data name="Settings_Always" xml:space="preserve">
+    <value>Her zaman</value>
+  </data>
+  <data name="Settings_KeepInBackgroundOn" xml:space="preserve">
+    <value>Saatin yanında kalır ve daha hızlı açılır.</value>
+  </data>
+  <data name="Settings_KeepInBackgroundOff" xml:space="preserve">
+    <value>Pencereyi kapattığınızda FrogLock tamamen kapanır.</value>
+  </data>
+  <data name="Settings_KeepInBackgroundMore" xml:space="preserve">
+    <value>Tamamen kapatmak için simgesindeki Çıkış seçeneğini kullanın.</value>
+  </data>
+  <data name="Settings_OpenWithWindowsOn" xml:space="preserve">
+    <value>Penceresiz, saatin yanında başlar.</value>
+  </data>
+  <data name="Settings_OpenWithWindowsOnWithWindow" xml:space="preserve">
+    <value>FrogLock, Windows başlarken açılır.</value>
+  </data>
+  <data name="Settings_OpenWithWindowsOff" xml:space="preserve">
+    <value>FrogLock yalnızca siz açtığınızda açılır.</value>
+  </data>
+  <data name="Settings_AdultContentLine" xml:space="preserve">
+    <value>GameBanana'nın yetişkin olarak işaretledikleri.</value>
+  </data>
+  <data name="Settings_TextSizeLine" xml:space="preserve">
+    <value>FrogLock'taki tüm metni büyütür.</value>
+  </data>
+  <data name="Settings_HighContrastLine" xml:space="preserve">
+    <value>Daha belirgin kenarlıklar ve daha kalın bir odak halkası.</value>
+  </data>
+  <data name="Settings_ReduceMotionOn" xml:space="preserve">
+    <value>Gerekli olmayan animasyonlar olmadan.</value>
+  </data>
+  <data name="Settings_ReduceMotionOff" xml:space="preserve">
+    <value>Animasyonlarıyla.</value>
+  </data>
+  <data name="Settings_SteamBuild" xml:space="preserve">
+    <value>Steam · sürüm {0}</value>
+  </data>
+  <data name="Settings_AllowedOn" xml:space="preserve">
+    <value>{0} tarihinde izin verildi.</value>
+  </data>
+  <data name="Settings_WritesNotAllowed" xml:space="preserve">
+    <value>İzin verilmedi. Etkinleştirdikleriniz izin vermenizi bekler.</value>
+  </data>
+  <data name="Settings_ConfigWritesNotAllowed" xml:space="preserve">
+    <value>İzin verilmedi. Config salt okunur kalır.</value>
+  </data>
+  <data name="Settings_SetupLine" xml:space="preserve">
+    <value>Deadlock'un nerede olduğunu ve hangi modların getirileceğini yeniden sorar. Hiçbir şey silmez.</value>
+  </data>
+  <data name="Settings_ToolsLine" xml:space="preserve">
+    <value>Oyunda FrogLock'a ait olmayanlar.</value>
+  </data>
+  <data name="Settings_FlowCatalogLine" xml:space="preserve">
+    <value>Aradıklarınız ve açtığınız mod sayfaları.</value>
+  </data>
+  <data name="Settings_FlowDownloadsLine" xml:space="preserve">
+    <value>Seçtiğiniz mod ve dosya.</value>
+  </data>
+  <data name="Settings_FlowImagesLine" xml:space="preserve">
+    <value>Gördüğünüz her görselin adresi.</value>
+  </data>
+  <data name="Settings_FlowSoundsLine" xml:space="preserve">
+    <value>“Dinle”ye bastığınız sesin örneği.</value>
+  </data>
+  <data name="Settings_FlowStatsLine" xml:space="preserve">
+    <value>Steam hesabınızın ve baktığınız kişinin numarası.</value>
+  </data>
+  <data name="Settings_FlowUpdatesLine" xml:space="preserve">
+    <value>Sizdeki FrogLock sürümü.</value>
+  </data>
+  <data name="Settings_TelemetryLine" xml:space="preserve">
+    <value>FrogLock kullanım veya hata verisi toplamaz.</value>
+  </data>
+  <data name="Settings_StoreLine" xml:space="preserve">
+    <value>{0} dosya. Önbellek değildir: buradan temizlenmez.</value>
+  </data>
+  <data name="Settings_StoreLineOne" xml:space="preserve">
+    <value>1 dosya. Önbellek değildir: buradan temizlenmez.</value>
+  </data>
+  <data name="Settings_ThumbnailsLine" xml:space="preserve">
+    <value>Gösterildiklerinde yeniden istenir.</value>
+  </data>
+  <data name="Settings_CatalogLine" xml:space="preserve">
+    <value>Aramalar ve mod sayfaları, daha hızlı ve çevrimdışı kullanım için.</value>
+  </data>
+  <data name="Settings_IndexLine" xml:space="preserve">
+    <value>Hangi modların çakıştığını bilmek için. Kendiliğinden yenilenir.</value>
+  </data>
+  <data name="Settings_IndexMore" xml:space="preserve">
+    <value>Yeniden oluşturulurken çakışmalar analiz edilmedi olarak görünür.</value>
+  </data>
+  <data name="Settings_Freed" xml:space="preserve">
+    <value>{0} boşaltıldı.</value>
+  </data>
+  <data name="Settings_Measuring" xml:space="preserve">
+    <value>Ölçülüyor…</value>
+  </data>
+  <data name="Settings_SummaryBackground" xml:space="preserve">
+    <value>{0} · arka planda çalışır</value>
+  </data>
+  <data name="Settings_SummaryQuits" xml:space="preserve">
+    <value>{0} · tamamen kapanır</value>
+  </data>
+  <data name="Settings_SummaryLook" xml:space="preserve">
+    <value>{0} · metin {1}</value>
+  </data>
+  <data name="Settings_SummaryWithPermission" xml:space="preserve">
+    <value>Deadlock bulundu · izin var</value>
+  </data>
+  <data name="Settings_SummaryWithoutPermission" xml:space="preserve">
+    <value>Deadlock bulundu · izin yok</value>
+  </data>
+  <data name="Settings_SummaryConnections" xml:space="preserve">
+    <value>{1} bağlantıdan {0} tanesine izin verildi</value>
+  </data>
+  <data name="Settings_SummaryIsolation" xml:space="preserve">
+    <value>Yalıtım mevcut değil · {1} bağlantıdan {0}</value>
+  </data>
+  <data name="Settings_SummaryStorage" xml:space="preserve">
+    <value>Modlar ve önbellekler: {0}</value>
+  </data>
+  <data name="Settings_InModsAndCaches" xml:space="preserve">
+    <value>modlar ve önbellekler</value>
+  </data>
+  <data name="Settings_StorageSpoken" xml:space="preserve">
+    <value>Modlar ve önbellekler {0}: {1}, {2}; {3}, {4}; {5}, {6}; {7}, {8}.</value>
+  </data>
+  <data name="Settings_Clear" xml:space="preserve">
+    <value>Temizle</value>
+  </data>
+  <data name="Settings_ActionNamed" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Settings_SummaryUpToDate" xml:space="preserve">
+    <value>{0} · güncel</value>
+  </data>
+  <data name="Settings_SummaryNotChecked" xml:space="preserve">
+    <value>{0} · denetlenmedi</value>
+  </data>
+  <data name="Settings_PermissionMissing" xml:space="preserve">
+    <value>İzniniz gerekiyor</value>
+  </data>
+  <data name="Settings_GivePermissionBelow" xml:space="preserve">
+    <value>Burada uygulamak için FrogLock'un izninize ihtiyacı var. Etkinleştirdikleriniz korunur ve hemen aşağıdaki “{0}” seçeneğini açtığınızda uygulanır.</value>
+  </data>
+  <data name="Settings_SteamLibrariesUnreadable" xml:space="preserve">
+    <value>Steam'in kütüphane listesi (libraryfolders.vdf) okunamadı; bu yüzden FrogLock bu klasörün Steam kurulumunuz olup olmadığını anlayamaz.</value>
+  </data>
+  <data name="Settings_FlowCatalogWithdrawn" xml:space="preserve">
+    <value>Geri alındı. “Keşfet” hiçbir şey aramaz ve FrogLock modlarınızın yeni sürümü olup olmadığını bilemez.</value>
+  </data>
+  <data name="Settings_FlowDownloadsWithdrawn" xml:space="preserve">
+    <value>Geri alındı. FrogLock'tan mod indiremezsiniz.</value>
+  </data>
+  <data name="Settings_FlowImagesWithdrawn" xml:space="preserve">
+    <value>Geri alındı. Her mod, görseli yerine baş harflerini gösterir.</value>
+  </data>
+  <data name="Settings_FlowSoundsWithdrawn" xml:space="preserve">
+    <value>Geri alındı. “Keşfet” sesleri dinlenemez.</value>
+  </data>
+  <data name="Settings_FlowStatsWithdrawn" xml:space="preserve">
+    <value>Geri alındı. “İstatistik” maç veya oyuncu göstermez.</value>
+  </data>
+  <data name="Settings_FlowUpdatesWithdrawn" xml:space="preserve">
+    <value>Geri alındı. FrogLock yeni bir sürüm olup olmadığını bilemez.</value>
+  </data>
+  <data name="Library_FigureOnDisk" xml:space="preserve">
+    <value>Diskte</value>
+  </data>
+  <data name="Library_FigureSince" xml:space="preserve">
+    <value>Modlarım'a ekleniş</value>
+  </data>
+  <data name="Library_FigurePlace" xml:space="preserve">
+    <value>Yükleme sırası</value>
+  </data>
+  <data name="Library_PlaceOf" xml:space="preserve">
+    <value>{0}/{1}</value>
+  </data>
+  <data name="Library_LookForANewVersion" xml:space="preserve">
+    <value>Yeni sürüm ara</value>
   </data>
 </root>

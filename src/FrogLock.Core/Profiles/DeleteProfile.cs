@@ -1,9 +1,8 @@
 using FrogLock.Core.Common;
-using FrogLock.Core.Store;
 
 namespace FrogLock.Core.Profiles;
 
-public sealed class DeleteProfile(IProfileStore profiles, IBlobStore blobs, IWriteBatch writes, TimeProvider time)
+public sealed class DeleteProfile(IProfileStore profiles, IWriteBatch writes, TimeProvider time)
 {
     public Task<ProfileDeleted> ExecuteAsync(Guid profileId, Guid? successor, CancellationToken cancellationToken) =>
         writes.ExecuteAsync(batch =>
@@ -26,17 +25,9 @@ public sealed class DeleteProfile(IProfileStore profiles, IBlobStore blobs, IWri
                 profiles.Choose(batch, next, time.GetUtcNow());
             }
 
-            var revisions = profiles.Revisions(batch, profileId);
-            foreach (var revision in revisions)
-            {
-                foreach (var artifact in revision.Artifacts)
-                {
-                    blobs.RemoveReference(batch, new ArtifactRef(artifact, revision.Holder));
-                }
-            }
-
+            var revisions = profiles.Revisions(batch, profileId).Count;
             profiles.Delete(batch, profileId);
-            return new ProfileDeleted(profile, revisions.Count, chosen);
+            return new ProfileDeleted(profile, revisions, chosen);
         }, cancellationToken);
 }
 

@@ -33,8 +33,16 @@ public sealed partial class ToolsViewModel : ScreenViewModel
     {
         ForeignFiles.Activate(loads);
         GameChanges.Activate();
-        SelectedTool = Tools[GameChanges.Attention.Count > 0 ? 1 : 0];
+        ShowFirst();
     }
+
+    internal override void ReturnToStart()
+    {
+        GameChanges.ReturnToStart();
+        ShowFirst();
+    }
+
+    private void ShowFirst() => SelectedTool = Tools[GameChanges.Attention.Count > 0 ? 1 : 0];
 
     protected override void OnDeactivated()
     {

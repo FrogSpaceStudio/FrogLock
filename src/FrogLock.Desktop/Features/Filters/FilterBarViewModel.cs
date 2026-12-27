@@ -43,6 +43,8 @@ public enum BarDate
 
 public sealed record SortOption(BarSort Value, string Text);
 
+public sealed record SizeOption(int? Min, int? Max, string Text);
+
 public sealed record DateOption(BarDate Value, string Text);
 
 public sealed record MatchOption(bool Excludes, string Text);
@@ -88,6 +90,7 @@ public sealed partial class FilterBarViewModel : ObservableObject
         Nsfw = defaultNsfw;
         Updated = DateOptions[0];
         Added = DateOptions[0];
+        Size = SizeOptions[0];
         Sort = SortOptions[0];
         _quiet = false;
     }
@@ -103,6 +106,17 @@ public sealed partial class FilterBarViewModel : ObservableObject
         new(BarDate.FourWeeks, Strings.Filters_LastFourWeeks),
         new(BarDate.Year, Strings.Filters_ThisYear),
     ];
+
+    public static IReadOnlyList<SizeOption> SizeOptions =>
+    [
+        new(null, null, Strings.Filters_AnySize),
+        Between(10, 24),
+        Between(25, 49),
+        Between(50, 99),
+        new(100, null, Localized.Format(Strings.Filters_SizeFrom, 100)),
+    ];
+
+    private static SizeOption Between(int min, int max) => new(min, max, Localized.Format(Strings.Filters_SizeBetween, min, max));
 
     public event Action? Changed;
 
@@ -126,6 +140,9 @@ public sealed partial class FilterBarViewModel : ObservableObject
 
     [ObservableProperty]
     public partial bool ShowsHeroes { get; set; } = true;
+
+    [ObservableProperty]
+    public partial bool ShowsSizes { get; set; }
 
     [ObservableProperty]
     public partial bool ShowsCategories { get; set; } = true;
@@ -154,6 +171,10 @@ public sealed partial class FilterBarViewModel : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(AddedName))]
     public partial DateOption Added { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SizeName), nameof(HasSize))]
+    public partial SizeOption Size { get; set; }
 
     [ObservableProperty]
     public partial bool HideOutdated { get; set; }
@@ -200,11 +221,15 @@ public sealed partial class FilterBarViewModel : ObservableObject
 
     public string AddedName => Localized.Format(Strings.Filters_Named, Strings.Filters_Added, Added?.Text ?? "");
 
+    public string SizeName => Localized.Format(Strings.Filters_Named, Strings.Filters_Size, Size?.Text ?? "");
+
+    public bool HasSize => Size is { Min: not null } or { Max: not null };
+
     public bool HasHeroes => _heroes.Count > 0;
 
     public bool HasCategories => _categories.Count > 0;
 
-    public bool HasFilters => _heroes.Count > 0 || _categories.Count > 0 || HasPanelFilters;
+    public bool HasFilters => _heroes.Count > 0 || _categories.Count > 0 || HasSize || HasPanelFilters;
 
     public bool HasPanelFilters => Match?.Excludes == true || Nsfw != _defaultNsfw || HideOutdated || AddedSince is not null || UpdatedSince is not null;
 
@@ -231,16 +256,20 @@ public sealed partial class FilterBarViewModel : ObservableObject
         Announce();
         if (_wantedHero is { } wanted)
         {
-            ShowOnlyHero(wanted);
+            ShowOnlyHero(wanted, Nsfw);
         }
     }
 
     private string? _wantedHero;
 
-    public void ShowOnlyHero(string hero)
+    public void ShowOnlyHero(string hero, NsfwFilter nsfw)
     {
         Reset();
-        _wantedHero = null;
+        Quietly(() =>
+        {
+            Nsfw = nsfw;
+            Announce();
+        });
         if (_heroChoices.Find(choice => HeroName.Same(choice.Text, hero)) is { } found)
         {
             Toggle(found.Key, _heroes);
@@ -304,10 +333,12 @@ public sealed partial class FilterBarViewModel : ObservableObject
 
     public void Reset() => Quietly(() =>
     {
+        _wantedHero = null;
         _heroes.Clear();
         _categories.Clear();
         HeroSearch = "";
         CategorySearch = "";
+        Size = SizeOptions[0];
         ResetPanel();
         ShowHeroes();
         ShowCategories();
@@ -394,6 +425,8 @@ public sealed partial class FilterBarViewModel : ObservableObject
         AddedSince = value is null ? AddedSince : Since(value.Value);
         Filtered(value is not null);
     }
+
+    partial void OnSizeChanged(SizeOption value) => Filtered(value is not null);
 
     partial void OnHideOutdatedChanged(bool value) => Filtered(true);
 
@@ -495,6 +528,7 @@ public sealed partial class FilterBarViewModel : ObservableObject
             }
         }
 
+        Add(HasSize, Size.Text, () => Size = SizeOptions[0]);
         Add(Updated.Value != BarDate.Any, Localized.Format(Strings.Filters_Named, Strings.Filters_Updated, Updated.Text), () => Updated = DateOptions[0]);
         Add(Added.Value != BarDate.Any, Localized.Format(Strings.Filters_Named, Strings.Filters_Added, Added.Text), () => Added = DateOptions[0]);
         Add(Nsfw != _defaultNsfw && Nsfw == NsfwFilter.Hide, Strings.Filters_HideNsfw, () => Nsfw = _defaultNsfw);
@@ -527,15 +561,7 @@ public sealed partial class FilterBarViewModel : ObservableObject
     private static List<FilterChoice> Matching(List<FilterChoice> choices, string search)
     {
         var typed = search.Trim();
-        return typed.Length == 0 ? choices : [.. choices.Where(choice => StartsAnyWord(choice.Text, typed))];
-    }
-
-    private static bool StartsAnyWord(string name, string typed)
-    {
-        var compare = CultureInfo.CurrentCulture.CompareInfo;
-        const CompareOptions Loose = CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace;
-        return compare.IsPrefix(name, typed, Loose)
-            || name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Any(word => compare.IsPrefix(word, typed, Loose));
+        return typed.Length == 0 ? choices : [.. choices.Where(choice => HeroName.Matches(choice.Text, typed))];
     }
 
     private void Quietly(Action change)

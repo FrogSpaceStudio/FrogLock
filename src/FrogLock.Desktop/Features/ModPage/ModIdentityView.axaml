@@ -1,0 +1,108 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             xmlns:page="using:FrogLock.Desktop.Features.ModPage"
+             x:Class="FrogLock.Desktop.Features.ModPage.ModIdentityView"
+             x:DataType="page:ModPageViewModel"
+             FontFamily="{DynamicResource StatsFamily}">
+  <UserControl.Styles>
+    <StyleInclude Source="avares://FrogLock.Desktop/Features/ModPage/ModPageStyles.axaml" />
+    <Style Selector="Border.chip">
+      <Setter Property="Background" Value="{DynamicResource StatsRowBrush}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
+      <Setter Property="Padding" Value="{DynamicResource MediaPlatePadding}" />
+    </Style>
+    <Style Selector="Border.chip TextBlock">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeLabel}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Panel.hero-head">
+      <Setter Property="Width" Value="{DynamicResource HeroHeadSize}" />
+      <Setter Property="Height" Value="{DynamicResource HeroHeadSize}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Grid#SubmitterRow.unknown">
+      <Setter Property="Opacity" Value="0" />
+    </Style>
+    <Style Selector="Panel.who-else.room">
+      <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
+    </Style>
+    <Style Selector="Button.page-link">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeLabel}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+  </UserControl.Styles>
+
+  <StackPanel Spacing="{DynamicResource Space3}">
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space2}">
+      <Grid.IsVisible>
+        <MultiBinding Converter="{x:Static BoolConverters.Or}">
+          <Binding Path="HasCategory" />
+          <Binding Path="Item" Converter="{x:Static ObjectConverters.IsNotNull}" />
+        </MultiBinding>
+      </Grid.IsVisible>
+      <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}" VerticalAlignment="Center">
+        <Border Name="TagChip" Classes="chip" IsVisible="{Binding HasCategory}">
+          <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+            <Panel Classes="hero-head" IsVisible="{Binding IsHeroTag}">
+              <Viewbox Classes="glyph brand" IsVisible="{Binding !#HeroHead.HasImage}">
+                <Path Data="{DynamicResource IconPerson}" />
+              </Viewbox>
+              <controls:ImageSlot Name="HeroHead" Source="{Binding HeroIcon}" />
+            </Panel>
+            <Viewbox Classes="glyph small brand" IsVisible="{Binding !IsHeroTag}">
+              <Path Data="{DynamicResource IconTag}" />
+            </Viewbox>
+            <TextBlock Text="{Binding TagText}" />
+          </StackPanel>
+        </Border>
+        <Border Classes="chip" IsVisible="{Binding IsAdult}">
+          <TextBlock Text="{x:Static loc:Strings.Explore_AdultContent}" />
+        </Border>
+      </WrapPanel>
+      <Button Name="PageLinkButton" Grid.Column="1" Theme="{DynamicResource FlatButton}" Classes="page-link" Command="{Binding OpenPageCommand}"
+              VerticalAlignment="Top" IsVisible="{Binding Item, Converter={x:Static ObjectConverters.IsNotNull}}"
+              AutomationProperties.Name="{x:Static loc:Strings.ModDetail_ViewOnGameBanana}">
+        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+          <Viewbox Classes="glyph small"><Path Data="{DynamicResource IconExternal}" /></Viewbox>
+          <TextBlock Text="{x:Static loc:Strings.ModDetail_ViewOnGameBanana}" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+    </Grid>
+
+    <TextBlock Name="PageTitle" Classes="hero-name" Text="{Binding Title}" TextWrapping="Wrap" />
+
+    <Grid Name="SubmitterRow" ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}" Classes.unknown="{Binding !HasSubmitter}">
+      <Grid.IsVisible>
+        <MultiBinding Converter="{x:Static BoolConverters.Or}">
+          <Binding Path="HasSubmitter" />
+          <Binding Path="KeepsPageRoom" />
+        </MultiBinding>
+      </Grid.IsVisible>
+      <Border Classes="avatar" AutomationProperties.AccessibilityView="Raw">
+        <controls:ImageSlot Source="{Binding Submitter.Avatar, FallbackValue={x:Null}}">
+          <TextBlock Classes="initials" Text="{Binding Submitter.Initials, FallbackValue={x:Null}}" />
+        </controls:ImageSlot>
+      </Border>
+      <StackPanel Grid.Column="1" VerticalAlignment="Center">
+        <TextBlock Classes="author-name" Text="{Binding Submitter.Name, FallbackValue={x:Null}}" />
+        <Panel Classes="who-else" Classes.room="{Binding KeepsPageRoom}">
+          <Button Name="ShowCreditsButton" Classes="text-link" Command="{Binding ShowCreditsCommand}" Click="OnShowCredits"
+                  IsVisible="{Binding HasCollaborators}" AutomationProperties.Name="{Binding CollaboratorsText}">
+            <TextBlock Text="{Binding CollaboratorsText}" />
+          </Button>
+          <TextBlock Classes="context" Text="{Binding Submitter.Role, FallbackValue={x:Null}}" IsVisible="{Binding !HasCollaborators}" />
+        </Panel>
+      </StackPanel>
+    </Grid>
+
+    <Border Classes="copyable" IsVisible="{Binding ShowsAddress}">
+      <SelectableTextBlock Classes="mono" Text="{Binding PageAddress}" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" />
+    </Border>
+    <controls:CapabilityNotice Reason="{Binding PageReason}" IsVisible="{Binding PageReason, Converter={x:Static ObjectConverters.IsNotNull}}"
+                               AutomationProperties.LiveSetting="Polite" />
+  </StackPanel>
+</UserControl>

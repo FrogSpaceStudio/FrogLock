@@ -48,10 +48,6 @@
       <Setter Property="StrokeJoin" Value="Round" />
       <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
-    <Style Selector="Path.chevron">
-      <Setter Property="Data" Value="{DynamicResource IconChevronDown}" />
-      <Setter Property="Stroke" Value="{DynamicResource TextSecondaryBrush}" />
-    </Style>
     <Style Selector="TextBlock.meta-line">
       <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
       <Setter Property="LineHeight" Value="{DynamicResource LineHeightMeta}" />
@@ -122,7 +118,7 @@
       <Setter Property="TextWrapping" Value="Wrap" />
       <Setter Property="TextAlignment" Value="Center" />
     </Style>
-    <Style Selector="Button#ProfileZone TextBlock.label">
+    <Style Selector="Panel#ProfileZone TextBlock.label">
       <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
     </Style>
     <Style Selector="Border#BrandZone">
@@ -139,7 +135,7 @@
   <Border Background="{DynamicResource ShellBrush}">
     <ScrollViewer Name="SidebarScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
       <Grid RowDefinitions="Auto,*,Auto,Auto" MinHeight="{Binding #SidebarScroll.Viewport.Height}">
-        <Border Name="SidebarEdge" Grid.RowSpan="4" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="{DynamicResource HairlineRight}"
+        <Border Name="SidebarEdge" Grid.RowSpan="4" BorderBrush="{DynamicResource SidebarEdgeBrush}" BorderThickness="{DynamicResource HairlineRight}"
                 IsHitTestVisible="False" />
         <Border Name="BrandZone" Background="Transparent" Padding="{DynamicResource BrandInset}"
                 WindowDecorationProperties.ElementRole="TitleBar" AutomationProperties.AccessibilityView="Raw">
@@ -164,6 +160,7 @@
                  Grid.Row="1"
                  Theme="{DynamicResource NavRailList}"
                  Padding="{DynamicResource SidebarNavPadding}"
+                 ClipToBounds="False"
                  SelectedIndex="{Binding DestinationIndex}"
                  IsEnabled="{Binding CanNavigate}"
                  AutomationProperties.Name="{x:Static loc:Strings.Shell_Destinations}">
@@ -172,17 +169,13 @@
               <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*,Auto,Auto" RowSpacing="{DynamicResource RailRowSpacing}" />
             </ItemsPanelTemplate>
           </ListBox.ItemsPanel>
-          <ListBoxItem Grid.Row="0" Classes="soon" IsEnabled="False"
-                       AutomationProperties.Name="{x:Static loc:Strings.Shell_Home}" AutomationProperties.HelpText="{x:Static loc:Strings.Shell_SoonHelp}">
-            <DockPanel>
-              <TextBlock Classes="nav-soon" Text="{x:Static loc:Strings.Shell_Soon}" />
-              <StackPanel Classes="nav-entry">
-                <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
-                  <Path Classes="nav-icon" Data="{DynamicResource IconHome}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
-                </Viewbox>
-                <TextBlock Text="{x:Static loc:Strings.Shell_Home}" />
-              </StackPanel>
-            </DockPanel>
+          <ListBoxItem Grid.Row="0" AutomationProperties.Name="{x:Static loc:Strings.Shell_Home}">
+            <StackPanel Classes="nav-entry">
+              <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
+                <Path Classes="nav-icon" Data="{DynamicResource IconHome}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
+              </Viewbox>
+              <TextBlock Text="{x:Static loc:Strings.Shell_Home}" />
+            </StackPanel>
           </ListBoxItem>
           <ListBoxItem Grid.Row="1" Classes="group-start" AutomationProperties.Name="{x:Static loc:Strings.Shell_ExploreControl2}">
             <StackPanel Classes="nav-entry">
@@ -239,21 +232,17 @@
               </StackPanel>
             </DockPanel>
           </ListBoxItem>
-          <ListBoxItem Grid.Row="7" Classes="soon" IsEnabled="False"
-                       AutomationProperties.Name="{x:Static loc:Strings.Shell_Autoexec}" AutomationProperties.HelpText="{x:Static loc:Strings.Shell_SoonHelp}">
-            <DockPanel>
-              <TextBlock Classes="nav-soon" Text="{x:Static loc:Strings.Shell_Soon}" />
-              <StackPanel Classes="nav-entry">
-                <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
-                  <Path Classes="nav-icon" Data="{DynamicResource IconAutoexec}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
-                </Viewbox>
-                <TextBlock Text="{x:Static loc:Strings.Shell_Autoexec}" />
-              </StackPanel>
-            </DockPanel>
+          <ListBoxItem Grid.Row="7" AutomationProperties.Name="{x:Static loc:Strings.Shell_Config}">
+            <StackPanel Classes="nav-entry">
+              <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
+                <Path Classes="nav-icon" Data="{DynamicResource IconConfig}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
+              </Viewbox>
+              <TextBlock Text="{x:Static loc:Strings.Shell_Config}" />
+            </StackPanel>
           </ListBoxItem>
-          <ListBoxItem Grid.Row="9" AutomationProperties.Name="{Binding ToolsName}">
+          <ListBoxItem Grid.Row="9" IsVisible="{Binding HasToolsAttention}" AutomationProperties.Name="{Binding ToolsName}">
             <DockPanel>
-              <TextBlock Classes="mono nav-count" Text="{Binding ToolsAttentionCount}" IsVisible="{Binding HasToolsAttention}" />
+              <TextBlock Classes="mono nav-count" Text="{Binding ToolsAttentionCount}" />
               <StackPanel Classes="nav-entry">
                 <Viewbox Width="{DynamicResource IconBar}" Height="{DynamicResource IconBar}">
                   <Path Classes="nav-icon" Data="{DynamicResource IconTools}" Stroke="{Binding $parent[ListBoxItem].Foreground}" />
@@ -305,33 +294,25 @@
                 CornerRadius="{DynamicResource RadiusPanel}">
           <StackPanel Spacing="{DynamicResource Space2}">
             <StackPanel Name="ProfileZoneArea" Spacing="{DynamicResource Space1}">
-              <Button Name="ProfileZone"
-                      Theme="{DynamicResource FlatButton}"
-                      HorizontalAlignment="Stretch"
-                      HorizontalContentAlignment="Stretch"
-                      Command="{Binding ChangeProfileCommand}"
-                      IsVisible="{Binding ShowsProfileButton}"
-                      AutomationProperties.Name="{Binding ProfileName}">
-                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space2}">
-                  <StackPanel VerticalAlignment="Center">
-                    <TextBlock Classes="label" Text="{Binding ProfileText}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
-                    <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding ProfileLine, Converter={x:Static ObjectConverters.IsNotNull}}">
-                      <Viewbox Width="{DynamicResource IconMark}" Height="{DynamicResource IconMark}" Margin="{DynamicResource ProfileStatusGap}"
-                               VerticalAlignment="Center" IsVisible="{Binding HasChosenStatus}">
-                        <Path Classes="icon profile-status"
-                              Classes.playing="{Binding ChosenStatus, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:ProfileStatus.Playing}}"
-                              Classes.on-close="{Binding ChosenStatus, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:ProfileStatus.AppliesOnClose}}"
-                              Classes.updating="{Binding ChosenStatus, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:ProfileStatus.SteamUpdating}}"
-                              Classes.unknown="{Binding ChosenStatus, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:ProfileStatus.Unknown}}" />
-                      </Viewbox>
-                      <TextBlock Name="ProfileLine" Grid.Column="1" Classes="meta-line" controls:Figures.Text="{Binding ProfileLine}" />
-                    </Grid>
-                  </StackPanel>
-                  <Viewbox Grid.Column="1" Width="{DynamicResource IconMark}" Height="{DynamicResource IconMark}" VerticalAlignment="Center">
-                    <Path Classes="icon chevron" />
-                  </Viewbox>
-                </Grid>
-              </Button>
+              <Panel Name="ProfileZone"
+                     MinHeight="{DynamicResource ControlHeight}"
+                     Margin="{DynamicResource CellPadding}"
+                     IsVisible="{Binding ShowsSingleProfile}">
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock Classes="label" Text="{Binding ProfileText}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+                  <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding ProfileLine, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <Viewbox Width="{DynamicResource IconMark}" Height="{DynamicResource IconMark}" Margin="{DynamicResource ProfileStatusGap}"
+                             VerticalAlignment="Center" IsVisible="{Binding HasChosenStatus}">
+                      <Path Classes="icon profile-status"
+                            Classes.playing="{Binding ChosenStatus, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:ProfileStatus.Playing}}"
+                            Classes.on-close="{Binding ChosenStatus, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:ProfileStatus.AppliesOnClose}}"
+                            Classes.updating="{Binding ChosenStatus, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:ProfileStatus.SteamUpdating}}"
+                            Classes.unknown="{Binding ChosenStatus, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static shell:ProfileStatus.Unknown}}" />
+                    </Viewbox>
+                    <TextBlock Name="ProfileLine" Grid.Column="1" Classes="meta-line" controls:Figures.Text="{Binding ProfileLine}" />
+                  </Grid>
+                </StackPanel>
+              </Panel>
 
               <ItemsControl Name="ProfileList" ItemsSource="{Binding ProfileChoices}" IsVisible="{Binding ShowsProfileList}">
                 <ItemsControl.ItemTemplate>

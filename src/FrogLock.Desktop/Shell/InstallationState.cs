@@ -2,11 +2,14 @@ using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using FrogLock.Core.Common;
 using FrogLock.Core.Deployment;
+using FrogLock.Core.Deployment.ConfigFiles;
 using FrogLock.Core.Deployment.ForeignContent;
 using FrogLock.Core.Deployment.Recovery;
 using FrogLock.Core.Installations;
 using FrogLock.Core.Launch;
 using FrogLock.Core.Migration;
+using FrogLock.Core.Personalization.Autoexec;
+using FrogLock.Core.Personalization.Performance;
 using FrogLock.Core.Profiles;
 using FrogLock.Desktop.Localization;
 using Microsoft.Extensions.Logging;
@@ -24,7 +27,17 @@ public sealed record InstallationPorts(IManagedTree Tree, IDeploymentJournal Jou
     public required CompleteRemount Remount { get; init; }
 
     public required IPendingRemountStore Remounts { get; init; }
+
+    public required AutoexecPorts Autoexec { get; init; }
+
+    public required ConVarsPorts ConVars { get; init; }
+
+    public required RecoverConfigFiles RecoverConfig { get; init; }
 }
+
+public sealed record AutoexecPorts(ReadAutoexec Read, SaveAutoexec Save);
+
+public sealed record ConVarsPorts(ReadConVars Read, SaveConVars Save);
 
 public sealed partial class InstallationState : ObservableObject
 {
@@ -38,14 +51,17 @@ public sealed partial class InstallationState : ObservableObject
     private readonly CreateInitialProfile _createProfile;
     private readonly EvaluateCapabilities _evaluate;
     private readonly DecideRealInstallationWrites _decideWrites;
+    private readonly DecideConfigWrites _decideConfigWrites;
     private readonly IGameFolderProbe _folders;
     private readonly Func<GameInstallation, InstallationPorts> _ports;
     private readonly TimeProvider _time;
     private readonly ILogger<InstallationState> _logger;
+    private readonly TaskCompletionSource _loaded = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private DateTimeOffset _locateAgain;
 
     public InstallationState(IInstallationStore store, DetectInstallations detect, SelectInstallation select, CreateInitialProfile createProfile, EvaluateCapabilities evaluate,
-        DecideRealInstallationWrites decideWrites, IGameFolderProbe folders, Func<GameInstallation, InstallationPorts> ports, TimeProvider time, ILogger<InstallationState> logger)
+        DecideRealInstallationWrites decideWrites, DecideConfigWrites decideConfigWrites, IGameFolderProbe folders, Func<GameInstallation, InstallationPorts> ports, TimeProvider time,
+        ILogger<InstallationState> logger)
     {
         _store = store;
         _detect = detect;
@@ -53,6 +69,7 @@ public sealed partial class InstallationState : ObservableObject
         _createProfile = createProfile;
         _evaluate = evaluate;
         _decideWrites = decideWrites;
+        _decideConfigWrites = decideConfigWrites;
         _folders = folders;
         _ports = ports;
         _time = time;
@@ -62,6 +79,8 @@ public sealed partial class InstallationState : ObservableObject
 
     [ObservableProperty]
     public partial bool IsLoaded { get; private set; }
+
+    public Task Loaded => _loaded.Task;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(InstallationId))]
@@ -73,6 +92,9 @@ public sealed partial class InstallationState : ObservableObject
     [ObservableProperty]
     public partial RealInstallationWrites? Writes { get; private set; }
 
+    [ObservableProperty]
+    public partial RealInstallationWrites? ConfigWrites { get; private set; }
+
     public InstallationPorts? Ports { get; private set; }
 
     public string? InstallationId => Selected?.Id.ToString();
@@ -81,6 +103,7 @@ public sealed partial class InstallationState : ObservableObject
     {
         var selected = await Task.Run(_store.Selected, cancellationToken);
         Writes = await Task.Run(_store.RealInstallationWrites, cancellationToken);
+        ConfigWrites = await Task.Run(_store.ConfigWrites, cancellationToken);
         if (selected is not null)
         {
             var (ports, capabilities) = await Task.Run(() => (PortsOf(selected.Installation), _evaluate.Execute(selected.Installation)), cancellationToken);
@@ -90,6 +113,7 @@ public sealed partial class InstallationState : ObservableObject
 
         Selected = selected;
         IsLoaded = true;
+        _loaded.TrySetResult();
     }
 
     public async Task<InstallationSelection> SelectAsync(string folder, CancellationToken cancellationToken)
@@ -135,6 +159,19 @@ public sealed partial class InstallationState : ObservableObject
     public async Task DecideWritesAsync(bool granted, CancellationToken cancellationToken)
     {
         Writes = await Task.Run(() => _decideWrites.ExecuteAsync(granted, cancellationToken), cancellationToken);
+        await RenewPortsAsync(cancellationToken);
+        WritesDecidedLog(_logger, granted);
+    }
+
+    public async Task DecideConfigWritesAsync(bool granted, CancellationToken cancellationToken)
+    {
+        ConfigWrites = await Task.Run(() => _decideConfigWrites.ExecuteAsync(granted, cancellationToken), cancellationToken);
+        await RenewPortsAsync(cancellationToken);
+        ConfigWritesDecidedLog(_logger, granted);
+    }
+
+    private async Task RenewPortsAsync(CancellationToken cancellationToken)
+    {
         if (Selected is { } selected)
         {
             var (ports, capabilities) = await Task.Run(() => (PortsOf(selected.Installation), _evaluate.Execute(selected.Installation)), cancellationToken);
@@ -144,8 +181,6 @@ public sealed partial class InstallationState : ObservableObject
                 Capabilities = capabilities;
             }
         }
-
-        WritesDecidedLog(_logger, granted);
     }
 
     public async Task PollAsync(CancellationToken cancellationToken)
@@ -197,6 +232,9 @@ public sealed partial class InstallationState : ObservableObject
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Permiso para escribir en las instalaciones de Deadlock: {Granted}")]
     private static partial void WritesDecidedLog(ILogger logger, bool granted);
+
+    [LoggerMessage(Level = LogLevel.Information, Message = "Permiso para escribir en los archivos de Config: {Granted}")]
+    private static partial void ConfigWritesDecidedLog(ILogger logger, bool granted);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "No se pudo abrir el árbol administrado de {Root}")]
     private static partial void PortsUnavailableLog(ILogger logger, Exception exception, string root);

@@ -1,5 +1,10 @@
+using System.Globalization;
 using Avalonia;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
+using Avalonia.Controls.Documents;
+using Avalonia.Data;
+using Avalonia.Input;
 using Avalonia.Media;
 
 namespace FrogLock.Desktop.Controls.Charts;
@@ -10,64 +15,74 @@ public sealed record ChartSpan(double From, double To);
 
 public sealed record ChartMark(double Seconds, bool Ours);
 
+public sealed record ChartTag(double Seconds, double Value, string Text);
+
 public sealed class LeadChart : Control
 {
-    internal const double LaneHeight = 10;
+    private const double DotRadius = 4;
 
-    internal const double LaneSpacing = 8;
+    private const double TagPadding = 6;
 
-    internal const double MarkRadius = 4;
+    private const double TagDistance = 7;
 
-    internal const double ScaleStep = 10_000;
+    private const double RingThickness = 2;
 
-    public static readonly StyledProperty<IReadOnlyList<LeadPoint>?> PointsProperty =
-        AvaloniaProperty.Register<LeadChart, IReadOnlyList<LeadPoint>?>(nameof(Points));
+    private static readonly double[] _roundSteps = [1, 2, 5, 10];
 
-    public static readonly StyledProperty<double> DurationProperty =
-        AvaloniaProperty.Register<LeadChart, double>(nameof(Duration));
+    public static readonly StyledProperty<IReadOnlyList<LeadPoint>?> PointsProperty = AvaloniaProperty.Register<LeadChart, IReadOnlyList<LeadPoint>?>(nameof(Points));
 
-    public static readonly StyledProperty<double> ScaleProperty =
-        AvaloniaProperty.Register<LeadChart, double>(nameof(Scale), double.NaN);
+    public static readonly StyledProperty<IReadOnlyList<LeadPoint>?> AverageProperty = AvaloniaProperty.Register<LeadChart, IReadOnlyList<LeadPoint>?>(nameof(Average));
 
-    public static readonly StyledProperty<IReadOnlyList<ChartSpan>?> DeadSpansProperty =
-        AvaloniaProperty.Register<LeadChart, IReadOnlyList<ChartSpan>?>(nameof(DeadSpans));
+    public static readonly StyledProperty<double> DurationProperty = AvaloniaProperty.Register<LeadChart, double>(nameof(Duration));
 
-    public static readonly StyledProperty<IReadOnlyList<double>?> KillsProperty =
-        AvaloniaProperty.Register<LeadChart, IReadOnlyList<double>?>(nameof(Kills));
+    public static readonly StyledProperty<IReadOnlyList<ChartSpan>?> DeadSpansProperty = AvaloniaProperty.Register<LeadChart, IReadOnlyList<ChartSpan>?>(nameof(DeadSpans));
 
-    public static readonly StyledProperty<IReadOnlyList<double>?> DeathsProperty =
-        AvaloniaProperty.Register<LeadChart, IReadOnlyList<double>?>(nameof(Deaths));
+    public static readonly StyledProperty<IReadOnlyList<ChartMark>?> MidBossesProperty = AvaloniaProperty.Register<LeadChart, IReadOnlyList<ChartMark>?>(nameof(MidBosses));
 
-    public static readonly StyledProperty<IReadOnlyList<ChartMark>?> ObjectivesProperty =
-        AvaloniaProperty.Register<LeadChart, IReadOnlyList<ChartMark>?>(nameof(Objectives));
+    public static readonly StyledProperty<IReadOnlyList<ChartTag>?> TagsProperty = AvaloniaProperty.Register<LeadChart, IReadOnlyList<ChartTag>?>(nameof(Tags));
 
-    public static readonly StyledProperty<IBrush?> LineBrushProperty = AvaloniaProperty.Register<LeadChart, IBrush?>(nameof(LineBrush));
+    public static readonly StyledProperty<bool> ShowsTurnProperty = AvaloniaProperty.Register<LeadChart, bool>(nameof(ShowsTurn));
 
-    public static readonly StyledProperty<IBrush?> AheadBrushProperty = AvaloniaProperty.Register<LeadChart, IBrush?>(nameof(AheadBrush));
+    public static readonly StyledProperty<double> GutterProperty = AvaloniaProperty.Register<LeadChart, double>(nameof(Gutter));
 
-    public static readonly StyledProperty<IBrush?> BehindBrushProperty = AvaloniaProperty.Register<LeadChart, IBrush?>(nameof(BehindBrush));
-
-    public static readonly StyledProperty<IBrush?> DeadBrushProperty = AvaloniaProperty.Register<LeadChart, IBrush?>(nameof(DeadBrush));
-
-    public static readonly StyledProperty<IBrush?> KillBrushProperty = AvaloniaProperty.Register<LeadChart, IBrush?>(nameof(KillBrush));
-
-    public static readonly StyledProperty<IBrush?> DeathBrushProperty = AvaloniaProperty.Register<LeadChart, IBrush?>(nameof(DeathBrush));
+    public static readonly StyledProperty<string> ThousandsFormatProperty = AvaloniaProperty.Register<LeadChart, string>(nameof(ThousandsFormat), "{0}");
 
     public static readonly StyledProperty<IBrush?> OursBrushProperty = AvaloniaProperty.Register<LeadChart, IBrush?>(nameof(OursBrush));
 
     public static readonly StyledProperty<IBrush?> TheirsBrushProperty = AvaloniaProperty.Register<LeadChart, IBrush?>(nameof(TheirsBrush));
 
+    public static readonly StyledProperty<IBrush?> OursAreaBrushProperty = AvaloniaProperty.Register<LeadChart, IBrush?>(nameof(OursAreaBrush));
+
+    public static readonly StyledProperty<IBrush?> TheirsAreaBrushProperty = AvaloniaProperty.Register<LeadChart, IBrush?>(nameof(TheirsAreaBrush));
+
+    public static readonly StyledProperty<IBrush?> OursTagBrushProperty = AvaloniaProperty.Register<LeadChart, IBrush?>(nameof(OursTagBrush));
+
+    public static readonly StyledProperty<IBrush?> TheirsTagBrushProperty = AvaloniaProperty.Register<LeadChart, IBrush?>(nameof(TheirsTagBrush));
+
+    public static readonly StyledProperty<IBrush?> AverageBrushProperty = AvaloniaProperty.Register<LeadChart, IBrush?>(nameof(AverageBrush));
+
+    public static readonly StyledProperty<IBrush?> DeadBrushProperty = AvaloniaProperty.Register<LeadChart, IBrush?>(nameof(DeadBrush));
+
     public static readonly StyledProperty<IBrush?> GridBrushProperty = AvaloniaProperty.Register<LeadChart, IBrush?>(nameof(GridBrush));
 
     public static readonly StyledProperty<IBrush?> BaselineBrushProperty = AvaloniaProperty.Register<LeadChart, IBrush?>(nameof(BaselineBrush));
 
+    public static readonly StyledProperty<IBrush?> LabelBrushProperty = AvaloniaProperty.Register<LeadChart, IBrush?>(nameof(LabelBrush));
+
     public static readonly StyledProperty<IBrush?> MarkFillBrushProperty = AvaloniaProperty.Register<LeadChart, IBrush?>(nameof(MarkFillBrush));
+
+    public static readonly StyledProperty<IBrush?> MinuteBrushProperty = AvaloniaProperty.Register<LeadChart, IBrush?>(nameof(MinuteBrush));
+
+    public static readonly StyledProperty<IBrush?> RingBrushProperty = AvaloniaProperty.Register<LeadChart, IBrush?>(nameof(RingBrush));
+
+    public static readonly StyledProperty<int?> MinuteProperty =
+        AvaloniaProperty.Register<LeadChart, int?>(nameof(Minute), defaultBindingMode: BindingMode.TwoWay);
 
     static LeadChart()
     {
-        AffectsRender<LeadChart>(PointsProperty, DurationProperty, ScaleProperty, DeadSpansProperty, KillsProperty, DeathsProperty, ObjectivesProperty,
-            LineBrushProperty, AheadBrushProperty, BehindBrushProperty, DeadBrushProperty, KillBrushProperty, DeathBrushProperty, OursBrushProperty,
-            TheirsBrushProperty, GridBrushProperty, BaselineBrushProperty, MarkFillBrushProperty);
+        FocusableProperty.OverrideDefaultValue<LeadChart>(true);
+        AffectsRender<LeadChart>(PointsProperty, AverageProperty, DurationProperty, DeadSpansProperty, MidBossesProperty, TagsProperty, ShowsTurnProperty, GutterProperty, ThousandsFormatProperty, OursBrushProperty, TheirsBrushProperty, OursAreaBrushProperty, TheirsAreaBrushProperty, OursTagBrushProperty, TheirsTagBrushProperty, AverageBrushProperty, DeadBrushProperty, GridBrushProperty, BaselineBrushProperty, LabelBrushProperty, MarkFillBrushProperty, MinuteBrushProperty, RingBrushProperty, MinuteProperty,
+            TextElement.FontFamilyProperty, TextElement.FontSizeProperty);
     }
 
     public IReadOnlyList<LeadPoint>? Points
@@ -76,16 +91,16 @@ public sealed class LeadChart : Control
         set => SetValue(PointsProperty, value);
     }
 
+    public IReadOnlyList<LeadPoint>? Average
+    {
+        get => GetValue(AverageProperty);
+        set => SetValue(AverageProperty, value);
+    }
+
     public double Duration
     {
         get => GetValue(DurationProperty);
         set => SetValue(DurationProperty, value);
-    }
-
-    public double Scale
-    {
-        get => GetValue(ScaleProperty);
-        set => SetValue(ScaleProperty, value);
     }
 
     public IReadOnlyList<ChartSpan>? DeadSpans
@@ -94,58 +109,34 @@ public sealed class LeadChart : Control
         set => SetValue(DeadSpansProperty, value);
     }
 
-    public IReadOnlyList<double>? Kills
+    public IReadOnlyList<ChartMark>? MidBosses
     {
-        get => GetValue(KillsProperty);
-        set => SetValue(KillsProperty, value);
+        get => GetValue(MidBossesProperty);
+        set => SetValue(MidBossesProperty, value);
     }
 
-    public IReadOnlyList<double>? Deaths
+    public IReadOnlyList<ChartTag>? Tags
     {
-        get => GetValue(DeathsProperty);
-        set => SetValue(DeathsProperty, value);
+        get => GetValue(TagsProperty);
+        set => SetValue(TagsProperty, value);
     }
 
-    public IReadOnlyList<ChartMark>? Objectives
+    public bool ShowsTurn
     {
-        get => GetValue(ObjectivesProperty);
-        set => SetValue(ObjectivesProperty, value);
+        get => GetValue(ShowsTurnProperty);
+        set => SetValue(ShowsTurnProperty, value);
     }
 
-    public IBrush? LineBrush
+    public double Gutter
     {
-        get => GetValue(LineBrushProperty);
-        set => SetValue(LineBrushProperty, value);
+        get => GetValue(GutterProperty);
+        set => SetValue(GutterProperty, value);
     }
 
-    public IBrush? AheadBrush
+    public string ThousandsFormat
     {
-        get => GetValue(AheadBrushProperty);
-        set => SetValue(AheadBrushProperty, value);
-    }
-
-    public IBrush? BehindBrush
-    {
-        get => GetValue(BehindBrushProperty);
-        set => SetValue(BehindBrushProperty, value);
-    }
-
-    public IBrush? DeadBrush
-    {
-        get => GetValue(DeadBrushProperty);
-        set => SetValue(DeadBrushProperty, value);
-    }
-
-    public IBrush? KillBrush
-    {
-        get => GetValue(KillBrushProperty);
-        set => SetValue(KillBrushProperty, value);
-    }
-
-    public IBrush? DeathBrush
-    {
-        get => GetValue(DeathBrushProperty);
-        set => SetValue(DeathBrushProperty, value);
+        get => GetValue(ThousandsFormatProperty);
+        set => SetValue(ThousandsFormatProperty, value);
     }
 
     public IBrush? OursBrush
@@ -160,6 +151,42 @@ public sealed class LeadChart : Control
         set => SetValue(TheirsBrushProperty, value);
     }
 
+    public IBrush? OursAreaBrush
+    {
+        get => GetValue(OursAreaBrushProperty);
+        set => SetValue(OursAreaBrushProperty, value);
+    }
+
+    public IBrush? TheirsAreaBrush
+    {
+        get => GetValue(TheirsAreaBrushProperty);
+        set => SetValue(TheirsAreaBrushProperty, value);
+    }
+
+    public IBrush? OursTagBrush
+    {
+        get => GetValue(OursTagBrushProperty);
+        set => SetValue(OursTagBrushProperty, value);
+    }
+
+    public IBrush? TheirsTagBrush
+    {
+        get => GetValue(TheirsTagBrushProperty);
+        set => SetValue(TheirsTagBrushProperty, value);
+    }
+
+    public IBrush? AverageBrush
+    {
+        get => GetValue(AverageBrushProperty);
+        set => SetValue(AverageBrushProperty, value);
+    }
+
+    public IBrush? DeadBrush
+    {
+        get => GetValue(DeadBrushProperty);
+        set => SetValue(DeadBrushProperty, value);
+    }
+
     public IBrush? GridBrush
     {
         get => GetValue(GridBrushProperty);
@@ -172,45 +199,55 @@ public sealed class LeadChart : Control
         set => SetValue(BaselineBrushProperty, value);
     }
 
+    public IBrush? LabelBrush
+    {
+        get => GetValue(LabelBrushProperty);
+        set => SetValue(LabelBrushProperty, value);
+    }
+
     public IBrush? MarkFillBrush
     {
         get => GetValue(MarkFillBrushProperty);
         set => SetValue(MarkFillBrushProperty, value);
     }
 
-    internal static double ResolveScale(IReadOnlyList<LeadPoint>? points, double scale)
+    public IBrush? MinuteBrush
     {
-        if (ChartGeometry.IsNumber(scale) && scale > 0)
-        {
-            return scale;
-        }
-
-        var largest = (points ?? []).Select(point => Math.Abs(point.Lead)).Where(ChartGeometry.IsNumber).DefaultIfEmpty(0).Max();
-        return Math.Max(ScaleStep, Math.Ceiling(largest / ScaleStep) * ScaleStep);
+        get => GetValue(MinuteBrushProperty);
+        set => SetValue(MinuteBrushProperty, value);
     }
 
-    internal static double LeadAt(IReadOnlyList<LeadPoint> points, double seconds)
+    public IBrush? RingBrush
     {
-        if (points.Count == 0)
+        get => GetValue(RingBrushProperty);
+        set => SetValue(RingBrushProperty, value);
+    }
+
+    public int? Minute
+    {
+        get => GetValue(MinuteProperty);
+        set => SetValue(MinuteProperty, value);
+    }
+
+    internal static (double Low, double High, IReadOnlyList<double> Ticks) Scale(IEnumerable<double> values)
+    {
+        var numbers = values.Where(ChartGeometry.IsNumber).Append(0).ToList();
+        var (low, high) = (numbers.Min(), numbers.Max());
+        if (high - low < 1)
         {
-            return 0;
+            return (0, 1000, [0]);
         }
 
-        if (seconds <= points[0].Seconds)
+        var rough = (high - low) / 5;
+        var power = Math.Pow(10, Math.Floor(Math.Log10(rough)));
+        var step = _roundSteps.Select(factor => factor * power).First(candidate => candidate >= rough * 0.999);
+        var ticks = new List<double>();
+        for (var i = (int)Math.Ceiling(low / step); i * step <= high; i++)
         {
-            return points[0].Lead;
+            ticks.Add(i * step);
         }
 
-        for (var i = 1; i < points.Count; i++)
-        {
-            if (seconds <= points[i].Seconds)
-            {
-                var (from, to) = (points[i - 1], points[i]);
-                return to.Seconds <= from.Seconds ? to.Lead : from.Lead + ((to.Lead - from.Lead) * (seconds - from.Seconds) / (to.Seconds - from.Seconds));
-            }
-        }
-
-        return points[^1].Lead;
+        return (low, high, ticks);
     }
 
     internal static List<Point> WithCrossings(IReadOnlyList<Point> points, double baseline)
@@ -234,73 +271,272 @@ public sealed class LeadChart : Control
         return result;
     }
 
+    internal static double? LastCrossing(IReadOnlyList<Point> points, double baseline)
+    {
+        for (var i = points.Count - 1; i > 0; i--)
+        {
+            var (a, b) = (points[i - 1], points[i]);
+            if ((a.Y - baseline) * (b.Y - baseline) < 0)
+            {
+                return a.X + ((b.X - a.X) * (baseline - a.Y) / (b.Y - a.Y));
+            }
+        }
+
+        return null;
+    }
+
     internal static IReadOnlyList<Point> Side(IReadOnlyList<Point> crossed, double baseline, bool above) =>
         crossed.Select(point => new Point(point.X, above ? Math.Min(point.Y, baseline) : Math.Max(point.Y, baseline))).ToList();
 
-    internal static Point ToPoint(double seconds, double lead, double duration, double scale, Rect plot) =>
-        new(plot.Left + (duration <= 0 ? 0 : Math.Clamp(seconds / duration, 0, 1) * plot.Width),
-            plot.Top + (plot.Height / 2) - (Math.Clamp(lead / scale, -1, 1) * (plot.Height / 2)));
+    internal static IReadOnlyList<IReadOnlyList<Point>> Runs(IReadOnlyList<Point> crossed, double baseline, bool above)
+    {
+        var runs = new List<IReadOnlyList<Point>>();
+        var run = new List<Point>();
+        for (var i = 1; i < crossed.Count; i++)
+        {
+            var (from, to) = (crossed[i - 1], crossed[i]);
+            var isAbove = Math.Min(from.Y, to.Y) < baseline || (from.Y <= baseline && to.Y <= baseline);
+            if (isAbove == above)
+            {
+                if (run.Count == 0)
+                {
+                    run.Add(from);
+                }
 
-    internal static Rect Plot(Size size) =>
-        new(MarkRadius, LaneHeight + LaneSpacing + MarkRadius, Math.Max(0, size.Width - (2 * MarkRadius)),
-            Math.Max(0, size.Height - LaneHeight - LaneSpacing - (2 * MarkRadius)));
+                run.Add(to);
+            }
+            else if (run.Count > 0)
+            {
+                runs.Add(run);
+                run = [];
+            }
+        }
+
+        if (run.Count > 0)
+        {
+            runs.Add(run);
+        }
+
+        return runs;
+    }
+
+    internal static Rect? Place(Point at, Size size, bool above, Rect plot, IReadOnlyList<Rect> taken)
+    {
+        foreach (var side in new[] { above, !above })
+        {
+            var left = Math.Clamp(at.X - (size.Width / 2), plot.Left, Math.Max(plot.Left, plot.Right - size.Width));
+            var top = side ? at.Y - TagDistance - size.Height : at.Y + TagDistance;
+            var rect = new Rect(left, Math.Clamp(top, plot.Top, Math.Max(plot.Top, plot.Bottom - size.Height)), size.Width, size.Height);
+            if (!taken.Any(other => other.Inflate(2).Intersects(rect)) && !rect.Contains(at))
+            {
+                return rect;
+            }
+        }
+
+        return null;
+    }
+
+    internal static double? HeightAt(IReadOnlyList<Point> points, double x)
+    {
+        for (var i = 1; i < points.Count; i++)
+        {
+            var (a, b) = (points[i - 1], points[i]);
+            if (x >= a.X && x <= b.X)
+            {
+                return b.X <= a.X ? b.Y : a.Y + ((b.Y - a.Y) * (x - a.X) / (b.X - a.X));
+            }
+        }
+
+        return null;
+    }
+
+    protected override AutomationPeer OnCreateAutomationPeer() => new ControlAutomationPeer(this);
+
+    protected override void OnPointerMoved(PointerEventArgs e)
+    {
+        ArgumentNullException.ThrowIfNull(e);
+        base.OnPointerMoved(e);
+        var x = e.GetPosition(this).X;
+        Minute = x < Gutter || Duration <= 0 ? null : Timeline.Minute(Timeline.Seconds(x, Duration, Gutter, Bounds.Width), Duration);
+    }
+
+    protected override void OnPointerExited(PointerEventArgs e)
+    {
+        base.OnPointerExited(e);
+        Minute = null;
+    }
+
+    protected override void OnGotFocus(FocusChangedEventArgs e)
+    {
+        ArgumentNullException.ThrowIfNull(e);
+        base.OnGotFocus(e);
+        if (e.NavigationMethod is NavigationMethod.Tab or NavigationMethod.Directional && Duration > 0)
+        {
+            Minute ??= 0;
+        }
+    }
+
+    protected override void OnLostFocus(FocusChangedEventArgs e)
+    {
+        base.OnLostFocus(e);
+        Minute = null;
+    }
+
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        ArgumentNullException.ThrowIfNull(e);
+        base.OnKeyDown(e);
+        var last = Timeline.LastMinute(Duration);
+        int? wanted = e.Key switch
+        {
+            Key.Left => (Minute ?? last + 1) - 1,
+            Key.Right => (Minute ?? -1) + 1,
+            Key.Home => 0,
+            Key.End => last,
+            _ => null,
+        };
+        if (!e.Handled && e.KeyModifiers == KeyModifiers.None && Duration > 0 && wanted is { } minute)
+        {
+            Minute = Math.Clamp(minute, 0, last);
+            e.Handled = true;
+        }
+    }
 
     public override void Render(DrawingContext context)
     {
         ArgumentNullException.ThrowIfNull(context);
+        context.FillRectangle(Brushes.Transparent, new Rect(Bounds.Size));
         var renderScale = ChartGeometry.Scaling(this);
-        var plot = Plot(Bounds.Size);
-        var duration = Duration > 0 ? Duration : (Points is [.., var last] ? last.Seconds : 0);
-        var scale = ResolveScale(Points, Scale);
+        var points = Points ?? [];
+        var duration = Duration > 0 ? Duration : points is [.., var last] ? last.Seconds : 0;
+        var (low, high, ticks) = Scale(points.Concat(Average ?? []).Select(point => point.Lead));
+        var line = Text("0", LabelBrush).Height;
+        var tags = (Tags ?? []).Select(tag => (Tag: tag, Label: Text(tag.Text, tag.Value >= 0 ? OursBrush : TheirsBrush, FontWeight.SemiBold))).ToList();
+        var room = tags.Count == 0 ? DotRadius : line + (TagPadding / 2) + TagDistance + DotRadius;
+        var plot = new Rect(Gutter, 0, Math.Max(0, Bounds.Width - Gutter), Math.Max(0, Bounds.Height - line - TagPadding));
+        double Y(double value) => plot.Top + room + ((high - value) / (high - low) * Math.Max(0, plot.Height - (2 * room)));
+        double X(double seconds) => Timeline.X(seconds, duration, Gutter, Bounds.Width);
 
         foreach (var span in DeadSpans ?? [])
         {
-            var from = ToPoint(span.From, 0, duration, scale, plot).X;
-            var to = ToPoint(span.To, 0, duration, scale, plot).X;
-            context.FillRectangle(DeadBrush ?? Brushes.Transparent, ChartGeometry.Snap(new Rect(from, plot.Top, Math.Max(1, to - from), plot.Height), renderScale));
+            context.FillRectangle(DeadBrush ?? Brushes.Transparent, ChartGeometry.Snap(new Rect(X(span.From), plot.Top, Math.Max(1, X(span.To) - X(span.From)), plot.Height), renderScale));
+        }
+
+        var minute = Minute is { } chosen && duration > 0 ? new ChartSpan(chosen * 60, Math.Min(duration, (chosen + 1) * 60)) : null;
+        if (minute is not null)
+        {
+            context.FillRectangle(MinuteBrush ?? Brushes.Transparent, ChartGeometry.Snap(new Rect(X(minute.From), plot.Top, X(minute.To) - X(minute.From), plot.Height), renderScale));
         }
 
         var grid = ChartGeometry.Pen(GridBrush, 1, dashed: true);
-        foreach (var y in new[] { plot.Top, plot.Bottom })
+        foreach (var tick in ticks)
         {
-            var snapped = ChartGeometry.Snap(y, renderScale) + 0.5;
-            context.DrawLine(grid, new Point(plot.Left, snapped), new Point(plot.Right, snapped));
+            var y = ChartGeometry.Snap(Y(tick), renderScale) + 0.5;
+            if (tick != 0)
+            {
+                context.DrawLine(grid, new Point(plot.Left, y), new Point(plot.Right, y));
+            }
+
+            var label = Text(Label(tick), LabelBrush);
+            context.DrawText(label, new Point(Math.Max(0, Gutter - TagPadding - label.Width), y - (label.Height / 2)));
         }
 
-        var baseline = plot.Top + (plot.Height / 2);
-        var points = (Points ?? []).Select(point => ToPoint(point.Seconds, point.Lead, duration, scale, plot)).ToList();
-        if (points.Count > 1)
+        foreach (var boss in MidBosses ?? [])
         {
-            var crossed = WithCrossings(points, baseline);
-            context.DrawGeometry(AheadBrush, null, ChartGeometry.Area(Side(crossed, baseline, above: true), baseline));
-            context.DrawGeometry(BehindBrush, null, ChartGeometry.Area(Side(crossed, baseline, above: false), baseline));
+            var x = ChartGeometry.Snap(X(boss.Seconds), renderScale) + 0.5;
+            context.DrawLine(ChartGeometry.Pen(boss.Ours ? OursBrush : TheirsBrush, 1, dashed: true), new Point(x, plot.Top), new Point(x, plot.Bottom));
         }
 
-        var snappedBaseline = ChartGeometry.Snap(baseline, renderScale) + 0.5;
-        context.DrawLine(ChartGeometry.Pen(BaselineBrush, 1), new Point(plot.Left, snappedBaseline), new Point(plot.Right, snappedBaseline));
-        if (points.Count > 1)
+        var baseline = ChartGeometry.Snap(Y(0), renderScale) + 0.5;
+        var curve = ChartGeometry.Curve(points.Select(point => new Point(X(point.Seconds), Y(point.Lead))).ToList());
+        if (curve.Count > 1)
         {
-            context.DrawGeometry(null, ChartGeometry.Pen(LineBrush, 2), ChartGeometry.Line(points));
+            var crossed = WithCrossings(curve, baseline);
+            context.DrawGeometry(OursAreaBrush, null, ChartGeometry.Area(Side(crossed, baseline, above: true), baseline));
+            context.DrawGeometry(TheirsAreaBrush, null, ChartGeometry.Area(Side(crossed, baseline, above: false), baseline));
+            context.DrawLine(ChartGeometry.Pen(BaselineBrush, 1), new Point(plot.Left, baseline), new Point(plot.Right, baseline));
+            if (ShowsTurn && LastCrossing(curve, baseline) is { } turn)
+            {
+                var x = ChartGeometry.Snap(turn, renderScale) + 0.5;
+                context.DrawLine(ChartGeometry.Pen(BaselineBrush, 1, dashed: true), new Point(x, plot.Top), new Point(x, plot.Bottom));
+            }
+
+            if (Average is { Count: > 1 } average)
+            {
+                context.DrawGeometry(null, ChartGeometry.Pen(AverageBrush, 1.5, dashed: true),
+                    ChartGeometry.Line(ChartGeometry.Curve(average.Select(point => new Point(X(point.Seconds), Y(point.Lead))).ToList())));
+            }
+
+            foreach (var above in new[] { true, false })
+            {
+                foreach (var run in Runs(crossed, baseline, above))
+                {
+                    context.DrawGeometry(null, ChartGeometry.Pen(above ? OursBrush : TheirsBrush, 2.5), ChartGeometry.Line(run));
+                }
+            }
         }
 
-        var leads = Points ?? [];
-        DrawRings(context, Kills, KillBrush, leads, duration, scale, plot);
-        DrawRings(context, Deaths, DeathBrush, leads, duration, scale, plot);
-
-        foreach (var mark in Objectives ?? [])
+        if (minute is not null && X((minute.From + minute.To) / 2) is var middle && HeightAt(curve, middle) is { } height)
         {
-            var x = ToPoint(mark.Seconds, 0, duration, scale, plot).X;
-            var square = ChartGeometry.Snap(new Rect(x - (LaneHeight / 2), 0, LaneHeight, LaneHeight), renderScale);
-            context.FillRectangle((mark.Ours ? OursBrush : TheirsBrush) ?? Brushes.Transparent, square, 2);
+            context.DrawEllipse(height <= baseline ? OursBrush : TheirsBrush, null, new Point(middle, height), DotRadius, DotRadius);
+        }
+
+        DrawTags(context, tags, plot, X, Y);
+        DrawTimes(context, duration, plot, line);
+        if (RingBrush is not null)
+        {
+            context.DrawRectangle(null, ChartGeometry.Pen(RingBrush, RingThickness), new Rect(Bounds.Size).Inflate(RingThickness), TagPadding, TagPadding);
         }
     }
 
-    private void DrawRings(DrawingContext context, IReadOnlyList<double>? times, IBrush? stroke, IReadOnlyList<LeadPoint> leads, double duration, double scale, Rect plot)
+    private void DrawTags(DrawingContext context, List<(ChartTag Tag, FormattedText Label)> tags, Rect plot, Func<double, double> x, Func<double, double> y)
     {
-        var pen = ChartGeometry.Pen(stroke, 2);
-        foreach (var seconds in times ?? [])
+        var taken = new List<Rect>();
+        foreach (var (tag, label) in tags)
         {
-            context.DrawEllipse(MarkFillBrush, pen, ToPoint(seconds, LeadAt(leads, seconds), duration, scale, plot), MarkRadius, MarkRadius);
+            var at = new Point(x(tag.Seconds), y(tag.Value));
+            var brush = tag.Value >= 0 ? OursBrush : TheirsBrush;
+            context.DrawEllipse(MarkFillBrush, ChartGeometry.Pen(brush, 2), at, DotRadius, DotRadius);
+            var outward = taken.Count == 0 || !tags.TakeWhile(other => other.Tag != tag).Any(other => (other.Tag.Value >= 0) == (tag.Value >= 0));
+            if (Place(at, new Size(label.Width + (2 * TagPadding), label.Height + TagPadding), (tag.Value >= 0) == outward, plot, taken) is not { } rect)
+            {
+                continue;
+            }
+
+            taken.Add(rect);
+            context.DrawRectangle(tag.Value >= 0 ? OursTagBrush : TheirsTagBrush, ChartGeometry.Pen(brush, 1), rect.Deflate(0.5), TagPadding, TagPadding);
+            context.DrawText(label, new Point(rect.Left + TagPadding, rect.Top + (TagPadding / 2)));
         }
     }
+
+    private void DrawTimes(DrawingContext context, double duration, Rect plot, double line)
+    {
+        if (duration <= 0)
+        {
+            return;
+        }
+
+        var top = plot.Bottom + TagPadding;
+        var end = Text(Clock(duration), LabelBrush);
+        foreach (var at in Timeline.Ticks(duration, plot.Width, end.Width * 1.6))
+        {
+            var label = Text(Clock(at), LabelBrush);
+            var x = Timeline.X(at, duration, Gutter, Bounds.Width);
+            context.DrawText(label, new Point(at == 0 ? x : x - (label.Width / 2), top));
+        }
+
+        context.DrawText(end, new Point(plot.Right - end.Width, top));
+    }
+
+    private static string Clock(double seconds)
+    {
+        var time = TimeSpan.FromSeconds(seconds);
+        return time.ToString(time.TotalHours >= 1 ? @"h\:mm\:ss" : @"m\:ss", CultureInfo.InvariantCulture);
+    }
+
+    private string Label(double value) => Math.Abs(value) < 1000
+        ? value.ToString("N0", CultureInfo.CurrentCulture).Replace('-', '−')
+        : string.Format(CultureInfo.CurrentCulture, ThousandsFormat, (value / 1000).ToString("0.#", CultureInfo.CurrentCulture)).Replace('-', '−');
+
+    private FormattedText Text(string text, IBrush? brush, FontWeight weight = FontWeight.Normal) => ChartGeometry.Text(this, text, brush, weight);
 }

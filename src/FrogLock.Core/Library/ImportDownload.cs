@@ -111,7 +111,10 @@ public sealed class ImportDownload(
                 }
                 else
                 {
-                    entry = installed.WithFile(file, sets);
+                    var downloadApproves = ApprovedByDownload(report);
+                    var approved = new CheckApproval(inspections, report.Inspector).Execute(installed.Packages);
+                    entry = installed.WithFile(file, sets, approvedByDownload: downloadApproves,
+                        downloadApproves ? new HashSet<Sha256>(approved) { package } : approved);
                 }
 
                 library.Update(batch, entry);

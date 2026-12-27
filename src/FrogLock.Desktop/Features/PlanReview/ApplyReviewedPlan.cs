@@ -109,6 +109,19 @@ public sealed class ApplyReviewedPlan(ReviewedPlans plans, InstallationState ins
         await ForgetRetiredAsync(operation, selected, ports, cancellationToken).ConfigureAwait(false);
     }
 
+    internal async Task<Failure?> ApplyBeforeLaunchAsync(Operation operation, ProfilePlan plan, SelectedInstallation selected, InstallationPorts ports,
+        IProgress<OperationProgress> progress, CancellationToken cancellationToken)
+    {
+        var outcome = await ApplyAsync(operation, new ReviewedPlan(plan, GameClosedDeclared: false), selected, ports, progress, cancellationToken).ConfigureAwait(false);
+        if (FailureOf(outcome) is { } failure)
+        {
+            return failure;
+        }
+
+        await ForgetRetiredAsync(operation, selected, ports, cancellationToken).ConfigureAwait(false);
+        return null;
+    }
+
     private async Task ForgetRetiredAsync(Operation operation, SelectedInstallation selected, InstallationPorts ports, CancellationToken cancellationToken)
     {
         try

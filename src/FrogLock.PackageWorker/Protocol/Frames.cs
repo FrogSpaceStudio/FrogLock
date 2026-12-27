@@ -141,16 +141,41 @@ internal static class Frames
         return true;
     }
 
-    public static void WriteThumbnailResult(Stream output, ThumbnailResult result, ReadOnlySpan<byte> pixels)
+    public static bool TryReadPayload(Stream input, int declared, [NotNullWhen(true)] out byte[]? payload, out string error)
     {
-        var body = JsonSerializer.SerializeToUtf8Bytes(result, IpcJsonContext.Default.ThumbnailResult);
+        payload = null;
+        Span<byte> header = stackalloc byte[HeaderBytes];
+        if (!TryReadExactly(input, header))
+        {
+            error = "truncated-frame";
+            return false;
+        }
+
+        var length = BinaryPrimitives.ReadInt32LittleEndian(header);
+        if (length != declared)
+        {
+            error = "payload-length";
+            return false;
+        }
+
+        return TryReadBody(input, length, 0, IpcProtocol.MaxMediaPayloadBytes, out payload, out error);
+    }
+
+    public static void WriteThumbnailResult(Stream output, ThumbnailResult result, ReadOnlySpan<byte> pixels) =>
+        WriteAnswer(output, JsonSerializer.SerializeToUtf8Bytes(result, IpcJsonContext.Default.ThumbnailResult), pixels);
+
+    public static void WriteSoundResult(Stream output, SoundResult result, ReadOnlySpan<byte> pcm) =>
+        WriteAnswer(output, JsonSerializer.SerializeToUtf8Bytes(result, IpcJsonContext.Default.SoundResult), pcm);
+
+    private static void WriteAnswer(Stream output, ReadOnlySpan<byte> body, ReadOnlySpan<byte> payload)
+    {
         Span<byte> header = stackalloc byte[HeaderBytes];
         BinaryPrimitives.WriteInt32LittleEndian(header, body.Length);
         output.Write(header);
         output.Write(body);
-        BinaryPrimitives.WriteInt32LittleEndian(header, pixels.Length);
+        BinaryPrimitives.WriteInt32LittleEndian(header, payload.Length);
         output.Write(header);
-        output.Write(pixels);
+        output.Write(payload);
         output.Flush();
     }
 

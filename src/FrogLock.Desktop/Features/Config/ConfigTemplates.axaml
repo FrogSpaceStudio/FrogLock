@@ -1,0 +1,124 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:loc="using:FrogLock.Desktop.Localization"
+                    xmlns:config="using:FrogLock.Desktop.Features.Config"
+                    xmlns:controls="using:FrogLock.Desktop.Controls">
+  <DataTemplate x:Key="PageIcon" x:DataType="config:ConfigPage">
+    <Viewbox Classes="glyph">
+      <Path Classes.on="{Binding Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static config:ConfigPage.On}}"
+            Classes.performance="{Binding Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static config:ConfigPage.Performance}}"
+            Classes.interface="{Binding Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static config:ConfigPage.Interface}}"
+            Classes.network="{Binding Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static config:ConfigPage.Network}}"
+            Classes.sound="{Binding Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static config:ConfigPage.Sound}}"
+            Classes.mouse="{Binding Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static config:ConfigPage.Mouse}}"
+            Classes.camera="{Binding Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static config:ConfigPage.Camera}}"
+            Classes.view="{Binding Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static config:ConfigPage.EngineCamera}}"
+            Classes.shadows="{Binding Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static config:ConfigPage.EngineShadows}}"
+            Classes.lighting="{Binding Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static config:ConfigPage.EngineLighting}}"
+            Classes.combat="{Binding Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static config:ConfigPage.EngineCombat}}"
+            Classes.textures="{Binding Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static config:ConfigPage.EngineTextures}}"
+            Classes.world="{Binding Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static config:ConfigPage.EngineWorld}}"
+            Classes.menus="{Binding Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static config:ConfigPage.EngineMenus}}"
+            Classes.custom="{Binding Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static config:ConfigPage.Custom}}" />
+    </Viewbox>
+  </DataTemplate>
+
+  <DataTemplate x:Key="CommandPlate" x:DataType="config:CommandRow">
+    <Border Classes="plate command">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space3}">
+        <CheckBox Theme="{DynamicResource Switch}" Margin="{DynamicResource BareSwitchMargin}" VerticalAlignment="Center" IsEnabled="{Binding CanEdit}" IsChecked="{Binding IsOn}"
+                  AutomationProperties.Name="{Binding SwitchName}" />
+        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+          <WrapPanel Classes="names" ItemSpacing="{DynamicResource Space2}">
+            <TextBlock Classes="who" Text="{Binding Title}" />
+            <TextBlock Classes="code muted" VerticalAlignment="Center" Text="{Binding ShownName}" IsVisible="{Binding !IsCustom}" AutomationProperties.Name="{Binding Name}" />
+          </WrapPanel>
+          <TextBlock Classes="line muted" TextWrapping="Wrap" Text="{Binding What}" IsVisible="{Binding !IsCustom}" />
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space1}" IsVisible="{Binding Note, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <Panel AutomationProperties.AccessibilityView="Raw">
+              <Viewbox Classes="glyph small first-line" IsVisible="{Binding IsWrong}"><Path Data="{DynamicResource IconAlert}" /></Viewbox>
+              <Viewbox Classes="glyph small first-line" IsVisible="{Binding !IsWrong}"><Path Data="{DynamicResource IconInfo}" /></Viewbox>
+            </Panel>
+            <TextBlock Grid.Column="1" Classes="line strong" TextWrapping="Wrap" Text="{Binding Note}" AutomationProperties.LiveSetting="Assertive" />
+          </Grid>
+        </StackPanel>
+        <StackPanel Grid.Column="2" Width="{DynamicResource ColumnStatusWidth}" Spacing="{DynamicResource Space1}" VerticalAlignment="Center">
+          <ComboBox HorizontalAlignment="Stretch" IsVisible="{Binding HasOptions}" IsEnabled="{Binding CanEdit}" ItemsSource="{Binding Options}" SelectedItem="{Binding SelectedOption}"
+                    AutomationProperties.Name="{Binding ValueName}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="config:ValueOption">
+                <TextBlock Text="{Binding Text}" TextTrimming="CharacterEllipsis" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+          <TextBox Classes="value" IsVisible="{Binding !HasOptions}" IsEnabled="{Binding CanEdit}" Text="{Binding ValueText}" VerticalContentAlignment="Center"
+                   AutomationProperties.Name="{Binding ValueName}">
+            <TextBox.InnerRightContent>
+              <TextBlock Classes="legend" Margin="{DynamicResource CellPadding}" Text="{Binding Unit}" IsVisible="{Binding Unit, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </TextBox.InnerRightContent>
+          </TextBox>
+          <TextBlock Classes="context" HorizontalAlignment="Right" Text="{Binding StockText}" IsVisible="{Binding !IsCustom}" />
+          <Button Classes="see-all" HorizontalAlignment="Right" IsVisible="{Binding IsCustom}" IsEnabled="{Binding CanEdit}" Command="{Binding Remove}" CommandParameter="{Binding}"
+                  AutomationProperties.Name="{Binding RemoveName}" Content="{x:Static loc:Strings.Config_Remove}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+  </DataTemplate>
+
+  <DataTemplate x:Key="EngineOptions" x:DataType="config:EngineRow">
+    <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space1}">
+      <TextBox Classes="value" Width="{DynamicResource StatsStripLabelWidth}" VerticalContentAlignment="Center" IsVisible="{Binding ShowsField}" IsEnabled="{Binding CanEdit}"
+               Text="{Binding ValueText}" AutomationProperties.Name="{Binding ValueName}" />
+      <ListBox Classes="options" Theme="{DynamicResource OptionSwitch}" ItemsSource="{Binding Options}" SelectedItem="{Binding SelectedOption}" AutomationProperties.Name="{Binding Title}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="config:EngineOption">
+            <TextBlock Text="{Binding Text}" />
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </WrapPanel>
+  </DataTemplate>
+
+  <DataTemplate x:Key="EngineNote" x:DataType="config:EngineRow">
+    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space1}">
+      <Panel AutomationProperties.AccessibilityView="Raw">
+        <Viewbox Classes="glyph small first-line" IsVisible="{Binding IsWrong}"><Path Data="{DynamicResource IconAlert}" /></Viewbox>
+        <Viewbox Classes="glyph small first-line" IsVisible="{Binding !IsWrong}"><Path Data="{DynamicResource IconInfo}" /></Viewbox>
+      </Panel>
+      <TextBlock Name="SettingNote" Grid.Column="1" Classes="line strong" TextWrapping="Wrap" Text="{Binding Note}" AutomationProperties.LiveSetting="Polite" />
+    </Grid>
+  </DataTemplate>
+
+  <DataTemplate x:Key="EnginePlate" x:DataType="config:EngineRow">
+    <Border Classes="plate setting">
+      <StackPanel VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
+        <controls:BalancedColumns FitsContent="True" Spacing="{DynamicResource Space3}" RowSpacing="{DynamicResource Space1}">
+          <StackPanel Classes="names" VerticalAlignment="Center">
+            <TextBlock Classes="who" Text="{Binding Title}" />
+            <TextBlock Classes="code muted" Text="{Binding ShownName}" AutomationProperties.Name="{Binding Name}" />
+          </StackPanel>
+          <ContentControl HorizontalAlignment="Right" VerticalAlignment="Center" Content="{Binding}" ContentTemplate="{StaticResource EngineOptions}" />
+        </controls:BalancedColumns>
+        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource EngineNote}" IsVisible="{Binding Note, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+    </Border>
+  </DataTemplate>
+
+  <DataTemplate x:Key="AdvancedPlate" x:DataType="config:EngineRow">
+    <Border Classes="plate setting" Margin="{DynamicResource StatsRowGap}">
+      <StackPanel VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
+        <controls:BalancedColumns FitsContent="True" Spacing="{DynamicResource Space3}" RowSpacing="{DynamicResource Space1}">
+          <StackPanel VerticalAlignment="Center">
+            <WrapPanel ItemSpacing="{DynamicResource Space2}">
+              <TextBlock Classes="who" Text="{Binding Title}" IsVisible="{Binding HasTitle}" />
+              <TextBlock Classes="code" Classes.muted="{Binding HasTitle}" VerticalAlignment="Center" Text="{Binding ShownName}" AutomationProperties.Name="{Binding Name}" />
+            </WrapPanel>
+            <TextBlock Classes="line muted" TextWrapping="Wrap" Text="{Binding Context}" />
+          </StackPanel>
+          <ContentControl HorizontalAlignment="Right" VerticalAlignment="Center" Content="{Binding}" ContentTemplate="{StaticResource EngineOptions}" />
+        </controls:BalancedColumns>
+        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource EngineNote}" IsVisible="{Binding Note, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+    </Border>
+  </DataTemplate>
+</ResourceDictionary>

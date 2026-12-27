@@ -2,364 +2,450 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:loc="using:FrogLock.Desktop.Localization"
              xmlns:profiles="using:FrogLock.Desktop.Features.Profiles"
+             xmlns:stats="using:FrogLock.Desktop.Features.Stats"
+             xmlns:explore="using:FrogLock.Desktop.Features.Explore"
              xmlns:core="using:FrogLock.Core.Profiles"
              xmlns:controls="using:FrogLock.Desktop.Controls"
              xmlns:shell="using:FrogLock.Desktop.Shell"
              x:Class="FrogLock.Desktop.Features.Profiles.ProfilesView"
-             x:DataType="profiles:ProfilesViewModel">
+             x:DataType="profiles:ProfilesViewModel"
+             FontFamily="{DynamicResource StatsFamily}"
+             AutomationProperties.Name="{x:Static loc:Strings.Common_Profiles}">
   <UserControl.Styles>
-    <Style Selector="Grid#ProfileListArea">
-      <Setter Property="Grid.RowSpan" Value="2" />
+    <StyleInclude Source="avares://FrogLock.Desktop/Features/Stats/StatsStyles.axaml" />
+    <Style Selector="Panel#HeaderRow">
+      <Setter Property="Margin" Value="{DynamicResource StatsHeaderReserve}" />
     </Style>
-    <Style Selector="Border#DetailRegion">
-      <Setter Property="Grid.Column" Value="1" />
-      <Setter Property="Grid.RowSpan" Value="2" />
-      <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-      <Setter Property="BorderThickness" Value="{DynamicResource HairlineLeft}" />
-      <Setter Property="Padding" Value="{DynamicResource PaneInsetLeft}" />
+    <Style Selector="Panel#HeaderRow[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Margin" Value="0" />
     </Style>
-    <Style Selector="Grid#ProfileListArea[(shell|WindowLayout.Mode)=Medium], Grid#ProfileListArea[(shell|WindowLayout.Mode)=Narrow]">
-      <Setter Property="Grid.RowSpan" Value="1" />
-      <Setter Property="Grid.ColumnSpan" Value="2" />
-      <Setter Property="MaxHeight" Value="{DynamicResource ProfileListStackedHeight}" />
-    </Style>
-    <Style Selector="Border#DetailRegion[(shell|WindowLayout.Mode)=Medium], Border#DetailRegion[(shell|WindowLayout.Mode)=Narrow]">
-      <Setter Property="Grid.Row" Value="1" />
-      <Setter Property="Grid.RowSpan" Value="1" />
-      <Setter Property="Grid.Column" Value="0" />
-      <Setter Property="Grid.ColumnSpan" Value="2" />
-      <Setter Property="BorderThickness" Value="{DynamicResource HairlineTop}" />
-      <Setter Property="Padding" Value="{DynamicResource PaneInsetTop}" />
+    <Style Selector="Button#PrimaryButton /template/ Border#PART_FocusRing">
+      <Setter Property="BorderBrush" Value="{DynamicResource OnMediaFocusBrush}" />
     </Style>
     <Style Selector="ScrollViewer#PageScroll">
       <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
     </Style>
-    <Style Selector="ScrollViewer#PageScroll[(shell|WindowLayout.Mode)=Narrow]">
+    <Style Selector="ScrollViewer#PageScroll[(shell|WindowLayout.Mode)=Medium], ScrollViewer#PageScroll[(shell|WindowLayout.Mode)=Narrow]">
       <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+      <Setter Property="Padding" Value="{DynamicResource ScrollbarRoom}" />
     </Style>
-    <Style Selector="Panel#TabArea[(shell|WindowLayout.Mode)=Narrow]">
-      <Setter Property="MaxHeight" Value="{Binding $parent[ScrollViewer].Viewport.Height}" />
+    <Style Selector="ScrollViewer#DetailScroll">
+      <Setter Property="Grid.RowSpan" Value="2" />
+      <Setter Property="Grid.Column" Value="1" />
+      <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+      <Setter Property="Padding" Value="{DynamicResource ScrollbarRoom}" />
     </Style>
-    <Style Selector="TextBlock.note">
-      <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
-      <Setter Property="LineHeight" Value="{DynamicResource LineHeightMeta}" />
+    <Style Selector="ScrollViewer#DetailScroll[(shell|WindowLayout.Mode)=Medium], ScrollViewer#DetailScroll[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Grid.RowSpan" Value="1" />
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+      <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
+      <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="Border#ProfileListArea">
+      <Setter Property="Grid.RowSpan" Value="2" />
+    </Style>
+    <Style Selector="Border#ProfileListArea[(shell|WindowLayout.Mode)=Medium], Border#ProfileListArea[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Grid.RowSpan" Value="1" />
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+    <Style Selector="ScrollViewer#ListScroll">
+      <Setter Property="Margin" Value="{DynamicResource ProfileListOutset}" />
+      <Setter Property="Padding" Value="{DynamicResource ProfileListInset}" />
+    </Style>
+    <Style Selector="ScrollViewer#ListScroll[(shell|WindowLayout.Mode)=Medium], ScrollViewer#ListScroll[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="MaxHeight" Value="{DynamicResource ProfileListStackedHeight}" />
+    </Style>
+
+    <Style Selector="Border.media-plate TextBlock.strong">
+      <Setter Property="FontWeight" Value="ExtraBold" />
+    </Style>
+
+    <Style Selector="Border#ProfileBanner Button">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeLabel}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style Selector="Border.mod-card">
+      <Setter Property="Background" Value="{DynamicResource StatsRowBrush}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusStatsRow}" />
+      <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <Style Selector="ListBoxItem:pointerover Border.mod-card">
+      <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+    </Style>
+    <Style Selector="Border.mod-card.off controls|ImageSlot[HasImage=True]">
+      <Setter Property="Opacity" Value="{DynamicResource DimmedOpacity}" />
+    </Style>
+    <Style Selector="Border.mod-card.off TextBlock.who">
       <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
-      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="Panel.media">
+      <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+    </Style>
+    <Style Selector="Border.tile">
+      <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+    </Style>
+    <Style Selector="TextBlock.placeholder">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeStatsTitle}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.placeholder.small">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
     </Style>
   </UserControl.Styles>
+
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://FrogLock.Desktop/Features/Stats/StatsTemplates.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+
+      <ControlTheme x:Key="ModCards" TargetType="ListBox">
+        <Setter Property="ItemContainerTheme" Value="{StaticResource LibraryCardItem}" />
+        <Setter Property="ClipToBounds" Value="False" />
+        <Setter Property="KeyboardNavigation.TabNavigation" Value="Once" />
+        <Setter Property="ItemsPanel">
+          <ItemsPanelTemplate>
+            <controls:CardGridPanel ItemMinWidth="{DynamicResource ProfileModCardWidth}" ItemHeight="{DynamicResource ProfileModCardHeight}"
+                                    MediaRatio="{StaticResource CardMediaRatio}" MaxColumns="{x:Static explore:CatalogGrid.MaxColumns}"
+                                    Spacing="{DynamicResource Space3}" />
+          </ItemsPanelTemplate>
+        </Setter>
+        <Setter Property="Template">
+          <ControlTemplate>
+            <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+          </ControlTemplate>
+        </Setter>
+      </ControlTheme>
+
+      <DataTemplate x:Key="ModCard" x:DataType="profiles:ProfileMod">
+        <Border Classes="mod-card" Classes.off="{Binding !IsOn}">
+          <Grid RowDefinitions="Auto,*,Auto">
+            <Panel Classes="media">
+              <controls:ImageSlot Source="{Binding Thumbnail}" Ratio="{StaticResource CardMediaRatio}" AutomationProperties.AccessibilityView="Raw">
+                <Panel>
+                  <TextBlock Classes="placeholder" Text="{Binding Initials}" IsVisible="{Binding !IsSound}" />
+                  <Viewbox Classes="glyph large" HorizontalAlignment="Center" IsVisible="{Binding IsSound}"><Path Data="{DynamicResource IconNote}" /></Viewbox>
+                </Panel>
+              </controls:ImageSlot>
+            </Panel>
+            <TextBlock Grid.Row="1" Classes="who" Margin="{DynamicResource LibraryCardBodyPadding}" Text="{Binding Name}" />
+            <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto" Margin="{DynamicResource ProfileModFootPadding}">
+              <Border Width="{DynamicResource HeroHeadSize}" Height="{DynamicResource HeroHeadSize}" Margin="{DynamicResource IconGap}" VerticalAlignment="Center"
+                      IsVisible="{Binding Head, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <controls:ImageSlot Source="{Binding Head}" AutomationProperties.AccessibilityView="Raw"><Panel /></controls:ImageSlot>
+              </Border>
+              <TextBlock Grid.Column="1" Classes="context" VerticalAlignment="Center" Text="{Binding Tag}" IsVisible="{Binding !NeedsDecision}" />
+              <CheckBox Grid.Column="2" Theme="{DynamicResource Switch}" Margin="{DynamicResource BareSwitchMargin}"
+                        IsVisible="{Binding !NeedsDecision}" IsEnabled="{Binding CanSwitch}" IsChecked="{Binding IsOn}"
+                        AutomationProperties.Name="{Binding Name}" />
+              <Button Grid.Column="1" Grid.ColumnSpan="2" Theme="{DynamicResource FlatButton}" HorizontalAlignment="Right" IsVisible="{Binding NeedsDecision}"
+                      Command="{Binding $parent[UserControl].((profiles:ProfilesViewModel)DataContext).OpenModCommand}" CommandParameter="{Binding}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space1}">
+                  <Viewbox Classes="glyph small"><Path Classes="warn" Data="{DynamicResource IconTriangle}" /></Viewbox>
+                  <TextBlock Grid.Column="1" Classes="meta" Text="{Binding DecisionText}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                </Grid>
+              </Button>
+            </Grid>
+          </Grid>
+        </Border>
+      </DataTemplate>
+    </ResourceDictionary>
+  </UserControl.Resources>
 
   <UserControl.KeyBindings>
     <KeyBinding Gesture="Ctrl+N" Command="{Binding NewCommand}" />
     <KeyBinding Gesture="Ctrl+D" Command="{Binding DuplicateCommand}" />
-    <KeyBinding Gesture="Ctrl+S" Command="{Binding SaveRevisionCommand}" />
   </UserControl.KeyBindings>
 
-  <ScrollViewer Name="PageScroll" HorizontalScrollBarVisibility="Disabled">
-  <Grid RowDefinitions="Auto,*" RowSpacing="{DynamicResource Space4}">
-    <StackPanel Spacing="{DynamicResource Space3}">
-      <Grid Name="HeaderRow" Classes="screen-header" ColumnSpacing="{DynamicResource Space2}">
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="Auto" />
-          <ColumnDefinition Width="*" />
-          <ColumnDefinition Width="3*" MaxWidth="{StaticResource SearchWidth}" />
-          <ColumnDefinition Width="Auto" />
-        </Grid.ColumnDefinitions>
-        <TextBlock Classes="screen-title" Text="{x:Static loc:Strings.Common_Profiles}" VerticalAlignment="Center" Margin="{DynamicResource TitleGap}" />
+  <DockPanel>
+    <StackPanel DockPanel.Dock="Top" Spacing="{DynamicResource Space3}" Margin="{DynamicResource StatsHeaderGap}">
+      <Panel Name="HeaderRow" MinHeight="{DynamicResource BarHeight}">
         <TextBox Name="SearchBox"
-                 Grid.Column="2"
+                 HorizontalAlignment="Stretch"
+                 MaxWidth="{DynamicResource BarSearchMaxWidth}"
+                 MinHeight="{DynamicResource BarHeight}"
+                 VerticalContentAlignment="Center"
                  Text="{Binding Search}"
-                 PlaceholderText="{x:Static loc:Strings.Common_SearchByNameCtrlF}"
-                 AutomationProperties.Name="{x:Static loc:Strings.Profiles_SearchProfiles}" />
-        <Button Grid.Column="3" Content="{x:Static loc:Strings.Profiles_NewProfile}" Command="{Binding NewCommand}" AutomationProperties.Name="{x:Static loc:Strings.Profiles_NewProfileControlN}" />
-      </Grid>
-
-      <controls:Banner Tone="{Binding NoticeTone}"
+                 PlaceholderText="{x:Static loc:Strings.Profiles_SearchProfiles}"
+                 AutomationProperties.Name="{x:Static loc:Strings.Profiles_SearchProfiles}">
+          <TextBox.InnerLeftContent>
+            <Viewbox Classes="glyph small" Margin="{DynamicResource CellPadding}">
+              <Path Data="{DynamicResource IconSearch}" />
+            </Viewbox>
+          </TextBox.InnerLeftContent>
+        </TextBox>
+      </Panel>
+      <controls:Banner Tone="Warn"
                        Text="{Binding Notice}"
                        IsVisible="{Binding Notice, Converter={x:Static ObjectConverters.IsNotNull}}" />
     </StackPanel>
 
-    <Grid Name="Workspace" Grid.Row="1" ColumnSpacing="{DynamicResource Space4}" RowSpacing="{DynamicResource Space3}" RowDefinitions="Auto,*">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="{DynamicResource ProfileListWidth}" />
-        <ColumnDefinition Width="*" />
-      </Grid.ColumnDefinitions>
+    <ScrollViewer Name="PageScroll" HorizontalScrollBarVisibility="Disabled">
+      <Grid Name="Workspace" ColumnSpacing="{DynamicResource Space4}" RowSpacing="{DynamicResource Space4}" RowDefinitions="Auto,*">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="{DynamicResource ProfileListWidth}" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
 
-      <Grid Name="ProfileListArea" RowDefinitions="Auto,*" RowSpacing="{DynamicResource Space1}">
-        <ListBox Theme="{DynamicResource ChoiceList}"
-                 ItemsSource="{x:Static profiles:ProfilesViewModel.Orders}"
-                 SelectedItem="{Binding Order}"
-                 AutomationProperties.Name="{x:Static loc:Strings.Profiles_ProfileListOrder}">
-          <ListBox.ItemTemplate>
-            <DataTemplate x:DataType="profiles:ProfileOrder">
-              <TextBlock Text="{Binding Text}" />
-            </DataTemplate>
-          </ListBox.ItemTemplate>
-        </ListBox>
-        <controls:DenseList Name="ProfilesList"
-                            Grid.Row="1"
-                            ItemsSource="{Binding Rows}"
-                            SelectedItem="{Binding SelectedRow}"
-                            AutomationProperties.Name="{x:Static loc:Strings.Common_Profiles}">
-          <controls:DenseList.Styles>
-            <Style Selector="ListBoxItem" x:DataType="profiles:ProfileRow">
-              <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
-            </Style>
-          </controls:DenseList.Styles>
-          <controls:DenseList.ItemTemplate>
-            <DataTemplate x:DataType="profiles:ProfileRow">
-              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space2}">
-                <TextBlock Classes="row" Text="{Binding Name}" VerticalAlignment="Center" />
-                <controls:StatusPill Grid.Column="1" Kind="{Binding Kind}" Text="{Binding ShortText}" />
-              </Grid>
-            </DataTemplate>
-          </controls:DenseList.ItemTemplate>
-        </controls:DenseList>
-      </Grid>
-
-      <Border Name="DetailRegion">
-        <Panel>
-          <TextBlock Classes="body" Foreground="{DynamicResource TextSecondaryBrush}" Text="{x:Static loc:Strings.Profiles_ChooseAProfileFromThe}"
-                     IsVisible="{Binding !HasSelection}" />
-          <Grid RowDefinitions="Auto,Auto,*" RowSpacing="{DynamicResource Space4}" IsVisible="{Binding HasSelection}">
-            <StackPanel Spacing="{DynamicResource Space3}">
-              <StackPanel Spacing="{DynamicResource Space2}">
-                <ContentControl Theme="{DynamicResource FocusableText}" HorizontalAlignment="Left" AutomationProperties.Name="{Binding Title}" IsVisible="{Binding !IsEditingName}">
-                  <TextBlock Classes="panel-title" Text="{Binding Title}" TextWrapping="Wrap" />
-                </ContentControl>
-                <StackPanel Spacing="{DynamicResource Space1}" IsVisible="{Binding IsEditingName}">
-                  <TextBlock Classes="label" Text="{x:Static loc:Strings.Profiles_ProfileName}" />
-                  <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
-                    <TextBox Name="NameBox" Text="{Binding EditingName}" MaxLength="{x:Static core:Profile.MaxNameLength}"
-                             Width="{DynamicResource SearchWidth}" AutomationProperties.Name="{x:Static loc:Strings.Profiles_ProfileName}" />
-                    <Button Content="{Binding NameAction}" Command="{Binding ConfirmNameCommand}" />
-                    <Button Content="{x:Static loc:Strings.Common_Cancel}" Command="{Binding CancelEditingCommand}" />
-                  </WrapPanel>
-                  <controls:CapabilityNotice Reason="{Binding NameError}" IsVisible="{Binding NameError, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                </StackPanel>
-                <StackPanel Name="Facts" Spacing="{DynamicResource Space1}">
-                  <controls:StatusPill Classes="wrap" HorizontalAlignment="Left" Kind="Applied" Text="{Binding FactsSummary}" IsVisible="{Binding FactsCoincide}" />
-                  <controls:StatusPill Classes="wrap" HorizontalAlignment="Left" Kind="{Binding ChoiceKind}" Text="{Binding ChoiceLine}" IsVisible="{Binding !FactsCoincide}" />
-                  <controls:StatusPill Classes="wrap" HorizontalAlignment="Left" Kind="{Binding InGameKind}" Text="{Binding InGameLine}" IsVisible="{Binding !FactsCoincide}" />
-                </StackPanel>
-              </StackPanel>
-
-              <StackPanel Spacing="{DynamicResource Space2}">
-                <TextBlock Classes="body" MaxWidth="{DynamicResource ProseMaxWidth}" HorizontalAlignment="Left" Text="{Binding ActivationText}"
-                           IsVisible="{Binding ActivationText, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                <DockPanel>
-                <StackPanel DockPanel.Dock="Right" Spacing="{DynamicResource Space1}" Margin="{DynamicResource ChevronGap}" MaxWidth="{DynamicResource ReasonMaxWidth}">
-                  <Button HorizontalAlignment="Right" Classes="destructive" Content="{x:Static loc:Strings.Profiles_Delete}" Command="{Binding StartDeleteCommand}"
-                          AutomationProperties.Name="{x:Static loc:Strings.Profiles_DeleteProfileDelete}" />
-                  <TextBlock Classes="note" TextAlignment="Right" Text="{Binding DeleteReason}"
-                             IsVisible="{Binding DeleteReason, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                </StackPanel>
-                <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
-                  <Button Name="PrimaryButton" Classes.accent="{Binding !IsConfirmingDelete}" Command="{Binding PrimaryCommand}" AutomationProperties.Name="{Binding PrimaryText}"
-                          IsVisible="{Binding ShowsPrimary}">
-                    <TextBlock Text="{Binding PrimaryText}" TextTrimming="CharacterEllipsis" />
-                  </Button>
-                  <Button Content="{x:Static loc:Strings.Profiles_Duplicate}" Command="{Binding DuplicateCommand}" AutomationProperties.Name="{x:Static loc:Strings.Profiles_DuplicateControlD}" />
-                  <Button Content="{x:Static loc:Strings.Profiles_Rename}" Command="{Binding StartRenameCommand}" AutomationProperties.Name="{x:Static loc:Strings.Profiles_RenameF2}" />
-                </WrapPanel>
-                </DockPanel>
-                <TextBlock Classes="note" Text="{Binding PrimaryReason}" IsVisible="{Binding !CanPrimary}" />
-              </StackPanel>
-
-              <Border Name="DeleteRegion" Classes="tray" IsVisible="{Binding IsConfirmingDelete}">
-                <StackPanel Spacing="{DynamicResource Space2}">
-                  <ContentControl Theme="{DynamicResource FocusableText}" AutomationProperties.Name="{Binding DeleteText}">
-                    <TextBlock Classes="body" Text="{Binding DeleteText}" />
-                  </ContentControl>
-                  <StackPanel Spacing="{DynamicResource Space1}" IsVisible="{Binding NeedsSuccessor}">
-                    <TextBlock Classes="label" Text="{x:Static loc:Strings.Profiles_ProfileThatTakesOverAs}" />
-                    <controls:DenseList ItemsSource="{Binding Successors}"
-                                        SelectedItem="{Binding Successor}"
-                                        MaxHeight="{DynamicResource CandidateListMaxHeight}"
-                                        AutomationProperties.Name="{x:Static loc:Strings.Profiles_ProfileThatTakesOverAs}">
-                      <controls:DenseList.Styles>
-                        <Style Selector="ListBoxItem" x:DataType="core:Profile">
-                          <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
-                        </Style>
-                      </controls:DenseList.Styles>
-                      <controls:DenseList.ItemTemplate>
-                        <DataTemplate x:DataType="core:Profile">
-                          <TextBlock Classes="row" Text="{Binding Name}" VerticalAlignment="Center" />
-                        </DataTemplate>
-                      </controls:DenseList.ItemTemplate>
-                    </controls:DenseList>
-                  </StackPanel>
-                  <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}" HorizontalAlignment="Right">
-                    <Button Content="{x:Static loc:Strings.Common_Cancel}" Command="{Binding CancelDeleteCommand}" />
-                    <Button Classes="danger" Content="{Binding Title, Converter={x:Static loc:Formatted.Text}, ConverterParameter={x:Static loc:Strings.Profiles_DeleteNamed}}" Command="{Binding ConfirmDeleteCommand}" />
-                  </WrapPanel>
-                </StackPanel>
-              </Border>
-            </StackPanel>
-
-            <ListBox Grid.Row="1"
-                     Theme="{DynamicResource ChoiceList}"
-                     ItemsSource="{x:Static profiles:ProfilesViewModel.Tabs}"
-                     SelectedItem="{Binding SelectedTab}"
-                     AutomationProperties.Name="{x:Static loc:Strings.Profiles_ProfileTabs}">
-              <ListBox.ItemTemplate>
-                <DataTemplate x:DataType="profiles:ProfileTab">
-                  <TextBlock Text="{Binding Text}" />
-                </DataTemplate>
-              </ListBox.ItemTemplate>
-            </ListBox>
-
-            <Panel Name="TabArea" Grid.Row="2">
-              <Grid RowDefinitions="Auto,*" RowSpacing="{DynamicResource Space2}" IsVisible="{Binding IsContentTab}">
-                <TextBlock Classes="note" Text="{x:Static loc:Strings.Profiles_WhatThisProfileChoosesNow}" />
-                <controls:DenseList Grid.Row="1" ItemsSource="{Binding Content}" AutomationProperties.Name="{x:Static loc:Strings.Profiles_ProfileContents}"
-                                    IsVisible="{Binding HasContent}">
-                  <controls:DenseList.Styles>
-                    <Style Selector="ListBoxItem" x:DataType="profiles:ContentRow">
-                      <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+        <Border Name="ProfileListArea" Classes="card" VerticalAlignment="Top">
+          <Grid RowDefinitions="Auto,*,Auto" RowSpacing="{DynamicResource Space3}">
+            <WrapPanel ItemSpacing="{DynamicResource Space2}">
+              <TextBlock Classes="block-title" Text="{Binding ListTitle}" />
+              <TextBlock Classes="sub" VerticalAlignment="Bottom" Text="{x:Static loc:Strings.Profiles_ListHint}" />
+            </WrapPanel>
+            <ScrollViewer Name="ListScroll" Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+              <Panel>
+                <ListBox Name="ProfilesList" Theme="{StaticResource PlateList}" SelectionMode="Single" ItemsSource="{Binding Rows}" SelectedItem="{Binding SelectedRow}"
+                         AutomationProperties.Name="{x:Static loc:Strings.Common_Profiles}">
+                  <ListBox.Styles>
+                    <Style Selector="ListBoxItem" x:DataType="profiles:ProfileItem">
+                      <Setter Property="AutomationProperties.Name" Value="{Binding Spoken}" />
+                      <Setter Property="Padding" Value="{DynamicResource ProfileRowPadding}" />
                     </Style>
-                  </controls:DenseList.Styles>
-                  <controls:DenseList.Header>
-                    <DockPanel>
-                      <TextBlock DockPanel.Dock="Left" Width="{DynamicResource ColumnSizeWidth}" Text="{x:Static loc:Strings.Common_Position}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
-                      <TextBlock Text="{x:Static loc:Strings.Common_Name}" VerticalAlignment="Center" />
-                    </DockPanel>
-                  </controls:DenseList.Header>
-                  <controls:DenseList.ItemTemplate>
-                    <DataTemplate x:DataType="profiles:ContentRow">
-                      <DockPanel>
-                        <TextBlock DockPanel.Dock="Left" Classes="mono" Width="{DynamicResource ColumnSizeWidth}" Text="{Binding Position}"
-                                   VerticalAlignment="Center" />
-                        <TextBlock Classes="row" Text="{Binding Name}" VerticalAlignment="Center" />
-                      </DockPanel>
-                    </DataTemplate>
-                  </controls:DenseList.ItemTemplate>
-                </controls:DenseList>
-                <controls:EmptyState Grid.Row="1" VerticalAlignment="Top" IsVisible="{Binding !HasContent}"
-                                     Text="{x:Static loc:Strings.Profiles_ThisProfileDoesNotChoose}" />
-              </Grid>
-
-              <Grid RowDefinitions="Auto,*,Auto" RowSpacing="{DynamicResource Space2}" IsVisible="{Binding IsHistoryTab}">
-                <StackPanel Spacing="{DynamicResource Space1}">
-                  <TextBlock Classes="label" Text="{x:Static loc:Strings.Profiles_RevisionNoteOptional}" />
-                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space2}">
-                    <TextBox Text="{Binding RevisionNote}" AutomationProperties.Name="{x:Static loc:Strings.Profiles_RevisionNoteOptional2}" />
-                    <Button Grid.Column="1" Content="{x:Static loc:Strings.Profiles_SaveRevision}" Command="{Binding SaveRevisionCommand}"
-                            AutomationProperties.Name="{x:Static loc:Strings.Profiles_SaveRevisionControlS}" />
-                  </Grid>
-                </StackPanel>
-                <controls:DenseList Grid.Row="1" ItemsSource="{Binding History}" SelectedItem="{Binding SelectedRevision}"
-                                    AutomationProperties.Name="{x:Static loc:Strings.Profiles_RevisionHistory}" IsVisible="{Binding HasHistory}">
-                  <controls:DenseList.Styles>
-                    <Style Selector="ListBoxItem" x:DataType="profiles:RevisionRow">
-                      <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
-                    </Style>
-                  </controls:DenseList.Styles>
-                  <controls:DenseList.Header>
-                    <DockPanel>
-                      <TextBlock DockPanel.Dock="Left" Width="{DynamicResource RevisionColumnWidth}" Text="{x:Static loc:Strings.Profiles_Revision2}" VerticalAlignment="Center" />
-                      <TextBlock DockPanel.Dock="Right" Width="{DynamicResource ColumnSizeWidth}" Text="{x:Static loc:Strings.Profiles_Mods}" TextAlignment="Right" VerticalAlignment="Center" />
-                      <TextBlock Text="{x:Static loc:Strings.Common_Source}" Padding="{DynamicResource CellPadding}" VerticalAlignment="Center" />
-                    </DockPanel>
-                  </controls:DenseList.Header>
-                  <controls:DenseList.ItemTemplate>
-                    <DataTemplate x:DataType="profiles:RevisionRow">
-                      <DockPanel>
-                        <StackPanel DockPanel.Dock="Left" Width="{DynamicResource RevisionColumnWidth}" Orientation="Horizontal" Spacing="{DynamicResource Space2}">
-                          <TextBlock Classes="row" Text="{Binding Title}" VerticalAlignment="Center" />
-                          <TextBlock Classes="mono" Text="{Binding When}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
-                        </StackPanel>
-                        <TextBlock DockPanel.Dock="Right" Classes="mono" Width="{DynamicResource ColumnSizeWidth}" Text="{Binding Count}"
-                                   TextAlignment="Right" VerticalAlignment="Center" />
-                        <TextBlock Classes="row" Text="{Binding Origin}" Padding="{DynamicResource CellPadding}" VerticalAlignment="Center" />
-                      </DockPanel>
-                    </DataTemplate>
-                  </controls:DenseList.ItemTemplate>
-                </controls:DenseList>
-                <controls:EmptyState Grid.Row="1" VerticalAlignment="Top" IsVisible="{Binding !HasHistory}"
-                                     Text="{x:Static loc:Strings.Profiles_NoRevisionsYetTheyAre}" />
-                <StackPanel Name="RevertFoot" Grid.Row="2" Spacing="{DynamicResource Space2}" IsVisible="{Binding HasHistory}">
-                  <Border Classes="rule" />
-                  <TextBlock Classes="note" Text="{x:Static loc:Strings.Profiles_ChooseARevision}"
-                             IsVisible="{Binding SelectedRevision, Converter={x:Static ObjectConverters.IsNull}}" />
-                  <StackPanel Spacing="{DynamicResource Space2}" IsVisible="{Binding SelectedRevision, Converter={x:Static ObjectConverters.IsNotNull}}">
-                    <TextBlock Classes="note" Text="{x:Static loc:Strings.Profiles_GoingBackToARevision}" />
-                    <Button Content="{Binding RevertText}" Command="{Binding RevertCommand}" HorizontalAlignment="Left" />
-                  </StackPanel>
-                </StackPanel>
-              </Grid>
-
-              <ScrollViewer HorizontalScrollBarVisibility="Disabled" IsVisible="{Binding IsCompareTab}">
-                <StackPanel Spacing="{DynamicResource Space3}" Margin="{DynamicResource ScrollbarRoom}">
-                  <Grid ColumnDefinitions="*,*" ColumnSpacing="{DynamicResource Space4}">
-                    <StackPanel Spacing="{DynamicResource Space1}">
-                      <TextBlock Classes="field-label" Text="{x:Static loc:Strings.Profiles_Before}" />
-                      <controls:DenseList ItemsSource="{Binding CompareSides}" SelectedItem="{Binding CompareBefore}"
-                                          MaxHeight="{DynamicResource CandidateListMaxHeight}" AutomationProperties.Name="{x:Static loc:Strings.Profiles_CompareBefore}">
-                        <controls:DenseList.Styles>
-                          <Style Selector="ListBoxItem" x:DataType="profiles:CompareSide">
-                            <Setter Property="AutomationProperties.Name" Value="{Binding Text}" />
-                          </Style>
-                        </controls:DenseList.Styles>
-                        <controls:DenseList.ItemTemplate>
-                          <DataTemplate x:DataType="profiles:CompareSide">
-                            <TextBlock Classes="row" Text="{Binding Text}" VerticalAlignment="Center" />
-                          </DataTemplate>
-                        </controls:DenseList.ItemTemplate>
-                      </controls:DenseList>
-                    </StackPanel>
-                    <StackPanel Grid.Column="1" Spacing="{DynamicResource Space1}">
-                      <TextBlock Classes="field-label" Text="{x:Static loc:Strings.Profiles_After}" />
-                      <controls:DenseList ItemsSource="{Binding CompareSides}" SelectedItem="{Binding CompareAfter}"
-                                          MaxHeight="{DynamicResource CandidateListMaxHeight}" AutomationProperties.Name="{x:Static loc:Strings.Profiles_CompareAfter}">
-                        <controls:DenseList.Styles>
-                          <Style Selector="ListBoxItem" x:DataType="profiles:CompareSide">
-                            <Setter Property="AutomationProperties.Name" Value="{Binding Text}" />
-                          </Style>
-                        </controls:DenseList.Styles>
-                        <controls:DenseList.ItemTemplate>
-                          <DataTemplate x:DataType="profiles:CompareSide">
-                            <TextBlock Classes="row" Text="{Binding Text}" VerticalAlignment="Center" />
-                          </DataTemplate>
-                        </controls:DenseList.ItemTemplate>
-                      </controls:DenseList>
-                    </StackPanel>
-                  </Grid>
-                  <Border Classes="rule" />
-                  <ContentControl Theme="{DynamicResource FocusableText}" AutomationProperties.Name="{Binding DiffSummary}">
-                    <TextBlock Classes="body" Text="{Binding DiffSummary}" />
-                  </ContentControl>
-                  <ItemsControl ItemsSource="{Binding Diff}">
-                    <ItemsControl.ItemTemplate>
-                      <DataTemplate x:DataType="profiles:DiffGroup">
-                        <StackPanel Spacing="{DynamicResource Space1}" Margin="{DynamicResource GroupGap}">
-                          <ContentControl Theme="{DynamicResource FocusableText}" AutomationProperties.Name="{Binding Heading}">
-                            <TextBlock Classes="label" Text="{Binding Heading}" />
-                          </ContentControl>
-                          <ItemsControl ItemsSource="{Binding Lines}">
+                  </ListBox.Styles>
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="profiles:ProfileItem">
+                      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Space3}">
+                        <Border Width="{DynamicResource ProfileTileSize}" Height="{DynamicResource ProfileTileSize}" CornerRadius="{DynamicResource RadiusPanel}"
+                                ClipToBounds="True" AutomationProperties.AccessibilityView="Raw">
+                          <ItemsControl ItemsSource="{Binding Tiles}">
+                            <ItemsControl.ItemsPanel>
+                              <ItemsPanelTemplate>
+                                <UniformGrid Columns="{Binding TileColumns}" Rows="{Binding TileRows}" ColumnSpacing="{DynamicResource ProfileTileGap}" RowSpacing="{DynamicResource ProfileTileGap}" />
+                              </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
-                              <DataTemplate x:DataType="profiles:DiffRow">
-                                <DockPanel Height="{DynamicResource RowHeight}">
-                                  <TextBlock DockPanel.Dock="Right" Classes="mono" Text="{Binding Positions}" VerticalAlignment="Center"
-                                             Foreground="{DynamicResource TextSecondaryBrush}" />
-                                  <TextBlock Classes="row" Text="{Binding Name}" VerticalAlignment="Center" />
-                                </DockPanel>
+                              <DataTemplate x:DataType="profiles:ProfileTile">
+                                <Border Classes="tile">
+                                  <controls:ImageSlot Source="{Binding Image}"><TextBlock Classes="placeholder small" Text="{Binding Initials}" /></controls:ImageSlot>
+                                </Border>
                               </DataTemplate>
                             </ItemsControl.ItemTemplate>
                           </ItemsControl>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                          <TextBlock Classes="who" Text="{Binding Name}" />
+                          <TextBlock Classes="context" Text="{Binding Context}" />
                         </StackPanel>
+                        <Border Grid.Column="2" Classes="tag soft" IsVisible="{Binding HasTag}">
+                          <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                            <Viewbox Classes="glyph small brand" IsVisible="{Binding !IsPending}"><Path Data="{DynamicResource IconCheck}" /></Viewbox>
+                            <Viewbox Classes="glyph small" IsVisible="{Binding IsPending}"><Path Data="{DynamicResource IconArrow}" /></Viewbox>
+                            <TextBlock Text="{Binding Tag}" VerticalAlignment="Center" />
+                          </StackPanel>
+                        </Border>
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock Classes="sub" Text="{Binding ListEmptyText}" IsVisible="{Binding ListEmptyText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              </Panel>
+            </ScrollViewer>
+            <StackPanel Grid.Row="2" Spacing="{DynamicResource Space3}">
+              <Button Name="NewButton" HorizontalAlignment="Stretch" MinHeight="{DynamicResource BarHeight}" Command="{Binding NewCommand}"
+                      AutomationProperties.Name="{x:Static loc:Strings.Profiles_NewProfileControlN}" IsVisible="{Binding !IsNamingNew}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="{DynamicResource Space2}">
+                  <Viewbox Classes="glyph small"><Path Data="{DynamicResource IconPlus}" /></Viewbox>
+                  <TextBlock Text="{x:Static loc:Strings.Profiles_NewProfile}" VerticalAlignment="Center" />
+                </StackPanel>
+              </Button>
+              <StackPanel Name="NewNameRegion" Spacing="{DynamicResource Space2}" IsVisible="{Binding IsNamingNew}">
+                <TextBlock Classes="label" Text="{x:Static loc:Strings.Profiles_ProfileName}" />
+                <TextBox Name="NewNameBox" Text="{Binding EditingName}" MaxLength="{x:Static core:Profile.MaxNameLength}"
+                         AutomationProperties.Name="{x:Static loc:Strings.Profiles_ProfileName}" />
+                <controls:CapabilityNotice Reason="{Binding NameError}" IsVisible="{Binding NameError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+                  <Button Content="{Binding NameAction}" Command="{Binding ConfirmNameCommand}" />
+                  <Button Content="{x:Static loc:Strings.Common_Cancel}" Command="{Binding CancelEditingCommand}" />
+                </WrapPanel>
+              </StackPanel>
+              <DockPanel Classes="note">
+                <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconPencil}" /></Viewbox>
+                <TextBlock Text="{x:Static loc:Strings.Profiles_WhatAProfileIs}" />
+              </DockPanel>
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <ScrollViewer Name="DetailScroll" HorizontalScrollBarVisibility="Disabled">
+          <Border Name="DetailRegion" Classes="card" VerticalAlignment="Top" IsVisible="{Binding HasSelection}">
+            <StackPanel Spacing="{DynamicResource Space4}">
+              <Border Name="ProfileBanner" CornerRadius="{DynamicResource RadiusStatsRow}" Background="{DynamicResource StatsBannerBrush}" ClipToBounds="True">
+                <Panel>
+                  <ItemsControl ItemsSource="{Binding Cover}" HorizontalAlignment="Right" Width="{DynamicResource ProfileCoverWidth}" Margin="{DynamicResource ProfileCoverOutset}"
+                                AutomationProperties.AccessibilityView="Raw">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <UniformGrid Rows="1" ColumnSpacing="{DynamicResource Space1}" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="controls:ThumbnailSource">
+                        <Border ClipToBounds="True" RenderTransform="skewX(-9deg)">
+                          <controls:ImageSlot Source="{Binding}" RenderTransform="skewX(9deg) scale(1.38)"><Panel /></controls:ImageSlot>
+                        </Border>
                       </DataTemplate>
                     </ItemsControl.ItemTemplate>
                   </ItemsControl>
-                </StackPanel>
-              </ScrollViewer>
+                  <Border Background="{DynamicResource ProfileVeilBrush}" />
+                  <StackPanel Spacing="{DynamicResource Space2}" Margin="{DynamicResource ProfileBannerInset}">
+                    <Border Classes="media-plate" HorizontalAlignment="Left">
+                      <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                        <Viewbox Classes="glyph small on-media" IsVisible="{Binding SelectedRow.IsPending, FallbackValue=False}"><Path Data="{DynamicResource IconArrow}" /></Viewbox>
+                        <Viewbox Classes="glyph small on-media" IsVisible="{Binding SelectedRow.IsSettled, FallbackValue=False}"><Path Data="{DynamicResource IconCheck}" /></Viewbox>
+                        <Viewbox Classes="glyph small on-media" IsVisible="{Binding !SelectedRow.HasTag, FallbackValue=False}"><Path Data="{DynamicResource IconDot}" /></Viewbox>
+                        <TextBlock Classes="strong" Text="{Binding SelectedRow.Tag, FallbackValue=''}" VerticalAlignment="Center" />
+                      </StackPanel>
+                    </Border>
+                    <StackPanel Spacing="{DynamicResource Space1}">
+                      <TextBlock Name="ProfileName" Classes="hero-name on-media" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" Text="{Binding SelectedRow.Name, FallbackValue=''}"
+                                 IsVisible="{Binding !IsNamingSelected}" />
+                      <StackPanel Name="NameRegion" Spacing="{DynamicResource Space2}" IsVisible="{Binding IsNamingSelected}">
+                        <TextBlock Classes="label on-media" Text="{x:Static loc:Strings.Profiles_ProfileName}" />
+                        <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+                          <TextBox Name="NameBox" Text="{Binding EditingName}" MaxLength="{x:Static core:Profile.MaxNameLength}"
+                                   Width="{DynamicResource SearchWidth}" AutomationProperties.Name="{x:Static loc:Strings.Profiles_ProfileName}" />
+                          <Button Classes="on-media" Content="{Binding NameAction}" Command="{Binding ConfirmNameCommand}" />
+                          <Button Classes="on-media" Content="{x:Static loc:Strings.Common_Cancel}" Command="{Binding CancelEditingCommand}" />
+                        </WrapPanel>
+                        <TextBlock Classes="line on-media" TextWrapping="Wrap" Text="{Binding NameError}" AutomationProperties.LiveSetting="Assertive"
+                                   IsVisible="{Binding NameError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                      </StackPanel>
+                      <stats:RichTextBlock Name="StateLine" Classes="line on-media-muted" TextWrapping="Wrap" Phrase="{Binding Line}" />
+                    </StackPanel>
+                    <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}" IsVisible="{Binding !IsNamingSelected}">
+                      <Button Name="PrimaryButton" Classes="accent" Command="{Binding PrimaryCommand}" AutomationProperties.Name="{Binding PrimaryText}"
+                              IsVisible="{Binding ShowsPrimary}">
+                        <TextBlock Text="{Binding PrimaryText}" />
+                      </Button>
+                      <Button Classes="on-media" Command="{Binding DuplicateCommand}" AutomationProperties.Name="{x:Static loc:Strings.Profiles_DuplicateControlD}">
+                        <TextBlock Text="{x:Static loc:Strings.Profiles_Duplicate}" />
+                      </Button>
+                      <Button Classes="on-media" Command="{Binding StartRenameCommand}" AutomationProperties.Name="{x:Static loc:Strings.Profiles_RenameF2}">
+                        <TextBlock Text="{x:Static loc:Strings.Profiles_Rename}" />
+                      </Button>
+                      <Button Classes="on-media" Command="{Binding StartDeleteCommand}" AutomationProperties.Name="{x:Static loc:Strings.Profiles_DeleteProfileDelete}"
+                              IsVisible="{Binding CanDelete}">
+                        <TextBlock Text="{x:Static loc:Strings.Profiles_Delete}" />
+                      </Button>
+                    </WrapPanel>
+                    <TextBlock Classes="line on-media-muted" TextWrapping="Wrap" Text="{Binding PrimaryReason}" IsVisible="{Binding PrimaryReason, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  </StackPanel>
+                </Panel>
+              </Border>
 
-              <TextBlock Classes="body" Text="{x:Static profiles:ProfilesViewModel.IncludesText}" IsVisible="{Binding IsIncludesTab}"
-                         MaxWidth="{DynamicResource ProseMaxWidth}" HorizontalAlignment="Left" />
-            </Panel>
-          </Grid>
-        </Panel>
-      </Border>
-    </Grid>
-  </Grid>
-  </ScrollViewer>
+              <DockPanel Classes="note">
+                <Viewbox Classes="glyph small brand"><Path Data="{DynamicResource IconPencil}" /></Viewbox>
+                <TextBlock Name="ProfileNote" Text="{Binding Note}" />
+              </DockPanel>
+
+              <ItemsControl Classes="flush" ItemsSource="{Binding Figures}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <WrapPanel LineSpacing="{DynamicResource Space2}" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="stats:StatsFigure">
+                    <Border Classes="inline-figure plain">
+                      <StackPanel>
+                        <stats:RichTextBlock Classes="figure" Phrase="{Binding Value}" />
+                        <TextBlock Classes="line muted" Text="{Binding Label}" />
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+
+              <StackPanel Spacing="{DynamicResource Space3}">
+                <DockPanel HorizontalSpacing="{DynamicResource Space2}">
+                  <Button Name="AddModsButton" DockPanel.Dock="Right" VerticalAlignment="Center" Command="{Binding AddModsCommand}" IsVisible="{Binding HasRest}">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                      <Viewbox Classes="glyph small"><Path Data="{DynamicResource IconPlus}" /></Viewbox>
+                      <TextBlock Text="{x:Static loc:Strings.Library_AddMods}" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Button>
+                  <Button DockPanel.Dock="Right" VerticalAlignment="Center" Command="{Binding ExploreCommand}" IsVisible="{Binding !HasRest}">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                      <Viewbox Classes="glyph small"><Path Data="{DynamicResource IconFindMods}" /></Viewbox>
+                      <TextBlock Text="{x:Static loc:Strings.Common_Explore}" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Button>
+                  <WrapPanel ItemSpacing="{DynamicResource Space2}">
+                    <TextBlock Classes="block-title" Text="{x:Static loc:Strings.Profiles_ItsMods}" />
+                    <TextBlock Classes="sub" VerticalAlignment="Bottom" Text="{x:Static loc:Strings.Profiles_ItsModsHint}" />
+                  </WrapPanel>
+                </DockPanel>
+                <ListBox Name="ModsList" Theme="{StaticResource ModCards}" ItemsSource="{Binding Mods}" ItemTemplate="{StaticResource ModCard}" IsVisible="{Binding HasMods}"
+                         AutomationProperties.Name="{x:Static loc:Strings.Profiles_ItsMods}">
+                  <ListBox.Styles>
+                    <Style Selector="ListBoxItem" x:DataType="profiles:ProfileMod">
+                      <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
+                    </Style>
+                  </ListBox.Styles>
+                </ListBox>
+                <StackPanel IsVisible="{Binding IsBare}">
+                  <TextBlock Classes="line strong" TextWrapping="Wrap" Text="{x:Static loc:Strings.Profiles_Empty}" />
+                  <TextBlock Classes="sub" Text="{x:Static loc:Strings.Profiles_EmptyHint}" />
+                </StackPanel>
+
+                <Button Name="RestButton" Classes="stats-row" Command="{Binding ToggleRestCommand}" IsVisible="{Binding HasRest}">
+                  <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="{DynamicResource Space2}">
+                    <stats:RichTextBlock Classes="line muted" TextWrapping="Wrap" VerticalAlignment="Center" Phrase="{Binding RestText}" />
+                    <TextBlock Grid.Column="1" Classes="line strong" VerticalAlignment="Center" Text="{Binding RestAction}" />
+                    <Viewbox Grid.Column="2" Classes="glyph small" IsVisible="{Binding !IsRestShown}"><Path Data="{DynamicResource IconChevronDown}" /></Viewbox>
+                    <Viewbox Grid.Column="2" Classes="glyph small" IsVisible="{Binding IsRestShown}"><Path Data="{DynamicResource IconChevronUp}" /></Viewbox>
+                  </Grid>
+                </Button>
+                <ListBox Name="RestList" Theme="{StaticResource ModCards}" ItemsSource="{Binding Rest}" ItemTemplate="{StaticResource ModCard}" IsVisible="{Binding IsRestShown}"
+                         AutomationProperties.Name="{x:Static loc:Strings.Library_AddMods}">
+                  <ListBox.Styles>
+                    <Style Selector="ListBoxItem" x:DataType="profiles:ProfileMod">
+                      <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
+                    </Style>
+                  </ListBox.Styles>
+                </ListBox>
+              </StackPanel>
+
+              <StackPanel Spacing="{DynamicResource Space3}" IsVisible="{Binding HasAlways}">
+                <Border Classes="rule" />
+                <WrapPanel ItemSpacing="{DynamicResource Space2}">
+                  <TextBlock Classes="line strong" Text="{x:Static loc:Strings.Profiles_Always}" />
+                  <TextBlock Classes="context" VerticalAlignment="Bottom" Text="{x:Static loc:Strings.Profiles_AlwaysHint}" />
+                </WrapPanel>
+                <ItemsControl ItemsSource="{Binding Always}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="profiles:ProfileMod">
+                      <Border Background="{DynamicResource StatsRowBrush}" CornerRadius="{DynamicResource RadiusStatsRow}" Padding="{DynamicResource ProfileAlwaysPadding}"
+                              MaxWidth="{DynamicResource ProfileAlwaysMaxWidth}">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
+                          <Border Classes="tile" Width="{DynamicResource ListThumbWidth}" Height="{DynamicResource ListThumbHeight}" CornerRadius="{DynamicResource RadiusControl}" ClipToBounds="True">
+                            <controls:ImageSlot Source="{Binding Thumbnail}" AutomationProperties.AccessibilityView="Raw">
+                              <TextBlock Classes="placeholder small" Text="{Binding Initials}" />
+                            </controls:ImageSlot>
+                          </Border>
+                          <TextBlock Grid.Column="1" Classes="who" VerticalAlignment="Center" Text="{Binding Name}" />
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </ScrollViewer>
+      </Grid>
+    </ScrollViewer>
+  </DockPanel>
 </UserControl>

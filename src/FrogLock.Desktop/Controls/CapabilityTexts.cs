@@ -16,8 +16,8 @@ public static class CapabilityTexts
                 .Select(Warning));
         }
 
-        return capability.Key == InstallationCapabilities.LaunchKey && LaunchReason(capability.Reason) is { } launch
-            ? launch
+        return capability.Key == InstallationCapabilities.LaunchKey && LaunchReason(capability.Reason) is { } launch ? launch
+            : capability.Key == InstallationCapabilities.ConfigKey && ConfigReason(capability.Reason) is { } config ? config
             : Reason(capability.Reason, capability.Detail, capability.Cause);
     }
 
@@ -32,6 +32,7 @@ public static class CapabilityTexts
         CapabilityReason.OutsideSteamLibrary => Strings.Capability_OutsideSteamLibrary,
         CapabilityReason.RealInstallationPending => Strings.Capability_RealInstallationPending,
         CapabilityReason.SteamLibrariesUnknown => Strings.Capability_SteamLibrariesUnknown,
+        CapabilityReason.ConfigPending => Strings.Capability_ConfigPending,
         CapabilityReason.WriteCheckFailed => Strings.Capability_WriteCheckFailed,
         CapabilityReason.FolderReadOnly => Strings.Capability_FolderReadOnly,
         CapabilityReason.LimitedDurability => Localized.Format(Strings.Capability_LimitedDurability, detail),
@@ -49,6 +50,14 @@ public static class CapabilityTexts
         CapabilityWarnings.UnverifiedShape => Strings.Capability_UnverifiedShape,
         CapabilityWarnings.GameStateUnknown => Strings.Capability_GameStateUnknown,
         _ => throw new ArgumentOutOfRangeException(nameof(warning), warning, null),
+    };
+
+    internal static string? ConfigReason(CapabilityReason reason) => reason switch
+    {
+        CapabilityReason.SteamLibrariesUnknown => Strings.Capability_ConfigSteamUnknown,
+        CapabilityReason.FolderReadOnly => Strings.Capability_ConfigReadOnly,
+        CapabilityReason.LimitedDurability or CapabilityReason.LimitedDurabilityNetworkDrive => Strings.Capability_ConfigLimitedDurability,
+        _ => null,
     };
 
     private static string Quoted(string detail, Failure? cause) => cause is null ? detail : FailureTexts.Cause(cause);

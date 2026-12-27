@@ -10,6 +10,7 @@ namespace FrogLock.Contracts.Ipc.V1;
 [JsonDerivedType(typeof(IndexVpkRequest), "indexVpk")]
 [JsonDerivedType(typeof(ReadManagerRequest), "readManager")]
 [JsonDerivedType(typeof(MediaRequest), "media")]
+[JsonDerivedType(typeof(SoundRequest), "sound")]
 public abstract record WorkerRequest
 {
     public required string Protocol { get; init; }

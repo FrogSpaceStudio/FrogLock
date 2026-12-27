@@ -16,6 +16,8 @@ public sealed record LaunchQuestion(LaunchMode Mode)
 
     public Capability? Apply { get; init; }
 
+    public Failure? NotApplied { get; init; }
+
     public IReadOnlyDictionary<Guid, string> Names { get; init; } = new Dictionary<Guid, string>();
 
     public DeploymentPlan? Retire { get; init; }

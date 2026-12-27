@@ -16,10 +16,15 @@ public interface ILocalCatalog
 
     Task<IReadOnlyList<long>> UnseenAsync(CatalogSection section, long runId, DateTimeOffset startedAt, int limit, CancellationToken cancellationToken);
 
+    Task SaveCollectionHeroesAsync(IReadOnlyDictionary<long, IReadOnlyList<long>> heroes, CancellationToken cancellationToken);
+
     Task SetAvailabilityAsync(CatalogSection section, IReadOnlyList<ProviderItemStatus> statuses, DateTimeOffset at, CancellationToken cancellationToken);
 }
 
-public sealed record LocalCatalogContent(IReadOnlyList<CatalogItem> Items, IReadOnlyList<CatalogCategory> Categories, CatalogSyncState State);
+public sealed record LocalCatalogContent(IReadOnlyList<CatalogItem> Items, IReadOnlyList<CatalogCategory> Categories, CatalogSyncState State)
+{
+    public IReadOnlyDictionary<long, IReadOnlyList<long>> CollectionHeroes { get; init; } = new Dictionary<long, IReadOnlyList<long>>();
+}
 
 public enum CatalogSyncStop
 {

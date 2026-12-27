@@ -234,7 +234,8 @@
           <controls:EmptyState Name="NoMatches" Text="{x:Static loc:Strings.Collection_NothingMatches}" IsVisible="{Binding HasNoMatches}" AutomationProperties.LiveSetting="Polite" />
         </StackPanel>
 
-        <explore:CatalogGrid Name="Results" Cards="{Binding Shown}" OpenCommand="{Binding OpenCommand}" DownloadCommand="{Binding DownloadOneCommand}" />
+        <explore:CatalogGrid Name="Results" Cards="{Binding Shown}" OpenCommand="{Binding OpenCommand}" DownloadCommand="{Binding DownloadOneCommand}"
+                             PlayCommand="{Binding PlayCommand}" />
       </StackPanel>
     </ScrollViewer>
   </Grid>

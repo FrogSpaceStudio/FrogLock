@@ -23,16 +23,10 @@ internal static class FocusRing
         window.AddHandler(InputElement.PointerPressedEvent, (_, _) =>
         {
             window.Classes.Set(Keyboard, false);
-            Hide(window.FocusManager?.GetFocusedElement());
+            Show(window.FocusManager?.GetFocusedElement(), false);
         }, RoutingStrategies.Tunnel, handledEventsToo: true);
 
-        window.AddHandler(InputElement.GotFocusEvent, (_, e) =>
-        {
-            if (!window.Classes.Contains(Keyboard))
-            {
-                Hide(e.Source);
-            }
-        }, RoutingStrategies.Bubble, handledEventsToo: true);
+        window.AddHandler(InputElement.GotFocusEvent, (_, e) => Show(e.Source, window.Classes.Contains(Keyboard)), RoutingStrategies.Bubble, handledEventsToo: true);
     }
 
     private static bool Navigates(KeyEventArgs e) => e.Key switch
@@ -42,11 +36,11 @@ internal static class FocusRing
         _ => false,
     };
 
-    private static void Hide(object? focused)
+    private static void Show(object? focused, bool isRingShown)
     {
         if (focused is Control control)
         {
-            ((IPseudoClasses)control.Classes).Set(FocusVisible, false);
+            ((IPseudoClasses)control.Classes).Set(FocusVisible, isRingShown);
         }
     }
 }

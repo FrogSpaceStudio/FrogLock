@@ -74,6 +74,10 @@ public sealed partial class LaunchConfirmViewModel(LaunchConfirmRoute route, Ove
         {
             sentences.Add(CapabilityTexts.Reason(apply));
         }
+        else if (Question.NotApplied is { } failure)
+        {
+            sentences.Add(FailureTexts.Of(failure));
+        }
         else
         {
             sentences.AddRange(blockers.Select(line => line.Text).Distinct());

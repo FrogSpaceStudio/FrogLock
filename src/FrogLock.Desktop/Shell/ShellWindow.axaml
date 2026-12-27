@@ -26,6 +26,9 @@
     <KeyBinding Gesture="Ctrl+D5" Command="{Binding GoToActivityCommand}" />
     <KeyBinding Gesture="Ctrl+OemComma" Command="{Binding GoToSettingsCommand}" />
     <KeyBinding Gesture="Alt+Left" Command="{Binding GoBackCommand}" />
+    <KeyBinding Gesture="Alt+Right" Command="{Binding GoForwardCommand}" />
+    <KeyBinding Gesture="BrowserBack" Command="{Binding GoBackCommand}" />
+    <KeyBinding Gesture="BrowserForward" Command="{Binding GoForwardCommand}" />
   </Window.KeyBindings>
 
   <Window.Styles>
@@ -43,6 +46,7 @@
     </Style>
     <Style Selector="ContentControl#Screen">
       <Setter Property="Margin" Value="{DynamicResource ScreenMargin}" />
+      <Setter Property="ClipToBounds" Value="False" />
     </Style>
     <Style Selector="ContentControl#Screen[(shell|WindowLayout.Mode)=Narrow]">
       <Setter Property="Margin" Value="{DynamicResource ScreenMarginNarrow}" />

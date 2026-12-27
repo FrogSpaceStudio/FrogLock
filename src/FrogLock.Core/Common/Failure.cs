@@ -1,3 +1,5 @@
+using System.ComponentModel;
+
 namespace FrogLock.Core.Common;
 
 public sealed record Failure(FailureCode Code)
@@ -35,16 +37,17 @@ public sealed record Failure(FailureCode Code)
             return failed.Failure;
         }
 
+        var hresult = exception is Win32Exception win32 ? unchecked((int)0x80070000) | win32.NativeErrorCode : exception.HResult;
         var code = exception switch
         {
             UnauthorizedAccessException => FailureCode.AccessDenied,
             FileNotFoundException or DirectoryNotFoundException => FailureCode.NotFound,
-            IOException { HResult: SharingViolation or LockViolation } => FailureCode.InUse,
+            IOException or Win32Exception when hresult is SharingViolation or LockViolation => FailureCode.InUse,
             IOException { HResult: DiskFull or HandleDiskFull } => FailureCode.DiskFull,
             IOException => FailureCode.FileSystemError,
             _ => FailureCode.Unexpected,
         };
-        return new Failure(code) { Detail = $"{exception.GetType().Name} 0x{exception.HResult:X8}" };
+        return new Failure(code) { Detail = $"{exception.GetType().Name} 0x{hresult:X8}" };
     }
 
     private const int SharingViolation = unchecked((int)0x80070020);

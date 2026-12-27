@@ -5,6 +5,8 @@ namespace FrogLock.Contracts.Formats.V1;
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "kind")]
 [JsonDerivedType(typeof(JournalBegin), "begin")]
 [JsonDerivedType(typeof(JournalRegistered), "registered")]
+[JsonDerivedType(typeof(JournalAutoexecRegistered), "autoexecRegistered")]
+[JsonDerivedType(typeof(JournalConVarsRegistered), "conVarsRegistered")]
 [JsonDerivedType(typeof(JournalStepDone), "stepDone")]
 [JsonDerivedType(typeof(JournalStopped), "stopped")]
 [JsonDerivedType(typeof(JournalRecoveryStarted), "recoveryStarted")]
@@ -74,6 +76,20 @@ public sealed record JournalIdentity
 }
 
 public sealed record JournalGameInfo
+{
+    public required string ExpectedSha256 { get; init; }
+
+    public required string Sha256 { get; init; }
+}
+
+public sealed record JournalAutoexecRegistered : JournalRecord
+{
+    public string? ExpectedSha256 { get; init; }
+
+    public required string Sha256 { get; init; }
+}
+
+public sealed record JournalConVarsRegistered : JournalRecord
 {
     public required string ExpectedSha256 { get; init; }
 

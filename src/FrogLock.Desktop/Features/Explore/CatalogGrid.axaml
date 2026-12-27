@@ -95,6 +95,11 @@
       <Setter Property="HorizontalAlignment" Value="Center" />
       <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
+    <Style Selector="Border.media-plate.corner">
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+      <Setter Property="Margin" Value="{DynamicResource MediaPlateMargin}" />
+    </Style>
     <Style Selector="TextBlock.card-line">
       <Setter Property="TextTrimming" Value="CharacterEllipsis" />
       <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
@@ -106,39 +111,9 @@
       <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
       <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
-    <Style Selector="Panel.tag-head">
-      <Setter Property="Margin" Value="{DynamicResource CardTagHeadGap}" />
-      <Setter Property="Width" Value="{DynamicResource IconRow}" />
-      <Setter Property="Height" Value="{DynamicResource IconRow}" />
-      <Setter Property="VerticalAlignment" Value="Center" />
-    </Style>
     <Style Selector="Grid.card-foot">
       <Setter Property="MinHeight" Value="{DynamicResource ControlHeight}" />
       <Setter Property="Margin" Value="{DynamicResource CardFootGap}" />
-    </Style>
-    <Style Selector="Border.card-state">
-      <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
-      <Setter Property="CornerRadius" Value="{DynamicResource RadiusCardState}" />
-      <Setter Property="Padding" Value="{DynamicResource CardTagPadding}" />
-      <Setter Property="VerticalAlignment" Value="Center" />
-    </Style>
-    <Style Selector="Border.card-state.active">
-      <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
-    </Style>
-    <Style Selector="Border.card-state > controls|StatusPill">
-      <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
-    </Style>
-    <Style Selector="Border.card-state > controls|StatusPill /template/ Grid#PART_Root">
-      <Setter Property="ColumnSpacing" Value="{DynamicResource Space1}" />
-    </Style>
-    <Style Selector="Border.card-state.active > controls|StatusPill /template/ Path#PART_Icon">
-      <Setter Property="Stroke" Value="{DynamicResource AccentBrush}" />
-    </Style>
-    <Style Selector="ProgressBar.media-line">
-      <Setter Property="Height" Value="{DynamicResource MediaProgressHeight}" />
-      <Setter Property="VerticalAlignment" Value="Bottom" />
-      <Setter Property="Background" Value="{DynamicResource MediaPlateBrush}" />
-      <Setter Property="CornerRadius" Value="{DynamicResource RadiusNone}" />
     </Style>
     <Style Selector="Button.card-download">
       <Setter Property="Width" Value="{DynamicResource ControlHeight}" />
@@ -166,8 +141,34 @@
     <Style Selector="ListBox#CardList.leaving">
       <Setter Property="Opacity" Value="0" />
     </Style>
-    <Style Selector="Panel.card-host.compact Panel.media">
+    <Style Selector="Panel.card-host.compact:not(.sound) Panel.media">
       <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Viewbox.sound-wave">
+      <Setter Property="Margin" Value="{DynamicResource SoundWaveMargin}" />
+    </Style>
+    <Style Selector="Viewbox.sound-wave > Path">
+      <Setter Property="Data" Value="{DynamicResource SoundWave}" />
+      <Setter Property="Width" Value="{StaticResource SoundWaveWidth}" />
+      <Setter Property="Height" Value="{StaticResource SoundWaveHeight}" />
+      <Setter Property="Stroke" Value="{DynamicResource BorderStrongBrush}" />
+      <Setter Property="StrokeThickness" Value="{DynamicResource SoundWaveStroke}" />
+      <Setter Property="StrokeLineCap" Value="Round" />
+    </Style>
+    <Style Selector="Button.card-play">
+      <Setter Property="MinWidth" Value="{DynamicResource SoundButtonMinWidth}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusCardState}" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.card-play Viewbox.glyph > Path">
+      <Setter Property="Stroke" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="TextBlock.sound-failure">
+      <Setter Property="TextAlignment" Value="Center" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="IsHitTestVisible" Value="False" />
     </Style>
   </UserControl.Styles>
 
@@ -186,12 +187,13 @@
           </ItemsControl.ItemsPanel>
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="explore:CatalogCard">
-              <Panel Classes="card-host" Classes.compact="{Binding !$parent[explore:CatalogGrid].ShowsImages}">
+              <Panel Classes="card-host" Classes.compact="{Binding !$parent[explore:CatalogGrid].ShowsImages}" Classes.sound="{Binding IsSound}">
                 <Button Classes="mod-card"
                         Theme="{StaticResource ModCard}"
                         Command="{Binding $parent[explore:CatalogGrid].OpenCommand}"
                         CommandParameter="{Binding}"
-                        AutomationProperties.Name="{Binding AccessibleName}">
+                        AutomationProperties.Name="{Binding AccessibleName}"
+                        AutomationProperties.HelpText="{Binding SoundKeys}">
                   <Border Classes="card mod-frame">
                     <StackPanel>
                       <Panel Classes="media" AutomationProperties.AccessibilityView="Raw">
@@ -203,13 +205,13 @@
                               </Viewbox>
                               <TextBlock Classes="initials" Text="{Binding Initials}" />
                             </StackPanel>
-                            <Viewbox Classes="glyph large" HorizontalAlignment="Center" IsVisible="{Binding IsSound}">
-                              <Path Data="{DynamicResource IconNote}" />
+                            <Viewbox Classes="sound-wave" IsVisible="{Binding ShowsWave}">
+                              <Path />
                             </Viewbox>
                           </Panel>
                         </controls:ImageSlot>
                         <controls:CoverMosaic Source="{Binding Cover}" Ratio="{StaticResource CardMediaRatio}" Gap="{StaticResource CoverGap}" IsVisible="{Binding IsCollection}" />
-                        <Border Classes="media-plate centered" IsVisible="{Binding IsAdult}">
+                        <Border Classes="media-plate" Classes.centered="{Binding !ShowsPlay}" Classes.corner="{Binding ShowsPlay}" IsVisible="{Binding IsAdult}">
                           <TextBlock Text="{x:Static loc:Strings.Explore_AdultContent}" />
                         </Border>
                         <ProgressBar Classes="media-line" Theme="{StaticResource LineProgress}" Value="{Binding DownloadFraction, TargetNullValue=0}" Maximum="1"
@@ -251,6 +253,37 @@
                     </StackPanel>
                   </Border>
                 </Button>
+                <controls:ImageSlot Ratio="{StaticResource CardMediaRatio}" VerticalAlignment="Top" IsVisible="{Binding ShowsPlay}">
+                  <StackPanel VerticalAlignment="Center" Spacing="{DynamicResource Space2}">
+                    <TextBlock Classes="meta sound-failure"
+                               Margin="{DynamicResource SoundFailureMargin}"
+                               Text="{Binding SoundFailure}"
+                               IsVisible="{Binding SoundFailure, Converter={x:Static ObjectConverters.IsNotNull}}"
+                               AutomationProperties.LiveSetting="Polite" />
+                    <Button Classes="card-play"
+                            Command="{Binding $parent[explore:CatalogGrid].PlayCommand}"
+                            CommandParameter="{Binding}"
+                            AutomationProperties.Name="{Binding PlayName}">
+                      <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                        <Panel>
+                          <Viewbox Classes="glyph" IsVisible="{Binding OffersPlay}">
+                            <Path Data="{DynamicResource IconPlay}" />
+                          </Viewbox>
+                          <Viewbox Classes="glyph" IsVisible="{Binding OffersPause}">
+                            <Path Data="{DynamicResource IconPause}" />
+                          </Viewbox>
+                          <Viewbox Classes="glyph" IsVisible="{Binding IsSoundLoading}">
+                            <Path Data="{DynamicResource IconArc}" />
+                          </Viewbox>
+                          <Viewbox Classes="glyph" IsVisible="{Binding OffersRetry}">
+                            <Path Data="{DynamicResource IconUpdated}" />
+                          </Viewbox>
+                        </Panel>
+                        <TextBlock Text="{Binding PlayText}" VerticalAlignment="Center" />
+                      </StackPanel>
+                    </Button>
+                  </StackPanel>
+                </controls:ImageSlot>
                 <Button Classes="card-download"
                         IsVisible="{Binding ShowsDownload}"
                         Command="{Binding $parent[explore:CatalogGrid].DownloadCommand}"

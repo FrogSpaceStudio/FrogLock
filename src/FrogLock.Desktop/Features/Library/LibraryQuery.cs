@@ -83,11 +83,12 @@ public sealed record LibraryQuery(string Search, StatusFilter Status, BarSort So
         return rows.Count(row => probe.Matches(row, term, row.IsChosen));
     }
 
-    public List<LibraryRow> Apply(IEnumerable<LibraryRow> inLibraryOrder, IReadOnlyDictionary<Guid, (bool Chosen, Placement? At)>? frozen = null, bool sortsNow = false)
+    public List<LibraryRow> Apply(IEnumerable<LibraryRow> inLibraryOrder, IReadOnlyDictionary<Guid, (bool Chosen, Placement? At)>? frozen = null, bool sortsNow = false,
+        LibraryRow? open = null)
     {
         var term = Search.Trim();
         (bool Chosen, Placement? At) Facts(LibraryRow row) => frozen is not null && frozen.TryGetValue(row.EntryId, out var known) ? known : (row.IsChosen, row.ChosenAt);
-        var matching = inLibraryOrder.Where(row => Matches(row, term, Facts(row).Chosen)).ToList();
+        var matching = inLibraryOrder.Where(row => row == open || Matches(row, term, Facts(row).Chosen)).ToList();
         return Sort switch
         {
             BarSort.Newest => [.. Enumerable.Reverse(matching)],

@@ -6,6 +6,7 @@ using System.Text.Json;
 using FrogLock.Contracts.Formats.V1;
 using FrogLock.Contracts.Json;
 using FrogLock.Core.Deployment;
+using FrogLock.Core.Deployment.ConfigFiles;
 using FrogLock.Core.Installations;
 
 namespace FrogLock.Infrastructure.Deployment;
@@ -213,6 +214,10 @@ internal sealed class JournalFile : IDeploymentJournal
             Manifest = [.. registered.Manifest.Files.Select(ManifestFile.Entry)],
             GameClosedDeclared = registered.GameClosedDeclared,
         },
+        ConfigFileRegistered { File: var file } registered when file == ConfigFile.Autoexec =>
+            new JournalAutoexecRegistered { ExpectedSha256 = registered.ExpectedSha256, Sha256 = registered.Sha256 },
+        ConfigFileRegistered { File: var file, ExpectedSha256: { } expected } registered when file == ConfigFile.GameInfo =>
+            new JournalConVarsRegistered { ExpectedSha256 = expected, Sha256 = registered.Sha256 },
         StepDone done => new JournalStepDone { Index = done.Index },
         OperationStopped stopped => new JournalStopped { Reason = Names<StopReason>.Of(stopped.Reason), Detail = stopped.Detail },
         RecoveryStarted started => new JournalRecoveryStarted { Direction = Names<RecoveryDirection>.Of(started.Direction) },
@@ -245,6 +250,10 @@ internal sealed class JournalFile : IDeploymentJournal
                     registered.GameInfo is { } gameInfo ? new GameInfoChange(gameInfo.ExpectedSha256, gameInfo.Sha256) : null,
                     new ManagedManifest(id.ToString("D"), [.. registered.Manifest.Select(ManifestFile.Entry)]),
                     registered.GameClosedDeclared);
+            case JournalAutoexecRegistered registered:
+                return new ConfigFileRegistered(ConfigFile.Autoexec, registered.ExpectedSha256, registered.Sha256);
+            case JournalConVarsRegistered registered:
+                return new ConfigFileRegistered(ConfigFile.GameInfo, registered.ExpectedSha256, registered.Sha256);
             case JournalStepDone done:
                 return new StepDone(done.Index);
             case JournalStopped stopped when Names<StopReason>.TryParse(stopped.Reason, out var reason):

@@ -195,6 +195,9 @@
   <data name="Capability_SteamLibrariesUnknown" xml:space="preserve">
     <value>Steam のライブラリ一覧 (libraryfolders.vdf) を読み取れなかったため、FrogLock はこのフォルダーが Steam のインストール先かどうか判断できず、書き込みません。変更は下書きに保持されています。Steam が動作していることを確認して、もう一度お試しください。</value>
   </data>
+  <data name="Capability_ConfigPending" xml:space="preserve">
+    <value>FrogLock にはまだ、Config で選んだ内容を autoexec.cfg と gameinfo.gi に書き込む許可がありません。何も変更されていません。ここか、設定 › ゲーム で許可してください。</value>
+  </data>
   <data name="Capability_SteamUpdating" xml:space="preserve">
     <value>Steam が Deadlock を更新中です。変更は保存されており、完了したら適用できます。</value>
   </data>
@@ -354,9 +357,6 @@
   <data name="Common_Moved" xml:space="preserve">
     <value>移動済み</value>
   </data>
-  <data name="Common_Name" xml:space="preserve">
-    <value>名前</value>
-  </data>
   <data name="Common_NativeSteamBuild" xml:space="preserve">
     <value>ネイティブ Steam · ビルド {0}</value>
   </data>
@@ -414,9 +414,6 @@
   <data name="Common_ReviewThePlan" xml:space="preserve">
     <value>計画を確認</value>
   </data>
-  <data name="Common_SearchByNameCtrlF" xml:space="preserve">
-    <value>名前で検索 (Ctrl+F)</value>
-  </data>
   <data name="Common_Settings" xml:space="preserve">
     <value>設定</value>
   </data>
@@ -452,6 +449,9 @@
   </data>
   <data name="Common_Verified" xml:space="preserve">
     <value>検証済み</value>
+  </data>
+  <data name="Common_Version" xml:space="preserve">
+    <value>バージョン</value>
   </data>
   <data name="Common_VersionIsAlreadyDownloadedAnd" xml:space="preserve">
     <value>バージョン {0} はダウンロード済みで、確認を待っています。承認して使用するまで、お使いのコピーは元のままです。</value>
@@ -829,7 +829,7 @@
     <value>「{0}」のすべてをパッケージから復元できませんでした。パッケージから同じファイルが得られなくなっています。選択内容は変更されていません。項目を削除して、もう一度追加してください。</value>
   </data>
   <data name="Failure_SetGone" xml:space="preserve">
-    <value>そのセットはもうこの項目に属していません。何も変更されていません。「{0}」をもう一度開いてください。</value>
+    <value>そのセットはもうこの項目に属していません。何も変更されていません。MOD のページを開き、「ファイル」でもう一度選んでください。</value>
   </data>
   <data name="Failure_SizeMismatch" xml:space="preserve">
     <value>{0:N0} バイトですが、{1:N0} バイトが想定されていました</value>
@@ -891,17 +891,11 @@
   <data name="FilePicker_1Chunk" xml:space="preserve">
     <value>{0} + 1 チャンク</value>
   </data>
-  <data name="FilePicker_DownloadFiles" xml:space="preserve">
-    <value>{0} をダウンロード</value>
-  </data>
   <data name="FilePicker_AnUnnumberedVersion" xml:space="preserve">
     <value>番号のないバージョン</value>
   </data>
   <data name="FilePicker_Available" xml:space="preserve">
     <value>利用可能</value>
-  </data>
-  <data name="FilePicker_CannotBeChosen" xml:space="preserve">
-    <value>選択不可</value>
   </data>
   <data name="FilePicker_CheckedOnAt" xml:space="preserve">
     <value>{0} {1} に確認。</value>
@@ -909,29 +903,11 @@
   <data name="FilePicker_CheckingTheNewVersion" xml:space="preserve">
     <value>新しいバージョンを確認中…</value>
   </data>
-  <data name="FilePicker_ChooseFiles" xml:space="preserve">
-    <value>ファイルを選択</value>
-  </data>
-  <data name="FilePicker_ChooseTheSetYouWant" xml:space="preserve">
-    <value>使用するセットを選ぶか、ダウンロードするファイルにチェックを付けてください。</value>
-  </data>
   <data name="FilePicker_ChosenForUse" xml:space="preserve">
     <value>使用に選択済み</value>
   </data>
   <data name="FilePicker_Chunks" xml:space="preserve">
     <value>{0} + {1} チャンク</value>
-  </data>
-  <data name="FilePicker_CouldNotReadTheFile" xml:space="preserve">
-    <value>GameBanana からファイル一覧を読み取れませんでした: {0} ダウンロード済みのものは選択を変更できます。ダウンロードは無効です。</value>
-  </data>
-  <data name="FilePicker_Current" xml:space="preserve">
-    <value>現在</value>
-  </data>
-  <data name="FilePicker_Date" xml:space="preserve">
-    <value>日付</value>
-  </data>
-  <data name="FilePicker_Deactivate" xml:space="preserve">
-    <value>無効にする</value>
   </data>
   <data name="FilePicker_Download1FileOfThe" xml:space="preserve">
     <value>新しいバージョンのファイルを 1 個ダウンロード</value>
@@ -945,26 +921,11 @@
   <data name="FilePicker_File" xml:space="preserve">
     <value>ファイル {0}、{1}、{2}。{3}。{4}</value>
   </data>
-  <data name="FilePicker_FileVPKSet" xml:space="preserve">
-    <value>ファイル · VPK セット</value>
-  </data>
-  <data name="FilePicker_FilesAndSetsFilesSets" xml:space="preserve">
-    <value>ファイルとセット: {0} ファイル、{1} セット</value>
-  </data>
   <data name="FilePicker_FilesAndSetsOfThe" xml:space="preserve">
     <value>新しいバージョンのファイルとセット</value>
   </data>
-  <data name="FilePicker_FilesOf" xml:space="preserve">
-    <value>「{0}」のファイル</value>
-  </data>
   <data name="FilePicker_GameBananaOffersAsCheckedOn" xml:space="preserve">
     <value>{0} {2} {3} の確認時点で、GameBanana は {1} を提供しています。{4}</value>
-  </data>
-  <data name="FilePicker_InGlobal" xml:space="preserve">
-    <value>グローバル内</value>
-  </data>
-  <data name="FilePicker_InTheProfile" xml:space="preserve">
-    <value>プロファイル「{0}」内</value>
   </data>
   <data name="FilePicker_InstalledFiles" xml:space="preserve">
     <value>インストール済みのファイル</value>
@@ -981,26 +942,11 @@
   <data name="FilePicker_MarkTheSetsOfThe" xml:space="preserve">
     <value>使用する新しいバージョンの VPK セットにチェックを付けてください。</value>
   </data>
-  <data name="FilePicker_MarkTheFilesYouWant" xml:space="preserve">
-    <value>ダウンロードするファイルにチェックを付けてください。各ファイルはライブラリに追加される前に分離環境で検査されます。</value>
-  </data>
-  <data name="FilePicker_MarkTheFilesYouWantTo" xml:space="preserve">
-    <value>ダウンロードするファイルにチェックを付けてください。</value>
-  </data>
-  <data name="FilePicker_MarkTheVPKSetYou" xml:space="preserve">
-    <value>使用する VPK セットと、必要に応じてダウンロードする他のファイルにチェックを付けてください。MOD が有効な場合、保存した内容は自動的にゲームに反映されます。</value>
-  </data>
   <data name="FilePicker_MarkedForDownload" xml:space="preserve">
     <value>ダウンロード対象</value>
   </data>
   <data name="FilePicker_NewVersionDownloaded" xml:space="preserve">
     <value>新しいバージョンをダウンロード済み</value>
-  </data>
-  <data name="FilePicker_NoSetMarkedDeactivates" xml:space="preserve">
-    <value>セットにチェックがない状態で保存すると、「マイ MOD」のスイッチと同じく「{0}」{1} が無効になります。セットの選択は保持され、有効にすると元に戻ります。</value>
-  </data>
-  <data name="FilePicker_NoSpace" xml:space="preserve">
-    <value>空き容量が足りません。ダウンロード先のディスクにあと {0} 必要です。空き容量を確保するか、ファイルのチェックを外してください。何もキューに追加されていません。</value>
   </data>
   <data name="FilePicker_NotChosenSpaceChoosesIt" xml:space="preserve">
     <value>未選択。Space キーで選択します</value>
@@ -1008,29 +954,8 @@
   <data name="FilePicker_NotMarkedSpaceMarksIt" xml:space="preserve">
     <value>チェックなし。Space キーでダウンロード対象にします</value>
   </data>
-  <data name="FilePicker_NothingMarked" xml:space="preserve">
-    <value>チェックなし</value>
-  </data>
-  <data name="FilePicker_OnePartMissing" xml:space="preserve">
-    <value>1 パート欠落</value>
-  </data>
   <data name="FilePicker_OnlyRarFiles" xml:space="preserve">
     <value>残りのファイルは RAR で、FrogLock は開きません。GameBanana からダウンロードして別のプログラムで展開し、.vpk をインポートするか、内容を ZIP に圧縮してください。</value>
-  </data>
-  <data name="FilePicker_OrderListName" xml:space="preserve">
-    <value>使用順: {0} セット、先頭が優先</value>
-  </data>
-  <data name="FilePicker_OrderOfUse" xml:space="preserve">
-    <value>使用順</value>
-  </data>
-  <data name="FilePicker_OrderOfUseIntro" xml:space="preserve">
-    <value>2 つのセットが同じリソースを置き換える場合、先頭のセットが優先されます。「上へ移動」と「下へ移動」、または Alt+Up と Alt+Down で移動できます。</value>
-  </data>
-  <data name="FilePicker_OrderRow" xml:space="preserve">
-    <value>位置 {0}/{1}: {2}。Alt+Up と Alt+Down で移動します。</value>
-  </data>
-  <data name="FilePicker_PartsMissing" xml:space="preserve">
-    <value>{0} パート欠落</value>
   </data>
   <data name="FilePicker_Queued" xml:space="preserve">
     <value>待機中</value>
@@ -1038,14 +963,8 @@
   <data name="FilePicker_RarNotSupported" xml:space="preserve">
     <value>RAR: 開きません</value>
   </data>
-  <data name="FilePicker_ReadingTheFiles" xml:space="preserve">
-    <value>ファイルを読み取り中…</value>
-  </data>
   <data name="FilePicker_ReinstallCheckedFilesAllAre" xml:space="preserve">
     <value>再インストールで {0} ファイルを確認しました。すべてハッシュどおりに配置されています。何も変更されていません。</value>
-  </data>
-  <data name="FilePicker_RestoreTheAuthorsOrder" xml:space="preserve">
-    <value>作者の順序に戻す</value>
   </data>
   <data name="FilePicker_RestoredOfFilesFromThe" xml:space="preserve">
     <value>手元のパッケージから、ネットワークを使わずに {1} ファイル中 {0} ファイルを復元しました。選択内容とプロファイルは変わりません。</value>
@@ -1053,17 +972,8 @@
   <data name="FilePicker_ReviewUpdate" xml:space="preserve">
     <value>更新を確認</value>
   </data>
-  <data name="FilePicker_SaveAndDownload" xml:space="preserve">
-    <value>保存して {0} をダウンロード</value>
-  </data>
-  <data name="FilePicker_SaveSelection" xml:space="preserve">
-    <value>選択を保存</value>
-  </data>
   <data name="FilePicker_Set" xml:space="preserve">
     <value>セット {0}、{1}。{2}。{3}</value>
-  </data>
-  <data name="FilePicker_SpaceNeeded" xml:space="preserve">
-    <value>{0} の空き容量が必要です (ダウンロードとライブラリ内のコピー)。</value>
   </data>
   <data name="FilePicker_ThatEntryIsNoLonger" xml:space="preserve">
     <value>その項目はもうライブラリにありません。</value>
@@ -1092,9 +1002,6 @@
   <data name="FilePicker_TheseAreNewBytesReview" xml:space="preserve">
     <value>これらは新しいバイトです。新しいバージョンを使用するには、新しい各ファイルの検査結果を確認して承認してください。お使いのコピーは元のままです。</value>
   </data>
-  <data name="FilePicker_TheseTwoVariantsReplace" xml:space="preserve">
-    <value>この 2 つのバリアントは同じリソースを置き換えます:「{0}」と「{1}」。重ねた場合は順序が先のものが優先されます。片方だけ使うには、もう一方のチェックを外してください。</value>
-  </data>
   <data name="FilePicker_UpToDateYouHave" xml:space="preserve">
     <value>最新です。バージョン {0} をお持ちです。{1}</value>
   </data>
@@ -1122,41 +1029,119 @@
   <data name="FilePicker_YouHaveVersionItHas" xml:space="preserve">
     <value>バージョン {0} をお持ちです。別のバージョンがあるかはまだ確認されていません。</value>
   </data>
-  <data name="FilePicker_YouWillUse" xml:space="preserve">
-    <value>「{0}」を使用します。</value>
+  <data name="ModFiles_HintOwned" xml:space="preserve">
+    <value>新しい順です。ゲームで使いたいものをオンにしてください。</value>
   </data>
-  <data name="FilePicker_YouWillUseItsFile" xml:space="preserve">
-    <value>「{0}」を使用します。そのファイルはまだ承認されていません。MOD を選択できるようにするには、検査タブで承認してください。</value>
+  <data name="ModFiles_HintOffered" xml:space="preserve">
+    <value>作者が提供しているファイル（新しい順）</value>
   </data>
-  <data name="FilePicker_YouWillUseSets" xml:space="preserve">
-    <value>{0} セットを「使用順」の順序で使用します。</value>
+  <data name="ModFiles_Count" xml:space="preserve">
+    <value>使用中 {0} · PC 内 {1} · 合計 {2}</value>
   </data>
-  <data name="FilePicker_YouWillUseSetsOneFile" xml:space="preserve">
-    <value>{0} セットを「使用順」の順序で使用します。そのうち 1 つのファイルがまだ承認されていません。MOD を選択できるようにするには、検査タブで承認してください。</value>
+  <data name="ModFiles_CountOffered" xml:space="preserve">
+    <value>合計 {0}</value>
   </data>
-  <data name="FilePicker_AllUploadedOn" xml:space="preserve">
-    <value>{0} にアップロード</value>
+  <data name="ModFiles_CountOwned" xml:space="preserve">
+    <value>使用中 {0} · PC 内 {1}</value>
   </data>
-  <data name="FilePicker_Download" xml:space="preserve">
-    <value>ダウンロード</value>
+  <data name="ModFiles_NotDownloaded" xml:space="preserve">
+    <value>未ダウンロード</value>
   </data>
-  <data name="FilePicker_FileColumn" xml:space="preserve">
+  <data name="ModFiles_OnYourComputer" xml:space="preserve">
+    <value>PC 内にあり</value>
+  </data>
+  <data name="ModFiles_InUse" xml:space="preserve">
+    <value>使用中</value>
+  </data>
+  <data name="ModFiles_InUseOf" xml:space="preserve">
+    <value>使用中 · {0}/{1}</value>
+  </data>
+  <data name="ModFiles_Chosen" xml:space="preserve">
+    <value>選択済み</value>
+  </data>
+  <data name="ModFiles_ToReview" xml:space="preserve">
+    <value>要確認</value>
+  </data>
+  <data name="ModFiles_ChosenToReview" xml:space="preserve">
+    <value>選択済み · 要確認</value>
+  </data>
+  <data name="ModFiles_Blocked" xml:space="preserve">
+    <value>ブロックを維持しています</value>
+  </data>
+  <data name="ModFiles_MissingPart" xml:space="preserve">
+    <value>パートが欠けているため使用できません</value>
+  </data>
+  <data name="ModFiles_CannotDownload" xml:space="preserve">
+    <value>ダウンロードできません</value>
+  </data>
+  <data name="ModFiles_Rar" xml:space="preserve">
+    <value>RAR ファイルです。FrogLock は RAR を開きません。</value>
+  </data>
+  <data name="ModFiles_NoLongerOffered" xml:space="preserve">
+    <value>作者はこのファイルの提供を終了しました。手元のファイルは残り、引き続き使用できます。</value>
+  </data>
+  <data name="ModFiles_BringsAProgram" xml:space="preserve">
+    <value>プログラムを含みます。確認するまで使用されません。</value>
+  </data>
+  <data name="ModFiles_BringsAScript" xml:space="preserve">
+    <value>システムスクリプトを含みます。確認するまで使用されません。</value>
+  </data>
+  <data name="ModFiles_KeptBlockedProgram" xml:space="preserve">
+    <value>プログラムを含みます。ブロックしている間は使用されません。</value>
+  </data>
+  <data name="ModFiles_KeptBlockedScript" xml:space="preserve">
+    <value>システムスクリプトを含みます。ブロックしている間は使用されません。</value>
+  </data>
+  <data name="ModFiles_UsedLine" xml:space="preserve">
+    <value>{1}個のファイルのうち{0}個を使用中です。下の「ファイル」で選びます。</value>
+  </data>
+  <data name="ModFiles_VariantsInside" xml:space="preserve">
+    <value>{0} 種類のバリエーション入り</value>
+  </data>
+  <data name="ModFiles_OfferChanged" xml:space="preserve">
+    <value>作者がこの MOD のファイルを変更しました。新しいファイルを見るには更新してください。</value>
+  </data>
+  <data name="ModFiles_FromAnotherManager" xml:space="preserve">
+    <value>別のマネージャーから取り込んだ MOD です。FrogLock が把握しているのは、そのとき含まれていたファイルだけです。作者のほかのファイルを使うには、「マイ MOD」から削除し、「探す」からダウンロードしてください。</value>
+  </data>
+  <data name="ModFiles_Tile" xml:space="preserve">
+    <value>{0}。{1}。{2}。</value>
+  </data>
+  <data name="ModFiles_UseThis" xml:space="preserve">
+    <value>これを使う</value>
+  </data>
+  <data name="ModFiles_OnlyOneInUse" xml:space="preserve">
+    <value>使用しているのはこれだけです。使用をやめるには、MOD を無効にするか、別のファイルを選んでください。</value>
+  </data>
+  <data name="ModFiles_Overlap" xml:space="preserve">
+    <value>使用中の 2 つはゲーム内の同じものを変更します。表示されるのは、1 番の「{0}」です。</value>
+  </data>
+  <data name="ModFiles_OverlapOfSeveral" xml:space="preserve">
+    <value>「{0}」と「{1}」はゲーム内の同じものを変更します。表示されるのは、順序が先の「{0}」です。</value>
+  </data>
+  <data name="ModFiles_Note" xml:space="preserve">
+    <value>ここでオンまたはオフにした内容は、MOD のスイッチと同じように自動でゲームに反映されます。</value>
+  </data>
+  <data name="ModFiles_NoteWaiting" xml:space="preserve">
+    <value>この MOD のファイルが {0} 個ありますが、どれも使用していません。1 つオンにすると、MOD は自動で有効になります。</value>
+  </data>
+  <data name="ModFiles_NoteOffered" xml:space="preserve">
+    <value>MOD の「ダウンロード」を押すと、おすすめのファイルをダウンロードして有効にします。別のファイルがよければ、そのカードからダウンロードしてください。</value>
+  </data>
+  <data name="ModFiles_StopUsing" xml:space="preserve">
+    <value>使用をやめる</value>
+  </data>
+  <data name="ModFiles_Title" xml:space="preserve">
     <value>ファイル</value>
   </data>
-  <data name="FilePicker_MarkAllFiles" xml:space="preserve">
-    <value>すべてのファイルにチェック</value>
+  <data name="ModFiles_Recommended" xml:space="preserve">
+    <value>おすすめ</value>
   </data>
-  <data name="FilePicker_TallyFiles" xml:space="preserve">
-    <value>{1} ファイル中 {0} · {2}</value>
+  <data name="ModFiles_PutFirst" xml:space="preserve">
+    <value>1 番にする</value>
   </data>
-  <data name="FilePicker_TallyOneFile" xml:space="preserve">
-    <value>1 ファイル · {0}</value>
-  </data>
-  <data name="FilePicker_TallyOneSet" xml:space="preserve">
-    <value>1 セットを選択</value>
-  </data>
-  <data name="FilePicker_TallySets" xml:space="preserve">
-    <value>{0} セットを選択</value>
+  <data name="ModFiles_PutTheOtherFirst" xml:space="preserve">
+    <value>もう一方を 1 番にする</value>
   </data>
   <data name="Format_DateTimeWithZone" xml:space="preserve">
     <value>{0} {1} (UTC{2})</value>
@@ -1275,9 +1260,6 @@
   <data name="Library_SelectTheVisible" xml:space="preserve">
     <value>表示中の {0} 件を選択</value>
   </data>
-  <data name="Library_ExitSelection" xml:space="preserve">
-    <value>選択を終了</value>
-  </data>
   <data name="Library_AnotherMod" xml:space="preserve">
     <value>別の MOD</value>
   </data>
@@ -1294,7 +1276,7 @@
     <value>承認済み</value>
   </data>
   <data name="Library_AwaitingSelectionThisPackageHas" xml:space="preserve">
-    <value>選択待ち: このパッケージには複数の VPK セットがあります。有効にするには、ファイルタブの「ファイルを管理…」で使用するセットを選んでください。</value>
+    <value>選択待ち: このパッケージには複数の VPK セットがあります。有効にするには、そのページの「ファイル」で使用するセットを選んでください。</value>
   </data>
   <data name="Library_ByFrogLocksOrderTheOne" xml:space="preserve">
     <value>FrogLock の順序では、先に来るものが優先されます。意図的な場合もあり、適用はブロックされません。</value>
@@ -1306,9 +1288,6 @@
     <value>有効</value>
   </data>
   <data name="Library_Chosen2" xml:space="preserve">
-    <value>有効</value>
-  </data>
-  <data name="Library_Chosen3" xml:space="preserve">
     <value>有効</value>
   </data>
   <data name="Library_ChunkThatNoDirectoryVPK" xml:space="preserve">
@@ -1365,9 +1344,6 @@
   <data name="Library_ImportedOnFromTheLocal" xml:space="preserve">
     <value>{0} にローカルファイル「{1}」からインポート。</value>
   </data>
-  <data name="Library_InTheLibrarySince" xml:space="preserve">
-    <value>ライブラリへの追加日</value>
-  </data>
   <data name="Library_InUse" xml:space="preserve">
     <value> (使用中)</value>
   </data>
@@ -1376,9 +1352,6 @@
   </data>
   <data name="Library_InstalledOnFrom" xml:space="preserve">
     <value>{0} に {1} からインストール、{2} {3}。</value>
-  </data>
-  <data name="Library_InstalledVersion" xml:space="preserve">
-    <value>インストール済みのバージョン</value>
   </data>
   <data name="Library_ItIsNoLongerIn" xml:space="preserve">
     <value>もうライブラリにありません。</value>
@@ -1395,9 +1368,6 @@
   <data name="Library_LibraryMods" xml:space="preserve">
     <value>ライブラリの MOD</value>
   </data>
-  <data name="Library_ManageFiles" xml:space="preserve">
-    <value>ファイルを管理…</value>
-  </data>
   <data name="Library_Mods" xml:space="preserve">
     <value>{0} MOD</value>
   </data>
@@ -1412,9 +1382,6 @@
   </data>
   <data name="Library_NoFileIsDeletedNow" xml:space="preserve">
     <value>今は何も削除されません。参照が削除され、どこからも参照されないものは 7 日後、2 回の処理を経てコレクターが削除します。{0} 元に戻すには、もう一度インポートしてください。</value>
-  </data>
-  <data name="Library_NoFileWasDeletedWhat" xml:space="preserve">
-    <value>ファイルは削除されていません。どこからも参照されないものは 7 日後に削除されます。選択されていたものは次回の適用時にゲームから外れます。</value>
   </data>
   <data name="Library_NoFindingsThisIsNot" xml:space="preserve">
     <value>検出事項なし {0}。これはゲーム内での MOD の動作を保証するものではありません。</value>
@@ -1431,9 +1398,6 @@
   <data name="Library_NotAnalyzed2" xml:space="preserve">
     <value>未分析: {0}。</value>
   </data>
-  <data name="Library_NotApplicableItIsA" xml:space="preserve">
-    <value>該当なし: ローカルファイルです</value>
-  </data>
   <data name="Library_NotChosen" xml:space="preserve">
     <value>無効</value>
   </data>
@@ -1442,9 +1406,6 @@
   </data>
   <data name="Library_NotInAnySavedRevision" xml:space="preserve">
     <value>保存されたリビジョンにはまだ含まれていません。</value>
-  </data>
-  <data name="Library_Of" xml:space="preserve">
-    <value>{0}/{1} {2}。</value>
   </data>
   <data name="Library_Of1Failed" xml:space="preserve">
     <value>{0}/{1} {2} · 1 件失敗。</value>
@@ -1488,11 +1449,8 @@
   <data name="Library_Reinstall" xml:space="preserve">
     <value>再インストール</value>
   </data>
-  <data name="Library_RemoveFromLibrary" xml:space="preserve">
-    <value>ライブラリから削除</value>
-  </data>
   <data name="Library_RemoveFromMyMods" xml:space="preserve">
-    <value>マイ MOD から削除…</value>
+    <value>マイ MOD から削除</value>
   </data>
   <data name="Library_RemoveFromTheLibrary" xml:space="preserve">
     <value>{0} をライブラリから削除</value>
@@ -1593,15 +1551,6 @@
   <data name="Library_ThereIsNoReportFromThe" xml:space="preserve">
     <value>現在の検査のレポートがありません。ブロックされたままです。もう一度検査するには、ファイルを再度インポートしてください。</value>
   </data>
-  <data name="Library_TheyAreInTheProfile" xml:space="preserve">
-    <value>プロファイルに入りました。可能になりしだいゲームに反映されます。</value>
-  </data>
-  <data name="Library_TheyCanNowBeChosen" xml:space="preserve">
-    <value>選択できるようになりました。承認は現在の検査でのこれらのファイルに対して有効です。</value>
-  </data>
-  <data name="Library_TheyLeaveTheGameOn" xml:space="preserve">
-    <value>次回の適用時にゲームから外れます。ファイルは削除されていません。</value>
-  </data>
   <data name="Library_ThisEntryIsNoLonger" xml:space="preserve">
     <value>この項目はもうライブラリにありません。</value>
   </data>
@@ -1609,7 +1558,7 @@
     <value>この MOD が優先: 先に読み込まれます。</value>
   </data>
   <data name="Library_ThisPackageHasVPKSets" xml:space="preserve">
-    <value>このパッケージには {0} 個の VPK セットがあります。有効にする前に「ファイルを管理…」で使用するセットを選んでください。</value>
+    <value>このパッケージには {0} 個の VPK セットがあります。有効にする前に、下の「ファイル」で使用するセットを選んでください。</value>
   </data>
   <data name="Library_ThisPackageIsWaitingFor" xml:space="preserve">
     <value>このパッケージは、使用するセットの選択を待っています。それまでは他の MOD と比較されません。</value>
@@ -1677,11 +1626,20 @@
   <data name="ModDetail_CannotCheckLinkOutsideGameBanana" xml:space="preserve">
     <value>確認不可: GameBanana 外のリンク</value>
   </data>
-  <data name="ModDetail_ChooseFiles" xml:space="preserve">
-    <value>ファイルを選択…</value>
+  <data name="ModDetail_BringsFiles" xml:space="preserve">
+    <value>ファイルが {0} 個あります。おすすめのファイル（{1}）をダウンロードします。</value>
+  </data>
+  <data name="ModDetail_SeeTheFiles" xml:space="preserve">
+    <value>{0} 個のファイルを見る</value>
+  </data>
+  <data name="ModDetail_WhatDownloadDoes" xml:space="preserve">
+    <value>「マイ MOD」に保存され、確認が必要な点がなければ「{0}」で有効になります。</value>
+  </data>
+  <data name="ModDetail_WhatDownloadDoesNoProfile" xml:space="preserve">
+    <value>「マイ MOD」に保存されます。</value>
   </data>
   <data name="ModDetail_CouldNotInstallYourLibrary" xml:space="preserve">
-    <value>「{0}」をインストールできませんでした。ライブラリは変わりません。</value>
+    <value>「{0}」をインストールできませんでした。ライブラリは変わりません。もう一度お試しください。</value>
   </data>
   <data name="ModDetail_Description" xml:space="preserve">
     <value>説明</value>
@@ -1699,13 +1657,13 @@
     <value>クレジット</value>
   </data>
   <data name="ModDetail_Collaborators" xml:space="preserve">
-    <value>ほか、クレジットに {0} 人の貢献者</value>
+    <value>ほか {0} 人をクレジットに掲載</value>
   </data>
   <data name="ModDetail_OnlyRarFiles" xml:space="preserve">
     <value>この MOD には RAR ファイルしかなく、FrogLock は開きません。GameBanana からダウンロードして別のプログラムで展開し、.vpk をインポートするか、内容を ZIP に圧縮してください。</value>
   </data>
   <data name="ModDetail_OneCollaborator" xml:space="preserve">
-    <value>ほか、クレジットに 1 人の貢献者</value>
+    <value>ほか 1 人をクレジットに掲載</value>
   </data>
   <data name="ModDetail_DescriptionImage" xml:space="preserve">
     <value>{0} の画像</value>
@@ -1767,8 +1725,8 @@
   <data name="ModDetail_InYourLibrary" xml:space="preserve">
     <value>ライブラリにあります</value>
   </data>
-  <data name="ModDetail_InYourLibrarySinceWhether" xml:space="preserve">
-    <value>{0} からライブラリにあります。選択するかどうかは「マイ MOD」で決めます。</value>
+  <data name="ModDetail_InMyModsSince" xml:space="preserve">
+    <value>{0} から「マイ MOD」にあります。</value>
   </data>
   <data name="ModDetail_License" xml:space="preserve">
     <value>ライセンス</value>
@@ -1845,12 +1803,6 @@
   <data name="ModDetail_ThisModWasWithdrawnBy" xml:space="preserve">
     <value>この MOD は作者によって取り下げられました。お使いのコピーは引き続き動作します。</value>
   </data>
-  <data name="ModDetail_Update" xml:space="preserve">
-    <value>更新</value>
-  </data>
-  <data name="ModDetail_UploadedOn" xml:space="preserve">
-    <value>{0} にアップロード</value>
-  </data>
   <data name="ModDetail_ViewInExplore" xml:space="preserve">
     <value>「探す」で表示</value>
   </data>
@@ -1868,6 +1820,21 @@
   </data>
   <data name="ModDetail_YouHaveVersionGameBananaOffers" xml:space="preserve">
     <value>バージョン {0} をお持ちです。GameBanana は別のファイルを提供しています。「更新」でダウンロードし、使用前に確認します。自動的には何も変わりません。</value>
+  </data>
+  <data name="ModPage_ChooseAFile" xml:space="preserve">
+    <value>使うファイルを選んでください。選ぶと、MOD は自動で有効になります。</value>
+  </data>
+  <data name="ModPage_CouldNotRead" xml:space="preserve">
+    <value>GameBanana のページを読み取れませんでした。</value>
+  </data>
+  <data name="ModPage_Reading" xml:space="preserve">
+    <value>GameBanana のページを読み取り中</value>
+  </data>
+  <data name="ModPage_SeeItsFiles" xml:space="preserve">
+    <value>ファイルを見る</value>
+  </data>
+  <data name="ModPage_TabWithCount" xml:space="preserve">
+    <value>{0}、{1}</value>
   </data>
   <data name="Onboarding_ChooseAnotherFolder" xml:space="preserve">
     <value>別のフォルダーを選択…</value>
@@ -1887,23 +1854,11 @@
   <data name="Onboarding_UseThisInstallation" xml:space="preserve">
     <value>このインストール先を使用</value>
   </data>
-  <data name="Order_MoveDown" xml:space="preserve">
-    <value>下へ移動</value>
-  </data>
-  <data name="Order_MoveDownOnePositionAltDown" xml:space="preserve">
-    <value>1 つ下へ移動、Alt+Down</value>
-  </data>
   <data name="Order_MoveToGlobal" xml:space="preserve">
     <value>グローバルに移動</value>
   </data>
   <data name="Order_MoveToProfile" xml:space="preserve">
     <value>プロファイルに移動</value>
-  </data>
-  <data name="Order_MoveUp" xml:space="preserve">
-    <value>上へ移動</value>
-  </data>
-  <data name="Order_MoveUpOnePositionAltUp" xml:space="preserve">
-    <value>1 つ上へ移動、Alt+Up</value>
   </data>
   <data name="Order_TheOrderDidNotChange" xml:space="preserve">
     <value>順序は変更されていません。グローバルがいっぱいです ({0}/{1})。先にグローバルから 1 つをプロファイルに移動してください。</value>
@@ -2352,59 +2307,17 @@
   <data name="Profile_OnlyProfile" xml:space="preserve">
     <value>唯一のプロファイルです。削除する前に別のプロファイルを作成してください。何も削除されていません。</value>
   </data>
-  <data name="Profiles_1ModFromThatRevision" xml:space="preserve">
-    <value>そのリビジョンの MOD 1 件はもうライブラリにありません。新しいリビジョンには残りますが、選択はできません。</value>
-  </data>
-  <data name="Profiles_Activate" xml:space="preserve">
-    <value>「{0}」を有効化</value>
-  </data>
   <data name="Profiles_Activating" xml:space="preserve">
-    <value>「{0}」を有効化しています {1}。{2}</value>
+    <value>「{0}」を使うと、{1}。{2}</value>
   </data>
   <data name="Profiles_ActivatingMakesItTheSelected" xml:space="preserve">
-    <value>「{0}」を有効化すると選択中のプロファイルになり、計画の概要が開きます。ゲーム内の内容はまだ確認されていません。{1}</value>
-  </data>
-  <data name="Profiles_Added" xml:space="preserve">
-    <value>追加</value>
-  </data>
-  <data name="Profiles_After" xml:space="preserve">
-    <value>後</value>
-  </data>
-  <data name="Profiles_Alphabetical" xml:space="preserve">
-    <value>名前順</value>
-  </data>
-  <data name="Profiles_AndChooseTheSameMods" xml:space="preserve">
-    <value>{0} と {1} は、同じ MOD を同じバリアント、同じ順序で選択しています。</value>
-  </data>
-  <data name="Profiles_Applied" xml:space="preserve">
-    <value>適用済み</value>
-  </data>
-  <data name="Profiles_Before" xml:space="preserve">
-    <value>前</value>
+    <value>ゲーム内の内容がまだ読み取られていないため、「{0}」を使うと何が変わるかは分かりません。{1}</value>
   </data>
   <data name="Profiles_ChangeProfile" xml:space="preserve">
     <value>プロファイルを変更</value>
   </data>
-  <data name="Profiles_ChooseAProfileFromThe" xml:space="preserve">
-    <value>一覧からプロファイルを選んでください。</value>
-  </data>
   <data name="Profiles_ChooseTheDeadlockInstallationTo" xml:space="preserve">
-    <value>プロファイルを有効化するには、Deadlock のインストール先を選んでください。</value>
-  </data>
-  <data name="Profiles_Compare" xml:space="preserve">
-    <value>比較</value>
-  </data>
-  <data name="Profiles_CompareAfter" xml:space="preserve">
-    <value>比較: 後</value>
-  </data>
-  <data name="Profiles_CompareBefore" xml:space="preserve">
-    <value>比較: 前</value>
-  </data>
-  <data name="Profiles_Content" xml:space="preserve">
-    <value>内容</value>
-  </data>
-  <data name="Profiles_CopyCreatedWithTheOriginals" xml:space="preserve">
-    <value>元のプロファイルの選択と順序でコピーを作成しました。履歴は空から始まります。</value>
+    <value>プロファイルを使うには、Deadlock のインストール先を選んでください。</value>
   </data>
   <data name="Profiles_CopyOf" xml:space="preserve">
     <value>{0} のコピー</value>
@@ -2424,35 +2337,17 @@
   <data name="Profiles_DeleteProfileDelete" xml:space="preserve">
     <value>プロファイルを削除、Delete</value>
   </data>
-  <data name="Profiles_DeletedIsNowTheSelected" xml:space="preserve">
-    <value>「{0}」を削除しました。「{1}」が選択中のプロファイルになりました。適用するまでゲームは変わりません。</value>
-  </data>
-  <data name="Profiles_DeletedTheLibraryAndThe" xml:space="preserve">
-    <value>「{0}」を削除しました。ライブラリとゲームは変わりません。</value>
-  </data>
   <data name="Profiles_Duplicate" xml:space="preserve">
     <value>複製</value>
   </data>
   <data name="Profiles_DuplicateControlD" xml:space="preserve">
     <value>複製、Control+D</value>
   </data>
-  <data name="Profiles_FromToAddedRemovedMoved" xml:space="preserve">
-    <value>{0} から {1}: 追加 {2}、削除 {3}、移動 {4}、バリアント変更 {5}。</value>
-  </data>
-  <data name="Profiles_GoingBackToARevision" xml:space="preserve">
-    <value>リビジョンに戻すと、同じ内容のリビジョンが履歴の末尾に作成され、下書きがそれに合わせられます。リビジョンは削除されず、ゲームも変わりません。</value>
-  </data>
   <data name="Profiles_InGameRev" xml:space="preserve">
     <value>ゲーム内: リビジョン {0}</value>
   </data>
-  <data name="Profiles_Includes" xml:space="preserve">
-    <value>含まれるもの</value>
-  </data>
   <data name="Profiles_ItIsTheSelectedProfile" xml:space="preserve">
-    <value>選択中のプロファイルです。代わりのプロファイルを選んでください。ゲーム内の内容は、代わりのプロファイルの計画を確認して適用するまでそのまま残ります。</value>
-  </data>
-  <data name="Profiles_ItIsYourOnlyProfile" xml:space="preserve">
-    <value>唯一のプロファイルです。削除する前に別のプロファイルを作成してください。</value>
+    <value>使用中です。代わりのプロファイルを選んでください。その MOD がゲームに入ります。</value>
   </data>
   <data name="Profiles_KeepThisProfile" xml:space="preserve">
     <value>このプロファイルを残す</value>
@@ -2462,15 +2357,6 @@
   </data>
   <data name="Profiles_ManageProfilesControl4" xml:space="preserve">
     <value>プロファイルを管理、Control+4</value>
-  </data>
-  <data name="Profiles_Mods" xml:space="preserve">
-    <value>MOD</value>
-  </data>
-  <data name="Profiles_ModsFromThatRevisionAre" xml:space="preserve">
-    <value>そのリビジョンの MOD {0} 件はもうライブラリにありません。新しいリビジョンには残りますが、選択はできません。</value>
-  </data>
-  <data name="Profiles_NameChangedItsContentAnd" xml:space="preserve">
-    <value>名前を変更しました。内容と履歴は変わりません。</value>
   </data>
   <data name="Profiles_NewProfile" xml:space="preserve">
     <value>新しいプロファイル</value>
@@ -2484,50 +2370,14 @@
   <data name="Profiles_NoFrogLockMods" xml:space="preserve">
     <value>FrogLock の MOD なし</value>
   </data>
-  <data name="Profiles_NoLongerInTheLibrary" xml:space="preserve">
-    <value>もうライブラリにありません ({0})</value>
-  </data>
-  <data name="Profiles_NoLongerInTheLibrary2" xml:space="preserve">
-    <value>もうライブラリにありません</value>
-  </data>
   <data name="Profiles_NoMatchingSavedRevision" xml:space="preserve">
     <value>一致する保存済みリビジョンなし</value>
-  </data>
-  <data name="Profiles_NoRevisionsYetTheyAre" xml:space="preserve">
-    <value>リビジョンはまだありません。適用時に自動で保存されるほか、「リビジョンを保存」で手動でも保存できます。</value>
-  </data>
-  <data name="Profiles_Now" xml:space="preserve">
-    <value>現在の「{0}」</value>
-  </data>
-  <data name="Profiles_Position" xml:space="preserve">
-    <value>位置 {0} → {1}</value>
-  </data>
-  <data name="Profiles_Position2" xml:space="preserve">
-    <value>位置 {0}</value>
-  </data>
-  <data name="Profiles_ProfileContents" xml:space="preserve">
-    <value>プロファイルの内容</value>
-  </data>
-  <data name="Profiles_ProfileCreatedEmptyActivateIt" xml:space="preserve">
-    <value>空のプロファイルを作成しました。有効化して、「マイ MOD」で MOD を選択してください。</value>
-  </data>
-  <data name="Profiles_ProfileListOrder" xml:space="preserve">
-    <value>プロファイル一覧の順序</value>
   </data>
   <data name="Profiles_ProfileName" xml:space="preserve">
     <value>プロファイル名</value>
   </data>
-  <data name="Profiles_ProfileTabs" xml:space="preserve">
-    <value>プロファイルのタブ</value>
-  </data>
   <data name="Profiles_ProfileThatTakesOverAs" xml:space="preserve">
-    <value>代わりに選択されるプロファイル</value>
-  </data>
-  <data name="Profiles_Recent" xml:space="preserve">
-    <value>最近</value>
-  </data>
-  <data name="Profiles_Removed" xml:space="preserve">
-    <value>削除</value>
+    <value>代わりに使うプロファイル</value>
   </data>
   <data name="Profiles_Rename" xml:space="preserve">
     <value>名前を変更</value>
@@ -2541,62 +2391,11 @@
   <data name="Profiles_Rev2" xml:space="preserve">
     <value>「{0}」、リビジョン {1}</value>
   </data>
-  <data name="Profiles_RevertToRevision" xml:space="preserve">
-    <value>リビジョン {0} に戻す</value>
-  </data>
-  <data name="Profiles_RevertToThisRevision" xml:space="preserve">
-    <value>このリビジョンに戻す</value>
-  </data>
-  <data name="Profiles_RevertedToRevision" xml:space="preserve">
-    <value>リビジョン {0} に戻しました</value>
-  </data>
-  <data name="Profiles_Revision" xml:space="preserve">
-    <value>「{0}」、リビジョン {1}</value>
-  </data>
-  <data name="Profiles_Revision2" xml:space="preserve">
-    <value>リビジョン</value>
-  </data>
-  <data name="Profiles_Revision3" xml:space="preserve">
-    <value>リビジョン</value>
-  </data>
-  <data name="Profiles_Revision4" xml:space="preserve">
-    <value>リビジョン {0}</value>
-  </data>
-  <data name="Profiles_RevisionCreatedIdenticalToRevision" xml:space="preserve">
-    <value>リビジョン {1} と同じ内容でリビジョン {0} を作成しました。間のリビジョンは保持されます。下書きはそれに合わせられました。適用するまでゲームは変わりません。{2}</value>
-  </data>
-  <data name="Profiles_RevisionHistory" xml:space="preserve">
-    <value>リビジョン履歴</value>
-  </data>
-  <data name="Profiles_RevisionNoteOptional" xml:space="preserve">
-    <value>リビジョンのメモ (任意)</value>
-  </data>
-  <data name="Profiles_RevisionNoteOptional2" xml:space="preserve">
-    <value>リビジョンのメモ、任意</value>
-  </data>
-  <data name="Profiles_RevisionSavedWithSavingDoes" xml:space="preserve">
-    <value>{1} でリビジョン {0} を保存しました。保存しても適用はされません。ゲームは変わりません。</value>
-  </data>
-  <data name="Profiles_Revisions" xml:space="preserve">
-    <value>リビジョン</value>
-  </data>
   <data name="Profiles_SaveName" xml:space="preserve">
     <value>名前を保存</value>
   </data>
-  <data name="Profiles_SaveRevision" xml:space="preserve">
-    <value>リビジョンを保存</value>
-  </data>
-  <data name="Profiles_SaveRevisionControlS" xml:space="preserve">
-    <value>リビジョンを保存、Control+S</value>
-  </data>
   <data name="Profiles_Saved" xml:space="preserve">
     <value>保存済み</value>
-  </data>
-  <data name="Profiles_SavedManually" xml:space="preserve">
-    <value>手動で保存</value>
-  </data>
-  <data name="Profiles_SavedOnApplyTheOperation" xml:space="preserve">
-    <value>適用時に保存。操作は確定されていません</value>
   </data>
   <data name="Profiles_SearchProfiles" xml:space="preserve">
     <value>プロファイルを検索</value>
@@ -2610,32 +2409,8 @@
   <data name="Profiles_SwitchTo" xml:space="preserve">
     <value>「{0}」を選択</value>
   </data>
-  <data name="Profiles_ThisProfileDoesNotChoose" xml:space="preserve">
-    <value>このプロファイルではまだ MOD が選択されていません。プロファイルを選んで、「マイ MOD」で MOD を選択してください。</value>
-  </data>
-  <data name="Profiles_ThisProfileKeepsModsSelection" xml:space="preserve">
-    <value>このプロファイルは MOD、選択、順序を保持します。グローバルと生成された設定はインストール先に属し、プロファイルを切り替えても変わりません。</value>
-  </data>
-  <data name="Profiles_VPKSet" xml:space="preserve">
-    <value>VPK セット</value>
-  </data>
-  <data name="Profiles_VariantChanged" xml:space="preserve">
-    <value>バリアント変更</value>
-  </data>
-  <data name="Profiles_WasPosition" xml:space="preserve">
-    <value>以前は位置 {0}</value>
-  </data>
-  <data name="Profiles_WhatIsChosenInAnd" xml:space="preserve">
-    <value>「{0}」で選択されている内容 ({1}) と履歴 ({2} {3}) は失われます。ライブラリの MOD やバイトは削除されません。ライブラリまたはそれらを使用するリビジョンが保持します。{4}</value>
-  </data>
-  <data name="Profiles_WhatIsInTheGame" xml:space="preserve">
-    <value>現在ゲーム内にあるもの</value>
-  </data>
   <data name="Profiles_WhatIsInTheGameBelongs" xml:space="preserve">
-    <value>ゲーム内の内容はこのプロファイルのもので、計画を確認して「{0}」を適用するまでそのまま残ります。</value>
-  </data>
-  <data name="Profiles_WhatThisProfileChoosesNow" xml:space="preserve">
-    <value>このプロファイルで現在選択されているもの (優先順、位置 1 が優先)。このプロファイルを選択した状態で、「マイ MOD」で編集してください。</value>
+    <value>「{0}」が適用されるまで、MOD はゲーム内に残ります。</value>
   </data>
   <data name="Profiles_WillAddToTheGame" xml:space="preserve">
     <value>ゲームに {0} を追加します</value>
@@ -2644,13 +2419,13 @@
     <value>ゲームの MOD の削除や追加はしません</value>
   </data>
   <data name="Profiles_WillRemoveFromTheGame" xml:space="preserve">
-    <value>ゲームから {0} を削除します</value>
+    <value>ゲームから {0} を外します</value>
   </data>
   <data name="Profiles_WillRemoveFromTheGameAnd" xml:space="preserve">
-    <value>ゲームから {0} を削除し、{1} を追加します</value>
+    <value>ゲームから {0} を外し、{1} 個を追加します</value>
   </data>
   <data name="Profiles_YourProfileIsNotChanged" xml:space="preserve">
-    <value>プロファイル「{0}」は変更されていません。</value>
+    <value>「{0}」は変わらず、いつでも戻れます。</value>
   </data>
   <data name="Recovery_AStepOfTheOperation" xml:space="preserve">
     <value>操作のステップが失敗しました。</value>
@@ -2838,26 +2613,14 @@
   <data name="Recovery_YouAskedToUndoThe" xml:space="preserve">
     <value>適用中に操作を元に戻すよう指示しました。</value>
   </data>
-  <data name="Settings_About" xml:space="preserve">
-    <value>情報</value>
-  </data>
   <data name="Settings_AboutVersionBuild" xml:space="preserve">
-    <value>about version build 情報 バージョン ビルド</value>
-  </data>
-  <data name="Settings_Accessibility" xml:space="preserve">
-    <value>アクセシビリティ</value>
+    <value>about version build 情報 バージョン ビルド frogspace studio が開発しています gnu gpl ライセンス 3 以降 のフリーソフトウェアです</value>
   </data>
   <data name="Settings_AdultCatalogContent" xml:space="preserve">
-    <value>カタログの成人向けコンテンツ</value>
+    <value>成人向けコンテンツ</value>
   </data>
   <data name="Settings_Allow" xml:space="preserve">
     <value>許可</value>
-  </data>
-  <data name="Settings_AllowNamed" xml:space="preserve">
-    <value>許可: {0}</value>
-  </data>
-  <data name="Settings_Allowed" xml:space="preserve">
-    <value>許可済み</value>
   </data>
   <data name="Settings_AnIsolatedTestProcessIs" xml:space="preserve">
     <value>分離されたテスト用プロセスを起動し、できてはならない操作を試します。</value>
@@ -2866,31 +2629,22 @@
     <value>外観</value>
   </data>
   <data name="Settings_AppearanceDarkLightModeColor" xml:space="preserve">
-    <value>appearance dark light mode color system 外観 ダーク ライト モード 色 システム</value>
-  </data>
-  <data name="Settings_AppliesRightAwayWhenSystem" xml:space="preserve">
-    <value>すぐに適用されます。システムのハイコントラストがオンの場合、FrogLock はどのテーマでもそれに従います。</value>
+    <value>appearance dark light mode color system 外観 ダーク ライト モード 色 システム すぐに適用されます システムのハイコントラストがオンの場合 froglock はどのテーマでもそれに従います</value>
   </data>
   <data name="Settings_AppliesToWhatGameBananaMarks" xml:space="preserve">
     <value>「探す」と MOD ページで GameBanana が成人向けとしているものに適用されます。どのオプションも、インストール済みのものを削除したり無効にしたりはしません。</value>
-  </data>
-  <data name="Settings_BrowseTheGameBananaCatalog" xml:space="preserve">
-    <value>GameBanana カタログを閲覧</value>
   </data>
   <data name="Settings_CannotCheckWithoutAnOpen" xml:space="preserve">
     <value>ライブラリが開かれていないとチェックできません。</value>
   </data>
   <data name="Settings_CatalogCache" xml:space="preserve">
-    <value>カタログのキャッシュ</value>
-  </data>
-  <data name="Settings_CatalogCacheCleared" xml:space="preserve">
-    <value>カタログのキャッシュをクリアしました</value>
-  </data>
-  <data name="Settings_CatalogImagesAlreadyDecodedClearing" xml:space="preserve">
-    <value>デコード済みのカタログ画像です。クリアしてもライブラリやプロファイルには影響しません。表示時に再度リクエストされます。</value>
+    <value>保存したカタログ</value>
   </data>
   <data name="Settings_ChangeInstallation" xml:space="preserve">
-    <value>インストール先を変更…</value>
+    <value>変更</value>
+  </data>
+  <data name="Settings_ChooseInstallation" xml:space="preserve">
+    <value>選択</value>
   </data>
   <data name="Settings_ChangingItIsNotAvailable" xml:space="preserve">
     <value>変更はできません。何も失わずに移動するには検証済みの転送が必要ですが、このバージョンにはまだありません。</value>
@@ -2898,29 +2652,23 @@
   <data name="Settings_Checking" xml:space="preserve">
     <value>チェック中…</value>
   </data>
+  <data name="Settings_Check" xml:space="preserve">
+    <value>チェック</value>
+  </data>
   <data name="Settings_CleanDeleteClearSpaceRegenerable" xml:space="preserve">
-    <value>clean delete clear space regenerable catalog.db explore 削除 クリア 容量 再生成 探索</value>
+    <value>clean delete clear space regenerable catalog.db explore 削除 クリア 容量 再生成 探索 カタログのキャッシュ 高速な読み込みとオフラインでの閲覧のために保存された検索と mod ページ クリアしてもライブラリやプロファイルには影響しません</value>
   </data>
   <data name="Settings_CleanDeleteClearSpaceRegenerableImages" xml:space="preserve">
-    <value>clean delete clear space regenerable images previews thumbnails 削除 クリア 容量 再生成 画像 プレビュー サムネイル</value>
+    <value>clean delete clear space regenerable images previews thumbnails 削除 クリア 容量 再生成 画像 プレビュー サムネイル サムネイルのキャッシュ デコード済みのカタログ画像です クリアしてもライブラリやプロファイルには影響しません 表示時に再度リクエストされます</value>
   </data>
   <data name="Settings_CleanDeleteClearSpaceRegenerableIndexdb" xml:space="preserve">
-    <value>clean delete clear space regenerable index.db overlaps 削除 クリア 容量 再生成 重複</value>
-  </data>
-  <data name="Settings_ClearCatalogCache" xml:space="preserve">
-    <value>カタログのキャッシュをクリア</value>
+    <value>clean delete clear space regenerable index.db overlaps 削除 クリア 容量 再生成 重複 vpk どの が重複しているかを知るための 各 の内容 クリアしてもライブラリには影響しません froglock がバックグラウンドで から再構築し その間</value>
   </data>
   <data name="Settings_ClearTheSearch" xml:space="preserve">
     <value>検索をクリア</value>
   </data>
-  <data name="Settings_ClearThumbnailCache" xml:space="preserve">
-    <value>サムネイルのキャッシュをクリア</value>
-  </data>
-  <data name="Settings_ClearVPKIndex" xml:space="preserve">
-    <value>VPK インデックスをクリア</value>
-  </data>
   <data name="Settings_CopyrightThirdpartyTrademarksAndThe" xml:space="preserve">
-    <value>著作権、第三者の商標、IBM Plex フォントのライセンス。</value>
+    <value>著作権、第三者の商標、フォントのライセンス。</value>
   </data>
   <data name="Settings_CouldNotSave" xml:space="preserve">
     <value>「{0}」を保存できませんでした。{1}</value>
@@ -2931,20 +2679,8 @@
   <data name="Settings_DataFolder" xml:space="preserve">
     <value>データフォルダー</value>
   </data>
-  <data name="Settings_Destination" xml:space="preserve">
-    <value>送信先</value>
-  </data>
-  <data name="Settings_DownloadModsFromGameBanana" xml:space="preserve">
-    <value>GameBanana から MOD をダウンロード</value>
-  </data>
-  <data name="Settings_Downloads" xml:space="preserve">
-    <value>ダウンロード</value>
-  </data>
   <data name="Settings_DownloadsInstallNetworkInternetPermission" xml:space="preserve">
-    <value>downloads install network internet permission consent ダウンロード インストール ネットワーク インターネット 許可 同意</value>
-  </data>
-  <data name="Settings_EachFileIsUsedBy" xml:space="preserve">
-    <value>各ファイルは、ライブラリの項目、プロファイル、または操作で使用されています。</value>
+    <value>downloads install network internet permission consent ダウンロード インストール ネットワーク インターネット 許可 同意 gamebanana から をダウンロード に送信</value>
   </data>
   <data name="Settings_EachModFileOpensIn" xml:space="preserve">
     <value>各 MOD ファイルは、ネットワークにもフォルダーにもアクセスできない分離されたプロセスで開かれます。分離がない場合、FrogLock はアーカイブや VPK を開きません。</value>
@@ -2956,10 +2692,10 @@
     <value>空</value>
   </data>
   <data name="Settings_EveryComponentThatShipsWith" xml:space="preserve">
-    <value>FrogLock に同梱されるすべてのコンポーネントと、そのライセンスおよび入手元。</value>
+    <value>FrogLock に同梱されるすべてのコンポーネントと、そのライセンス。</value>
   </data>
   <data name="Settings_ExploreSearchNetworkInternetPermission" xml:space="preserve">
-    <value>explore search network internet permission consent 探索 検索 ネットワーク インターネット 許可 同意</value>
+    <value>explore search network internet permission consent 探索 検索 ネットワーク インターネット 許可 同意 カタログを閲覧 provider catalog authorization 提供元 承認 に送信</value>
   </data>
   <data name="Settings_ExploreShowsSyntheticResponsesWritten" xml:space="preserve">
     <value>「探す」には、FrogLock のテスト用に作成された架空の応答が表示されます。どこにも接続しません。</value>
@@ -2968,73 +2704,61 @@
     <value>{0} {1} のチェックで不合格 ({2}): {3}。インポートはオフです。ライブラリとゲームは変わりません。</value>
   </data>
   <data name="Settings_FilesAreNoLongerUsed" xml:space="preserve">
-    <value>{0} ファイル ({1}) は、どの項目、プロファイル、操作でも使用されなくなりました。未使用のまま少なくとも 7 日間保持され、その後 FrogLock が起動時に削除します。</value>
+    <value>{0} ファイル ({1}) は、ライブラリでもゲームでも使用されなくなりました。少なくとも 7 日間保持され、その後 FrogLock が起動時に削除します。</value>
   </data>
-  <data name="Settings_FreeSoftwareUnderTheGNU" xml:space="preserve">
-    <value>FrogSpace Studio が開発しています。GNU GPL ライセンス (バージョン 3 以降) のフリーソフトウェアです。</value>
-  </data>
-  <data name="Settings_FreedYourLibraryYourProfiles" xml:space="preserve">
-    <value>{0}: {1} を解放しました。ライブラリ、プロファイル、ストアは変わりません。</value>
+  <data name="Settings_FilesAreNoLongerUsedOne" xml:space="preserve">
+    <value>1 ファイル ({0}) は、ライブラリでもゲームでも使用されなくなりました。少なくとも 7 日間保持され、その後 FrogLock が起動時に削除します。</value>
   </data>
   <data name="Settings_FrogLock" xml:space="preserve">
     <value>FrogLock {0}</value>
   </data>
-  <data name="Settings_FrogLock2" xml:space="preserve">
-    <value>FrogLock {0} ({1})</value>
-  </data>
-  <data name="Settings_FrogLockDoesNotCollectOr" xml:space="preserve">
-    <value>FrogLock は利用状況やエラーのデータを収集も送信もせず、後で送信するイベントのキューも保持しません。</value>
+  <data name="Settings_Build" xml:space="preserve">
+    <value>ビルド {0}</value>
   </data>
   <data name="Settings_FrogLockLicense" xml:space="preserve">
-    <value>FrogLock のライセンス</value>
+    <value>ライセンス</value>
   </data>
   <data name="Settings_GNUGeneralPublicLicenseVersion" xml:space="preserve">
     <value>GNU General Public License バージョン 3。</value>
   </data>
   <data name="Settings_GameDeadlockSteamFolderPath" xml:space="preserve">
-    <value>game deadlock steam folder path build apply permissions ゲーム フォルダー パス ビルド 適用 許可</value>
+    <value>game deadlock steam folder path build apply permissions ゲーム フォルダー パス ビルド 適用 許可 選択中のインストール先 froglock がプロファイルを適用する場所 書き込むのは game\citadel 内の froglock_ フォルダーと gameinfo.gi searchpaths だけです</value>
   </data>
   <data name="Settings_HideTheText" xml:space="preserve">
-    <value>テキストを隠す</value>
+    <value>非表示</value>
   </data>
   <data name="Settings_HighContrast" xml:space="preserve">
     <value>ハイコントラスト</value>
   </data>
   <data name="Settings_HighContrastKeywords" xml:space="preserve">
-    <value>contrast borders focus visibility theme コントラスト 枠線 フォーカス 視認性 テーマ</value>
-  </data>
-  <data name="Settings_HighContrastStrongerBorders" xml:space="preserve">
-    <value>どのテーマでも枠線が強調され、フォーカスリングが 2 倍の太さになります。「システムと同じ」では、Windows がコントラストテーマを使用しているときにオンになります。すぐに適用されます。</value>
+    <value>contrast borders focus visibility theme コントラスト 枠線 フォーカス 視認性 テーマ どのテーマでも枠線が強調され 2 倍の太さになります システムと同じ では windows がコントラストテーマを使用しているときにオンになります すぐに適用されます</value>
   </data>
   <data name="Settings_In" xml:space="preserve">
     <value>{0}、{1} 内</value>
   </data>
-  <data name="Settings_InFiles" xml:space="preserve">
-    <value>{0} ({1} ファイル)</value>
-  </data>
   <data name="Settings_InitialSetup" xml:space="preserve">
     <value>初期セットアップ</value>
   </data>
-  <data name="Settings_InterfaceLanguage" xml:space="preserve">
-    <value>表示言語</value>
+  <data name="Settings_ToolsKeywords" xml:space="preserve">
+    <value>外部ファイル ゲームの変更 取り込み 移動 マネージャー 履歴 以外のファイルと がゲームに加える変更です 対応が必要なことがあると がサイドバーにも表示されます</value>
   </data>
   <data name="Settings_Language" xml:space="preserve">
     <value>言語</value>
   </data>
   <data name="Settings_LanguageKeywords" xml:space="preserve">
-    <value>language english spanish inglés español idioma 言語 日本語 英語 スペイン語</value>
+    <value>language english spanish inglés español idioma 言語 日本語 英語 スペイン語 表示言語 froglock の再起動後に適用されます</value>
   </data>
   <data name="Settings_LicenseGplCopyleftFreeSoftware" xml:space="preserve">
-    <value>license gpl copyleft free software ライセンス コピーレフト フリーソフトウェア</value>
+    <value>license gpl copyleft free software ライセンス コピーレフト フリーソフトウェア froglock のライセンス</value>
   </data>
   <data name="Settings_LicensesThirdPartyDependenciesAvalonia" xml:space="preserve">
-    <value>licenses third party dependencies avalonia sqlite ライセンス 第三者 依存関係</value>
+    <value>licenses third party dependencies avalonia sqlite ライセンス 第三者 依存関係 そのライセンスおよび入手元</value>
   </data>
   <data name="Settings_Light" xml:space="preserve">
     <value>ライト</value>
   </data>
   <data name="Settings_ModStore" xml:space="preserve">
-    <value>MOD ストア</value>
+    <value>あなたの MOD</value>
   </data>
   <data name="Settings_NoSettingMatches" xml:space="preserve">
     <value>「{0}」に一致する設定はありません。</value>
@@ -3042,23 +2766,20 @@
   <data name="Settings_None" xml:space="preserve">
     <value>なし</value>
   </data>
-  <data name="Settings_NotAllowed" xml:space="preserve">
-    <value>許可していません</value>
-  </data>
   <data name="Settings_NotCheckedOnThisComputer" xml:space="preserve">
     <value>このコンピューターではまだチェックされていません。インポートはそのチェックを待っています。ライブラリは変わりません。</value>
   </data>
   <data name="Settings_AllowedFromTheStart" xml:space="preserve">
-    <value>最初から許可されています。取り消すと、FrogLock はこれらのリクエストを停止し、すでに受信したものは保持します。</value>
+    <value>最初から許可されています。</value>
   </data>
   <data name="Settings_NoticeNoticesTrademarksValveFonts" xml:space="preserve">
-    <value>notice notices trademarks valve fonts ofl 通知 告知 商標 フォント</value>
+    <value>notice notices trademarks valve fonts ofl 通知 告知 商標 フォント ibm plex</value>
   </data>
   <data name="Settings_Notices" xml:space="preserve">
     <value>告知</value>
   </data>
   <data name="Settings_NsfwAdultHideBlurShow" xml:space="preserve">
-    <value>nsfw adult hide blur show explore 成人向け 非表示 ぼかす 表示 探索</value>
+    <value>nsfw adult hide blur show explore 成人向け 非表示 ぼかす 表示 探索 カタログの成人向けコンテンツ</value>
   </data>
   <data name="Settings_Off" xml:space="preserve">
     <value>オフ</value>
@@ -3067,13 +2788,13 @@
     <value>オン</value>
   </data>
   <data name="Settings_OnboardingWizardFirstRunStart" xml:space="preserve">
-    <value>onboarding wizard first run start setup 初期設定 ウィザード 初回起動 開始 セットアップ</value>
+    <value>onboarding wizard first run start setup 初期設定 ウィザード 初回起動 開始 セットアップ 今も当てはまることをもう一度確認します froglock が書き込めるか です ライブラリやプロファイルは削除しません</value>
   </data>
-  <data name="Settings_OpenDataFolder" xml:space="preserve">
-    <value>データフォルダーを開く</value>
+  <data name="Settings_Open" xml:space="preserve">
+    <value>開く</value>
   </data>
   <data name="Settings_PackageIsolation" xml:space="preserve">
-    <value>パッケージの分離</value>
+    <value>MOD の分離</value>
   </data>
   <data name="Settings_PathDataFolderLibrarydbMove" xml:space="preserve">
     <value>path data folder library.db move logs パス データ フォルダー 移動 ログ</value>
@@ -3084,35 +2805,17 @@
   <data name="Settings_Privacy" xml:space="preserve">
     <value>プライバシー</value>
   </data>
-  <data name="Settings_ProviderCatalogPermissionAuthorizationExplore" xml:space="preserve">
-    <value>provider catalog permission authorization explore 提供元 カタログ 許可 承認 探索</value>
-  </data>
-  <data name="Settings_Providers" xml:space="preserve">
-    <value>提供元</value>
-  </data>
   <data name="Settings_ReduceMotion" xml:space="preserve">
     <value>動きを減らす</value>
   </data>
   <data name="Settings_ReduceMotionKeywords" xml:space="preserve">
-    <value>animations transitions motion dizziness アニメーション トランジション 動き めまい</value>
-  </data>
-  <data name="Settings_ReduceMotionRemovesAnimations" xml:space="preserve">
-    <value>不要なアニメーションを無効にします。スクロールバーは展開せず、常に表示されます。すぐに適用されます。</value>
+    <value>animations transitions motion dizziness アニメーション トランジション 動き めまい 不要なアニメーションを無効にします スクロールバーは展開せず 常に表示されます すぐに適用されます</value>
   </data>
   <data name="Settings_RepeatInitialSetup" xml:space="preserve">
-    <value>初期セットアップをやり直す</value>
-  </data>
-  <data name="Settings_RepeatingItDoesNotDelete" xml:space="preserve">
-    <value>今も当てはまることをもう一度確認します。Deadlock の場所、FrogLock が書き込めるか、取り込む MOD です。ライブラリやプロファイルは削除しません。</value>
-  </data>
-  <data name="Settings_RequestCatalogImages" xml:space="preserve">
-    <value>カタログ画像をリクエスト</value>
-  </data>
-  <data name="Settings_RequiresRestart" xml:space="preserve">
-    <value>再起動が必要</value>
+    <value>やり直す</value>
   </data>
   <data name="Settings_RequiresRestartWillBeUsed" xml:space="preserve">
-    <value>再起動が必要です。「{0}」は次回 FrogLock を開いたときに使用されます。現在は「{1}」が使用されたままです。</value>
+    <value>「{0}」は次回 FrogLock を開いたときに使用されます。現在は「{1}」が使用されたままです。</value>
   </data>
   <data name="Settings_RequiresRestartingFrogLockTheChange" xml:space="preserve">
     <value>FrogLock の再起動後に適用されます。</value>
@@ -3120,17 +2823,8 @@
   <data name="Settings_Results" xml:space="preserve">
     <value>結果</value>
   </data>
-  <data name="Settings_RevokePermission" xml:space="preserve">
-    <value>許可を取り消す</value>
-  </data>
-  <data name="Settings_RevokePermissionNamed" xml:space="preserve">
-    <value>許可を取り消す: {0}</value>
-  </data>
   <data name="Settings_SameAsSystem" xml:space="preserve">
     <value>システムと同じ</value>
-  </data>
-  <data name="Settings_SampleData" xml:space="preserve">
-    <value>サンプルデータ</value>
   </data>
   <data name="Settings_SearchSettingsByTitleDescription" xml:space="preserve">
     <value>タイトル、説明、キーワードで設定を検索</value>
@@ -3138,32 +2832,23 @@
   <data name="Settings_SearchSettingsCtrlF" xml:space="preserve">
     <value>設定を検索 (Ctrl+F)</value>
   </data>
-  <data name="Settings_SearchesAndModPagesSaved" xml:space="preserve">
-    <value>高速な読み込みとオフラインでの閲覧のために保存された検索と MOD ページ。クリアしてもライブラリやプロファイルには影響しません。</value>
-  </data>
-  <data name="Settings_Security" xml:space="preserve">
-    <value>セキュリティ</value>
-  </data>
   <data name="Settings_SecurityAppcontainerSelftestCheckSandbox" xml:space="preserve">
-    <value>security appcontainer self-test check sandbox process isolation セキュリティ 自己テスト チェック サンドボックス プロセス 分離</value>
+    <value>security appcontainer self-test check sandbox process isolation セキュリティ 自己テスト チェック サンドボックス プロセス 分離 パッケージの分離</value>
   </data>
   <data name="Settings_SelectedInstallation" xml:space="preserve">
-    <value>選択中のインストール先</value>
-  </data>
-  <data name="Settings_SendsTo" xml:space="preserve">
-    <value>{0} に送信: {1}</value>
+    <value>Deadlock の場所</value>
   </data>
   <data name="Settings_SettingsSections" xml:space="preserve">
     <value>設定のセクション</value>
   </data>
   <data name="Settings_ShowTheText" xml:space="preserve">
-    <value>テキストを表示</value>
+    <value>表示</value>
   </data>
   <data name="Settings_SpaceDiskStoreCollectorUnused" xml:space="preserve">
-    <value>space disk store collector unused files 容量 ディスク ストア コレクター 未使用 ファイル</value>
+    <value>space disk store collector unused files 容量 ディスク ストア コレクター 未使用 ファイル のバイト それぞれ 1 回だけ保存されます キャッシュではないため ここからはクリアされません</value>
   </data>
   <data name="Settings_StatisticsUsageAnalyticsErrorsData" xml:space="preserve">
-    <value>statistics usage analytics errors data privacy telemetry 統計 利用状況 分析 エラー データ プライバシー テレメトリ</value>
+    <value>statistics usage analytics errors data privacy telemetry 統計 利用状況 分析 エラー データ プライバシー テレメトリ は利用状況やエラーのデータを収集も送信もせず 後で送信するイベントのキューも保持しません</value>
   </data>
   <data name="Settings_System" xml:space="preserve">
     <value>システム</value>
@@ -3175,16 +2860,10 @@
     <value>文字サイズ</value>
   </data>
   <data name="Settings_TextSizeKeywords" xml:space="preserve">
-    <value>letters font large scale zoom reading 文字 フォント 大きい 拡大 ズーム 読みやすさ</value>
-  </data>
-  <data name="Settings_TextSizeScalesAllText" xml:space="preserve">
-    <value>FrogLock のすべてのテキストを拡大縮小します。すぐに適用されます。行とコントロールの高さは変わりません。</value>
+    <value>letters font large scale zoom reading 文字 フォント 大きい 拡大 ズーム 読みやすさ のすべてのテキストを拡大縮小します すぐに適用されます 行とコントロールの高さは変わりません</value>
   </data>
   <data name="Settings_TheAddressOfEachImage" xml:space="preserve">
-    <value>「探す」と MOD ページに表示される各画像のアドレス。画像は分離されたプロセスで開かれます。</value>
-  </data>
-  <data name="Settings_TheCatalogExploreSearchesAnd" xml:space="preserve">
-    <value>「探す」で検索し、MOD をダウンロードするカタログ。これがなくても、ライブラリはローカルファイルで同じように動作します。</value>
+    <value>「ホーム」、「探す」、MOD ページに表示される各画像のアドレス。画像は分離されたプロセスで開かれます。</value>
   </data>
   <data name="Settings_TheLibraryWorksReadonlyUntil" xml:space="preserve">
     <value>インストール先を選ぶまで、ライブラリは読み取り専用で動作します。</value>
@@ -3202,55 +2881,25 @@
     <value>このビルドには「{0}」が含まれていません。</value>
   </data>
   <data name="Settings_ThumbnailCache" xml:space="preserve">
-    <value>サムネイルのキャッシュ</value>
-  </data>
-  <data name="Settings_ThumbnailCacheCleared" xml:space="preserve">
-    <value>サムネイルのキャッシュをクリアしました</value>
+    <value>サムネイル</value>
   </data>
   <data name="Settings_ThumbnailsImagesNetworkInternetPermission" xml:space="preserve">
-    <value>thumbnails images network internet permission consent サムネイル 画像 ネットワーク インターネット 許可 同意</value>
+    <value>thumbnails images network internet permission consent サムネイル 画像 ネットワーク インターネット 許可 同意 カタログ画像をリクエスト に送信</value>
   </data>
   <data name="Settings_VPKIndex" xml:space="preserve">
-    <value>VPK インデックス</value>
-  </data>
-  <data name="Settings_VPKIndexCleared" xml:space="preserve">
-    <value>VPK インデックスをクリアしました</value>
+    <value>あなたの MOD のインデックス</value>
   </data>
   <data name="Settings_VerifiedOnAt" xml:space="preserve">
-    <value>{0} {1} に検証済み ({2})。</value>
-  </data>
-  <data name="Settings_Version" xml:space="preserve">
-    <value>バージョン</value>
-  </data>
-  <data name="Settings_WhatEachVPKContainsTo" xml:space="preserve">
-    <value>どの MOD が重複しているかを知るための、各 VPK の内容。クリアしてもライブラリには影響しません。FrogLock がバックグラウンドで MOD から再構築し、その間、重複は未分析と表示されます。</value>
-  </data>
-  <data name="Settings_WhatFrogLockKeepsOnYour" xml:space="preserve">
-    <value>FrogLock がコンピューターに保持しているもの。キャッシュは何も失わずにクリアできます。ストアには MOD が保管されています。</value>
-  </data>
-  <data name="Settings_WhatLeavesYourComputerToday" xml:space="preserve">
-    <value>コンピューターの外に送られるもの: 現時点では GameBanana へのリクエストのみで、機能ごとに個別に判断されます。ライブラリ、プロファイル、ファイルは送信されません。他の接続と同様に、サイトには IP アドレスが見え、各リクエストには FrogLock の名前とバージョンが含まれます。</value>
+    <value>{0} {1} に検証済み · {2}。</value>
   </data>
   <data name="Settings_WhatYouSearchForThe" xml:space="preserve">
-    <value>検索内容、フィルター、開いた各 MOD ページの番号。「探す」と各 MOD のページに使用されます。</value>
-  </data>
-  <data name="Settings_WhereFrogLockAppliesYourProfiles" xml:space="preserve">
-    <value>FrogLock がプロファイルを適用する場所。書き込むのは game\citadel 内の froglock_ フォルダーと gameinfo.gi の SearchPaths だけです。</value>
-  </data>
-  <data name="Settings_YouCanStillUseIt" xml:space="preserve">
-    <value>引き続き使用できます。ライブラリ、プロファイル、下書きは動作し、FrogLock はこのフォルダーに何も書き込みません。</value>
+    <value>FrogLock を開いたときと「ホーム」に戻ったときは、最新の MOD。そのほか、検索内容、フィルター、開いた各 MOD ページの番号です。</value>
   </data>
   <data name="Settings_YouDecidedOnAt" xml:space="preserve">
     <value>{0} {1} に決定しました。</value>
   </data>
-  <data name="Settings_YouDecidedOnAtNothing" xml:space="preserve">
-    <value>{0} {1} に決定しました。何も送信されず、今後確認されることもありません。</value>
-  </data>
   <data name="Settings_YourLibraryLibrarydbTheMod" xml:space="preserve">
     <value>ライブラリ (library.db)、MOD ストア、キャッシュ、ログ。</value>
-  </data>
-  <data name="Settings_YourModsBytesEachStored" xml:space="preserve">
-    <value>MOD のバイト。それぞれ 1 回だけ保存されます。キャッシュではないため、ここからはクリアされません。</value>
   </data>
   <data name="Shell_ActivityControl5" xml:space="preserve">
     <value>ダウンロード、Control+5</value>
@@ -3348,9 +2997,6 @@
   <data name="Shell_RecoveryPending" xml:space="preserve">
     <value>復旧待ち</value>
   </data>
-  <data name="Shell_SelectedProfileChangeProfile" xml:space="preserve">
-    <value>選択中のプロファイル: {0}。{1} プロファイルを変更</value>
-  </data>
   <data name="Shell_SettingsControlcomma" xml:space="preserve">
     <value>設定、Control+カンマ</value>
   </data>
@@ -3359,9 +3005,6 @@
   </data>
   <data name="Shell_PutThemBack" xml:space="preserve">
     <value>元に戻す</value>
-  </data>
-  <data name="Shell_ModsPutBack" xml:space="preserve">
-    <value>ゲームに MOD の行がなかったため、FrogLock が元に戻しました。</value>
   </data>
   <data name="Shell_TheHalffinishedOperationWasClosed" xml:space="preserve">
     <value>途中のままの操作を終了しました。</value>
@@ -3816,12 +3459,6 @@
   <data name="Startup_GameBananaDownloadsAreNotAuthorized" xml:space="preserve">
     <value>ダウンロードできませんでした。このバージョンには GameBanana からダウンロードする手段がありませんでした。何も追加されていません。「探す」からもう一度ダウンロードしてください。</value>
   </data>
-  <data name="Settings_CatalogAndImages" xml:space="preserve">
-    <value>カタログとサムネイル</value>
-  </data>
-  <data name="Settings_GameBananaCatalogAndImagesDetail" xml:space="preserve">
-    <value>FrogLock は GameBanana のカタログとサムネイルに問い合わせ、指示があったときに MOD のファイルをダウンロードします。いずれも許可がある場合に限ります。</value>
-  </data>
   <data name="ModDetail_ViewOnGameBanana" xml:space="preserve">
     <value>GameBanana で表示</value>
   </data>
@@ -3840,14 +3477,8 @@
   <data name="Profiles_SelectedChangesInGameRev" xml:space="preserve">
     <value>選択中 · 未適用の変更あり · ゲーム内: リビジョン {0}</value>
   </data>
-  <data name="Profiles_ChoiceLine" xml:space="preserve">
-    <value>{0} · {1}{2}</value>
-  </data>
   <data name="Profiles_UnappliedChanges" xml:space="preserve">
-    <value> · 未適用の変更: {0}</value>
-  </data>
-  <data name="Profiles_AllApplied" xml:space="preserve">
-    <value> · 適用済み</value>
+    <value>未適用の変更: {0}</value>
   </data>
   <data name="Profiles_InGameLine" xml:space="preserve">
     <value>ゲーム内: {0}</value>
@@ -3918,9 +3549,6 @@
   <data name="Tools_MountChip" xml:space="preserve">
     <value>マウント: {0}</value>
   </data>
-  <data name="Profiles_ChosenAndInGame" xml:space="preserve">
-    <value>選択中でゲームに適用済み · {0} · リビジョン {1}</value>
-  </data>
   <data name="Activity_AttentionHint" xml:space="preserve">
     <value>失敗したものや判断を待っているものは、理由と対処方法とともにここに表示されます。</value>
   </data>
@@ -3930,20 +3558,92 @@
   <data name="Explore_FiguresFrom" xml:space="preserve">
     <value>日付と数値は {0} 時点</value>
   </data>
-  <data name="ModDetail_MoreFacts" xml:space="preserve">
-    <value>詳細情報</value>
-  </data>
-  <data name="ModDetail_MoreFactsNamed" xml:space="preserve">
-    <value>詳細情報: GameBanana での閲覧数と評価</value>
-  </data>
   <data name="ModDetail_FileHashes" xml:space="preserve">
     <value>MD5 ハッシュ</value>
   </data>
-  <data name="Profiles_ChooseARevision" xml:space="preserve">
-    <value>戻すリビジョンを一覧から選んでください。</value>
-  </data>
   <data name="Profiles_ChosenNotApplied" xml:space="preserve">
     <value>選択中 · 未適用</value>
+  </data>
+  <data name="Profiles_Always" xml:space="preserve">
+    <value>常に有効</value>
+  </data>
+  <data name="Profiles_AlwaysHint" xml:space="preserve">
+    <value>すべてのプロファイルに入ります</value>
+  </data>
+  <data name="Profiles_AppliedOn" xml:space="preserve">
+    <value>適用: {0}</value>
+  </data>
+  <data name="Profiles_ChosenNote" xml:space="preserve">
+    <value>ここでオン・オフした内容は、「マイ MOD」と同じように自動でゲームに適用されます。</value>
+  </data>
+  <data name="Profiles_Count" xml:space="preserve">
+    <value>プロファイル {0} 件</value>
+  </data>
+  <data name="Profiles_CreatedOn" xml:space="preserve">
+    <value>作成: {0}</value>
+  </data>
+  <data name="Profiles_Empty" xml:space="preserve">
+    <value>このプロファイルにはまだ MOD がありません</value>
+  </data>
+  <data name="Profiles_EmptyHint" xml:space="preserve">
+    <value>ライブラリから使いたいものをここでオンにするか、「探す」で見つけてください。</value>
+  </data>
+  <data name="Profiles_GameKeepsPrevious" xml:space="preserve">
+    <value>ゲーム内はまだ以前の MOD です</value>
+  </data>
+  <data name="Profiles_GameNotRead" xml:space="preserve">
+    <value>ゲーム内の内容はまだ読み取られていません</value>
+  </data>
+  <data name="Profiles_HeroCount" xml:space="preserve">
+    <value>ヒーロー {0} 人</value>
+  </data>
+  <data name="Profiles_InUse" xml:space="preserve">
+    <value>使用中</value>
+  </data>
+  <data name="Profiles_ItsMods" xml:space="preserve">
+    <value>入っている MOD</value>
+  </data>
+  <data name="Profiles_ItsModsHint" xml:space="preserve">
+    <value>このプロファイルで FrogLock がゲームに入れるもの</value>
+  </data>
+  <data name="Profiles_ListHint" xml:space="preserve">
+    <value>押すと MOD が表示されます</value>
+  </data>
+  <data name="Profiles_ModsInGame" xml:space="preserve">
+    <value>{0} がゲーム内</value>
+  </data>
+  <data name="Profiles_NoneFound" xml:space="preserve">
+    <value>その名前のプロファイルはありません</value>
+  </data>
+  <data name="Profiles_NotAppliedYet" xml:space="preserve">
+    <value>未適用</value>
+  </data>
+  <data name="Profiles_NotInGame" xml:space="preserve">
+    <value>ゲーム内にはありません</value>
+  </data>
+  <data name="Profiles_One" xml:space="preserve">
+    <value>プロファイル 1 件</value>
+  </data>
+  <data name="Profiles_OneHero" xml:space="preserve">
+    <value>ヒーロー 1 人</value>
+  </data>
+  <data name="Profiles_RestCount" xml:space="preserve">
+    <value>ライブラリにあり、このプロファイルでオンになっていないもの: {0}</value>
+  </data>
+  <data name="Profiles_ShowRest" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="Profiles_StillInGame" xml:space="preserve">
+    <value>MOD はまだゲーム内にあります</value>
+  </data>
+  <data name="Profiles_Use" xml:space="preserve">
+    <value>このプロファイルを使う</value>
+  </data>
+  <data name="Profiles_WhatAProfileIs" xml:space="preserve">
+    <value>プロファイルは MOD のまとまりです。使用中になるのは 1 つだけで、その MOD がゲームに入ります。</value>
+  </data>
+  <data name="Profiles_WhatIsLost" xml:space="preserve">
+    <value>「{0}」に入っている MOD の一覧 ({1}) とその順序が失われます。MOD はライブラリに残り、削除されません。{2}</value>
   </data>
   <data name="Shell_NoModsYet" xml:space="preserve">
     <value>有効な MOD はありません</value>
@@ -4153,19 +3853,13 @@
     <value>この許可は選んだどのインストール先にも適用され、Steam が移動したり再インストールしたりしても有効です。</value>
   </data>
   <data name="Settings_WriteToYourInstallations" xml:space="preserve">
-    <value>Deadlock のインストール先への書き込み</value>
+    <value>ゲームに MOD を入れる</value>
   </data>
   <data name="Settings_WriteToYourInstallationsConsequence" xml:space="preserve">
     <value>FrogLock が書き込むのは、game\citadel 内の froglock_* フォルダーと、gameinfo.gi の SearchPaths (自身のブロックと、FrogLock の MOD がゲームに入っている間は他のマネージャーの MOD を読み込む行) だけです。他のマネージャーのファイルには触れません。選んだどのインストール先にも適用されます。</value>
   </data>
   <data name="Settings_WriteToYourInstallationsKeywords" xml:space="preserve">
-    <value>permission write apply installation steam gameinfo searchpaths game folder 許可 書き込み 適用 インストール先 ゲーム フォルダー</value>
-  </data>
-  <data name="Settings_YouAllowedWritesOnAt" xml:space="preserve">
-    <value>{0} {1} に許可しました。</value>
-  </data>
-  <data name="Settings_FrogLockDoesNotWriteToYourInstallations" xml:space="preserve">
-    <value>FrogLock は Steam のインストール先に書き込みません。有効にした内容は保持され、許可するとすぐに適用されます。</value>
+    <value>permission write apply installation steam gameinfo searchpaths game folder 許可 書き込み 適用 インストール先 ゲーム フォルダー deadlock のインストール先への書き込み</value>
   </data>
   <data name="Settings_WritePermissionWithdrawn" xml:space="preserve">
     <value>許可を取り消しました。FrogLock はインストール先に書き込みません。すでに適用された MOD はゲーム内に残ります。削除するには、もう一度許可して「マイ MOD」で無効にしてください。</value>
@@ -4182,8 +3876,8 @@
   <data name="Shell_Crosshairs" xml:space="preserve">
     <value>クロスヘア</value>
   </data>
-  <data name="Shell_Autoexec" xml:space="preserve">
-    <value>Autoexec</value>
+  <data name="Shell_Config" xml:space="preserve">
+    <value>Config</value>
   </data>
   <data name="Shell_Soon" xml:space="preserve">
     <value>近日公開</value>
@@ -4242,9 +3936,6 @@
   <data name="Library_OnYourComputer" xml:space="preserve">
     <value>この PC 上</value>
   </data>
-  <data name="Library_ReasonInterfaceCode" xml:space="preserve">
-    <value>ゲーム UI のコードを含みます</value>
-  </data>
   <data name="Library_ReasonNoReport" xml:space="preserve">
     <value>検査レポートがありません</value>
   </data>
@@ -4262,6 +3953,9 @@
   </data>
   <data name="Library_ReviewExplanation" xml:space="preserve">
     <value>{0}。中身が実行されることはなく、判断するまで FrogLock はゲームにコピーしません。使う場合はこれらのファイルを承認し、使わない場合はブロックしたままにしてください。</value>
+  </data>
+  <data name="Library_ReviewOfFile" xml:space="preserve">
+    <value>「{0}」の確認</value>
   </data>
   <data name="Library_Show" xml:space="preserve">
     <value>表示</value>
@@ -4338,32 +4032,23 @@
   <data name="Explore_DownloadName" xml:space="preserve">
     <value>{0} をダウンロード</value>
   </data>
-  <data name="Settings_Updates" xml:space="preserve">
-    <value>アップデート</value>
-  </data>
-  <data name="Settings_CheckForFrogLockUpdates" xml:space="preserve">
-    <value>FrogLock のアップデートを確認</value>
-  </data>
   <data name="AppUpdate_Sends" xml:space="preserve">
     <value>起動時、「今すぐ確認」を押したとき、アップデート時に、IP アドレスと FrogLock のバージョン。ライブラリの内容は送りません。</value>
   </data>
   <data name="AppUpdate_ConsentKeywords" xml:space="preserve">
-    <value>アップデート github ネットワーク インターネット 許可 バージョン</value>
+    <value>アップデート github ネットワーク インターネット 許可 バージョン froglock のアップデートを確認 に送信</value>
   </data>
   <data name="AppUpdate_SidebarLabel" xml:space="preserve">
     <value>新しいバージョン</value>
   </data>
   <data name="AppUpdate_SidebarName" xml:space="preserve">
-    <value>FrogLock の新しいバージョン: {0}。設定 › アップデートを開きます。</value>
-  </data>
-  <data name="AppUpdate_Title" xml:space="preserve">
-    <value>FrogLock のバージョン</value>
+    <value>FrogLock の新しいバージョン: {0}。設定 › FrogLock を開きます。</value>
   </data>
   <data name="AppUpdate_Consequence" xml:space="preserve">
     <value>FrogLock は GitHub のページで新しいバージョンを探し、FrogSpace Studio が署名したものだけをインストールします。アップデートしても MOD、プロファイル、設定は変わりません。</value>
   </data>
   <data name="AppUpdate_Keywords" xml:space="preserve">
-    <value>アップデート 更新 新しいバージョン リリース github ダウンロード インストール</value>
+    <value>アップデート 更新 新しいバージョン リリース github ダウンロード インストール froglock のバージョン about version build 情報 ビルド</value>
   </data>
   <data name="AppUpdate_NotChecked" xml:space="preserve">
     <value>未確認</value>
@@ -4395,14 +4080,11 @@
   <data name="AppUpdate_NotConfigured" xml:space="preserve">
     <value>このビルドでは使えません</value>
   </data>
-  <data name="AppUpdate_YouHave" xml:space="preserve">
-    <value>現在のバージョンは {0} です。</value>
-  </data>
   <data name="AppUpdate_CheckedAt" xml:space="preserve">
-    <value>現在のバージョンは {0} です。{1} {2} に確認しました。</value>
+    <value>{0} {1} に確認しました。</value>
   </data>
   <data name="AppUpdate_ReleaseFacts" xml:space="preserve">
-    <value>現在のバージョンは {0} です。公開 {1} · {2} · FrogSpace Studio の署名付き。</value>
+    <value>{0} の公開日 {1} · {2} · FrogSpace Studio の署名付き。</value>
   </data>
   <data name="AppUpdate_ClosingDetail" xml:space="preserve">
     <value>署名とチェックサムを確認しました。FrogLock は {0} をインストールするために閉じ、自動で再び開きます。</value>
@@ -4420,7 +4102,7 @@
     <value>バージョン通知を拒否しました: {0}。何もインストールせず、FrogLock はそのままです。</value>
   </data>
   <data name="AppUpdate_WithdrawnDetail" xml:space="preserve">
-    <value>アップデートの確認を取り消しました。GitHub には何も要求しません。もう一度確認するには、下で許可してください。</value>
+    <value>アップデートの確認を取り消しました。GitHub には何も要求しません。もう一度確認するには、「{0}」で許可してください。</value>
   </data>
   <data name="AppUpdate_NotConfiguredDetail" xml:space="preserve">
     <value>このビルドには FrogSpace Studio の鍵がないため、アップデートを受け付けません。GitHub で公開されたバージョンをインストールしてください。</value>
@@ -4448,6 +4130,9 @@
   </data>
   <data name="AppUpdate_CheckNow" xml:space="preserve">
     <value>今すぐ確認</value>
+  </data>
+  <data name="AppUpdate_ViewInPrivacy" xml:space="preserve">
+    <value>「プライバシー」で表示</value>
   </data>
   <data name="AppUpdate_UpdateHint" xml:space="preserve">
     <value>FrogLock は閉じて新しいバージョンをインストールし、再び開きます。</value>
@@ -4758,6 +4443,18 @@
   <data name="Filters_ExcludedChip" xml:space="preserve">
     <value>{0} を除く</value>
   </data>
+  <data name="Filters_Size" xml:space="preserve">
+    <value>規模</value>
+  </data>
+  <data name="Filters_AnySize" xml:space="preserve">
+    <value>すべての規模</value>
+  </data>
+  <data name="Filters_SizeBetween" xml:space="preserve">
+    <value>MOD {0}～{1} 個</value>
+  </data>
+  <data name="Filters_SizeFrom" xml:space="preserve">
+    <value>MOD {0} 個以上</value>
+  </data>
   <data name="Explore_LoadingMore" xml:space="preserve">
     <value>さらに読み込み中…</value>
   </data>
@@ -4770,26 +4467,17 @@
   <data name="Explore_CouldNotLoadMore" xml:space="preserve">
     <value>続きを読み込めませんでした: {0}</value>
   </data>
-  <data name="Settings_StartupAndClosing" xml:space="preserve">
-    <value>起動と終了</value>
-  </data>
   <data name="Settings_KeepInBackground" xml:space="preserve">
     <value>閉じてもバックグラウンドで動かす</value>
   </data>
-  <data name="Settings_KeepInBackgroundConsequence" xml:space="preserve">
-    <value>ウィンドウを閉じても FrogLock は時計の横に残り、次に速く開きます。完全に終了するには、アイコンの「終了」を使います。</value>
-  </data>
   <data name="Settings_KeepInBackgroundKeywords" xml:space="preserve">
-    <value>バックグラウンド トレイ アイコン 時計 閉じる 終了 メモリ</value>
+    <value>バックグラウンド トレイ アイコン 時計 閉じる 終了 メモリ ウィンドウを閉じても froglock は時計の横に残り 次に速く開きます</value>
   </data>
   <data name="Settings_OpenWithWindows" xml:space="preserve">
-    <value>Windows の起動時に FrogLock を開く</value>
-  </data>
-  <data name="Settings_OpenWithWindowsConsequence" xml:space="preserve">
-    <value>バックグラウンドで動かす設定なら、ウィンドウを出さずに時計の横で起動します。</value>
+    <value>Windows と一緒に開く</value>
   </data>
   <data name="Settings_OpenWithWindowsKeywords" xml:space="preserve">
-    <value>起動 スタートアップ サインイン 自動</value>
+    <value>起動 スタートアップ サインイン 自動 の起動時に froglock を開く バックグラウンドで動かす設定なら ウィンドウを出さずに時計の横で起動します</value>
   </data>
   <data name="Settings_OpenWithWindowsBlocked" xml:space="preserve">
     <value>Windows でオフになっています。Windows の設定 › アプリ › スタートアップで FrogLock をオンにしてください。</value>
@@ -4840,7 +4528,7 @@
     <value>{0} 個の MOD がプロファイル「{1}」に入ります（{2}）。ほかのプロファイルは変わりません。</value>
   </data>
   <data name="CollectionDownload_Recommended" xml:space="preserve">
-    <value>複数のバージョンがある MOD: {0}。それぞれ最もダウンロードされたバージョンを使います。</value>
+    <value>複数のバージョンがある MOD: {0}。それぞれ最も新しいバージョンを使います。</value>
   </data>
   <data name="CollectionDownload_AlreadyHave" xml:space="preserve">
     <value>すでにマイ MOD にあり、再ダウンロードしない MOD: {0}。</value>
@@ -5075,6 +4763,15 @@
   </data>
   <data name="Library_MovedOnlyOne" xml:space="preserve">
     <value>{1} 個中 {0} 個の MOD を移動しました。残りは元の位置のままです。{2}</value>
+  </data>
+  <data name="Library_CouldNotSave" xml:space="preserve">
+    <value>FrogLock は保存できませんでした。もう一度お試しください。</value>
+  </data>
+  <data name="Library_DecisionNotChanged" xml:space="preserve">
+    <value>判断は変更されていません: {0}</value>
+  </data>
+  <data name="Library_SavedNotApplied" xml:space="preserve">
+    <value>変更は保存されましたが、まだゲームに反映されていません。「MOD ありでプレイ」を押すと反映されます。</value>
   </data>
   <data name="Library_IdenticalNotCounted" xml:space="preserve">
     <value>何も変えない一致 {0} 件は数えていません: 同一または空のファイルです。</value>
@@ -5380,7 +5077,7 @@
     <value>対戦相手ごと</value>
   </data>
   <data name="Stats_AgainstEachRivalHint" xml:space="preserve">
-    <value>相手へのキルは上に、相手からのキルは下に伸びます。</value>
+    <value>キルは上に、デスは下に伸びます。</value>
   </data>
   <data name="Stats_AgainstHeroes" xml:space="preserve">
     <value>ヒーロー別</value>
@@ -5413,19 +5110,16 @@
     <value>購入順</value>
   </data>
   <data name="Stats_BuildSummary" xml:space="preserve">
-    <value>購入 {0} · 売却 {1} · 最終 {2}</value>
+    <value>購入 {0} · 強化 {1} · 売却 {2} · 最終 {3}</value>
   </data>
   <data name="Stats_ChangeAccount" xml:space="preserve">
     <value>アカウントを変更</value>
   </data>
   <data name="Stats_ConsentKeywords" xml:space="preserve">
-    <value>統計 スタッツ stats statistics deadlock-api steam アカウント 試合 ネットワーク インターネット 許可</value>
+    <value>統計 スタッツ stats statistics deadlock-api steam アカウント 試合 ネットワーク インターネット 許可 deadlock-api.com に統計を問い合わせる に送信</value>
   </data>
   <data name="Stats_ConsentSends" xml:space="preserve">
-    <value>この PC で Deadlock をプレイした Steam アカウントの番号、検索したり開いたりしたプレイヤー、開いた試合、見たヒーロー。FrogLock が読み取るのはアカウントのフォルダー名だけで、中身は読み取りません。ライブラリやプロファイルの内容は送信されません。</value>
-  </data>
-  <data name="Stats_ConsentTitle" xml:space="preserve">
-    <value>deadlock-api.com に統計を問い合わせる</value>
+    <value>FrogLock を開いたときは、ヒーローの一覧とその肖像。アカウントは伝えません。「統計」では、この PC で Deadlock をプレイした Steam アカウントの番号、検索したり開いたりしたプレイヤー、開いた試合、見たヒーロー。FrogLock が読み取るのはアカウントのフォルダー名だけで、中身は読み取りません。ライブラリやプロファイルの内容は送信されません。</value>
   </data>
   <data name="Stats_CritRate" xml:space="preserve">
     <value>クリティカル</value>
@@ -5451,9 +5145,6 @@
   <data name="Stats_Deaths" xml:space="preserve">
     <value>デス</value>
   </data>
-  <data name="Stats_DifferencePoints" xml:space="preserve">
-    <value>{0} ポイント</value>
-  </data>
   <data name="Stats_Duel" xml:space="preserve">
     <value>キル {0} · デス {1}</value>
   </data>
@@ -5473,7 +5164,7 @@
     <value>deadlock-api.com から FrogLock が読み取れない応答があったため、破棄しました。しばらくしてからもう一度お試しください。</value>
   </data>
   <data name="Stats_FailureWithdrawn" xml:space="preserve">
-    <value>deadlock-api.com に統計を問い合わせる許可を取り消したため、何も送信していません。ここ、または 設定 › プライバシー で許可してください。</value>
+    <value>deadlock-api.com に統計を問い合わせる許可を取り消したため、何も送信していません。ここ、または 設定 › プライバシーとセキュリティ で許可してください。</value>
   </data>
   <data name="Stats_FewMatches" xml:space="preserve">
     <value>試合数が少ない</value>
@@ -5494,19 +5185,19 @@
     <value>調子</value>
   </data>
   <data name="Stats_FormDown" xml:space="preserve">
-    <value>調子が下がっています。直近 {1} 試合で {0} 勝。60 試合前は {2} でした。</value>
+    <value>調子が下がっています。直近 {1} 試合で {0} 勝。{3} 試合前は {2} でした。</value>
   </data>
   <data name="Stats_FormFewMatches" xml:space="preserve">
     <value>あと数試合プレイすると、調子が表示されます。</value>
   </data>
   <data name="Stats_FormSteady" xml:space="preserve">
-    <value>安定しています。直近 {1} 試合で {0} 勝。60 試合前 ({2}) とほぼ同じです。</value>
+    <value>安定しています。直近 {1} 試合で {0} 勝。{3} 試合前 ({2}) とほぼ同じです。</value>
   </data>
   <data name="Stats_FormSubtitle" xml:space="preserve">
     <value>{0} 試合ごとの勝率 · 直近 {1}</value>
   </data>
   <data name="Stats_FormUp" xml:space="preserve">
-    <value>調子が上がっています。直近 {1} 試合で {0} 勝。60 試合前は {2} でした。</value>
+    <value>調子が上がっています。直近 {1} 試合で {0} 勝。{3} 試合前は {2} でした。</value>
   </data>
   <data name="Stats_GoodAgainst" xml:space="preserve">
     <value>得意な相手</value>
@@ -5532,17 +5223,11 @@
   <data name="Stats_HeroAndLevel" xml:space="preserve">
     <value>{0} · Lv {1}</value>
   </data>
-  <data name="Stats_HeroDamagePlace" xml:space="preserve">
-    <value>ヒーローへのダメージ · 試合で {0} 位</value>
-  </data>
-  <data name="Stats_HeroMatchesPlayed" xml:space="preserve">
-    <value>{0} 試合 · {1}</value>
-  </data>
   <data name="Stats_HeroSpoken" xml:space="preserve">
     <value>{0}：{1} 試合、勝率 {2}、KDA {3}</value>
   </data>
   <data name="Stats_HeroSummary" xml:space="preserve">
-    <value>{0} 試合 · {1} 勝 · {2}</value>
+    <value>{0} 試合 · {1} 勝</value>
   </data>
   <data name="Stats_HeroVersusNote" xml:space="preserve">
     <value>{0} では {1} が際立っています。</value>
@@ -5598,8 +5283,8 @@
   <data name="Stats_Last20" xml:space="preserve">
     <value>直近 20 試合 · {0} 勝 {1} 敗</value>
   </data>
-  <data name="Stats_Last60Name" xml:space="preserve">
-    <value>直近 60 試合：勝利は線の上へ、敗北は線の下へ伸びます</value>
+  <data name="Stats_LatestMatchesName" xml:space="preserve">
+    <value>直近の試合 ({0})：勝利は線の上へ、敗北は線の下へ伸びます</value>
   </data>
   <data name="Stats_LastHits" xml:space="preserve">
     <value>ラストヒット</value>
@@ -5613,29 +5298,23 @@
   <data name="Stats_Latest" xml:space="preserve">
     <value>最新</value>
   </data>
-  <data name="Stats_LeadLegend" xml:space="preserve">
-    <value>ミント色の線：チームのソウル差 · 影：自分がデス中 · リング：自分のデス · 四角：獲得 (ミント) と失った (オレンジ) オブジェクティブ</value>
-  </data>
   <data name="Stats_LeadNoteAhead" xml:space="preserve">
-    <value>チームは一度も劣勢にならず、{0} ソウル差で勝ち越して終えました。</value>
+    <value>{0} は一度も劣勢にならず、{1} ソウル差で優勢のまま終えました。</value>
   </data>
   <data name="Stats_LeadNoteBehind" xml:space="preserve">
-    <value>チームは {0} ソウル差で負け越して終えました。</value>
+    <value>{0} は {1} ソウル差で劣勢のまま終えました。</value>
   </data>
   <data name="Stats_LeadNoteComeback" xml:space="preserve">
-    <value>チームは {0} まで劣勢でしたが、そこから {2} で差が {1} ソウルに広がりました。</value>
+    <value>{0} は {1} まで劣勢でしたが、そこから {3} で差が {2} ソウルに広がりました。</value>
   </data>
   <data name="Stats_LeadSummary" xml:space="preserve">
-    <value>試合の {0} でリード · キル {1} – {2} · オブジェクティブ {3} – {4} · 最大劣勢 {5} ({6})</value>
+    <value>試合の {0} でリード · キル {1} – {2} · オブジェクティブ {3} – {4}</value>
   </data>
   <data name="Stats_LeadUnavailable" xml:space="preserve">
     <value>deadlock-api.com から、この試合のソウルの推移が提供されませんでした。</value>
   </data>
   <data name="Stats_LessThan" xml:space="preserve">
-    <value>プレイヤーの {0}% 未満</value>
-  </data>
-  <data name="Stats_Level" xml:space="preserve">
-    <value>レベル {0}</value>
+    <value>プレイヤーの {0} 未満</value>
   </data>
   <data name="Stats_Loading" xml:space="preserve">
     <value>deadlock-api.com に問い合わせています…</value>
@@ -5673,9 +5352,6 @@
   <data name="Stats_MatchesShort" xml:space="preserve">
     <value>{0} 試合</value>
   </data>
-  <data name="Stats_MatesLegend" xml:space="preserve">
-    <value>ミント色の点：その人と組んだときの勝率 · グレーの印：組まなかったとき</value>
-  </data>
   <data name="Stats_MatesNoteBest" xml:space="preserve">
     <value>{0} と組むと、平均より勝率が高くなります ({1})。</value>
   </data>
@@ -5707,7 +5383,7 @@
     <value>モード</value>
   </data>
   <data name="Stats_MoreThan" xml:space="preserve">
-    <value>プレイヤーの {0}% 超</value>
+    <value>プレイヤーの {0} 超</value>
   </data>
   <data name="Stats_MostPlayed" xml:space="preserve">
     <value>最多プレイ</value>
@@ -5766,9 +5442,6 @@
   <data name="Stats_PeriodStart" xml:space="preserve">
     <value>期間の開始</value>
   </data>
-  <data name="Stats_PeriodSummary" xml:space="preserve">
-    <value>{0} 試合 · {1} 勝 {2} 敗 · {3}</value>
-  </data>
   <data name="Stats_PeriodSummaryShort" xml:space="preserve">
     <value>{0} 試合 · {1} 勝 {2} 敗</value>
   </data>
@@ -5817,9 +5490,6 @@
   <data name="Stats_RankedAndNormal" xml:space="preserve">
     <value>ランクとノーマル</value>
   </data>
-  <data name="Stats_RankedNote" xml:space="preserve">
-    <value>{2} 人のプレイヤーの中で、{0} が際立ち、{1} が見劣りしました。</value>
-  </data>
   <data name="Stats_RecentMatches" xml:space="preserve">
     <value>最近の試合</value>
   </data>
@@ -5836,7 +5506,7 @@
     <value>同じチーム</value>
   </data>
   <data name="Stats_SampleNote" xml:space="preserve">
-    <value>データ提供: deadlock-api.com。あなたがプレイしたすべての試合ではなく、そこに記録された試合に基づいています。最新の試合が表示されるまで最大 1 日かかることがあります。</value>
+    <value>データ提供: deadlock-api.com。プレイされたすべての試合ではなく、そこに記録された試合に基づいています。試合が表示されるまで最大 1 日かかることがあります。</value>
   </data>
   <data name="Stats_Scoreboard" xml:space="preserve">
     <value>スコアボード</value>
@@ -5871,8 +5541,8 @@
   <data name="Stats_Showing" xml:space="preserve">
     <value>{1} 件中 {0} 件を表示</value>
   </data>
-  <data name="Stats_SixtyAgo" xml:space="preserve">
-    <value>60 試合前</value>
+  <data name="Stats_MatchesAgo" xml:space="preserve">
+    <value>{0} 試合前</value>
   </data>
   <data name="Stats_Solo" xml:space="preserve">
     <value>ソロ</value>
@@ -5896,7 +5566,7 @@
     <value>{0} ソウル/分</value>
   </data>
   <data name="Stats_StripLegend" xml:space="preserve">
-    <value>勝利は上へ · 敗北は下へ</value>
+    <value>{0}は上へ · {1}は下へ</value>
   </data>
   <data name="Stats_StripNote" xml:space="preserve">
     <value>最も良かった日は {0} で、{2} 試合中 {1} 勝でした。期間中の最長連勝は {3} 勝です。</value>
@@ -5922,9 +5592,6 @@
   <data name="Stats_TeamLost" xml:space="preserve">
     <value>敗北</value>
   </data>
-  <data name="Stats_TeamSummary" xml:space="preserve">
-    <value>{0} キル · {1} ソウル</value>
-  </data>
   <data name="Stats_TeamWon" xml:space="preserve">
     <value>勝利</value>
   </data>
@@ -5948,9 +5615,6 @@
   </data>
   <data name="Stats_UsualBuild" xml:space="preserve">
     <value>いつものビルド</value>
-  </data>
-  <data name="Stats_VersusLegend" xml:space="preserve">
-    <value>ミント色の点：あなた · グレーの印：中央値 · 帯：プレイヤーの中央の半分</value>
   </data>
   <data name="Stats_VersusLoading" xml:space="preserve">
     <value>過去 3 日間のプレイヤーと比較しています… 数秒かかります。</value>
@@ -5988,9 +5652,6 @@
   <data name="Stats_WonOf" xml:space="preserve">
     <value>{1} 中 {0}</value>
   </data>
-  <data name="Stats_YourFigures" xml:space="preserve">
-    <value>この試合のあなたの数字</value>
-  </data>
   <data name="Stats_YourHeroes" xml:space="preserve">
     <value>あなたのヒーロー</value>
   </data>
@@ -5998,7 +5659,7 @@
     <value>あなたのチーム</value>
   </data>
   <data name="Stats_FormLegend" xml:space="preserve">
-    <value>破線：平均 {0}</value>
+    <value>あなたの平均 {0}</value>
   </data>
   <data name="Stats_KdaLetters" xml:space="preserve">
     <value>K / D / A</value>
@@ -6021,9 +5682,6 @@
   <data name="Stats_OpenThisMatch" xml:space="preserve">
     <value>この番号の試合を開く</value>
   </data>
-  <data name="Stats_LeadLegendWinner" xml:space="preserve">
-    <value>ミント色の線：勝ったチームのソウル差 · 四角：獲得 (ミント) と失った (オレンジ) オブジェクティブ</value>
-  </data>
   <data name="Stats_TeamNumber" xml:space="preserve">
     <value>チーム {0}</value>
   </data>
@@ -6035,5 +5693,2027 @@
   </data>
   <data name="Stats_ThisIsMe" xml:space="preserve">
     <value>これは自分です</value>
+  </data>
+  <data name="Explore_Listen" xml:space="preserve">
+    <value>聴く</value>
+  </data>
+  <data name="Explore_ListenName" xml:space="preserve">
+    <value>聴く: {0}</value>
+  </data>
+  <data name="Explore_PauseSoundName" xml:space="preserve">
+    <value>一時停止: {0}</value>
+  </data>
+  <data name="Explore_SoundLoading" xml:space="preserve">
+    <value>読み込み中</value>
+  </data>
+  <data name="Explore_SoundLoadingName" xml:space="preserve">
+    <value>読み込み中: {0}。押すとキャンセルします。</value>
+  </data>
+  <data name="Explore_RetrySoundName" xml:space="preserve">
+    <value>再試行: {0}</value>
+  </data>
+  <data name="Settings_RequestSoundsSends" xml:space="preserve">
+    <value>「聴く」を押した各サウンドの試聴データのアドレス。試聴データは分離されたプロセスで開かれ、保存されません。</value>
+  </data>
+  <data name="Settings_RequestSoundsKeywords" xml:space="preserve">
+    <value>sounds audio listen preview network internet permission consent サウンド 音声 試聴 ネットワーク インターネット 許可 同意 「探す」でサウンドを聴く に送信</value>
+  </data>
+  <data name="Failure_SoundsConsentDenied" xml:space="preserve">
+    <value>サウンドのリクエストが許可されていません。設定 › プライバシーとセキュリティ で許可してください。</value>
+  </data>
+  <data name="Failure_SoundsNeedIsolation" xml:space="preserve">
+    <value>このコンピューターで分離がチェックに合格するまで、サウンドは開かれません。</value>
+  </data>
+  <data name="Failure_SoundMissing" xml:space="preserve">
+    <value>このサウンドの試聴データは GameBanana にありません。</value>
+  </data>
+  <data name="Failure_SoundNotDownloaded" xml:space="preserve">
+    <value>試聴データが GameBanana から届きませんでした。接続を確認してください。</value>
+  </data>
+  <data name="Failure_SoundNotSupported" xml:space="preserve">
+    <value>この試聴データの形式は FrogLock で再生できません。MOD には影響しません。</value>
+  </data>
+  <data name="Failure_SoundNotReadable" xml:space="preserve">
+    <value>試聴データを読み取れませんでした。MOD には影響しません。</value>
+  </data>
+  <data name="Failure_NoSoundOutput" xml:space="preserve">
+    <value>Windows で使用できる音声出力がありません。接続してからやり直してください。</value>
+  </data>
+  <data name="Failure_AutoexecNotAllowed" xml:space="preserve">
+    <value>FrogLock には、autoexec への書き込み許可が与えられていません。</value>
+  </data>
+  <data name="Failure_AutoexecInstallationBusy" xml:space="preserve">
+    <value>別の FrogLock のウィンドウがゲームに書き込んでいます。少し待ってからもう一度お試しください。</value>
+  </data>
+  <data name="Failure_AutoexecUnfinishedOperation" xml:space="preserve">
+    <value>ゲームに途中のままの操作があります。「復旧」で終わらせてから、もう一度お試しください。</value>
+  </data>
+  <data name="Failure_AutoexecUnreadable" xml:space="preserve">
+    <value>FrogLock は autoexec.cfg を読み取れず、変更していません。</value>
+  </data>
+  <data name="Failure_AutoexecReadOnly" xml:space="preserve">
+    <value>autoexec.cfg は読み取り専用に設定されています。ファイルのプロパティで解除してから、もう一度お試しください。</value>
+  </data>
+  <data name="Failure_AutoexecChangedWhileSaving" xml:space="preserve">
+    <value>保存中に別のプログラムが autoexec.cfg を変更しました。何も変更していません。もう一度お試しください。</value>
+  </data>
+  <data name="Failure_AutoexecWriteFailed" xml:space="preserve">
+    <value>autoexec.cfg に書き込めませんでした。ファイルは元のままです。{0}</value>
+  </data>
+  <data name="Failure_ConVarsNotAllowed" xml:space="preserve">
+    <value>FrogLock には、Config で選んだ内容を gameinfo.gi に書き込む許可が与えられていません。</value>
+  </data>
+  <data name="Failure_ConVarsUnreadable" xml:space="preserve">
+    <value>FrogLock は gameinfo.gi の ConVars セクションを認識できず、ファイルを変更していません。Steam でゲームファイルを検証してから、もう一度お試しください。</value>
+  </data>
+  <data name="Failure_ConVarsMissing" xml:space="preserve">
+    <value>ゲームに gameinfo.gi がありません。FrogLock がこのファイルを作成することはありません。Steam でゲームファイルを検証してから、もう一度お試しください。</value>
+  </data>
+  <data name="Failure_ConVarsReadOnly" xml:space="preserve">
+    <value>gameinfo.gi は読み取り専用に設定されています。ファイルのプロパティで解除してから、もう一度お試しください。</value>
+  </data>
+  <data name="Failure_ConVarsChangedWhileSaving" xml:space="preserve">
+    <value>保存中に別のプログラムが gameinfo.gi を変更しました。そのプログラムが書き込んだ内容はそのまま残っています。もう一度お試しください。</value>
+  </data>
+  <data name="Failure_ConVarsWriteFailed" xml:space="preserve">
+    <value>gameinfo.gi に書き込めませんでした。選んだ内容は FrogLock に保存されています。{0}</value>
+  </data>
+  <data name="Explore_SoundKeys" xml:space="preserve">
+    <value>スペース: 聴く、または一時停止。</value>
+  </data>
+  <data name="Stats_MatchLine" xml:space="preserve">
+    <value>{0} · {1} · レベル {2} · {3}</value>
+  </data>
+  <data name="Stats_YourSouls" xml:space="preserve">
+    <value>あなたのソウル</value>
+  </data>
+  <data name="Stats_YourSoulsOther" xml:space="preserve">
+    <value>このプロフィールのソウル</value>
+  </data>
+  <data name="Stats_YourDamage" xml:space="preserve">
+    <value>あなたのダメージ</value>
+  </data>
+  <data name="Stats_YourDamageOther" xml:space="preserve">
+    <value>このプロフィールのダメージ</value>
+  </data>
+  <data name="Stats_ChartTabsName" xml:space="preserve">
+    <value>グラフに表示する内容</value>
+  </data>
+  <data name="Stats_ScoreTabsName" xml:space="preserve">
+    <value>スコアボードに表示する数値</value>
+  </data>
+  <data name="Stats_TeamAhead" xml:space="preserve">
+    <value>{0} がリード</value>
+  </data>
+  <data name="Stats_LeadPeak" xml:space="preserve">
+    <value>最大 {0} · {1}</value>
+  </data>
+  <data name="Stats_LeadEnd" xml:space="preserve">
+    <value>最終 {0}</value>
+  </data>
+  <data name="Stats_LegendYourTeam" xml:space="preserve">
+    <value>{0}（あなたのチーム）</value>
+  </data>
+  <data name="Stats_LegendYourTeamOther" xml:space="preserve">
+    <value>{0}（このプロフィールのチーム）</value>
+  </data>
+  <data name="Stats_AverageOf" xml:space="preserve">
+    <value>{0} 人の平均</value>
+  </data>
+  <data name="Stats_OwnSummary" xml:space="preserve">
+    <value>最終 {0} · {1} 人の平均：{2}</value>
+  </data>
+  <data name="Stats_LeadFurthest" xml:space="preserve">
+    <value>最大の劣勢 {0} ({1})</value>
+  </data>
+  <data name="Stats_Kills" xml:space="preserve">
+    <value>キル</value>
+  </data>
+  <data name="Stats_Objectives" xml:space="preserve">
+    <value>オブジェクティブ</value>
+  </data>
+  <data name="Stats_You" xml:space="preserve">
+    <value>あなた</value>
+  </data>
+  <data name="Stats_ThisProfile" xml:space="preserve">
+    <value>このプロフィール</value>
+  </data>
+  <data name="Stats_KilledYou" xml:space="preserve">
+    <value>{0} ({1}) に倒されました</value>
+  </data>
+  <data name="Stats_KilledYouOther" xml:space="preserve">
+    <value>{0} ({1}) が {2} を倒しました</value>
+  </data>
+  <data name="Stats_YouKilled" xml:space="preserve">
+    <value>{0} ({1}) を倒しました</value>
+  </data>
+  <data name="Stats_YouKilledOther" xml:space="preserve">
+    <value>{2} が {0} ({1}) を倒しました</value>
+  </data>
+  <data name="Stats_YouDied" xml:space="preserve">
+    <value>倒れましたが、プレイヤーによるものではありません</value>
+  </data>
+  <data name="Stats_YouDiedOther" xml:space="preserve">
+    <value>{0} が倒れましたが、プレイヤーによるものではありません</value>
+  </data>
+  <data name="Stats_LeadAt" xml:space="preserve">
+    <value>{0} の時点で {1} が {2} リード</value>
+  </data>
+  <data name="Stats_LeadAtEven" xml:space="preserve">
+    <value>{0} の時点で両チームは互角</value>
+  </data>
+  <data name="Stats_MarksName" xml:space="preserve">
+    <value>あなたのキルとデス（時系列）</value>
+  </data>
+  <data name="Stats_MarksNameOther" xml:space="preserve">
+    <value>このプロフィールのキルとデス（時系列）</value>
+  </data>
+  <data name="Stats_Guardian" xml:space="preserve">
+    <value>ガーディアン</value>
+  </data>
+  <data name="Stats_Walker" xml:space="preserve">
+    <value>ウォーカー</value>
+  </data>
+  <data name="Stats_BaseGuardian" xml:space="preserve">
+    <value>ベースガーディアン</value>
+  </data>
+  <data name="Stats_Shrine" xml:space="preserve">
+    <value>シュライン</value>
+  </data>
+  <data name="Stats_Patron" xml:space="preserve">
+    <value>パトロン</value>
+  </data>
+  <data name="Stats_MidBoss" xml:space="preserve">
+    <value>ミッドボス</value>
+  </data>
+  <data name="Stats_MidBossLine" xml:space="preserve">
+    <value>ミッドボス（線付き）</value>
+  </data>
+  <data name="Stats_TakenBy" xml:space="preserve">
+    <value>獲得：{0}</value>
+  </data>
+  <data name="Stats_KillAbove" xml:space="preserve">
+    <value>あなたのキル（上）</value>
+  </data>
+  <data name="Stats_KillAboveOther" xml:space="preserve">
+    <value>キル（上）</value>
+  </data>
+  <data name="Stats_DeathBelow" xml:space="preserve">
+    <value>あなたのデス（下）</value>
+  </data>
+  <data name="Stats_DeathBelowOther" xml:space="preserve">
+    <value>デス（下）</value>
+  </data>
+  <data name="Stats_CannotPlay" xml:space="preserve">
+    <value>リスポーン待ち</value>
+  </data>
+  <data name="Stats_WherePlaced" xml:space="preserve">
+    <value>あなたの順位</value>
+  </data>
+  <data name="Stats_WherePlacedOther" xml:space="preserve">
+    <value>このプロフィールの順位</value>
+  </data>
+  <data name="Stats_WherePlacedHint" xml:space="preserve">
+    <value>試合の {0} 人中の順位</value>
+  </data>
+  <data name="Stats_WherePlacedHintOther" xml:space="preserve">
+    <value>試合の {0} 人中の順位</value>
+  </data>
+  <data name="Stats_Best" xml:space="preserve">
+    <value>上位</value>
+  </data>
+  <data name="Stats_Worst" xml:space="preserve">
+    <value>下位</value>
+  </data>
+  <data name="Stats_WherePlacedNote" xml:space="preserve">
+    <value>右端は、その数値で 1 位の人です。</value>
+  </data>
+  <data name="Stats_ScoreHint" xml:space="preserve">
+    <value>プレイヤーを押すと、その試合内容が表示されます</value>
+  </data>
+  <data name="Stats_Combat" xml:space="preserve">
+    <value>戦闘</value>
+  </data>
+  <data name="Stats_Economy" xml:space="preserve">
+    <value>経済</value>
+  </data>
+  <data name="Stats_DamageTakenShort" xml:space="preserve">
+    <value>被ダメージ</value>
+  </data>
+  <data name="Stats_DamageMitigatedShort" xml:space="preserve">
+    <value>軽減</value>
+  </data>
+  <data name="Stats_LastHitsDeniesShort" xml:space="preserve">
+    <value>LH / ディナイ</value>
+  </data>
+  <data name="Stats_TeamLine" xml:space="preserve">
+    <value>{0} ソウル · オブジェクティブ {1}</value>
+  </data>
+  <data name="Stats_YourTeamOther" xml:space="preserve">
+    <value>このプロフィールのチーム</value>
+  </data>
+  <data name="Stats_Mvp" xml:space="preserve">
+    <value>MVP</value>
+  </data>
+  <data name="Stats_BestOfMatch" xml:space="preserve">
+    <value>この試合のベスト</value>
+  </data>
+  <data name="Stats_YourMatch" xml:space="preserve">
+    <value>あなたの試合</value>
+  </data>
+  <data name="Stats_MatchOf" xml:space="preserve">
+    <value>{0} の試合</value>
+  </data>
+  <data name="Stats_SeeYourProfile" xml:space="preserve">
+    <value>自分のプロフィールを見る</value>
+  </data>
+  <data name="Stats_SeeProfileOf" xml:space="preserve">
+    <value>{0} のプロフィールを見る</value>
+  </data>
+  <data name="Stats_ItemUpgraded" xml:space="preserve">
+    <value>別のアイテムに強化</value>
+  </data>
+  <data name="Stats_ItemSold" xml:space="preserve">
+    <value>売却済み</value>
+  </data>
+  <data name="Stats_ItemsKept" xml:space="preserve">
+    <value>残りは最後まで所持</value>
+  </data>
+  <data name="Stats_AbilityOrder" xml:space="preserve">
+    <value>アビリティの順番</value>
+  </data>
+  <data name="Stats_AbilityOrderHint" xml:space="preserve">
+    <value>枠付きは解放、数字付きはその強化</value>
+  </data>
+  <data name="Stats_AbilitySpoken" xml:space="preserve">
+    <value>{0}：ステップ {1}</value>
+  </data>
+  <data name="Stats_NoAbilities" xml:space="preserve">
+    <value>deadlock-api.com からこのヒーローのアビリティを取得できませんでした。</value>
+  </data>
+  <data name="Stats_AgainstEachRivalHintOther" xml:space="preserve">
+    <value>キルは上に、デスは下に伸びます。</value>
+  </data>
+  <data name="Stats_PlayerFigures" xml:space="preserve">
+    <value>数値</value>
+  </data>
+  <data name="Stats_PlayerFiguresHint" xml:space="preserve">
+    <value>{0} 人中の順位付き</value>
+  </data>
+  <data name="Stats_CreepsAndNeutrals" xml:space="preserve">
+    <value>トルーパー / 中立</value>
+  </data>
+  <data name="Stats_HeadshotShare" xml:space="preserve">
+    <value>ヘッドショット</value>
+  </data>
+  <data name="Stats_MatchSource" xml:space="preserve">
+    <value>データ提供: deadlock-api.com。オブジェクティブとミッドボスはチームと時刻のみで、プレイヤーはわかりません。</value>
+  </data>
+  <data name="Stats_FormLegendOther" xml:space="preserve">
+    <value>このプロフィールの平均 {0}</value>
+  </data>
+  <data name="Stats_FormChange" xml:space="preserve">
+    <value>{1} 試合で {0}</value>
+  </data>
+  <data name="Stats_RankChip" xml:space="preserve">
+    <value>ランク：{0}</value>
+  </data>
+  <data name="Stats_RankAbove" xml:space="preserve">
+    <value>プレイヤーの {0} より上</value>
+  </data>
+  <data name="Stats_OfWins" xml:space="preserve">
+    <value>勝率</value>
+  </data>
+  <data name="Stats_AllMatches" xml:space="preserve">
+    <value>すべて見る</value>
+  </data>
+  <data name="Stats_AllMates" xml:space="preserve">
+    <value>すべて見る</value>
+  </data>
+  <data name="Stats_Median" xml:space="preserve">
+    <value>中央値</value>
+  </data>
+  <data name="Stats_MiddleHalf" xml:space="preserve">
+    <value>プレイヤーの中央の半分</value>
+  </data>
+  <data name="Stats_HeroesHint" xml:space="preserve">
+    <value>ヒーローを押すと詳細が表示されます</value>
+  </data>
+  <data name="Stats_FormUpOther" xml:space="preserve">
+    <value>調子が上がっています。直近 {1} 試合で {0} 勝。{3} 試合前は {2} でした。</value>
+  </data>
+  <data name="Stats_FormDownOther" xml:space="preserve">
+    <value>調子が下がっています。直近 {1} 試合で {0} 勝。{3} 試合前は {2} でした。</value>
+  </data>
+  <data name="Stats_FormSteadyOther" xml:space="preserve">
+    <value>安定しています。直近 {1} 試合で {0} 勝。{3} 試合前 ({2}) とほぼ同じです。</value>
+  </data>
+  <data name="Stats_FormFewMatchesOther" xml:space="preserve">
+    <value>調子を表示するには、まだ試合数が足りません。</value>
+  </data>
+  <data name="Stats_YourHeroesOther" xml:space="preserve">
+    <value>このプロフィールのヒーロー</value>
+  </data>
+  <data name="Stats_VersusSubtitleOther" xml:space="preserve">
+    <value>過去 3 日間のプレイヤーの中での、このプロフィールの標準的な試合</value>
+  </data>
+  <data name="Stats_VersusNoteOther" xml:space="preserve">
+    <value>{0} が際立ち、{1} が見劣りします。</value>
+  </data>
+  <data name="Stats_SessionsSubtitleOther" xml:space="preserve">
+    <value>プレイセッション内の順番ごとの勝率</value>
+  </data>
+  <data name="Stats_SessionsBestOther" xml:space="preserve">
+    <value>調子が最も良いのは、セッションの {0} 試合目です。</value>
+  </data>
+  <data name="Stats_SessionsBestAndDropOther" xml:space="preserve">
+    <value>調子が最も良いのは、セッションの {0} 試合目です。連続 {1} 試合目からは勝率が半分を下回ります。</value>
+  </data>
+  <data name="Stats_SessionsFewMatchesOther" xml:space="preserve">
+    <value>いつ調子が良いかを表示するには、まだセッション数が足りません。</value>
+  </data>
+  <data name="Stats_RankNoteOther" xml:space="preserve">
+    <value>最後のランク戦後のランク：{0}。</value>
+  </data>
+  <data name="Stats_RankNoteUnrankedOther" xml:space="preserve">
+    <value>ランク戦はまだありません。</value>
+  </data>
+  <data name="Stats_MatesNoteBestOther" xml:space="preserve">
+    <value>{0} と組むと、平均より勝率が高くなります ({1})。</value>
+  </data>
+  <data name="Stats_MatesNoteNoneOther" xml:space="preserve">
+    <value>このプロフィールと 5 試合以上プレイしたチームメイトがまだいないか、平均を上回る人がいません。</value>
+  </data>
+  <data name="Stats_BestKdaOther" xml:space="preserve">
+    <value>自己ベスト KDA</value>
+  </data>
+  <data name="Stats_StripNoteOther" xml:space="preserve">
+    <value>最も良かった日は {0} で、{2} 試合中 {1} 勝でした。期間中の最長連勝は {3} 勝です。</value>
+  </data>
+  <data name="Stats_VersusYourAverageOther" xml:space="preserve">
+    <value>このプロフィールの平均との差</value>
+  </data>
+  <data name="Stats_HeroesNoteOther" xml:space="preserve">
+    <value>{0} では {2} 試合で勝率 {1}。試合数が十分あるヒーローの中で最高です。最もよく使うのは {3} です。</value>
+  </data>
+  <data name="Stats_HeroesNoteSameOther" xml:space="preserve">
+    <value>{0} は最もよく使うヒーローであり、最も成績の良いヒーローでもあります。{2} 試合で {1}。</value>
+  </data>
+  <data name="Stats_HeroVersusNoteOther" xml:space="preserve">
+    <value>{0} では {1} が際立っています。</value>
+  </data>
+  <data name="Stats_ItemsNoteOther" xml:space="preserve">
+    <value>最もよく購入したアイテムは、{1} 試合中 {0} 試合に登場しました。</value>
+  </data>
+  <data name="Stats_UsualBuildOther" xml:space="preserve">
+    <value>いつものビルド</value>
+  </data>
+  <data name="Stats_GoodAgainstOther" xml:space="preserve">
+    <value>得意な相手</value>
+  </data>
+  <data name="Stats_HardAgainstOther" xml:space="preserve">
+    <value>苦手な相手</value>
+  </data>
+  <data name="Stats_GroupNoteBetterOther" xml:space="preserve">
+    <value>グループでは、ソロより勝率が {0} ポイント高くなっています。</value>
+  </data>
+  <data name="Stats_GroupNoteWorseOther" xml:space="preserve">
+    <value>グループでは、ソロより勝率が {0} ポイント低くなっています。</value>
+  </data>
+  <data name="Stats_SameTeamOther" xml:space="preserve">
+    <value>同じチーム</value>
+  </data>
+  <data name="Stats_MetMostOther" xml:space="preserve">
+    <value>よく会うプレイヤー</value>
+  </data>
+  <data name="Stats_PeersNoteOther" xml:space="preserve">
+    <value>{0} と組むと勝率は {1} で、最高の相棒です。最もよく組むのは {2} ({3} 試合) で、平均は {4} です。</value>
+  </data>
+  <data name="Stats_WithThem" xml:space="preserve">
+    <value>この人と組んだときのあなたの勝率</value>
+  </data>
+  <data name="Stats_WithThemOther" xml:space="preserve">
+    <value>この人と組んだときの勝率</value>
+  </data>
+  <data name="Stats_WithoutThem" xml:space="preserve">
+    <value>組まなかったとき</value>
+  </data>
+  <data name="Stats_Difference" xml:space="preserve">
+    <value>差</value>
+  </data>
+  <data name="Home_PageOf" xml:space="preserve">
+    <value>{0}/{1}</value>
+  </data>
+  <data name="Home_Ready" xml:space="preserve">
+    <value>プレイ準備完了</value>
+  </data>
+  <data name="Home_OneNewVersion" xml:space="preserve">
+    <value>1 個の MOD に新しいバージョンがあります</value>
+  </data>
+  <data name="Home_NewVersions" xml:space="preserve">
+    <value>{0} 個の MOD に新しいバージョンがあります</value>
+  </data>
+  <data name="Home_OneNeedsAttention" xml:space="preserve">
+    <value>ダウンロードに要確認の項目が 1 件あります</value>
+  </data>
+  <data name="Home_NeedAttention" xml:space="preserve">
+    <value>ダウンロードに要確認の項目が {0} 件あります</value>
+  </data>
+  <data name="Home_AppNewVersion" xml:space="preserve">
+    <value>FrogLock {0}: 新しいバージョン</value>
+  </data>
+  <data name="Home_OneWaiting" xml:space="preserve">
+    <value>対応待ちが 1 件あります</value>
+  </data>
+  <data name="Home_Waiting" xml:space="preserve">
+    <value>対応待ちが {0} 件あります</value>
+  </data>
+  <data name="Home_TrendsSub" xml:space="preserve">
+    <value>いま GameBanana で伸びている MOD</value>
+  </data>
+  <data name="Home_SeeAll" xml:space="preserve">
+    <value>「探す」ですべて表示</value>
+  </data>
+  <data name="Home_PauseCarousel" xml:space="preserve">
+    <value>カルーセルを一時停止</value>
+  </data>
+  <data name="Home_ResumeCarousel" xml:space="preserve">
+    <value>カルーセルを再開</value>
+  </data>
+  <data name="Home_ViewPage" xml:space="preserve">
+    <value>MOD のページを見る</value>
+  </data>
+  <data name="Home_ByHero" xml:space="preserve">
+    <value>ヒーロー別</value>
+  </data>
+  <data name="Home_ByHeroSub" xml:space="preserve">
+    <value>名前順です。選ぶと、「探す」がそのヒーローの MOD で開きます。</value>
+  </data>
+  <data name="Home_PreviousHeroes" xml:space="preserve">
+    <value>前のヒーロー</value>
+  </data>
+  <data name="Home_NextHeroes" xml:space="preserve">
+    <value>次のヒーロー</value>
+  </data>
+  <data name="Home_NoHeroNamed" xml:space="preserve">
+    <value>その名前のヒーローはいません。</value>
+  </data>
+  <data name="Home_Blocked" xml:space="preserve">
+    <value>GameBanana カタログの許可を取り消しています。MOD はそのままです。トレンドとヒーローを見るには、設定 › プライバシーとセキュリティ で許可してください。</value>
+  </data>
+  <data name="Home_Sources" xml:space="preserve">
+    <value>MOD は GameBanana、ヒーローの画像は deadlock-api.com のものです。</value>
+  </data>
+  <data name="Config_PermissionBody" xml:space="preserve">
+    <value>game/citadel/cfg/autoexec.cfg にはコマンドを、game/citadel/gameinfo.gi には「エンジン」と「プリセット」で選んだ設定を書き込みます。どちらも目印となる 2 行の間だけに書き込み、ほかの部分は変えず、変更のたびに事前にコピーを保存します。手書きの視野角を「エンジン」で変更すると、その行を削除します。</value>
+  </data>
+  <data name="Config_ConVarsNotRead" xml:space="preserve">
+    <value>gameinfo.gi を読み取れなかったため、FrogLock には内容がわかりません。ファイルは変更していません。{0}</value>
+  </data>
+  <data name="Activity_SaveAutoexec" xml:space="preserve">
+    <value>autoexec の保存</value>
+  </data>
+  <data name="Activity_SaveAutoexecDetail" xml:space="preserve">
+    <value>FrogLock はコマンドを game/citadel/cfg/autoexec.cfg の末尾に、目印となる 2 行の間に書き込みます。ファイルにすでにある内容は変わらず、変更のたびに事前にコピーを保存します。</value>
+  </data>
+  <data name="Activity_SaveConVars" xml:space="preserve">
+    <value>「エンジン」と「プリセット」で選んだ内容の保存</value>
+  </data>
+  <data name="Activity_SaveConVarsDetail" xml:space="preserve">
+    <value>FrogLock は game/citadel/gameinfo.gi の、目印となる 2 行の間に書き込みます。ファイルのほかの部分は変わらず、変更のたびに事前にコピーを保存します。手書きの視野角を「エンジン」で変更すると、その行を削除します。</value>
+  </data>
+  <data name="Activity_NotSaved" xml:space="preserve">
+    <value>未保存</value>
+  </data>
+  <data name="Recovery_AConfigOperationWasLeft" xml:space="preserve">
+    <value>Config で選んだ内容の保存が途中のまま残っていますが、FrogLock には書き込み許可がありません。設定 › ゲーム で許可を与えてから、もう一度確認してください。</value>
+  </data>
+  <data name="Recovery_ConfigWaitsForTheGame" xml:space="preserve">
+    <value>Config で選んだ内容の保存が途中のまま残っています。Deadlock の起動中や Steam による更新中は続けられません。以前の gameinfo.gi は froglock_state に保存されています。Deadlock を閉じるか、Steam の更新が終わると、FrogLock が自動で続きを行います。</value>
+  </data>
+  <data name="Config_ListTitle" xml:space="preserve">
+    <value>起動時のコマンド</value>
+  </data>
+  <data name="Config_ListHint" xml:space="preserve">
+    <value>Deadlock が自動で実行します</value>
+  </data>
+  <data name="Config_GroupOn" xml:space="preserve">
+    <value>オン</value>
+  </data>
+  <data name="Config_GroupPerformance" xml:space="preserve">
+    <value>パフォーマンス</value>
+  </data>
+  <data name="Config_GroupInterface" xml:space="preserve">
+    <value>インターフェース</value>
+  </data>
+  <data name="Config_GroupNetwork" xml:space="preserve">
+    <value>ネットワーク</value>
+  </data>
+  <data name="Config_GroupSound" xml:space="preserve">
+    <value>サウンド</value>
+  </data>
+  <data name="Config_GroupMouse" xml:space="preserve">
+    <value>マウス</value>
+  </data>
+  <data name="Config_GroupCamera" xml:space="preserve">
+    <value>カメラ</value>
+  </data>
+  <data name="Config_GroupCustom" xml:space="preserve">
+    <value>独自</value>
+  </data>
+  <data name="Config_CountOn" xml:space="preserve">
+    <value>{0} 件がオン</value>
+  </data>
+  <data name="Config_OneOn" xml:space="preserve">
+    <value>1 件がオン</value>
+  </data>
+  <data name="Config_NoneOn" xml:space="preserve">
+    <value>オンのコマンドはありません</value>
+  </data>
+  <data name="Config_Stock" xml:space="preserve">
+    <value>初期値: {0}</value>
+  </data>
+  <data name="Config_WriteCommand" xml:space="preserve">
+    <value>{0} を autoexec に書き込む</value>
+  </data>
+  <data name="Config_ValueOf" xml:space="preserve">
+    <value>{0} の値</value>
+  </data>
+  <data name="Config_Yes" xml:space="preserve">
+    <value>はい</value>
+  </data>
+  <data name="Config_No" xml:space="preserve">
+    <value>いいえ</value>
+  </data>
+  <data name="Config_Smoothed" xml:space="preserve">
+    <value>平滑化</value>
+  </data>
+  <data name="Config_ServerTime" xml:space="preserve">
+    <value>サーバー時間</value>
+  </data>
+  <data name="Config_Never" xml:space="preserve">
+    <value>表示しない</value>
+  </data>
+  <data name="Config_WhenPoor" xml:space="preserve">
+    <value>不調時</value>
+  </data>
+  <data name="Config_Always" xml:space="preserve">
+    <value>常に</value>
+  </data>
+  <data name="Config_UnitFps" xml:space="preserve">
+    <value>fps</value>
+  </data>
+  <data name="Config_UnitMilliseconds" xml:space="preserve">
+    <value>ms</value>
+  </data>
+  <data name="Config_UnitBytesPerSecond" xml:space="preserve">
+    <value>B/s</value>
+  </data>
+  <data name="Config_UnitDegrees" xml:space="preserve">
+    <value>度</value>
+  </data>
+  <data name="Config_Range" xml:space="preserve">
+    <value>{0} から {1} まで。</value>
+  </data>
+  <data name="Config_Saved" xml:space="preserve">
+    <value>保存しました · 次に Deadlock を起動したときに反映されます</value>
+  </data>
+  <data name="Config_SavedGameOpen" xml:space="preserve">
+    <value>保存しました · Deadlock は起動中です。次の起動時に読み込まれます</value>
+  </data>
+  <data name="Config_SavedBeforeTheGameStarted" xml:space="preserve">
+    <value>保存しました · Deadlock の起動時にはすでに gameinfo.gi に入っていました</value>
+  </data>
+  <data name="Config_Saving" xml:space="preserve">
+    <value>保存中…</value>
+  </data>
+  <data name="Config_NotSaved" xml:space="preserve">
+    <value>保存できませんでした。{0}</value>
+  </data>
+  <data name="Config_PermissionTitle" xml:space="preserve">
+    <value>FrogLock による Deadlock の設定ファイルへの書き込みを許可しますか?</value>
+  </data>
+  <data name="Config_Allow" xml:space="preserve">
+    <value>許可</value>
+  </data>
+  <data name="Config_NotNow" xml:space="preserve">
+    <value>後で</value>
+  </data>
+  <data name="Config_BlockEdited" xml:space="preserve">
+    <value>autoexec.cfg 内の FrogLock のコマンドが誰かに変更されました。何も変更していません。</value>
+  </data>
+  <data name="Config_UseMine" xml:space="preserve">
+    <value>FrogLock の内容を使う</value>
+  </data>
+  <data name="Config_KeepTheirs" xml:space="preserve">
+    <value>ファイルの内容を残す</value>
+  </data>
+  <data name="Config_BlockMissing" xml:space="preserve">
+    <value>コマンドが autoexec.cfg から無くなっています。FrogLock が削除したものではありません。</value>
+  </data>
+  <data name="Config_WriteAgain" xml:space="preserve">
+    <value>もう一度書き込む</value>
+  </data>
+  <data name="Config_TurnThemOff" xml:space="preserve">
+    <value>オフにする</value>
+  </data>
+  <data name="Config_AlsoByHand" xml:space="preserve">
+    <value>ファイルの上のほうの別の行にもあります。FrogLock の行が有効です。</value>
+  </data>
+  <data name="Config_OtherLineWins" xml:space="preserve">
+    <value>ファイルの下のほうの別の行が後から変更しています。有効なのはその行です。</value>
+  </data>
+  <data name="Config_TurnAllOff" xml:space="preserve">
+    <value>すべてオフ</value>
+  </data>
+  <data name="Config_TurnAllOffHint" xml:space="preserve">
+    <value>FrogLock のコマンド {0} 件をファイルから削除します。手書きの内容は残ります。</value>
+  </data>
+  <data name="Config_TurnOneOffHint" xml:space="preserve">
+    <value>FrogLock のコマンドをファイルから削除します。手書きの内容は残ります。</value>
+  </data>
+  <data name="Config_Footer" xml:space="preserve">
+    <value>ゲームのバージョン {0} で確認済みです。コマンドをオフにすると書き込みは止まりますが、ゲームは多くを自身の設定に保存しており、最後の値が使われ続ける場合があります。ゲームのメニューで変更してください。</value>
+  </data>
+  <data name="Config_CustomLabel" xml:space="preserve">
+    <value>一覧にありませんか?</value>
+  </data>
+  <data name="Config_CustomPrompt" xml:space="preserve">
+    <value>コマンドを入力してください。例: cl_updaterate 60</value>
+  </data>
+  <data name="Config_CustomNotOne" xml:space="preserve">
+    <value>コマンド 1 つとその値だけを入力してください。</value>
+  </data>
+  <data name="Config_CustomUnsupported" xml:space="preserve">
+    <value>bind、alias、exec はファイルに手書きしてください。FrogLock はそれらを保持します。</value>
+  </data>
+  <data name="Config_Add" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="Config_RemoveCommand" xml:space="preserve">
+    <value>{0} を削除</value>
+  </data>
+  <data name="Config_NotText" xml:space="preserve">
+    <value>autoexec.cfg が通常のテキストとして保存されていません。FrogLock は変更しません。UTF-8 で保存してから戻ってください。</value>
+  </data>
+  <data name="Config_TooLarge" xml:space="preserve">
+    <value>autoexec.cfg が 4 MB を超えています。FrogLock は変更しません。</value>
+  </data>
+  <data name="Config_MarkersUnclear" xml:space="preserve">
+    <value>autoexec.cfg 内の FrogLock の目印が不完全です。何も変更していません。froglock-autoexec と書かれた行を削除してから戻ってください。</value>
+  </data>
+  <data name="Config_Link" xml:space="preserve">
+    <value>autoexec.cfg は別のファイルへのリンクです。FrogLock はリンク経由では書き込みません。</value>
+  </data>
+  <data name="Config_OutsideTitle" xml:space="preserve">
+    <value>手書きや他のマネージャーの内容</value>
+  </data>
+  <data name="Config_OutsideHand" xml:space="preserve">
+    <value>手書き</value>
+  </data>
+  <data name="Config_OutsideFrom" xml:space="preserve">
+    <value>{0} による内容</value>
+  </data>
+  <data name="Config_OutsideLines" xml:space="preserve">
+    <value>FrogLock がそのまま保持する {0} 行</value>
+  </data>
+  <data name="Config_OutsideOneLine" xml:space="preserve">
+    <value>FrogLock がそのまま保持する 1 行</value>
+  </data>
+  <data name="Config_OutsideNone" xml:space="preserve">
+    <value>ファイルにはほかに何もありません</value>
+  </data>
+  <data name="Config_View" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="Config_ViewAsText" xml:space="preserve">
+    <value>テキストで表示</value>
+  </data>
+  <data name="Config_OpenFolder" xml:space="preserve">
+    <value>フォルダーを開く</value>
+  </data>
+  <data name="Config_OpenEditor" xml:space="preserve">
+    <value>エディターで開く</value>
+  </data>
+  <data name="Config_Copied" xml:space="preserve">
+    <value>コピーしました。</value>
+  </data>
+  <data name="Config_FileMissing" xml:space="preserve">
+    <value>autoexec.cfg はまだありません。最初のコマンドをオンにすると FrogLock が作成します。</value>
+  </data>
+  <data name="Config_KeptAt" xml:space="preserve">
+    <value>別のプログラムが同時に {0} を変更しました。その内容は {1} に保存されています。</value>
+  </data>
+  <data name="Config_SectionsName" xml:space="preserve">
+    <value>Config のセクション</value>
+  </data>
+  <data name="Config_SectionCommands" xml:space="preserve">
+    <value>コマンド</value>
+  </data>
+  <data name="Config_SectionEngine" xml:space="preserve">
+    <value>エンジン</value>
+  </data>
+  <data name="Config_SectionPresets" xml:space="preserve">
+    <value>プリセット</value>
+  </data>
+  <data name="Config_FromPreset" xml:space="preserve">
+    <value>プリセットから</value>
+  </data>
+  <data name="Config_GroupSpoken" xml:space="preserve">
+    <value>コマンド: {0}。{1}</value>
+  </data>
+  <data name="Config_SettingsTitle" xml:space="preserve">
+    <value>ゲームの設定</value>
+  </data>
+  <data name="Config_FieldOfView" xml:space="preserve">
+    <value>視野角</value>
+  </data>
+  <data name="Config_FieldOfViewWhat" xml:space="preserve">
+    <value>左右に見える範囲を広げ、画像を少し引き伸ばします。値が大きいほど広く見えます。</value>
+  </data>
+  <data name="Config_FieldOfViewStock" xml:space="preserve">
+    <value>初期値は 0 で、画面の比率に合わせます。16:9 なら 1.78、21:9 なら約 2.4 です。その値を下回ると、見える範囲は狭くなります。</value>
+  </data>
+  <data name="Config_On" xml:space="preserve">
+    <value>オン · {0}</value>
+  </data>
+  <data name="Config_Off" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="Config_ByHandValue" xml:space="preserve">
+    <value>手動で設定 · {0}</value>
+  </data>
+  <data name="Config_SetByHand" xml:space="preserve">
+    <value>すでに gameinfo.gi に手書きで入っています: {0}。ここから変更するには、その行を削除してから戻ってください。</value>
+  </data>
+  <data name="Config_ByHandUntilChanged" xml:space="preserve">
+    <value>gameinfo.gi に手書きで入っています: {0}。FrogLock はそのままにします。ここで変更すると、FrogLock がその行を削除します。</value>
+  </data>
+  <data name="Config_SetByManager" xml:space="preserve">
+    <value>{0} がすでに gameinfo.gi で設定しています: {1}。そちらで削除してから戻ってください。</value>
+  </data>
+  <data name="Config_OtherManagersConfig" xml:space="preserve">
+    <value>{0} のパフォーマンス設定が gameinfo.gi に入っています。そちらで削除してから戻ってください。</value>
+  </data>
+  <data name="Config_FieldOfViewEdited" xml:space="preserve">
+    <value>FrogLock が gameinfo.gi に書き込んだ内容が誰かに変更されました。何も変更していません。</value>
+  </data>
+  <data name="Config_UseFrogLocks" xml:space="preserve">
+    <value>FrogLock の内容を使う</value>
+  </data>
+  <data name="Config_KeepTheFiles" xml:space="preserve">
+    <value>ファイルの内容を残す</value>
+  </data>
+  <data name="Config_FieldOfViewUnknown" xml:space="preserve">
+    <value>gameinfo.gi に、このライブラリが知らない FrogLock の視野角があります: {0}。何も変更していません。</value>
+  </data>
+  <data name="Config_BlockUnknown" xml:space="preserve">
+    <value>gameinfo.gi に、このライブラリが知らない FrogLock のブロックがあります。何も変更していません。</value>
+  </data>
+  <data name="Config_RemoveIt" xml:space="preserve">
+    <value>削除する</value>
+  </data>
+  <data name="Config_KeepIt" xml:space="preserve">
+    <value>残す</value>
+  </data>
+  <data name="Config_TakenAway" xml:space="preserve">
+    <value>FrogLock が設定を戻しましたが、別のプログラムが再び gameinfo.gi から削除しました。自動では繰り返しません。</value>
+  </data>
+  <data name="Config_SavesWhenDeadlockCloses" xml:space="preserve">
+    <value>Deadlock を閉じると保存されます。</value>
+  </data>
+  <data name="Config_SavesWhenSteamEnds" xml:space="preserve">
+    <value>Steam による Deadlock の更新が終わると保存されます。</value>
+  </data>
+  <data name="Config_AnswerLater" xml:space="preserve">
+    <value>Deadlock を閉じるか、Steam の更新が終わると選べます。</value>
+  </data>
+  <data name="Config_ConVar_citadel_camera_wobble_disable" xml:space="preserve">
+    <value>カメラの揺らぎを消す</value>
+  </data>
+  <data name="Config_ConVar_citadel_melee_shake_amplitude" xml:space="preserve">
+    <value>近接攻撃の揺れの強さ</value>
+  </data>
+  <data name="Config_ConVar_citadel_melee_shake_duration" xml:space="preserve">
+    <value>近接攻撃の揺れの長さ</value>
+  </data>
+  <data name="Config_ConVar_citadel_camera_soft_collision" xml:space="preserve">
+    <value>カメラと壁のなめらかな衝突</value>
+  </data>
+  <data name="Config_ConVar_cam_idealdelta" xml:space="preserve">
+    <value>カメラの角度合わせの速さ</value>
+  </data>
+  <data name="Config_ConVar_cam_ideallag" xml:space="preserve">
+    <value>カメラの角度合わせの遅れ</value>
+  </data>
+  <data name="Config_ConVar_citadel_camera_height" xml:space="preserve">
+    <value>カメラの注視点の高さ</value>
+  </data>
+  <data name="Config_ConVar_citadel_camera_pitch_default" xml:space="preserve">
+    <value>カメラの既定の傾き</value>
+  </data>
+  <data name="Config_ConVar_citadel_camera_use_vmdl_flatten_horizontal" xml:space="preserve">
+    <value>カメラ酔いを軽減</value>
+  </data>
+  <data name="Config_ConVar_default_fov" xml:space="preserve">
+    <value>既定の視野角</value>
+  </data>
+  <data name="Config_ConVar_viewmodel_fov" xml:space="preserve">
+    <value>手持ち武器の視野角</value>
+  </data>
+  <data name="Config_ConVar_r_drawviewmodel" xml:space="preserve">
+    <value>手持ち武器を表示</value>
+  </data>
+  <data name="Config_ConVar_citadel_boss_glow_disabled" xml:space="preserve">
+    <value>ボスの発光を消す</value>
+  </data>
+  <data name="Config_ConVar_citadel_trooper_glow_disabled" xml:space="preserve">
+    <value>トルーパーの発光を消す</value>
+  </data>
+  <data name="Config_ConVar_citadel_trooper_outline_enabled" xml:space="preserve">
+    <value>トルーパーの輪郭線</value>
+  </data>
+  <data name="Config_ConVar_cl_glow_brightness" xml:space="preserve">
+    <value>プレイヤーの発光の明るさ</value>
+  </data>
+  <data name="Config_ConVar_cl_ragdoll_limit" xml:space="preserve">
+    <value>表示する死体の上限</value>
+  </data>
+  <data name="Config_ConVar_r_drawtracers_firstperson" xml:space="preserve">
+    <value>一人称視点の曳光弾</value>
+  </data>
+  <data name="Config_ConVar_r_farz" xml:space="preserve">
+    <value>最大描画距離</value>
+  </data>
+  <data name="Config_ConVar_r_mapextents" xml:space="preserve">
+    <value>マップの描画距離</value>
+  </data>
+  <data name="Config_ConVar_r_size_cull_threshold" xml:space="preserve">
+    <value>描画する物体の最小サイズ</value>
+  </data>
+  <data name="Config_ConVar_r_particle_max_draw_distance" xml:space="preserve">
+    <value>パーティクルの最大描画距離</value>
+  </data>
+  <data name="Config_ConVar_r_particle_timescale" xml:space="preserve">
+    <value>パーティクルの速度</value>
+  </data>
+  <data name="Config_ConVar_sv_pvs_max_distance" xml:space="preserve">
+    <value>可視判定の最大距離</value>
+  </data>
+  <data name="Config_ConVar_fog_enable" xml:space="preserve">
+    <value>フォグ</value>
+  </data>
+  <data name="Config_ConVar_r_decals" xml:space="preserve">
+    <value>デカールの最大数</value>
+  </data>
+  <data name="Config_ConVar_r_light_sensitivity_mode" xml:space="preserve">
+    <value>点滅効果を軽減</value>
+  </data>
+  <data name="Config_ConVar_citadel_per_weapon_per_surface_impact_effects" xml:space="preserve">
+    <value>武器と表面ごとの着弾エフェクト</value>
+  </data>
+  <data name="Config_ConVar_citadel_hud_objective_health_idle_timeout" xml:space="preserve">
+    <value>オブジェクティブの体力表示時間</value>
+  </data>
+  <data name="Config_ConVar_citadel_unit_status_healthbar_highlight_speed" xml:space="preserve">
+    <value>体力バーの強調表示の速さ</value>
+  </data>
+  <data name="Config_ConVar_citadel_unit_status_hide_names" xml:space="preserve">
+    <value>体力バーの名前を隠す</value>
+  </data>
+  <data name="Config_ConVar_citadel_damage_text_lifetime_new" xml:space="preserve">
+    <value>ダメージ数値の表示時間</value>
+  </data>
+  <data name="Config_ConVar_citadel_damage_indicator_height" xml:space="preserve">
+    <value>ダメージインジケーターの高さ</value>
+  </data>
+  <data name="Config_ConVar_citadel_damage_indicator_width" xml:space="preserve">
+    <value>ダメージインジケーターの幅</value>
+  </data>
+  <data name="Config_ConVar_citadel_damage_indicator_radius" xml:space="preserve">
+    <value>ダメージインジケーターの半径</value>
+  </data>
+  <data name="Config_ConVar_citadel_minimap_trooper_size" xml:space="preserve">
+    <value>ミニマップのトルーパーの大きさ</value>
+  </data>
+  <data name="Config_ConVar_citadel_show_old_neutral_camp_icons" xml:space="preserve">
+    <value>以前の中立キャンプのアイコン</value>
+  </data>
+  <data name="Config_ConVar_citadel_in_world_item_panel_dpi" xml:space="preserve">
+    <value>アイテムパネルの解像度</value>
+  </data>
+  <data name="Config_ConVar_r_citadel_shadow_quality" xml:space="preserve">
+    <value>シャドウ品質</value>
+  </data>
+  <data name="Config_ConVar_lb_enable_shadow_casting" xml:space="preserve">
+    <value>光源によるシャドウ</value>
+  </data>
+  <data name="Config_ConVar_csm_max_visible_dist" xml:space="preserve">
+    <value>太陽光のシャドウ距離</value>
+  </data>
+  <data name="Config_ConVar_lb_dynamic_shadow_resolution_base" xml:space="preserve">
+    <value>動的シャドウの解像度</value>
+  </data>
+  <data name="Config_ConVar_r_citadel_fog_quality" xml:space="preserve">
+    <value>フォグ品質</value>
+  </data>
+  <data name="Config_ConVar_r_citadel_disable_particle_lights" xml:space="preserve">
+    <value>パーティクルの光を消す</value>
+  </data>
+  <data name="Config_ConVar_r_rendersun" xml:space="preserve">
+    <value>太陽光</value>
+  </data>
+  <data name="Config_ConVar_r_ssao" xml:space="preserve">
+    <value>アンビエントオクルージョン</value>
+  </data>
+  <data name="Config_ConVar_r_citadel_ssao_quality" xml:space="preserve">
+    <value>アンビエントオクルージョン品質</value>
+  </data>
+  <data name="Config_ConVar_r_depth_of_field" xml:space="preserve">
+    <value>被写界深度</value>
+  </data>
+  <data name="Config_ConVar_r_effects_bloom" xml:space="preserve">
+    <value>エフェクトのブルーム</value>
+  </data>
+  <data name="Config_ConVar_r_citadel_antialiasing" xml:space="preserve">
+    <value>アンチエイリアス</value>
+  </data>
+  <data name="Config_ConVar_r_particle_max_detail_level" xml:space="preserve">
+    <value>パーティクルの最大詳細度</value>
+  </data>
+  <data name="Config_ConVar_fx_drawmetalspark" xml:space="preserve">
+    <value>金属の火花</value>
+  </data>
+  <data name="Config_ConVar_violence_hblood" xml:space="preserve">
+    <value>人間の血</value>
+  </data>
+  <data name="Config_ConVar_violence_ablood" xml:space="preserve">
+    <value>エイリアンの血</value>
+  </data>
+  <data name="Config_ConVar_r_texture_stream_max_resolution" xml:space="preserve">
+    <value>テクスチャの最大解像度</value>
+  </data>
+  <data name="Config_ConVar_r_texturefilteringquality" xml:space="preserve">
+    <value>テクスチャフィルタリング</value>
+  </data>
+  <data name="Config_ConVar_r_texture_pool_size" xml:space="preserve">
+    <value>テクスチャメモリ（MB）</value>
+  </data>
+  <data name="Config_ConVar_citadel_video_preset" xml:space="preserve">
+    <value>レンダリング品質</value>
+  </data>
+  <data name="Config_ConVar_r_grass_quality" xml:space="preserve">
+    <value>草の品質</value>
+  </data>
+  <data name="Config_ConVar_sc_clutter_enable" xml:space="preserve">
+    <value>小さな背景オブジェクト</value>
+  </data>
+  <data name="Config_ConVar_r_world_wind_strength" xml:space="preserve">
+    <value>風の強さ</value>
+  </data>
+  <data name="Config_ConVar_r_render_hair" xml:space="preserve">
+    <value>キャラクターの髪</value>
+  </data>
+  <data name="Config_ConVar_violence_hgibs" xml:space="preserve">
+    <value>人間の肉片</value>
+  </data>
+  <data name="Config_ConVar_violence_agibs" xml:space="preserve">
+    <value>エイリアンの肉片</value>
+  </data>
+  <data name="Config_ConVar_citadel_player_model_force_highest_lod" xml:space="preserve">
+    <value>自分のキャラクターを最高詳細度で表示</value>
+  </data>
+  <data name="Config_ConVar_panorama_allow_transitions" xml:space="preserve">
+    <value>インターフェースの切り替え効果</value>
+  </data>
+  <data name="Config_ConVar_panorama_disable_blur" xml:space="preserve">
+    <value>インターフェースのぼかしを消す</value>
+  </data>
+  <data name="Capability_ConfigSteamUnknown" xml:space="preserve">
+    <value>Steam のライブラリ一覧を読み取れなかったため、FrogLock はこのインストール先があなたのものか判断できません。autoexec.cfg と gameinfo.gi は変更していません。書き込みを許可してください。</value>
+  </data>
+  <data name="Capability_ConfigReadOnly" xml:space="preserve">
+    <value>FrogLock はゲームフォルダーに書き込めません。autoexec.cfg と gameinfo.gi は変更していません。そのフォルダーのアクセス許可を確認してください。</value>
+  </data>
+  <data name="Capability_ConfigLimitedDurability" xml:space="preserve">
+    <value>ゲームフォルダーは、停電時にファイルが書きかけのまま残る可能性があるドライブにあります。そのため FrogLock は autoexec.cfg にも gameinfo.gi にも書き込みません。</value>
+  </data>
+  <data name="Settings_WriteToConfigFiles" xml:space="preserve">
+    <value>Config をゲームに保存</value>
+  </data>
+  <data name="Settings_WriteToConfigFilesConsequence" xml:space="preserve">
+    <value>コマンドは autoexec.cfg に、「エンジン」と「プリセット」で選んだ設定は gameinfo.gi に書き込みます。FrogLock はそれぞれのファイルに自身のブロックだけを書き込みます。手書きの視野角を「エンジン」で変更すると、その行を削除します。許可を取り消しても、ファイルにすでにある内容は残ります。</value>
+  </data>
+  <data name="Settings_WriteToConfigFilesKeywords" xml:space="preserve">
+    <value>autoexec gameinfo field of view fov 視野角 console commands config permission コンソール コマンド 設定 許可 deadlock の設定ファイルへの書き込み</value>
+  </data>
+  <data name="Settings_ConfigPermissionWithdrawn" xml:space="preserve">
+    <value>許可を取り消しました。FrogLock が autoexec.cfg と gameinfo.gi に書き込んだ内容はそのまま残ります。</value>
+  </data>
+  <data name="Activity_ViewConfig" xml:space="preserve">
+    <value>Config を表示</value>
+  </data>
+  <data name="AutoexecName_fps_max" xml:space="preserve">
+    <value>試合中の FPS 上限</value>
+  </data>
+  <data name="AutoexecWhat_fps_max" xml:space="preserve">
+    <value>プレイ中のフレーム数の上限です。0 で無制限になります。</value>
+  </data>
+  <data name="AutoexecName_fps_max_ui" xml:space="preserve">
+    <value>メニューの FPS 上限</value>
+  </data>
+  <data name="AutoexecWhat_fps_max_ui" xml:space="preserve">
+    <value>メニューでグラフィックカードに負荷をかけないためです。0 で無制限になります。</value>
+  </data>
+  <data name="AutoexecName_engine_no_focus_sleep" xml:space="preserve">
+    <value>バックグラウンド時の待機</value>
+  </data>
+  <data name="AutoexecWhat_engine_no_focus_sleep" xml:space="preserve">
+    <value>ゲームが前面にないときの、フレームごとの待ち時間です。0 で全力動作します。</value>
+  </data>
+  <data name="AutoexecName_engine_low_latency_sleep_after_client_tick" xml:space="preserve">
+    <value>ティック後に待機</value>
+  </data>
+  <data name="AutoexecWhat_engine_low_latency_sleep_after_client_tick" xml:space="preserve">
+    <value>メニューで低遅延がオンの場合、遅延をさらに少し削れることがあります。</value>
+  </data>
+  <data name="AutoexecName_cl_showfps" xml:space="preserve">
+    <value>FPS カウンター</value>
+  </data>
+  <data name="AutoexecWhat_cl_showfps" xml:space="preserve">
+    <value>画面上部にフレーム数を表示します。</value>
+  </data>
+  <data name="AutoexecName_cl_hud_telemetry_frametime_show" xml:space="preserve">
+    <value>フレーム時間</value>
+  </data>
+  <data name="AutoexecWhat_cl_hud_telemetry_frametime_show" xml:space="preserve">
+    <value>ネットワーク情報の横に表示します。</value>
+  </data>
+  <data name="AutoexecName_citadel_hint_system_disable" xml:space="preserve">
+    <value>ヒントを消す</value>
+  </data>
+  <data name="AutoexecWhat_citadel_hint_system_disable" xml:space="preserve">
+    <value>試合中のヒント表示を止めます。</value>
+  </data>
+  <data name="AutoexecName_citadel_always_show_active_hud_stats" xml:space="preserve">
+    <value>自分のステータスを常に表示</value>
+  </data>
+  <data name="AutoexecWhat_citadel_always_show_active_hud_stats" xml:space="preserve">
+    <value>インターフェースに固定表示します。</value>
+  </data>
+  <data name="AutoexecName_citadel_show_all_purchase_toasts" xml:space="preserve">
+    <value>すべての購入を通知</value>
+  </data>
+  <data name="AutoexecWhat_citadel_show_all_purchase_toasts" xml:space="preserve">
+    <value>キューに入れたものだけでなく、アイテムごとに通知します。</value>
+  </data>
+  <data name="AutoexecName_citadel_show_active_slot_popup" xml:space="preserve">
+    <value>アクティブアイテムの通知</value>
+  </data>
+  <data name="AutoexecWhat_citadel_show_active_slot_popup" xml:space="preserve">
+    <value>アクティブアイテムのスロットを通知で表示します。</value>
+  </data>
+  <data name="AutoexecName_citadel_hide_replay_hud" xml:space="preserve">
+    <value>リプレイの操作欄を隠す</value>
+  </data>
+  <data name="AutoexecWhat_citadel_hide_replay_hud" xml:space="preserve">
+    <value>リプレイ視聴時にインターフェースを消します。</value>
+  </data>
+  <data name="AutoexecName_deadlock_disable_post_match_survey" xml:space="preserve">
+    <value>試合後アンケートを消す</value>
+  </data>
+  <data name="AutoexecWhat_deadlock_disable_post_match_survey" xml:space="preserve">
+    <value>試合終了時に質問しません。</value>
+  </data>
+  <data name="AutoexecName_citadel_minimap_player_width" xml:space="preserve">
+    <value>ミニマップのヒーロー</value>
+  </data>
+  <data name="AutoexecWhat_citadel_minimap_player_width" xml:space="preserve">
+    <value>ヒーローアイコンの大きさです。</value>
+  </data>
+  <data name="AutoexecName_citadel_minimap_local_player_width" xml:space="preserve">
+    <value>ミニマップの自分のアイコン</value>
+  </data>
+  <data name="AutoexecWhat_citadel_minimap_local_player_width" xml:space="preserve">
+    <value>自分のアイコンの大きさです。</value>
+  </data>
+  <data name="AutoexecName_cl_auto_cursor_scale" xml:space="preserve">
+    <value>カーソルの大きさを調整</value>
+  </data>
+  <data name="AutoexecWhat_cl_auto_cursor_scale" xml:space="preserve">
+    <value>解像度に合わせて拡大縮小します。</value>
+  </data>
+  <data name="AutoexecName_citadel_auto_queue_build" xml:space="preserve">
+    <value>ビルドをキューに入れる</value>
+  </data>
+  <data name="AutoexecWhat_citadel_auto_queue_build" xml:space="preserve">
+    <value>開始時に選んだビルドのアイテムを追加します。</value>
+  </data>
+  <data name="AutoexecName_cl_hud_telemetry_net_quality_graph_show" xml:space="preserve">
+    <value>接続グラフ</value>
+  </data>
+  <data name="AutoexecWhat_cl_hud_telemetry_net_quality_graph_show" xml:space="preserve">
+    <value>ネットワークの揺らぎと損失を表示します。</value>
+  </data>
+  <data name="AutoexecName_cl_hud_telemetry_net_misdelivery_show" xml:space="preserve">
+    <value>失われたパケット</value>
+  </data>
+  <data name="AutoexecWhat_cl_hud_telemetry_net_misdelivery_show" xml:space="preserve">
+    <value>時間内に届かないデータの割合を表示します。</value>
+  </data>
+  <data name="AutoexecName_rate" xml:space="preserve">
+    <value>毎秒のデータ量</value>
+  </data>
+  <data name="AutoexecWhat_rate" xml:space="preserve">
+    <value>サーバーが毎秒送ってくるデータの上限です。</value>
+  </data>
+  <data name="AutoexecName_volume" xml:space="preserve">
+    <value>全体の音量</value>
+  </data>
+  <data name="AutoexecWhat_volume" xml:space="preserve">
+    <value>0 から 1 まで。</value>
+  </data>
+  <data name="AutoexecName_snd_gamevolume" xml:space="preserve">
+    <value>ゲームの音量</value>
+  </data>
+  <data name="AutoexecWhat_snd_gamevolume" xml:space="preserve">
+    <value>0 から 1 まで。</value>
+  </data>
+  <data name="AutoexecName_snd_musicvolume" xml:space="preserve">
+    <value>音楽の音量</value>
+  </data>
+  <data name="AutoexecWhat_snd_musicvolume" xml:space="preserve">
+    <value>0 から 1 まで。</value>
+  </data>
+  <data name="AutoexecName_snd_gamevoicevolume" xml:space="preserve">
+    <value>ヒーローのボイス</value>
+  </data>
+  <data name="AutoexecWhat_snd_gamevoicevolume" xml:space="preserve">
+    <value>0 から 1 まで。</value>
+  </data>
+  <data name="AutoexecName_snd_voipvolume" xml:space="preserve">
+    <value>他のプレイヤーの声</value>
+  </data>
+  <data name="AutoexecWhat_snd_voipvolume" xml:space="preserve">
+    <value>0 から 2 まで。</value>
+  </data>
+  <data name="AutoexecName_snd_mute_losefocus" xml:space="preserve">
+    <value>バックグラウンドで消音</value>
+  </data>
+  <data name="AutoexecWhat_snd_mute_losefocus" xml:space="preserve">
+    <value>ゲームが前面にないときは音を消します。</value>
+  </data>
+  <data name="AutoexecName_voice_modenable" xml:space="preserve">
+    <value>ボイスチャット</value>
+  </data>
+  <data name="AutoexecWhat_voice_modenable" xml:space="preserve">
+    <value>全体のオン・オフを切り替えます。</value>
+  </data>
+  <data name="AutoexecName_voice_vox" xml:space="preserve">
+    <value>マイク常時オン</value>
+  </data>
+  <data name="AutoexecWhat_voice_vox" xml:space="preserve">
+    <value>キーを押さず、話すと声が送られます。</value>
+  </data>
+  <data name="AutoexecName_zoom_sensitivity_ratio" xml:space="preserve">
+    <value>照準中の速度</value>
+  </data>
+  <data name="AutoexecWhat_zoom_sensitivity_ratio" xml:space="preserve">
+    <value>サイトを覗いているときの、通常速度に対する割合です。</value>
+  </data>
+  <data name="AutoexecName_cl_citadel_zoom_is_toggle" xml:space="preserve">
+    <value>切り替え式の照準</value>
+  </data>
+  <data name="AutoexecWhat_cl_citadel_zoom_is_toggle" xml:space="preserve">
+    <value>もう一度押すまでサイトを覗いたままになります。</value>
+  </data>
+  <data name="AutoexecName_citadel_camera_hero_fov" xml:space="preserve">
+    <value>メニューの視野角</value>
+  </data>
+  <data name="AutoexecWhat_citadel_camera_hero_fov" xml:space="preserve">
+    <value>メニューと同じスライダーで、75 から 90 までです。左右をもっと見たいときは、「エンジン」の「視野角」を使ってください。</value>
+  </data>
+  <data name="AutoexecName_citadel_reduce_camera_shake" xml:space="preserve">
+    <value>カメラの揺れを軽減</value>
+  </data>
+  <data name="AutoexecWhat_citadel_reduce_camera_shake" xml:space="preserve">
+    <value>画面の揺れをなくします。</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="Config_Remove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Config_InUse" xml:space="preserve">
+    <value>使用中</value>
+  </data>
+  <data name="Config_CommunityTitle" xml:space="preserve">
+    <value>コミュニティのプリセット</value>
+  </data>
+  <data name="Config_CommunityHint" xml:space="preserve">
+    <value>削る量の少ない順</value>
+  </data>
+  <data name="Config_CommunityNote" xml:space="preserve">
+    <value>計測した FPS ではなく、削る量の順に並んでいます。使用できるのは 1 つだけです。</value>
+  </data>
+  <data name="Config_NoConfig" xml:space="preserve">
+    <value>プリセットなし</value>
+  </data>
+  <data name="Config_NoConfigContext" xml:space="preserve">
+    <value>Deadlock 本来の値</value>
+  </data>
+  <data name="Config_NoConfigBody" xml:space="preserve">
+    <value>プリセットを使わない場合、Deadlock は本来の値を使います。一覧から選ぶと、適用する前に何が変わるかを確認できます。</value>
+  </data>
+  <data name="Config_ByStep" xml:space="preserve">
+    <value>作者: {0} · {1}</value>
+  </data>
+  <data name="Config_Origin" xml:space="preserve">
+    <value>作者: {0} · {1} · {2}</value>
+  </data>
+  <data name="Config_StepLight" xml:space="preserve">
+    <value>軽め</value>
+  </data>
+  <data name="Config_StepBalanced" xml:space="preserve">
+    <value>バランス</value>
+  </data>
+  <data name="Config_StepStrong" xml:space="preserve">
+    <value>強め</value>
+  </data>
+  <data name="Config_StepMaximum" xml:space="preserve">
+    <value>最大</value>
+  </data>
+  <data name="Config_CatalogVersion" xml:space="preserve">
+    <value>バージョン {0} のカタログ</value>
+  </data>
+  <data name="Config_CatalogOlder" xml:space="preserve">
+    <value>カタログはバージョン {0}、ゲームは {1} です。分かっている範囲で適用します。</value>
+  </data>
+  <data name="Config_ApplyConfig" xml:space="preserve">
+    <value>このプリセットを適用</value>
+  </data>
+  <data name="Config_Apply" xml:space="preserve">
+    <value>適用</value>
+  </data>
+  <data name="Config_ViewOnGitHub" xml:space="preserve">
+    <value>GitHub でプリセット全体を見る</value>
+  </data>
+  <data name="Config_Replaces" xml:space="preserve">
+    <value>{0} と置き換わります。</value>
+  </data>
+  <data name="Config_NowInUse" xml:space="preserve">
+    <value>使用中: {0}</value>
+  </data>
+  <data name="Config_FirstTime" xml:space="preserve">
+    <value>gameinfo.gi の設定を変えると Deadlock でマッチを検索できないという報告がプレイヤーからあります。そうなった場合は、「削除」を押してもう一度試してください。</value>
+  </data>
+  <data name="Config_FigureAuthor" xml:space="preserve">
+    <value>作者の値</value>
+  </data>
+  <data name="Config_FigureApplied" xml:space="preserve">
+    <value>適用される</value>
+  </data>
+  <data name="Config_FigureCamera" xml:space="preserve">
+    <value>カメラと見え方</value>
+  </data>
+  <data name="Config_FigureIgnored" xml:space="preserve">
+    <value>Valve が無視</value>
+  </data>
+  <data name="Config_FigureGone" xml:space="preserve">
+    <value>もう存在しない</value>
+  </data>
+  <data name="Config_FigureOutside" xml:space="preserve">
+    <value>エンジンと対象外</value>
+  </data>
+  <data name="Config_Changes" xml:space="preserve">
+    <value>変わるもの</value>
+  </data>
+  <data name="Config_SeeAll" xml:space="preserve">
+    <value>{0} 件すべて表示</value>
+  </data>
+  <data name="Config_SeeFewer" xml:space="preserve">
+    <value>表示を減らす</value>
+  </data>
+  <data name="Config_ColumnSetting" xml:space="preserve">
+    <value>項目</value>
+  </data>
+  <data name="Config_ColumnGame" xml:space="preserve">
+    <value>ゲーム</value>
+  </data>
+  <data name="Config_ColumnConfig" xml:space="preserve">
+    <value>プリセット</value>
+  </data>
+  <data name="Config_ByHandKeeps" xml:space="preserve">
+    <value>すでに別の値で gameinfo.gi にあります: {0}。あなたの値が残ります。</value>
+  </data>
+  <data name="Config_ByHandCount" xml:space="preserve">
+    <value>すでに gameinfo.gi で設定済み: {0}。このプリセットでは変わりません。</value>
+  </data>
+  <data name="Config_AlsoInAutoexec" xml:space="preserve">
+    <value>あなたのコマンドの 1 つでも設定されています。</value>
+  </data>
+  <data name="Config_CameraTitle" xml:space="preserve">
+    <value>カメラと見えるもの</value>
+  </data>
+  <data name="Config_CameraWhy" xml:space="preserve">
+    <value>FPS だけでなく、マッチ中に見えるものが変わるため、オフになっています。</value>
+  </data>
+  <data name="Config_CameraOn" xml:space="preserve">
+    <value>{1} 件中 {0} 件がオン</value>
+  </data>
+  <data name="Config_CameraNeedsUse" xml:space="preserve">
+    <value>このプリセットを使用中のときにオンにできます。</value>
+  </data>
+  <data name="Config_OneByOne" xml:space="preserve">
+    <value>1 件ずつ見る</value>
+  </data>
+  <data name="Config_LeftOut" xml:space="preserve">
+    <value>効果なし・対象外</value>
+  </data>
+  <data name="Config_LeftOutHint" xml:space="preserve">
+    <value>作者の値のうち、FrogLock が書き込まないもの</value>
+  </data>
+  <data name="Config_IgnoredSince" xml:space="preserve">
+    <value>Valve がバージョン {0} から無視しています</value>
+  </data>
+  <data name="Config_Ignored" xml:space="preserve">
+    <value>Valve が無視しています</value>
+  </data>
+  <data name="Config_Gone" xml:space="preserve">
+    <value>ゲームにはもう存在しません</value>
+  </data>
+  <data name="Config_Development" xml:space="preserve">
+    <value>開発用のツールです</value>
+  </data>
+  <data name="Config_DarkensTheMap" xml:space="preserve">
+    <value>マップがほぼ真っ黒になることがあるため、FrogLock は書き込みません</value>
+  </data>
+  <data name="Config_EngineLines" xml:space="preserve">
+    <value>ほかに、ConVars の外にあるエンジンの値を {0} 件変えています。FrogLock がこれらを書き込むことはありません。</value>
+  </data>
+  <data name="Config_ConfigChanged" xml:space="preserve">
+    <value>このプリセットは変更されました</value>
+  </data>
+  <data name="Config_ConfigChangedBody" xml:space="preserve">
+    <value>FrogLock に別のバージョンが入っています。更新するまで、ゲームには適用済みのものが残ります。</value>
+  </data>
+  <data name="Config_ColumnBefore" xml:space="preserve">
+    <value>現在</value>
+  </data>
+  <data name="Config_ColumnAfter" xml:space="preserve">
+    <value>新しい版</value>
+  </data>
+  <data name="Config_NotSet" xml:space="preserve">
+    <value>設定なし</value>
+  </data>
+  <data name="Config_Update" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Config_ConfigTakenAway" xml:space="preserve">
+    <value>FrogLock があなたのプリセットを戻しましたが、別のプログラムが再び gameinfo.gi から削除しました。自動では繰り返しません。</value>
+  </data>
+  <data name="Config_ConfigNote" xml:space="preserve">
+    <value>gameinfo.gi の専用ブロックに書き込まれ、Steam がファイルを復元しても自動で戻ります。Deadlock は起動時に読み込みます。このファイルの設定を変えるとマッチを検索できないという報告がプレイヤーからあります。そうなった場合は、「削除」を押してください。</value>
+  </data>
+  <data name="Config_CategoryShadows" xml:space="preserve">
+    <value>影</value>
+  </data>
+  <data name="Config_CategoryLighting" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="Config_CategoryEffects" xml:space="preserve">
+    <value>エフェクト</value>
+  </data>
+  <data name="Config_CategoryTextures" xml:space="preserve">
+    <value>テクスチャ</value>
+  </data>
+  <data name="Config_CategoryWorld" xml:space="preserve">
+    <value>ワールド</value>
+  </data>
+  <data name="Config_CategoryCharacters" xml:space="preserve">
+    <value>キャラクター</value>
+  </data>
+  <data name="Config_CategoryProcessor" xml:space="preserve">
+    <value>プロセッサ</value>
+  </data>
+  <data name="Config_CategoryOther" xml:space="preserve">
+    <value>その他</value>
+  </data>
+  <data name="Config_NotInCatalog" xml:space="preserve">
+    <value>FrogLock のカタログにはもうありません</value>
+  </data>
+  <data name="Config_NotInCatalogBody" xml:space="preserve">
+    <value>FrogLock にはこのプリセットがもう入っていないため、何が変わるかを示せません。適用したプリセットはゲームに残っています。削除すると、ここから再び適用することはできません。</value>
+  </data>
+  <data name="Config_BothTakenAway" xml:space="preserve">
+    <value>FrogLock が設定とプリセットを戻しましたが、別のプログラムが再び gameinfo.gi から削除しました。自動では繰り返しません。</value>
+  </data>
+  <data name="Config_OwnValues" xml:space="preserve">
+    <value>作者の値と異なる値があります</value>
+  </data>
+  <data name="Config_OwnValuesBody" xml:space="preserve">
+    <value>ファイルの内容を残すことを選んだときに gameinfo.gi にあった値です。変更するまでそのまま残ります。</value>
+  </data>
+  <data name="Config_ColumnAuthor" xml:space="preserve">
+    <value>作者</value>
+  </data>
+  <data name="Config_BackToAuthors" xml:space="preserve">
+    <value>作者の値に戻す</value>
+  </data>
+  <data name="Config_ByHandSame" xml:space="preserve">
+    <value>すでに同じ値で gameinfo.gi にあります。</value>
+  </data>
+  <data name="Config_ByHandOther" xml:space="preserve">
+    <value>すでに別の値で gameinfo.gi にあります: {0}。</value>
+  </data>
+  <data name="Config_ReadingFile" xml:space="preserve">
+    <value>gameinfo.gi を読み込んでいます…</value>
+  </data>
+  <data name="Config_SearchPrompt" xml:space="preserve">
+    <value>設定を検索: fps_max</value>
+  </data>
+  <data name="Config_SearchName" xml:space="preserve">
+    <value>設定を検索</value>
+  </data>
+  <data name="Config_ResultsName" xml:space="preserve">
+    <value>検索結果</value>
+  </data>
+  <data name="Config_OneResult" xml:space="preserve">
+    <value>1 件</value>
+  </data>
+  <data name="Config_Results" xml:space="preserve">
+    <value>{0} 件</value>
+  </data>
+  <data name="Config_InPresets" xml:space="preserve">
+    <value>{1} 件中 {0} 件</value>
+  </data>
+  <data name="Config_OnlyInPresets" xml:space="preserve">
+    <value>プリセット内</value>
+  </data>
+  <data name="Config_SetByPresets" xml:space="preserve">
+    <value>{0}/{1}</value>
+  </data>
+  <data name="Config_SetByPresetsSpoken" xml:space="preserve">
+    <value>{1} 件のプリセットのうち {0} 件が設定</value>
+  </data>
+  <data name="Config_NothingMatches" xml:space="preserve">
+    <value>「{0}」に一致するものはありません。</value>
+  </data>
+  <data name="Config_AddAsCustom" xml:space="preserve">
+    <value>独自のコマンドとして追加</value>
+  </data>
+  <data name="Config_MatchesOf" xml:space="preserve">
+    <value>「{2}」に一致: {1} 件中 {0} 件</value>
+  </data>
+  <data name="Config_NothingInPreset" xml:space="preserve">
+    <value>このプリセットに「{0}」と一致する設定はありません。</value>
+  </data>
+  <data name="Config_MatchesNote" xml:space="preserve">
+    <value>数字は、各プリセットで検索に一致する設定の数です。</value>
+  </data>
+  <data name="Config_MatchesSpoken" xml:space="preserve">
+    <value>一致: {0} 件</value>
+  </data>
+  <data name="Config_WhoElse" xml:space="preserve">
+    <value>ほかに設定しているもの</value>
+  </data>
+  <data name="Config_YoursWins" xml:space="preserve">
+    <value>重なった場合は、あなたの値が有効です</value>
+  </data>
+  <data name="Config_ColumnWho" xml:space="preserve">
+    <value>設定元</value>
+  </data>
+  <data name="Config_ColumnItsValue" xml:space="preserve">
+    <value>値</value>
+  </data>
+  <data name="Config_ColumnWhat" xml:space="preserve">
+    <value>動作</value>
+  </data>
+  <data name="Config_SetsItNow" xml:space="preserve">
+    <value>現在設定しています</value>
+  </data>
+  <data name="Config_SetsItWhenSaved" xml:space="preserve">
+    <value>保存されると設定します</value>
+  </data>
+  <data name="Config_OffInPreset" xml:space="preserve">
+    <value>プリセットでオフ</value>
+  </data>
+  <data name="Config_YoursStays" xml:space="preserve">
+    <value>あなたの値 {0} が残ります</value>
+  </data>
+  <data name="Config_SetsItWhenApplied" xml:space="preserve">
+    <value>適用すると設定します</value>
+  </data>
+  <data name="Config_ComesOff" xml:space="preserve">
+    <value>オフの状態で入っています</value>
+  </data>
+  <data name="Config_ByHandIn" xml:space="preserve">
+    <value>{0} に手動で記入</value>
+  </data>
+  <data name="Config_LineStays" xml:space="preserve">
+    <value>FrogLock はこの行を変更しません</value>
+  </data>
+  <data name="Config_LineStaysUntilChanged" xml:space="preserve">
+    <value>ここで変更するまで残ります</value>
+  </data>
+  <data name="Config_OthersDoNot" xml:space="preserve">
+    <value>ほかの {0} 件のプリセットは変更しません。</value>
+  </data>
+  <data name="Config_OtherDoesNot" xml:space="preserve">
+    <value>ほかの 1 件のプリセットは変更しません。</value>
+  </data>
+  <data name="Config_NoPresetTouchesIt" xml:space="preserve">
+    <value>変更するプリセットはありません。</value>
+  </data>
+  <data name="Config_ChosenNotInFile" xml:space="preserve">
+    <value>選択済みですが、この値はファイルにありません</value>
+  </data>
+  <data name="Config_Default" xml:space="preserve">
+    <value>初期値</value>
+  </data>
+  <data name="Config_FromPresetValue" xml:space="preserve">
+    <value>プリセット: {0}</value>
+  </data>
+  <data name="Config_Other" xml:space="preserve">
+    <value>その他…</value>
+  </data>
+  <data name="Config_ChangedOf" xml:space="preserve">
+    <value>{1} 件中 {0} 件を変更</value>
+  </data>
+  <data name="Config_AllDefault" xml:space="preserve">
+    <value>すべて初期値</value>
+  </data>
+  <data name="Config_GroupLighting" xml:space="preserve">
+    <value>光とエフェクト</value>
+  </data>
+  <data name="Config_GroupWorld" xml:space="preserve">
+    <value>マップとキャラクター</value>
+  </data>
+  <data name="Config_GroupMenus" xml:space="preserve">
+    <value>メニュー</value>
+  </data>
+  <data name="Config_Bilinear" xml:space="preserve">
+    <value>バイリニア</value>
+  </data>
+  <data name="Config_Trilinear" xml:space="preserve">
+    <value>トライリニア</value>
+  </data>
+  <data name="Config_Anisotropic" xml:space="preserve">
+    <value>異方性 {0}x</value>
+  </data>
+  <data name="Config_GrassNone" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="Config_GrassLow" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="Config_GrassMedium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="Config_GrassHigh" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="Config_GrassUltra" xml:space="preserve">
+    <value>ウルトラ</value>
+  </data>
+  <data name="Config_NoLimit" xml:space="preserve">
+    <value>無制限</value>
+  </data>
+  <data name="Config_Pixels" xml:space="preserve">
+    <value>{0} px</value>
+  </data>
+  <data name="Config_ParticleLights" xml:space="preserve">
+    <value>パーティクルの光</value>
+  </data>
+  <data name="Config_InterfaceBlur" xml:space="preserve">
+    <value>メニューのぼかし</value>
+  </data>
+  <data name="Config_InVideoMenu" xml:space="preserve">
+    <value>Deadlock のビデオメニューにもあり、そちらで選んだ値が優先されることがあります。</value>
+  </data>
+  <data name="Config_VideoMenuNote" xml:space="preserve">
+    <value>シャドウ品質、フォグ、アンビエントオクルージョン、被写界深度、ブルームは Deadlock のビデオメニューで変更でき、そちらが優先されることがあります。ここでは「詳細」にあります。</value>
+  </data>
+  <data name="Config_EngineNote" xml:space="preserve">
+    <value>ここで選んだ内容は autoexec ではなく gameinfo.gi に書き込まれ、Steam がファイルを復元しても FrogLock が元に戻します。このファイルの設定を変えると Deadlock でマッチを検索できないという報告がプレイヤーからあります。そうなった場合は、初期値に戻してください。</value>
+  </data>
+  <data name="Config_GroupCombat" xml:space="preserve">
+    <value>戦闘</value>
+  </data>
+  <data name="Config_Advanced" xml:space="preserve">
+    <value>詳細</value>
+  </data>
+  <data name="Config_AdvancedHint" xml:space="preserve">
+    <value>その他すべて、コードで表示</value>
+  </data>
+  <data name="Config_AdvancedNote" xml:space="preserve">
+    <value>値はプリセットが使っているものです。それぞれの働きは FrogLock にはわかりません。表示がおかしくなったら、最初の選択肢に戻してください。</value>
+  </data>
+  <data name="Config_PresetInUse" xml:space="preserve">
+    <value>使用中のプリセット: {0}</value>
+  </data>
+  <data name="Config_ChangedByYou" xml:space="preserve">
+    <value>自分で変更: {0}</value>
+  </data>
+  <data name="Config_OneChangedByYou" xml:space="preserve">
+    <value>自分で変更: 1</value>
+  </data>
+  <data name="Config_AllAuthors" xml:space="preserve">
+    <value>すべて作者の値</value>
+  </data>
+  <data name="Config_NumberOfSettings" xml:space="preserve">
+    <value>設定 {0} 件</value>
+  </data>
+  <data name="Config_ColumnNow" xml:space="preserve">
+    <value>自分のゲーム</value>
+  </data>
+  <data name="Config_Yours" xml:space="preserve">
+    <value>{0} · 自分</value>
+  </data>
+  <data name="Config_ChangeSetting" xml:space="preserve">
+    <value>{0} を変更</value>
+  </data>
+  <data name="Config_ChoiceWins" xml:space="preserve">
+    <value>選んだ値はプリセットより優先され、「エンジン」にも表示されます。</value>
+  </data>
+  <data name="Config_Half" xml:space="preserve">
+    <value>半分</value>
+  </data>
+  <data name="Config_Reduce" xml:space="preserve">
+    <value>軽減</value>
+  </data>
+  <data name="Config_Seconds" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="Config_Hertz" xml:space="preserve">
+    <value>{0} Hz</value>
+  </data>
+  <data name="Config_AtLeast" xml:space="preserve">
+    <value>{0} 以上。</value>
+  </data>
+  <data name="Config_AtMost" xml:space="preserve">
+    <value>{0} 以下。</value>
+  </data>
+  <data name="Config_AnyNumber" xml:space="preserve">
+    <value>数値を入力してください。</value>
+  </data>
+  <data name="Config_MayDarkenTheMap" xml:space="preserve">
+    <value>マップがほぼ真っ黒になることがあります</value>
+  </data>
+  <data name="Config_VideoMenuMayWin" xml:space="preserve">
+    <value>Deadlock のビデオメニューが優先されることがあります</value>
+  </data>
+  <data name="Config_CameraWobble" xml:space="preserve">
+    <value>カメラの揺らぎ</value>
+  </data>
+  <data name="Config_MeleeShake" xml:space="preserve">
+    <value>近接攻撃の揺れ</value>
+  </data>
+  <data name="Config_Flashes" xml:space="preserve">
+    <value>点滅効果</value>
+  </data>
+  <data name="Config_Ragdolls" xml:space="preserve">
+    <value>表示する死体</value>
+  </data>
+  <data name="Config_Decals" xml:space="preserve">
+    <value>デカール</value>
+  </data>
+  <data name="Config_Cockroaches" xml:space="preserve">
+    <value>ゴキブリ</value>
+  </data>
+  <data name="Config_MenuShadows" xml:space="preserve">
+    <value>メニューの影</value>
+  </data>
+  <data name="Config_ConVar_r_light_flickering_enabled" xml:space="preserve">
+    <value>ライトのちらつき</value>
+  </data>
+  <data name="Config_ConVar_cl_show_splashes" xml:space="preserve">
+    <value>水しぶき</value>
+  </data>
+  <data name="Config_ConVar_citadel_death_ragdoll_duration" xml:space="preserve">
+    <value>死体が残る時間</value>
+  </data>
+  <data name="Config_ConVar_cl_impacteffects" xml:space="preserve">
+    <value>着弾エフェクト</value>
+  </data>
+  <data name="Config_ConVar_r_drawropes" xml:space="preserve">
+    <value>ロープとケーブル</value>
+  </data>
+  <data name="Config_ConVar_r_draw3dskybox" xml:space="preserve">
+    <value>マップの遠景</value>
+  </data>
+  <data name="Config_ConVar_func_break_max_pieces" xml:space="preserve">
+    <value>壊れた物の破片</value>
+  </data>
+  <data name="Config_ConVar_citadel_npc_disable_cockroaches" xml:space="preserve">
+    <value>ゴキブリを消す</value>
+  </data>
+  <data name="Config_ConVar_panorama_disable_box_shadow" xml:space="preserve">
+    <value>メニューの影を消す</value>
+  </data>
+  <data name="Config_ConVar_minimap_update_rate_hz" xml:space="preserve">
+    <value>ミニマップの更新頻度</value>
+  </data>
+  <data name="Settings_General" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="Settings_GeneralWhat" xml:space="preserve">
+    <value>言語、起動のしかた、「探す」に表示する内容。</value>
+  </data>
+  <data name="Settings_GeneralNote" xml:space="preserve">
+    <value>変更は自動で保存されます。</value>
+  </data>
+  <data name="Settings_AppearanceWhat" xml:space="preserve">
+    <value>FrogLock の見た目と動き。</value>
+  </data>
+  <data name="Settings_AppearanceNote" xml:space="preserve">
+    <value>すべてすぐに反映されます。</value>
+  </data>
+  <data name="Settings_GameWhat" xml:space="preserve">
+    <value>Deadlock の場所と、FrogLock が変更できる内容。</value>
+  </data>
+  <data name="Settings_GameNote" xml:space="preserve">
+    <value>許可を取り消してもゲームからは何も削除されません。適用済みのものは残ります。</value>
+  </data>
+  <data name="Settings_PrivacyAndSecurity" xml:space="preserve">
+    <value>プライバシーとセキュリティ</value>
+  </data>
+  <data name="Settings_PrivacyWhat" xml:space="preserve">
+    <value>ライブラリ、プロファイル、ファイルがコンピューターの外に出ることはありません。</value>
+  </data>
+  <data name="Settings_PrivacyNote" xml:space="preserve">
+    <value>他の接続と同様に、各サイトには IP アドレスが見え、各リクエストには FrogLock の名前とバージョンが含まれます。許可を取り消すと、FrogLock はリクエストをやめ、取得済みのものは残します。</value>
+  </data>
+  <data name="Settings_Storage" xml:space="preserve">
+    <value>ストレージ</value>
+  </data>
+  <data name="Settings_StorageWhat" xml:space="preserve">
+    <value>FrogLock がコンピューターに保存しているもの。</value>
+  </data>
+  <data name="Settings_StorageNote" xml:space="preserve">
+    <value>キャッシュをクリアしても、ライブラリとプロファイルは変わりません。</value>
+  </data>
+  <data name="Settings_AppWhat" xml:space="preserve">
+    <value>お使いのバージョンとライセンス。</value>
+  </data>
+  <data name="Settings_AppNote" xml:space="preserve">
+    <value>FrogSpace Studio が開発しています。GNU GPL 3 のフリーソフトウェアです。</value>
+  </data>
+  <data name="Settings_VersionNumber" xml:space="preserve">
+    <value>バージョン {0}</value>
+  </data>
+  <data name="Settings_FlowCatalog" xml:space="preserve">
+    <value>GameBanana カタログ</value>
+  </data>
+  <data name="Settings_FlowDownloads" xml:space="preserve">
+    <value>MOD のダウンロード</value>
+  </data>
+  <data name="Settings_FlowImages" xml:space="preserve">
+    <value>カタログの画像</value>
+  </data>
+  <data name="Settings_FlowSounds" xml:space="preserve">
+    <value>「探す」のサウンド</value>
+  </data>
+  <data name="Settings_FlowStats" xml:space="preserve">
+    <value>統計</value>
+  </data>
+  <data name="Settings_FlowUpdates" xml:space="preserve">
+    <value>新しいバージョンの確認</value>
+  </data>
+  <data name="Settings_Accessibility" xml:space="preserve">
+    <value>アクセシビリティ</value>
+  </data>
+  <data name="Settings_WhatLeavesYourComputer" xml:space="preserve">
+    <value>コンピューターの外に出るもの</value>
+  </data>
+  <data name="Settings_Security" xml:space="preserve">
+    <value>セキュリティ</value>
+  </data>
+  <data name="Settings_MoreAbout" xml:space="preserve">
+    <value>{0} の詳細</value>
+  </data>
+  <data name="Settings_Always" xml:space="preserve">
+    <value>常にオン</value>
+  </data>
+  <data name="Settings_KeepInBackgroundOn" xml:space="preserve">
+    <value>時計の横に残り、次に速く開きます。</value>
+  </data>
+  <data name="Settings_KeepInBackgroundOff" xml:space="preserve">
+    <value>ウィンドウを閉じると FrogLock は完全に終了します。</value>
+  </data>
+  <data name="Settings_KeepInBackgroundMore" xml:space="preserve">
+    <value>完全に終了するには、アイコンの「終了」を使います。</value>
+  </data>
+  <data name="Settings_OpenWithWindowsOn" xml:space="preserve">
+    <value>ウィンドウを出さずに時計の横で起動します。</value>
+  </data>
+  <data name="Settings_OpenWithWindowsOnWithWindow" xml:space="preserve">
+    <value>Windows の起動時に FrogLock が開きます。</value>
+  </data>
+  <data name="Settings_OpenWithWindowsOff" xml:space="preserve">
+    <value>FrogLock は自分で開いたときだけ起動します。</value>
+  </data>
+  <data name="Settings_AdultContentLine" xml:space="preserve">
+    <value>GameBanana が成人向けとしているもの。</value>
+  </data>
+  <data name="Settings_TextSizeLine" xml:space="preserve">
+    <value>FrogLock のすべてのテキストを大きくします。</value>
+  </data>
+  <data name="Settings_HighContrastLine" xml:space="preserve">
+    <value>枠線が強調され、フォーカスリングが太くなります。</value>
+  </data>
+  <data name="Settings_ReduceMotionOn" xml:space="preserve">
+    <value>不要なアニメーションなし。</value>
+  </data>
+  <data name="Settings_ReduceMotionOff" xml:space="preserve">
+    <value>アニメーションあり。</value>
+  </data>
+  <data name="Settings_SteamBuild" xml:space="preserve">
+    <value>Steam · ビルド {0}</value>
+  </data>
+  <data name="Settings_AllowedOn" xml:space="preserve">
+    <value>{0} に許可しました。</value>
+  </data>
+  <data name="Settings_WritesNotAllowed" xml:space="preserve">
+    <value>許可していません。有効にした内容は、許可するまで待機します。</value>
+  </data>
+  <data name="Settings_ConfigWritesNotAllowed" xml:space="preserve">
+    <value>許可していません。Config は閲覧専用のままです。</value>
+  </data>
+  <data name="Settings_SetupLine" xml:space="preserve">
+    <value>Deadlock の場所と取り込む MOD をもう一度確認します。何も削除しません。</value>
+  </data>
+  <data name="Settings_ToolsLine" xml:space="preserve">
+    <value>ゲーム内にある FrogLock 以外のファイル。</value>
+  </data>
+  <data name="Settings_FlowCatalogLine" xml:space="preserve">
+    <value>検索した内容と開いた MOD ページ。</value>
+  </data>
+  <data name="Settings_FlowDownloadsLine" xml:space="preserve">
+    <value>選んだ MOD とファイル。</value>
+  </data>
+  <data name="Settings_FlowImagesLine" xml:space="preserve">
+    <value>表示される各画像のアドレス。</value>
+  </data>
+  <data name="Settings_FlowSoundsLine" xml:space="preserve">
+    <value>「聴く」を押したサウンドの試聴データ。</value>
+  </data>
+  <data name="Settings_FlowStatsLine" xml:space="preserve">
+    <value>自分の Steam アカウントの番号と、見ているプレイヤーの番号。</value>
+  </data>
+  <data name="Settings_FlowUpdatesLine" xml:space="preserve">
+    <value>お使いの FrogLock のバージョン。</value>
+  </data>
+  <data name="Settings_TelemetryLine" xml:space="preserve">
+    <value>FrogLock は利用状況やエラーのデータを収集しません。</value>
+  </data>
+  <data name="Settings_StoreLine" xml:space="preserve">
+    <value>{0} ファイル。キャッシュではないため、ここからはクリアされません。</value>
+  </data>
+  <data name="Settings_StoreLineOne" xml:space="preserve">
+    <value>1 ファイル。キャッシュではないため、ここからはクリアされません。</value>
+  </data>
+  <data name="Settings_ThumbnailsLine" xml:space="preserve">
+    <value>表示時に再度リクエストされます。</value>
+  </data>
+  <data name="Settings_CatalogLine" xml:space="preserve">
+    <value>検索と MOD ページ。速く、オフラインでも使えます。</value>
+  </data>
+  <data name="Settings_IndexLine" xml:space="preserve">
+    <value>どの MOD が競合しているかを知るためのもの。自動で再構築されます。</value>
+  </data>
+  <data name="Settings_IndexMore" xml:space="preserve">
+    <value>再構築中、重複は未分析と表示されます。</value>
+  </data>
+  <data name="Settings_Freed" xml:space="preserve">
+    <value>{0} を解放しました。</value>
+  </data>
+  <data name="Settings_Measuring" xml:space="preserve">
+    <value>測定中…</value>
+  </data>
+  <data name="Settings_SummaryBackground" xml:space="preserve">
+    <value>{0} · バックグラウンドで動作</value>
+  </data>
+  <data name="Settings_SummaryQuits" xml:space="preserve">
+    <value>{0} · 完全に終了</value>
+  </data>
+  <data name="Settings_SummaryLook" xml:space="preserve">
+    <value>{0} · テキスト {1}</value>
+  </data>
+  <data name="Settings_SummaryWithPermission" xml:space="preserve">
+    <value>Deadlock を検出 · 許可あり</value>
+  </data>
+  <data name="Settings_SummaryWithoutPermission" xml:space="preserve">
+    <value>Deadlock を検出 · 許可なし</value>
+  </data>
+  <data name="Settings_SummaryConnections" xml:space="preserve">
+    <value>{1} 件中 {0} 件の接続を許可</value>
+  </data>
+  <data name="Settings_SummaryIsolation" xml:space="preserve">
+    <value>分離は利用不可 · 接続 {0}/{1}</value>
+  </data>
+  <data name="Settings_SummaryStorage" xml:space="preserve">
+    <value>MOD とキャッシュで {0}</value>
+  </data>
+  <data name="Settings_InModsAndCaches" xml:space="preserve">
+    <value>MOD とキャッシュ</value>
+  </data>
+  <data name="Settings_StorageSpoken" xml:space="preserve">
+    <value>MOD とキャッシュで {0}：{1} {2}、{3} {4}、{5} {6}、{7} {8}。</value>
+  </data>
+  <data name="Settings_Clear" xml:space="preserve">
+    <value>クリア</value>
+  </data>
+  <data name="Settings_ActionNamed" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="Settings_SummaryUpToDate" xml:space="preserve">
+    <value>{0} · 最新</value>
+  </data>
+  <data name="Settings_SummaryNotChecked" xml:space="preserve">
+    <value>{0} · 未確認</value>
+  </data>
+  <data name="Settings_PermissionMissing" xml:space="preserve">
+    <value>許可が必要です</value>
+  </data>
+  <data name="Settings_GivePermissionBelow" xml:space="preserve">
+    <value>ここで適用するには、FrogLock に許可が必要です。有効にした内容は保持され、すぐ下の「{0}」をオンにすると適用されます。</value>
+  </data>
+  <data name="Settings_SteamLibrariesUnreadable" xml:space="preserve">
+    <value>Steam のライブラリ一覧 (libraryfolders.vdf) を読み取れなかったため、FrogLock はこのフォルダーが Steam のインストール先かどうか判断できません。</value>
+  </data>
+  <data name="Settings_FlowCatalogWithdrawn" xml:space="preserve">
+    <value>取り消し済み。「探す」では何も検索せず、MOD に新しいバージョンがあるかどうかも分かりません。</value>
+  </data>
+  <data name="Settings_FlowDownloadsWithdrawn" xml:space="preserve">
+    <value>取り消し済み。FrogLock から MOD をダウンロードできません。</value>
+  </data>
+  <data name="Settings_FlowImagesWithdrawn" xml:space="preserve">
+    <value>取り消し済み。各 MOD には画像の代わりに頭文字が表示されます。</value>
+  </data>
+  <data name="Settings_FlowSoundsWithdrawn" xml:space="preserve">
+    <value>取り消し済み。「探す」のサウンドは聴けません。</value>
+  </data>
+  <data name="Settings_FlowStatsWithdrawn" xml:space="preserve">
+    <value>取り消し済み。「統計」には試合もプレイヤーも表示されません。</value>
+  </data>
+  <data name="Settings_FlowUpdatesWithdrawn" xml:space="preserve">
+    <value>取り消し済み。FrogLock は新しいバージョンがあるかどうか分かりません。</value>
+  </data>
+  <data name="Library_FigureOnDisk" xml:space="preserve">
+    <value>ディスク上</value>
+  </data>
+  <data name="Library_FigureSince" xml:space="preserve">
+    <value>「マイ MOD」への追加日</value>
+  </data>
+  <data name="Library_FigurePlace" xml:space="preserve">
+    <value>読み込み順</value>
+  </data>
+  <data name="Library_PlaceOf" xml:space="preserve">
+    <value>{0}/{1}</value>
+  </data>
+  <data name="Library_LookForANewVersion" xml:space="preserve">
+    <value>新しいバージョンを確認</value>
   </data>
 </root>

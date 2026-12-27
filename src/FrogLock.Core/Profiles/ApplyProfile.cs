@@ -35,7 +35,7 @@ public sealed class ApplyProfile(PlanProfile planner, SaveRevision revisions, Ap
             return new ProfileNotApplied(new ReviewOutdated(current));
         }
 
-        var revision = await revisions.SaveAsync(reviewed.ProfileId, current.ContentHash, request.OperationId, cancellationToken).ConfigureAwait(false);
+        var revision = await revisions.ExecuteAsync(reviewed.ProfileId, current.ContentHash, request.OperationId, cancellationToken).ConfigureAwait(false);
         if (revision is null)
         {
             return new ProfileNotApplied(new ReviewOutdated(planner.Execute(reviewed.InstallationId, reviewed.Base)));

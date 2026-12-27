@@ -34,6 +34,8 @@ public sealed record CatalogItem(
 
     public int? ItemCount { get; init; }
 
+    public Uri? Audio { get; init; }
+
     public Uri? ImageFor(double pixelWidth) => Sizes switch
     {
         { Width220: { } small } when pixelWidth <= 220 => small,

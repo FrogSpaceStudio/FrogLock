@@ -181,7 +181,7 @@ public sealed partial class ForeignFilesViewModel : ObservableObject
 
     public string? MoveOutReason => !_all.Any(row => row.MovesOut) ? Strings.Tools_FrogLocksFoldersOnlyHoldWhat
         : _recovery.PauseReason is { } paused ? paused
-        : _state.Snapshot.Unfinished.Any(operation => operation.Kind.WritesGame) ? Strings.Tools_AGameChangeIsIn
+        : _state.Snapshot.Unfinished.Any(AppSnapshot.ChangesMods) ? Strings.Tools_AGameChangeIsIn
         : !_installations.Capabilities.Apply.IsAvailable ? CapabilityTexts.Reason(_installations.Capabilities.Apply)
         : null;
 

@@ -8,10 +8,11 @@ using FrogLock.Core.Profiles;
 using FrogLock.Desktop.Features.PlanReview;
 using FrogLock.Desktop.Navigation;
 using FrogLock.Desktop.Shell;
+using Microsoft.Extensions.Logging;
 
 namespace FrogLock.Desktop.Features.Library;
 
-public sealed class LibraryUpdates
+public sealed partial class LibraryUpdates
 {
     private readonly AppState _state;
     private readonly UpdateChecks _checks;
@@ -20,6 +21,7 @@ public sealed class LibraryUpdates
     private readonly ApplyChosen _apply;
     private readonly LibraryImages _images;
     private readonly Overlays _overlays;
+    private readonly ILogger<LibraryUpdates> _logger;
 
     private readonly HashSet<Guid> _requested = [];
 
@@ -36,7 +38,7 @@ public sealed class LibraryUpdates
     private bool _finishing;
 
     public LibraryUpdates(AppState state, UpdateChecks checks, InstallFromProvider install, ApplyModUpdate accept, ApplyChosen apply,
-        LibraryImages images, Overlays overlays, OperationQueue? queue = null)
+        LibraryImages images, Overlays overlays, ILogger<LibraryUpdates> logger, OperationQueue? queue = null)
     {
         _state = state;
         _checks = checks;
@@ -45,6 +47,7 @@ public sealed class LibraryUpdates
         _apply = apply;
         _images = images;
         _overlays = overlays;
+        _logger = logger;
         if (queue is not null)
         {
             queue.ProgressChanged += (operation, progress) => Dispatcher.UIThread.Post(() =>
@@ -56,6 +59,8 @@ public sealed class LibraryUpdates
     }
 
     public event Action? Changed;
+
+    public event Action? NotSaved;
 
     public bool IsBusy => _requested.Count > 0;
 
@@ -320,6 +325,12 @@ public sealed class LibraryUpdates
         {
             Wait(entryId, UpdateStage.NeedsChoice);
         }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            Refuse(entryId, exception);
+        }
     }
 
     private async Task UseAsync(LibraryEntry entry)
@@ -327,28 +338,55 @@ public sealed class LibraryUpdates
         try
         {
             await _accept.ExecuteAsync(entry.Id, null, CancellationToken.None);
-            if (_checks.For(entry.Id) is { } offer)
-            {
-                _checks.Record(offer with { State = UpdateState.UpToDate });
-            }
-
-            _done.Add(entry.Id);
-            Finished(entry.Id);
-            _state.Refresh();
-            await _apply.RequestAsync(automatic: true);
         }
         catch (UpdateChoiceRequiredException)
         {
             Wait(entry.Id, UpdateStage.NeedsChoice);
+            return;
         }
         catch (FailureException failure) when (failure.Failure.Code == FailureCode.UpdateNeedsApproval)
         {
             Wait(entry.Id, UpdateStage.NeedsReview);
+            return;
         }
         catch (Exception exception) when (exception is InvalidOperationException or ArgumentException)
         {
             Wait(entry.Id, UpdateStage.NeedsChoice);
+            return;
         }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            Refuse(entry.Id, exception);
+            return;
+        }
+
+        if (_checks.For(entry.Id) is { } offer)
+        {
+            _checks.Record(offer with { State = UpdateState.UpToDate });
+        }
+
+        _done.Add(entry.Id);
+        Finished(entry.Id);
+        _state.Refresh();
+        try
+        {
+            await _apply.RequestAsync(automatic: true);
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            NotAppliedLog(_logger, exception);
+        }
+    }
+
+    private void Refuse(Guid entryId, Exception exception)
+    {
+        NotSavedLog(_logger, exception);
+        Finished(entryId);
+        NotSaved?.Invoke();
     }
 
     private void Wait(Guid entryId, UpdateStage stage)
@@ -371,4 +409,10 @@ public sealed class LibraryUpdates
 
         Changed?.Invoke();
     }
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "No se pudo guardar la actualización de un mod")]
+    private static partial void NotSavedLog(ILogger logger, Exception exception);
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "La actualización quedó guardada, pero no se pudo pedir que se aplique")]
+    private static partial void NotAppliedLog(ILogger logger, Exception exception);
 }

@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -21,6 +22,7 @@ public sealed partial class ShellWindow : Window
         Activated += (_, _) => _shell?.ReadAgain();
         MenuButton.Click += (_, _) => ToggleSidebar();
         Overlay.Closed += (_, _) => _shell?.Overlays.Close();
+        AddHandler(PointerPressedEvent, OnSideButtonPressed, RoutingStrategies.Tunnel);
         NarrowStrip.PropertyChanged += (_, e) =>
         {
             if (e.Property == IsVisibleProperty && NarrowStrip.IsVisible)
@@ -37,6 +39,7 @@ public sealed partial class ShellWindow : Window
             {
                 _shell.Overlays.PropertyChanged -= OnOverlaysChanged;
                 _shell.Navigator.PropertyChanged -= OnNavigated;
+                _shell.Navigator.ReturnedToStart -= OnReturnedToStart;
             }
 
             _shell = DataContext as ShellViewModel;
@@ -44,6 +47,7 @@ public sealed partial class ShellWindow : Window
             {
                 _shell.Overlays.PropertyChanged += OnOverlaysChanged;
                 _shell.Navigator.PropertyChanged += OnNavigated;
+                _shell.Navigator.ReturnedToStart += OnReturnedToStart;
                 ShowOverlay();
             }
         };
@@ -119,6 +123,36 @@ public sealed partial class ShellWindow : Window
     {
         CloseSidebar(returnFocus: true);
         e.Handled = true;
+    }
+
+    private void OnSideButtonPressed(object? sender, PointerPressedEventArgs e)
+    {
+        var command = e.GetCurrentPoint(this).Properties.PointerUpdateKind switch
+        {
+            PointerUpdateKind.XButton1Pressed => _shell?.GoBackCommand,
+            PointerUpdateKind.XButton2Pressed => _shell?.GoForwardCommand,
+            _ => null,
+        };
+        if (command is null)
+        {
+            return;
+        }
+
+        if (command.CanExecute(null))
+        {
+            command.Execute(null);
+        }
+
+        e.Handled = true;
+    }
+
+    private void OnReturnedToStart()
+    {
+        CloseSidebar(returnFocus: false);
+        foreach (var scroll in Screen.GetVisualDescendants().OfType<ScrollViewer>())
+        {
+            scroll.Offset = default;
+        }
     }
 
     private void OnNavigated(object? sender, System.ComponentModel.PropertyChangedEventArgs e)

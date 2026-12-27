@@ -16,4 +16,12 @@
   <Style Selector="TextBox:not(:disabled) /template/ TextBlock#PART_Placeholder">
     <Setter Property="Opacity" Value="1" />
   </Style>
+
+  <Style Selector="ComboBox:focus-visible /template/ Border#Background">
+    <Setter Property="BorderBrush" Value="{DynamicResource FocusBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource FocusRingThickness}" />
+  </Style>
+  <Style Selector="ComboBox:focus-visible /template/ Border#HighlightBackground">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
 </Styles>

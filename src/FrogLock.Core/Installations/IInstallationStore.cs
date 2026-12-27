@@ -15,6 +15,10 @@ public interface IInstallationStore
     RealInstallationWrites? RealInstallationWrites();
 
     void SaveRealInstallationWrites(WriteTransaction batch, DateTimeOffset? grantedAt);
+
+    RealInstallationWrites? ConfigWrites();
+
+    void SaveConfigWrites(WriteTransaction batch, DateTimeOffset? grantedAt);
 }
 
 public sealed record SelectedInstallation(Guid Id, GameInstallation Installation, DateTimeOffset SelectedAt);

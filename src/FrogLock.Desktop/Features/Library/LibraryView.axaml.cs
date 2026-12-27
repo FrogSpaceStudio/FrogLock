@@ -20,7 +20,10 @@ public sealed partial class LibraryView : UserControl
 
     private const string Roomless = "roomless";
 
+    private const string PageFits = "page-fits";
+
     private Control? _bulkFocus;
+    private bool _cardHadFocus;
 
     public static readonly DirectProperty<LibraryView, double> BulkRoomProperty =
         AvaloniaProperty.RegisterDirect<LibraryView, double>(nameof(BulkRoom), view => view.BulkRoom);
@@ -53,8 +56,11 @@ public sealed partial class LibraryView : UserControl
             {
                 _library.PropertyChanged -= OnLibraryChanged;
                 _library.Moved -= OnMoved;
+                _library.FilesRequested -= OnFilesRequested;
                 _library.Rows.Rearranging -= _motion.Remember;
                 _library.Rows.Rearranged -= _motion.Slide;
+                _library.Rows.Rearranging -= RememberFocus;
+                _library.Rows.Rearranged -= RecoverFocus;
             }
 
             _library = DataContext as LibraryViewModel;
@@ -63,8 +69,11 @@ public sealed partial class LibraryView : UserControl
                 _library.PickFiles = PickFilesAsync;
                 _library.PropertyChanged += OnLibraryChanged;
                 _library.Moved += OnMoved;
+                _library.FilesRequested += OnFilesRequested;
                 _library.Rows.Rearranging += _motion.Remember;
                 _library.Rows.Rearranged += _motion.Slide;
+                _library.Rows.Rearranging += RememberFocus;
+                _library.Rows.Rearranged += RecoverFocus;
                 _motion.Query = _library.Query;
                 ShowSelecting();
             }
@@ -73,14 +82,13 @@ public sealed partial class LibraryView : UserControl
         RowsList.AddHandler(PointerReleasedEvent, OnCardReleased, RoutingStrategies.Bubble, handledEventsToo: true);
         LoadOrderList.AddHandler(KeyDownEvent, OnListKeyDown, RoutingStrategies.Tunnel);
         LoadOrderList.AddHandler(PointerReleasedEvent, OnCardReleased, RoutingStrategies.Bubble, handledEventsToo: true);
-        PageView.AddHandler(KeyDownEvent, OnPageKeyDown, RoutingStrategies.Bubble);
         ConfirmationPanel.AddHandler(KeyDownEvent, OnConfirmationKeyDown, RoutingStrategies.Bubble);
         ListArea.AddHandler(KeyDownEvent, OnSelectingKeyDown, RoutingStrategies.Bubble);
         BulkBar.SizeChanged += (_, _) => ShowBulkRoom();
         ListArea.SizeChanged += (_, _) => ShowRule();
-        PageScroll.SizeChanged += (_, _) => ShowRoomForBar();
-        HeadStack.SizeChanged += (_, _) => ShowRoomForBar();
-        FootStack.SizeChanged += (_, _) => ShowRoomForBar();
+        PageScroll.SizeChanged += (_, _) => ShowRoom();
+        HeadStack.SizeChanged += (_, _) => ShowRoom();
+        FootStack.SizeChanged += (_, _) => ShowRoom();
         BulkBar.AddHandler(PointerWheelChangedEvent, OnBarWheel, RoutingStrategies.Bubble);
         RowsList.AddHandler(PointerPressedEvent, (_, _) => HoldView(true), RoutingStrategies.Tunnel, handledEventsToo: true);
         RowsList.AddHandler(PointerReleasedEvent, (_, _) => Dispatcher.UIThread.Post(() => HoldView(false), DispatcherPriority.Background),
@@ -199,14 +207,7 @@ public sealed partial class LibraryView : UserControl
         }, DispatcherPriority.Loaded);
     }
 
-    private void OnPageKeyDown(object? sender, KeyEventArgs e)
-    {
-        if (_library is { IsPageOpen: true } library && (e.Key == Key.Escape || (e.Key == Key.Left && e.KeyModifiers == KeyModifiers.Alt)))
-        {
-            library.ClosePageCommand.Execute(null);
-            e.Handled = true;
-        }
-    }
+    private void OnFilesRequested() => Dispatcher.UIThread.Post(Page.GoToFiles, DispatcherPriority.Loaded);
 
     private void OnConfirmationKeyDown(object? sender, KeyEventArgs e)
     {
@@ -232,7 +233,7 @@ public sealed partial class LibraryView : UserControl
             ? BulkBar.Bounds.Height + BulkBar.Margin.Top + BulkBar.Margin.Bottom
             : 0;
         ShowRule();
-        ShowRoomForBar();
+        ShowRoom();
     }
 
     private void ShowRule()
@@ -249,11 +250,12 @@ public sealed partial class LibraryView : UserControl
         BulkRule.IsVisible = oneLine <= room;
     }
 
-    private void ShowRoomForBar()
+    private void ShowRoom()
     {
         var left = PageScroll.Viewport.Height - HeadStack.Bounds.Height - FootStack.Bounds.Height - (2 * PageGrid.RowSpacing);
         var needed = BulkRoom + (this.FindResource("LibraryCardHeight") as double? ?? 0);
         Classes.Set(Roomless, BulkRoom > 0 && left < needed);
+        Classes.Set(PageFits, _library?.IsPageOpen == true && left >= (this.FindResource("FileTileCompactHeight") as double? ?? 0));
     }
 
     private void OnBarWheel(object? sender, PointerWheelEventArgs e)
@@ -285,18 +287,21 @@ public sealed partial class LibraryView : UserControl
                 Dispatcher.UIThread.Post(FocusAfterConfirmation, DispatcherPriority.Loaded);
                 break;
             case nameof(LibraryViewModel.IsPageOpen):
+                ShowRoom();
                 Dispatcher.UIThread.Post(() =>
                 {
                     if (_library?.IsPageOpen == true)
                     {
-                        PageView.Offset = default;
-                        BackButton.Focus(NavigationMethod.Tab);
+                        Page.Open();
                     }
                     else
                     {
                         FocusCurrentRow();
                     }
                 }, DispatcherPriority.Loaded);
+                break;
+            case nameof(LibraryViewModel.ReviewedFile) when _library is { IsPageOpen: true, ReviewedFile: not null }:
+                Dispatcher.UIThread.Post(Page.ShowReview, DispatcherPriority.Loaded);
                 break;
             case nameof(LibraryViewModel.IsSelecting):
                 ShowSelecting();
@@ -326,7 +331,7 @@ public sealed partial class LibraryView : UserControl
                 {
                     if (!(button.IsEffectivelyVisible && button.IsEffectivelyEnabled && button.Focus(NavigationMethod.Tab)))
                     {
-                        FocusOrder.FocusFirst(OutcomePanel);
+                        FocusAfterConfirmation();
                     }
                 }, DispatcherPriority.Loaded);
                 break;
@@ -349,18 +354,36 @@ public sealed partial class LibraryView : UserControl
 
     private void FocusAfterConfirmation()
     {
-        if (_library is { IsBusy: true } or { Outcome: not null } && FocusOrder.FocusFirst(OutcomePanel))
+        if (_library?.Outcome?.HasFailures == true && FocusOrder.FocusFirst(BulkFailures))
         {
             return;
         }
 
         if (_library?.IsPageOpen == true)
         {
-            BackButton.Focus(NavigationMethod.Tab);
+            Page.ReturnToRemove();
             return;
         }
 
         FocusCurrentRow();
+    }
+
+    private void RememberFocus() => _cardHadFocus = RowsList.IsKeyboardFocusWithin || LoadOrderList.IsKeyboardFocusWithin;
+
+    private void RecoverFocus()
+    {
+        if (!_cardHadFocus)
+        {
+            return;
+        }
+
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is null or Visual { IsEffectivelyVisible: false })
+            {
+                (_library?.IsListView == true ? LoadOrderList : RowsList).GetRealizedContainers().FirstOrDefault()?.Focus(NavigationMethod.Tab);
+            }
+        }, DispatcherPriority.Loaded);
     }
 
     private void FocusCurrentRow()
@@ -369,14 +392,17 @@ public sealed partial class LibraryView : UserControl
         if (_library?.SelectedRow is { } row)
         {
             list.ScrollIntoView(row);
-            if (list.ContainerFromItem(row) is { } container)
+            if (list.ContainerFromItem(row)?.Focus(NavigationMethod.Tab) == true)
             {
-                container.Focus(NavigationMethod.Tab);
                 return;
             }
         }
 
-        list.Focus(NavigationMethod.Tab);
+        if (TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is null or Visual { IsEffectivelyVisible: false }
+            && list.GetRealizedContainers().FirstOrDefault()?.Focus(NavigationMethod.Tab) != true)
+        {
+            FocusOrder.FocusNear(list);
+        }
     }
 
     private void OnDragOver(object? sender, DragEventArgs e)

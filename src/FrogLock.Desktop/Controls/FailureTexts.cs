@@ -2,6 +2,7 @@ using System.Globalization;
 using FrogLock.Core.Catalog;
 using FrogLock.Core.Common;
 using FrogLock.Core.Deployment;
+using FrogLock.Core.Deployment.ConVars;
 using FrogLock.Core.Inspection;
 using FrogLock.Core.Installations;
 using FrogLock.Core.Profiles;
@@ -147,6 +148,13 @@ public static class FailureTexts
         FailureCode.ImagesConsentRequired => Strings.Startup_GameBananaImagesAreNotShown,
         FailureCode.ImagesConsentDenied => Strings.Startup_YouDidNotAllowRequesting,
         FailureCode.ImagesNeedIsolation => Strings.Failure_ImagesNeedIsolation,
+        FailureCode.SoundsConsentDenied => Strings.Failure_SoundsConsentDenied,
+        FailureCode.SoundsNeedIsolation => Strings.Failure_SoundsNeedIsolation,
+        FailureCode.SoundMissing => Strings.Failure_SoundMissing,
+        FailureCode.SoundNotDownloaded => Strings.Failure_SoundNotDownloaded,
+        FailureCode.SoundNotSupported => Strings.Failure_SoundNotSupported,
+        FailureCode.SoundNotReadable => Strings.Failure_SoundNotReadable,
+        FailureCode.NoSoundOutput => Strings.Failure_NoSoundOutput,
         FailureCode.DownloadNotFound => Strings.Failure_DownloadNotFound,
         FailureCode.DownloadCancelled => Localized.Format(Strings.Failure_DownloadCancelled, failure.Subject),
         FailureCode.DownloadNotAllowed => Localized.Format(Strings.Failure_DownloadNotAllowed, failure.Subject, CauseSentence(failure)),
@@ -168,7 +176,7 @@ public static class FailureTexts
         FailureCode.WorkerFailed => Localized.Format(Strings.Failure_WorkerFailed, CauseOf(failure)),
         FailureCode.EntryNameEmpty => Strings.Failure_EntryNameEmpty,
         FailureCode.EntryGone => Strings.Failure_EntryGone,
-        FailureCode.SetGone => Localized.Format(Strings.Failure_SetGone, Strings.Library_ManageFiles),
+        FailureCode.SetGone => Strings.Failure_SetGone,
         FailureCode.NoFilesChosen => Strings.Failure_NoFilesChosen,
         FailureCode.FileNotInOffer => Localized.Format(Strings.Failure_FileNotInOffer, failure.Subject),
         FailureCode.RarNotSupported => Localized.Format(Strings.Failure_RarNotSupported, failure.Subject),
@@ -217,6 +225,27 @@ public static class FailureTexts
         FailureCode.MoveOutPlanBlocked => Strings.Tools_NothingWasMovedGameinfogiCannot,
         FailureCode.MoveOutAbortedUnknown => Localized.Format(Strings.Tools_NothingWasMovedTheGameDid, Copies(failure)),
         FailureCode.MoveOutUnknown => Strings.Tools_NothingWasMovedForAn,
+        FailureCode.AutoexecNotAllowed or FailureCode.ConVarsNotAllowed => (CapabilityReason)(failure.Number ?? 0) switch
+        {
+            CapabilityReason.None or CapabilityReason.ConfigPending or CapabilityReason.SteamLibrariesUnknown =>
+                failure.Code == FailureCode.ConVarsNotAllowed ? Strings.Failure_ConVarsNotAllowed : Strings.Failure_AutoexecNotAllowed,
+            var reason => CapabilityTexts.ConfigReason(reason) ?? CapabilityOf(failure),
+        },
+        FailureCode.AutoexecInstallationBusy or FailureCode.ConVarsInstallationBusy => Strings.Failure_AutoexecInstallationBusy,
+        FailureCode.AutoexecUnfinishedOperation or FailureCode.ConVarsUnfinishedOperation => Strings.Failure_AutoexecUnfinishedOperation,
+        FailureCode.AutoexecUnreadable => Strings.Failure_AutoexecUnreadable,
+        FailureCode.AutoexecReadOnly => Strings.Failure_AutoexecReadOnly,
+        FailureCode.AutoexecChangedWhileSaving => Strings.Failure_AutoexecChangedWhileSaving,
+        FailureCode.AutoexecWriteFailed => Localized.Format(Strings.Failure_AutoexecWriteFailed, CauseSentence(failure)),
+        FailureCode.ConVarsUnreadable => (ConVarsRejection)(failure.Number ?? 0) switch
+        {
+            ConVarsRejection.Missing => Strings.Failure_ConVarsMissing,
+            ConVarsRejection.Link => Strings.Capability_GameInfoNotRegularFile,
+            _ => Strings.Failure_ConVarsUnreadable,
+        },
+        FailureCode.ConVarsReadOnly => Strings.Failure_ConVarsReadOnly,
+        FailureCode.ConVarsChangedWhileSaving => Strings.Failure_ConVarsChangedWhileSaving,
+        FailureCode.ConVarsWriteFailed => Localized.Format(Strings.Failure_ConVarsWriteFailed, CauseSentence(failure)),
         FailureCode.LaunchLost => Strings.Launch_NotLaunchedFrogLockClosed,
         FailureCode.LaunchNoInstallation => Strings.Launch_NotLaunchedNoInstallation,
         FailureCode.LaunchUnavailable => Localized.Format(Strings.Launch_NotLaunched, LaunchCapabilityOf(failure)),

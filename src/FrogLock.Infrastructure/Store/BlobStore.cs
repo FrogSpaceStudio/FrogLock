@@ -15,7 +15,7 @@ internal sealed class BlobStore : IBlobStore, IDisposable
     private static readonly Dictionary<HolderKind, string> _holderNames = new()
     {
         [HolderKind.LibraryEntry] = "library_entry",
-        [HolderKind.ProfileRevision] = "profile_revision",
+        [HolderKind.Installation] = "installation",
         [HolderKind.Operation] = "operation",
         [HolderKind.DownloadJob] = "download_job",
     };
@@ -207,6 +207,29 @@ internal sealed class BlobStore : IBlobStore, IDisposable
             "DELETE FROM artifact_ref WHERE sha256 = $sha256 AND holder_kind = $kind AND holder_id = $id;");
         Bind(command.Parameters, reference);
         command.ExecuteNonQuery();
+    }
+
+    public void HoldExactly(WriteTransaction batch, ArtifactHolder holder, IEnumerable<Sha256> artifacts)
+    {
+        ArgumentNullException.ThrowIfNull(holder);
+        ArgumentNullException.ThrowIfNull(artifacts);
+        using (var release = SqliteWriteQueue.Command(batch, "DELETE FROM artifact_ref WHERE holder_kind = $kind AND holder_id = $id;"))
+        {
+            release.Parameters.AddWithValue("$kind", _holderNames[holder.Kind]);
+            release.Parameters.AddWithValue("$id", holder.Id);
+            release.ExecuteNonQuery();
+        }
+
+        foreach (var artifact in artifacts)
+        {
+            using var hold = SqliteWriteQueue.Command(batch, """
+                INSERT INTO artifact_ref (sha256, holder_kind, holder_id) SELECT sha256, $kind, $id FROM package_artifact WHERE sha256 = $sha256
+                ON CONFLICT DO NOTHING;
+                UPDATE package_artifact SET unreferenced_since = NULL WHERE sha256 = $sha256;
+                """);
+            Bind(hold.Parameters, new ArtifactRef(artifact, holder));
+            hold.ExecuteNonQuery();
+        }
     }
 
     public IReadOnlyList<ArtifactHolder> HoldersOf(Sha256 artifact)

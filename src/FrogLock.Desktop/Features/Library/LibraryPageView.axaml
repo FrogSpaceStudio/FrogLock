@@ -1,0 +1,276 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             xmlns:files="using:FrogLock.Desktop.Features.ModFiles"
+             xmlns:library="using:FrogLock.Desktop.Features.Library"
+             xmlns:page="using:FrogLock.Desktop.Features.ModPage"
+             x:Class="FrogLock.Desktop.Features.Library.LibraryPageView"
+             x:DataType="library:LibraryViewModel"
+             FontFamily="{DynamicResource StatsFamily}">
+  <UserControl.Styles>
+    <StyleInclude Source="avares://FrogLock.Desktop/Features/ModPage/ModPageStyles.axaml" />
+    <Style Selector="Grid.split > Border#OnYourComputer.alone">
+      <Setter Property="Grid.Row" Value="0" />
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+    <Style Selector="Button#RemoveButton.alone">
+      <Setter Property="Margin" Value="{DynamicResource DisclosureOutdent}" />
+    </Style>
+  </UserControl.Styles>
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Padding="{DynamicResource ScrollbarRoom}">
+      <StackPanel MaxWidth="{DynamicResource DetailMaxWidth}" Margin="{DynamicResource GroupGap}">
+        <Button Name="BackButton" Theme="{DynamicResource FlatButton}" HorizontalAlignment="Left" Command="{Binding ClosePageCommand}"
+                AutomationProperties.Name="{x:Static loc:Strings.Library_BackToMyModsAltLeft}">
+          <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+            <Viewbox Classes="glyph small"><Path Data="{DynamicResource IconBack}" /></Viewbox>
+            <TextBlock Classes="label" Text="{x:Static loc:Strings.Common_Library}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+    </Border>
+
+    <ScrollViewer Name="PageView" HorizontalScrollBarVisibility="Disabled" Padding="{DynamicResource ScrollbarRoom}">
+      <StackPanel Spacing="{DynamicResource Space4}" MaxWidth="{DynamicResource DetailMaxWidth}">
+        <Grid Classes="split" RowDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource Space4}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="{DynamicResource HeroInfoWidth}" />
+          </Grid.ColumnDefinitions>
+
+          <page:GalleryView Classes="split-main" DataContext="{Binding ModPage}" />
+
+          <Border Name="ModCard" Classes="card split-side">
+            <Grid RowDefinitions="Auto,*" RowSpacing="{DynamicResource Space4}">
+              <StackPanel Spacing="{DynamicResource Space4}">
+                <page:ModIdentityView Name="Identity" DataContext="{Binding ModPage}" />
+
+                <StackPanel Name="Actions" Spacing="{DynamicResource Space3}">
+                  <page:ModSwitchView DataContext="{Binding SelectedRow}"
+                                      ProfileText="{Binding $parent[library:LibraryPageView].((library:LibraryViewModel)DataContext).ProfileText}"
+                                      SeeFilesCommand="{Binding $parent[library:LibraryPageView].((library:LibraryViewModel)DataContext).SeeFilesCommand}" />
+                  <Panel IsVisible="{Binding Files.UsedLineRoom, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <TextBlock Name="UsedLineRoom" Classes="line muted" Text="{Binding Files.UsedLineRoom}" TextWrapping="Wrap" Opacity="0" IsHitTestVisible="False" IsEnabled="False"
+                               AutomationProperties.AccessibilityView="Raw" />
+                    <TextBlock Name="UsedLine" Classes="line muted" Text="{Binding Files.UsedLine}" TextWrapping="Wrap"
+                               IsVisible="{Binding Files.UsedLine, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  </Panel>
+
+                  <Border Classes="plate" IsVisible="{Binding PageUpdateText, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <StackPanel Spacing="{DynamicResource Space2}">
+                      <TextBlock Classes="line" Text="{Binding PageUpdateText}" TextWrapping="Wrap" />
+                      <Button HorizontalAlignment="Left" Content="{x:Static loc:Strings.Library_Update}" Command="{Binding UpdateRowCommand}" />
+                    </StackPanel>
+                  </Border>
+                  <Border Classes="plate" IsVisible="{Binding SelectedRow.ShowsUpdatePlate, FallbackValue=False}">
+                    <controls:StatusPill Classes="wrap" Kind="InProgress" Text="{Binding SelectedRow.UpdatePlateText, FallbackValue={x:Null}}"
+                                         AutomationProperties.LiveSetting="Polite" />
+                  </Border>
+                  <Border Classes="plate" IsVisible="{Binding SelectedRow.ShowsUpdateDecision, FallbackValue=False}">
+                    <StackPanel Spacing="{DynamicResource Space2}">
+                      <controls:StatusPill Classes="wrap" Kind="ReviewRequired" Text="{x:Static loc:Strings.Library_UpdateWaitsForYou}" />
+                      <Button HorizontalAlignment="Left" Content="{Binding SelectedRow.UpdateDecisionText, FallbackValue={x:Null}}" Command="{Binding ResolveUpdateCommand}" />
+                    </StackPanel>
+                  </Border>
+
+                  <Border Name="ReviewNote" Classes="plate">
+                    <Border.IsVisible>
+                      <MultiBinding Converter="{x:Static BoolConverters.Or}">
+                        <Binding Path="SelectedRow.NeedsApproval" FallbackValue="False" />
+                        <Binding Path="ReviewedFile" Converter="{x:Static ObjectConverters.IsNotNull}" />
+                      </MultiBinding>
+                    </Border.IsVisible>
+                    <StackPanel Spacing="{DynamicResource Space2}">
+                      <ContentControl Name="ReviewText" Theme="{DynamicResource FocusableText}" Margin="{DynamicResource FocusableTextOutdent}"
+                                      AutomationProperties.Name="{Binding ReviewSpoken}">
+                        <StackPanel Spacing="{DynamicResource Space1}">
+                          <TextBlock Classes="line strong" TextWrapping="Wrap" IsVisible="{Binding ReviewedFile, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                     Text="{Binding ReviewedFile, Converter={x:Static loc:Formatted.Text}, ConverterParameter={x:Static loc:Strings.Library_ReviewOfFile}}" />
+                          <controls:StatusPill Classes="wrap" Kind="ReviewRequired" Text="{Binding ReviewExplanation}" />
+                        </StackPanel>
+                      </ContentControl>
+                      <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}"
+                                 IsVisible="{Binding Details.Report, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue=False}">
+                        <Button Content="{x:Static loc:Strings.Common_ApproveTheseFiles}" Command="{Binding ApproveCommand}" />
+                        <Button Theme="{DynamicResource FlatButton}" Content="{x:Static loc:Strings.Library_KeepBlocked}" Command="{Binding KeepBlockedCommand}" />
+                      </WrapPanel>
+                    </StackPanel>
+                  </Border>
+
+                  <Border Classes="plate" IsVisible="{Binding Details.Overlaps.HasRows, FallbackValue=False}">
+                    <StackPanel Spacing="{DynamicResource Space2}">
+                      <ItemsControl ItemsSource="{Binding Details.Overlaps.Rows, FallbackValue={x:Null}}" AutomationProperties.Name="{x:Static loc:Strings.Library_ModsItSharesFilesWith}">
+                        <ItemsControl.ItemsPanel>
+                          <ItemsPanelTemplate>
+                            <StackPanel Spacing="{DynamicResource Space2}" />
+                          </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="library:OverlapRow">
+                            <StackPanel AutomationProperties.Name="{Binding AccessibleName}">
+                              <TextBlock Classes="line" Text="{Binding Name, Converter={x:Static loc:Formatted.Text}, ConverterParameter={x:Static loc:Strings.Library_SharesFilesWith2}}" TextWrapping="Wrap" />
+                              <TextBlock Classes="line muted" Text="{Binding Winner}" TextWrapping="Wrap" />
+                            </StackPanel>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                      <Button HorizontalAlignment="Left" Content="{x:Static loc:Strings.Library_ViewOrder}" Command="{Binding ShowLoadOrderCommand}"
+                              AutomationProperties.Name="{x:Static loc:Strings.Library_ViewTheLoadOrderIn}" />
+                    </StackPanel>
+                  </Border>
+                </StackPanel>
+
+                <Border Classes="rule" />
+                <ItemsControl Classes="figures" ItemsSource="{Binding Figures}" />
+              </StackPanel>
+
+              <StackPanel Grid.Row="1" Spacing="{DynamicResource Space2}" VerticalAlignment="Bottom">
+                <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}">
+                  <Button Name="CheckButton" Content="{x:Static loc:Strings.Library_LookForANewVersion}" Command="{Binding EntryFiles.CheckUpdatesCommand}"
+                          IsVisible="{Binding EntryFiles.IsProvided}" />
+                  <Button Name="RemoveButton" Theme="{DynamicResource FlatButton}" Classes.alone="{Binding !EntryFiles.IsProvided}"
+                          Content="{x:Static loc:Strings.Library_RemoveFromMyMods}" Command="{Binding RemoveShownCommand}" />
+                </WrapPanel>
+                <TextBlock Name="CheckText" Classes="line muted" Text="{Binding CheckLine}" TextWrapping="Wrap"
+                           IsVisible="{Binding CheckLine, Converter={x:Static ObjectConverters.IsNotNull}}" AutomationProperties.LiveSetting="Polite" />
+              </StackPanel>
+            </Grid>
+          </Border>
+        </Grid>
+
+        <files:ModFilesView Name="PageFiles" DataContext="{Binding Files}" />
+
+        <controls:Banner Tone="Warn" Text="{Binding ModPage.SavedNotice}" IsVisible="{Binding ModPage.SavedNotice, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+        <Grid Classes="split" RowDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource Space4}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="{DynamicResource HeroInfoWidth}" />
+          </Grid.ColumnDefinitions>
+
+          <page:ModTabsView Name="PageTabs" Classes="split-main" VerticalAlignment="Top" DataContext="{Binding ModPage}" />
+
+          <Border Name="OnYourComputer" Classes="card split-side" Classes.alone="{Binding !ModPage.HasPage}" VerticalAlignment="Top">
+            <StackPanel Spacing="{DynamicResource Space4}">
+              <TextBlock Classes="block-title" Text="{x:Static loc:Strings.Library_OnYourComputer}" />
+              <StackPanel Spacing="{DynamicResource Space1}">
+                <TextBlock Classes="line muted" Text="{x:Static loc:Strings.Library_ProfilesThatUseIt}" TextWrapping="Wrap" />
+                <TextBlock Classes="line" Text="{Binding Details.UsedBy, FallbackValue={x:Null}}" TextWrapping="Wrap" />
+              </StackPanel>
+              <StackPanel Spacing="{DynamicResource Space1}" IsVisible="{Binding OrderText, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <TextBlock Classes="line muted" Text="{x:Static loc:Strings.Common_Position}" />
+                <TextBlock Classes="line" Text="{Binding OrderText}" TextWrapping="Wrap" />
+                <Button Name="MoveLayerButton" HorizontalAlignment="Left" Content="{Binding MoveLayerText}" Command="{Binding MoveLayerCommand}" />
+              </StackPanel>
+              <StackPanel Spacing="{DynamicResource Space1}">
+                <TextBlock Classes="line muted" Text="{x:Static loc:Strings.Library_Inspection}" />
+                <controls:StatusPill Classes="wrap" Kind="{Binding Details.OutcomeKind, FallbackValue=Unchecked}" Text="{Binding Details.OutcomeText, FallbackValue={x:Null}}" />
+              </StackPanel>
+              <StackPanel Spacing="{DynamicResource Space1}">
+                <TextBlock Classes="line muted" Text="{x:Static loc:Strings.Common_Source}" />
+                <Border Classes="copyable" IsVisible="{Binding !Details.IsLocal, FallbackValue=False}">
+                  <SelectableTextBlock Classes="line" Text="{Binding Details.Origin, FallbackValue={x:Null}}" TextWrapping="Wrap"
+                                       AutomationProperties.Name="{x:Static loc:Strings.Library_PackageSource}" />
+                </Border>
+                <Border Classes="copyable" IsVisible="{Binding Details.IsLocal, FallbackValue=False}">
+                  <SelectableTextBlock FontFamily="{DynamicResource MonoFamily}" FontSize="{DynamicResource FontSizeMono}"
+                                       Text="{Binding Details.Origin, FallbackValue={x:Null}}" TextTrimming="PathSegmentEllipsis" />
+                </Border>
+                <TextBlock Classes="line muted" Text="{Binding Details.NoVersionReason, FallbackValue={x:Null}}" TextWrapping="Wrap"
+                           IsVisible="{Binding Details.NoVersionReason, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue=False}" />
+              </StackPanel>
+
+              <ToggleButton Name="TechnicalToggle" Theme="{DynamicResource Disclosure}" Margin="{DynamicResource DisclosureOutdent}"
+                            Content="{x:Static loc:Strings.Library_TechnicalDetails}"
+                            AutomationProperties.Name="{x:Static loc:Strings.Library_TechnicalDetails}" />
+              <StackPanel Name="TechnicalDetails" Spacing="{DynamicResource Space4}" IsVisible="{Binding #TechnicalToggle.IsChecked}">
+                <StackPanel Spacing="{DynamicResource Space1}" IsVisible="{Binding Details.HasFindings, FallbackValue=False}">
+                  <TextBlock Classes="label" Text="{x:Static loc:Strings.Library_Findings}" />
+                  <ItemsControl ItemsSource="{Binding Details.Findings, FallbackValue={x:Null}}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="library:FindingRow">
+                        <StackPanel>
+                          <TextBlock Classes="mono" Text="{Binding Path}" TextWrapping="Wrap" />
+                          <TextBlock Classes="line muted" Text="{Binding Kind}" TextWrapping="Wrap" />
+                        </StackPanel>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+                <StackPanel Spacing="{DynamicResource Space1}" IsVisible="{Binding Details.HasNotAnalyzed, FallbackValue=False}">
+                  <TextBlock Classes="label" Text="{x:Static loc:Strings.Library_NotAnalyzed}" />
+                  <ItemsControl ItemsSource="{Binding Details.NotAnalyzed, FallbackValue={x:Null}}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="x:String">
+                        <TextBlock Classes="line" Text="{Binding}" TextWrapping="Wrap" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+                <StackPanel Spacing="{DynamicResource Space2}">
+                  <TextBlock Classes="line" Text="{Binding Details.DecisionText, FallbackValue={x:Null}}" TextWrapping="Wrap" />
+                  <WrapPanel ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}" IsVisible="{Binding !#ReviewNote.IsVisible}">
+                    <Button Content="{x:Static loc:Strings.Library_KeepBlocked}" Command="{Binding KeepBlockedCommand}" />
+                    <Button Content="{x:Static loc:Strings.Common_ApproveTheseFiles}" Command="{Binding ApproveCommand}" />
+                  </WrapPanel>
+                </StackPanel>
+                <StackPanel Spacing="{DynamicResource Space1}">
+                  <TextBlock Classes="line muted" Text="{x:Static loc:Strings.Library_PackageHash}" />
+                  <controls:HashText Value="{Binding Details.Package, FallbackValue={x:Null}}" />
+                </StackPanel>
+
+                <StackPanel Spacing="{DynamicResource Space2}">
+                  <TextBlock Classes="label" Text="{x:Static loc:Strings.Common_Files3}" />
+                  <controls:CapabilityNotice Reason="{Binding Details.SetsNotice, FallbackValue={x:Null}}" IsVisible="{Binding Details.HasSetsNotice, FallbackValue=False}" />
+                  <Button HorizontalAlignment="Left" Content="{x:Static loc:Strings.Library_Reinstall}" Command="{Binding EntryFiles.ReinstallCommand}" />
+                  <TextBlock Classes="line" Text="{Binding EntryFiles.Outcome}" TextWrapping="Wrap" IsVisible="{Binding EntryFiles.Outcome, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  <ItemsControl ItemsSource="{Binding Details.Sets, FallbackValue={x:Null}}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="library:SetDetails">
+                        <StackPanel Spacing="{DynamicResource Space1}" Margin="{DynamicResource GroupGap}">
+                          <TextBlock Classes="label" Text="{Binding Title}" TextWrapping="Wrap" />
+                          <ItemsControl ItemsSource="{Binding Members}">
+                            <ItemsControl.ItemTemplate>
+                              <DataTemplate x:DataType="library:MemberRow">
+                                <StackPanel>
+                                  <TextBlock Classes="mono" Text="{Binding Path}" TextWrapping="Wrap" />
+                                  <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                                    <TextBlock Classes="mono" Text="{Binding Part}" VerticalAlignment="Center" />
+                                    <TextBlock Classes="mono" Text="{Binding Size}" VerticalAlignment="Center" />
+                                    <controls:HashText Value="{Binding Sha256}" />
+                                  </StackPanel>
+                                </StackPanel>
+                              </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                          </ItemsControl>
+                        </StackPanel>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+
+                <StackPanel Spacing="{DynamicResource Space1}">
+                  <TextBlock Classes="label" Text="{x:Static loc:Strings.Common_History}" />
+                  <TextBlock Classes="line" Text="{Binding Details.Installed, FallbackValue={x:Null}}" TextWrapping="Wrap" />
+                  <TextBlock Classes="label" Text="{x:Static loc:Strings.Library_ProfileRevisions}" />
+                  <TextBlock Classes="line muted" Text="{x:Static loc:Strings.Library_NotInAnySavedRevision}" TextWrapping="Wrap"
+                             IsVisible="{Binding !Details.HasRevisions, FallbackValue=False}" />
+                  <ItemsControl ItemsSource="{Binding Details.Revisions, FallbackValue={x:Null}}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="x:String">
+                        <TextBlock Classes="line" Text="{Binding}" TextWrapping="Wrap" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

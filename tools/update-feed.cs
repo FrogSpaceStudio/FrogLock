@@ -129,7 +129,7 @@ int Sign(string folder)
 
     if (!notes.ContainsKey("en"))
     {
-        Console.Error.WriteLine($"Falta {Path.Combine(folder, "whatsnew.md")}: las novedades en inglés, en texto plano, que la app muestra en Ajustes › Actualizaciones.");
+        Console.Error.WriteLine($"Falta {Path.Combine(folder, "whatsnew.md")}: las novedades en inglés, en texto plano, que la app muestra en Ajustes › FrogLock.");
         return 1;
     }
 

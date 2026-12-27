@@ -3,6 +3,8 @@ using System.Runtime.Versioning;
 using System.Security.Cryptography;
 using FrogLock.Core.Common;
 using FrogLock.Core.Deployment;
+using FrogLock.Core.Deployment.ConfigFiles;
+using FrogLock.Core.Deployment.ConVars;
 using FrogLock.Core.Deployment.ForeignContent;
 using FrogLock.Core.Installations;
 using FrogLock.Core.Launch;
@@ -12,9 +14,11 @@ using FileIdentity = FrogLock.Core.Deployment.FileIdentity;
 namespace FrogLock.Infrastructure.Deployment;
 
 [SupportedOSPlatform("windows")]
-internal sealed class ManagedTree : IManagedTree, IPendingRemountStore
+internal sealed class ManagedTree : IManagedTree, IConfigFiles, IPendingRemountStore
 {
     private const int GameInfoReadLimit = 16 << 20;
+
+    private static readonly ContentCopies _autoexecCopies = new(WritableGameRoot.StateFolder + "/autoexec", ".cfg");
 
     private readonly WritableGameRoot _root;
     private readonly Func<Sha256, string> _blobPath;
@@ -36,11 +40,18 @@ internal sealed class ManagedTree : IManagedTree, IPendingRemountStore
 
     public BaseState Observe(string build)
     {
-        var manifest = ManifestFile.Read(_root);
-        var files = SlotAllocator.ManagedFolders.SelectMany(_root.ListFiles).ToList();
-        var gameInfo = _root.ReadAll(WritableGameRoot.GameInfo, GameInfoReadLimit)
-            ?? throw new FileNotFoundException("La instalación no tiene gameinfo.gi.", Path.Join(_root.Path, WritableGameRoot.GameInfo));
-        return new BaseState(manifest, files, gameInfo, build);
+        try
+        {
+            var manifest = ManifestFile.Read(_root);
+            var files = SlotAllocator.ManagedFolders.SelectMany(_root.ListFiles).ToList();
+            var gameInfo = _root.ReadAll(WritableGameRoot.GameInfo, GameInfoReadLimit)
+                ?? throw new FileNotFoundException("La instalación no tiene gameinfo.gi.", Path.Join(_root.Path, WritableGameRoot.GameInfo));
+            return new BaseState(manifest, files, gameInfo, build);
+        }
+        catch (Win32Exception exception)
+        {
+            throw new IOException(exception.Message, unchecked((int)0x80070000) | exception.NativeErrorCode);
+        }
     }
 
     public long AvailableBytes() => _availableBytes(_root.Path);
@@ -64,7 +75,7 @@ internal sealed class ManagedTree : IManagedTree, IPendingRemountStore
         return identity;
     }
 
-    public void KeepGameInfoCopy(ReadOnlyMemory<byte> content) => GameInfoFile.KeepCopy(_root, content.Span);
+    public void KeepGameInfoCopy(ReadOnlyMemory<byte> content) => GameInfoFile.Copies.Keep(_root, content.Span);
 
     public FileIdentity StageGameInfo(Guid operation, StepPath path, ReadOnlyMemory<byte> content)
     {
@@ -146,7 +157,7 @@ internal sealed class ManagedTree : IManagedTree, IPendingRemountStore
             return null;
         }
 
-        return _root.ReadAll(GameInfoFile.CopyOf(sha256), GameInfoReadLimit) is { } copy && Convert.ToHexStringLower(SHA256.HashData(copy)) == sha256
+        return _root.ReadAll(GameInfoFile.Copies.PathOf(sha256), GameInfoReadLimit) is { } copy && Convert.ToHexStringLower(SHA256.HashData(copy)) == sha256
             ? copy
             : null;
     }
@@ -171,11 +182,68 @@ internal sealed class ManagedTree : IManagedTree, IPendingRemountStore
         _root.RemoveEmptyFolders(OperationFolder(PathArea.Recovered, operation));
     }
 
+    public ConfigFileContent Read(ConfigFile file) => _root.ReadConfigFile(file);
+
+    public string? Sha256Of(ConfigFile file) => Sha256OrNull(file.Current.Path);
+
+    public void KeepCopy(ConfigFile file, ReadOnlyMemory<byte> content) =>
+        (file == ConfigFile.GameInfo ? GameInfoFile.Copies : _autoexecCopies).Keep(_root, content.Span);
+
+    public void Stage(ConfigFile file, Guid operation, ReadOnlyMemory<byte> content) => _root.Write(Resolve(operation, file.Staged), content.Span);
+
+    public void Replace(ConfigFile file, Guid operation, bool exists, ConVarSetting? takeOver)
+    {
+        var staged = Resolve(operation, file.Staged);
+        if (file == ConfigFile.GameInfo)
+        {
+            GameInfoFile.ReplaceConVars(_root, staged, Resolve(operation, file.Displaced), takeOver);
+        }
+        else if (exists)
+        {
+            _root.ReplaceConfigFile(file, staged, Resolve(operation, file.Displaced));
+        }
+        else
+        {
+            _root.PlaceConfigFile(file, staged);
+        }
+    }
+
+    public string? DisplacedSha256(ConfigFile file, Guid operation) => Sha256OrNull(Resolve(operation, file.Displaced));
+
+    public void PutBack(ConfigFile file, Guid operation, string sha256)
+    {
+        var displaced = Resolve(operation, file.Displaced);
+        if (file == ConfigFile.GameInfo)
+        {
+            GameInfoFile.PutBack(_root, displaced, Resolve(operation, GameInfoFiles.Displaced), sha256);
+        }
+        else
+        {
+            _root.PutAutoexecBack(displaced, sha256);
+        }
+    }
+
     PendingRemount? IPendingRemountStore.Read() => PendingRemountFile.Read(_root);
 
     void IPendingRemountStore.Save(PendingRemount pending) => PendingRemountFile.Write(_root, pending);
 
     void IPendingRemountStore.Clear() => PendingRemountFile.Delete(_root);
+
+    private string? Sha256OrNull(string path)
+    {
+        try
+        {
+            return _root.Sha256Of(path);
+        }
+        catch (Win32Exception exception) when (exception.NativeErrorCode is Native.FileSystem.ErrorFileNotFound or Native.FileSystem.ErrorPathNotFound)
+        {
+            return null;
+        }
+        catch (UnsafePathException)
+        {
+            return "";
+        }
+    }
 
     internal static string OperationFolder(PathArea area, Guid operation) => area switch
     {

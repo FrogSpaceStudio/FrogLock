@@ -316,7 +316,11 @@ public sealed class ApplyDeployment(
             var receipt = new DeploymentReceipt(_operation, request.InstallationId, _plan.PlanHash, request.Base.Build, confirmedAt);
             try
             {
-                await owner._writes.ExecuteAsync(batch => owner._receipts.Save(batch, receipt), CancellationToken.None).ConfigureAwait(false);
+                await owner._writes.ExecuteAsync(batch =>
+                {
+                    owner._receipts.Save(batch, receipt);
+                    owner._store.HoldExactly(batch, receipt.Holder, _target.Artifacts);
+                }, CancellationToken.None).ConfigureAwait(false);
                 foreach (var retired in _steps.Where(step => step.Kind == StepKind.Retire))
                 {
                     if (!Tree.DeleteIfUnchanged(_operation, retired.To, retired.Identity!.Value))

@@ -10,7 +10,7 @@ using FrogLock.Desktop.Shell;
 namespace FrogLock.Desktop.Features.Launch;
 
 public sealed class LaunchWork(InstallationState installations, ReadEntryFacts readFacts, PlanProfile planner, ILibraryStore library,
-    ProbeGameState probe, LaunchQuestions questions, LaunchRequests requests)
+    ProbeGameState probe, LaunchQuestions questions, LaunchRequests requests, ApplyReviewedPlan applying)
 {
     public const string Play = "play";
 
@@ -38,7 +38,15 @@ public sealed class LaunchWork(InstallationState installations, ReadEntryFacts r
 
         var observed = await Task.Run(() => ports.Tree.Observe(installations.ReadBuild()), cancellationToken).ConfigureAwait(false);
         var plan = await Task.Run(() => planner.Execute(selected.Id.ToString(), observed), cancellationToken).ConfigureAwait(false);
-        var unapplied = plan.Plan.IsEmpty ? 0 : Math.Max(1, (await Task.Run(() => readFacts.Execute(observed), cancellationToken).ConfigureAwait(false))
+        Failure? notApplied = null;
+        var applied = false;
+        if (launching == LaunchMode.Play && plan.Plan is { IsEmpty: false, CanApply: true } && installations.EvaluateNow().Apply.IsAvailable)
+        {
+            notApplied = await applying.ApplyBeforeLaunchAsync(operation, plan, selected, ports, progress, cancellationToken).ConfigureAwait(false);
+            applied = notApplied is null;
+        }
+
+        var unapplied = applied || plan.Plan.IsEmpty ? 0 : Math.Max(1, (await Task.Run(() => readFacts.Execute(observed), cancellationToken).ConfigureAwait(false))
             .Count(facts => facts.Pending is PendingChange.Add or PendingChange.Remove or PendingChange.Move));
 
         GameRunState Probe()
@@ -68,6 +76,7 @@ public sealed class LaunchWork(InstallationState installations, ReadEntryFacts r
                 Warnings = needs.Warnings,
                 Retire = needs.Retire,
                 Unapplied = unapplied > 0 ? plan : null,
+                NotApplied = notApplied,
                 Apply = installations.EvaluateNow().Apply,
                 Names = library.Entries().ToDictionary(entry => entry.Id, entry => entry.Name),
             };

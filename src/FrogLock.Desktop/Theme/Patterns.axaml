@@ -46,7 +46,7 @@
     <Setter Property="Padding" Value="{DynamicResource ScrollbarRoom}" />
   </Style>
 
-  <Style Selector="ScrollViewer.dialog-body, ScrollViewer#SectionContent">
+  <Style Selector="ScrollViewer.dialog-body">
     <Setter Property="Padding" Value="{DynamicResource ScrollbarRoom}" />
   </Style>
 
@@ -102,6 +102,37 @@
   <Style Selector="Border.card-tag TextBlock">
     <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
     <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+
+  <Style Selector="Panel.tag-head">
+    <Setter Property="Margin" Value="{DynamicResource CardTagHeadGap}" />
+    <Setter Property="Width" Value="{DynamicResource IconRow}" />
+    <Setter Property="Height" Value="{DynamicResource IconRow}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.card-state">
+    <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusCardState}" />
+    <Setter Property="Padding" Value="{DynamicResource CardTagPadding}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.card-state.active">
+    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+  </Style>
+  <Style Selector="Border.card-state > controls|StatusPill">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+  </Style>
+  <Style Selector="Border.card-state > controls|StatusPill /template/ Grid#PART_Root">
+    <Setter Property="ColumnSpacing" Value="{DynamicResource Space1}" />
+  </Style>
+  <Style Selector="Border.card-state.active > controls|StatusPill /template/ Path#PART_Icon">
+    <Setter Property="Stroke" Value="{DynamicResource AccentBrush}" />
+  </Style>
+  <Style Selector="ProgressBar.media-line">
+    <Setter Property="Height" Value="{DynamicResource MediaProgressHeight}" />
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+    <Setter Property="Background" Value="{DynamicResource MediaPlateBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusNone}" />
   </Style>
 
   <Style Selector="Border.card">

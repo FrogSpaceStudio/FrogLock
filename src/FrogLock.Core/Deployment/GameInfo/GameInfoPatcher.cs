@@ -268,7 +268,7 @@ public sealed class GameInfoPatcher(IReadOnlySet<string> verifiedShapes)
         return Encoding.ASCII.GetBytes(block.ToString());
     }
 
-    private static (string Indent, string Eol) LineStyle(ReadOnlySpan<byte> text, int at)
+    internal static (string Indent, string Eol) LineStyle(ReadOnlySpan<byte> text, int at)
     {
         var lineStart = text[..at].LastIndexOf((byte)'\n') + 1;
         var indent = GameInfoDocument.Text(text[lineStart..][..text[lineStart..].IndexOfAnyExcept((byte)' ', (byte)'\t')]);

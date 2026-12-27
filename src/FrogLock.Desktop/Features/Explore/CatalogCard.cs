@@ -18,7 +18,7 @@ public sealed partial class CatalogCard : ObservableObject
         IsConcealed = concealed;
         _thumbnails = thumbnails;
         Cover = concealed ? null : CoverOf(item, thumbnails, covers);
-        Thumbnail = Cover is null && thumbnails is not null && item.QuickImage is { } image
+        Thumbnail = Cover is null && !IsSound && thumbnails is not null && item.QuickImage is { } image
             ? new ThumbnailSource(thumbnails, image, ThumbnailSpec.Card with { Blur = concealed })
             : null;
         Rating = item.Rating == ContentRating.Adult ? Strings.Explore_AdultContent : Strings.Common_Unrated;
@@ -43,7 +43,7 @@ public sealed partial class CatalogCard : ObservableObject
     }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(TagText), nameof(IsHeroTag), nameof(HasTag), nameof(AccessibleName))]
+    [NotifyPropertyChangedFor(nameof(TagText), nameof(IsHeroTag), nameof(HasTag), nameof(AccessibleName), nameof(ShortName))]
     public partial CatalogTag? Tag { get; private set; }
 
     [ObservableProperty]
@@ -56,6 +56,8 @@ public sealed partial class CatalogCard : ObservableObject
             ? HeroIcon?.Image == icon ? HeroIcon : new ThumbnailSource(_thumbnails, icon, ThumbnailSpec.Icon)
             : null;
 
+    internal void AskHeroIconAgain() => HeroIcon = HeroIcon is { } known ? new(known.Request, known.Image, known.Spec) : null;
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(DownloadsText), nameof(HasDownloads), nameof(AccessibleName))]
     public partial long? Downloads { get; private set; }
@@ -63,6 +65,48 @@ public sealed partial class CatalogCard : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(StateText), nameof(StateKind), nameof(ShowsState), nameof(IsActive), nameof(ShowsDownload), nameof(AccessibleName))]
     public partial CardState State { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(StateText), nameof(StateKind), nameof(ShowsState), nameof(ShowsDownload), nameof(AccessibleName))]
+    public partial bool IsAsked { get; internal set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PlayText), nameof(PlayName), nameof(OffersPause), nameof(OffersPlay), nameof(OffersRetry), nameof(IsSoundLoading),
+        nameof(ShowsWave))]
+    public partial SoundState Sound { get; internal set; }
+
+    [ObservableProperty]
+    public partial string? SoundFailure { get; internal set; }
+
+    public bool ShowsPlay => IsSound && !IsConcealed;
+
+    public string? SoundKeys => ShowsPlay ? Strings.Explore_SoundKeys : null;
+
+    public bool ShowsWave => IsSound && Sound != SoundState.Failed;
+
+    public bool OffersPlay => Sound is SoundState.Idle or SoundState.Paused;
+
+    public bool OffersPause => Sound == SoundState.Playing;
+
+    public bool OffersRetry => Sound == SoundState.Failed;
+
+    public bool IsSoundLoading => Sound == SoundState.Loading;
+
+    public string PlayText => Sound switch
+    {
+        SoundState.Loading => Strings.Explore_SoundLoading,
+        SoundState.Playing => Strings.Downloads_Pause,
+        SoundState.Failed => Strings.Common_Retry,
+        _ => Strings.Explore_Listen,
+    };
+
+    public string PlayName => Localized.Format(Sound switch
+    {
+        SoundState.Loading => Strings.Explore_SoundLoadingName,
+        SoundState.Playing => Strings.Explore_PauseSoundName,
+        SoundState.Failed => Strings.Explore_RetrySoundName,
+        _ => Strings.Explore_ListenName,
+    }, Name);
 
     internal Guid? Operation { get; set; }
 
@@ -82,7 +126,7 @@ public sealed partial class CatalogCard : ObservableObject
         CardState.NeedsReview => Strings.Explore_StateNeedsReview,
         CardState.Failed => Strings.Common_Failed,
         CardState.Unavailable => Strings.Explore_StateUnavailable,
-        _ => null,
+        _ => IsAsked ? Strings.Activity_Preparing : null,
     };
 
     public StatusKind StateKind => State switch
@@ -93,10 +137,10 @@ public sealed partial class CatalogCard : ObservableObject
         CardState.Active => StatusKind.Prepared,
         CardState.NeedsReview => StatusKind.ReviewRequired,
         CardState.Failed => StatusKind.Failed,
-        _ => StatusKind.Unchecked,
+        _ => IsAsked ? StatusKind.InProgress : StatusKind.Unchecked,
     };
 
-    public bool ShowsState => !IsConcealed && State != CardState.None;
+    public bool ShowsState => !IsConcealed && (State != CardState.None || IsAsked);
 
     public bool IsActive => State == CardState.Active;
 
@@ -143,7 +187,7 @@ public sealed partial class CatalogCard : ObservableObject
 
     public string ByLine => IsConcealed || Item.Author is null ? Author : Localized.Format(Strings.Common_ByAuthor, Item.Author);
 
-    public bool ShowsDownload => !IsConcealed && State == CardState.None && !IsWip;
+    public bool ShowsDownload => !IsConcealed && State == CardState.None && !IsAsked && !IsWip;
 
     public bool IsHeroTag => Tag?.Hero is not null;
 
@@ -195,6 +239,8 @@ public sealed partial class CatalogCard : ObservableObject
         }
     }
 
+    public string ShortName => $"{Name}. {(Tag?.Hero is { } hero ? Localized.Format(Strings.Explore_HeroSkin, hero) : TagText)}.";
+
     public void Apply(CardFacts facts, IReadOnlyCollection<CatalogCategory> tree)
     {
         ArgumentNullException.ThrowIfNull(facts);
@@ -208,6 +254,16 @@ public sealed partial class CatalogCard : ObservableObject
             ? Item with { Root = root, Category = leaf }
             : Item;
         Tag = CatalogTag.Of(item, tree, facts.Parent, facts.Category);
+    }
+
+    public bool LacksHero => Tag is { Kind: CatalogKind.Skin, Hero: null } && Item.Root is not null;
+
+    public void Learn(IReadOnlyCollection<CatalogCategory> tree)
+    {
+        if (LacksHero)
+        {
+            Tag = CatalogTag.Of(Item, tree);
+        }
     }
 
     public static CoverSource? CoverOf(CatalogItem collection, RequestThumbnail? thumbnails, GetCollectionCover? covers)
