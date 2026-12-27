@@ -42,12 +42,12 @@ each one in **Settings › Privacy and security**:
 
 | What | Where | What is sent |
 | --- | --- | --- |
-| Browse the GameBanana catalog | `gamebanana.com` | What you search for, the filters and the number of each mod page you open |
+| Browse the GameBanana catalog | `gamebanana.com` | When you open the window, the trending mods and the heroes for Home. After that, what you search for, the filters, the number of each mod page you open and the numbers of your GameBanana mods, to look for new versions |
 | Download mods from GameBanana | `gamebanana.com`, `files.gamebanana.com`, `filecacheNN.gamebanana.com` | The number of the mod and of the file you choose to download |
-| Request catalog images | `images.gamebanana.com` | The address of each image shown in Explore and on mod pages |
+| Request catalog images | `images.gamebanana.com` | The address of each image shown in Home, in Explore and on mod pages |
 | Listen to sounds in Explore | `files.gamebanana.com` | The address of the sample of each sound you press Listen on |
-| Show statistics | `api.deadlock-api.com` | When you open Stats: the numbers of the Steam accounts on this PC that played Deadlock, the players you look up or open, the matches you open and the heroes you look at |
-| Request statistics images | `assets-bucket.deadlock-api.com`, `avatars.steamstatic.com` | The address of each hero, item and player picture shown in Stats |
+| Show statistics | `api.deadlock-api.com` | When you open the window, the list of heroes for Home, with no account. When you open Stats: the numbers of the Steam accounts on this PC that played Deadlock, the players you look up or open, the matches you open and the heroes you look at |
+| Request statistics images | `assets-bucket.deadlock-api.com`, `avatars.steamstatic.com` | The address of each hero, item and player picture shown in Home and in Stats |
 | Check for FrogLock updates | `github.com`, `release-assets.githubusercontent.com` | FrogLock’s version, when you open its window, when you press Check now and when you update |
 
 FrogLock finds those Steam accounts by the names of their folders and never opens the files inside them. deadlock-api.com is a
