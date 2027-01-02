@@ -195,13 +195,16 @@
     <Style Selector="^[(shell|WindowLayout.Mode)=Narrow] /template/ Border#PART_DragStrip">
       <Setter Property="Height" Value="{DynamicResource WindowButtonStripNarrow}" />
     </Style>
-    <Style Selector="^:fills-window /template/ Border#PART_Panel">
+    <Style Selector="^:fills-window /template/ Border#PART_Panel, ^:on-veil /template/ Border#PART_Panel">
       <Setter Property="HorizontalAlignment" Value="Stretch" />
       <Setter Property="VerticalAlignment" Value="Stretch" />
       <Setter Property="Margin" Value="0" />
       <Setter Property="Padding" Value="0" />
       <Setter Property="BorderThickness" Value="0" />
       <Setter Property="CornerRadius" Value="{DynamicResource RadiusNone}" />
+    </Style>
+    <Style Selector="^:on-veil /template/ Border#PART_Panel">
+      <Setter Property="Background" Value="Transparent" />
     </Style>
   </ControlTheme>
 </ResourceDictionary>

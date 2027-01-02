@@ -92,6 +92,8 @@ public abstract class ScreenViewModel : ObservableObject
 
     public virtual bool FillsWindow => false;
 
+    public virtual bool SitsOnVeil => false;
+
     internal virtual object? Whereabouts => null;
 
     internal virtual void ReturnToPlace(object? place)

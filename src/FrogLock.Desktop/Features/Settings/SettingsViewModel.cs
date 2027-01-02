@@ -42,8 +42,8 @@ public sealed partial class SettingsViewModel : ScreenViewModel
     private readonly ChoiceSettingItem _textSize;
     private readonly ChoiceSettingItem[] _choices;
     private readonly CacheSetting[] _caches;
-    private readonly StatusSettingItem _store = new(SettingsSection.Storage, Strings.Settings_ModStore,
-        Strings.Settings_Measuring, Strings.Settings_SpaceDiskStoreCollectorUnused) { Icon = "IconPackage" };
+    private readonly StatusSettingItem _downloaded = new(SettingsSection.Storage, Strings.Settings_DownloadedMods,
+        Strings.Settings_DownloadedModsLine, Strings.Settings_DownloadedModsKeywords) { Icon = "IconPackage" };
     private readonly ConsentSettingItem[] _consents;
     private readonly StatusSettingItem _telemetry = new(SettingsSection.Privacy, Strings.Settings_Telemetry,
         Strings.Settings_TelemetryLine, Strings.Settings_StatisticsUsageAnalyticsErrorsData) { Icon = "IconCloudOff" };
@@ -60,7 +60,7 @@ public sealed partial class SettingsViewModel : ScreenViewModel
     private SettingItem? _toReveal;
 
     public SettingsViewModel(InstallationState installations, IsolationState? isolation, CurrentSettings settings, UpdateSetting update,
-        RecordConsent consent, CatalogAccess access, StorageReadings storage, Overlays overlays, ApplyWaiting applyWaiting, RepeatSetup repeat,
+        RecordConsent consent, CatalogAccess access, StorageReadings storage, DownloadedModsViewModel downloaded, Overlays overlays, ApplyWaiting applyWaiting, RepeatSetup repeat,
         INavigator navigator, ILogger<SettingsViewModel> logger, AppUpdateState? appUpdate = null, ILoginStartup? loginStartup = null)
     {
         _installations = installations;
@@ -70,6 +70,8 @@ public sealed partial class SettingsViewModel : ScreenViewModel
         _repeat = repeat;
         _navigator = navigator;
         _storage = storage;
+        Downloaded = downloaded;
+        downloaded.OpenGame = () => ShowSection(SettingsSection.Game);
         _overlays = overlays;
         _appUpdate = appUpdate;
         _logger = logger;
@@ -97,7 +99,7 @@ public sealed partial class SettingsViewModel : ScreenViewModel
         _caches =
         [
             new(this, storage.Thumbnails, "IconPicture", Strings.Settings_ThumbnailCache, Strings.Settings_ThumbnailsLine,
-                Strings.Settings_CleanDeleteClearSpaceRegenerableImages, Strings.Settings_Empty),
+                Strings.Settings_CleanDeleteClearSpaceRegenerableImages, Strings.Settings_Empty, heading: Strings.Settings_CachesHeading),
             new(this, storage.Catalog, "IconCollection", Strings.Settings_CatalogCache, Strings.Settings_CatalogLine,
                 Strings.Settings_CleanDeleteClearSpaceRegenerable, Strings.Settings_Empty),
             new(this, storage.VpkIndex, "IconRows", Strings.Settings_VPKIndex, Strings.Settings_IndexLine,
@@ -127,7 +129,7 @@ public sealed partial class SettingsViewModel : ScreenViewModel
             .. _choices,
             _installation, _writes, _configWrites, _setup, _tools,
             .. _consents, _telemetry, _isolationItem,
-            _store, .. _caches.Select(cache => cache.Item), _dataFolder,
+            _downloaded, .. _caches.Select(cache => cache.Item), _dataFolder,
             _version,
             new TextSettingItem(SettingsSection.App, Strings.Settings_FrogLockLicense, Strings.Settings_GNUGeneralPublicLicenseVersion,
                 Strings.Settings_LicenseGplCopyleftFreeSoftware, () => Licenses.Read(Licenses.License)) { Icon = "IconLicense" },
@@ -169,7 +171,7 @@ public sealed partial class SettingsViewModel : ScreenViewModel
 
     public IReadOnlyList<SettingsGroup> Groups { get; }
 
-    public StorageShares Storage { get; } = new();
+    public DownloadedModsViewModel Downloaded { get; }
 
     public IReadOnlyList<SettingItem> Items { get; }
 
@@ -203,7 +205,7 @@ public sealed partial class SettingsViewModel : ScreenViewModel
 
     public bool ShowsStorage => SelectedGroup.Section == SettingsSection.Storage;
 
-    public IReadOnlyList<SettingItem> VisibleItems => [.. Items.Where(item => item.Section == SelectedGroup.Section)];
+    public IReadOnlyList<SettingItem> VisibleItems => [.. Items.Where(item => item.Section == SelectedGroup.Section && item != _downloaded)];
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Results), nameof(IsSearching), nameof(HasNoResults), nameof(NoResultsText), nameof(CountText), nameof(ListSelection),
@@ -258,6 +260,8 @@ public sealed partial class SettingsViewModel : ScreenViewModel
         _loads = loads;
         _installations.PropertyChanged += OnInstallationsChanged;
         _overlays.PropertyChanged += OnOverlaysChanged;
+        Downloaded.PropertyChanged += OnDownloadedChanged;
+        Downloaded.Enter(loads);
         if (_isolation is not null)
         {
             _isolation.PropertyChanged += OnIsolationChanged;
@@ -285,6 +289,8 @@ public sealed partial class SettingsViewModel : ScreenViewModel
     {
         _installations.PropertyChanged -= OnInstallationsChanged;
         _overlays.PropertyChanged -= OnOverlaysChanged;
+        Downloaded.PropertyChanged -= OnDownloadedChanged;
+        Downloaded.Leave();
         if (_isolation is not null)
         {
             _isolation.PropertyChanged -= OnIsolationChanged;
@@ -333,6 +339,8 @@ public sealed partial class SettingsViewModel : ScreenViewModel
         Search = "";
         IsPageOpen = false;
     }
+
+    internal bool IsDownloaded(SettingItem item) => item == _downloaded;
 
     public void ShowVersion() => Reveal(_version);
 
@@ -438,27 +446,31 @@ public sealed partial class SettingsViewModel : ScreenViewModel
         }
 
         Summarize();
-        Loading = MeasureAsync(_loads);
+        Loading = ShowsStorage ? Task.WhenAll(MeasureAsync(_loads), Downloaded.LookAsync()) : MeasureAsync(_loads);
+    }
+
+    partial void OnSelectedGroupChanged(SettingsGroup value) => LookAgain();
+
+    private void LookAgain()
+    {
+        if (IsActive && ShowsStorage)
+        {
+            Loading = Task.WhenAll(Loading, Downloaded.LookAsync());
+        }
     }
 
     private async Task MeasureAsync(CancellationToken cancellationToken)
     {
-        var (caches, store) = await Task.Run(() => (_caches.Select(cache => cache.Cache.Measure()).ToList(), _storage.Store()), cancellationToken);
-        Storage.Show(store.Bytes, thumbnails: caches[0], catalog: caches[1], index: caches[2]);
-        _store.Figure = Storage.Shares[0].Size;
-        foreach (var (cache, share) in _caches.Zip(Storage.Shares.Skip(1)))
-        {
-            cache.Show(share);
-        }
+        await Task.WhenAll(MeasureCachesAsync(cancellationToken), Downloaded.MeasureAsync(cancellationToken));
+    }
 
-        _store.Line = store.Artifacts == 1 ? Strings.Settings_StoreLineOne : Localized.Format(Strings.Settings_StoreLine, Formats.Count(store.Artifacts));
-        _store.More = store.Unreferenced switch
+    private async Task MeasureCachesAsync(CancellationToken cancellationToken)
+    {
+        var sizes = await Task.Run(() => _caches.Select(cache => cache.Cache.Measure()).ToList(), cancellationToken);
+        foreach (var (cache, bytes) in _caches.Zip(sizes))
         {
-            0 => null,
-            1 => Localized.Format(Strings.Settings_FilesAreNoLongerUsedOne, Formats.Size(store.UnreferencedBytes)),
-            _ => Localized.Format(Strings.Settings_FilesAreNoLongerUsed, Formats.Count(store.Unreferenced), Formats.Size(store.UnreferencedBytes)),
-        };
-        Summarize();
+            cache.Show(bytes);
+        }
     }
 
     private void Summarize()
@@ -471,7 +483,7 @@ public sealed partial class SettingsViewModel : ScreenViewModel
                 SettingsSection.Look => (GroupSummaries.Look(_theme, _textSize), false),
                 SettingsSection.Game => GroupSummaries.Game(_installations),
                 SettingsSection.Privacy => GroupSummaries.Privacy(_consents, _isolation),
-                SettingsSection.Storage => (GroupSummaries.Storage(Storage), false),
+                SettingsSection.Storage => (GroupSummaries.Storage(Downloaded.Bytes), false),
                 _ => GroupSummaries.App(_version, _installed),
             };
         }
@@ -490,12 +502,28 @@ public sealed partial class SettingsViewModel : ScreenViewModel
         _writes.Refresh();
         _configWrites.Refresh();
         Summarize();
+        if (e.PropertyName == nameof(InstallationState.Selected))
+        {
+            LookAgain();
+        }
+    }
+
+    private void OnDownloadedChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(DownloadedModsViewModel.Bytes))
+        {
+            Summarize();
+        }
     }
 
     private void OnIsolationChanged(object? sender, PropertyChangedEventArgs e)
     {
         SettingItems.ShowIsolation(_isolationItem, _isolation);
         Summarize();
+        if (e.PropertyName == nameof(IsolationState.IsAvailable))
+        {
+            LookAgain();
+        }
     }
 
     private void OnAppUpdateChanged(object? sender, PropertyChangedEventArgs e)
@@ -535,14 +563,21 @@ public sealed partial class SettingsViewModel : ScreenViewModel
         private long _bytes;
 
         public CacheSetting(SettingsViewModel screen, RegenerableCache cache, string icon, string title, string line, string keywords, string empty,
-            string? more = null)
+            string? more = null, string? heading = null)
         {
             _screen = screen;
             _line = line;
             _empty = empty;
             Cache = cache;
             Clear = new AsyncRelayCommand(ClearAsync, () => _bytes > 0);
-            Item = new StatusSettingItem(SettingsSection.Storage, title, line, keywords) { Icon = icon, More = more, ActionText = Strings.Settings_Clear, Action = Clear };
+            Item = new StatusSettingItem(SettingsSection.Storage, title, line, keywords) 
+            {
+                Icon = icon,
+                Heading = heading,
+                More = more,
+                ActionText = Strings.Settings_Clear,
+                Action = Clear,
+            };
         }
 
         public RegenerableCache Cache { get; }
@@ -553,10 +588,10 @@ public sealed partial class SettingsViewModel : ScreenViewModel
 
         public void Describe() => Item.Line = _line;
 
-        public void Show(StorageShare share)
+        public void Show(long bytes)
         {
-            _bytes = share.Bytes;
-            Item.Figure = share.Bytes > 0 ? share.Size : _empty;
+            _bytes = bytes;
+            Item.Figure = bytes > 0 ? Formats.Size(bytes) : _empty;
             Clear.NotifyCanExecuteChanged();
         }
 
@@ -564,7 +599,7 @@ public sealed partial class SettingsViewModel : ScreenViewModel
         {
             var freed = await Cache.Clear(_screen._loads);
             Item.Line = Localized.Format(Strings.Settings_Freed, Formats.Size(freed));
-            await _screen.MeasureAsync(_screen._loads);
+            await _screen.MeasureCachesAsync(_screen._loads);
         }
     }
 

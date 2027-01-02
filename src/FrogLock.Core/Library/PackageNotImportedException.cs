@@ -1,3 +1,4 @@
+using System.Globalization;
 using FrogLock.Core.Common;
 using FrogLock.Core.Inspection;
 
@@ -41,6 +42,8 @@ public sealed class PackageNotImportedException : FailureException
             Number = (long)report.Verdict,
             Items = [.. reasons.Take(NamedReasons).Select(reason => new Failure(FailureCode.InspectionProblem) { Number = (long)reason.Kind, Detail = reason.Entry })],
             Limit = reasons.Count,
+            Detail = string.Create(CultureInfo.InvariantCulture, $"inspector {report.Inspector.Policy}/{report.Inspector.Inspector} · sha256 {report.Artifact.Hex}")
+                + (report.Reader is { } reader ? $" · {reader}" : ""),
         };
     }
 }

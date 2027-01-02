@@ -186,7 +186,12 @@ public sealed partial class SettingsView : UserControl
         }
 
         UpdateLayout();
-        if (PageItems.ContainerFromItem(item) is { } row && row.GetVisualDescendants().OfType<SettingItemView>().FirstOrDefault() is { } view)
+        if (_settings.IsDownloaded(item))
+        {
+            FocusOrder.FocusFirst(DownloadedMods);
+            DownloadedMods.BringIntoView();
+        }
+        else if (PageItems.ContainerFromItem(item) is { } row && row.GetVisualDescendants().OfType<SettingItemView>().FirstOrDefault() is { } view)
         {
             view.FocusControl();
             row.BringIntoView(new Rect(row.Bounds.Size).Inflate((double)this.FindResource("Space4")!));

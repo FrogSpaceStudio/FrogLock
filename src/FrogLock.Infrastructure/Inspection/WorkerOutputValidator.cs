@@ -262,6 +262,12 @@ internal static partial class WorkerOutputValidator
             return "un informe que no es completo describe contenido";
         }
 
+        var namesReader = report is { Format: PackageFormat.Rar, Verdict: PackageVerdict.Completed };
+        if (namesReader ? report.Reader is null || !ReaderName().IsMatch(report.Reader) : report.Reader is not null)
+        {
+            return "no dice bien con qué se leyó: solo un RAR completo lleva la versión de libarchive";
+        }
+
         if (report.Findings.Any(finding => finding.Bytes < 0))
         {
             return "un hallazgo tiene un tamaño negativo";
@@ -442,6 +448,9 @@ internal static partial class WorkerOutputValidator
 
     [GeneratedRegex("^[0-9]{5}\\.bin$", RegexOptions.CultureInvariant)]
     private static partial Regex OutputName();
+
+    [GeneratedRegex("^libarchive [0-9]{1,4}(\\.[0-9]{1,4}){1,3}\\z", RegexOptions.CultureInvariant)]
+    private static partial Regex ReaderName();
 
     [GeneratedRegex("^([^/\\\\:*?\"<>|\\p{Cc}]+/)+[^/\\\\:*?\"<>|\\p{Cc}]+\\.vpk$", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)]
     private static partial Regex ManagerPath();

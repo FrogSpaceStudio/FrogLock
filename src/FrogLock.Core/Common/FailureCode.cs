@@ -320,8 +320,6 @@ public enum FailureCode
 
     DownloadsNotAuthorized,
 
-    RarNotSupported,
-
     OriginalsNotRemoved,
 
     SoundsConsentDenied,
@@ -337,4 +335,6 @@ public enum FailureCode
     SoundNotReadable,
 
     NoSoundOutput,
+
+    VideosConsentDenied,
 }

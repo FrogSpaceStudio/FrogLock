@@ -43,6 +43,12 @@ public sealed class FindOtherMods(IOtherManagers managers, IGameModFiles files, 
 
     private static bool IsMod(GameModFile file) => !_generated.Contains(file.Path) && !AdoptForeignFiles.IsChunk(file.Name);
 
+    internal static bool IsGenerated(GameModFile file) => file.Name.Length > 8 && _generated.Contains($"{file.Folder}/{file.Name[..^8]}_dir.vpk");
+
+    internal static int? SlotOf(string name) =>
+        name.Length == 13 && name.StartsWith("pak", StringComparison.OrdinalIgnoreCase) && name.EndsWith("_dir.vpk", StringComparison.OrdinalIgnoreCase)
+            && int.TryParse(name.AsSpan(3, 2), NumberStyles.None, CultureInfo.InvariantCulture, out var slot) ? slot : null;
+
     private static IReadOnlyList<string> LoadedFolders(ReadOnlyMemory<byte> gameInfo) =>
         GameInfoDocument.TryParse(gameInfo, out var document, out _) ? GameInfoPatcher.ForeignFolders(document) : [];
 
@@ -169,9 +175,7 @@ public sealed class FindOtherMods(IOtherManagers managers, IGameModFiles files, 
         private (int Mount, int Slot)? PositionOf(GameModFile file)
         {
             var mount = _mounted.FindIndex(folder => folder.Equals(file.Folder, StringComparison.OrdinalIgnoreCase));
-            return mount >= 0 && file.Name is { Length: 13 } name && name.StartsWith("pak", StringComparison.OrdinalIgnoreCase)
-                && name.EndsWith("_dir.vpk", StringComparison.OrdinalIgnoreCase)
-                && int.TryParse(name.AsSpan(3, 2), NumberStyles.None, CultureInfo.InvariantCulture, out var slot) ? (mount, slot) : null;
+            return mount >= 0 && SlotOf(file.Name) is { } slot ? (mount, slot) : null;
         }
 
         private bool HasChunks(GameModFile file) => AdoptForeignFiles.RefusalOf(file.Name, listed.Where(other => other.Folder.Equals(file.Folder, StringComparison.OrdinalIgnoreCase)).Select(other => other.Name)) is not null;

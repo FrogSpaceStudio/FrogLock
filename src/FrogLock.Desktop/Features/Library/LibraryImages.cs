@@ -159,6 +159,11 @@ public sealed class LibraryImages(ILocalCatalog catalog, TimeProvider time, Requ
             : null;
     }
 
+    public async Task<ThumbnailSource?> OnDiskAsync(ProviderItemId item, CancellationToken cancellationToken) =>
+        thumbnails is not null && (await FindAsync(item, asks: false, cancellationToken)).Item?.QuickImage is { } image
+            ? new ThumbnailSource(thumbnails, image, ThumbnailSpec.Card) { OnDiskOnly = true }
+            : null;
+
     public async Task<CatalogItem?> ItemAsync(ProviderItemId item, CancellationToken cancellationToken) =>
         (await FindAsync(item, asks: true, cancellationToken)).Item;
 

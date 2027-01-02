@@ -25,7 +25,9 @@ public sealed partial class ModPageViewModel(
     ILogger<ModPageViewModel> logger,
     RequestThumbnail? thumbnails = null,
     GetCardFacts? cardFacts = null,
-    GetModUpdates? modUpdates = null) : ObservableObject
+    GetModUpdates? modUpdates = null,
+    ModVideos? videos = null,
+    Overlays? overlays = null) : ObservableObject
 {
     private ModPageSeed? _seed;
     private string? _pageFailure;
@@ -109,22 +111,111 @@ public sealed partial class ModPageViewModel(
     }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasGallery))]
+    [NotifyPropertyChangedFor(nameof(HasGallery), nameof(ShowsArrows))]
     public partial IReadOnlyList<GalleryImage> Gallery { get; private set; } = [];
 
     public bool HasGallery => Gallery.Count > 1;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ImageCounter), nameof(GalleryName))]
+    [NotifyPropertyChangedFor(nameof(ImageCounter), nameof(GalleryName), nameof(ShowsVideo), nameof(OffersVideo), nameof(VideoAddress))]
     [NotifyCanExecuteChangedFor(nameof(PreviousImageCommand), nameof(NextImageCommand))]
     public partial GalleryImage? SelectedImage { get; set; }
 
     partial void OnSelectedImageChanged(GalleryImage? value)
     {
+        CloseVideo();
+        CheckVideo();
         if (value is not null)
         {
             ShowImage(value.Index);
         }
+    }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(OffersVideo), nameof(ShowsArrows))]
+    public partial YouTubeVideo? PlayingVideo { get; private set; }
+
+    [ObservableProperty]
+    public partial bool IsVideoOpening { get; private set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(OffersVideo))]
+    public partial string? VideoReason { get; private set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(VideoAddress))]
+    private partial bool VideoLinkFailed { get; set; }
+
+    public bool ShowsVideo => SelectedImage is { Video: not null };
+
+    public bool OffersVideo => ShowsVideo && PlayingVideo is null && VideoReason is null;
+
+    public bool OffersYouTube => VideoPlayer is not null;
+
+    public string? VideoAddress => VideoLinkFailed ? SelectedImage?.Video?.Page.AbsoluteUri : null;
+
+    public bool ShowsArrows => HasGallery && PlayingVideo is null;
+
+    public IVideoPlayer? VideoPlayer => videos?.Player;
+
+    public Func<Uri, Task<bool>>? OpenVideoPage { get; set; }
+
+    [RelayCommand]
+    private void PlayVideo()
+    {
+        CheckVideo();
+        if (OffersVideo)
+        {
+            IsVideoOpening = true;
+            PlayingVideo = SelectedImage!.Video;
+        }
+    }
+
+    [RelayCommand]
+    private async Task WatchOnYouTubeAsync()
+    {
+        if (SelectedImage is not { Video: { } video } shown)
+        {
+            return;
+        }
+
+        var opened = OpenVideoPage is { } open && await open(video.Page);
+        if (!opened && SelectedImage == shown)
+        {
+            VideoLinkFailed = true;
+            VideoReason = Strings.ModDetail_TheBrowserDidNotOpen;
+        }
+    }
+
+    public void CloseVideo()
+    {
+        PlayingVideo = null;
+        IsVideoOpening = false;
+    }
+
+    internal void OnPlayback(VideoPlayback playback)
+    {
+        if (playback == VideoPlayback.Opened)
+        {
+            IsVideoOpening = false;
+            return;
+        }
+
+        CloseVideo();
+        if (playback == VideoPlayback.Failed)
+        {
+            VideoReason = Strings.ModDetail_VideoFailed;
+        }
+    }
+
+    private void CheckVideo()
+    {
+        VideoLinkFailed = false;
+        VideoReason = !ShowsVideo || videos is null ? null
+            : videos.Blocked() is { } blocked ? FailureTexts.Of(blocked)
+            : videos.Player is not { } player ? Strings.ModDetail_VideoIsSample
+            : player.IsAvailable ? null
+            : Strings.ModDetail_VideoNeedsWebView;
     }
 
     public string? ImageCounter => HasGallery && SelectedImage is { } shown
@@ -142,6 +233,9 @@ public sealed partial class ModPageViewModel(
 
     [RelayCommand(CanExecute = nameof(CanShowNext))]
     private void NextImage() => SelectedImage = Gallery[SelectedImage!.Index + 1];
+
+    [RelayCommand]
+    private void OpenImage() => overlays?.Open(new ImageViewerViewModel(this, overlays));
 
     [ObservableProperty]
     public partial ThumbnailSource? Hero { get; private set; }
@@ -296,6 +390,10 @@ public sealed partial class ModPageViewModel(
         {
             ShowGallery(Detail!.Profile);
         }
+        else if (PlayingVideo is null)
+        {
+            CheckVideo();
+        }
 
         if (Phase != ModPagePhase.Ready)
         {
@@ -314,6 +412,7 @@ public sealed partial class ModPageViewModel(
     public void Stop()
     {
         _reading?.Cancel();
+        CloseVideo();
         Files?.PropertyChanged -= OnFilesChanged;
     }
 
@@ -431,9 +530,16 @@ public sealed partial class ModPageViewModel(
         var hidden = shown.Rating == ContentRating.Adult && _adultContent == AdultContentPolicy.Hide;
         _blur = shown.Rating == ContentRating.Adult && _adultContent == AdultContentPolicy.Blur;
         _images = thumbnails is not null && !hidden ? profile.Images : [];
-        Gallery = [.. _images.Select((image, index) => new GalleryImage(index,
-            new ThumbnailSource(thumbnails!, image.SmallImage, ThumbnailSpec.Card with { Blur = _blur }),
-            Localized.Format(Strings.ModDetail_ImageNumber, index + 1, _images.Count)))];
+        IReadOnlyList<YouTubeVideo> shownVideos = videos is not null && !hidden ? profile.Videos : [];
+        var total = _images.Count + shownVideos.Count;
+        Gallery =
+        [
+            .. _images.Select((image, index) => new GalleryImage(index,
+                new ThumbnailSource(thumbnails!, image.SmallImage, ThumbnailSpec.Card with { Blur = _blur }),
+                Localized.Format(Strings.ModDetail_ImageNumber, index + 1, total))),
+            .. shownVideos.Select((video, index) => new GalleryImage(_images.Count + index, videos!.Cover(video, _blur),
+                Localized.Format(Strings.ModDetail_VideoNumber, _images.Count + index + 1, total), video)),
+        ];
         Hero = Gallery.Count == 0 ? _seed?.Cover : null;
         HeroPreview = null;
         SelectedImage = Gallery.Count > 0 ? Gallery[0] : null;
@@ -447,6 +553,8 @@ public sealed partial class ModPageViewModel(
     {
         if (thumbnails is null || index < 0 || index >= _images.Count)
         {
+            Hero = null;
+            HeroPreview = null;
             return;
         }
 

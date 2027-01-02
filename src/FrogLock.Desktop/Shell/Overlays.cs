@@ -18,7 +18,20 @@ public sealed partial class Overlays(Func<Route, ScreenViewModel> create) : Obse
             return;
         }
 
-        var screen = create(route);
+        Show(create(route));
+    }
+
+    public void Open(ScreenViewModel screen)
+    {
+        ArgumentNullException.ThrowIfNull(screen);
+        if (Current is null)
+        {
+            Show(screen);
+        }
+    }
+
+    private void Show(ScreenViewModel screen)
+    {
         Current = screen;
         screen.Activate();
     }

@@ -20,6 +20,7 @@
       <SolidColorBrush x:Key="OnAccentBrush" Color="#111111" />
       <SolidColorBrush x:Key="AccentSoftBrush" Color="#18251A" />
       <SolidColorBrush x:Key="SelectionBrush" Color="#2E2E2E" />
+      <SolidColorBrush x:Key="FloatingBrush" Color="#3A3A3A" />
       <SolidColorBrush x:Key="FocusBrush" Color="#B9E9C0" />
       <SolidColorBrush x:Key="OnMediaFocusBrush" Color="#B9E9C0" />
       <SolidColorBrush x:Key="OkBrush" Color="#B4B4B4" />
@@ -90,6 +91,7 @@
       <SolidColorBrush x:Key="OnAccentBrush" Color="#FFFFFF" />
       <SolidColorBrush x:Key="AccentSoftBrush" Color="#E9F7EB" />
       <SolidColorBrush x:Key="SelectionBrush" Color="#E3E3E3" />
+      <SolidColorBrush x:Key="FloatingBrush" Color="#D0D0D0" />
       <SolidColorBrush x:Key="FocusBrush" Color="#24602D" />
       <SolidColorBrush x:Key="OnMediaFocusBrush" Color="#B9E9C0" />
       <SolidColorBrush x:Key="OkBrush" Color="#454545" />
@@ -268,7 +270,6 @@
   <x:Double x:Key="DetailsPanelMinWidth">320</x:Double>
   <x:Double x:Key="DetailsPanelMaxWidth">480</x:Double>
   <x:Double x:Key="OverlayMaxWidth">640</x:Double>
-  <x:Double x:Key="OverlayChoiceMaxWidth">300</x:Double>
   <x:Double x:Key="DialogPrimaryMinWidth">176</x:Double>
   <x:Double x:Key="SetupMainWidth">560</x:Double>
   <Thickness x:Key="SetupBrandInset">44,0,0,0</Thickness>
@@ -343,15 +344,13 @@
   <x:Double x:Key="CoverGap">2</x:Double>
   <x:Double x:Key="CollectionCoverWidth">256</x:Double>
   <x:Double x:Key="CollectionCoverNarrowWidth">128</x:Double>
-  <x:Double x:Key="CollectionActionsWidth">260</x:Double>
   <x:Double x:Key="CollectionActionsColumn">268</x:Double>
-  <Thickness x:Key="CollectionActionGap">0,0,8,8</Thickness>
-  <Thickness x:Key="CollectionActionsPull">0,0,-8,-8</Thickness>
-  <x:Double x:Key="CollectionSideFrom">960</x:Double>
-  <x:Double x:Key="CollectionBarMaxWidth">560</x:Double>
+  <x:Double x:Key="CollectionSideFrom">900</x:Double>
+  <x:Double x:Key="ModpackFiguresRowFrom">420</x:Double>
   <Thickness x:Key="CollectionPageMargin">4,4,16,0</Thickness>
   <Thickness x:Key="CollectionActionsGap">0,16,-8,-8</Thickness>
   <Thickness x:Key="CardActionMargin">0,0,12,12</Thickness>
+  <Thickness x:Key="CardSwitchMargin">0,0,4,12</Thickness>
   <Thickness x:Key="CardFootGap">0,6,0,0</Thickness>
   <x:Double x:Key="SoundWaveWidth">166</x:Double>
   <x:Double x:Key="SoundWaveHeight">80</x:Double>
@@ -373,12 +372,12 @@
   <Thickness x:Key="FooterReachNarrow">0,0,0,-8</Thickness>
   <Thickness x:Key="DropdownIconGap">0,0,8,0</Thickness>
   <Thickness x:Key="DropdownArrowGap">8,0,0,0</Thickness>
-  <Thickness x:Key="SortTabsMargin">0,4,0,0</Thickness>
   <x:Double x:Key="BarSearchMinWidth">240</x:Double>
   <x:Double x:Key="BarSearchMaxWidth">400</x:Double>
+  <x:Double x:Key="ExploreSearchMinWidth">220</x:Double>
   <x:Double x:Key="FilterMenuWidth">208</x:Double>
   <x:Double x:Key="FilterMenuListHeight">336</x:Double>
-  <x:Double x:Key="SortTabsMinWidth">1080</x:Double>
+  <x:Double x:Key="SortTabsMinWidth">1100</x:Double>
   <x:Double x:Key="SortMenuMinWidth">180</x:Double>
   <CornerRadius x:Key="RadiusRadio">50</CornerRadius>
   <Thickness x:Key="RadioChosenThickness">5</Thickness>
@@ -405,6 +404,11 @@
   <x:Double x:Key="GalleryArrowSize">32</x:Double>
   <Thickness x:Key="GalleryArrowInset">12</Thickness>
   <Thickness x:Key="GalleryWordsInset">52,16</Thickness>
+  <x:Double x:Key="ViewerButtonSize">40</x:Double>
+  <GridLength x:Key="ViewerSideWidth">64</GridLength>
+  <Thickness x:Key="ViewerCloseMargin">12,0</Thickness>
+  <Thickness x:Key="ViewerImageMargin">0,0,0,12</Thickness>
+  <Thickness x:Key="ViewerStripMargin">12,0,12,16</Thickness>
   <Thickness x:Key="FocusRingGap">2</Thickness>
   <Thickness x:Key="LibraryCardBodyPadding">12,10,12,0</Thickness>
   <Thickness x:Key="LibraryCardFootPadding">12,4,12,12</Thickness>
@@ -417,7 +421,6 @@
   <Thickness x:Key="BulkBarPadding">14,10,10,10</Thickness>
   <Thickness x:Key="BulkBarRoom">20,12,20,16</Thickness>
   <x:Double x:Key="BulkProfileMaxWidth">240</x:Double>
-  <x:Double x:Key="SeparatorWidth">1</x:Double>
   <x:Double x:Key="MediaProgressHeight">4</x:Double>
   <x:Double x:Key="EmptyCardMaxWidth">920</x:Double>
   <Thickness x:Key="EmptyCardPadding">32,28</Thickness>
@@ -641,11 +644,23 @@
   <x:Double x:Key="HomeWaitingMinHeight">72</x:Double>
   <x:Double x:Key="HomePageRoom">186</x:Double>
   <x:Double x:Key="HomeToolSize">34</x:Double>
+  <x:Double x:Key="HomeBannerShare">0.22</x:Double>
   <x:Double x:Key="HomeBannerHeight">300</x:Double>
+  <x:Double x:Key="HomeBannerMaxHeight">480</x:Double>
+  <x:Double x:Key="HomeBannerImageShare">0.64</x:Double>
   <x:Double x:Key="HomeBannerImageMinWidth">640</x:Double>
-  <x:Double x:Key="HomeBannerImageMaxWidth">800</x:Double>
   <x:Double x:Key="HomeBannerTextWidth">560</x:Double>
   <Thickness x:Key="HomeBannerTextInset">24,0</Thickness>
+  <x:Double x:Key="HomeBannerWideFrom">1800</x:Double>
+  <x:Double x:Key="HomeBannerWideTextWidth">760</x:Double>
+  <Thickness x:Key="HomeBannerWideTextInset">40,0</Thickness>
+  <x:Double x:Key="HomeBannerVeilTextEnd">0.45</x:Double>
+  <x:Double x:Key="HomeBannerVeilMinShare">0.4</x:Double>
+  <LinearGradientBrush x:Key="HomeBannerVeilBrush" StartPoint="0%,0%" EndPoint="100%,0%">
+    <GradientStop Offset="0" Color="#FF161616" />
+    <GradientStop Offset="0.45" Color="#B8161616" />
+    <GradientStop Offset="1" Color="#00161616" />
+  </LinearGradientBrush>
   <Thickness x:Key="HomeBannerTitleGap">0,10,0,16</Thickness>
   <x:Double x:Key="HomeBannerButtonHeight">38</x:Double>
   <Thickness x:Key="HomeDownloadPadding">18,0</Thickness>
@@ -658,14 +673,16 @@
   <x:Double x:Key="HomeTabLineHeight">3</x:Double>
   <Thickness x:Key="HomeTabPadding">2,8,2,6</Thickness>
   <x:Double x:Key="HomeHeroSearchWidth">216</x:Double>
-  <x:Double x:Key="HomeHeroMinWidth">140</x:Double>
+  <Thickness x:Key="HomeHeroSearchAlone">36,0,-36,0</Thickness>
+  <x:Double x:Key="HomeHeroMinWidth">104</x:Double>
   <x:Double x:Key="HomeHeroRatio">0.736842105</x:Double>
   <x:Double x:Key="HomeHeroHeadSize">84</x:Double>
   <Thickness x:Key="HomeHeroHeadLift">0,0,0,36</Thickness>
-  <Thickness x:Key="HomeHeroNameInset">12,0,10,10</Thickness>
+  <Thickness x:Key="HomeHeroNameInset">10,40,8,9</Thickness>
   <Thickness x:Key="HomeHeroContour">2</Thickness>
   <LinearGradientBrush x:Key="HomeHeroVeilBrush" StartPoint="0%,0%" EndPoint="0%,100%">
-    <GradientStop Offset="0.52" Color="#00000000" />
+    <GradientStop Offset="0" Color="#00000000" />
+    <GradientStop Offset="0.44" Color="#94000000" />
     <GradientStop Offset="1" Color="#E0000000" />
   </LinearGradientBrush>
 </ResourceDictionary>

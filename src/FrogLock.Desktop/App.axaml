@@ -16,6 +16,7 @@
              xmlns:settings="using:FrogLock.Desktop.Features.Settings"
              xmlns:stats="using:FrogLock.Desktop.Features.Stats"
              xmlns:launch="using:FrogLock.Desktop.Features.Launch"
+             xmlns:page="using:FrogLock.Desktop.Features.ModPage"
              x:Class="FrogLock.Desktop.App"
              RequestedThemeVariant="Default">
   <Application.DataTemplates>
@@ -30,9 +31,6 @@
     </DataTemplate>
     <DataTemplate DataType="explore:CollectionViewModel">
       <explore:CollectionView />
-    </DataTemplate>
-    <DataTemplate DataType="explore:CollectionDownloadViewModel">
-      <explore:CollectionDownloadView />
     </DataTemplate>
     <DataTemplate DataType="detail:ModDetailViewModel">
       <detail:ModDetailView />
@@ -82,11 +80,17 @@
     <DataTemplate DataType="stats:StatsMatchViewModel">
       <stats:StatsMatchView />
     </DataTemplate>
+    <DataTemplate DataType="settings:RemoveModsViewModel">
+      <settings:RemoveModsView />
+    </DataTemplate>
     <DataTemplate DataType="profiles:ProfileDeleteViewModel">
       <profiles:ProfileDeleteView />
     </DataTemplate>
     <DataTemplate DataType="launch:LaunchConfirmViewModel">
       <launch:LaunchConfirmView />
+    </DataTemplate>
+    <DataTemplate DataType="page:ImageViewerViewModel">
+      <page:ImageViewerView />
     </DataTemplate>
   </Application.DataTemplates>
 

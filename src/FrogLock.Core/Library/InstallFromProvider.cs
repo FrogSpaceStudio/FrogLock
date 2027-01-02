@@ -34,11 +34,6 @@ public sealed class InstallFromProvider(ILibraryStore library, IDownloadStore do
             throw new FailureException(new Failure(FailureCode.FileNotInOffer) { Subject = foreign.Name, Detail = $"{foreign.Id} {release.Item}" });
         }
 
-        if (files.FirstOrDefault(file => file.IsRar) is { } rar)
-        {
-            throw new FailureException(new Failure(FailureCode.RarNotSupported) { Subject = rar.Name });
-        }
-
         var installed = library.FindInstalled(release.Item);
         if (installed?.Release is { } present)
         {

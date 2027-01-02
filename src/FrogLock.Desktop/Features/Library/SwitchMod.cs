@@ -13,26 +13,38 @@ public sealed partial class SwitchMod(EditDraft edit, ReadLoadRanks ranks, Apply
 {
     private Task _last = Task.CompletedTask;
 
-    public Task<SwitchResult> ExecuteAsync(Guid entryId, bool on)
+    public Task<SwitchResult> ExecuteAsync(Guid entryId, bool on) => Queue(entryId, on, profileId: null);
+
+    public Task<SwitchResult> ExecuteAsync(Guid entryId, bool on, Guid profileId) => Queue(entryId, on, profileId);
+
+    private Task<SwitchResult> Queue(Guid entryId, bool on, Guid? profileId)
     {
-        var switching = RunAsync(_last, entryId, on);
+        var switching = RunAsync(_last, entryId, on, profileId);
         _last = switching;
         return switching;
     }
 
-    private async Task<SwitchResult> RunAsync(Task before, Guid entryId, bool on)
+    private async Task<SwitchResult> RunAsync(Task before, Guid entryId, bool on, Guid? profileId)
     {
         var isSaved = false;
         try
         {
             await before;
             DraftOrder order = on ? (await ranks.ExecuteAsync(CancellationToken.None)).Activate(entryId) : new DeactivateEntry(entryId);
-            await edit.ExecuteAsync(order, CancellationToken.None);
+            await edit.ExecuteAsync(order, profileId, CancellationToken.None);
             isSaved = true;
-            await apply.RequestAsync();
+            if (profileId is null || profileId == state.Snapshot.Chosen?.Id)
+            {
+                await apply.RequestAsync();
+            }
+
             return new SwitchResult(true, null);
         }
         catch (EntryNotChoosableException exception)
+        {
+            return new SwitchResult(false, FailureTexts.Of(exception));
+        }
+        catch (ProfileNotFoundException exception) when (!isSaved)
         {
             return new SwitchResult(false, FailureTexts.Of(exception));
         }

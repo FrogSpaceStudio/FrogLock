@@ -90,4 +90,7 @@ public sealed record UpdateRow(string? Version, string Date, string Title, IRead
     public bool HasTitle => Title.Length > 0;
 }
 
-public sealed record GalleryImage(int Index, ThumbnailSource? Thumbnail, string Name);
+public sealed record GalleryImage(int Index, ThumbnailSource? Thumbnail, string Name, YouTubeVideo? Video = null)
+{
+    public bool IsVideo => Video is not null;
+}

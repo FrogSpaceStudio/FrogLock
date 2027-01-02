@@ -140,6 +140,7 @@
           </Grid>
           <TextBlock Classes="mono" Text="{Binding Figures}" IsVisible="{Binding HasFigures}" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" />
           <TextBlock Classes="body" Text="{Binding Subtitle}" Foreground="{DynamicResource TextSecondaryBrush}" MaxWidth="{DynamicResource ProseMaxWidth}" HorizontalAlignment="Left" />
+          <controls:FailureNotice Notice="{Binding Notice}" IsOpen="{Binding IsAdviceOpen, Mode=TwoWay}" IsVisible="{Binding HasNotice}" />
         </StackPanel>
         <StackPanel Classes="row-actions">
           <Button Content="{Binding ActionText}" Command="{Binding Action}" IsVisible="{Binding HasAction}" />

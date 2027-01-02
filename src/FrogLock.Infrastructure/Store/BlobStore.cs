@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Runtime.Versioning;
 using System.Security.Cryptography;
 using FrogLock.Core.Common;
@@ -23,7 +24,8 @@ internal sealed class BlobStore : IBlobStore, IDisposable
     private readonly SqliteConnectionFactory _database;
     private readonly Func<string, long> _availableBytes;
     private readonly SemaphoreSlim _placement = new(1, 1);
-    private readonly HashSet<Sha256> _putThisSession = [];
+
+    private readonly ConcurrentDictionary<Sha256, int> _arriving = new();
     private readonly StoreGarbageCollector _collector;
 
     public BlobStore(string root, IWriteBatch writes, SqliteConnectionFactory database)
@@ -186,6 +188,7 @@ internal sealed class BlobStore : IBlobStore, IDisposable
         command.Parameters.AddWithValue("$origin", provenance.Origin);
         command.Parameters.AddWithValue("$at", provenance.ObtainedAt.ToUnixTimeMilliseconds());
         command.ExecuteNonQuery();
+        _arriving.AddOrUpdate(blob.Sha256, 0, (_, count) => Math.Max(0, count - 1));
     }
 
     public void AddReference(WriteTransaction batch, ArtifactRef reference)
@@ -286,6 +289,23 @@ internal sealed class BlobStore : IBlobStore, IDisposable
     public Task<GarbageCollectionReport> CollectGarbageAsync(DateTimeOffset now, CancellationToken cancellationToken) =>
         _collector.RunAsync(now, cancellationToken);
 
+    public Task<FreedSpace> FreeAsync(IReadOnlyCollection<Sha256> artifacts, CancellationToken cancellationToken) => _collector.FreeAsync(artifacts, cancellationToken);
+
+    public IReadOnlyDictionary<Sha256, long> Sizes()
+    {
+        using var connection = _database.OpenRead();
+        using var command = connection.CreateCommand();
+        command.CommandText = "SELECT sha256, size FROM package_artifact;";
+        using var reader = command.ExecuteReader();
+        var sizes = new Dictionary<Sha256, long>();
+        while (reader.Read())
+        {
+            sizes.Add(Sha256.Parse(reader.GetString(0)), reader.GetInt64(1));
+        }
+
+        return sizes;
+    }
+
     public StoreUsage Usage()
     {
         using var connection = _database.OpenRead();
@@ -306,7 +326,7 @@ internal sealed class BlobStore : IBlobStore, IDisposable
         await _placement.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
         {
-            if (_putThisSession.Contains(artifact) || !await deleteRow().ConfigureAwait(false))
+            if (_arriving.GetValueOrDefault(artifact) > 0 || !await deleteRow().ConfigureAwait(false))
             {
                 return false;
             }
@@ -333,7 +353,7 @@ internal sealed class BlobStore : IBlobStore, IDisposable
         await _placement.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
         {
-            _putThisSession.Add(staged.Blob.Sha256);
+            _arriving.AddOrUpdate(staged.Blob.Sha256, 1, (_, count) => count + 1);
             var path = PathOf(staged.Blob.Sha256);
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
             if (!File.Exists(path))

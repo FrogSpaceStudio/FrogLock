@@ -9,7 +9,7 @@ using FrogLock.Desktop.Navigation;
 
 namespace FrogLock.Desktop.Shell;
 
-[PseudoClasses(":fills-window")]
+[PseudoClasses(":fills-window", ":on-veil")]
 public sealed class OverlayHost : TemplatedControl
 {
     public static readonly StyledProperty<object?> ContentProperty =
@@ -44,6 +44,7 @@ public sealed class OverlayHost : TemplatedControl
 
         _returnFocus = TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement();
         PseudoClasses.Set(":fills-window", content is ScreenViewModel { FillsWindow: true });
+        PseudoClasses.Set(":on-veil", content is ScreenViewModel { SitsOnVeil: true });
         Content = content;
         IsVisible = true;
         Dispatcher.UIThread.Post(() => FocusOrder.FocusFirst(this), DispatcherPriority.Loaded);

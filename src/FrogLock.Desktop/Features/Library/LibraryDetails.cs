@@ -170,6 +170,10 @@ public sealed class LibraryDetails(ILibraryStore library, IInspectionStore inspe
 
     internal static string VersionOf(InspectorVersion version) => Localized.Format(Strings.Library_PolicyAndInspector, version.Policy, version.Inspector);
 
+    private static string VersionOf(InspectionReport report) => report.Reader is { } reader
+        ? Localized.Format(Strings.Library_PolicyInspectorAndReader, report.Inspector.Policy, report.Inspector.Inspector, reader)
+        : VersionOf(report.Inspector);
+
     internal static (StatusKind Kind, string Text) OutcomeOf(InspectionReport? report, InspectorVersion current)
     {
         if (report is null)
@@ -178,7 +182,7 @@ public sealed class LibraryDetails(ILibraryStore library, IInspectionStore inspe
                 Localized.Format(Strings.Library_ThereIsNoReportFrom, VersionOf(current)));
         }
 
-        var stamp = Localized.Format(Strings.Library_WithOn, VersionOf(report.Inspector), Formats.Date(report.InspectedAt));
+        var stamp = Localized.Format(Strings.Library_WithOn, VersionOf(report), Formats.Date(report.InspectedAt));
         return report.Outcome switch
         {
             InspectionOutcome.NoFindings => (StatusKind.Prepared,

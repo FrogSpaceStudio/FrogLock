@@ -475,7 +475,7 @@ public sealed partial class LibraryViewModel : ScreenViewModel
         await EnqueueImportsAsync(mods, CancellationToken.None);
     }
 
-    internal static IReadOnlyList<string> ModExtensions { get; } = [".zip", ".7z", ".vpk"];
+    internal static IReadOnlyList<string> ModExtensions { get; } = [".zip", ".7z", ".rar", ".vpk"];
 
     private static bool IsMod(string path) =>
         Path.IsPathFullyQualified(path) && ModExtensions.Contains(Path.GetExtension(path), StringComparer.OrdinalIgnoreCase);

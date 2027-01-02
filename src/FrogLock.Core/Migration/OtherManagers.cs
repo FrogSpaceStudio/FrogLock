@@ -1,5 +1,6 @@
 using FrogLock.Core.Catalog;
 using FrogLock.Core.Common;
+using FrogLock.Core.Deployment;
 
 namespace FrogLock.Core.Migration;
 
@@ -34,9 +35,13 @@ public interface IGameModFiles
 
 public sealed record GameModFile(string Path, string FullPath, long Size)
 {
+    public DateTime ModifiedAt { get; init; }
+
     public string Folder => Path[..Path.LastIndexOf('/')];
 
     public string Name => Path[(Path.LastIndexOf('/') + 1)..];
+
+    public ShownFile AsShown() => new(Path, Size, ModifiedAt);
 }
 
 public sealed class ManagerNotReadException(ModManager manager) : Exception($"Los datos de {manager} no se entienden.")

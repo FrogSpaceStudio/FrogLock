@@ -19,6 +19,7 @@ internal sealed class SqliteSettingsStore(SqliteConnectionFactory database, stri
         [DataFlow.AppUpdates] = "froglock.updates",
         [DataFlow.DeadlockApiStats] = "deadlockapi.stats",
         [DataFlow.GameBananaSounds] = "gamebanana.sounds",
+        [DataFlow.YouTubeVideos] = "youtube.videos",
     };
 
     private static readonly Dictionary<string, DataFlow> _flowsByText = _flows.ToDictionary(flow => flow.Value, flow => flow.Key, StringComparer.Ordinal);

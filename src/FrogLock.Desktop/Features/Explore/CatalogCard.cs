@@ -43,7 +43,7 @@ public sealed partial class CatalogCard : ObservableObject
     }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(TagText), nameof(IsHeroTag), nameof(HasTag), nameof(AccessibleName), nameof(ShortName))]
+    [NotifyPropertyChangedFor(nameof(TagText), nameof(IsHeroTag), nameof(KindTag), nameof(HasTag), nameof(AccessibleName), nameof(ShortName))]
     public partial CatalogTag? Tag { get; private set; }
 
     [ObservableProperty]
@@ -80,7 +80,7 @@ public sealed partial class CatalogCard : ObservableObject
 
     public bool ShowsPlay => IsSound && !IsConcealed;
 
-    public string? SoundKeys => ShowsPlay ? Strings.Explore_SoundKeys : null;
+    public string? SoundKeys => !ShowsPlay ? null : ShowsSwitch ? Strings.Explore_SoundKeysSwitch : Strings.Explore_SoundKeys;
 
     public bool ShowsWave => IsSound && Sound != SoundState.Failed;
 
@@ -140,7 +140,61 @@ public sealed partial class CatalogCard : ObservableObject
         _ => IsAsked ? StatusKind.InProgress : StatusKind.Unchecked,
     };
 
-    public bool ShowsState => !IsConcealed && (State != CardState.None || IsAsked);
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsSwitch), nameof(IsOff), nameof(SwitchName), nameof(SwitchAccessibleName), nameof(ShowsState), nameof(ShowsDownload),
+        nameof(SoundKeys), nameof(AccessibleName))]
+    public partial bool? IsOn { get; set; }
+
+    [ObservableProperty]
+    public partial bool CanSwitch { get; private set; }
+
+    public bool ShowsSwitch => IsOn is not null && !IsConcealed;
+
+    public bool IsOff => ShowsSwitch && IsOn == false;
+
+    public string? SwitchName => IsOn is { } on && _switchProfile is { } profile ? Localized.Format(on ? Strings.Collection_OnIn : Strings.Collection_OffIn, profile) : null;
+
+    public string? SwitchAccessibleName => SwitchName is { } state ? $"{Name}. {state}." : null;
+
+    public event Action<CatalogCard, bool>? Switched;
+
+    private string? _switchProfile;
+
+    private bool _isShowingSwitch;
+
+    partial void OnIsOnChanged(bool? value)
+    {
+        if (!_isShowingSwitch && value is { } on)
+        {
+            Switched?.Invoke(this, on);
+        }
+    }
+
+    internal void ShowSwitch(bool? on, bool can, string? profile)
+    {
+        CanSwitch = can;
+        if (_switchProfile != profile)
+        {
+            _switchProfile = profile;
+            OnPropertyChanged(nameof(SwitchName));
+            OnPropertyChanged(nameof(SwitchAccessibleName));
+            OnPropertyChanged(nameof(AccessibleName));
+        }
+
+        Put(on);
+    }
+
+    internal void Revert(bool on) => Put(on);
+
+    private void Put(bool? on)
+    {
+        _isShowingSwitch = true;
+        IsOn = on;
+        _isShowingSwitch = false;
+    }
+
+    public bool ShowsState => !IsConcealed && (State != CardState.None || IsAsked) && !ShowsSwitch;
 
     public bool IsActive => State == CardState.Active;
 
@@ -187,9 +241,11 @@ public sealed partial class CatalogCard : ObservableObject
 
     public string ByLine => IsConcealed || Item.Author is null ? Author : Localized.Format(Strings.Common_ByAuthor, Item.Author);
 
-    public bool ShowsDownload => !IsConcealed && State == CardState.None && !IsAsked && !IsWip;
+    public bool ShowsDownload => !IsConcealed && State == CardState.None && !IsAsked && !IsWip && !IsCollection && !ShowsSwitch;
 
     public bool IsHeroTag => Tag?.Hero is not null;
+
+    public CatalogTag? KindTag => IsWip || IsCollection ? null : Tag;
 
     public string DownloadsText => Downloads is { } count ? Formats.Count(count) : "";
 
@@ -230,7 +286,11 @@ public sealed partial class CatalogCard : ObservableObject
                 parts.Add(items + ".");
             }
 
-            if (StateText is { } state)
+            if (ShowsSwitch)
+            {
+                parts.Add(SwitchName + ".");
+            }
+            else if (StateText is { } state)
             {
                 parts.Add((State == CardState.Downloading ? Strings.Activity_Downloading : state) + ".");
             }

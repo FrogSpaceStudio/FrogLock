@@ -3,7 +3,6 @@
              xmlns:loc="using:FrogLock.Desktop.Localization"
              xmlns:settings="using:FrogLock.Desktop.Features.Settings"
              xmlns:shell="using:FrogLock.Desktop.Shell"
-             xmlns:charts="using:FrogLock.Desktop.Controls.Charts"
              x:Class="FrogLock.Desktop.Features.Settings.SettingsView"
              x:DataType="settings:SettingsViewModel"
              FontFamily="{DynamicResource StatsFamily}"
@@ -78,23 +77,6 @@
     </Style>
     <Style Selector="ListBox#GroupList ListBoxItem:selected Border.face Viewbox.glyph > Path">
       <Setter Property="Stroke" Value="{DynamicResource OnAccentBrush}" />
-    </Style>
-    <Style Selector="Border.shares">
-      <Setter Property="Background" Value="{DynamicResource StatsRowBrush}" />
-      <Setter Property="CornerRadius" Value="{DynamicResource RadiusStatsRow}" />
-      <Setter Property="Padding" Value="{DynamicResource Pad3}" />
-    </Style>
-    <Style Selector="ItemsControl#ShareLegend > ContentPresenter:nth-child(1) Border.swatch">
-      <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
-    </Style>
-    <Style Selector="ItemsControl#ShareLegend > ContentPresenter:nth-child(2) Border.swatch">
-      <Setter Property="Background" Value="{DynamicResource TextBrush}" />
-    </Style>
-    <Style Selector="ItemsControl#ShareLegend > ContentPresenter:nth-child(3) Border.swatch">
-      <Setter Property="Background" Value="{DynamicResource TextMutedBrush}" />
-    </Style>
-    <Style Selector="ItemsControl#ShareLegend > ContentPresenter:nth-child(4) Border.swatch">
-      <Setter Property="Background" Value="{DynamicResource TextDisabledBrush}" />
     </Style>
   </UserControl.Styles>
 
@@ -180,31 +162,8 @@
                   </StackPanel>
                 </Grid>
 
-                <Border Classes="shares" IsVisible="{Binding ShowsStorage}">
-                  <StackPanel Spacing="{DynamicResource Space2}">
-                    <WrapPanel ItemSpacing="{DynamicResource Space2}">
-                      <TextBlock Classes="figure" Text="{Binding Storage.Total}" />
-                      <TextBlock Classes="sub" VerticalAlignment="Bottom" Text="{x:Static loc:Strings.Settings_InModsAndCaches}" IsVisible="{Binding !Storage.IsMeasuring}" />
-                    </WrapPanel>
-                    <charts:ShareBar Name="StorageBar" Values="{Binding Storage.Values}" AutomationProperties.AccessibilityView="Content" AutomationProperties.Name="{Binding Storage.Spoken}" />
-                    <ItemsControl Name="ShareLegend" ItemsSource="{Binding Storage.Shares}">
-                      <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                          <WrapPanel ItemSpacing="{DynamicResource Space4}" LineSpacing="{DynamicResource Space1}" />
-                        </ItemsPanelTemplate>
-                      </ItemsControl.ItemsPanel>
-                      <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="settings:StorageShare">
-                          <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
-                            <Border Classes="swatch" />
-                            <TextBlock Classes="legend" Text="{Binding Name}" />
-                            <TextBlock Classes="number small" MinWidth="{DynamicResource SettingsShareSizeWidth}" Text="{Binding Size}" />
-                          </StackPanel>
-                        </DataTemplate>
-                      </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                  </StackPanel>
-                </Border>
+                <settings:DownloadedModsView Name="DownloadedMods" DataContext="{Binding Downloaded}"
+                                             IsVisible="{Binding $parent[settings:SettingsView].((settings:SettingsViewModel)DataContext).ShowsStorage}" />
 
                 <ItemsControl Name="PageItems" ItemsSource="{Binding VisibleItems}" ItemsPanel="{StaticResource PlateRows}">
                   <ItemsControl.ItemTemplate>

@@ -18,6 +18,8 @@ public sealed class ThumbnailSource(RequestThumbnail request, Uri image, Thumbna
     public Uri Image { get; } = image;
 
     public ThumbnailSpec Spec { get; } = spec;
+
+    public bool OnDiskOnly { get; init; }
 }
 
 [SuppressMessage("Design", "CA1001:Types that own disposable fields should be disposable", Justification = "El token de la lectura no tiene temporizador y se libera al salir del árbol visual o al cambiar de imagen.")]
@@ -35,6 +37,9 @@ public sealed class ImageSlot : Decorator
     public static readonly StyledProperty<bool> KeepsShapeProperty =
         AvaloniaProperty.Register<ImageSlot, bool>(nameof(KeepsShape));
 
+    public static readonly StyledProperty<bool> ShowsWholeProperty =
+        AvaloniaProperty.Register<ImageSlot, bool>(nameof(ShowsWhole));
+
     private static long _places;
 
     private static readonly TimeSpan _late = TimeSpan.FromMilliseconds(100);
@@ -48,6 +53,7 @@ public sealed class ImageSlot : Decorator
     {
         ClipToBoundsProperty.OverrideDefaultValue<ImageSlot>(true);
         AffectsMeasure<ImageSlot>(RatioProperty, KeepsShapeProperty);
+        AffectsRender<ImageSlot>(ShowsWholeProperty);
     }
 
     public ImageSlot() => RenderOptions.SetBitmapInterpolationMode(this, BitmapInterpolationMode.HighQuality);
@@ -74,6 +80,12 @@ public sealed class ImageSlot : Decorator
     {
         get => GetValue(KeepsShapeProperty);
         set => SetValue(KeepsShapeProperty, value);
+    }
+
+    public bool ShowsWhole
+    {
+        get => GetValue(ShowsWholeProperty);
+        set => SetValue(ShowsWholeProperty, value);
     }
 
     internal Task Loading { get; private set; } = Task.CompletedTask;
@@ -122,6 +134,13 @@ public sealed class ImageSlot : Decorator
         if (KeepsShape)
         {
             context.DrawImage(bitmap, new Rect(size), new Rect(Bounds.Size));
+            return;
+        }
+
+        if (ShowsWhole)
+        {
+            var whole = size * Math.Min(Bounds.Width / size.Width, Bounds.Height / size.Height);
+            context.DrawImage(bitmap, new Rect(size), new Rect(Bounds.Size).CenterRect(new Rect(whole)));
             return;
         }
 
@@ -176,7 +195,9 @@ public sealed class ImageSlot : Decorator
         var asked = Stopwatch.GetTimestamp();
         try
         {
-            thumbnail = await Task.Run(() => source.Request.ExecuteAsync(source.Image, source.Spec, cancellationToken, place), cancellationToken);
+            thumbnail = await Task.Run(() => source.OnDiskOnly
+                ? source.Request.FindAsync(source.Image, source.Spec, cancellationToken)
+                : source.Request.ExecuteAsync(source.Image, source.Spec, cancellationToken, place), cancellationToken);
         }
         catch (OperationCanceledException)
         {

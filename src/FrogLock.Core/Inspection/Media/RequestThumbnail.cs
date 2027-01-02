@@ -62,6 +62,13 @@ public sealed class RequestThumbnail(IImageSource source, IMediaWorker worker, I
         }
     }
 
+    public async Task<Thumbnail?> FindAsync(Uri image, ThumbnailSpec spec, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(image);
+        ArgumentNullException.ThrowIfNull(spec);
+        return Blocked() is null ? await cache.GetAsync(new ThumbnailKey(image, spec, worker.Decoder), cancellationToken).ConfigureAwait(false) : null;
+    }
+
     private async Task RunAsync(ThumbnailKey key, Flight flight, long place)
     {
         try

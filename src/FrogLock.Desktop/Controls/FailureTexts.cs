@@ -48,6 +48,32 @@ public static class FailureTexts
         return Sentence(failure) ?? Capitalized(Cause(failure));
     }
 
+    public static string Brief(Failure failure)
+    {
+        ArgumentNullException.ThrowIfNull(failure);
+        return failure.Code switch
+        {
+            FailureCode.PackageNotImported => Localized.Format(Strings.Package_NotImported, failure.Subject, WhyNotImported(failure)),
+            FailureCode.PackageNotInstalled => Localized.Format(Strings.Package_NotInstalled, failure.Subject, WhyNotImported(failure)),
+            FailureCode.WorkerFailed => Localized.Format(Strings.Failure_WorkerFailed, CauseOf(failure)),
+            _ => Of(failure),
+        };
+    }
+
+    public static string? Advice(Failure failure)
+    {
+        ArgumentNullException.ThrowIfNull(failure);
+        if (!FailureReport.Covers(failure))
+        {
+            return null;
+        }
+
+        var step = NextStep(failure);
+        return failure.Code == FailureCode.WorkerFailed ? $"{step} {Strings.Advice_CopyIfRepeats}"
+            : step is null ? $"{Strings.Advice_NotInstallable} {Strings.Advice_CopyIfMistake} {Strings.Advice_ReportKept}"
+            : $"{step} {Strings.Advice_ReportKept}";
+    }
+
     public static string Cause(Failure failure)
     {
         ArgumentNullException.ThrowIfNull(failure);
@@ -90,6 +116,7 @@ public static class FailureTexts
         ProblemKind.DictionaryTooLarge => Strings.Problem_DictionaryTooLarge,
         ProblemKind.Unsupported => Strings.Problem_Unsupported,
         ProblemKind.RarArchive => Strings.Problem_RarArchive,
+        ProblemKind.RarReaderMissing => Strings.Problem_RarReaderMissing,
         _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null),
     };
 
@@ -149,6 +176,7 @@ public static class FailureTexts
         FailureCode.ImagesConsentDenied => Strings.Startup_YouDidNotAllowRequesting,
         FailureCode.ImagesNeedIsolation => Strings.Failure_ImagesNeedIsolation,
         FailureCode.SoundsConsentDenied => Strings.Failure_SoundsConsentDenied,
+        FailureCode.VideosConsentDenied => Strings.Failure_VideosConsentDenied,
         FailureCode.SoundsNeedIsolation => Strings.Failure_SoundsNeedIsolation,
         FailureCode.SoundMissing => Strings.Failure_SoundMissing,
         FailureCode.SoundNotDownloaded => Strings.Failure_SoundNotDownloaded,
@@ -168,18 +196,16 @@ public static class FailureTexts
         FailureCode.DownloadPauseWouldLose => Strings.Failure_DownloadPauseWouldLose,
         FailureCode.DownloadCancelledNotResumable => Strings.Failure_DownloadCancelledNotResumable,
         FailureCode.AuthorOptOut => Localized.Format(Strings.Failure_AuthorOptOut, failure.Subject, failure.Detail, failure.Source),
-        FailureCode.PackageNotImported => Localized.Format(Strings.Package_NotImported, failure.Subject, WhyNotImported(failure)),
-        FailureCode.PackageNotInstalled => Localized.Format(Strings.Package_NotInstalled, failure.Subject, WhyNotImported(failure)),
+        FailureCode.PackageNotImported or FailureCode.PackageNotInstalled => Whole(failure),
         FailureCode.IsolationUnchecked => Strings.Isolation_ImportOffUnchecked,
         FailureCode.IsolationFailed => Localized.Format(Strings.Isolation_ImportOffFailed, failure.Subject,
             failure.At is { } checkedAt ? Formats.LongDate(checkedAt) : "", failure.At is { } time ? Formats.Time(time) : "", IsolationOf(failure)),
-        FailureCode.WorkerFailed => Localized.Format(Strings.Failure_WorkerFailed, CauseOf(failure)),
+        FailureCode.WorkerFailed => Whole(failure),
         FailureCode.EntryNameEmpty => Strings.Failure_EntryNameEmpty,
         FailureCode.EntryGone => Strings.Failure_EntryGone,
         FailureCode.SetGone => Strings.Failure_SetGone,
         FailureCode.NoFilesChosen => Strings.Failure_NoFilesChosen,
         FailureCode.FileNotInOffer => Localized.Format(Strings.Failure_FileNotInOffer, failure.Subject),
-        FailureCode.RarNotSupported => Localized.Format(Strings.Failure_RarNotSupported, failure.Subject),
         FailureCode.OriginalsNotRemoved => Strings.Failure_OriginalsNotRemoved,
         FailureCode.ReinstallMismatch => Localized.Format(Strings.Failure_ReinstallMismatch, failure.Subject),
         FailureCode.ApprovalRefused => Localized.Format((InspectionVerdict)(failure.Number ?? 0) == InspectionVerdict.Incomplete
@@ -360,17 +386,44 @@ public static class FailureTexts
 
     private static string IsolationOf(Failure failure) => Isolation((IsolationCheck)(failure.Number ?? 0), failure.Detail);
 
+    private static string Whole(Failure failure)
+    {
+        var parts = new List<string> { Brief(failure) };
+        if (NextStep(failure) is { } step)
+        {
+            parts.Add(step);
+        }
+
+        if (SupportCode.Of(failure) is { Count: > 0 } codes)
+        {
+            parts.Add(Localized.Format(Strings.Failure_CodeLine, string.Join(" · ", codes)));
+        }
+
+        return string.Join(" ", parts);
+    }
+
+    private static string? NextStep(Failure failure) => failure.Code == FailureCode.WorkerFailed
+        ? Strings.Advice_WorkerRetry
+        : failure.Items.Count == 0 ? null
+        : (ProblemKind)(failure.Items[0].Number ?? 0) switch
+        {
+            ProblemKind.RarArchive or ProblemKind.UnknownFormat or ProblemKind.Encrypted or ProblemKind.NestingTooDeep or ProblemKind.MultiVolume
+                or ProblemKind.DictionaryTooLarge or ProblemKind.Unsupported => Strings.Advice_Repack,
+            ProblemKind.RarReaderMissing => Strings.Advice_UpdateWindows,
+            ProblemKind.CorruptArchive or ProblemKind.CorruptVpk =>
+                failure.Code == FailureCode.PackageNotInstalled ? Strings.Advice_DownloadAgain : Strings.Advice_ChooseAnother,
+            _ => null,
+        };
+
     private static string WhyNotImported(Failure failure)
     {
-        var reasons = failure.Items.Select(Cause).ToList();
-        var more = (failure.Limit ?? reasons.Count) - reasons.Count;
-        var listed = more > 0
-            ? Localized.Format(Strings.Package_AndMoreReasons, string.Join("; ", reasons), more)
-            : string.Join("; ", reasons);
+        var first = failure.Items.Count > 0 ? Problem((ProblemKind)(failure.Items[0].Number ?? 0)) : "";
+        var more = (failure.Limit ?? failure.Items.Count) - 1;
+        var reason = more > 0 ? Localized.Format(Strings.Package_AndMoreReasons, first, more) : first;
         return (InspectionVerdict)(failure.Number ?? 0) switch
         {
-            InspectionVerdict.Rejected => Localized.Format(Strings.Package_RejectedBecause, listed),
-            InspectionVerdict.Incomplete => Localized.Format(Strings.Package_StoppedBecause, listed),
+            InspectionVerdict.Rejected => reason,
+            InspectionVerdict.Incomplete => Localized.Format(Strings.Package_StoppedBecause, reason),
             _ => Strings.Package_NoCompleteVpkSet,
         };
     }

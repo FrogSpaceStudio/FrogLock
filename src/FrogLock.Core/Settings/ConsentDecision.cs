@@ -13,6 +13,8 @@ public enum DataFlow
     DeadlockApiStats,
 
     GameBananaSounds,
+
+    YouTubeVideos,
 }
 
 public sealed record ConsentDecision(DataFlow Flow, bool Granted, DateTimeOffset DecidedAt);

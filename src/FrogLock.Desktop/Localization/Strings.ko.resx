@@ -135,6 +135,33 @@
   <data name="Activity_WhatNeedsAttention" xml:space="preserve">
     <value>확인이 필요한 항목</value>
   </data>
+  <data name="Advice_ChooseAnother" xml:space="preserve">
+    <value>다른 파일을 선택하세요.</value>
+  </data>
+  <data name="Advice_CopyIfMistake" xml:space="preserve">
+    <value>오류라고 생각되면 보고서를 복사하세요.</value>
+  </data>
+  <data name="Advice_CopyIfRepeats" xml:space="preserve">
+    <value>같은 문제가 반복되면 보고서를 복사하세요.</value>
+  </data>
+  <data name="Advice_DownloadAgain" xml:space="preserve">
+    <value>다시 다운로드하세요. 같은 문제가 반복되면 원본 파일이 손상된 것입니다.</value>
+  </data>
+  <data name="Advice_NotInstallable" xml:space="preserve">
+    <value>FrogLock은 이런 패키지를 설치하지 않습니다.</value>
+  </data>
+  <data name="Advice_Repack" xml:space="preserve">
+    <value>다른 프로그램으로 압축을 푼 뒤 .vpk를 가져오거나, 내용을 ZIP으로 압축하세요.</value>
+  </data>
+  <data name="Advice_ReportKept" xml:space="preserve">
+    <value>검사 보고서는 보관됩니다.</value>
+  </data>
+  <data name="Advice_UpdateWindows" xml:space="preserve">
+    <value>Windows 업데이트를 설치한 뒤 다시 시도하거나, 다른 프로그램으로 압축을 풀고 .vpk를 가져오세요.</value>
+  </data>
+  <data name="Advice_WorkerRetry" xml:space="preserve">
+    <value>다시 시도하세요.</value>
+  </data>
   <data name="App_FrogLockF0OnlyRunsOn" xml:space="preserve">
     <value>FrogLock F0은 Windows 11에서만 실행됩니다.</value>
   </data>
@@ -663,6 +690,9 @@
   <data name="Failure_AuthorOptOut" xml:space="preserve">
     <value>“{0}”의 작성자가 FrogLock 같은 관리자로 모드를 설치하지 말아 달라고 요청했습니다. 패키지에 “{1}”이(가) 들어 있습니다. 라이브러리에 아무것도 추가되지 않았습니다. 사용하려면 {2} 페이지에서 다운로드한 뒤 로컬 파일로 추가하세요.</value>
   </data>
+  <data name="Failure_CodeLine" xml:space="preserve">
+    <value>코드 {0}.</value>
+  </data>
   <data name="Failure_DiskFull" xml:space="preserve">
     <value>디스크가 가득 찼습니다({0})</value>
   </data>
@@ -807,9 +837,6 @@
   <data name="Failure_OperationNotRetryable" xml:space="preserve">
     <value>실패했거나 취소되었거나 중단된 작업만 다시 시도할 수 있습니다. 아무것도 바뀌지 않았습니다.</value>
   </data>
-  <data name="Failure_RarNotSupported" xml:space="preserve">
-    <value>“{0}”은(는) RAR 파일이며 FrogLock은 이를 열지 않습니다. 아무것도 다운로드하지 않았습니다. GameBanana에서 다운로드해 다른 프로그램으로 압축을 푼 뒤 .vpk를 가져오거나, 내용을 ZIP으로 압축하세요.</value>
-  </data>
   <data name="Failure_OriginalsNotRemoved" xml:space="preserve">
     <value>게임 폴더에서 아무것도 제거하지 않았습니다. Deadlock을 종료하고 다른 변경이 끝날 때까지 기다린 뒤 다시 시도하세요.</value>
   </data>
@@ -871,7 +898,7 @@
     <value>시작되지 않았습니다({0})</value>
   </data>
   <data name="Failure_WorkerFailed" xml:space="preserve">
-    <value>워커 작업이 실패했습니다: {0}. 이 작업의 결과는 저장되지 않았습니다. 다시 시도하세요.</value>
+    <value>워커 작업이 실패했습니다: {0}. 이 작업의 결과는 저장되지 않았습니다.</value>
   </data>
   <data name="Failure_WorkerInvalidOutput" xml:space="preserve">
     <value>출력이 검증을 통과하지 못했습니다({0})</value>
@@ -954,14 +981,8 @@
   <data name="FilePicker_NotMarkedSpaceMarksIt" xml:space="preserve">
     <value>표시 안 됨. Space로 다운로드 표시합니다</value>
   </data>
-  <data name="FilePicker_OnlyRarFiles" xml:space="preserve">
-    <value>나머지 파일은 RAR이며 FrogLock은 이를 열지 않습니다. GameBanana에서 다운로드해 다른 프로그램으로 압축을 푼 뒤 .vpk를 가져오거나, 내용을 ZIP으로 압축하세요.</value>
-  </data>
   <data name="FilePicker_Queued" xml:space="preserve">
     <value>대기 중</value>
-  </data>
-  <data name="FilePicker_RarNotSupported" xml:space="preserve">
-    <value>RAR: 열지 않음</value>
   </data>
   <data name="FilePicker_ReinstallCheckedFilesAllAre" xml:space="preserve">
     <value>다시 설치에서 파일 {0}개를 확인했습니다. 모두 해시와 함께 제자리에 있습니다. 아무것도 바뀌지 않았습니다.</value>
@@ -1070,12 +1091,6 @@
   </data>
   <data name="ModFiles_MissingPart" xml:space="preserve">
     <value>일부가 없어 사용할 수 없음</value>
-  </data>
-  <data name="ModFiles_CannotDownload" xml:space="preserve">
-    <value>다운로드할 수 없음</value>
-  </data>
-  <data name="ModFiles_Rar" xml:space="preserve">
-    <value>RAR 파일이며 FrogLock은 RAR을 열지 않습니다.</value>
   </data>
   <data name="ModFiles_NoLongerOffered" xml:space="preserve">
     <value>작성자가 더 이상 제공하지 않습니다. 파일은 그대로 남아 있으며 계속 사용할 수 있습니다.</value>
@@ -1374,8 +1389,8 @@
   <data name="Library_ModsItSharesFilesWith" xml:space="preserve">
     <value>파일을 공유하는 모드</value>
   </data>
-  <data name="Library_ModsZip7zVpk" xml:space="preserve">
-    <value>모드 (.zip, .7z, .vpk)</value>
+  <data name="Library_ModsZip7zRarVpk" xml:space="preserve">
+    <value>모드 (.zip, .7z, .rar, .vpk)</value>
   </data>
   <data name="Library_NoDeclaredVersion" xml:space="preserve">
     <value>, 표시된 버전 없음</value>
@@ -1433,6 +1448,9 @@
   </data>
   <data name="Library_PolicyAndInspector" xml:space="preserve">
     <value>정책 {0}, 검사기 {1}</value>
+  </data>
+  <data name="Library_PolicyInspectorAndReader" xml:space="preserve">
+    <value>정책 {0}, 검사기 {1}, Windows의 {2}</value>
   </data>
   <data name="Library_PositionOf" xml:space="preserve">
     <value>위치 {0}/{1} {2}</value>
@@ -1603,10 +1621,10 @@
     <value>카탈로그에서 모드를 찾아 다운로드를 누르세요. 여기로 들어옵니다. 이미 가지고 있는 파일을 추가할 수도 있습니다.</value>
   </data>
   <data name="Library_AddAFile" xml:space="preserve">
-    <value>.zip, .7z 또는 .vpk 파일 추가</value>
+    <value>.zip, .7z, .rar 또는 .vpk 파일 추가</value>
   </data>
   <data name="Library_SeeCollections" xml:space="preserve">
-    <value>모음 보기</value>
+    <value>모드팩 보기</value>
   </data>
   <data name="Library_DropAnywhere" xml:space="preserve">
     <value>또는 이 화면 아무 곳에나 파일을 끌어다 놓으세요</value>
@@ -1658,9 +1676,6 @@
   </data>
   <data name="ModDetail_Collaborators" xml:space="preserve">
     <value>크레딧에 {0}명 더 있음</value>
-  </data>
-  <data name="ModDetail_OnlyRarFiles" xml:space="preserve">
-    <value>이 모드에는 RAR 파일만 있으며 FrogLock은 이를 열지 않습니다. GameBanana에서 다운로드해 다른 프로그램으로 압축을 푼 뒤 .vpk를 가져오거나, 내용을 ZIP으로 압축하세요.</value>
   </data>
   <data name="ModDetail_OneCollaborator" xml:space="preserve">
     <value>크레딧에 1명 더 있음</value>
@@ -1836,6 +1851,18 @@
   <data name="ModPage_TabWithCount" xml:space="preserve">
     <value>{0}, {1}</value>
   </data>
+  <data name="Notice_Copied" xml:space="preserve">
+    <value>복사됨</value>
+  </data>
+  <data name="Notice_CopyReport" xml:space="preserve">
+    <value>보고서 복사</value>
+  </data>
+  <data name="Notice_NotCopied" xml:space="preserve">
+    <value>복사하지 못했습니다</value>
+  </data>
+  <data name="Notice_WhatYouCanDo" xml:space="preserve">
+    <value>할 수 있는 일</value>
+  </data>
   <data name="Onboarding_ChooseAnotherFolder" xml:space="preserve">
     <value>다른 폴더 선택…</value>
   </data>
@@ -1867,22 +1894,19 @@
     <value>순서가 바뀌지 않았습니다: {0}</value>
   </data>
   <data name="Package_AndMoreReasons" xml:space="preserve">
-    <value>{0} 외 이유 {1}개</value>
+    <value>{0} 외 {1}개</value>
   </data>
   <data name="Package_NoCompleteVpkSet" xml:space="preserve">
     <value>완전한 VPK 세트가 없습니다</value>
   </data>
   <data name="Package_NotImported" xml:space="preserve">
-    <value>“{0}”을(를) 가져오지 않았습니다: {1}. 파일은 원래 위치에 있으며 라이브러리에 아무것도 추가되지 않았습니다. 다른 파일을 선택하세요.</value>
+    <value>“{0}”을(를) 가져오지 않았습니다: {1}. 파일은 원래 위치에 있습니다.</value>
   </data>
   <data name="Package_NotInstalled" xml:space="preserve">
-    <value>“{0}”을(를) 설치하지 않았습니다: {1}. 라이브러리에 아무것도 추가되지 않았습니다. 검사 보고서는 보관됩니다.</value>
-  </data>
-  <data name="Package_RejectedBecause" xml:space="preserve">
-    <value>다음 이유로 패키지가 거부되었습니다: {0}</value>
+    <value>“{0}”을(를) 설치하지 않았습니다: {1}. 라이브러리에 아무것도 추가되지 않았습니다.</value>
   </data>
   <data name="Package_StoppedBecause" xml:space="preserve">
-    <value>다음 이유로 검사가 중단되어 모든 것을 확인하지 못했습니다: {0}</value>
+    <value>다음 이유로 검사가 중단되었습니다: {0}</value>
   </data>
   <data name="PlanReview_ABlockerPreventsApplyingThis" xml:space="preserve">
     <value>차단 요인 때문에 이 계획을 적용할 수 없습니다.</value>
@@ -2260,7 +2284,10 @@
     <value>240자를 넘는 경로가 있습니다</value>
   </data>
   <data name="Problem_RarArchive" xml:space="preserve">
-    <value>RAR 파일이며 FrogLock은 이를 열지 않습니다. 다른 프로그램으로 압축을 푼 뒤 .vpk를 가져오거나, 내용을 ZIP으로 압축하세요</value>
+    <value>FrogLock이 읽지 않는 RAR 파일입니다</value>
+  </data>
+  <data name="Problem_RarReaderMissing" xml:space="preserve">
+    <value>이 Windows는 RAR을 읽을 수 없습니다</value>
   </data>
   <data name="Problem_ReportTooLarge" xml:space="preserve">
     <value>보고서가 8 MiB에 들어가지 않습니다</value>
@@ -2281,7 +2308,7 @@
     <value>네트워크나 장치를 가리키는 경로가 있습니다</value>
   </data>
   <data name="Problem_UnknownFormat" xml:space="preserve">
-    <value>ZIP, 7z, VPK가 아닙니다</value>
+    <value>ZIP, 7z, RAR, VPK가 아닙니다</value>
   </data>
   <data name="Problem_Unsupported" xml:space="preserve">
     <value>이 검사기가 열지 않는 압축 방식이나 항목 유형을 사용합니다</value>
@@ -2703,12 +2730,6 @@
   <data name="Settings_FailedTheCheckOnAt" xml:space="preserve">
     <value>{0} {1}에 확인을 통과하지 못했습니다({2}): {3}. 가져오기가 꺼져 있습니다. 라이브러리와 게임은 바뀌지 않습니다.</value>
   </data>
-  <data name="Settings_FilesAreNoLongerUsed" xml:space="preserve">
-    <value>파일 {0}개({1})를 더 이상 라이브러리도 게임도 사용하지 않습니다. 최소 7일간 보관되며, 그 후 FrogLock이 시작할 때 삭제합니다.</value>
-  </data>
-  <data name="Settings_FilesAreNoLongerUsedOne" xml:space="preserve">
-    <value>파일 1개({0})를 더 이상 라이브러리도 게임도 사용하지 않습니다. 최소 7일간 보관되며, 그 후 FrogLock이 시작할 때 삭제합니다.</value>
-  </data>
   <data name="Settings_FrogLock" xml:space="preserve">
     <value>FrogLock {0}</value>
   </data>
@@ -2756,9 +2777,6 @@
   </data>
   <data name="Settings_Light" xml:space="preserve">
     <value>라이트</value>
-  </data>
-  <data name="Settings_ModStore" xml:space="preserve">
-    <value>내 모드</value>
   </data>
   <data name="Settings_NoSettingMatches" xml:space="preserve">
     <value>“{0}”에 맞는 설정이 없습니다.</value>
@@ -2843,9 +2861,6 @@
   </data>
   <data name="Settings_ShowTheText" xml:space="preserve">
     <value>표시</value>
-  </data>
-  <data name="Settings_SpaceDiskStoreCollectorUnused" xml:space="preserve">
-    <value>공간 디스크 저장소 정리 사용 안 하는 파일 space disk store collector unused files 모드의 바이트이며 각각 한 번만 저장됩니다 캐시가 아니므로 여기서 지우지 않습니다</value>
   </data>
   <data name="Settings_StatisticsUsageAnalyticsErrorsData" xml:space="preserve">
     <value>통계 사용 분석 오류 데이터 개인 정보 원격 분석 statistics usage analytics errors data privacy telemetry 수집하거나 보내지 않으며 나중에 보낼 이벤트 대기열도 두지</value>
@@ -3787,10 +3802,10 @@
     <value>SearchPaths 항목 {0}개는 내 항목보다 먼저, 다른 프로그램의 항목 {1}개는 다음에 로드됩니다</value>
   </data>
   <data name="Library_NotImportedOne" xml:space="preserve">
-    <value>“{0}”을(를) 가져오지 않았습니다. .zip, .7z, .vpk 파일만 가져오며 FrogLock은 .rar 파일을 열지 않습니다.</value>
+    <value>“{0}”을(를) 가져오지 않았습니다. .zip, .7z, .rar, .vpk 파일만 가져옵니다.</value>
   </data>
   <data name="Library_NotImportedMany" xml:space="preserve">
-    <value>파일 {0}개를 가져오지 않았습니다. .zip, .7z, .vpk 파일만 가져오며 FrogLock은 .rar 파일을 열지 않습니다.</value>
+    <value>파일 {0}개를 가져오지 않았습니다. .zip, .7z, .rar, .vpk 파일만 가져옵니다.</value>
   </data>
   <data name="Library_TheRestIsImporting" xml:space="preserve">
     <value>나머지는 가져오는 중이며 다운로드에서 확인할 수 있습니다.</value>
@@ -3833,6 +3848,9 @@
   </data>
   <data name="ModDetail_NextImage" xml:space="preserve">
     <value>다음 이미지</value>
+  </data>
+  <data name="ModDetail_OpenImage" xml:space="preserve">
+    <value>이미지 크게 보기</value>
   </data>
   <data name="ModDetail_Gallery" xml:space="preserve">
     <value>모드 이미지</value>
@@ -4165,7 +4183,7 @@
     <value>WiP</value>
   </data>
   <data name="Explore_TypeCollections" xml:space="preserve">
-    <value>모음</value>
+    <value>모드팩</value>
   </data>
   <data name="Explore_WipInDevelopment" xml:space="preserve">
     <value>개발 중</value>
@@ -4183,28 +4201,28 @@
     <value>WiP</value>
   </data>
   <data name="Explore_CollectionOne" xml:space="preserve">
-    <value>모음</value>
+    <value>모드팩</value>
   </data>
   <data name="Explore_CollectionMany" xml:space="preserve">
-    <value>모음</value>
+    <value>모드팩</value>
   </data>
   <data name="Explore_CollectionTag" xml:space="preserve">
-    <value>모음</value>
+    <value>모드팩</value>
   </data>
   <data name="Explore_WipProgressName" xml:space="preserve">
     <value>제작자에 따르면 {0} 완료.</value>
   </data>
   <data name="Explore_BackToCollections" xml:space="preserve">
-    <value>모음으로 돌아가기, Esc</value>
+    <value>모드팩으로 돌아가기, Esc</value>
   </data>
   <data name="Explore_NoWipMatches" xml:space="preserve">
     <value>검색과 필터에 맞는 WiP가 없습니다.</value>
   </data>
   <data name="Explore_NoCollectionMatches" xml:space="preserve">
-    <value>검색에 맞는 모음이 없습니다.</value>
+    <value>검색에 맞는 모드팩이 없습니다.</value>
   </data>
   <data name="Explore_CollectionHasNothing" xml:space="preserve">
-    <value>이 모음에는 여기에 표시할 Deadlock 모드가 없습니다.</value>
+    <value>이 모드팩에는 여기에 표시할 Deadlock 모드가 없습니다.</value>
   </data>
   <data name="Common_ByAuthor" xml:space="preserve">
     <value>제작: {0}</value>
@@ -4252,7 +4270,7 @@
     <value>모드 1개</value>
   </data>
   <data name="Collection_Download" xml:space="preserve">
-    <value>모음 다운로드</value>
+    <value>모드팩 다운로드</value>
   </data>
   <data name="Collection_DownloadRest" xml:space="preserve">
     <value>나머지 다운로드 ({0})</value>
@@ -4260,11 +4278,8 @@
   <data name="Collection_Ready" xml:space="preserve">
     <value>프로필 준비됨</value>
   </data>
-  <data name="Collection_Kicker" xml:space="preserve">
-    <value>모음 · 제작: {0}</value>
-  </data>
-  <data name="Collection_DownloadAll" xml:space="preserve">
-    <value>모드 {0}개 다운로드</value>
+  <data name="Collection_By" xml:space="preserve">
+    <value>제작: {0}</value>
   </data>
   <data name="Collection_OfTotal" xml:space="preserve">
     <value>{1}개 중 {0}개</value>
@@ -4290,20 +4305,38 @@
   <data name="Collection_CannotDownload" xml:space="preserve">
     <value>다운로드할 수 없음</value>
   </data>
-  <data name="Collection_InMyModsCount" xml:space="preserve">
-    <value>내 모드에 {0}개</value>
+  <data name="Collection_FigureToDownload" xml:space="preserve">
+    <value>다운로드할 용량</value>
+  </data>
+  <data name="Collection_FigureYours" xml:space="preserve">
+    <value>이미 내 모드에 있음</value>
+  </data>
+  <data name="Collection_FigureSizing" xml:space="preserve">
+    <value>계산 중</value>
   </data>
   <data name="Collection_ViewQueue" xml:space="preserve">
     <value>대기열 보기</value>
   </data>
   <data name="Collection_OpenProfile" xml:space="preserve">
-    <value>“{0}” 프로필 열기</value>
+    <value>모드팩 프로필 열기</value>
+  </data>
+  <data name="Collection_Use" xml:space="preserve">
+    <value>이 모드팩 사용</value>
+  </data>
+  <data name="Collection_NowUsing" xml:space="preserve">
+    <value>지금 “{0}” 프로필을 사용하고 있습니다.</value>
+  </data>
+  <data name="Collection_OnIn" xml:space="preserve">
+    <value>“{0}”에서 활성화됨</value>
+  </data>
+  <data name="Collection_OffIn" xml:space="preserve">
+    <value>“{0}”에서 비활성화됨</value>
   </data>
   <data name="Collection_ModsHere" xml:space="preserve">
-    <value>이 모음의 모드</value>
+    <value>이 모드팩의 모드</value>
   </data>
   <data name="Collection_SearchHere" xml:space="preserve">
-    <value>이 모음에서 검색</value>
+    <value>이 모드팩에서 검색</value>
   </data>
   <data name="Collection_NotDownloaded" xml:space="preserve">
     <value>다운로드 안 함</value>
@@ -4312,10 +4345,10 @@
     <value>사용할 수 없음</value>
   </data>
   <data name="Collection_NothingMatches" xml:space="preserve">
-    <value>이 모음에 일치하는 항목이 없습니다.</value>
+    <value>이 모드팩에 일치하는 항목이 없습니다.</value>
   </data>
   <data name="Collection_Reading" xml:space="preserve">
-    <value>모음 읽는 중: {0}/{1}</value>
+    <value>모드팩 읽는 중: {0}/{1}</value>
   </data>
   <data name="Collection_Downloading" xml:space="preserve">
     <value>다운로드 중: {1}개 중 {0}개 도착</value>
@@ -4323,8 +4356,32 @@
   <data name="Collection_Explains" xml:space="preserve">
     <value>다운로드하면 “{0}” 프로필을 만들어 선택하고, 이 모드들은 그 프로필에서만 활성화됩니다. 다른 프로필은 바뀌지 않습니다.</value>
   </data>
+  <data name="Collection_ToDownload" xml:space="preserve">
+    <value>다운로드할 항목: {0} · {1}.</value>
+  </data>
+  <data name="Collection_ToDownloadUnsized" xml:space="preserve">
+    <value>다운로드할 항목: {0}.</value>
+  </data>
+  <data name="Collection_YoursJoin" xml:space="preserve">
+    <value>이미 가지고 있는 {0}개는 다운로드 없이 활성화됩니다.</value>
+  </data>
+  <data name="Collection_YoursJoinOne" xml:space="preserve">
+    <value>이미 가지고 있는 1개는 다운로드 없이 활성화됩니다.</value>
+  </data>
+  <data name="Collection_NothingToDownload" xml:space="preserve">
+    <value>모드 {0}개를 이미 모두 가지고 있습니다. 전용 프로필에서 활성화되며 아무것도 다운로드하지 않습니다.</value>
+  </data>
+  <data name="Collection_Sizing" xml:space="preserve">
+    <value>크기 계산 중</value>
+  </data>
+  <data name="Collection_SizeUnknown" xml:space="preserve">
+    <value>크기를 계산하지 못했습니다. 버튼을 누르면 다시 시도합니다.</value>
+  </data>
   <data name="Collection_ActiveIn" xml:space="preserve">
     <value>“{2}”에서 {1}개 중 {0}개 활성화됨. 다른 프로필은 바뀌지 않습니다.</value>
+  </data>
+  <data name="Collection_MoreNotes" xml:space="preserve">
+    <value>알림 {0}개 더 보기</value>
   </data>
   <data name="Collection_NeedsReviewOne" xml:space="preserve">
     <value>모드 1개가 내 모드에서 결정을 기다립니다. 검토하거나 선택할 내용이 거기에 표시됩니다.</value>
@@ -4345,10 +4402,10 @@
     <value>모드 {0}개가 일시 정지되었습니다. “다운로드”에서 다시 시작하세요.</value>
   </data>
   <data name="Collection_NothingToInstallOne" xml:space="preserve">
-    <value>모드 1개에 FrogLock이 열 수 있는 파일이 없어 다운로드하지 않습니다.</value>
+    <value>모드 1개에 다운로드할 파일이 없습니다.</value>
   </data>
   <data name="Collection_NothingToInstall" xml:space="preserve">
-    <value>모드 {0}개에 FrogLock이 열 수 있는 파일이 없어 다운로드하지 않습니다.</value>
+    <value>모드 {0}개에 다운로드할 파일이 없습니다.</value>
   </data>
   <data name="Collection_HiddenNsfwOne" xml:space="preserve">
     <value>NSFW 모드 1개가 필터로 숨겨져 다운로드하지 않습니다.</value>
@@ -4372,7 +4429,7 @@
     <value>WiP 또는 제작자 검색</value>
   </data>
   <data name="Explore_SearchCollections" xml:space="preserve">
-    <value>컬렉션 검색</value>
+    <value>모드팩 검색</value>
   </data>
   <data name="Library_SearchYourMods" xml:space="preserve">
     <value>내 모드 또는 제작자 검색</value>
@@ -4518,23 +4575,8 @@
   <data name="Launch_SolveIt" xml:space="preserve">
     <value>해결하기</value>
   </data>
-  <data name="CollectionDownload_Title" xml:space="preserve">
-    <value>{0}을(를) 다운로드할까요?</value>
-  </data>
-  <data name="CollectionDownload_Reading" xml:space="preserve">
-    <value>이 컬렉션의 모드를 읽는 중…</value>
-  </data>
-  <data name="CollectionDownload_Summary" xml:space="preserve">
-    <value>모드 {0}개가 “{1}” 프로필에 들어갑니다({2}). 다른 프로필은 바뀌지 않습니다.</value>
-  </data>
-  <data name="CollectionDownload_Recommended" xml:space="preserve">
-    <value>여러 버전이 있는 모드: {0}. 각각 최신 버전을 씁니다.</value>
-  </data>
-  <data name="CollectionDownload_AlreadyHave" xml:space="preserve">
-    <value>이미 내 모드에 있어 다시 다운로드하지 않는 모드: {0}.</value>
-  </data>
   <data name="CollectionDownload_CannotOpen" xml:space="preserve">
-    <value>FrogLock이 열 수 없어 다운로드하지 않는 모드: {0}.</value>
+    <value>다운로드할 파일이 없는 모드: {0}.</value>
   </data>
   <data name="CollectionDownload_Unreadable" xml:space="preserve">
     <value>지금 GameBanana가 돌려주지 않은 모드: {0}. 나중에 “나머지 다운로드”로 다시 시도하세요.</value>
@@ -4542,23 +4584,8 @@
   <data name="CollectionDownload_Stale" xml:space="preserve">
     <value>6개월 동안 업데이트되지 않아 작동하지 않을 수 있는 모드: {0}.</value>
   </data>
-  <data name="CollectionDownload_ChooseVersions" xml:space="preserve">
-    <value>버전 선택</value>
-  </data>
-  <data name="CollectionDownload_Confirm" xml:space="preserve">
-    <value>모드 {0}개 다운로드</value>
-  </data>
-  <data name="CollectionDownload_File" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
-  <data name="CollectionDownload_FileWithDownloads" xml:space="preserve">
-    <value>{0} · {1} · 다운로드 {2}회</value>
-  </data>
-  <data name="CollectionDownload_VersionOf" xml:space="preserve">
-    <value>{0}의 버전</value>
-  </data>
   <data name="Downloads_FromCollection" xml:space="preserve">
-    <value>모음 “{0}”</value>
+    <value>모드팩 “{0}”</value>
   </data>
   <data name="Downloads_Queue" xml:space="preserve">
     <value>다음</value>
@@ -4600,7 +4627,7 @@
     <value>기록 지우기</value>
   </data>
   <data name="Downloads_OpenCollection" xml:space="preserve">
-    <value>모음 열기</value>
+    <value>모드팩 열기</value>
   </data>
   <data name="Downloads_CollectionProgress" xml:space="preserve">
     <value>모드 {1}개 중 {0}개</value>
@@ -5780,6 +5807,9 @@
   </data>
   <data name="Explore_SoundKeys" xml:space="preserve">
     <value>스페이스바: 듣기 또는 일시 중지.</value>
+  </data>
+  <data name="Explore_SoundKeysSwitch" xml:space="preserve">
+    <value>스페이스바: 활성화 또는 비활성화. Shift+스페이스바: 듣기 또는 일시 중지.</value>
   </data>
   <data name="Stats_MatchLine" xml:space="preserve">
     <value>{0} · {1} · 레벨 {2} · {3}</value>
@@ -7489,7 +7519,7 @@
     <value>저장 공간</value>
   </data>
   <data name="Settings_StorageWhat" xml:space="preserve">
-    <value>FrogLock이 컴퓨터에 보관하는 것입니다.</value>
+    <value>컴퓨터에 있는 모드와 FrogLock이 보관하는 것입니다.</value>
   </data>
   <data name="Settings_StorageNote" xml:space="preserve">
     <value>캐시를 지워도 라이브러리와 프로필은 그대로입니다.</value>
@@ -7608,12 +7638,6 @@
   <data name="Settings_TelemetryLine" xml:space="preserve">
     <value>FrogLock은 사용 데이터나 오류 데이터를 수집하지 않습니다.</value>
   </data>
-  <data name="Settings_StoreLine" xml:space="preserve">
-    <value>파일 {0}개. 캐시가 아니므로 여기서 지우지 않습니다.</value>
-  </data>
-  <data name="Settings_StoreLineOne" xml:space="preserve">
-    <value>파일 1개. 캐시가 아니므로 여기서 지우지 않습니다.</value>
-  </data>
   <data name="Settings_ThumbnailsLine" xml:space="preserve">
     <value>표시할 때 다시 요청합니다.</value>
   </data>
@@ -7652,15 +7676,6 @@
   </data>
   <data name="Settings_SummaryIsolation" xml:space="preserve">
     <value>격리 사용 불가 · 연결 {1}개 중 {0}개</value>
-  </data>
-  <data name="Settings_SummaryStorage" xml:space="preserve">
-    <value>모드와 캐시 {0}</value>
-  </data>
-  <data name="Settings_InModsAndCaches" xml:space="preserve">
-    <value>모드와 캐시</value>
-  </data>
-  <data name="Settings_StorageSpoken" xml:space="preserve">
-    <value>모드와 캐시 {0}: {1} {2}, {3} {4}, {5} {6}, {7} {8}.</value>
   </data>
   <data name="Settings_Clear" xml:space="preserve">
     <value>지우기</value>
@@ -7715,5 +7730,212 @@
   </data>
   <data name="Library_LookForANewVersion" xml:space="preserve">
     <value>새 버전 확인</value>
+  </data>
+  <data name="ModDetail_VideoNumber" xml:space="preserve">
+    <value>동영상 {0}/{1}</value>
+  </data>
+  <data name="ModDetail_PlayVideo" xml:space="preserve">
+    <value>재생</value>
+  </data>
+  <data name="ModDetail_OpeningVideo" xml:space="preserve">
+    <value>동영상을 여는 중…</value>
+  </data>
+  <data name="ModDetail_WatchOnYouTube" xml:space="preserve">
+    <value>YouTube에서 보기</value>
+  </data>
+  <data name="ModDetail_VideoPlayer" xml:space="preserve">
+    <value>YouTube 플레이어. 닫으려면 Esc를 누르세요.</value>
+  </data>
+  <data name="ModDetail_VideoFailed" xml:space="preserve">
+    <value>YouTube 플레이어가 열리지 않았습니다. 연결을 확인하거나 YouTube에서 동영상을 보세요.</value>
+  </data>
+  <data name="ModDetail_VideoNeedsWebView" xml:space="preserve">
+    <value>이 PC에는 동영상을 재생하는 Windows 구성 요소인 WebView2가 없습니다. YouTube에서 보세요.</value>
+  </data>
+  <data name="ModDetail_VideoIsSample" xml:space="preserve">
+    <value>예시 데이터입니다. 이 동영상은 YouTube에 없습니다.</value>
+  </data>
+  <data name="Failure_VideosConsentDenied" xml:space="preserve">
+    <value>YouTube 동영상을 허용하지 않았습니다. 설정 › 개인 정보 및 보안에서 허용하거나 YouTube에서 동영상을 보세요.</value>
+  </data>
+  <data name="Settings_FlowVideos" xml:space="preserve">
+    <value>YouTube 동영상</value>
+  </data>
+  <data name="Settings_FlowVideosLine" xml:space="preserve">
+    <value>모드 동영상의 미리보기 이미지와, 재생을 누르면 동영상입니다.</value>
+  </data>
+  <data name="Settings_FlowVideosWithdrawn" xml:space="preserve">
+    <value>철회됨. 모드의 동영상을 FrogLock에서 재생하지 않습니다.</value>
+  </data>
+  <data name="Settings_RequestVideosSends" xml:space="preserve">
+    <value>동영상이 있는 모드를 열면 미리보기 이미지의 주소입니다. 재생을 누르면 YouTube와 Google이 내 IP 주소, 어떤 동영상인지, 앱이 FrogLock이라는 사실을 받으며, 플레이어는 YouTube가 선택한 다른 Google 서버에도 연결합니다. 쿠키를 쓰지 않는 도메인을 사용하고, 플레이어가 저장한 데이터는 동영상을 닫으면 삭제됩니다.</value>
+  </data>
+  <data name="Settings_RequestVideosKeywords" xml:space="preserve">
+    <value>동영상 비디오 재생 플레이어 미리보기 이미지 예고편 네트워크 인터넷 권한 동의 videos youtube google play player network internet permission consent</value>
+  </data>
+  <data name="Activity_RecycleMods" xml:space="preserve">
+    <value>모드를 휴지통으로 이동</value>
+  </data>
+  <data name="Activity_FreeSpace" xml:space="preserve">
+    <value>삭제한 모드의 공간 확보</value>
+  </data>
+  <data name="Activity_FreeSpaceDetail" xml:space="preserve">
+    <value>더 이상 어떤 모드도 사용하지 않는 파일을 디스크에서 삭제합니다.</value>
+  </data>
+  <data name="Settings_SummaryStorage" xml:space="preserve">
+    <value>모드 {0}</value>
+  </data>
+  <data name="Settings_InMods" xml:space="preserve">
+    <value>모드 {0}개</value>
+  </data>
+  <data name="Settings_InOneMod" xml:space="preserve">
+    <value>모드 1개</value>
+  </data>
+  <data name="Settings_DownloadedMods" xml:space="preserve">
+    <value>다운로드한 모드</value>
+  </data>
+  <data name="Settings_DownloadedModsLine" xml:space="preserve">
+    <value>컴퓨터에 있는 모든 관리자의 모드와 삭제 방법입니다.</value>
+  </data>
+  <data name="Settings_DownloadedModsKeywords" xml:space="preserve">
+    <value>다운로드한 모드 삭제 모드 삭제 제거 공간 확보 디스크 저장소 휴지통 hideout deadlock mod manager dmm grimoire 정리 사용 안 하는 파일 space disk store collector unused files 모드의 바이트이며 각각 한 번만 저장됩니다 캐시가 아니므로 여기서 지우지 않습니다</value>
+  </data>
+  <data name="Settings_ModsByManager" xml:space="preserve">
+    <value>관리자별 모드</value>
+  </data>
+  <data name="Settings_CachesHeading" xml:space="preserve">
+    <value>FrogLock이 더 빠르게 동작하려고 보관하는 것</value>
+  </data>
+  <data name="Settings_OtherOrigin" xml:space="preserve">
+    <value>기타</value>
+  </data>
+  <data name="Settings_RemoveAll" xml:space="preserve">
+    <value>모두 삭제</value>
+  </data>
+  <data name="Settings_Remove" xml:space="preserve">
+    <value>삭제</value>
+  </data>
+  <data name="Settings_LookingForOthers" xml:space="preserve">
+    <value>다른 관리자의 모드를 찾는 중…</value>
+  </data>
+  <data name="Settings_NoDownloadedMods" xml:space="preserve">
+    <value>다운로드한 모드가 없습니다.</value>
+  </data>
+  <data name="Settings_ModsInGame" xml:space="preserve">
+    <value>게임 내 {0}개</value>
+  </data>
+  <data name="Settings_Leftovers" xml:space="preserve">
+    <value>이미 제거한 버전과 모드 {0}</value>
+  </data>
+  <data name="Settings_NotLoaded" xml:space="preserve">
+    <value>불러오지 않음</value>
+  </data>
+  <data name="Settings_AlsoIn" xml:space="preserve">
+    <value>{0}에도 있음</value>
+  </data>
+  <data name="Settings_AlsoUsedBy" xml:space="preserve">
+    <value>{0}에서도 사용</value>
+  </data>
+  <data name="Settings_Removing" xml:space="preserve">
+    <value>삭제 중… {0}/{1}</value>
+  </data>
+  <data name="Settings_RemovingLeftovers" xml:space="preserve">
+    <value>공간을 확보하는 중…</value>
+  </data>
+  <data name="Settings_CloseDeadlockToRemove" xml:space="preserve">
+    <value>삭제하려면 Deadlock을 닫으세요.</value>
+  </data>
+  <data name="Settings_CannotRemoveOthers" xml:space="preserve">
+    <value>FrogLock이 지금은 삭제할 수 없습니다.</value>
+  </data>
+  <data name="Settings_OthersNoInstallation" xml:space="preserve">
+    <value>Deadlock을 찾지 못해 다른 관리자의 모드를 확인할 수 없습니다.</value>
+  </data>
+  <data name="Settings_OthersNeedIsolation" xml:space="preserve">
+    <value>다른 관리자의 모드는 표시되지 않습니다. FrogLock은 격리된 프로세스에서만 그 데이터를 읽는데, 지금은 사용할 수 없습니다.</value>
+  </data>
+  <data name="Settings_OthersNotReadable" xml:space="preserve">
+    <value>FrogLock이 게임 폴더를 읽지 못해 다른 관리자의 모드를 표시하지 않습니다. 내 모드는 그대로 있습니다.</value>
+  </data>
+  <data name="Settings_ManagerNotRead" xml:space="preserve">
+    <value>FrogLock이 {0}의 데이터를 이해하지 못합니다. 일부 모드는 기타에 표시될 수 있습니다.</value>
+  </data>
+  <data name="Settings_GoToGame" xml:space="preserve">
+    <value>설정 › 게임으로 이동</value>
+  </data>
+  <data name="Settings_RemovedNone" xml:space="preserve">
+    <value>삭제된 모드가 없습니다.</value>
+  </data>
+  <data name="Settings_RemovedOne" xml:space="preserve">
+    <value>모드 1개를 삭제했습니다.</value>
+  </data>
+  <data name="Settings_Removed" xml:space="preserve">
+    <value>모드 {0}개를 삭제했습니다.</value>
+  </data>
+  <data name="Settings_FreedNow" xml:space="preserve">
+    <value>{0}를 확보했습니다.</value>
+  </data>
+  <data name="Settings_FreedLater" xml:space="preserve">
+    <value>{0}는 게임에서 빠질 때 확보됩니다.</value>
+  </data>
+  <data name="Settings_InRecycleBin" xml:space="preserve">
+    <value>{0}는 휴지통에 있습니다. 비우면 그 공간을 되찾습니다.</value>
+  </data>
+  <data name="Settings_KeptOne" xml:space="preserve">
+    <value>파일 1개가 그대로 있습니다. 변경되었거나 사용 중이거나 휴지통에 들어가지 않습니다.</value>
+  </data>
+  <data name="Settings_Kept" xml:space="preserve">
+    <value>파일 {0}개가 그대로 있습니다. 변경되었거나 사용 중이거나 휴지통에 들어가지 않습니다.</value>
+  </data>
+  <data name="Settings_RemovalStopped" xml:space="preserve">
+    <value>중지했습니다. 남은 모드는 그대로 있습니다.</value>
+  </data>
+  <data name="Settings_NothingToFree" xml:space="preserve">
+    <value>확보할 공간이 없었습니다.</value>
+  </data>
+  <data name="Settings_RemoveModsTitle" xml:space="preserve">
+    <value>모드 {0}개를 삭제할까요?</value>
+  </data>
+  <data name="Settings_RemoveModTitle" xml:space="preserve">
+    <value>“{0}”을(를) 삭제할까요?</value>
+  </data>
+  <data name="Settings_RemoveLeftoversTitle" xml:space="preserve">
+    <value>더 이상 사용하지 않는 것을 삭제할까요?</value>
+  </data>
+  <data name="Settings_RemoveMods" xml:space="preserve">
+    <value>모드 {0}개 삭제</value>
+  </data>
+  <data name="Settings_RemoveOwnFate" xml:space="preserve">
+    <value>지금 삭제되며 프로필과 게임에서 빠집니다.</value>
+  </data>
+  <data name="Settings_RemoveOwnGameOpen" xml:space="preserve">
+    <value>프로필에서는 지금 빠집니다. Deadlock을 닫으면 게임에서도 빠지고 삭제됩니다.</value>
+  </data>
+  <data name="Settings_RemoveManagerFate" xml:space="preserve">
+    <value>휴지통으로 이동합니다. {0} 목록에는 계속 표시될 수 있습니다.</value>
+  </data>
+  <data name="Settings_RemoveLooseFate" xml:space="preserve">
+    <value>휴지통으로 이동합니다. FrogLock은 출처를 모르므로 다시 다운로드할 곳을 찾지 못할 수 있습니다.</value>
+  </data>
+  <data name="Settings_RemoveLocalOne" xml:space="preserve">
+    <value>FrogLock 모드 중 1개는 컴퓨터의 파일에서 추가되어 FrogLock이 다시 다운로드할 수 없습니다.</value>
+  </data>
+  <data name="Settings_RemoveLocal" xml:space="preserve">
+    <value>FrogLock 모드 중 {0}개는 컴퓨터의 파일에서 추가되어 FrogLock이 다시 다운로드할 수 없습니다.</value>
+  </data>
+  <data name="Settings_RemoveShared" xml:space="preserve">
+    <value>{0}도 이 파일 중 일부를 사용하므로 함께 잃게 됩니다.</value>
+  </data>
+  <data name="Settings_RemovePlayAgain" xml:space="preserve">
+    <value>{0}의 모드로 다시 플레이하려면 그 앱을 열고 거기서 모드를 활성화하세요.</value>
+  </data>
+  <data name="Settings_RemoveCloseManager" xml:space="preserve">
+    <value>{0}이(가) 열려 있으면 먼저 닫으세요.</value>
+  </data>
+  <data name="Settings_RemoveOwnNotAllowed" xml:space="preserve">
+    <value>프로필에서는 지금 빠집니다. FrogLock이 게임을 변경할 수 있게 되면 게임에서도 빠지고 삭제됩니다.</value>
+  </data>
+  <data name="Settings_RemoveLeftoversFate" xml:space="preserve">
+    <value>지금 삭제됩니다.</value>
   </data>
 </root>

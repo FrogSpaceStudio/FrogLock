@@ -100,14 +100,22 @@
       <Setter Property="VerticalAlignment" Value="Top" />
       <Setter Property="Margin" Value="{DynamicResource MediaPlateMargin}" />
     </Style>
+    <Style Selector="TextBlock.card-title">
+      <Setter Property="FontWeight" Value="ExtraBold" />
+    </Style>
     <Style Selector="TextBlock.card-line">
       <Setter Property="TextTrimming" Value="CharacterEllipsis" />
       <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
       <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
+    <Style Selector="TextBlock.card-line.lean">
+      <Setter Property="FontStyle" Value="{DynamicResource StatsLeanStyle}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    </Style>
     <Style Selector="TextBlock.card-figure">
-      <Setter Property="FontFamily" Value="{StaticResource MonoFamily}" />
-      <Setter Property="FontSize" Value="{DynamicResource FontSizeMono}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeMeta}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="FontFeatures" Value="tnum" />
       <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
       <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
@@ -134,6 +142,17 @@
     </Style>
     <Style Selector="Button.card-download:pointerover Viewbox.glyph > Path">
       <Setter Property="Stroke" Value="{DynamicResource OnAccentBrush}" />
+    </Style>
+    <Style Selector="CheckBox.card-switch">
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+      <Setter Property="Margin" Value="{DynamicResource CardSwitchMargin}" />
+    </Style>
+    <Style Selector="Border.mod-frame.off Panel.media > controls|ImageSlot[HasImage=True]">
+      <Setter Property="Opacity" Value="{DynamicResource DimmedOpacity}" />
+    </Style>
+    <Style Selector="Border.mod-frame.off TextBlock.card-title">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
     </Style>
     <Style Selector="ListBox#CardList.switching">
       <Setter Property="Opacity" Value="{DynamicResource DimmedOpacity}" />
@@ -194,7 +213,7 @@
                         CommandParameter="{Binding}"
                         AutomationProperties.Name="{Binding AccessibleName}"
                         AutomationProperties.HelpText="{Binding SoundKeys}">
-                  <Border Classes="card mod-frame">
+                  <Border Classes="card mod-frame" Classes.off="{Binding IsOff}">
                     <StackPanel>
                       <Panel Classes="media" AutomationProperties.AccessibilityView="Raw">
                         <controls:ImageSlot Source="{Binding Thumbnail}" Ratio="{StaticResource CardMediaRatio}">
@@ -220,7 +239,7 @@
                       <StackPanel Margin="{DynamicResource CardBodyPadding}">
                         <TextBlock Classes="card-title" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space2}">
-                          <TextBlock Classes="meta card-line" Text="{Binding ByLine}" />
+                          <TextBlock Classes="meta card-line" Classes.lean="{Binding !IsConcealed}" Text="{Binding ByLine}" />
                           <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="{DynamicResource Space1}" IsVisible="{Binding HasDownloads}">
                             <Viewbox Classes="glyph small">
                               <Path Data="{DynamicResource IconTrayDown}" />
@@ -239,11 +258,15 @@
                                 </Viewbox>
                                 <controls:ImageSlot Name="TagHead" Source="{Binding HeroIcon}" />
                               </Panel>
+                              <Viewbox Classes="glyph brand" DockPanel.Dock="Left" Margin="{DynamicResource CardTagHeadGap}" IsVisible="{Binding !IsHeroTag}">
+                                <Path Data="{Binding KindTag, Converter={x:Static explore:KindIcon.Of}}" />
+                              </Viewbox>
                               <TextBlock Text="{Binding TagText}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
                             </DockPanel>
                           </Border>
                           <Panel Grid.Column="1">
                             <Panel Width="{DynamicResource ControlHeight}" IsVisible="{Binding ShowsDownload}" />
+                            <Panel Width="{DynamicResource SwitchWidth}" IsVisible="{Binding ShowsSwitch}" />
                             <Border Classes="card-state" Classes.active="{Binding IsActive}" IsVisible="{Binding ShowsState}">
                               <controls:StatusPill Kind="{Binding StateKind}" Text="{Binding StateText}" />
                             </Border>
@@ -293,6 +316,11 @@
                     <Path Data="{DynamicResource IconTrayDown}" />
                   </Viewbox>
                 </Button>
+                <CheckBox Classes="card-switch" Theme="{DynamicResource Switch}" Focusable="False"
+                          IsVisible="{Binding ShowsSwitch}"
+                          IsChecked="{Binding IsOn}"
+                          IsEnabled="{Binding CanSwitch}"
+                          AutomationProperties.Name="{Binding SwitchAccessibleName}" />
               </Panel>
             </DataTemplate>
           </ItemsControl.ItemTemplate>

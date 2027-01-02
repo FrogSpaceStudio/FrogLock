@@ -10,18 +10,23 @@ using FrogLock.Core.Operations;
 using FrogLock.Core.Profiles;
 using FrogLock.Core.Settings;
 using FrogLock.Desktop.Controls;
+using FrogLock.Desktop.Features.Library;
 using FrogLock.Desktop.Features.ModFiles;
+using FrogLock.Desktop.Features.PlanReview;
 using FrogLock.Desktop.Features.Profiles;
+using FrogLock.Desktop.Features.Stats;
 using FrogLock.Desktop.Localization;
 using FrogLock.Desktop.Navigation;
 using FrogLock.Desktop.Shell;
+using Microsoft.Extensions.Logging;
 
 namespace FrogLock.Desktop.Features.Explore;
 
 public sealed partial class CollectionViewModel(ProviderItemId collection, ReadCollectionItems read, GetCategories categories, GetCardFacts facts,
     CollectionInstalls installs, IProfileStore profiles, CurrentSettings settings, AppState state, InstallationState installations,
-    INavigator navigator, Overlays overlays, OperationQueue queue, CatalogAccess access, DownloadRecommended download, RequestThumbnail? thumbnails = null,
-    GetCollectionCover? covers = null, SoundPlayer? sounds = null) : ScreenViewModel
+    INavigator navigator, Overlays overlays, OperationQueue queue, CatalogAccess access, DownloadRecommended download, ChooseProfile choose, ApplyChosen apply,
+    SwitchMod switchMod, TimeProvider time, ILogger<CollectionViewModel> logger,
+    RequestThumbnail? thumbnails = null, GetCollectionCover? covers = null, SoundPlayer? sounds = null) : ScreenViewModel
 {
     private readonly ObservableCollection<CollectionTab> _tabs =
         [new(CollectionShow.All), new(CollectionShow.NotDownloaded), new(CollectionShow.InMyMods)];
@@ -31,10 +36,17 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
     private Profile? _profile;
 
     private readonly Dictionary<CatalogCard, CardState> _places = new(ReferenceEqualityComparer.Instance);
+
+    private readonly Dictionary<Guid, (bool On, int Press)> _asked = [];
+    private int _presses;
     private CatalogItem? _item;
-    private bool _startWhenRead;
     private AdultContentPolicy _policy;
     private CancellationToken _loads;
+
+    private CollectionPlan? _plan;
+    private DateTimeOffset _planAt;
+
+    private bool _planFailed;
 
     public ObservableCollection<CatalogCard> Cards { get; } = [];
 
@@ -58,7 +70,7 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
     public partial string Name { get; private set; } = "";
 
     [ObservableProperty]
-    public partial string Kicker { get; private set; } = "";
+    public partial RichText? ByLine { get; private set; }
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(DownloadCommand))]
@@ -72,7 +84,22 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
     public partial string? Failure { get; private set; }
 
     [ObservableProperty]
+    public partial string? PressNotice { get; private set; }
+
+    [ObservableProperty]
     public partial string ActionText { get; private set; } = Strings.Collection_Download;
+
+    [ObservableProperty]
+    public partial string? ActionNote { get; private set; }
+
+    [ObservableProperty]
+    public partial string? SizeText { get; private set; }
+
+    [ObservableProperty]
+    public partial bool IsSizing { get; private set; }
+
+    [ObservableProperty]
+    public partial bool IsPreparing { get; private set; }
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(DownloadCommand))]
@@ -97,20 +124,28 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
     [ObservableProperty]
     public partial IReadOnlyList<CollectionFigure> Figures { get; private set; } = [];
 
-    [ObservableProperty]
-    public partial string? CountText { get; private set; }
+    public string OpenProfileText { get; } = Strings.Collection_OpenProfile;
 
-    [ObservableProperty]
-    public partial string? InMyModsText { get; private set; }
+    public string? ProfileText => _profile is { } profile ? Localized.Format(Strings.Library_InProfile, profile.Name) : null;
 
-    [ObservableProperty]
-    public partial string OpenProfileText { get; private set; } = "";
+    public string InUseText => $"{Strings.Profiles_InUse}. {ProfileText}";
 
     [ObservableProperty]
     public partial string Explanation { get; private set; } = "";
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShownNotes), nameof(FoldsNotes), nameof(NotesToggleText))]
     public partial IReadOnlyList<string> Notes { get; private set; } = [];
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShownNotes), nameof(NotesToggleText))]
+    public partial bool IsNotesOpen { get; set; }
+
+    public bool FoldsNotes => Notes.Count > 3;
+
+    public IReadOnlyList<string> ShownNotes => FoldsNotes && !IsNotesOpen ? [.. Notes.Take(2)] : Notes;
+
+    public string NotesToggleText => IsNotesOpen ? Strings.Config_SeeFewer : Localized.Format(Strings.Collection_MoreNotes, Formats.Count(Notes.Count - 2));
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(PageAddress))]
@@ -124,11 +159,25 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
 
     public bool ShowsReceipt => IsRead && _profile is not null && _wanted.Count > 0;
 
-    public bool ShowsCounts => IsRead && _wanted.Count > 0 && !ShowsReceipt;
+    public bool ShowsExplanation => IsRead && _profile is null && _wanted.Count > 0 && !IsSizing;
 
-    public bool ShowsDownload => IsRead ? HasPending && (_profile is null || ProgressText is null) : _profile is null;
+    public double ScrollOffset { get; set; }
 
-    public bool ShowsOrigin => !ShowsReceipt && access.PageOf(collection) is not null;
+    public (CatalogCard Card, int At)? LastOpened { get; set; }
+
+    public bool ShowsDownload => IsRead ? HasPending && (_profile is null || (IsInUse && !ShowsBar)) : _profile is null;
+
+    public bool IsInUse => _profile is { } profile && state.Snapshot.Chosen?.Id == profile.Id;
+
+    public bool ShowsUse => IsRead && _profile is not null && !IsInUse && !ShowsBar;
+
+    public bool ShowsRestBelow => ShowsUse && HasPending;
+
+    public bool ShowsInUse => IsRead && IsInUse && !HasPending && !ShowsBar;
+
+    public bool ShowsBar => ProgressText is not null;
+
+    public bool ShowsOrigin => access.PageOf(collection) is not null;
 
     public bool HasNoMatches => IsRead && _wanted.Count > 0 && Shown.Count == 0;
 
@@ -138,7 +187,13 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
 
     internal Task Loading { get; private set; } = Task.CompletedTask;
 
+    internal Task Sizing { get; private set; } = Task.CompletedTask;
+
+    internal TimeSpan PlanFresh { get; set; } = TimeSpan.FromMinutes(10);
+
     internal Task Starting { get; private set; } = Task.CompletedTask;
+
+    internal Task Switching { get; private set; } = Task.CompletedTask;
 
     private int Unsupported { get; set; }
 
@@ -150,7 +205,7 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
         _item = item;
         Name = item.Name;
         Initials = Formats.Initials(item.Name);
-        Kicker = item.Author is { } author ? Localized.Format(Strings.Collection_Kicker, author) : Strings.Explore_CollectionTag;
+        ByLine = item.Author is { } author ? RichText.Format(Strings.Collection_By, author) : null;
         ShowCover();
         ShowProgress(ReadOwn());
     }
@@ -161,19 +216,19 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
         Cover = seen ? Cover ?? CatalogCard.CoverOf(_item!, thumbnails, covers) : null;
     }
 
-    public void StartWhenRead()
-    {
-        _startWhenRead = true;
-        StartIfAsked();
-    }
-
     protected override void OnActivated(CancellationToken loads)
     {
         _loads = loads;
+        PressNotice = null;
         state.PropertyChanged += OnStateChanged;
         installations.PropertyChanged += OnInstallationChanged;
         installs.Changed += OnInstallsChanged;
         queue.ProgressChanged += OnProgress;
+        foreach (var card in Cards)
+        {
+            Listen(card);
+        }
+
         if (Failure is not null || settings.Get(SettingsRegistry.AdultContent) != _policy || IsReading)
         {
             Loading = LoadAsync(loads);
@@ -191,18 +246,27 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
         installations.PropertyChanged -= OnInstallationChanged;
         installs.Changed -= OnInstallsChanged;
         queue.ProgressChanged -= OnProgress;
+        foreach (var card in Cards)
+        {
+            card.Switched -= OnSwitched;
+        }
+
         sounds?.Stop();
-        _startWhenRead = false;
+        IsSizing = false;
     }
 
     [RelayCommand]
     private void Back() => navigator.Leave();
 
     [RelayCommand]
-    private void Retry() => Loading = LoadAsync(CancellationToken.None);
+    private void Retry() => Loading = LoadAsync(_loads);
 
     [RelayCommand]
-    private void Open(CatalogCard card) => navigator.NavigateTo(new ModDetailRoute(card.Item.Id));
+    private void Open(CatalogCard card)
+    {
+        LastOpened = (card, Shown.IndexOf(card));
+        navigator.NavigateTo(new ModDetailRoute(card.Item.Id));
+    }
 
     [RelayCommand(AllowConcurrentExecutions = true)]
     private Task PlayAsync(CatalogCard card) => sounds?.ToggleAsync(card) ?? Task.CompletedTask;
@@ -210,11 +274,44 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
     [RelayCommand(AllowConcurrentExecutions = true)]
     private async Task DownloadOneAsync(CatalogCard card)
     {
-        if (!await download.ExecuteAsync(card, _loads))
+        var isAsked = _profile is not null && _item is { } item ? await AddAsync(item, card) : await download.ExecuteAsync(card, _loads);
+        if (!isAsked)
         {
-            navigator.NavigateTo(new ModDetailRoute(card.Item.Id));
+            Open(card);
+            return;
+        }
+
+        PressNotice = null;
+    }
+
+    private async Task<bool> AddAsync(CatalogItem item, CatalogCard card)
+    {
+        if (card.IsAsked)
+        {
+            return true;
+        }
+
+        var visit = _loads;
+        card.IsAsked = true;
+        try
+        {
+            return await installs.AddAsync(item, card.Item, visit) is null;
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            AddFailedLog(logger, exception, card.Item.Id);
+            return visit.IsCancellationRequested;
+        }
+        finally
+        {
+            card.IsAsked = false;
         }
     }
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "No se pudo pedir {Item} para el perfil de su modpack")]
+    private static partial void AddFailedLog(ILogger logger, Exception exception, ProviderItemId item);
 
     [RelayCommand]
     private void ViewQueue() => navigator.NavigateTo(new ActivityRoute());
@@ -226,6 +323,36 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
         {
             navigator.NavigateTo(new ProfilesRoute());
             (navigator.Current as ProfilesViewModel)?.Reveal(profile.Id);
+        }
+    }
+
+    [RelayCommand]
+    private async Task UseAsync()
+    {
+        if (_profile is not { } profile)
+        {
+            return;
+        }
+
+        bool applying;
+        try
+        {
+            await choose.ExecuteAsync(profile.Id, CancellationToken.None);
+            applying = await apply.RequestAsync();
+        }
+        catch (ProfileNotFoundException exception)
+        {
+            PressNotice = FailureTexts.Of(exception);
+            Update();
+            return;
+        }
+
+        PressNotice = null;
+        state.Refresh();
+        await state.Refreshing;
+        if (!applying)
+        {
+            overlays.Open(installations.NeedsWritePermission ? new WritePermissionRoute() : new PlanReviewRoute());
         }
     }
 
@@ -245,32 +372,111 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
     [RelayCommand(CanExecute = nameof(CanDownload))]
     private Task DownloadAsync() => Starting = StartAsync();
 
-    private bool CanDownload() => IsRead && HasPending && ProgressText is null && installations.Selected is not null;
+    private bool CanDownload() => IsRead && HasPending && ProgressText is null && installations.Selected is not null
+        && (_profile is not null || _plan is not null || _planFailed);
 
-    private Task StartAsync()
+    private async Task StartAsync()
     {
-        if (_item is { } item)
+        if (_item is not { } item)
         {
-            overlays.Open(new CollectionDownloadRoute(item, Pending()));
+            return;
         }
 
-        return Task.CompletedTask;
-    }
-
-    private void StartIfAsked()
-    {
-        if (_startWhenRead && DownloadCommand.CanExecute(null))
+        try
         {
-            _startWhenRead = false;
-            DownloadCommand.Execute(null);
+            var plan = _profile is null && _plan is { } read && IsReusable(read) ? read : await PrepareAsync();
+            PressNotice = await installs.ExecuteAsync(item, plan, new Dictionary<ProviderItemId, DownloadableFile>(), CancellationToken.None);
+        }
+        catch (CatalogUnavailableException exception)
+        {
+            PressNotice = FailureTexts.Of(exception);
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            StartFailedLog(logger, exception, collection);
+            PressNotice = FailureTexts.Of(exception);
         }
     }
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "No se pudo poner a descargar el modpack {Collection}")]
+    private static partial void StartFailedLog(ILogger logger, Exception exception, ProviderItemId collection);
+
+    private bool IsReusable(CollectionPlan plan) =>
+        time.GetUtcNow() - _planAt < PlanFresh && !plan.Mods.Any(mod => mod.State == CollectionModState.Unreadable);
+
+    private async Task<CollectionPlan> PrepareAsync()
+    {
+        var isWhole = _profile is null;
+        IsPreparing = true;
+        ShowProgress(ReadOwn());
+        try
+        {
+            var plan = await installs.PlanAsync(Pending(), CancellationToken.None);
+            if (isWhole)
+            {
+                Keep(plan);
+            }
+
+            return plan;
+        }
+        finally
+        {
+            IsPreparing = false;
+            _planFailed |= isWhole && _plan is null;
+            ShowProgress(ReadOwn());
+        }
+    }
+
+    private void Size()
+    {
+        if (IsActive && IsRead && _profile is null && _wanted.Count > 0 && _plan is null && !_planFailed && !IsSizing && !IsPreparing)
+        {
+            Sizing = SizeAsync(_loads);
+        }
+    }
+
+    private async Task SizeAsync(CancellationToken cancellationToken)
+    {
+        IsSizing = true;
+        CollectionPlan? plan = null;
+        try
+        {
+            ShowProgress(ReadOwn());
+            plan = await installs.PlanAsync(Pending(), cancellationToken);
+        }
+        catch (Exception exception) when (exception is OperationCanceledException or CatalogUnavailableException)
+        {
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            SizeFailedLog(logger, exception, collection);
+        }
+
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return;
+        }
+
+        Keep(plan);
+        IsSizing = false;
+        ShowProgress(ReadOwn());
+    }
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "No se pudo calcular cuánto ocupa el modpack {Collection}")]
+    private static partial void SizeFailedLog(ILogger logger, Exception exception, ProviderItemId collection);
+
+    private void Keep(CollectionPlan? plan) => (_plan, _planAt, _planFailed) = (plan, time.GetUtcNow(), plan is null);
 
     private async Task LoadAsync(CancellationToken cancellationToken)
     {
         IsReading = true;
         Failure = null;
         _policy = settings.Get(SettingsRegistry.AdultContent);
+        (_plan, _planFailed) = (null, false);
         ShowProgress(ReadOwn());
         try
         {
@@ -282,7 +488,7 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
             IsReading = false;
             ReadingText = null;
             ShowProgress(own);
-            StartIfAsked();
+            Size();
             await ShowFactsAsync(tree, cancellationToken);
         }
         catch (OperationCanceledException)
@@ -319,8 +525,10 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
             }
 
             var card = new CatalogCard(item, index, concealed, thumbnails, tree: tree);
+            Listen(card);
             if (index < Cards.Count)
             {
+                Cards[index].Switched -= OnSwitched;
                 Cards[index] = card;
             }
             else
@@ -331,6 +539,7 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
 
         while (Cards.Count > _wanted.Count)
         {
+            Cards[^1].Switched -= OnSwitched;
             Cards.RemoveAt(Cards.Count - 1);
         }
 
@@ -381,15 +590,73 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
     {
         var own = ReadOwn();
         Mark(own);
+        if (_plan is { } plan && IsOutdated(plan))
+        {
+            _plan = null;
+        }
+
         ShowProgress(own);
+        Size();
     }
 
     private void Mark(OwnProfile own)
     {
         CardStates.Mark(Cards, state.Snapshot, own.Entries, installs.HoldsOf(collection));
         download.Mark(Cards);
+        ShowSwitches(own);
         Place(own);
         Arrange();
+    }
+
+    private void ShowSwitches(OwnProfile own)
+    {
+        var snapshot = state.Snapshot;
+        var entries = snapshot.Entries.ToLookup(entry => entry.Release?.Item);
+        foreach (var card in Cards)
+        {
+            if (own.Profile is { } profile && card.State is CardState.InLibrary or CardState.Active
+                && entries[card.Item.Id].FirstOrDefault() is { } entry && !own.Global.Contains(entry.Id))
+            {
+                var on = _asked.TryGetValue(entry.Id, out var asked) ? asked.On : own.Draft.Contains(entry.Id);
+                card.ShowSwitch(on, on || snapshot.Facts.GetValueOrDefault(entry.Id)?.CannotChoose is null, profile.Name);
+            }
+            else
+            {
+                card.ShowSwitch(null, can: false, profile: null);
+            }
+        }
+    }
+
+    private void Listen(CatalogCard card)
+    {
+        card.Switched -= OnSwitched;
+        card.Switched += OnSwitched;
+    }
+
+    private void OnSwitched(CatalogCard card, bool on) => Switching = SwitchAsync(card, on);
+
+    private async Task SwitchAsync(CatalogCard card, bool on)
+    {
+        if (_profile is not { } profile || state.Snapshot.Entries.FirstOrDefault(entry => entry.Release?.Item == card.Item.Id) is not { } entry)
+        {
+            card.Revert(!on);
+            return;
+        }
+
+        var press = ++_presses;
+        _asked[entry.Id] = (on, press);
+        var result = await switchMod.ExecuteAsync(entry.Id, on, profile.Id);
+        PressNotice = result.Notice;
+        if (_asked[entry.Id].Press != press)
+        {
+            return;
+        }
+
+        _asked.Remove(entry.Id);
+        if (!result.IsSaved && card.ShowsSwitch)
+        {
+            card.Revert(!on);
+        }
     }
 
     private void Place(OwnProfile own)
@@ -425,6 +692,8 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
 
     private CardState PlaceOf(CatalogCard card) => _places.GetValueOrDefault(card, card.State);
 
+    private bool IsOwned(CatalogCard card) => PlaceOf(card) is CardState.InLibrary or CardState.Active or CardState.NeedsReview;
+
     private void Arrange()
     {
         var term = Filter.Trim();
@@ -459,8 +728,8 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
 
     private OwnProfile ReadOwn() =>
         profiles.OfCollection(collection) is { } profile
-            ? new(profile, profiles.GlobalLayer().Entries.Concat(profiles.Draft(profile.Id).Entries).ToHashSet())
-            : new(null, new HashSet<Guid>());
+            ? new(profile, profiles.Draft(profile.Id).Entries.ToHashSet(), profiles.GlobalLayer().Entries.ToHashSet())
+            : new(null, new HashSet<Guid>(), new HashSet<Guid>());
 
     private List<CatalogItem> Pending() =>
         [.. _wanted.Where((_, at) => _profile is null ? PlaceOf(Cards[at]) != CardState.Unavailable : PlaceOf(Cards[at]) is CardState.None or CardState.Failed)];
@@ -483,38 +752,94 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
         var tally = CollectionTally.Of(Cards.Select(PlaceOf).Select((place, at) => place == CardState.None && onTheirWay.Contains(Cards[at].Item.Id) ? CardState.Queued : place));
         var total = tally.Total(starting);
         var pending = Pending().Count;
-        var toDownload = profile is null
-            ? _wanted.Where((_, at) => PlaceOf(Cards[at]) is not (CardState.Unavailable or CardState.InLibrary or CardState.Active or CardState.NeedsReview)).Count()
-            : pending;
         Tally = IsRead ? tally : CollectionTally.Of([]);
         ArrivedFraction = IsRead && total > 0 ? (double)tally.Arrived / total : 0;
         HasPending = pending > 0;
         ProgressText = moving && IsRead ? Localized.Format(Strings.Collection_Downloading, tally.Arrived, total) : null;
-        ActionText = !IsRead ? Strings.Collection_Download
-            : profile is not null ? Localized.Format(Strings.Collection_DownloadRest, pending)
-            : toDownload <= 1 ? Strings.Collection_Download
-            : Localized.Format(Strings.Collection_DownloadAll, Formats.Count(toDownload));
+        ActionText = IsPreparing ? Strings.Activity_Preparing
+            : IsRead && profile is not null ? Localized.Format(Strings.Collection_DownloadRest, pending)
+            : Strings.Collection_Download;
+        var plan = IsRead && profile is null ? LeftOf(_plan) : null;
+        SizeText = plan is null || (!plan.ToDownload.Any() && plan.Mods.Any(mod => mod.State == CollectionModState.Unreadable)) ? null : Formats.Size(plan.Bytes());
+        var activeIn = IsRead && profile is not null ? Localized.Format(Strings.Collection_ActiveIn, tally.Active, _wanted.Count, profile.Name) : null;
+        ActionNote = !IsRead || ShowsBar ? null
+            : profile is null ? NoteOf(plan, tally.Arrived)
+            : IsInUse ? activeIn
+            : state.Snapshot.Chosen is { } chosen ? Localized.Format(Strings.Collection_NowUsing, chosen.Name)
+            : null;
         var waiting = profile is null ? 0 : Waiting();
         var isReady = ShowsReceipt && !moving && pending == 0 && tally is { Moving: 0, Active: > 0 } && tally.Active == tally.Wanted - tally.Unavailable
             && waiting == 0;
         StatusKind = isReady ? StatusKind.Prepared : StatusKind.InProgress;
         StatusText = ProgressText ?? (isReady ? Strings.Collection_Ready : null);
-        Explanation = profile is null ? Localized.Format(Strings.Collection_Explains, Name)
-            : IsRead ? Localized.Format(Strings.Collection_ActiveIn, tally.Active, _wanted.Count, profile.Name)
-            : "";
-        OpenProfileText = profile is null ? "" : Localized.Format(Strings.Collection_OpenProfile, profile.Name);
-        CountText = _wanted.Count == 1 ? Strings.Explore_ItemCountOne : Localized.Format(Strings.Explore_ItemCount, Formats.Count(_wanted.Count));
-        InMyModsText = Localized.Format(Strings.Collection_InMyModsCount, Formats.Count(tally.Arrived));
+        Explanation = profile is null ? Localized.Format(Strings.Collection_Explains, Name) : activeIn ?? "";
         ShowFigures(tally);
-        ShowNotes(tally, waiting, Cards.Count(card => PlaceOf(card) == CardState.Paused), canAskAgain: !moving);
+        ShowNotes(tally, waiting, Cards.Count(card => PlaceOf(card) == CardState.Paused), canAskAgain: !moving, plan);
         ShowTabs();
         OnPropertyChanged(nameof(IsEmpty));
         OnPropertyChanged(nameof(ShowsReceipt));
-        OnPropertyChanged(nameof(ShowsCounts));
+        OnPropertyChanged(nameof(ShowsExplanation));
         OnPropertyChanged(nameof(ShowsDownload));
+        OnPropertyChanged(nameof(IsInUse));
+        OnPropertyChanged(nameof(ShowsUse));
+        OnPropertyChanged(nameof(ShowsRestBelow));
+        OnPropertyChanged(nameof(ShowsInUse));
+        OnPropertyChanged(nameof(ShowsBar));
+        OnPropertyChanged(nameof(ProfileText));
+        OnPropertyChanged(nameof(InUseText));
         OnPropertyChanged(nameof(ShowsOrigin));
         OnPropertyChanged(nameof(HasNoMatches));
         DownloadCommand.NotifyCanExecuteChanged();
+    }
+
+    private bool IsOutdated(CollectionPlan plan)
+    {
+        var missing = Cards.Where(card => !IsOwned(card)).Select(card => card.Item.Id).ToHashSet();
+        return plan.Mods.Any(mod => mod.State == CollectionModState.InLibrary && missing.Contains(mod.Item.Id));
+    }
+
+    private CollectionPlan? LeftOf(CollectionPlan? plan)
+    {
+        if (plan is null)
+        {
+            return null;
+        }
+
+        var owned = Cards.Where(IsOwned).Select(card => card.Item.Id).ToHashSet();
+        return new CollectionPlan([.. plan.Mods.Select(mod => owned.Contains(mod.Item.Id) ? mod with { State = CollectionModState.InLibrary } : mod)]);
+    }
+
+    private string? NoteOf(CollectionPlan? plan, int owned)
+    {
+        if (IsSizing)
+        {
+            return Strings.Collection_Sizing;
+        }
+
+        if (plan is null && !_planFailed)
+        {
+            return null;
+        }
+
+        var toDownload = plan?.ToDownload.Count() ?? Cards.Count(card => !IsOwned(card) && PlaceOf(card) != CardState.Unavailable);
+        if (toDownload == 0 && owned > 1 && owned == _wanted.Count)
+        {
+            return Localized.Format(Strings.Collection_NothingToDownload, Formats.Count(owned));
+        }
+
+        var lines = new List<string>();
+        if (toDownload > 0)
+        {
+            var mods = ProfileTexts.Mods(toDownload);
+            lines.Add(plan is null ? Localized.Format(Strings.Collection_ToDownloadUnsized, mods) : Localized.Format(Strings.Collection_ToDownload, mods, Formats.Size(plan.Bytes())));
+        }
+
+        if (owned > 0)
+        {
+            lines.Add(owned == 1 ? Strings.Collection_YoursJoinOne : Localized.Format(Strings.Collection_YoursJoin, Formats.Count(owned)));
+        }
+
+        return lines.Count == 0 ? null : string.Join(' ', lines);
     }
 
     private void ShowFigures(CollectionTally tally)
@@ -538,6 +863,20 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
             figures.Add(new(Formats.Count(tally.Unavailable), tally.Unavailable == 1 ? Strings.Collection_CannotDownloadOne : Strings.Collection_CannotDownload,
                 IsWarning: tally.Unavailable > 0));
         }
+        else if (IsRead && _wanted.Count > 0)
+        {
+            figures.Add(new(Formats.Count(_wanted.Count), Strings.Explore_SectionMods));
+            if ((IsSizing ? Strings.Collection_FigureSizing : SizeText) is { } size)
+            {
+                figures.Add(new(size, Strings.Collection_FigureToDownload));
+            }
+
+            figures.Add(new(Formats.Count(tally.Arrived), Strings.Collection_FigureYours));
+            if (_item?.Metrics.Likes is > 0 and var likes)
+            {
+                figures.Add(new(Formats.Count(likes), Strings.ModDetail_LikesLabel));
+            }
+        }
 
         if (!Figures.SequenceEqual(figures))
         {
@@ -545,7 +884,7 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
         }
     }
 
-    private void ShowNotes(CollectionTally tally, int waiting, int paused, bool canAskAgain)
+    private void ShowNotes(CollectionTally tally, int waiting, int paused, bool canAskAgain, CollectionPlan? plan)
     {
         var notes = new List<string>();
         if (IsRead)
@@ -556,6 +895,17 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
             Note(tally.Unavailable, Strings.Collection_NothingToInstallOne, Strings.Collection_NothingToInstall);
             Note(Unsupported, Strings.Collection_UnsupportedOne, Strings.Collection_Unsupported);
             Note(HiddenAdult, Strings.Collection_HiddenNsfwOne, Strings.Collection_HiddenNsfw);
+            if (plan is not null)
+            {
+                var unasked = Cards.Where(card => PlaceOf(card) is not (CardState.Failed or CardState.Unavailable)).Select(card => card.Item.Id).ToHashSet();
+                Say(plan.StaleCount, Strings.CollectionDownload_Stale);
+                Say(plan.Mods.Count(mod => mod.State == CollectionModState.NothingToOpen && unasked.Contains(mod.Item.Id)), Strings.CollectionDownload_CannotOpen);
+                Say(plan.Mods.Count(mod => mod.State == CollectionModState.Unreadable && unasked.Contains(mod.Item.Id)), Strings.CollectionDownload_Unreadable);
+            }
+            else if (_planFailed && _profile is null)
+            {
+                notes.Add(Strings.Collection_SizeUnknown);
+            }
         }
 
         if (!Notes.SequenceEqual(notes))
@@ -568,6 +918,14 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
             if (count > 0)
             {
                 notes.Add(count == 1 ? one : Localized.Format(many, count));
+            }
+        }
+
+        void Say(int count, string text)
+        {
+            if (count > 0)
+            {
+                notes.Add(Localized.Format(text, Formats.Count(count)));
             }
         }
     }
@@ -595,5 +953,8 @@ public sealed partial class CollectionViewModel(ProviderItemId collection, ReadC
         }
     }
 
-    private sealed record OwnProfile(Profile? Profile, IReadOnlySet<Guid> Entries);
+    private sealed record OwnProfile(Profile? Profile, IReadOnlySet<Guid> Draft, IReadOnlySet<Guid> Global)
+    {
+        public HashSet<Guid> Entries { get; } = [.. Draft, .. Global];
+    }
 }

@@ -1,0 +1,107 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             xmlns:page="using:FrogLock.Desktop.Features.ModPage"
+             x:Class="FrogLock.Desktop.Features.ModPage.ImageViewerView"
+             x:DataType="page:ImageViewerViewModel"
+             FontFamily="{DynamicResource StatsFamily}">
+  <UserControl.Styles>
+    <Style Selector="Button.viewer-button">
+      <Setter Property="Width" Value="{DynamicResource ViewerButtonSize}" />
+      <Setter Property="Height" Value="{DynamicResource ViewerButtonSize}" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="Background" Value="{DynamicResource MediaPlateBrush}" />
+    </Style>
+    <Style Selector="Button.viewer-button:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource DimmedOpacity}" />
+    </Style>
+    <Style Selector="Border.viewer-turn">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Padding" Value="{DynamicResource GalleryArrowInset}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="ListBox#ViewerStrip ListBoxItem" x:DataType="page:GalleryImage">
+      <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
+    </Style>
+  </UserControl.Styles>
+
+  <Panel>
+    <Border Name="Outside" Background="{DynamicResource MediaPlateBrush}" PointerPressed="OnOutsidePressed" />
+    <Grid RowDefinitions="Auto,*,Auto">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="{DynamicResource ViewerSideWidth}" />
+        <ColumnDefinition />
+        <ColumnDefinition Width="{DynamicResource ViewerSideWidth}" />
+      </Grid.ColumnDefinitions>
+      <Panel Grid.Column="1" Height="{DynamicResource WindowButtonStrip}">
+        <Border Name="ViewerCounter" Classes="media-plate" HorizontalAlignment="Center" VerticalAlignment="Center"
+                IsVisible="{Binding Page.HasGallery}" AutomationProperties.AccessibilityView="Raw">
+          <TextBlock Text="{Binding Page.ImageCounter}" />
+        </Border>
+      </Panel>
+
+      <Panel Grid.Row="1" Grid.Column="1" Margin="{DynamicResource ViewerImageMargin}">
+        <controls:ImageSlot Source="{Binding Page.SelectedImage.Thumbnail}" ShowsWhole="True" AutomationProperties.AccessibilityView="Raw">
+          <Panel IsVisible="{Binding !Page.ShowsVideo}">
+            <Border Classes="media-plate" HorizontalAlignment="Center" VerticalAlignment="Center"
+                    IsVisible="{Binding Page.HeroPlaceholder, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <TextBlock Text="{Binding Page.HeroPlaceholder}" />
+            </Border>
+          </Panel>
+        </controls:ImageSlot>
+        <controls:ImageSlot Source="{Binding Page.HeroPreview}" ShowsWhole="True" AutomationProperties.AccessibilityView="Raw" />
+        <controls:ImageSlot Source="{Binding Page.Hero}" ShowsWhole="True" AutomationProperties.AccessibilityView="Raw" />
+        <Border Classes="media-plate" HorizontalAlignment="Center" VerticalAlignment="Center"
+                IsVisible="{Binding Page.VideoReason, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <TextBlock Text="{Binding Page.VideoReason}" TextWrapping="Wrap" TextAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+        </Border>
+      </Panel>
+
+      <Border Grid.Row="1" Classes="viewer-turn" IsVisible="{Binding Page.HasGallery}">
+        <Button Name="PreviousButton" Theme="{DynamicResource FlatButton}" Classes="viewer-button" Command="{Binding Page.PreviousImageCommand}"
+                AutomationProperties.Name="{x:Static loc:Strings.ModDetail_PreviousImage}">
+          <Viewbox Classes="glyph on-media"><Path Data="{DynamicResource IconBack}" /></Viewbox>
+        </Button>
+      </Border>
+      <Border Grid.Row="1" Grid.Column="2" Classes="viewer-turn" IsVisible="{Binding Page.HasGallery}">
+        <Button Name="NextButton" Theme="{DynamicResource FlatButton}" Classes="viewer-button" Command="{Binding Page.NextImageCommand}"
+                AutomationProperties.Name="{x:Static loc:Strings.ModDetail_NextImage}">
+          <Viewbox Classes="glyph on-media"><Path Data="{DynamicResource IconChevronRight}" /></Viewbox>
+        </Button>
+      </Border>
+
+      <Button Name="ViewerPlayButton" Grid.Row="1" Grid.Column="1" Classes="on-media" HorizontalAlignment="Center" VerticalAlignment="Center"
+              Command="{Binding PlayVideoCommand}" IsVisible="{Binding Page.OffersVideo}">
+        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+          <Viewbox Classes="glyph on-media"><Path Data="{DynamicResource IconPlay}" /></Viewbox>
+          <TextBlock Text="{x:Static loc:Strings.ModDetail_PlayVideo}" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+
+      <ListBox Name="ViewerStrip" Grid.Row="2" Grid.ColumnSpan="3" Theme="{DynamicResource GalleryStrip}" ItemsSource="{Binding Page.Gallery}"
+               SelectedItem="{Binding Page.SelectedImage}" IsVisible="{Binding Page.HasGallery}" HorizontalAlignment="Center"
+               Margin="{DynamicResource ViewerStripMargin}" AutomationProperties.Name="{Binding Page.GalleryName}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="page:GalleryImage">
+            <Panel>
+              <controls:ImageSlot Source="{Binding Thumbnail}" AutomationProperties.Name="{Binding Name}">
+                <Viewbox Classes="glyph small" HorizontalAlignment="Center" IsVisible="{Binding !IsVideo}"><Path Data="{DynamicResource IconPicture}" /></Viewbox>
+              </controls:ImageSlot>
+              <Border Classes="media-plate" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsVideo}">
+                <Viewbox Classes="glyph small on-media"><Path Data="{DynamicResource IconPlay}" /></Viewbox>
+              </Border>
+            </Panel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <Button Name="CloseButton" Grid.Row="1" Grid.Column="2" Theme="{DynamicResource FlatButton}" Classes="viewer-button" VerticalAlignment="Top"
+              Margin="{DynamicResource ViewerCloseMargin}" Command="{Binding CloseCommand}" AutomationProperties.Name="{x:Static loc:Strings.Common_Close}">
+        <Viewbox Classes="glyph on-media"><Path Data="{DynamicResource IconCross}" /></Viewbox>
+      </Button>
+    </Grid>
+  </Panel>
+</UserControl>

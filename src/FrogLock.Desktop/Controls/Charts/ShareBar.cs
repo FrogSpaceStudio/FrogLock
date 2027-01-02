@@ -8,6 +8,8 @@ public sealed class ShareBar : Control
 {
     private const double Least = 6;
 
+    private const double Stripe = 3;
+
     public static readonly StyledProperty<IReadOnlyList<double>?> ValuesProperty =
         AvaloniaProperty.Register<ShareBar, IReadOnlyList<double>?>(nameof(Values));
 
@@ -21,10 +23,12 @@ public sealed class ShareBar : Control
 
     public static readonly StyledProperty<IBrush?> FourthBrushProperty = AvaloniaProperty.Register<ShareBar, IBrush?>(nameof(FourthBrush));
 
+    public static readonly StyledProperty<IBrush?> FifthBrushProperty = AvaloniaProperty.Register<ShareBar, IBrush?>(nameof(FifthBrush));
+
     public static readonly StyledProperty<IBrush?> TrackBrushProperty = AvaloniaProperty.Register<ShareBar, IBrush?>(nameof(TrackBrush));
 
     static ShareBar() => AffectsRender<ShareBar>(ValuesProperty, GapProperty, FirstBrushProperty, SecondBrushProperty, ThirdBrushProperty,
-        FourthBrushProperty, TrackBrushProperty);
+        FourthBrushProperty, FifthBrushProperty, TrackBrushProperty);
 
     public IReadOnlyList<double>? Values
     {
@@ -60,6 +64,12 @@ public sealed class ShareBar : Control
     {
         get => GetValue(FourthBrushProperty);
         set => SetValue(FourthBrushProperty, value);
+    }
+
+    public IBrush? FifthBrush
+    {
+        get => GetValue(FifthBrushProperty);
+        set => SetValue(FifthBrushProperty, value);
     }
 
     public IBrush? TrackBrush
@@ -104,12 +114,30 @@ public sealed class ShareBar : Control
     {
         ArgumentNullException.ThrowIfNull(context);
         var scale = ChartGeometry.Scaling(this);
-        IBrush?[] brushes = [FirstBrush, SecondBrush, ThirdBrush, FourthBrush];
+        IBrush?[] brushes = [FirstBrush, SecondBrush, ThirdBrush, FourthBrush, FifthBrush];
         using var ends = context.PushClip(new RoundedRect(new Rect(Bounds.Size), Bounds.Height / 2));
         context.FillRectangle(TrackBrush ?? Brushes.Transparent, new Rect(Bounds.Size));
         foreach (var (index, x, width) in Segments([.. (Values ?? []).Take(brushes.Length)], Bounds.Width, ChartGeometry.Snap(Gap, scale), Least))
         {
-            context.FillRectangle(brushes[index] ?? Brushes.Transparent, ChartGeometry.Snap(new Rect(x, 0, width, Bounds.Height), scale));
+            var segment = ChartGeometry.Snap(new Rect(x, 0, width, Bounds.Height), scale);
+            if (index < brushes.Length - 1)
+            {
+                context.FillRectangle(brushes[index] ?? Brushes.Transparent, segment);
+            }
+            else
+            {
+                DrawStripes(context, brushes[index], segment);
+            }
+        }
+    }
+
+    private static void DrawStripes(DrawingContext context, IBrush? brush, Rect segment)
+    {
+        using var inside = context.PushClip(segment);
+        var pen = new Pen(brush, Stripe);
+        for (var x = segment.X; x < segment.Right + segment.Height; x += Stripe * 2 * Math.Sqrt(2))
+        {
+            context.DrawLine(pen, new Point(x, segment.Y), new Point(x - segment.Height, segment.Bottom));
         }
     }
 }

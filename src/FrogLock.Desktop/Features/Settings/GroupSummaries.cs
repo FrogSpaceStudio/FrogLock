@@ -35,8 +35,8 @@ internal static class GroupSummaries
             Formats.Count(flows.Count(flow => flow.IsAllowed)), Formats.Count(flows.Count)), unavailable);
     }
 
-    public static string Storage(StorageShares storage) =>
-        storage.IsMeasuring ? storage.Total : Localized.Format(Strings.Settings_SummaryStorage, storage.Total);
+    public static string Storage(long? mods) =>
+        mods is { } bytes ? Localized.Format(Strings.Settings_SummaryStorage, Formats.Size(bytes)) : Strings.Settings_Measuring;
 
     public static (string Summary, bool NeedsAttention) App(SettingItem row, string version) => row switch
     {

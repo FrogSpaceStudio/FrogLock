@@ -4,66 +4,13 @@
              xmlns:explore="using:FrogLock.Desktop.Features.Explore"
              xmlns:controls="using:FrogLock.Desktop.Controls"
              xmlns:shell="using:FrogLock.Desktop.Shell"
+             xmlns:stats="using:FrogLock.Desktop.Features.Stats"
              x:Class="FrogLock.Desktop.Features.Explore.CollectionView"
+             FontFamily="{DynamicResource StatsFamily}"
              x:DataType="explore:CollectionViewModel">
   <UserControl.Styles>
     <Style Selector="ScrollViewer#PageScroll[(shell|WindowLayout.Mode)=Narrow]">
       <Setter Property="Padding" Value="0" />
-    </Style>
-    <Style Selector="Border#CoverFrame">
-      <Setter Property="Width" Value="{DynamicResource CollectionCoverWidth}" />
-      <Setter Property="CornerRadius" Value="{DynamicResource RadiusPanel}" />
-      <Setter Property="ClipToBounds" Value="True" />
-      <Setter Property="VerticalAlignment" Value="Top" />
-    </Style>
-    <Style Selector="Border#CoverFrame[(shell|WindowLayout.Mode)=Narrow]">
-      <Setter Property="Width" Value="{DynamicResource CollectionCoverNarrowWidth}" />
-    </Style>
-    <Style Selector="Panel.media-wait">
-      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
-    </Style>
-    <Style Selector="TextBlock.initials">
-      <Setter Property="FontFamily" Value="{StaticResource MonoFamily}" />
-      <Setter Property="FontSize" Value="{DynamicResource FontSizeMono}" />
-      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
-      <Setter Property="HorizontalAlignment" Value="Center" />
-    </Style>
-    <Style Selector="WrapPanel#Actions">
-      <Setter Property="Grid.Column" Value="1" />
-      <Setter Property="Width" Value="{DynamicResource CollectionActionsColumn}" />
-      <Setter Property="Margin" Value="{DynamicResource CollectionActionsPull}" />
-      <Setter Property="VerticalAlignment" Value="Center" />
-    </Style>
-    <Style Selector="Grid.stacked > WrapPanel#Actions">
-      <Setter Property="Grid.Row" Value="1" />
-      <Setter Property="Grid.Column" Value="0" />
-      <Setter Property="Grid.ColumnSpan" Value="2" />
-      <Setter Property="Width" Value="NaN" />
-      <Setter Property="Margin" Value="{DynamicResource CollectionActionsGap}" />
-    </Style>
-    <Style Selector="WrapPanel#Actions > Button">
-      <Setter Property="Width" Value="{DynamicResource CollectionActionsWidth}" />
-      <Setter Property="Margin" Value="{DynamicResource CollectionActionGap}" />
-      <Setter Property="HorizontalContentAlignment" Value="Center" />
-    </Style>
-    <Style Selector="Grid.stacked > WrapPanel#Actions > Button">
-      <Setter Property="Width" Value="NaN" />
-    </Style>
-    <Style Selector="WrapPanel#Actions > Button.large">
-      <Setter Property="MinHeight" Value="{DynamicResource ControlHeightLarge}" />
-    </Style>
-    <Style Selector="Button.accent Viewbox.glyph > Path">
-      <Setter Property="Stroke" Value="{DynamicResource OnAccentBrush}" />
-    </Style>
-    <Style Selector="Button.accent:disabled Viewbox.glyph > Path">
-      <Setter Property="Stroke" Value="{DynamicResource TextDisabledBrush}" />
-    </Style>
-    <Style Selector="TextBlock.receipt-figure">
-      <Setter Property="FontSize" Value="{DynamicResource FontSizeStat}" />
-      <Setter Property="LineHeight" Value="{DynamicResource LineHeightStat}" />
-    </Style>
-    <Style Selector="Viewbox.warn > Path">
-      <Setter Property="Stroke" Value="{DynamicResource WarnBrush}" />
     </Style>
   </UserControl.Styles>
 
@@ -81,139 +28,237 @@
     <ScrollViewer Name="PageScroll" Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
       <StackPanel Spacing="{DynamicResource Space3}">
         <StackPanel Margin="{DynamicResource CollectionPageMargin}" Spacing="{DynamicResource Space4}">
-          <Border Name="Header" Classes="card section">
-            <StackPanel Spacing="{DynamicResource Space4}">
-              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space6}">
-                <Border Name="CoverFrame" AutomationProperties.AccessibilityView="Raw">
-                  <Panel>
-                    <controls:ImageSlot Ratio="{StaticResource CardMediaRatio}">
-                      <Panel Classes="media-wait">
-                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="{DynamicResource Space2}">
-                          <Viewbox Classes="glyph" HorizontalAlignment="Center"><Path Data="{DynamicResource IconPicture}" /></Viewbox>
-                          <TextBlock Classes="initials" Text="{Binding Initials}" />
-                        </StackPanel>
-                      </Panel>
-                    </controls:ImageSlot>
-                    <controls:CoverMosaic Source="{Binding Cover}" Ratio="{StaticResource CardMediaRatio}" Gap="{StaticResource CoverGap}" />
-                  </Panel>
-                </Border>
+          <Border Name="Header" Classes="card">
+            <Border.Styles>
+              <StyleInclude Source="avares://FrogLock.Desktop/Features/ModPage/ModPageStyles.axaml" />
+              <Style Selector="Border#CoverFrame">
+                <Setter Property="Width" Value="{DynamicResource CollectionCoverWidth}" />
+                <Setter Property="CornerRadius" Value="{DynamicResource RadiusPanel}" />
+                <Setter Property="ClipToBounds" Value="True" />
+                <Setter Property="VerticalAlignment" Value="Top" />
+              </Style>
+              <Style Selector="Border#CoverFrame[(shell|WindowLayout.Mode)=Narrow]">
+                <Setter Property="Width" Value="{DynamicResource CollectionCoverNarrowWidth}" />
+              </Style>
+              <Style Selector="Panel.media-wait">
+                <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+              </Style>
+              <Style Selector="Panel.media-wait TextBlock.initials">
+                <Setter Property="FontFamily" Value="{StaticResource MonoFamily}" />
+                <Setter Property="FontStyle" Value="Normal" />
+                <Setter Property="FontWeight" Value="Normal" />
+                <Setter Property="FontSize" Value="{DynamicResource FontSizeMono}" />
+                <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+              </Style>
+              <Style Selector="Border.plate.kind">
+                <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
+                <Setter Property="Padding" Value="{DynamicResource MediaPlatePadding}" />
+              </Style>
+              <Style Selector="StackPanel#Actions">
+                <Setter Property="Grid.Column" Value="1" />
+                <Setter Property="Width" Value="{DynamicResource CollectionActionsColumn}" />
+                <Setter Property="VerticalAlignment" Value="Top" />
+              </Style>
+              <Style Selector="Grid.stacked > StackPanel#Actions">
+                <Setter Property="Grid.Row" Value="1" />
+                <Setter Property="Grid.Column" Value="0" />
+                <Setter Property="Grid.ColumnSpan" Value="2" />
+                <Setter Property="Width" Value="NaN" />
+              </Style>
+              <Style Selector="Grid#Head.stacked">
+                <Setter Property="RowSpacing" Value="{DynamicResource Space4}" />
+              </Style>
+              <Style Selector="ItemsControl#Figures">
+                <Setter Property="ItemsPanel">
+                  <ItemsPanelTemplate>
+                    <WrapPanel LineSpacing="{DynamicResource Space2}" />
+                  </ItemsPanelTemplate>
+                </Setter>
+              </Style>
+              <Style Selector="ItemsControl#Figures.pairs">
+                <Setter Property="ItemsPanel">
+                  <ItemsPanelTemplate>
+                    <UniformGrid Columns="2" RowSpacing="{DynamicResource Space2}" />
+                  </ItemsPanelTemplate>
+                </Setter>
+              </Style>
+              <Style Selector="ItemsControl#Figures.threes">
+                <Setter Property="ItemsPanel">
+                  <ItemsPanelTemplate>
+                    <UniformGrid Columns="3" RowSpacing="{DynamicResource Space2}" />
+                  </ItemsPanelTemplate>
+                </Setter>
+              </Style>
+              <Style Selector="ItemsControl#Figures.pairs > ContentPresenter:nth-child(odd) > Border.inline-figure, ItemsControl#Figures.threes > ContentPresenter:nth-child(3n+1) > Border.inline-figure">
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="{DynamicResource StatsFlushFigurePadding}" />
+              </Style>
+              <Style Selector="Viewbox.warn > Path">
+                <Setter Property="Stroke" Value="{DynamicResource WarnBrush}" />
+              </Style>
+              <Style Selector="Viewbox.chosen > Path">
+                <Setter Property="Stroke" Value="{DynamicResource AccentBrush}" />
+              </Style>
+              <Style Selector="TextBlock.download-label">
+                <Setter Property="Margin" Value="{DynamicResource CellPadding}" />
+                <Setter Property="TextAlignment" Value="Center" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+              </Style>
+            </Border.Styles>
 
-                <Grid Name="Head" Grid.Column="1" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource Space6}" VerticalAlignment="Center">
-                  <StackPanel VerticalAlignment="Center" Spacing="{DynamicResource Space3}">
-                    <StackPanel Spacing="{DynamicResource Space1}">
-                      <TextBlock Classes="meta" Text="{Binding Kicker}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" />
-                      <TextBlock Name="CollectionName" Classes="display" Text="{Binding Name}" TextWrapping="Wrap" />
-                    </StackPanel>
-                    <controls:StatusPill Kind="InProgress" Text="{Binding ReadingText}"
-                                         IsVisible="{Binding ReadingText, Converter={x:Static ObjectConverters.IsNotNull}}" AutomationProperties.LiveSetting="Polite" />
-                    <WrapPanel Name="Counts" ItemSpacing="{DynamicResource Space2}" LineSpacing="{DynamicResource Space2}" IsVisible="{Binding ShowsCounts}">
-                      <Border Classes="card-tag"><TextBlock controls:Figures.Text="{Binding CountText}" /></Border>
-                      <Border Classes="card-tag"><TextBlock controls:Figures.Text="{Binding InMyModsText}" /></Border>
-                    </WrapPanel>
-                    <StackPanel Name="Receipt" Spacing="{DynamicResource Space3}" IsVisible="{Binding ShowsReceipt}">
-                      <ItemsControl ItemsSource="{Binding Figures}">
-                        <ItemsControl.ItemsPanel>
-                          <ItemsPanelTemplate>
-                            <WrapPanel ItemSpacing="{DynamicResource Space6}" LineSpacing="{DynamicResource Space2}" />
-                          </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                          <DataTemplate x:DataType="explore:CollectionFigure">
-                            <StackPanel>
-                              <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
-                                <Viewbox Classes="glyph warn" IsVisible="{Binding IsWarning}"><Path Data="{DynamicResource IconTriangle}" /></Viewbox>
-                                <TextBlock Classes="receipt-figure" controls:Figures.Text="{Binding Value}" />
-                              </StackPanel>
-                              <TextBlock Classes="field-label" Text="{Binding Label}" />
-                            </StackPanel>
-                          </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                      </ItemsControl>
-                      <StackPanel Spacing="{DynamicResource Space2}">
-                        <Grid>
-                          <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" MaxWidth="{StaticResource CollectionBarMaxWidth}" />
-                          </Grid.ColumnDefinitions>
-                          <ProgressBar Name="ArrivedBar" Theme="{StaticResource LineProgress}" Value="{Binding ArrivedFraction}" AutomationProperties.AccessibilityView="Raw" />
-                        </Grid>
-                        <controls:StatusPill Name="ReceiptStatus" Kind="{Binding StatusKind}" Text="{Binding StatusText}"
-                                             IsVisible="{Binding StatusText, Converter={x:Static ObjectConverters.IsNotNull}}" AutomationProperties.LiveSetting="Polite" />
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space4}">
+              <Border Name="CoverFrame" AutomationProperties.AccessibilityView="Raw">
+                <Panel>
+                  <controls:ImageSlot Ratio="{StaticResource CardMediaRatio}">
+                    <Panel Classes="media-wait">
+                      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="{DynamicResource Space2}">
+                        <Viewbox Classes="glyph" HorizontalAlignment="Center"><Path Data="{DynamicResource IconPicture}" /></Viewbox>
+                        <TextBlock Classes="initials" Text="{Binding Initials}" />
                       </StackPanel>
-                    </StackPanel>
-                  </StackPanel>
+                    </Panel>
+                  </controls:ImageSlot>
+                  <controls:CoverMosaic Source="{Binding Cover}" Ratio="{StaticResource CardMediaRatio}" Gap="{StaticResource CoverGap}" />
+                </Panel>
+              </Border>
 
-                  <WrapPanel Name="Actions">
-                    <Button Name="DownloadCollectionButton" Classes="accent large" Command="{Binding DownloadCommand}" IsVisible="{Binding ShowsDownload}"
-                            AutomationProperties.Name="{Binding ActionText}">
-                      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
-                        <Viewbox Classes="glyph"><Path Data="{DynamicResource IconTrayDown}" /></Viewbox>
-                        <TextBlock Grid.Column="1" Text="{Binding ActionText}" TextWrapping="Wrap" VerticalAlignment="Center" />
-                      </Grid>
-                    </Button>
-                    <Button Name="OriginButton" Command="{Binding OpenOriginCommand}" IsVisible="{Binding ShowsOrigin}"
+              <Grid Name="Head" Grid.Column="1" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource Space4}">
+                <StackPanel Name="Center" Spacing="{DynamicResource Space2}">
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space2}">
+                    <Border Classes="plate kind" HorizontalAlignment="Left" VerticalAlignment="Center">
+                      <TextBlock Classes="line strong" Text="{x:Static loc:Strings.Explore_CollectionTag}" />
+                    </Border>
+                    <Button Name="OriginButton" Grid.Column="1" Theme="{DynamicResource FlatButton}" Command="{Binding OpenOriginCommand}" IsVisible="{Binding ShowsOrigin}"
                             AutomationProperties.Name="{x:Static loc:Strings.ModDetail_ViewOnGameBanana}">
                       <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
-                        <Viewbox Classes="glyph"><Path Data="{DynamicResource IconExternal}" /></Viewbox>
-                        <TextBlock Text="{x:Static loc:Strings.ModDetail_ViewOnGameBanana}" VerticalAlignment="Center" />
+                        <Viewbox Classes="glyph small"><Path Data="{DynamicResource IconExternal}" /></Viewbox>
+                        <TextBlock Classes="line label muted" Text="{x:Static loc:Strings.ModDetail_ViewOnGameBanana}" VerticalAlignment="Center" />
                       </StackPanel>
                     </Button>
-                    <Button Name="ViewQueueButton" Classes="large" Content="{x:Static loc:Strings.Collection_ViewQueue}" Command="{Binding ViewQueueCommand}" IsVisible="{Binding ShowsReceipt}" />
-                    <Button Name="OpenProfileButton" Theme="{DynamicResource FlatButton}" Command="{Binding OpenProfileCommand}" IsVisible="{Binding ShowsReceipt}"
-                            AutomationProperties.Name="{Binding OpenProfileText}">
-                      <TextBlock Text="{Binding OpenProfileText}" TextTrimming="CharacterEllipsis" />
-                    </Button>
-                  </WrapPanel>
-                </Grid>
-              </Grid>
-
-              <Border Classes="rule" Padding="{DynamicResource NotePadding}">
-                <StackPanel Spacing="{DynamicResource Space2}">
-                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
-                    <Grid.IsVisible>
-                      <MultiBinding Converter="{x:Static BoolConverters.And}">
-                        <Binding Path="!IsEmpty" />
-                        <Binding Path="Explanation" Converter="{x:Static StringConverters.IsNotNullOrEmpty}" />
-                      </MultiBinding>
-                    </Grid.IsVisible>
-                    <Viewbox Classes="glyph first-line"><Path Data="{DynamicResource IconProfiles}" /></Viewbox>
-                    <TextBlock Name="Explanation" Grid.Column="1" Classes="body" Text="{Binding Explanation}" Foreground="{DynamicResource TextSecondaryBrush}"
-                               MaxWidth="{DynamicResource ProseMaxWidth}" HorizontalAlignment="Left" AutomationProperties.LiveSetting="Polite" />
                   </Grid>
-                  <controls:CapabilityNotice Reason="{Binding BlockedReason}" IsVisible="{Binding BlockedReason, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                  <ItemsControl Name="NoteList" ItemsSource="{Binding Notes}" IsVisible="{Binding Notes.Count}">
-                    <ItemsControl.ItemsPanel>
-                      <ItemsPanelTemplate>
-                        <StackPanel Spacing="{DynamicResource Space1}" />
-                      </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
+                  <StackPanel Spacing="{DynamicResource Space1}">
+                    <TextBlock Name="CollectionName" Classes="hero-name" Text="{Binding Name}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="1" />
+                    <stats:RichTextBlock Classes="line muted" Phrase="{Binding ByLine}" TextWrapping="Wrap" IsVisible="{Binding ByLine, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  </StackPanel>
+                  <controls:StatusPill Classes="wrap" Kind="InProgress" Text="{Binding ReadingText}" HorizontalAlignment="Left"
+                                       IsVisible="{Binding ReadingText, Converter={x:Static ObjectConverters.IsNotNull}}" AutomationProperties.LiveSetting="Polite" />
+                  <ItemsControl Name="Figures" Classes="flush" ItemsSource="{Binding Figures}" IsVisible="{Binding Figures.Count}">
                     <ItemsControl.ItemTemplate>
-                      <DataTemplate x:DataType="x:String">
-                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
-                          <Viewbox Classes="glyph first-line"><Path Data="{DynamicResource IconInfo}" /></Viewbox>
-                          <TextBlock Grid.Column="1" Classes="body" Text="{Binding}" Foreground="{DynamicResource TextSecondaryBrush}" MaxWidth="{DynamicResource ProseMaxWidth}" HorizontalAlignment="Left" />
-                        </Grid>
+                      <DataTemplate x:DataType="explore:CollectionFigure">
+                        <Border Classes="inline-figure plain">
+                          <StackPanel>
+                            <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" ClipToBounds="False">
+                              <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                                <Viewbox Classes="glyph warn" IsVisible="{Binding IsWarning}"><Path Data="{DynamicResource IconTriangle}" /></Viewbox>
+                                <TextBlock Classes="figure" Text="{Binding Value}" />
+                              </StackPanel>
+                            </Viewbox>
+                            <TextBlock Classes="line muted" Text="{Binding Label}" TextWrapping="Wrap" />
+                          </StackPanel>
+                        </Border>
                       </DataTemplate>
                     </ItemsControl.ItemTemplate>
                   </ItemsControl>
-                  <Border Classes="copyable" IsVisible="{Binding PageAddress, Converter={x:Static ObjectConverters.IsNotNull}}">
-                    <SelectableTextBlock Classes="mono" Text="{Binding PageAddress}" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" />
-                  </Border>
-                  <controls:CapabilityNotice Reason="{Binding PageFailure}" IsVisible="{Binding PageFailure, Converter={x:Static ObjectConverters.IsNotNull}}"
-                                             AutomationProperties.LiveSetting="Polite" />
                 </StackPanel>
-              </Border>
-            </StackPanel>
+
+                <StackPanel Name="Actions" Spacing="{DynamicResource Space2}">
+                  <Button Name="DownloadCollectionButton" Classes="accent tall" Command="{Binding DownloadCommand}" IsVisible="{Binding ShowsDownload}"
+                          AutomationProperties.Name="{Binding ActionText}">
+                    <TextBlock Text="{Binding ActionText}" TextWrapping="Wrap" TextAlignment="Center" />
+                  </Button>
+                  <Button Name="UseButton" Classes="accent tall" Command="{Binding UseCommand}" IsVisible="{Binding ShowsUse}"
+                          AutomationProperties.Name="{x:Static loc:Strings.Collection_Use}">
+                    <TextBlock Text="{x:Static loc:Strings.Collection_Use}" TextWrapping="Wrap" TextAlignment="Center" />
+                  </Button>
+                  <Border Classes="download-bar" IsVisible="{Binding ShowsBar}" AutomationProperties.AccessibilityView="Content"
+                          AutomationProperties.Name="{Binding ProgressText}" AutomationProperties.LiveSetting="Polite">
+                    <Panel>
+                      <TextBlock Classes="download-label" Text="{Binding ProgressText}" AutomationProperties.AccessibilityView="Raw" />
+                      <controls:FractionClip Fraction="{Binding ArrivedFraction}" AutomationProperties.AccessibilityView="Raw">
+                        <Border Classes="download-fill">
+                          <TextBlock Classes="download-label" Text="{Binding ProgressText}" AutomationProperties.AccessibilityView="Raw" />
+                        </Border>
+                      </controls:FractionClip>
+                    </Panel>
+                  </Border>
+                  <Border Classes="plate" IsVisible="{Binding ShowsInUse}" AutomationProperties.AccessibilityView="Content" AutomationProperties.Name="{Binding InUseText}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space3}">
+                      <Viewbox Classes="glyph chosen"><Path Data="{DynamicResource IconCheck}" /></Viewbox>
+                      <StackPanel Grid.Column="1">
+                        <TextBlock Classes="line strong" Text="{x:Static loc:Strings.Profiles_InUse}" AutomationProperties.AccessibilityView="Raw" />
+                        <TextBlock Classes="line muted" Text="{Binding ProfileText}" TextTrimming="CharacterEllipsis" AutomationProperties.AccessibilityView="Raw" />
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                  <controls:StatusPill Kind="Prepared" Text="{x:Static loc:Strings.Profiles_InUse}" HorizontalAlignment="Left">
+                    <controls:StatusPill.IsVisible>
+                      <MultiBinding Converter="{x:Static BoolConverters.And}">
+                        <Binding Path="IsInUse" />
+                        <Binding Path="ShowsDownload" />
+                      </MultiBinding>
+                    </controls:StatusPill.IsVisible>
+                  </controls:StatusPill>
+                  <TextBlock Classes="line muted" Text="{Binding ActionNote}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
+                             IsVisible="{Binding ActionNote, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}" IsVisible="{Binding ShowsExplanation}">
+                    <Viewbox Classes="glyph small first-line"><Path Data="{DynamicResource IconProfiles}" /></Viewbox>
+                    <TextBlock Grid.Column="1" Classes="line muted" Text="{Binding Explanation}" TextWrapping="Wrap" />
+                  </Grid>
+                  <Button Name="RestButton" MinHeight="{DynamicResource ControlHeightLarge}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                          Command="{Binding DownloadCommand}" IsVisible="{Binding ShowsRestBelow}" AutomationProperties.Name="{Binding ActionText}">
+                    <TextBlock Text="{Binding ActionText}" TextWrapping="Wrap" TextAlignment="Center" />
+                  </Button>
+                  <Button Name="ViewQueueButton" Classes="text-link" Command="{Binding ViewQueueCommand}" IsVisible="{Binding ShowsReceipt}"
+                          AutomationProperties.Name="{x:Static loc:Strings.Collection_ViewQueue}">
+                    <TextBlock Text="{x:Static loc:Strings.Collection_ViewQueue}" />
+                  </Button>
+                  <Button Name="OpenProfileButton" Classes="text-link" Command="{Binding OpenProfileCommand}" IsVisible="{Binding ShowsReceipt}"
+                          AutomationProperties.Name="{Binding OpenProfileText}">
+                    <TextBlock Text="{Binding OpenProfileText}" />
+                  </Button>
+                </StackPanel>
+              </Grid>
+            </Grid>
           </Border>
 
           <controls:Banner Tone="Danger" Text="{Binding Failure}" ActionText="{x:Static loc:Strings.Common_Retry}" ActionCommand="{Binding RetryCommand}"
                            IsVisible="{Binding Failure, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <controls:Banner Tone="Warn" Text="{Binding PressNotice}" IsVisible="{Binding PressNotice, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <controls:CapabilityNotice Reason="{Binding BlockedReason}" IsVisible="{Binding BlockedReason, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <StackPanel Spacing="{DynamicResource Space1}" IsVisible="{Binding Notes.Count}">
+            <ItemsControl Name="NoteList" ItemsSource="{Binding ShownNotes}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Spacing="{DynamicResource Space1}" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}">
+                    <Viewbox Classes="glyph first-line"><Path Data="{DynamicResource IconInfo}" /></Viewbox>
+                    <TextBlock Grid.Column="1" Classes="body" Text="{Binding}" Foreground="{DynamicResource TextSecondaryBrush}" MaxWidth="{DynamicResource ProseMaxWidth}" HorizontalAlignment="Left" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <ToggleButton Name="NotesToggle" Theme="{DynamicResource Disclosure}" Margin="{DynamicResource DisclosureOutdent}" MinHeight="{DynamicResource FooterButtonHeight}"
+                          IsVisible="{Binding FoldsNotes}" IsChecked="{Binding IsNotesOpen}" Content="{Binding NotesToggleText}" AutomationProperties.Name="{Binding NotesToggleText}" />
+          </StackPanel>
+          <Border Classes="copyable" IsVisible="{Binding PageAddress, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <SelectableTextBlock Classes="mono" Text="{Binding PageAddress}" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" />
+          </Border>
+          <controls:CapabilityNotice Reason="{Binding PageFailure}" IsVisible="{Binding PageFailure, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                     AutomationProperties.LiveSetting="Polite" />
           <TextBlock Classes="body" Text="{x:Static loc:Strings.Explore_CollectionHasNothing}" IsVisible="{Binding IsEmpty}" />
 
-          <WrapPanel Name="Tools" ItemSpacing="{DynamicResource Space4}" LineSpacing="{DynamicResource Space2}" IsVisible="{Binding !IsEmpty}">
-            <TextBlock Classes="panel-title" Text="{x:Static loc:Strings.Collection_ModsHere}" VerticalAlignment="Center" AutomationProperties.HeadingLevel="2" />
-            <TextBox Name="SearchBox" Width="{DynamicResource BarSearchMinWidth}" VerticalContentAlignment="Center" Text="{Binding Filter}"
-                     PlaceholderText="{x:Static loc:Strings.Collection_SearchHere}" AutomationProperties.Name="{x:Static loc:Strings.Collection_SearchHere}" />
-            <ListBox Name="ShowTabs" Theme="{DynamicResource ChoiceList}" ItemsSource="{Binding Tabs}" SelectedItem="{Binding SelectedTab}" VerticalAlignment="Center"
+          <WrapPanel ItemSpacing="{DynamicResource Space4}" LineSpacing="{DynamicResource Space2}" IsVisible="{Binding !IsEmpty}">
+            <TextBox Name="SearchBox" Width="{DynamicResource BarSearchMinWidth}" MinHeight="{DynamicResource BarHeight}" VerticalContentAlignment="Center" Text="{Binding Filter}"
+                     PlaceholderText="{x:Static loc:Strings.Collection_SearchHere}" AutomationProperties.Name="{x:Static loc:Strings.Collection_SearchHere}">
+              <TextBox.InnerLeftContent>
+                <Viewbox Classes="glyph small" Margin="{DynamicResource CellPadding}"><Path Data="{DynamicResource IconSearch}" /></Viewbox>
+              </TextBox.InnerLeftContent>
+            </TextBox>
+            <ListBox Name="ShowTabs" Theme="{DynamicResource QuietSwitch}" ItemsSource="{Binding Tabs}" SelectedItem="{Binding SelectedTab}" VerticalAlignment="Center"
                      AutomationProperties.Name="{x:Static loc:Strings.Collection_ModsHere}">
               <ListBox.Styles>
                 <Style Selector="ListBoxItem" x:DataType="explore:CollectionTab">

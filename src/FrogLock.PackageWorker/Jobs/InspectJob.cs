@@ -96,11 +96,9 @@ internal sealed class InspectJob
             _budget.CountInput(input.Length);
             switch (kind)
             {
-                case MemberKind.Zip or MemberKind.SevenZip:
+                case MemberKind.Zip or MemberKind.SevenZip or MemberKind.Rar:
                     WalkArchive(kind, input, [], nesting: 0);
                     break;
-                case MemberKind.Rar:
-                    throw PackageStopException.Rejected(ProblemKind.RarArchive, []);
                 case MemberKind.Vpk:
                     ReadLooseVpk(input, inputPath);
                     break;
@@ -119,6 +117,7 @@ internal sealed class InspectJob
                 PolicyVersion = PolicyVersion,
                 Format = format,
                 Verdict = PackageVerdict.Completed,
+                Reader = kind == MemberKind.Rar ? RarEntryReader.Library : null,
                 Problems = [],
                 Sets = setReports,
                 Findings = _findings,
@@ -148,6 +147,7 @@ internal sealed class InspectJob
         {
             MemberKind.Zip => ZipEntryReader.Read(archive, container, _budget),
             MemberKind.SevenZip => SevenZipEntryReader.Read(archive, container, _budget),
+            MemberKind.Rar => RarEntryReader.Read(archive, container, _budget),
             _ => throw new ArgumentOutOfRangeException(nameof(format), format, "No es un comprimido que el worker lea."),
         };
 

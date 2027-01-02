@@ -57,7 +57,7 @@ internal sealed class FileTiles(CurrentSettings settings, IsolationState? isolat
         var ordered = page is null ? [] : Ordered(page.Release);
         var files = ordered.Where(file => showsOffer || facts.Owned.Any(owned => owned.Id == file.Id)).ToList();
         var unlisted = facts.Owned.Where(owned => ordered.All(file => file.Id != owned.Id)).ToList();
-        var recommended = ordered.FirstOrDefault(file => !file.IsRar);
+        var recommended = ordered.FirstOrDefault();
         var isOnlyOne = files.Count + unlisted.Count == 1 && facts.Owned is [var only] && only.Sets.Count + only.Incomplete.Count <= 1;
         var isCurrent = page is { Freshness.IsFallback: false };
 
@@ -85,9 +85,7 @@ internal sealed class FileTiles(CurrentSettings settings, IsolationState? isolat
     {
         if (_order is not { } known || known.OfferHash != release.OfferHash)
         {
-            known = (release.OfferHash, [.. CollectionPlan.OptionsOf(release).Concat(release.Files.Where(file => file.IsRar))
-                .OrderByDescending(file => (file.Added?.UtcTicks ?? 0) / TimeSpan.TicksPerMinute)
-                .Select(file => file.Id)]);
+            known = (release.OfferHash, [.. CollectionPlan.OptionsOf(release).Select(file => file.Id)]);
             _order = known;
         }
 
@@ -190,14 +188,6 @@ internal sealed class FileTiles(CurrentSettings settings, IsolationState? isolat
             Meta = MetaOf(file.Added, file.Size, 0),
             IsRecommended = isRecommended,
         };
-        if (file.IsRar)
-        {
-            tile.State = FileTileState.Rar;
-            tile.StateText = Strings.ModFiles_CannotDownload;
-            tile.Detail = Strings.ModFiles_Rar;
-            return tile;
-        }
-
         TellDownload(facts, page.Release, file, tile);
         if (tile.State is FileTileState.NotDownloaded or FileTileState.Paused or FileTileState.Failed)
         {

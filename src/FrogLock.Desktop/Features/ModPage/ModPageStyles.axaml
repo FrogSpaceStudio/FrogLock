@@ -89,4 +89,37 @@
     <Setter Property="BorderThickness" Value="0" />
     <Setter Property="Padding" Value="{DynamicResource StatsFlushFigurePadding}" />
   </Style>
+
+  <Style Selector="Button.accent.tall">
+    <Setter Property="MinHeight" Value="{DynamicResource ActionPlateHeight}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusStatsRow}" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeCardTitle}" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.tall /template/ Border#PART_FocusRing">
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusCard}" />
+  </Style>
+  <Style Selector="Border.download-bar">
+    <Setter Property="MinHeight" Value="{DynamicResource ActionPlateHeight}" />
+    <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusStatsRow}" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector="Border.download-fill">
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+  </Style>
+  <Style Selector="TextBlock.download-label">
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeCardTitle}" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="FontFeatures" Value="tnum" />
+    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+  <Style Selector="Border.download-fill TextBlock.download-label">
+    <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+  </Style>
 </Styles>

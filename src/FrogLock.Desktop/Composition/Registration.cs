@@ -104,7 +104,6 @@ internal static partial class Registration
         services.AddSingleton<RecordConsent>();
         services.AddSingleton(provider => new StorageReadings(
             paths.Root,
-            provider.GetRequiredService<BlobStore>().Usage,
             provider.GetRequiredService<ICatalogProvider>() is CatalogCache catalog
                 ? new RegenerableCache(() => catalog.SizeBytes, catalog.ClearAsync)
                 : RegenerableCache.None,
@@ -204,7 +203,7 @@ internal static partial class Registration
         return services;
     }
 
-    private static OperationWork WithFailure(OperationKind kind, OperationWork work, ILogger logger) => async (operation, progress, cancellationToken) =>
+    internal static OperationWork WithFailure(OperationKind kind, OperationWork work, ILogger logger) => async (operation, progress, cancellationToken) =>
     {
         try
         {
@@ -214,6 +213,11 @@ internal static partial class Registration
         {
             var failure = FailureTexts.FailureOf(exception);
             OperationFailedLog(logger, exception, kind.Name, failure.Code);
+            if (FailureReport.Covers(failure))
+            {
+                PackageRefusedLog(logger, kind.Name, string.Join(" | ", FailureReport.Technical(failure)));
+            }
+
             if (exception is FailureException)
             {
                 throw;
@@ -225,6 +229,9 @@ internal static partial class Registration
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "La operación {Kind} falló: {Code}")]
     private static partial void OperationFailedLog(ILogger logger, Exception exception, string kind, FailureCode code);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "El paquete de la operación {Kind} no entró: {Report}")]
+    private static partial void PackageRefusedLog(ILogger logger, string kind, string report);
 
     public static IServiceCollection AddDownloads(this IServiceCollection services, AppPaths paths)
     {
@@ -473,6 +480,7 @@ internal static partial class Registration
             {
                 MoveOut = new MoveForeignFilesOut(tree, apply),
                 RemoveOriginals = new RemoveOriginals(tree, installationLock, provider.GetRequiredService<ILibraryStore>(), store),
+                RecycleOtherMods = new RecycleOtherMods(tree, installationLock),
                 Launch = new LaunchGame(provider.GetRequiredService<IGameLauncher>(), journal, new DetectDrift(tree, time), planner, mounts, tree, time),
                 Remount = new CompleteRemount(tree, tree, planner, mounts),
                 Remounts = tree,
@@ -558,6 +566,13 @@ internal static partial class Registration
             provider.GetRequiredService<MigrationState>().ExecuteAsync(operation, progress, cancellationToken)));
         services.AddSingleton(provider => new QueuedWork(OperationKind.RemoveOriginals, (operation, progress, cancellationToken) =>
             provider.GetRequiredService<MigrationState>().RemoveAsync(operation, progress, cancellationToken)));
+        services.AddSingleton<ListOwnMods>();
+        services.AddSingleton<ListOtherMods>();
+        services.AddSingleton<DownloadedModsState>();
+        services.AddSingleton(provider => new QueuedWork(OperationKind.RecycleMods, (operation, progress, cancellationToken) =>
+            provider.GetRequiredService<DownloadedModsState>().RecycleAsync(operation, progress, cancellationToken)));
+        services.AddSingleton(provider => new QueuedWork(OperationKind.FreeSpace, (operation, _, cancellationToken) =>
+            provider.GetRequiredService<DownloadedModsState>().FreeAsync(operation, cancellationToken)));
         return services;
     }
 
@@ -630,6 +645,33 @@ internal static partial class Registration
         return services;
     }
 
+    public static IServiceCollection AddVideos(this IServiceCollection services, AppPaths paths, bool sample)
+    {
+        services.AddKeyedSingleton<HttpMessageHandler>(YouTubeTransport, (_, _) =>
+            sample ? new NoConnection() : BoundedHttpClient.CreateTransport(HttpLimits.Default));
+        if (!sample)
+        {
+            services.AddSingleton<IVideoPlayer>(provider => new WebViewPlayer(Path.Combine(paths.Root, "video"),
+                provider.GetRequiredService<ILogger<WebViewPlayer>>()));
+        }
+
+        services.AddSingleton(provider =>
+        {
+            var time = provider.GetRequiredService<TimeProvider>();
+            var settings = provider.GetRequiredService<CurrentSettings>();
+            Failure? Blocked() => settings.Allows(DataFlow.YouTubeVideos) ? null : new Failure(FailureCode.VideosConsentDenied);
+            var covers = new YouTubeCovers(new BoundedHttpClient(new HostAllowlist(YouTubeCovers.Hosts), RequestBudget.Conservative(time),
+                UserAgent.Of(typeof(Registration).Assembly), HttpLimits.Default, RetryPolicy.Default, time, provider.GetRequiredService<ILogger<BoundedHttpClient>>(),
+                provider.GetRequiredKeyedService<HttpMessageHandler>(YouTubeTransport)), provider.GetRequiredService<ILogger<YouTubeCovers>>());
+            return new ModVideos(new RequestThumbnail(covers, provider.GetRequiredService<IMediaWorker>(), provider.GetRequiredService<IThumbnailCache>(),
+                provider.GetRequiredService<IInspectionStore>(), provider.GetRequiredService<IWriteBatch>(), new ThumbnailOptions(Blocked)),
+                provider.GetService<IVideoPlayer>(), Blocked);
+        });
+        return services;
+    }
+
+    internal const string YouTubeTransport = "YouTube";
+
     internal const string StatsTransport = "DeadlockApi";
 
     internal const string StatsThumbnails = "DeadlockApi.Images";
@@ -645,8 +687,8 @@ internal static partial class Registration
             RecoveryRoute => provider.GetRequiredService<RecoveryViewModel>(),
             ProfileSwitchRoute => provider.GetRequiredService<ProfileSwitchViewModel>(),
             ProfileDeleteRoute deletion => new ProfileDeleteViewModel(deletion, provider.GetRequiredService<Overlays>()),
+            RemoveModsRoute removal => new RemoveModsViewModel(removal, provider.GetRequiredService<Overlays>()),
             LaunchConfirmRoute launch => new LaunchConfirmViewModel(launch, provider.GetRequiredService<Overlays>()),
-            CollectionDownloadRoute collection => ActivatorUtilities.CreateInstance<CollectionDownloadViewModel>(provider, collection),
             UpdateReviewRoute review => new UpdateReviewViewModel(review, provider.GetRequiredService<ILibraryStore>(),
                 provider.GetRequiredService<IDownloadStore>(), provider.GetRequiredService<IInspectionStore>(),
                 provider.GetRequiredService<IPackageWorker>(), provider.GetRequiredService<UpdateChecks>(),
@@ -678,6 +720,7 @@ internal static partial class Registration
         services.AddSingleton<ExploreViewModel>();
         services.AddSingleton<ActivityViewModel>();
         services.AddSingleton<ProfilesViewModel>();
+        services.AddSingleton<DownloadedModsViewModel>();
         services.AddSingleton<SettingsViewModel>();
         services.AddTransient<ProfileSwitchViewModel>();
         services.AddTransient<PlanReviewViewModel>();

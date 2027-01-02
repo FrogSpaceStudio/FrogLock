@@ -298,7 +298,13 @@ public sealed partial class ActivityViewModel(
                 Strings.Activity_LaunchResultIsRecorded, null, null);
         }
 
-        if (operation.Kind == OperationKind.Migration || operation.Kind == OperationKind.RemoveOriginals)
+        if (operation.Kind == OperationKind.FreeSpace)
+        {
+            return new ActivityRow(operation.Id, TitleOf(operation, snapshot), running ? StatusKind.InProgress : StatusKind.Unchecked,
+                running ? Strings.Common_InProgress : Strings.Activity_Queued, Strings.Activity_FreeSpaceDetail, null, null);
+        }
+
+        if (operation.Kind == OperationKind.Migration || operation.Kind == OperationKind.RemoveOriginals || operation.Kind == OperationKind.RecycleMods)
         {
             var stops = operation.Kind == OperationKind.Migration ? Strings.Activity_CancelBringMods : Strings.Activity_CancelRemoveOriginals;
             var counted = running && progress is { Total: > 0 };
@@ -410,6 +416,7 @@ public sealed partial class ActivityViewModel(
     private ActivityRow FailedRowOf(Operation operation, AppSnapshot snapshot)
     {
         var row = FailureRowOf(operation, snapshot);
+        row.Notice = FailureNotices.Of(operation, snapshot.DownloadOf(operation));
         if (RemoveFailure.Allows(operation))
         {
             row.Remove = new AsyncRelayCommand(() => RemoveAsync(operation.Id));
@@ -418,7 +425,7 @@ public sealed partial class ActivityViewModel(
 
         if (IsDownloads)
         {
-            row.Subtitle = row.Detail;
+            row.Subtitle = row.Notice?.Sentence ?? row.Detail;
         }
 
         if (snapshot.DownloadOf(operation) is { } job)
@@ -519,6 +526,16 @@ public sealed partial class ActivityViewModel(
         if (operation.Kind == OperationKind.RemoveOriginals)
         {
             return Strings.Activity_RemoveOriginals;
+        }
+
+        if (operation.Kind == OperationKind.RecycleMods)
+        {
+            return Strings.Activity_RecycleMods;
+        }
+
+        if (operation.Kind == OperationKind.FreeSpace)
+        {
+            return Strings.Activity_FreeSpace;
         }
 
         if (operation.Kind == OperationKind.MoveOut)

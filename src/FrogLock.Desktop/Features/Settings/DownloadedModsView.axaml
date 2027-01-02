@@ -1,0 +1,226 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sys="using:System"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:settings="using:FrogLock.Desktop.Features.Settings"
+             xmlns:controls="using:FrogLock.Desktop.Controls"
+             xmlns:charts="using:FrogLock.Desktop.Controls.Charts"
+             x:Class="FrogLock.Desktop.Features.Settings.DownloadedModsView"
+             x:DataType="settings:DownloadedModsViewModel">
+  <UserControl.Styles>
+    <Style Selector="Border.shares">
+      <Setter Property="Background" Value="{DynamicResource StatsRowBrush}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusStatsRow}" />
+      <Setter Property="Padding" Value="{DynamicResource Pad3}" />
+    </Style>
+    <Style Selector="TextBlock.column">
+      <Setter Property="Margin" Value="{DynamicResource SettingsHeadingGap}" />
+      <Setter Property="TextTrimming" Value="None" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="Border.origin">
+      <Setter Property="Background" Value="{DynamicResource StatsRowBrush}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusStatsRow}" />
+    </Style>
+    <Style Selector="ToggleButton.unfold">
+      <Setter Property="Theme" Value="{DynamicResource FlatToggle}" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="settings|SettingRowPanel">
+      <Setter Property="Margin" Value="{DynamicResource SettingsRowPadding}" />
+      <Setter Property="Spacing" Value="{DynamicResource Space3}" />
+      <Setter Property="RowSpacing" Value="{DynamicResource Space2}" />
+      <Setter Property="WordsMinWidth" Value="{DynamicResource SettingsWordsMinWidth}" />
+    </Style>
+    <Style Selector="TextBlock.name">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+      <Setter Property="FontWeight" Value="ExtraBold" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.figure.size">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeStat}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Path.disclosure.open">
+      <Setter Property="RenderTransform" Value="rotate(180deg)" />
+    </Style>
+    <Style Selector="TextBlock.initials.letter">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Foreground" Value="{DynamicResource BgBrush}" />
+    </Style>
+    <Style Selector="Border.face.own">
+      <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="Border.face.own TextBlock.initials.letter">
+      <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+    </Style>
+    <Style Selector="Border.face.hideout">
+      <Setter Property="Background" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="Border.face.dmm">
+      <Setter Property="Background" Value="{DynamicResource TextMutedBrush}" />
+    </Style>
+    <Style Selector="Border.face.grimoire">
+      <Setter Property="Background" Value="{DynamicResource TextDisabledBrush}" />
+    </Style>
+    <Style Selector="Border.face.grimoire TextBlock.initials.letter, Border.face.loose TextBlock.initials.letter">
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="Border.face.loose">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Rectangle.dashes">
+      <Setter Property="Stroke" Value="{DynamicResource TextSecondaryBrush}" />
+      <Setter Property="StrokeThickness" Value="{DynamicResource IconStroke}" />
+      <Setter Property="StrokeDashArray" Value="3,2" />
+      <Setter Property="RadiusX" Value="{DynamicResource Space1}" />
+      <Setter Property="RadiusY" Value="{DynamicResource Space1}" />
+    </Style>
+    <Style Selector="controls|DenseList.mods">
+      <Setter Property="MaxHeight" Value="{x:Static sys:Double.PositiveInfinity}" />
+      <Setter Property="Margin" Value="{DynamicResource Pad1}" />
+      <Setter Property="KeyboardNavigation.TabNavigation" Value="Once" />
+    </Style>
+    <Style Selector="controls|DenseList.mods ListBoxItem" x:DataType="settings:DownloadedModRow">
+      <Setter Property="Height" Value="{DynamicResource LibraryListRowHeight}" />
+      <Setter Property="AutomationProperties.Name" Value="{Binding Spoken}" />
+    </Style>
+    <Style Selector="controls|DenseList.mods ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="controls|DenseList.mods ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+    </Style>
+    <Style Selector="controls|DenseList.mods ListBoxItem:selected /template/ Border#PART_SelectionBar">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Border.mod-thumb">
+      <Setter Property="Width" Value="{DynamicResource ListThumbWidth}" />
+      <Setter Property="Height" Value="{DynamicResource ListThumbHeight}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
+      <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+      <Setter Property="ClipToBounds" Value="True" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.mod-thumb TextBlock.initials">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.trash">
+      <Setter Property="Theme" Value="{DynamicResource FlatButton}" />
+      <Setter Property="Width" Value="{DynamicResource ControlHeight}" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.trash:disabled Viewbox.glyph > Path">
+      <Setter Property="Stroke" Value="{DynamicResource TextDisabledBrush}" />
+    </Style>
+  </UserControl.Styles>
+
+  <StackPanel Spacing="{DynamicResource Space3}">
+    <Border Classes="shares" IsVisible="{Binding !IsEmpty}">
+      <StackPanel Spacing="{DynamicResource Space2}">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Space3}">
+          <WrapPanel ItemSpacing="{DynamicResource Space2}" VerticalAlignment="Center">
+            <TextBlock Name="TotalText" Classes="figure" Text="{Binding Total}" />
+            <TextBlock Classes="sub" VerticalAlignment="Bottom" Text="{Binding CountText}" IsVisible="{Binding CountText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          </WrapPanel>
+          <Button Name="RemoveAllButton" Grid.Column="1" VerticalAlignment="Center" Content="{x:Static loc:Strings.Settings_RemoveAll}" Command="{Binding RemoveAllCommand}" />
+        </Grid>
+        <charts:ShareBar Name="StorageBar" Values="{Binding Bar}" AutomationProperties.AccessibilityView="Content" AutomationProperties.Name="{Binding Spoken}" />
+      </StackPanel>
+    </Border>
+    <TextBlock Name="EmptyText" Classes="line" TextWrapping="Wrap" Text="{x:Static loc:Strings.Settings_NoDownloadedMods}" IsVisible="{Binding IsEmpty}" />
+
+    <TextBlock Name="ResultText" Classes="line" TextWrapping="Wrap" Text="{Binding Result}" IsVisible="{Binding Result, Converter={x:Static ObjectConverters.IsNotNull}}"
+               AutomationProperties.LiveSetting="Polite" />
+
+    <StackPanel Spacing="{DynamicResource Space2}">
+      <TextBlock Classes="column" Text="{x:Static loc:Strings.Settings_ModsByManager}" IsVisible="{Binding !IsEmpty}" />
+      <ItemsControl Name="GroupItems" ItemsSource="{Binding Groups}" IsVisible="{Binding !IsEmpty}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Spacing="{DynamicResource StatsRowSpacing}" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="settings:ModGroup">
+            <Border Classes="origin">
+              <StackPanel>
+                <Panel>
+                  <ToggleButton Classes="unfold" IsChecked="{Binding IsOpen}" IsEnabled="{Binding HasRows}" AutomationProperties.Name="{Binding Spoken}" />
+                  <settings:SettingRowPanel>
+                    <Panel IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw">
+                      <Border Classes="face setting" Classes.own="{Binding IsOwn}" Classes.hideout="{Binding IsHideout}" Classes.dmm="{Binding IsDeadlockModManager}"
+                              Classes.grimoire="{Binding IsGrimoire}" Classes.loose="{Binding IsLoose}">
+                        <TextBlock Classes="initials letter" Text="{Binding Initial}" />
+                      </Border>
+                      <Rectangle Classes="dashes" IsVisible="{Binding IsLoose}" />
+                    </Panel>
+                    <StackPanel IsHitTestVisible="False">
+                      <TextBlock Classes="name" Text="{Binding Name}" />
+                      <TextBlock Classes="sub" Text="{Binding Line}" />
+                    </StackPanel>
+                    <WrapPanel ItemSpacing="{DynamicResource Space3}" LineSpacing="{DynamicResource Space2}">
+                      <TextBlock Classes="figure size" Text="{Binding Size}" IsHitTestVisible="False" />
+                      <Panel Width="{DynamicResource IconMark}" IsHitTestVisible="False">
+                        <Path Classes="disclosure" Classes.open="{Binding IsOpen}" IsVisible="{Binding HasRows}" />
+                      </Panel>
+                      <Button Classes="remove-group" Content="{x:Static loc:Strings.Settings_RemoveAll}" Command="{Binding RemoveAllCommand}" AutomationProperties.Name="{Binding RemoveAllName}" />
+                    </WrapPanel>
+                    <TextBlock Classes="sub" IsHitTestVisible="False" Text="{Binding Blocked}" IsVisible="{Binding Blocked, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  </settings:SettingRowPanel>
+                </Panel>
+                <controls:DenseList Classes="mods" AttachedToVisualTree="OnListAttached" ItemsSource="{Binding Rows}" IsVisible="{Binding ShowsRows}" AutomationProperties.Name="{Binding Name}">
+                  <controls:DenseList.ItemTemplate>
+                    <DataTemplate x:DataType="settings:DownloadedModRow">
+                      <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="{DynamicResource Space3}">
+                        <Border Classes="mod-thumb" AutomationProperties.AccessibilityView="Raw">
+                          <controls:ImageSlot Source="{Binding Image}">
+                            <TextBlock Classes="initials" Text="{Binding Initials}" />
+                          </controls:ImageSlot>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                          <TextBlock Classes="who" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Text="{Binding Name}" />
+                          <TextBlock Classes="context" Text="{Binding State}" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="2" Classes="number small" Text="{Binding Size}" />
+                        <Button Grid.Column="3" Classes="trash" Command="{Binding RemoveCommand}" CommandParameter="{Binding}" AutomationProperties.Name="{Binding RemoveName}">
+                          <Viewbox Classes="glyph small"><Path Data="{DynamicResource IconTrash}" /></Viewbox>
+                        </Button>
+                      </Grid>
+                    </DataTemplate>
+                  </controls:DenseList.ItemTemplate>
+                </controls:DenseList>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <TextBlock Name="LookingText" Classes="sub" Text="{x:Static loc:Strings.Settings_LookingForOthers}" IsVisible="{Binding IsMeasuring}" />
+      <ItemsControl Name="NoteItems" ItemsSource="{Binding Notes}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Spacing="{DynamicResource Space2}" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="x:String">
+            <Grid ColumnDefinitions="Auto,*">
+              <Viewbox Classes="glyph small" Margin="{DynamicResource IconGap}" VerticalAlignment="Top" AutomationProperties.AccessibilityView="Raw"><Path Data="{DynamicResource IconInfo}" /></Viewbox>
+              <TextBlock Grid.Column="1" Classes="sub" Text="{Binding}" AutomationProperties.AccessibilityView="Content" />
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <Button Name="ChooseInstallationButton" HorizontalAlignment="Left" Content="{x:Static loc:Strings.Settings_ChangeInstallation}" Command="{Binding ChooseInstallationCommand}" IsVisible="{Binding OffersInstallation}" />
+      <Button Name="GoToGameButton" HorizontalAlignment="Left" Content="{x:Static loc:Strings.Settings_GoToGame}" Command="{Binding GoToGameCommand}" IsVisible="{Binding OffersGame}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

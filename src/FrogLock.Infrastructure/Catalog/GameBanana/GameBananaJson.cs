@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace FrogLock.Infrastructure.Catalog.GameBanana;
@@ -130,6 +131,9 @@ internal sealed class GbImage
 
 internal sealed class GbProfile : GbRecord
 {
+    [JsonPropertyName("_aEmbeddedMedia")]
+    public JsonElement? EmbeddedMedia { get; init; }
+
     [JsonPropertyName("_sErrorCode")]
     public string? ErrorCode { get; init; }
 

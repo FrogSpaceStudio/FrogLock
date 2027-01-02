@@ -50,9 +50,6 @@
     <Style Selector="controls|StatusPill.paused /template/ Path#PART_Icon">
       <Setter Property="Data" Value="{DynamicResource IconPause}" />
     </Style>
-    <Style Selector="controls|StatusPill.rar /template/ Path#PART_Icon">
-      <Setter Property="Data" Value="{DynamicResource IconTurnOff}" />
-    </Style>
     <Style Selector="Border.tile TextBlock.who">
       <Setter Property="TextWrapping" Value="Wrap" />
       <Setter Property="TextTrimming" Value="None" />
@@ -127,7 +124,6 @@
                       <controls:StatusPill Classes="state wrap" Kind="{Binding State, Converter={x:Static files:ModFilesView.KindOf}}" Text="{Binding StateText}"
                                            Classes.not-downloaded="{Binding State, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static files:FileTileState.NotDownloaded}}"
                                            Classes.paused="{Binding State, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static files:FileTileState.Paused}}"
-                                           Classes.rar="{Binding State, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static files:FileTileState.Rar}}"
                                            AutomationProperties.LiveSetting="{Binding State, Converter={x:Static files:ModFilesView.Announces}}" />
                       <Border Classes="tag soft" IsVisible="{Binding IsRecommended}">
                         <TextBlock Text="{x:Static loc:Strings.ModFiles_Recommended}" />

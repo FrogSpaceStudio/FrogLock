@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json;
 using FrogLock.Core.Catalog;
 
 namespace FrogLock.Infrastructure.Catalog.GameBanana;
@@ -192,6 +193,7 @@ internal static class GameBananaMapping
                 : null,
             Parent = parent,
             Gallery = Gallery(profile.PreviewMedia),
+            Videos = Videos(profile.EmbeddedMedia),
         };
     }
 
@@ -335,6 +337,14 @@ internal static class GameBananaMapping
                 : null)
             .OfType<CatalogImage>()
             .Take(ModProfile.MaxGallery)];
+
+    private static IReadOnlyList<YouTubeVideo> Videos(JsonElement? media) => media is not { ValueKind: JsonValueKind.Array } links ? [] :
+        [.. links.EnumerateArray()
+            .Where(link => link.ValueKind == JsonValueKind.String)
+            .Select(link => YouTubeVideo.Of(link.GetString()))
+            .OfType<YouTubeVideo>()
+            .Distinct()
+            .Take(ModProfile.MaxVideos)];
 
     private static IEnumerable<GbImage> Screenshots(GbPreviewMedia? media) =>
         (media?.Images ?? []).Where(image => (image.Type is null or "screenshot") && !string.IsNullOrEmpty(image.BaseUrl) && !string.IsNullOrEmpty(image.File));

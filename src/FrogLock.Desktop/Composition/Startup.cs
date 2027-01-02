@@ -211,7 +211,8 @@ internal static partial class Startup
                 .AddTools()
                 .AddMigration()
                 .AddAppUpdate()
-                .AddStats(sample: catalogFixtures is not null);
+                .AddStats(sample: catalogFixtures is not null)
+                .AddVideos(paths, sample: catalogFixtures is not null);
         }
 
         if (loginStartup is not null)

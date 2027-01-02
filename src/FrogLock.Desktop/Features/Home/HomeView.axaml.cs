@@ -6,10 +6,8 @@ using Avalonia.Controls;
 using Avalonia.Data.Converters;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using FrogLock.Core.Catalog;
 using FrogLock.Desktop.Localization;
 using FrogLock.Desktop.Shell;
 using FrogLock.Desktop.Theme;
@@ -20,11 +18,9 @@ public sealed partial class HomeView : UserControl
 {
     public const int Eight = 8;
 
-    private const int MostHeroes = 12;
+    public static readonly StyledProperty<int> HeroColumnsProperty = AvaloniaProperty.Register<HomeView, int>(nameof(HeroColumns), 1);
 
-    private const double VeilOpens = 0.42;
-
-    public static readonly StyledProperty<int> HeroesPerPageProperty = AvaloniaProperty.Register<HomeView, int>(nameof(HeroesPerPage), 1);
+    public static readonly StyledProperty<int> HeroRowsProperty = AvaloniaProperty.Register<HomeView, int>(nameof(HeroRows), 1);
 
     public static readonly StyledProperty<IReadOnlyList<int>> HeroHolesProperty = AvaloniaProperty.Register<HomeView, IReadOnlyList<int>>(nameof(HeroHoles), []);
 
@@ -38,6 +34,8 @@ public sealed partial class HomeView : UserControl
     private bool _following;
 
     private int _tile = -1;
+
+    private HeroTile? _hero;
 
     public HomeView()
     {
@@ -54,14 +52,19 @@ public sealed partial class HomeView : UserControl
         StatusCard.SizeChanged += (_, e) => StatusCard.Classes.Set("tall", e.NewSize.Width < Measure("HomeStatusTallBelow"));
         StatusText.SizeChanged += (_, _) => FitStatus();
         StatusDetail.SizeChanged += (_, _) => FitStatus();
-        Page.SizeChanged += (_, e) => Page.Classes.Set("stacked", e.NewSize.Width < Measure("HomeHeaderRoom"));
+        Page.SizeChanged += (_, e) =>
+        {
+            Page.Classes.Set("stacked", e.NewSize.Width < Measure("HomeHeaderRoom"));
+            FitHeroes();
+        };
+        PageScroll.SizeChanged += (_, _) => FitHeroes();
         Banner.SizeChanged += (_, e) => FitBanner(e.NewSize.Width);
         TabArea.SizeChanged += (_, e) =>
             TabArea.Classes.Set("compact", (e.NewSize.Width - ((Eight - 1) * Measure("HomeTabGap"))) / Eight < Measure("HomeTabLabelMinWidth"));
-        HeroArea.SizeChanged += (_, e) => FitHeroes(e.NewSize.Width);
         Tabs.AddHandler(KeyDownEvent, OnTabKey, RoutingStrategies.Tunnel);
         HeroList.AddHandler(KeyDownEvent, OnHeroKey, RoutingStrategies.Tunnel);
-        AddHandler(GotFocusEvent, (_, e) => _tile = TileOf(e.Source), RoutingStrategies.Bubble, handledEventsToo: true);
+        AddHandler(GotFocusEvent, (_, e) => (_tile, _hero) = (TileOf(e.Source), (e.Source as Control)?.DataContext as HeroTile), RoutingStrategies.Bubble,
+            handledEventsToo: true);
         AddHandler(LostFocusEvent, (_, e) => FindFocus(e.Source as InputElement), RoutingStrategies.Bubble, handledEventsToo: true);
         HeroList.LayoutUpdated += (_, _) =>
         {
@@ -74,27 +77,20 @@ public sealed partial class HomeView : UserControl
 
     public static IReadOnlyList<int> EightHoles { get; } = [.. Enumerable.Range(0, Eight)];
 
-    public static FuncValueConverter<CatalogTag?, Geometry?> KindIcon { get; } = new(tag =>
-        Application.Current?.TryGetResource(tag?.Kind switch
-        {
-            CatalogKind.Skin => "IconKindSkin",
-            CatalogKind.Hud => "IconKindHud",
-            CatalogKind.Model => "IconKindModel",
-            CatalogKind.Animation => "IconKindAnimation",
-            CatalogKind.Gameplay => "IconKindGameplay",
-            CatalogKind.Map => "IconKindMap",
-            CatalogKind.Fixes => "IconKindFixes",
-            _ => "IconTag",
-        }, null, out var icon) == true ? icon as Geometry : null);
-
     public static FuncValueConverter<int, bool> IsSeveral { get; } = new(count => count > 1);
 
     public static FuncValueConverter<bool, string> PauseName { get; } = new(paused => paused ? Strings.Home_ResumeCarousel : Strings.Home_PauseCarousel);
 
-    public int HeroesPerPage
+    public int HeroColumns
     {
-        get => GetValue(HeroesPerPageProperty);
-        private set => SetValue(HeroesPerPageProperty, value);
+        get => GetValue(HeroColumnsProperty);
+        private set => SetValue(HeroColumnsProperty, value);
+    }
+
+    public int HeroRows
+    {
+        get => GetValue(HeroRowsProperty);
+        private set => SetValue(HeroRowsProperty, value);
     }
 
     public IReadOnlyList<int> HeroHoles
@@ -137,6 +133,7 @@ public sealed partial class HomeView : UserControl
             left.PropertyChanged -= OnHomeChanged;
             left.Carousel.PropertyChanged -= OnCarouselChanged;
             left.Heroes.Shown.CollectionChanged -= OnHeroesChanged;
+            left.Heroes.PropertyChanged -= OnHeroPagesChanged;
             left.Overlays.PropertyChanged -= OnOverlaysChanged;
             if (_window is not null)
             {
@@ -164,8 +161,9 @@ public sealed partial class HomeView : UserControl
         home.PropertyChanged += OnHomeChanged;
         home.Carousel.PropertyChanged += OnCarouselChanged;
         home.Heroes.Shown.CollectionChanged += OnHeroesChanged;
+        home.Heroes.PropertyChanged += OnHeroPagesChanged;
         home.Overlays.PropertyChanged += OnOverlaysChanged;
-        home.Heroes.Fit(HeroesPerPage);
+        home.Heroes.Fit(HeroColumns * HeroRows);
         ShowTabs(home);
         Hold();
         RunClock();
@@ -321,13 +319,19 @@ public sealed partial class HomeView : UserControl
             case Key.Right:
                 FocusTile(_tile + 1);
                 break;
+            case Key.Up when _tile >= HeroColumns:
+                FocusTile(_tile - HeroColumns);
+                break;
+            case Key.Down when home.Heroes.Shown.Count - 1 is var last && _tile / HeroColumns < last / HeroColumns:
+                FocusTile(Math.Min(_tile + HeroColumns, last));
+                break;
             case Key.PageUp when home.Heroes.PreviousCommand.CanExecute(null):
                 home.Heroes.PreviousCommand.Execute(null);
                 break;
             case Key.PageDown when home.Heroes.NextCommand.CanExecute(null):
                 home.Heroes.NextCommand.Execute(null);
                 break;
-            case Key.PageUp or Key.PageDown:
+            case Key.Up or Key.Down or Key.PageUp or Key.PageDown:
                 break;
             default:
                 return;
@@ -349,12 +353,12 @@ public sealed partial class HomeView : UserControl
             return;
         }
 
-        var at = _tile;
+        var (at, hero) = (_tile, _hero);
         Dispatcher.UIThread.Post(() =>
         {
-            if (_home is { Heroes.Shown.Count: > 0 and var count } && IsFocusLost())
+            if (_home?.Heroes.Shown is { Count: > 0 } shown && IsFocusLost())
             {
-                FocusTile(Math.Min(at, count - 1));
+                FocusTile(hero is not null && shown.IndexOf(hero) is >= 0 and var same ? same : Math.Min(at, shown.Count - 1));
             }
         }, DispatcherPriority.Loaded);
     }
@@ -389,23 +393,48 @@ public sealed partial class HomeView : UserControl
 
     private void FitBanner(double width)
     {
-        var image = Math.Min(width, Math.Clamp(width / 2, Measure("HomeBannerImageMinWidth"), Measure("HomeBannerImageMaxWidth")));
-        (BannerImage.Width, BannerImage.Height) = (image, image / Measure("CardMediaRatio"));
-        BannerVeil.Width = Math.Min(width, image / (1 - VeilOpens));
+        Banner.Height = Math.Round(Math.Clamp(width * Measure("HomeBannerShare"), Measure("HomeBannerHeight"), Measure("HomeBannerMaxHeight")));
+        Banner.Classes.Set("wide", width >= Measure("HomeBannerWideFrom"));
+        var image = Math.Min(width, Math.Max(Math.Round(width * Measure("HomeBannerImageShare")), Measure("HomeBannerImageMinWidth")));
+        var textEnd = Math.Min(BannerText.Margin.Left + BannerText.MaxWidth, width - BannerText.Margin.Right);
+        BannerPicture.Width = image;
+        BannerVeil.Width = Math.Max(image * Measure("HomeBannerVeilMinShare"), (textEnd - (width - image)) / Measure("HomeBannerVeilTextEnd"));
     }
 
-    private void FitHeroes(double width)
+    private void OnHeroPagesChanged(object? sender, PropertyChangedEventArgs e)
     {
-        var gap = Measure("Space3");
-        var fit = Math.Clamp((int)((width + gap) / (Measure("HomeHeroMinWidth") + gap)), 1, MostHeroes);
-        HeroArea.Height = (width - ((fit - 1) * gap)) / fit / Measure("HomeHeroRatio");
-        if (fit != HeroesPerPage || HeroHoles.Count == 0)
+        if (e.PropertyName == nameof(HeroPages.Count))
         {
-            HeroesPerPage = fit;
-            HeroHoles = [.. Enumerable.Range(0, fit)];
+            FitHeroes();
+        }
+    }
+
+    private void FitHeroes()
+    {
+        if (HeroArea.Bounds.Width is not (> 0 and var width))
+        {
+            return;
         }
 
-        _home?.Heroes.Fit(fit);
+        var gap = Measure("Space3");
+        var columns = Math.Max(1, (int)((width + gap) / (Measure("HomeHeroMinWidth") + gap)));
+        var tile = (width - ((columns - 1) * gap)) / columns / Measure("HomeHeroRatio");
+        var unfolded = WaitingScroll.IsVisible ? WaitingScroll.Bounds.Height + WaitingScroll.Margin.Top + WaitingScroll.Margin.Bottom : 0;
+        var room = PageScroll.Bounds.Height + unfolded - (HeroesCard.Bounds.Bottom - HeroArea.Bounds.Height);
+        var rows = Math.Max(1, (int)((room + gap) / (tile + gap)));
+        if (_home?.Heroes.Count is > 0 and var count)
+        {
+            rows = Math.Min(rows, (count + columns - 1) / columns);
+        }
+
+        HeroArea.Height = (rows * (tile + gap)) - gap;
+        (HeroColumns, HeroRows) = (columns, rows);
+        if (HeroHoles.Count != columns * rows)
+        {
+            HeroHoles = [.. Enumerable.Range(0, columns * rows)];
+        }
+
+        _home?.Heroes.Fit(columns * rows);
     }
 
     private void FitWaiting(double height) =>

@@ -24,6 +24,10 @@ public interface IBlobStore
 
     IReadOnlyList<ArtifactProvenance> ProvenanceOf(Sha256 artifact);
 
+    IReadOnlyDictionary<Sha256, long> Sizes();
+
+    Task<FreedSpace> FreeAsync(IReadOnlyCollection<Sha256> artifacts, CancellationToken cancellationToken);
+
     Task<GarbageCollectionReport> CollectGarbageAsync(DateTimeOffset now, CancellationToken cancellationToken);
 }
 
@@ -37,6 +41,8 @@ public enum BlobCondition
 }
 
 public sealed record StoredBlob(Sha256 Sha256, long Size);
+
+public sealed record FreedSpace(int Files, long Bytes);
 
 public sealed record GarbageCollectionReport(IReadOnlyList<Sha256> Deleted, IReadOnlyList<Sha256> MissingContent);
 

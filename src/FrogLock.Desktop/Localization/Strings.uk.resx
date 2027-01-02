@@ -135,6 +135,33 @@
   <data name="Activity_WhatNeedsAttention" xml:space="preserve">
     <value>Що потребує уваги</value>
   </data>
+  <data name="Advice_ChooseAnother" xml:space="preserve">
+    <value>Виберіть інший файл.</value>
+  </data>
+  <data name="Advice_CopyIfMistake" xml:space="preserve">
+    <value>Якщо ви вважаєте це помилкою, скопіюйте звіт.</value>
+  </data>
+  <data name="Advice_CopyIfRepeats" xml:space="preserve">
+    <value>Якщо це повториться, скопіюйте звіт.</value>
+  </data>
+  <data name="Advice_DownloadAgain" xml:space="preserve">
+    <value>Завантажте його ще раз. Якщо це повториться, файл пошкоджено в джерелі.</value>
+  </data>
+  <data name="Advice_NotInstallable" xml:space="preserve">
+    <value>FrogLock не встановлює такі пакети.</value>
+  </data>
+  <data name="Advice_Repack" xml:space="preserve">
+    <value>Розпакуйте його іншою програмою та імпортуйте його .vpk або стисніть його вміст у ZIP.</value>
+  </data>
+  <data name="Advice_ReportKept" xml:space="preserve">
+    <value>Звіт перевірки збережено.</value>
+  </data>
+  <data name="Advice_UpdateWindows" xml:space="preserve">
+    <value>Встановіть оновлення Windows і спробуйте ще раз або розпакуйте його іншою програмою та імпортуйте його .vpk.</value>
+  </data>
+  <data name="Advice_WorkerRetry" xml:space="preserve">
+    <value>Спробуйте ще раз.</value>
+  </data>
   <data name="App_FrogLockF0OnlyRunsOn" xml:space="preserve">
     <value>FrogLock F0 працює лише у Windows 11.</value>
   </data>
@@ -663,6 +690,9 @@
   <data name="Failure_AuthorOptOut" xml:space="preserve">
     <value>Автор «{0}» попросив не встановлювати його мод через менеджери на зразок FrogLock: пакет містить «{1}». До вашої бібліотеки нічого не додано. Якщо хочете використовувати його, завантажте його зі сторінки на {2} і додайте як локальний файл.</value>
   </data>
+  <data name="Failure_CodeLine" xml:space="preserve">
+    <value>Код {0}.</value>
+  </data>
   <data name="Failure_DiskFull" xml:space="preserve">
     <value>диск заповнено ({0})</value>
   </data>
@@ -807,9 +837,6 @@
   <data name="Failure_OperationNotRetryable" xml:space="preserve">
     <value>Повторити можна лише операцію, яка не вдалася, була скасована або перервана. Нічого не змінено.</value>
   </data>
-  <data name="Failure_RarNotSupported" xml:space="preserve">
-    <value>«{0}» — це RAR, і FrogLock його не відкриває. Нічого не завантажено. Завантажте його з GameBanana, розпакуйте іншою програмою та імпортуйте його .vpk або стисніть його вміст у ZIP.</value>
-  </data>
   <data name="Failure_OriginalsNotRemoved" xml:space="preserve">
     <value>З папки гри нічого не прибрано. Закрийте Deadlock, дочекайтеся завершення інших змін і спробуйте ще раз.</value>
   </data>
@@ -871,7 +898,7 @@
     <value>він не запустився ({0})</value>
   </data>
   <data name="Failure_WorkerFailed" xml:space="preserve">
-    <value>Завдання обробника не вдалося: {0}. Нічого з цього завдання не збережено. Спробуйте ще раз.</value>
+    <value>Завдання обробника не вдалося: {0}. Нічого з цього завдання не збережено.</value>
   </data>
   <data name="Failure_WorkerInvalidOutput" xml:space="preserve">
     <value>його результат не пройшов перевірку ({0})</value>
@@ -954,14 +981,8 @@
   <data name="FilePicker_NotMarkedSpaceMarksIt" xml:space="preserve">
     <value>Не позначено; Space позначає для завантаження</value>
   </data>
-  <data name="FilePicker_OnlyRarFiles" xml:space="preserve">
-    <value>Решта файлів — RAR, і FrogLock їх не відкриває. Завантажте їх із GameBanana, розпакуйте іншою програмою та імпортуйте їхні .vpk або стисніть їхній вміст у ZIP.</value>
-  </data>
   <data name="FilePicker_Queued" xml:space="preserve">
     <value>У черзі</value>
-  </data>
-  <data name="FilePicker_RarNotSupported" xml:space="preserve">
-    <value>RAR: не відкривається</value>
   </data>
   <data name="FilePicker_ReinstallCheckedFilesAllAre" xml:space="preserve">
     <value>Перевстановлення перевірило файли ({0}): усі на місці з правильним хешем. Нічого не змінено.</value>
@@ -1070,12 +1091,6 @@
   </data>
   <data name="ModFiles_MissingPart" xml:space="preserve">
     <value>Бракує частини: використати не можна</value>
-  </data>
-  <data name="ModFiles_CannotDownload" xml:space="preserve">
-    <value>Не можна завантажити</value>
-  </data>
-  <data name="ModFiles_Rar" xml:space="preserve">
-    <value>Це RAR, а FrogLock їх не відкриває.</value>
   </data>
   <data name="ModFiles_NoLongerOffered" xml:space="preserve">
     <value>Автор більше його не пропонує. Він лишається у вас, і ви можете використовувати його далі.</value>
@@ -1374,8 +1389,8 @@
   <data name="Library_ModsItSharesFilesWith" xml:space="preserve">
     <value>Моди зі спільними файлами</value>
   </data>
-  <data name="Library_ModsZip7zVpk" xml:space="preserve">
-    <value>Моди (.zip, .7z, .vpk)</value>
+  <data name="Library_ModsZip7zRarVpk" xml:space="preserve">
+    <value>Моди (.zip, .7z, .rar, .vpk)</value>
   </data>
   <data name="Library_NoDeclaredVersion" xml:space="preserve">
     <value>, версію не вказано</value>
@@ -1433,6 +1448,9 @@
   </data>
   <data name="Library_PolicyAndInspector" xml:space="preserve">
     <value>політика {0} та інспектор {1}</value>
+  </data>
+  <data name="Library_PolicyInspectorAndReader" xml:space="preserve">
+    <value>політика {0}, інспектор {1} та {2} з Windows</value>
   </data>
   <data name="Library_PositionOf" xml:space="preserve">
     <value>Позиція {0} з {1} {2}</value>
@@ -1603,10 +1621,10 @@
     <value>Знайдіть мод у каталозі й натисніть «Завантажити»: він з’явиться тут. Також можна додати файл, який у вас уже є.</value>
   </data>
   <data name="Library_AddAFile" xml:space="preserve">
-    <value>Додати файл .zip, .7z або .vpk</value>
+    <value>Додати файл .zip, .7z, .rar або .vpk</value>
   </data>
   <data name="Library_SeeCollections" xml:space="preserve">
-    <value>Переглянути колекції</value>
+    <value>Переглянути модпаки</value>
   </data>
   <data name="Library_DropAnywhere" xml:space="preserve">
     <value>Або перетягніть файл у будь-яке місце цього екрана</value>
@@ -1658,9 +1676,6 @@
   </data>
   <data name="ModDetail_Collaborators" xml:space="preserve">
     <value>та ще людей в Авторах: {0}</value>
-  </data>
-  <data name="ModDetail_OnlyRarFiles" xml:space="preserve">
-    <value>Цей мод має лише файли RAR, і FrogLock їх не відкриває. Завантажте його з GameBanana, розпакуйте іншою програмою та імпортуйте його .vpk або стисніть його вміст у ZIP.</value>
   </data>
   <data name="ModDetail_OneCollaborator" xml:space="preserve">
     <value>та ще 1 людина в Авторах</value>
@@ -1836,6 +1851,18 @@
   <data name="ModPage_TabWithCount" xml:space="preserve">
     <value>{0}, {1}</value>
   </data>
+  <data name="Notice_Copied" xml:space="preserve">
+    <value>Скопійовано</value>
+  </data>
+  <data name="Notice_CopyReport" xml:space="preserve">
+    <value>Скопіювати звіт</value>
+  </data>
+  <data name="Notice_NotCopied" xml:space="preserve">
+    <value>Не вдалося скопіювати</value>
+  </data>
+  <data name="Notice_WhatYouCanDo" xml:space="preserve">
+    <value>Що можна зробити</value>
+  </data>
   <data name="Onboarding_ChooseAnotherFolder" xml:space="preserve">
     <value>Вибрати іншу папку…</value>
   </data>
@@ -1867,22 +1894,19 @@
     <value>Порядок не змінився: {0}</value>
   </data>
   <data name="Package_AndMoreReasons" xml:space="preserve">
-    <value>{0} та ще причин: {1}</value>
+    <value>{0} та ще {1}</value>
   </data>
   <data name="Package_NoCompleteVpkSet" xml:space="preserve">
     <value>він не має повного набору VPK</value>
   </data>
   <data name="Package_NotImported" xml:space="preserve">
-    <value>«{0}» не імпортовано: {1}. Ваш файл залишився на місці, до бібліотеки нічого не додано. Виберіть інший файл.</value>
+    <value>«{0}» не імпортовано: {1}. Ваш файл залишився на місці.</value>
   </data>
   <data name="Package_NotInstalled" xml:space="preserve">
-    <value>«{0}» не встановлено: {1}. До вашої бібліотеки нічого не додано; звіт перевірки збережено.</value>
-  </data>
-  <data name="Package_RejectedBecause" xml:space="preserve">
-    <value>пакет відхилено, бо {0}</value>
+    <value>«{0}» не встановлено: {1}. До вашої бібліотеки нічого не додано.</value>
   </data>
   <data name="Package_StoppedBecause" xml:space="preserve">
-    <value>перевірку зупинено, бо {0}, і перевірено не все</value>
+    <value>перевірку зупинено, бо {0}</value>
   </data>
   <data name="PlanReview_ABlockerPreventsApplyingThis" xml:space="preserve">
     <value>Блокування не дає застосувати цей план.</value>
@@ -2260,7 +2284,10 @@
     <value>шлях довший за 240 символів</value>
   </data>
   <data name="Problem_RarArchive" xml:space="preserve">
-    <value>це RAR, і FrogLock його не відкриває: розпакуйте його іншою програмою та імпортуйте його .vpk або стисніть його вміст у ZIP</value>
+    <value>це RAR, який FrogLock не читає</value>
+  </data>
+  <data name="Problem_RarReaderMissing" xml:space="preserve">
+    <value>ця версія Windows не може читати RAR</value>
   </data>
   <data name="Problem_ReportTooLarge" xml:space="preserve">
     <value>звіт не вміщується у 8 МіБ</value>
@@ -2281,7 +2308,7 @@
     <value>шлях вказує на мережу або пристрій</value>
   </data>
   <data name="Problem_UnknownFormat" xml:space="preserve">
-    <value>це не ZIP, 7z чи VPK</value>
+    <value>це не ZIP, 7z, RAR чи VPK</value>
   </data>
   <data name="Problem_Unsupported" xml:space="preserve">
     <value>він використовує метод стиснення або тип запису, які цей інспектор не відкриває</value>
@@ -2703,12 +2730,6 @@
   <data name="Settings_FailedTheCheckOnAt" xml:space="preserve">
     <value>Не пройшла перевірку {0} о {1} ({2}): {3}. Імпорт вимкнено; ваша бібліотека й гра не змінюються.</value>
   </data>
-  <data name="Settings_FilesAreNoLongerUsed" xml:space="preserve">
-    <value>Файли ({0}, {1}) більше не використовуються ні вашою бібліотекою, ні грою. Вони зберігаються щонайменше 7 днів; після цього FrogLock видаляє їх під час запуску.</value>
-  </data>
-  <data name="Settings_FilesAreNoLongerUsedOne" xml:space="preserve">
-    <value>1 файл ({0}) більше не використовується ні вашою бібліотекою, ні грою. Він зберігається щонайменше 7 днів; після цього FrogLock видаляє його під час запуску.</value>
-  </data>
   <data name="Settings_FrogLock" xml:space="preserve">
     <value>FrogLock {0}</value>
   </data>
@@ -2756,9 +2777,6 @@
   </data>
   <data name="Settings_Light" xml:space="preserve">
     <value>Світла</value>
-  </data>
-  <data name="Settings_ModStore" xml:space="preserve">
-    <value>Ваші моди</value>
   </data>
   <data name="Settings_NoSettingMatches" xml:space="preserve">
     <value>Жоден параметр не відповідає «{0}».</value>
@@ -2843,9 +2861,6 @@
   </data>
   <data name="Settings_ShowTheText" xml:space="preserve">
     <value>Показати</value>
-  </data>
-  <data name="Settings_SpaceDiskStoreCollectorUnused" xml:space="preserve">
-    <value>space disk store collector unused files місце диск сховище збирач невикористані файли модів байти ваших кожен збережений один раз кеш звідси він очищується</value>
   </data>
   <data name="Settings_StatisticsUsageAnalyticsErrorsData" xml:space="preserve">
     <value>statistics usage analytics errors data privacy telemetry статистика використання аналітика помилки дані конфіденційність телеметрія надсилає зберігає черги подій для подальшого надсилання</value>
@@ -3787,10 +3802,10 @@
     <value>Записів SearchPaths перед вашими: {0}; з іншої програми після: {1}</value>
   </data>
   <data name="Library_NotImportedOne" xml:space="preserve">
-    <value>«{0}» не імпортовано: імпортуються лише файли .zip, .7z і .vpk; FrogLock не відкриває файли .rar.</value>
+    <value>«{0}» не імпортовано: імпортуються лише файли .zip, .7z, .rar і .vpk.</value>
   </data>
   <data name="Library_NotImportedMany" xml:space="preserve">
-    <value>Файли не імпортовано ({0}): імпортуються лише файли .zip, .7z і .vpk; FrogLock не відкриває файли .rar.</value>
+    <value>Файли не імпортовано ({0}): імпортуються лише файли .zip, .7z, .rar і .vpk.</value>
   </data>
   <data name="Library_TheRestIsImporting" xml:space="preserve">
     <value>Решта імпортується; стежити можна в розділі «Завантаження».</value>
@@ -3833,6 +3848,9 @@
   </data>
   <data name="ModDetail_NextImage" xml:space="preserve">
     <value>Наступне зображення</value>
+  </data>
+  <data name="ModDetail_OpenImage" xml:space="preserve">
+    <value>Відкрити зображення більшим</value>
   </data>
   <data name="ModDetail_Gallery" xml:space="preserve">
     <value>Зображення мода</value>
@@ -4165,7 +4183,7 @@
     <value>WiP</value>
   </data>
   <data name="Explore_TypeCollections" xml:space="preserve">
-    <value>Колекції</value>
+    <value>Модпаки</value>
   </data>
   <data name="Explore_WipInDevelopment" xml:space="preserve">
     <value>У розробці</value>
@@ -4183,28 +4201,28 @@
     <value>WiP</value>
   </data>
   <data name="Explore_CollectionOne" xml:space="preserve">
-    <value>колекція</value>
+    <value>модпак</value>
   </data>
   <data name="Explore_CollectionMany" xml:space="preserve">
-    <value>колекцій</value>
+    <value>модпаків</value>
   </data>
   <data name="Explore_CollectionTag" xml:space="preserve">
-    <value>Колекція</value>
+    <value>Модпак</value>
   </data>
   <data name="Explore_WipProgressName" xml:space="preserve">
     <value>Готово на {0}, за словами автора.</value>
   </data>
   <data name="Explore_BackToCollections" xml:space="preserve">
-    <value>Назад до колекцій, Esc</value>
+    <value>Назад до модпаків, Esc</value>
   </data>
   <data name="Explore_NoWipMatches" xml:space="preserve">
     <value>Жоден WiP не відповідає пошуку та фільтрам.</value>
   </data>
   <data name="Explore_NoCollectionMatches" xml:space="preserve">
-    <value>Жодна колекція не відповідає пошуку.</value>
+    <value>Жоден модпак не відповідає пошуку.</value>
   </data>
   <data name="Explore_CollectionHasNothing" xml:space="preserve">
-    <value>У цій колекції немає модів для Deadlock, які можна показати тут.</value>
+    <value>У цьому модпаку немає модів для Deadlock, які можна показати тут.</value>
   </data>
   <data name="Common_ByAuthor" xml:space="preserve">
     <value>Автор: {0}</value>
@@ -4252,7 +4270,7 @@
     <value>1 мод</value>
   </data>
   <data name="Collection_Download" xml:space="preserve">
-    <value>Завантажити колекцію</value>
+    <value>Завантажити модпак</value>
   </data>
   <data name="Collection_DownloadRest" xml:space="preserve">
     <value>Завантажити решту ({0})</value>
@@ -4260,11 +4278,8 @@
   <data name="Collection_Ready" xml:space="preserve">
     <value>Профіль готовий</value>
   </data>
-  <data name="Collection_Kicker" xml:space="preserve">
-    <value>Колекція · автор: {0}</value>
-  </data>
-  <data name="Collection_DownloadAll" xml:space="preserve">
-    <value>Завантажити моди ({0})</value>
+  <data name="Collection_By" xml:space="preserve">
+    <value>автор: {0}</value>
   </data>
   <data name="Collection_OfTotal" xml:space="preserve">
     <value>{0} з {1}</value>
@@ -4290,20 +4305,38 @@
   <data name="Collection_CannotDownload" xml:space="preserve">
     <value>не можна завантажити</value>
   </data>
-  <data name="Collection_InMyModsCount" xml:space="preserve">
-    <value>У моїх модах: {0}</value>
+  <data name="Collection_FigureToDownload" xml:space="preserve">
+    <value>До завантаження</value>
+  </data>
+  <data name="Collection_FigureYours" xml:space="preserve">
+    <value>Уже в моїх модах</value>
+  </data>
+  <data name="Collection_FigureSizing" xml:space="preserve">
+    <value>Обчислюємо</value>
   </data>
   <data name="Collection_ViewQueue" xml:space="preserve">
     <value>Переглянути чергу</value>
   </data>
   <data name="Collection_OpenProfile" xml:space="preserve">
-    <value>Відкрити профіль «{0}»</value>
+    <value>Відкрити його профіль</value>
+  </data>
+  <data name="Collection_Use" xml:space="preserve">
+    <value>Використати модпак</value>
+  </data>
+  <data name="Collection_NowUsing" xml:space="preserve">
+    <value>Зараз використовується «{0}».</value>
+  </data>
+  <data name="Collection_OnIn" xml:space="preserve">
+    <value>Увімкнено у профілі «{0}»</value>
+  </data>
+  <data name="Collection_OffIn" xml:space="preserve">
+    <value>Вимкнено у профілі «{0}»</value>
   </data>
   <data name="Collection_ModsHere" xml:space="preserve">
-    <value>Моди цієї колекції</value>
+    <value>Моди цього модпака</value>
   </data>
   <data name="Collection_SearchHere" xml:space="preserve">
-    <value>Пошук у цій колекції</value>
+    <value>Пошук у цьому модпаку</value>
   </data>
   <data name="Collection_NotDownloaded" xml:space="preserve">
     <value>Не завантажені</value>
@@ -4312,10 +4345,10 @@
     <value>Недоступні</value>
   </data>
   <data name="Collection_NothingMatches" xml:space="preserve">
-    <value>У цій колекції нічого не знайдено.</value>
+    <value>У цьому модпаку нічого не знайдено.</value>
   </data>
   <data name="Collection_Reading" xml:space="preserve">
-    <value>Читання колекції: {0} з {1}</value>
+    <value>Читання модпака: {0} з {1}</value>
   </data>
   <data name="Collection_Downloading" xml:space="preserve">
     <value>Завантаження: отримано {0} з {1}</value>
@@ -4323,8 +4356,32 @@
   <data name="Collection_Explains" xml:space="preserve">
     <value>Під час завантаження створюється й вибирається профіль «{0}», і ці моди вмикаються лише в ньому. Інші профілі не змінюються.</value>
   </data>
+  <data name="Collection_ToDownload" xml:space="preserve">
+    <value>До завантаження: {0} · {1}.</value>
+  </data>
+  <data name="Collection_ToDownloadUnsized" xml:space="preserve">
+    <value>До завантаження: {0}.</value>
+  </data>
+  <data name="Collection_YoursJoin" xml:space="preserve">
+    <value>Модів, які ви вже маєте: {0}. Вони вмикаються без завантаження.</value>
+  </data>
+  <data name="Collection_YoursJoinOne" xml:space="preserve">
+    <value>Мод, який ви вже маєте, вмикається без завантаження.</value>
+  </data>
+  <data name="Collection_NothingToDownload" xml:space="preserve">
+    <value>Ви вже маєте всі його моди ({0}): вони вмикаються в його профілі, нічого не завантажується.</value>
+  </data>
+  <data name="Collection_Sizing" xml:space="preserve">
+    <value>Обчислюємо розмір</value>
+  </data>
+  <data name="Collection_SizeUnknown" xml:space="preserve">
+    <value>Не вдалося обчислити розмір. Після натискання буде ще одна спроба.</value>
+  </data>
   <data name="Collection_ActiveIn" xml:space="preserve">
     <value>Увімкнено {0} з {1} у профілі «{2}». Інші профілі не змінюються.</value>
+  </data>
+  <data name="Collection_MoreNotes" xml:space="preserve">
+    <value>Показати ще сповіщення: {0}</value>
   </data>
   <data name="Collection_NeedsReviewOne" xml:space="preserve">
     <value>1 мод чекає вашого рішення в «Мої моди»: там сказано, що перевірити або вибрати.</value>
@@ -4345,10 +4402,10 @@
     <value>Призупинено модів: {0}. Відновіть їх у «Завантаженнях».</value>
   </data>
   <data name="Collection_NothingToInstallOne" xml:space="preserve">
-    <value>1 мод не має файлу, який FrogLock може відкрити, тому не завантажується.</value>
+    <value>1 мод не має файлів для завантаження.</value>
   </data>
   <data name="Collection_NothingToInstall" xml:space="preserve">
-    <value>Модів без файлу, який FrogLock може відкрити: {0}. Вони не завантажуються.</value>
+    <value>Модів без файлів для завантаження: {0}.</value>
   </data>
   <data name="Collection_HiddenNsfwOne" xml:space="preserve">
     <value>1 мод NSFW приховано вашим фільтром, тому він не завантажується.</value>
@@ -4372,7 +4429,7 @@
     <value>Пошук WiP або авторів</value>
   </data>
   <data name="Explore_SearchCollections" xml:space="preserve">
-    <value>Пошук колекцій</value>
+    <value>Пошук модпаків</value>
   </data>
   <data name="Library_SearchYourMods" xml:space="preserve">
     <value>Пошук ваших модів або авторів</value>
@@ -4518,23 +4575,8 @@
   <data name="Launch_SolveIt" xml:space="preserve">
     <value>Виправити</value>
   </data>
-  <data name="CollectionDownload_Title" xml:space="preserve">
-    <value>Завантажити {0}?</value>
-  </data>
-  <data name="CollectionDownload_Reading" xml:space="preserve">
-    <value>Читаємо моди цієї колекції…</value>
-  </data>
-  <data name="CollectionDownload_Summary" xml:space="preserve">
-    <value>Модів потрапить у профіль «{1}»: {0}, {2}. Інші профілі не зміняться.</value>
-  </data>
-  <data name="CollectionDownload_Recommended" xml:space="preserve">
-    <value>Модів з кількома версіями: {0}. Для кожного береться найновіша.</value>
-  </data>
-  <data name="CollectionDownload_AlreadyHave" xml:space="preserve">
-    <value>Модів, які вже є в моїх модах і не завантажаться знову: {0}.</value>
-  </data>
   <data name="CollectionDownload_CannotOpen" xml:space="preserve">
-    <value>Модів, які FrogLock не може відкрити й не завантажить: {0}.</value>
+    <value>Модів без файлів для завантаження: {0}.</value>
   </data>
   <data name="CollectionDownload_Unreadable" xml:space="preserve">
     <value>Модів, які GameBanana зараз не повернув: {0}. Спробуйте пізніше кнопкою «Завантажити решту».</value>
@@ -4542,23 +4584,8 @@
   <data name="CollectionDownload_Stale" xml:space="preserve">
     <value>Модів без оновлень 6 місяців, які можуть не працювати: {0}.</value>
   </data>
-  <data name="CollectionDownload_ChooseVersions" xml:space="preserve">
-    <value>Вибрати версії</value>
-  </data>
-  <data name="CollectionDownload_Confirm" xml:space="preserve">
-    <value>Завантажити модів: {0}</value>
-  </data>
-  <data name="CollectionDownload_File" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
-  <data name="CollectionDownload_FileWithDownloads" xml:space="preserve">
-    <value>{0} · {1} · завантажень: {2}</value>
-  </data>
-  <data name="CollectionDownload_VersionOf" xml:space="preserve">
-    <value>Версія {0}</value>
-  </data>
   <data name="Downloads_FromCollection" xml:space="preserve">
-    <value>Колекція «{0}»</value>
+    <value>Модпак «{0}»</value>
   </data>
   <data name="Downloads_Queue" xml:space="preserve">
     <value>Далі</value>
@@ -4600,7 +4627,7 @@
     <value>Очистити історію</value>
   </data>
   <data name="Downloads_OpenCollection" xml:space="preserve">
-    <value>Відкрити колекцію</value>
+    <value>Відкрити модпак</value>
   </data>
   <data name="Downloads_CollectionProgress" xml:space="preserve">
     <value>{0} з {1} модів</value>
@@ -5780,6 +5807,9 @@
   </data>
   <data name="Explore_SoundKeys" xml:space="preserve">
     <value>Пробіл: слухати або призупинити.</value>
+  </data>
+  <data name="Explore_SoundKeysSwitch" xml:space="preserve">
+    <value>Пробіл: увімкнути або вимкнути. Shift+Пробіл: слухати або призупинити.</value>
   </data>
   <data name="Stats_MatchLine" xml:space="preserve">
     <value>{0} · {1} · Рівень {2} · {3}</value>
@@ -7489,7 +7519,7 @@
     <value>Сховище</value>
   </data>
   <data name="Settings_StorageWhat" xml:space="preserve">
-    <value>Що FrogLock зберігає на вашому комп’ютері.</value>
+    <value>Моди на вашому комп’ютері й те, що зберігає FrogLock.</value>
   </data>
   <data name="Settings_StorageNote" xml:space="preserve">
     <value>Очищення кешу не зачіпає вашу бібліотеку й профілі.</value>
@@ -7608,12 +7638,6 @@
   <data name="Settings_TelemetryLine" xml:space="preserve">
     <value>FrogLock не збирає дані про використання чи помилки.</value>
   </data>
-  <data name="Settings_StoreLine" xml:space="preserve">
-    <value>Файлів: {0}. Це не кеш: звідси він не очищується.</value>
-  </data>
-  <data name="Settings_StoreLineOne" xml:space="preserve">
-    <value>1 файл. Це не кеш: звідси він не очищується.</value>
-  </data>
   <data name="Settings_ThumbnailsLine" xml:space="preserve">
     <value>Запитуються знову під час показу.</value>
   </data>
@@ -7652,15 +7676,6 @@
   </data>
   <data name="Settings_SummaryIsolation" xml:space="preserve">
     <value>Ізоляція недоступна · з’єднань: {0} з {1}</value>
-  </data>
-  <data name="Settings_SummaryStorage" xml:space="preserve">
-    <value>{0} — моди та кеші</value>
-  </data>
-  <data name="Settings_InModsAndCaches" xml:space="preserve">
-    <value>моди та кеші</value>
-  </data>
-  <data name="Settings_StorageSpoken" xml:space="preserve">
-    <value>{0} — моди та кеші: {1}, {2}; {3}, {4}; {5}, {6}; {7}, {8}.</value>
   </data>
   <data name="Settings_Clear" xml:space="preserve">
     <value>Очистити</value>
@@ -7715,5 +7730,212 @@
   </data>
   <data name="Library_LookForANewVersion" xml:space="preserve">
     <value>Шукати нову версію</value>
+  </data>
+  <data name="ModDetail_VideoNumber" xml:space="preserve">
+    <value>Відео {0} з {1}</value>
+  </data>
+  <data name="ModDetail_PlayVideo" xml:space="preserve">
+    <value>Дивитися</value>
+  </data>
+  <data name="ModDetail_OpeningVideo" xml:space="preserve">
+    <value>Відео відкривається…</value>
+  </data>
+  <data name="ModDetail_WatchOnYouTube" xml:space="preserve">
+    <value>Дивитися на YouTube</value>
+  </data>
+  <data name="ModDetail_VideoPlayer" xml:space="preserve">
+    <value>Програвач YouTube. Натисніть Esc, щоб закрити його.</value>
+  </data>
+  <data name="ModDetail_VideoFailed" xml:space="preserve">
+    <value>Програвач YouTube не відкрився. Перевірте з’єднання або перегляньте відео на YouTube.</value>
+  </data>
+  <data name="ModDetail_VideoNeedsWebView" xml:space="preserve">
+    <value>На цьому комп’ютері немає WebView2, компонента Windows, який відтворює відео. Перегляньте його на YouTube.</value>
+  </data>
+  <data name="ModDetail_VideoIsSample" xml:space="preserve">
+    <value>Це демонстраційні дані: цього відео немає на YouTube.</value>
+  </data>
+  <data name="Failure_VideosConsentDenied" xml:space="preserve">
+    <value>Ви не дозволили відео з YouTube. Дозвольте в розділі «Налаштування › Конфіденційність і безпека» або перегляньте відео на YouTube.</value>
+  </data>
+  <data name="Settings_FlowVideos" xml:space="preserve">
+    <value>Відео з YouTube</value>
+  </data>
+  <data name="Settings_FlowVideosLine" xml:space="preserve">
+    <value>Обкладинка відео мода, а після натискання «Дивитися» і саме відео.</value>
+  </data>
+  <data name="Settings_FlowVideosWithdrawn" xml:space="preserve">
+    <value>Відкликано. Відео модів не відтворюються у FrogLock.</value>
+  </data>
+  <data name="Settings_RequestVideosSends" xml:space="preserve">
+    <value>Коли ви відкриваєте мод із відео: адреса його обкладинки. Коли ви натискаєте «Дивитися», YouTube і Google отримують вашу IP-адресу, відомості про те, яке це відео і що застосунок називається FrogLock, а їхній програвач під’єднується й до інших серверів Google, які обирає YouTube. Використовується домен без файлів cookie, а все, що зберігає програвач, видаляється, коли ви закриваєте відео.</value>
+  </data>
+  <data name="Settings_RequestVideosKeywords" xml:space="preserve">
+    <value>videos youtube google play player відео дивитися програвач обкладинка трейлер мережа інтернет дозвіл згода network permission consent</value>
+  </data>
+  <data name="Activity_RecycleMods" xml:space="preserve">
+    <value>Перемістити моди до Кошика</value>
+  </data>
+  <data name="Activity_FreeSpace" xml:space="preserve">
+    <value>Звільнити місце від видалених модів</value>
+  </data>
+  <data name="Activity_FreeSpaceDetail" xml:space="preserve">
+    <value>Видаляє з диска файли, які більше не використовує жоден мод.</value>
+  </data>
+  <data name="Settings_SummaryStorage" xml:space="preserve">
+    <value>{0} — моди</value>
+  </data>
+  <data name="Settings_InMods" xml:space="preserve">
+    <value>модів: {0}</value>
+  </data>
+  <data name="Settings_InOneMod" xml:space="preserve">
+    <value>1 мод</value>
+  </data>
+  <data name="Settings_DownloadedMods" xml:space="preserve">
+    <value>Завантажені моди</value>
+  </data>
+  <data name="Settings_DownloadedModsLine" xml:space="preserve">
+    <value>Моди на вашому комп’ютері з усіх менеджерів і як їх видалити.</value>
+  </data>
+  <data name="Settings_DownloadedModsKeywords" xml:space="preserve">
+    <value>завантажені моди видалити прибрати моди звільнити місце диск сховище кошик hideout deadlock mod manager dmm grimoire space disk store collector unused files збирач невикористані файли модів байти ваших кожен збережений один раз кеш звідси він очищується</value>
+  </data>
+  <data name="Settings_ModsByManager" xml:space="preserve">
+    <value>Моди за менеджерами</value>
+  </data>
+  <data name="Settings_CachesHeading" xml:space="preserve">
+    <value>Що FrogLock зберігає, щоб працювати швидше</value>
+  </data>
+  <data name="Settings_OtherOrigin" xml:space="preserve">
+    <value>Інші</value>
+  </data>
+  <data name="Settings_RemoveAll" xml:space="preserve">
+    <value>Видалити всі</value>
+  </data>
+  <data name="Settings_Remove" xml:space="preserve">
+    <value>Видалити</value>
+  </data>
+  <data name="Settings_LookingForOthers" xml:space="preserve">
+    <value>Пошук модів інших менеджерів…</value>
+  </data>
+  <data name="Settings_NoDownloadedMods" xml:space="preserve">
+    <value>Завантажених модів немає.</value>
+  </data>
+  <data name="Settings_ModsInGame" xml:space="preserve">
+    <value>у грі: {0}</value>
+  </data>
+  <data name="Settings_Leftovers" xml:space="preserve">
+    <value>{0} — версії та моди, які ви вже прибрали</value>
+  </data>
+  <data name="Settings_NotLoaded" xml:space="preserve">
+    <value>Не завантажується</value>
+  </data>
+  <data name="Settings_AlsoIn" xml:space="preserve">
+    <value>є й у {0}</value>
+  </data>
+  <data name="Settings_AlsoUsedBy" xml:space="preserve">
+    <value>його використовує й {0}</value>
+  </data>
+  <data name="Settings_Removing" xml:space="preserve">
+    <value>Видалення… {0} з {1}</value>
+  </data>
+  <data name="Settings_RemovingLeftovers" xml:space="preserve">
+    <value>Звільнення місця…</value>
+  </data>
+  <data name="Settings_CloseDeadlockToRemove" xml:space="preserve">
+    <value>Закрийте Deadlock, щоб видалити їх.</value>
+  </data>
+  <data name="Settings_CannotRemoveOthers" xml:space="preserve">
+    <value>Зараз FrogLock не може їх видалити.</value>
+  </data>
+  <data name="Settings_OthersNoInstallation" xml:space="preserve">
+    <value>Deadlock не знайдено: не можна подивитися, що є в інших менеджерів.</value>
+  </data>
+  <data name="Settings_OthersNeedIsolation" xml:space="preserve">
+    <value>Моди інших менеджерів не показано: FrogLock читає їхні дані лише в ізольованому процесі, а він зараз недоступний.</value>
+  </data>
+  <data name="Settings_OthersNotReadable" xml:space="preserve">
+    <value>FrogLock не зміг прочитати папку гри, тому моди інших менеджерів не показано. Ваші на місці.</value>
+  </data>
+  <data name="Settings_ManagerNotRead" xml:space="preserve">
+    <value>FrogLock не розуміє даних {0}: частина його модів може бути в розділі «Інші».</value>
+  </data>
+  <data name="Settings_GoToGame" xml:space="preserve">
+    <value>Перейти до Налаштування › Гра</value>
+  </data>
+  <data name="Settings_RemovedNone" xml:space="preserve">
+    <value>Жодного мода не видалено.</value>
+  </data>
+  <data name="Settings_RemovedOne" xml:space="preserve">
+    <value>Видалено 1 мод.</value>
+  </data>
+  <data name="Settings_Removed" xml:space="preserve">
+    <value>Видалено модів: {0}.</value>
+  </data>
+  <data name="Settings_FreedNow" xml:space="preserve">
+    <value>Уже вільно: {0}.</value>
+  </data>
+  <data name="Settings_FreedLater" xml:space="preserve">
+    <value>{0} звільниться, коли вони зникнуть із гри.</value>
+  </data>
+  <data name="Settings_InRecycleBin" xml:space="preserve">
+    <value>{0} у Кошику: очистьте його, щоб повернути це місце.</value>
+  </data>
+  <data name="Settings_KeptOne" xml:space="preserve">
+    <value>1 файл залишився на місці: він змінився, використовується або не вміщується в Кошик.</value>
+  </data>
+  <data name="Settings_Kept" xml:space="preserve">
+    <value>Файлів залишилося на місці: {0}. Вони змінилися, використовуються або не вміщуються в Кошик.</value>
+  </data>
+  <data name="Settings_RemovalStopped" xml:space="preserve">
+    <value>Ви зупинили видалення: решта на своїх місцях.</value>
+  </data>
+  <data name="Settings_NothingToFree" xml:space="preserve">
+    <value>Звільняти було нічого.</value>
+  </data>
+  <data name="Settings_RemoveModsTitle" xml:space="preserve">
+    <value>Видалити моди ({0})?</value>
+  </data>
+  <data name="Settings_RemoveModTitle" xml:space="preserve">
+    <value>Видалити «{0}»?</value>
+  </data>
+  <data name="Settings_RemoveLeftoversTitle" xml:space="preserve">
+    <value>Видалити те, що більше не використовується?</value>
+  </data>
+  <data name="Settings_RemoveMods" xml:space="preserve">
+    <value>Видалити моди ({0})</value>
+  </data>
+  <data name="Settings_RemoveOwnFate" xml:space="preserve">
+    <value>Видаляються зараз і зникають із ваших профілів та з гри.</value>
+  </data>
+  <data name="Settings_RemoveOwnGameOpen" xml:space="preserve">
+    <value>З профілів вони зникнуть зараз. Із гри зникнуть і видаляться, коли ви закриєте Deadlock.</value>
+  </data>
+  <data name="Settings_RemoveManagerFate" xml:space="preserve">
+    <value>У Кошик. {0} може й далі показувати їх у своєму списку.</value>
+  </data>
+  <data name="Settings_RemoveLooseFate" xml:space="preserve">
+    <value>У Кошик. FrogLock не знає, звідки вони: можливо, ви не знайдете їх, щоб завантажити знову.</value>
+  </data>
+  <data name="Settings_RemoveLocalOne" xml:space="preserve">
+    <value>1 з модів FrogLock додано з файлу на вашому комп’ютері: FrogLock не зможе завантажити його знову.</value>
+  </data>
+  <data name="Settings_RemoveLocal" xml:space="preserve">
+    <value>Модів FrogLock, доданих із файлів на вашому комп’ютері: {0}. FrogLock не зможе завантажити їх знову.</value>
+  </data>
+  <data name="Settings_RemoveShared" xml:space="preserve">
+    <value>{0} теж використовує деякі з цих файлів: він їх також втратить.</value>
+  </data>
+  <data name="Settings_RemovePlayAgain" xml:space="preserve">
+    <value>Щоб знову грати з модами {0}, відкрийте його й увімкніть їх там.</value>
+  </data>
+  <data name="Settings_RemoveCloseManager" xml:space="preserve">
+    <value>Якщо {0} відкрито, спершу закрийте його.</value>
+  </data>
+  <data name="Settings_RemoveOwnNotAllowed" xml:space="preserve">
+    <value>З профілів вони зникнуть зараз. Із гри зникнуть і видаляться, коли FrogLock зможе її змінювати.</value>
+  </data>
+  <data name="Settings_RemoveLeftoversFate" xml:space="preserve">
+    <value>Видаляються зараз.</value>
   </data>
 </root>

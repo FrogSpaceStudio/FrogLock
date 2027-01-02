@@ -6,6 +6,8 @@ namespace FrogLock.Desktop.Features.Activity;
 
 public sealed class ActivityRow(Guid id, string title, StatusKind kind, string phase, string detail, string? actionText, IRelayCommand? action) : ObservableObject
 {
+    private bool _isAdviceOpen;
+
     public Guid Id { get; } = id;
 
     public string Title { get; private set; } = title;
@@ -34,11 +36,21 @@ public sealed class ActivityRow(Guid id, string title, StatusKind kind, string p
 
     public bool ShowsArrow => IsDownload && !IsSound;
 
+    public FailureNoticeModel? Notice { get; internal set; }
+
     public IRelayCommand? Remove { get; internal set; }
 
     public string? RemoveName { get; internal set; }
 
     public bool HasRemove => Remove is not null;
+
+    public bool HasNotice => Notice is not null;
+
+    public bool IsAdviceOpen
+    {
+        get => _isAdviceOpen;
+        set => SetProperty(ref _isAdviceOpen, value);
+    }
 
     public bool HasAction => Action is not null;
 
@@ -52,8 +64,8 @@ public sealed class ActivityRow(Guid id, string title, StatusKind kind, string p
 
     public string AccessibleName => $"{Title}. {Phase}. {(Figures is null ? "" : Figures + ". ")}{Detail}".TrimEnd(' ', '.') + ".";
 
-    private (string, StatusKind, string, string, string?, string?, string?, double?, ThumbnailSource?, bool, bool, string?) Says =>
-        (Title, Kind, Phase, Detail, ActionText, Figures, Subtitle, Progress, Thumbnail, IsDownload, IsSound, RemoveName);
+    private (string, StatusKind, string, string, string?, string?, string?, double?, ThumbnailSource?, bool, bool, string?, FailureNoticeModel?) Says =>
+        (Title, Kind, Phase, Detail, ActionText, Figures, Subtitle, Progress, Thumbnail, IsDownload, IsSound, RemoveName, Notice);
 
     internal void Take(ActivityRow now)
     {
@@ -62,7 +74,12 @@ public sealed class ActivityRow(Guid id, string title, StatusKind kind, string p
             return;
         }
 
-        (Title, Kind, Phase, Detail, ActionText, Figures, Subtitle, Progress, Thumbnail, IsDownload, IsSound, RemoveName) = now.Says;
+        if (!Equals(Notice, now.Notice))
+        {
+            IsAdviceOpen = false;
+        }
+
+        (Title, Kind, Phase, Detail, ActionText, Figures, Subtitle, Progress, Thumbnail, IsDownload, IsSound, RemoveName, Notice) = now.Says;
         (Action, Remove) = (now.Action, now.Remove);
         OnPropertyChanged(string.Empty);
     }

@@ -22,6 +22,8 @@ public sealed record InstallationPorts(IManagedTree Tree, IDeploymentJournal Jou
 
     public required RemoveOriginals RemoveOriginals { get; init; }
 
+    public required RecycleOtherMods RecycleOtherMods { get; init; }
+
     public required LaunchGame Launch { get; init; }
 
     public required CompleteRemount Remount { get; init; }

@@ -25,6 +25,8 @@ public sealed class OperationKind
 
     public static OperationKind RemoveOriginals { get; } = new("remove-originals", "deployment", perInstallation: true, isIdempotent: false);
 
+    public static OperationKind RecycleMods { get; } = new("recycle-mods", "deployment", perInstallation: true, isIdempotent: false);
+
     public static OperationKind Launch { get; } = new("launch", "deployment", perInstallation: true, isIdempotent: false);
 
     public static OperationKind Remount { get; } = new("remount", "deployment", perInstallation: true, isIdempotent: false);
@@ -33,7 +35,9 @@ public sealed class OperationKind
 
     public static OperationKind ConVars { get; } = new("convars", "deployment", perInstallation: true, isIdempotent: true);
 
-    private static readonly OperationKind[] _all = [Import, Migration, Deployment, Download, MoveOut, RemoveOriginals, Launch, Remount, Autoexec, ConVars];
+    public static OperationKind FreeSpace { get; } = new("free-space", "inspection", perInstallation: false, isIdempotent: true);
+
+    private static readonly OperationKind[] _all = [Import, Migration, Deployment, Download, MoveOut, RemoveOriginals, Launch, Remount, Autoexec, ConVars, FreeSpace, RecycleMods];
 
     public string Name { get; }
 

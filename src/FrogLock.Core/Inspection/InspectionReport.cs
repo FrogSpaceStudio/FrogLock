@@ -12,6 +12,8 @@ public sealed record InspectionReport(
     IReadOnlyList<Finding> Findings,
     IReadOnlyList<NotAnalyzedEntry> NotAnalyzed)
 {
+    public string? Reader { get; init; }
+
     public InspectionOutcome Outcome => Verdict switch
     {
         InspectionVerdict.Rejected => InspectionOutcome.Rejected,

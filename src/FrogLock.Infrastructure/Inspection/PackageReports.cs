@@ -20,7 +20,10 @@ internal static class PackageReports
         [.. report.Problems.Select(problem => new InspectionProblem(Same<ProblemKind>(problem.Kind), [.. problem.Label]))],
         [.. report.Sets.Select(set => new InspectedSet([.. Files(set).Select(ToFile)], [.. set.MissingChunks], set.Entries))],
         [.. report.Findings.Select(finding => new Finding([.. finding.Label], Same<FindingKind>(finding.Kind), finding.Bytes))],
-        [.. report.NotAnalyzed.Select(entry => new NotAnalyzedEntry([.. entry.Label], Same<NotAnalyzedReason>(entry.Reason)))]);
+        [.. report.NotAnalyzed.Select(entry => new NotAnalyzedEntry([.. entry.Label], Same<NotAnalyzedReason>(entry.Reason)))])
+    {
+        Reader = report.Reader,
+    };
 
     public static VpkEntryIndex ToIndex(Wire.VpkIndexReport report, Sha256 directory, InspectorVersion inspector) =>
         report.Verdict == Wire.PackageVerdict.Completed

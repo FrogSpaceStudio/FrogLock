@@ -29,6 +29,10 @@ public sealed record ModProfile(
 
     public IReadOnlyList<CatalogImage> Gallery { get; init; } = [];
 
+    public IReadOnlyList<YouTubeVideo> Videos { get => field ?? []; init; } = [];
+
+    public const int MaxVideos = 5;
+
     public const int MaxGallery = 20;
 
     public IReadOnlyList<CatalogImage> Images => Gallery.Count > 0 ? Gallery

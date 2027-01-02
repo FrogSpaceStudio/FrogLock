@@ -223,4 +223,36 @@
       </ControlTemplate>
     </Setter>
   </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:FailureNotice}" TargetType="controls:FailureNotice">
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel Spacing="{DynamicResource Space1}">
+          <WrapPanel Orientation="Horizontal" ItemSpacing="{DynamicResource Space3}">
+            <TextBlock Name="PART_Codes" Classes="mono" Text="{TemplateBinding Codes}" VerticalAlignment="Center" />
+            <ToggleButton Name="PART_Toggle"
+                          Theme="{DynamicResource Disclosure}"
+                          Content="{x:Static loc:Strings.Notice_WhatYouCanDo}"
+                          AutomationProperties.Name="{x:Static loc:Strings.Notice_WhatYouCanDo}"
+                          IsChecked="{TemplateBinding IsOpen, Mode=TwoWay}"
+                          VerticalAlignment="Center" />
+            <Button Name="PART_Copy"
+                    Theme="{DynamicResource FlatButton}"
+                    Content="{TemplateBinding CopyText}"
+                    AutomationProperties.Name="{TemplateBinding CopyText}"
+                    AutomationProperties.LiveSetting="Polite"
+                    VerticalAlignment="Center" />
+          </WrapPanel>
+          <TextBlock Name="PART_Advice"
+                     Classes="body"
+                     Text="{TemplateBinding Advice}"
+                     IsVisible="{TemplateBinding IsOpen}"
+                     Foreground="{DynamicResource TextSecondaryBrush}"
+                     MaxWidth="{DynamicResource ProseMaxWidth}"
+                     HorizontalAlignment="Left" />
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
 </ResourceDictionary>

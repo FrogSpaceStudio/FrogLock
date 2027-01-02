@@ -44,6 +44,8 @@ public sealed partial class CatalogGrid : UserControl
 
     private bool _leaving;
 
+    private (CatalogCard Card, bool Plays)? _space;
+
     public CatalogGrid()
     {
         InitializeComponent();
@@ -304,6 +306,7 @@ public sealed partial class CatalogGrid : UserControl
     {
         if (e.Source is Button { DataContext: CatalogCard } button)
         {
+            _space = null;
             Dispatcher.UIThread.Post(() =>
             {
                 if (!button.IsEffectivelyVisible && TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is null)
@@ -314,26 +317,65 @@ public sealed partial class CatalogGrid : UserControl
         }
     }
 
+    private static CatalogCard? SwitchUnderSpace(KeyEventArgs e) =>
+        e is { Key: Key.Space, Source: Button { DataContext: CatalogCard { ShowsSwitch: true } card } button } && button.Classes.Contains("mod-card")
+            ? card
+            : null;
+
     private static CatalogCard? SoundUnderSpace(KeyEventArgs e) =>
-        e is { Key: Key.Space, KeyModifiers: KeyModifiers.None, Source: Button { DataContext: CatalogCard { ShowsPlay: true } card } button }
+        e is { Key: Key.Space, KeyModifiers: KeyModifiers.None, Source: Button { DataContext: CatalogCard { ShowsPlay: true, ShowsSwitch: false } card } button }
         && button.Classes.Contains("mod-card")
             ? card
             : null;
 
     private void OnKeyUp(object? sender, KeyEventArgs e)
     {
-        if (SoundUnderSpace(e) is { } sound)
+        if (e.Key == Key.Space && _space is { } pressed)
+        {
+            _space = null;
+            e.Handled = true;
+            if (SwitchUnderSpace(e) != pressed.Card)
+            {
+                return;
+            }
+
+            if (pressed.Plays)
+            {
+                Play(pressed.Card);
+            }
+            else if (pressed.Card.CanSwitch)
+            {
+                pressed.Card.IsOn = pressed.Card.IsOff;
+            }
+        }
+        else if (SoundUnderSpace(e) is { } sound)
         {
             e.Handled = true;
-            if (PlayCommand is { } play && play.CanExecute(sound))
-            {
-                play.Execute(sound);
-            }
+            Play(sound);
+        }
+    }
+
+    private void Play(CatalogCard sound)
+    {
+        if (PlayCommand is { } play && play.CanExecute(sound))
+        {
+            play.Execute(sound);
         }
     }
 
     private void OnKeyDown(object? sender, KeyEventArgs e)
     {
+        if (SwitchUnderSpace(e) is { } card && (e.KeyModifiers == KeyModifiers.None || (e.KeyModifiers == KeyModifiers.Shift && card.ShowsPlay)))
+        {
+            if (_space?.Card != card)
+            {
+                _space = (card, e.KeyModifiers == KeyModifiers.Shift);
+            }
+
+            e.Handled = true;
+            return;
+        }
+
         if (SoundUnderSpace(e) is not null)
         {
             e.Handled = true;
@@ -357,12 +399,12 @@ public sealed partial class CatalogGrid : UserControl
         }
 
         if (e.KeyModifiers != KeyModifiers.None || e.Key is not (Key.Left or Key.Right or Key.Up or Key.Down) || Cards is not { } cards
-            || (e.Source as Visual)?.GetSelfAndVisualAncestors().OfType<Button>().FirstOrDefault()?.DataContext is not CatalogCard card)
+            || (e.Source as Visual)?.GetSelfAndVisualAncestors().OfType<Button>().FirstOrDefault()?.DataContext is not CatalogCard from)
         {
             return;
         }
 
-        FocusCard(cards.IndexOf(card) + e.Key switch
+        FocusCard(cards.IndexOf(from) + e.Key switch
         {
             Key.Left => -1,
             Key.Right => 1,

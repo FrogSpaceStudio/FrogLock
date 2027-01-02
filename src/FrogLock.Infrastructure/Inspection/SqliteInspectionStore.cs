@@ -39,7 +39,7 @@ internal sealed class SqliteInspectionStore(SqliteConnectionFactory database) : 
         command.Parameters.AddWithValue("$at", report.InspectedAt.ToUnixTimeMilliseconds());
         command.Parameters.AddWithValue("$verdict", _verdicts[report.Verdict]);
         command.Parameters.AddWithValue("$body", JsonSerializer.Serialize(
-            new ReportBody(report.Problems, report.Sets, report.Findings, report.NotAnalyzed), InspectionJsonContext.Default.ReportBody));
+            new ReportBody(report.Problems, report.Sets, report.Findings, report.NotAnalyzed, report.Reader), InspectionJsonContext.Default.ReportBody));
         command.ExecuteNonQuery();
     }
 
@@ -78,7 +78,10 @@ internal sealed class SqliteInspectionStore(SqliteConnectionFactory database) : 
             body.Problems,
             body.Sets,
             body.Findings,
-            body.NotAnalyzed);
+            body.NotAnalyzed)
+        {
+            Reader = body.Reader,
+        };
     }
 
     public void SaveDecision(WriteTransaction batch, TrustDecision decision)
@@ -177,7 +180,8 @@ internal sealed record ReportBody(
     IReadOnlyList<InspectionProblem> Problems,
     IReadOnlyList<InspectedSet> Sets,
     IReadOnlyList<Finding> Findings,
-    IReadOnlyList<NotAnalyzedEntry> NotAnalyzed);
+    IReadOnlyList<NotAnalyzedEntry> NotAnalyzed,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Reader = null);
 
 [JsonSourceGenerationOptions(
     PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase,

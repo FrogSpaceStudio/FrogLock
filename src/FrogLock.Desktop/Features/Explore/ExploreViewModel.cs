@@ -419,13 +419,6 @@ public sealed partial class ExploreViewModel : ScreenViewModel, IDisposable
     {
         LastOpened = card;
         LastOpenedIndex = card.Index;
-        if (card.IsCollection)
-        {
-            OpenCollection(card);
-            (_navigator.Current as CollectionViewModel)?.StartWhenRead();
-            return;
-        }
-
         if (_download is null || !await _download.ExecuteAsync(card, _loads))
         {
             _navigator.NavigateTo(new ModDetailRoute(card.Item.Id));

@@ -135,6 +135,33 @@
   <data name="Activity_WhatNeedsAttention" xml:space="preserve">
     <value>確認が必要な項目</value>
   </data>
+  <data name="Advice_ChooseAnother" xml:space="preserve">
+    <value>別のファイルを選んでください。</value>
+  </data>
+  <data name="Advice_CopyIfMistake" xml:space="preserve">
+    <value>誤りだと思われる場合は、レポートをコピーしてください。</value>
+  </data>
+  <data name="Advice_CopyIfRepeats" xml:space="preserve">
+    <value>繰り返し起きる場合は、レポートをコピーしてください。</value>
+  </data>
+  <data name="Advice_DownloadAgain" xml:space="preserve">
+    <value>もう一度ダウンロードしてください。繰り返し起きる場合は、配布元のファイルが破損しています。</value>
+  </data>
+  <data name="Advice_NotInstallable" xml:space="preserve">
+    <value>FrogLock はこのようなパッケージをインストールしません。</value>
+  </data>
+  <data name="Advice_Repack" xml:space="preserve">
+    <value>別のプログラムで展開して .vpk をインポートするか、内容を ZIP に圧縮してください。</value>
+  </data>
+  <data name="Advice_ReportKept" xml:space="preserve">
+    <value>検査レポートは保持されます。</value>
+  </data>
+  <data name="Advice_UpdateWindows" xml:space="preserve">
+    <value>Windows の更新プログラムをインストールしてもう一度試すか、別のプログラムで展開して .vpk をインポートしてください。</value>
+  </data>
+  <data name="Advice_WorkerRetry" xml:space="preserve">
+    <value>もう一度お試しください。</value>
+  </data>
   <data name="App_FrogLockF0OnlyRunsOn" xml:space="preserve">
     <value>FrogLock F0 は Windows 11 でのみ動作します。</value>
   </data>
@@ -663,6 +690,9 @@
   <data name="Failure_AuthorOptOut" xml:space="preserve">
     <value>「{0}」の作者は、FrogLock のようなマネージャーで MOD をインストールしないよう求めています。パッケージに「{1}」が含まれています。ライブラリには何も追加されていません。使用したい場合は、{2} のページからダウンロードし、ローカルファイルとして追加してください。</value>
   </data>
+  <data name="Failure_CodeLine" xml:space="preserve">
+    <value>コード: {0}。</value>
+  </data>
   <data name="Failure_DiskFull" xml:space="preserve">
     <value>ディスクがいっぱいです ({0})</value>
   </data>
@@ -807,9 +837,6 @@
   <data name="Failure_OperationNotRetryable" xml:space="preserve">
     <value>再試行できるのは、失敗、キャンセル、または中断された操作だけです。何も変更されていません。</value>
   </data>
-  <data name="Failure_RarNotSupported" xml:space="preserve">
-    <value>「{0}」は RAR で、FrogLock は開きません。何もダウンロードされていません。GameBanana からダウンロードして別のプログラムで展開し、.vpk をインポートするか、内容を ZIP に圧縮してください。</value>
-  </data>
   <data name="Failure_OriginalsNotRemoved" xml:space="preserve">
     <value>ゲームフォルダーからは何も取り除いていません。Deadlock を終了し、他の変更が終わるのを待ってから、もう一度試してください。</value>
   </data>
@@ -871,7 +898,7 @@
     <value>起動しませんでした ({0})</value>
   </data>
   <data name="Failure_WorkerFailed" xml:space="preserve">
-    <value>ワーカーのジョブが失敗しました: {0}。このジョブの内容は何も保存されていません。もう一度お試しください。</value>
+    <value>ワーカーのジョブが失敗しました: {0}。このジョブの内容は何も保存されていません。</value>
   </data>
   <data name="Failure_WorkerInvalidOutput" xml:space="preserve">
     <value>出力が検証に合格しませんでした ({0})</value>
@@ -954,14 +981,8 @@
   <data name="FilePicker_NotMarkedSpaceMarksIt" xml:space="preserve">
     <value>チェックなし。Space キーでダウンロード対象にします</value>
   </data>
-  <data name="FilePicker_OnlyRarFiles" xml:space="preserve">
-    <value>残りのファイルは RAR で、FrogLock は開きません。GameBanana からダウンロードして別のプログラムで展開し、.vpk をインポートするか、内容を ZIP に圧縮してください。</value>
-  </data>
   <data name="FilePicker_Queued" xml:space="preserve">
     <value>待機中</value>
-  </data>
-  <data name="FilePicker_RarNotSupported" xml:space="preserve">
-    <value>RAR: 開きません</value>
   </data>
   <data name="FilePicker_ReinstallCheckedFilesAllAre" xml:space="preserve">
     <value>再インストールで {0} ファイルを確認しました。すべてハッシュどおりに配置されています。何も変更されていません。</value>
@@ -1070,12 +1091,6 @@
   </data>
   <data name="ModFiles_MissingPart" xml:space="preserve">
     <value>パートが欠けているため使用できません</value>
-  </data>
-  <data name="ModFiles_CannotDownload" xml:space="preserve">
-    <value>ダウンロードできません</value>
-  </data>
-  <data name="ModFiles_Rar" xml:space="preserve">
-    <value>RAR ファイルです。FrogLock は RAR を開きません。</value>
   </data>
   <data name="ModFiles_NoLongerOffered" xml:space="preserve">
     <value>作者はこのファイルの提供を終了しました。手元のファイルは残り、引き続き使用できます。</value>
@@ -1374,8 +1389,8 @@
   <data name="Library_ModsItSharesFilesWith" xml:space="preserve">
     <value>ファイルを共有している MOD</value>
   </data>
-  <data name="Library_ModsZip7zVpk" xml:space="preserve">
-    <value>MOD (.zip、.7z、.vpk)</value>
+  <data name="Library_ModsZip7zRarVpk" xml:space="preserve">
+    <value>MOD (.zip、.7z、.rar、.vpk)</value>
   </data>
   <data name="Library_NoDeclaredVersion" xml:space="preserve">
     <value>、バージョンの申告なし</value>
@@ -1433,6 +1448,9 @@
   </data>
   <data name="Library_PolicyAndInspector" xml:space="preserve">
     <value>ポリシー {0}、インスペクター {1}</value>
+  </data>
+  <data name="Library_PolicyInspectorAndReader" xml:space="preserve">
+    <value>ポリシー {0}、インスペクター {1}、Windows の {2}</value>
   </data>
   <data name="Library_PositionOf" xml:space="preserve">
     <value>位置 {0}/{1} {2}</value>
@@ -1603,10 +1621,10 @@
     <value>カタログで MOD を探してダウンロードを押すと、ここに届きます。すでに持っているファイルを追加することもできます。</value>
   </data>
   <data name="Library_AddAFile" xml:space="preserve">
-    <value>.zip、.7z、.vpk ファイルを追加</value>
+    <value>.zip、.7z、.rar、.vpk ファイルを追加</value>
   </data>
   <data name="Library_SeeCollections" xml:space="preserve">
-    <value>コレクションを見る</value>
+    <value>Modパックを見る</value>
   </data>
   <data name="Library_DropAnywhere" xml:space="preserve">
     <value>または、この画面のどこにでもファイルをドラッグしてください</value>
@@ -1658,9 +1676,6 @@
   </data>
   <data name="ModDetail_Collaborators" xml:space="preserve">
     <value>ほか {0} 人をクレジットに掲載</value>
-  </data>
-  <data name="ModDetail_OnlyRarFiles" xml:space="preserve">
-    <value>この MOD には RAR ファイルしかなく、FrogLock は開きません。GameBanana からダウンロードして別のプログラムで展開し、.vpk をインポートするか、内容を ZIP に圧縮してください。</value>
   </data>
   <data name="ModDetail_OneCollaborator" xml:space="preserve">
     <value>ほか 1 人をクレジットに掲載</value>
@@ -1836,6 +1851,18 @@
   <data name="ModPage_TabWithCount" xml:space="preserve">
     <value>{0}、{1}</value>
   </data>
+  <data name="Notice_Copied" xml:space="preserve">
+    <value>コピーしました</value>
+  </data>
+  <data name="Notice_CopyReport" xml:space="preserve">
+    <value>レポートをコピー</value>
+  </data>
+  <data name="Notice_NotCopied" xml:space="preserve">
+    <value>コピーできませんでした</value>
+  </data>
+  <data name="Notice_WhatYouCanDo" xml:space="preserve">
+    <value>できること</value>
+  </data>
   <data name="Onboarding_ChooseAnotherFolder" xml:space="preserve">
     <value>別のフォルダーを選択…</value>
   </data>
@@ -1867,22 +1894,19 @@
     <value>順序は変更されていません: {0}</value>
   </data>
   <data name="Package_AndMoreReasons" xml:space="preserve">
-    <value>{0}、ほか {1} 件の理由</value>
+    <value>{0}、ほか {1} 件</value>
   </data>
   <data name="Package_NoCompleteVpkSet" xml:space="preserve">
     <value>完全な VPK セットがありません</value>
   </data>
   <data name="Package_NotImported" xml:space="preserve">
-    <value>「{0}」はインポートされませんでした: {1}。ファイルは元の場所に残り、ライブラリには何も追加されていません。別のファイルを選んでください。</value>
+    <value>「{0}」はインポートされませんでした: {1}。ファイルは元の場所に残っています。</value>
   </data>
   <data name="Package_NotInstalled" xml:space="preserve">
-    <value>「{0}」はインストールされませんでした: {1}。ライブラリには何も追加されていません。検査レポートは保持されます。</value>
-  </data>
-  <data name="Package_RejectedBecause" xml:space="preserve">
-    <value>パッケージは拒否されました (理由: {0})</value>
+    <value>「{0}」はインストールされませんでした: {1}。ライブラリには何も追加されていません。</value>
   </data>
   <data name="Package_StoppedBecause" xml:space="preserve">
-    <value>検査が停止し、すべては確認されていません (理由: {0})</value>
+    <value>検査が停止しました (理由: {0})</value>
   </data>
   <data name="PlanReview_ABlockerPreventsApplyingThis" xml:space="preserve">
     <value>ブロック要因があるため、この計画は適用できません。</value>
@@ -2260,7 +2284,10 @@
     <value>240 文字を超えるパスがあります</value>
   </data>
   <data name="Problem_RarArchive" xml:space="preserve">
-    <value>RAR で、FrogLock は開きません。別のプログラムで展開して .vpk をインポートするか、内容を ZIP に圧縮してください</value>
+    <value>FrogLock が読み取れない RAR です</value>
+  </data>
+  <data name="Problem_RarReaderMissing" xml:space="preserve">
+    <value>この Windows では RAR を読み取れません</value>
   </data>
   <data name="Problem_ReportTooLarge" xml:space="preserve">
     <value>レポートが 8 MiB に収まりません</value>
@@ -2281,7 +2308,7 @@
     <value>ネットワークまたはデバイスを指すパスがあります</value>
   </data>
   <data name="Problem_UnknownFormat" xml:space="preserve">
-    <value>ZIP、7z、VPK のいずれでもありません</value>
+    <value>ZIP、7z、RAR、VPK のいずれでもありません</value>
   </data>
   <data name="Problem_Unsupported" xml:space="preserve">
     <value>このインスペクターが開かない圧縮方式またはエントリの種類が使われています</value>
@@ -2703,12 +2730,6 @@
   <data name="Settings_FailedTheCheckOnAt" xml:space="preserve">
     <value>{0} {1} のチェックで不合格 ({2}): {3}。インポートはオフです。ライブラリとゲームは変わりません。</value>
   </data>
-  <data name="Settings_FilesAreNoLongerUsed" xml:space="preserve">
-    <value>{0} ファイル ({1}) は、ライブラリでもゲームでも使用されなくなりました。少なくとも 7 日間保持され、その後 FrogLock が起動時に削除します。</value>
-  </data>
-  <data name="Settings_FilesAreNoLongerUsedOne" xml:space="preserve">
-    <value>1 ファイル ({0}) は、ライブラリでもゲームでも使用されなくなりました。少なくとも 7 日間保持され、その後 FrogLock が起動時に削除します。</value>
-  </data>
   <data name="Settings_FrogLock" xml:space="preserve">
     <value>FrogLock {0}</value>
   </data>
@@ -2756,9 +2777,6 @@
   </data>
   <data name="Settings_Light" xml:space="preserve">
     <value>ライト</value>
-  </data>
-  <data name="Settings_ModStore" xml:space="preserve">
-    <value>あなたの MOD</value>
   </data>
   <data name="Settings_NoSettingMatches" xml:space="preserve">
     <value>「{0}」に一致する設定はありません。</value>
@@ -2843,9 +2861,6 @@
   </data>
   <data name="Settings_ShowTheText" xml:space="preserve">
     <value>表示</value>
-  </data>
-  <data name="Settings_SpaceDiskStoreCollectorUnused" xml:space="preserve">
-    <value>space disk store collector unused files 容量 ディスク ストア コレクター 未使用 ファイル のバイト それぞれ 1 回だけ保存されます キャッシュではないため ここからはクリアされません</value>
   </data>
   <data name="Settings_StatisticsUsageAnalyticsErrorsData" xml:space="preserve">
     <value>statistics usage analytics errors data privacy telemetry 統計 利用状況 分析 エラー データ プライバシー テレメトリ は利用状況やエラーのデータを収集も送信もせず 後で送信するイベントのキューも保持しません</value>
@@ -3787,10 +3802,10 @@
     <value>SearchPaths の {0} 個のエントリがお使いのものより先に、別のプログラムによる {1} 個が後に読み込まれます</value>
   </data>
   <data name="Library_NotImportedOne" xml:space="preserve">
-    <value>「{0}」はインポートされませんでした。インポートできるのは .zip、.7z、.vpk ファイルだけです。FrogLock は .rar ファイルを開きません。</value>
+    <value>「{0}」はインポートされませんでした。インポートできるのは .zip、.7z、.rar、.vpk ファイルだけです。</value>
   </data>
   <data name="Library_NotImportedMany" xml:space="preserve">
-    <value>{0} 個のファイルはインポートされませんでした。インポートできるのは .zip、.7z、.vpk ファイルだけです。FrogLock は .rar ファイルを開きません。</value>
+    <value>{0} 個のファイルはインポートされませんでした。インポートできるのは .zip、.7z、.rar、.vpk ファイルだけです。</value>
   </data>
   <data name="Library_TheRestIsImporting" xml:space="preserve">
     <value>残りはインポート中です。「ダウンロード」で進行状況を確認できます。</value>
@@ -3833,6 +3848,9 @@
   </data>
   <data name="ModDetail_NextImage" xml:space="preserve">
     <value>次の画像</value>
+  </data>
+  <data name="ModDetail_OpenImage" xml:space="preserve">
+    <value>画像を拡大表示</value>
   </data>
   <data name="ModDetail_Gallery" xml:space="preserve">
     <value>MOD の画像</value>
@@ -4165,7 +4183,7 @@
     <value>WiP</value>
   </data>
   <data name="Explore_TypeCollections" xml:space="preserve">
-    <value>コレクション</value>
+    <value>Modパック</value>
   </data>
   <data name="Explore_WipInDevelopment" xml:space="preserve">
     <value>開発中</value>
@@ -4183,28 +4201,28 @@
     <value>WiP</value>
   </data>
   <data name="Explore_CollectionOne" xml:space="preserve">
-    <value>コレクション</value>
+    <value>Modパック</value>
   </data>
   <data name="Explore_CollectionMany" xml:space="preserve">
-    <value>コレクション</value>
+    <value>Modパック</value>
   </data>
   <data name="Explore_CollectionTag" xml:space="preserve">
-    <value>コレクション</value>
+    <value>Modパック</value>
   </data>
   <data name="Explore_WipProgressName" xml:space="preserve">
     <value>作者によると {0} 完了。</value>
   </data>
   <data name="Explore_BackToCollections" xml:space="preserve">
-    <value>コレクションに戻る、Esc</value>
+    <value>Modパックに戻る、Esc</value>
   </data>
   <data name="Explore_NoWipMatches" xml:space="preserve">
     <value>検索とフィルターに一致する WiP はありません。</value>
   </data>
   <data name="Explore_NoCollectionMatches" xml:space="preserve">
-    <value>検索に一致するコレクションはありません。</value>
+    <value>検索に一致する Modパックはありません。</value>
   </data>
   <data name="Explore_CollectionHasNothing" xml:space="preserve">
-    <value>このコレクションには、ここに表示できる Deadlock の MOD がありません。</value>
+    <value>この Modパックには、ここに表示できる Deadlock の MOD がありません。</value>
   </data>
   <data name="Common_ByAuthor" xml:space="preserve">
     <value>作者: {0}</value>
@@ -4252,7 +4270,7 @@
     <value>MOD 1 件</value>
   </data>
   <data name="Collection_Download" xml:space="preserve">
-    <value>コレクションをダウンロード</value>
+    <value>Modパックをダウンロード</value>
   </data>
   <data name="Collection_DownloadRest" xml:space="preserve">
     <value>残りをダウンロード ({0})</value>
@@ -4260,11 +4278,8 @@
   <data name="Collection_Ready" xml:space="preserve">
     <value>プロファイルの準備完了</value>
   </data>
-  <data name="Collection_Kicker" xml:space="preserve">
-    <value>コレクション · 作者: {0}</value>
-  </data>
-  <data name="Collection_DownloadAll" xml:space="preserve">
-    <value>{0} 件の MOD をダウンロード</value>
+  <data name="Collection_By" xml:space="preserve">
+    <value>作者: {0}</value>
   </data>
   <data name="Collection_OfTotal" xml:space="preserve">
     <value>{1} 件中 {0} 件</value>
@@ -4290,20 +4305,38 @@
   <data name="Collection_CannotDownload" xml:space="preserve">
     <value>ダウンロード不可</value>
   </data>
-  <data name="Collection_InMyModsCount" xml:space="preserve">
-    <value>マイ MOD に {0} 件</value>
+  <data name="Collection_FigureToDownload" xml:space="preserve">
+    <value>ダウンロード容量</value>
+  </data>
+  <data name="Collection_FigureYours" xml:space="preserve">
+    <value>マイ MOD にあり</value>
+  </data>
+  <data name="Collection_FigureSizing" xml:space="preserve">
+    <value>計算中</value>
   </data>
   <data name="Collection_ViewQueue" xml:space="preserve">
     <value>キューを見る</value>
   </data>
   <data name="Collection_OpenProfile" xml:space="preserve">
-    <value>プロファイル「{0}」を開く</value>
+    <value>このプロファイルを開く</value>
+  </data>
+  <data name="Collection_Use" xml:space="preserve">
+    <value>この Modパックを使う</value>
+  </data>
+  <data name="Collection_NowUsing" xml:space="preserve">
+    <value>現在「{0}」を使用しています。</value>
+  </data>
+  <data name="Collection_OnIn" xml:space="preserve">
+    <value>「{0}」で有効</value>
+  </data>
+  <data name="Collection_OffIn" xml:space="preserve">
+    <value>「{0}」で無効</value>
   </data>
   <data name="Collection_ModsHere" xml:space="preserve">
-    <value>このコレクションの MOD</value>
+    <value>この Modパックの MOD</value>
   </data>
   <data name="Collection_SearchHere" xml:space="preserve">
-    <value>このコレクション内を検索</value>
+    <value>この Modパック内を検索</value>
   </data>
   <data name="Collection_NotDownloaded" xml:space="preserve">
     <value>未ダウンロード</value>
@@ -4312,10 +4345,10 @@
     <value>利用不可</value>
   </data>
   <data name="Collection_NothingMatches" xml:space="preserve">
-    <value>このコレクションに一致するものはありません。</value>
+    <value>この Modパックに一致するものはありません。</value>
   </data>
   <data name="Collection_Reading" xml:space="preserve">
-    <value>コレクションを読み込み中: {0}/{1}</value>
+    <value>Modパックを読み込み中: {0}/{1}</value>
   </data>
   <data name="Collection_Downloading" xml:space="preserve">
     <value>ダウンロード中: {1} 件中 {0} 件が届きました</value>
@@ -4323,8 +4356,32 @@
   <data name="Collection_Explains" xml:space="preserve">
     <value>ダウンロードするとプロファイル「{0}」が作成・選択され、これらの MOD はそこでのみ有効になります。他のプロファイルは変わりません。</value>
   </data>
+  <data name="Collection_ToDownload" xml:space="preserve">
+    <value>ダウンロード対象: {0} · {1}。</value>
+  </data>
+  <data name="Collection_ToDownloadUnsized" xml:space="preserve">
+    <value>ダウンロード対象: {0}。</value>
+  </data>
+  <data name="Collection_YoursJoin" xml:space="preserve">
+    <value>すでに持っている {0} 件は、ダウンロードせずに有効になります。</value>
+  </data>
+  <data name="Collection_YoursJoinOne" xml:space="preserve">
+    <value>すでに持っている 1 件は、ダウンロードせずに有効になります。</value>
+  </data>
+  <data name="Collection_NothingToDownload" xml:space="preserve">
+    <value>{0} 件の MOD はすべて持っています。専用プロファイルで有効になり、何もダウンロードしません。</value>
+  </data>
+  <data name="Collection_Sizing" xml:space="preserve">
+    <value>サイズを計算中</value>
+  </data>
+  <data name="Collection_SizeUnknown" xml:space="preserve">
+    <value>サイズを計算できませんでした。ボタンを押すともう一度試します。</value>
+  </data>
   <data name="Collection_ActiveIn" xml:space="preserve">
     <value>「{2}」で {1} 件中 {0} 件が有効です。他のプロファイルは変わりません。</value>
+  </data>
+  <data name="Collection_MoreNotes" xml:space="preserve">
+    <value>他 {0} 件のお知らせを表示</value>
   </data>
   <data name="Collection_NeedsReviewOne" xml:space="preserve">
     <value>1 件の MOD が「マイ MOD」であなたの判断を待っています。確認や選択が必要な内容はそこに表示されます。</value>
@@ -4345,10 +4402,10 @@
     <value>{0} 件の MOD が一時停止中です。「ダウンロード」で再開してください。</value>
   </data>
   <data name="Collection_NothingToInstallOne" xml:space="preserve">
-    <value>1 件の MOD には FrogLock で開けるファイルがないため、ダウンロードされません。</value>
+    <value>1 件の MOD にはダウンロードできるファイルがありません。</value>
   </data>
   <data name="Collection_NothingToInstall" xml:space="preserve">
-    <value>{0} 件の MOD には FrogLock で開けるファイルがないため、ダウンロードされません。</value>
+    <value>{0} 件の MOD にはダウンロードできるファイルがありません。</value>
   </data>
   <data name="Collection_HiddenNsfwOne" xml:space="preserve">
     <value>NSFW の MOD 1 件はフィルターで非表示のため、ダウンロードされません。</value>
@@ -4372,7 +4429,7 @@
     <value>WiP や作者を検索</value>
   </data>
   <data name="Explore_SearchCollections" xml:space="preserve">
-    <value>コレクションを検索</value>
+    <value>Modパックを検索</value>
   </data>
   <data name="Library_SearchYourMods" xml:space="preserve">
     <value>自分の MOD や作者を検索</value>
@@ -4518,23 +4575,8 @@
   <data name="Launch_SolveIt" xml:space="preserve">
     <value>解決する</value>
   </data>
-  <data name="CollectionDownload_Title" xml:space="preserve">
-    <value>{0} をダウンロードしますか？</value>
-  </data>
-  <data name="CollectionDownload_Reading" xml:space="preserve">
-    <value>このコレクションの MOD を読み込んでいます…</value>
-  </data>
-  <data name="CollectionDownload_Summary" xml:space="preserve">
-    <value>{0} 個の MOD がプロファイル「{1}」に入ります（{2}）。ほかのプロファイルは変わりません。</value>
-  </data>
-  <data name="CollectionDownload_Recommended" xml:space="preserve">
-    <value>複数のバージョンがある MOD: {0}。それぞれ最も新しいバージョンを使います。</value>
-  </data>
-  <data name="CollectionDownload_AlreadyHave" xml:space="preserve">
-    <value>すでにマイ MOD にあり、再ダウンロードしない MOD: {0}。</value>
-  </data>
   <data name="CollectionDownload_CannotOpen" xml:space="preserve">
-    <value>FrogLock が開けず、ダウンロードされない MOD: {0}。</value>
+    <value>ダウンロードできるファイルがない MOD: {0}。</value>
   </data>
   <data name="CollectionDownload_Unreadable" xml:space="preserve">
     <value>GameBanana から今は取得できなかった MOD: {0}。あとで「残りをダウンロード」で試してください。</value>
@@ -4542,23 +4584,8 @@
   <data name="CollectionDownload_Stale" xml:space="preserve">
     <value>6 か月更新がなく、動かない可能性がある MOD: {0}。</value>
   </data>
-  <data name="CollectionDownload_ChooseVersions" xml:space="preserve">
-    <value>バージョンを選ぶ</value>
-  </data>
-  <data name="CollectionDownload_Confirm" xml:space="preserve">
-    <value>{0} 個の MOD をダウンロード</value>
-  </data>
-  <data name="CollectionDownload_File" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
-  <data name="CollectionDownload_FileWithDownloads" xml:space="preserve">
-    <value>{0} · {1} · {2} 回ダウンロード</value>
-  </data>
-  <data name="CollectionDownload_VersionOf" xml:space="preserve">
-    <value>{0} のバージョン</value>
-  </data>
   <data name="Downloads_FromCollection" xml:space="preserve">
-    <value>コレクション「{0}」</value>
+    <value>Modパック「{0}」</value>
   </data>
   <data name="Downloads_Queue" xml:space="preserve">
     <value>次の項目</value>
@@ -4600,7 +4627,7 @@
     <value>履歴を消去</value>
   </data>
   <data name="Downloads_OpenCollection" xml:space="preserve">
-    <value>コレクションを開く</value>
+    <value>Modパックを開く</value>
   </data>
   <data name="Downloads_CollectionProgress" xml:space="preserve">
     <value>{1} 個中 {0} 個の MOD</value>
@@ -5780,6 +5807,9 @@
   </data>
   <data name="Explore_SoundKeys" xml:space="preserve">
     <value>スペース: 聴く、または一時停止。</value>
+  </data>
+  <data name="Explore_SoundKeysSwitch" xml:space="preserve">
+    <value>スペース: 有効または無効にする。Shift+スペース: 聴く、または一時停止。</value>
   </data>
   <data name="Stats_MatchLine" xml:space="preserve">
     <value>{0} · {1} · レベル {2} · {3}</value>
@@ -7489,7 +7519,7 @@
     <value>ストレージ</value>
   </data>
   <data name="Settings_StorageWhat" xml:space="preserve">
-    <value>FrogLock がコンピューターに保存しているもの。</value>
+    <value>コンピューターにある MOD と、FrogLock が保存しているもの。</value>
   </data>
   <data name="Settings_StorageNote" xml:space="preserve">
     <value>キャッシュをクリアしても、ライブラリとプロファイルは変わりません。</value>
@@ -7608,12 +7638,6 @@
   <data name="Settings_TelemetryLine" xml:space="preserve">
     <value>FrogLock は利用状況やエラーのデータを収集しません。</value>
   </data>
-  <data name="Settings_StoreLine" xml:space="preserve">
-    <value>{0} ファイル。キャッシュではないため、ここからはクリアされません。</value>
-  </data>
-  <data name="Settings_StoreLineOne" xml:space="preserve">
-    <value>1 ファイル。キャッシュではないため、ここからはクリアされません。</value>
-  </data>
   <data name="Settings_ThumbnailsLine" xml:space="preserve">
     <value>表示時に再度リクエストされます。</value>
   </data>
@@ -7652,15 +7676,6 @@
   </data>
   <data name="Settings_SummaryIsolation" xml:space="preserve">
     <value>分離は利用不可 · 接続 {0}/{1}</value>
-  </data>
-  <data name="Settings_SummaryStorage" xml:space="preserve">
-    <value>MOD とキャッシュで {0}</value>
-  </data>
-  <data name="Settings_InModsAndCaches" xml:space="preserve">
-    <value>MOD とキャッシュ</value>
-  </data>
-  <data name="Settings_StorageSpoken" xml:space="preserve">
-    <value>MOD とキャッシュで {0}：{1} {2}、{3} {4}、{5} {6}、{7} {8}。</value>
   </data>
   <data name="Settings_Clear" xml:space="preserve">
     <value>クリア</value>
@@ -7715,5 +7730,212 @@
   </data>
   <data name="Library_LookForANewVersion" xml:space="preserve">
     <value>新しいバージョンを確認</value>
+  </data>
+  <data name="ModDetail_VideoNumber" xml:space="preserve">
+    <value>動画 {0}/{1}</value>
+  </data>
+  <data name="ModDetail_PlayVideo" xml:space="preserve">
+    <value>再生</value>
+  </data>
+  <data name="ModDetail_OpeningVideo" xml:space="preserve">
+    <value>動画を開いています…</value>
+  </data>
+  <data name="ModDetail_WatchOnYouTube" xml:space="preserve">
+    <value>YouTube で見る</value>
+  </data>
+  <data name="ModDetail_VideoPlayer" xml:space="preserve">
+    <value>YouTube プレーヤー。閉じるには Esc を押してください。</value>
+  </data>
+  <data name="ModDetail_VideoFailed" xml:space="preserve">
+    <value>YouTube プレーヤーを開けませんでした。接続を確認するか、YouTube で動画をご覧ください。</value>
+  </data>
+  <data name="ModDetail_VideoNeedsWebView" xml:space="preserve">
+    <value>この PC には、動画を再生する Windows の機能 WebView2 がありません。YouTube でご覧ください。</value>
+  </data>
+  <data name="ModDetail_VideoIsSample" xml:space="preserve">
+    <value>これはサンプルデータです。この動画は YouTube に存在しません。</value>
+  </data>
+  <data name="Failure_VideosConsentDenied" xml:space="preserve">
+    <value>YouTube の動画が許可されていません。設定 › プライバシーとセキュリティ で許可するか、YouTube で動画をご覧ください。</value>
+  </data>
+  <data name="Settings_FlowVideos" xml:space="preserve">
+    <value>YouTube の動画</value>
+  </data>
+  <data name="Settings_FlowVideosLine" xml:space="preserve">
+    <value>Mod の動画のサムネイルと、「再生」を押したときの動画。</value>
+  </data>
+  <data name="Settings_FlowVideosWithdrawn" xml:space="preserve">
+    <value>取り消し済み。Mod の動画は FrogLock で再生されません。</value>
+  </data>
+  <data name="Settings_RequestVideosSends" xml:space="preserve">
+    <value>動画のある Mod を開くと、そのサムネイルのアドレス。「再生」を押すと、YouTube と Google があなたの IP アドレス、どの動画か、アプリが FrogLock であることを受け取り、プレーヤーは YouTube が選ぶほかの Google サーバーにも接続します。Cookie を使わないドメインを利用し、プレーヤーが保存したデータは動画を閉じると削除されます。</value>
+  </data>
+  <data name="Settings_RequestVideosKeywords" xml:space="preserve">
+    <value>videos youtube google play player 動画 再生 プレーヤー サムネイル トレーラー ネットワーク インターネット 許可 同意 network permission consent</value>
+  </data>
+  <data name="Activity_RecycleMods" xml:space="preserve">
+    <value>MOD をごみ箱に移動する</value>
+  </data>
+  <data name="Activity_FreeSpace" xml:space="preserve">
+    <value>削除した MOD の容量を空ける</value>
+  </data>
+  <data name="Activity_FreeSpaceDetail" xml:space="preserve">
+    <value>どの MOD も使わなくなったファイルをディスクから削除します。</value>
+  </data>
+  <data name="Settings_SummaryStorage" xml:space="preserve">
+    <value>MOD で {0}</value>
+  </data>
+  <data name="Settings_InMods" xml:space="preserve">
+    <value>{0} MOD</value>
+  </data>
+  <data name="Settings_InOneMod" xml:space="preserve">
+    <value>1 MOD</value>
+  </data>
+  <data name="Settings_DownloadedMods" xml:space="preserve">
+    <value>ダウンロードした MOD</value>
+  </data>
+  <data name="Settings_DownloadedModsLine" xml:space="preserve">
+    <value>コンピューターにあるすべてのマネージャーの MOD と、その削除方法。</value>
+  </data>
+  <data name="Settings_DownloadedModsKeywords" xml:space="preserve">
+    <value>ダウンロードした MOD 削除 MOD を削除 アンインストール 空き容量 容量 ディスク ごみ箱 hideout deadlock mod manager dmm grimoire space disk store collector unused files ストア コレクター 未使用 ファイル のバイト それぞれ 1 回だけ保存されます キャッシュではないため ここからはクリアされません</value>
+  </data>
+  <data name="Settings_ModsByManager" xml:space="preserve">
+    <value>マネージャー別の MOD</value>
+  </data>
+  <data name="Settings_CachesHeading" xml:space="preserve">
+    <value>FrogLock が高速化のために保存しているもの</value>
+  </data>
+  <data name="Settings_OtherOrigin" xml:space="preserve">
+    <value>その他</value>
+  </data>
+  <data name="Settings_RemoveAll" xml:space="preserve">
+    <value>すべて削除</value>
+  </data>
+  <data name="Settings_Remove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Settings_LookingForOthers" xml:space="preserve">
+    <value>他のマネージャーの MOD を探しています…</value>
+  </data>
+  <data name="Settings_NoDownloadedMods" xml:space="preserve">
+    <value>ダウンロードした MOD はありません。</value>
+  </data>
+  <data name="Settings_ModsInGame" xml:space="preserve">
+    <value>ゲーム内 {0}</value>
+  </data>
+  <data name="Settings_Leftovers" xml:space="preserve">
+    <value>すでに削除したバージョンと MOD が {0}</value>
+  </data>
+  <data name="Settings_NotLoaded" xml:space="preserve">
+    <value>読み込まれません</value>
+  </data>
+  <data name="Settings_AlsoIn" xml:space="preserve">
+    <value>{0} にもあります</value>
+  </data>
+  <data name="Settings_AlsoUsedBy" xml:space="preserve">
+    <value>{0} でも使用中</value>
+  </data>
+  <data name="Settings_Removing" xml:space="preserve">
+    <value>削除中… {0}/{1}</value>
+  </data>
+  <data name="Settings_RemovingLeftovers" xml:space="preserve">
+    <value>空き容量を増やしています…</value>
+  </data>
+  <data name="Settings_CloseDeadlockToRemove" xml:space="preserve">
+    <value>削除するには Deadlock を閉じてください。</value>
+  </data>
+  <data name="Settings_CannotRemoveOthers" xml:space="preserve">
+    <value>FrogLock は今これらを削除できません。</value>
+  </data>
+  <data name="Settings_OthersNoInstallation" xml:space="preserve">
+    <value>Deadlock が見つからないため、他のマネージャーの MOD を確認できません。</value>
+  </data>
+  <data name="Settings_OthersNeedIsolation" xml:space="preserve">
+    <value>他のマネージャーの MOD は表示されません。FrogLock はそのデータを隔離プロセスでのみ読み取りますが、現在は利用できません。</value>
+  </data>
+  <data name="Settings_OthersNotReadable" xml:space="preserve">
+    <value>FrogLock がゲームフォルダーを読み取れなかったため、他のマネージャーの MOD は表示されません。あなたの MOD はそのままです。</value>
+  </data>
+  <data name="Settings_ManagerNotRead" xml:space="preserve">
+    <value>FrogLock は {0} のデータを理解できません。一部の MOD は「その他」に表示されることがあります。</value>
+  </data>
+  <data name="Settings_GoToGame" xml:space="preserve">
+    <value>設定 › ゲームへ</value>
+  </data>
+  <data name="Settings_RemovedNone" xml:space="preserve">
+    <value>MOD は削除されませんでした。</value>
+  </data>
+  <data name="Settings_RemovedOne" xml:space="preserve">
+    <value>1 件の MOD を削除しました。</value>
+  </data>
+  <data name="Settings_Removed" xml:space="preserve">
+    <value>{0} 件の MOD を削除しました。</value>
+  </data>
+  <data name="Settings_FreedNow" xml:space="preserve">
+    <value>{0} を解放しました。</value>
+  </data>
+  <data name="Settings_FreedLater" xml:space="preserve">
+    <value>{0} はゲームから外れたときに解放されます。</value>
+  </data>
+  <data name="Settings_InRecycleBin" xml:space="preserve">
+    <value>{0} はごみ箱にあります。空にすると容量が戻ります。</value>
+  </data>
+  <data name="Settings_KeptOne" xml:space="preserve">
+    <value>1 件のファイルは元の場所にあります。変更されたか、使用中か、ごみ箱に入りません。</value>
+  </data>
+  <data name="Settings_Kept" xml:space="preserve">
+    <value>{0} 件のファイルは元の場所にあります。変更されたか、使用中か、ごみ箱に入りません。</value>
+  </data>
+  <data name="Settings_RemovalStopped" xml:space="preserve">
+    <value>停止しました。残りは元の場所にあります。</value>
+  </data>
+  <data name="Settings_NothingToFree" xml:space="preserve">
+    <value>解放するものはありませんでした。</value>
+  </data>
+  <data name="Settings_RemoveModsTitle" xml:space="preserve">
+    <value>{0} 件の MOD を削除しますか？</value>
+  </data>
+  <data name="Settings_RemoveModTitle" xml:space="preserve">
+    <value>「{0}」を削除しますか？</value>
+  </data>
+  <data name="Settings_RemoveLeftoversTitle" xml:space="preserve">
+    <value>使われなくなったものを削除しますか？</value>
+  </data>
+  <data name="Settings_RemoveMods" xml:space="preserve">
+    <value>{0} 件の MOD を削除</value>
+  </data>
+  <data name="Settings_RemoveOwnFate" xml:space="preserve">
+    <value>今すぐ削除され、プロファイルとゲームから外れます。</value>
+  </data>
+  <data name="Settings_RemoveOwnGameOpen" xml:space="preserve">
+    <value>プロファイルからは今すぐ外れます。Deadlock を閉じると、ゲームから外れて削除されます。</value>
+  </data>
+  <data name="Settings_RemoveManagerFate" xml:space="preserve">
+    <value>ごみ箱に移動します。{0} の一覧には引き続き表示されることがあります。</value>
+  </data>
+  <data name="Settings_RemoveLooseFate" xml:space="preserve">
+    <value>ごみ箱に移動します。FrogLock には入手元が分かりません。再ダウンロードできない場合があります。</value>
+  </data>
+  <data name="Settings_RemoveLocalOne" xml:space="preserve">
+    <value>FrogLock の MOD のうち 1 件はコンピューター上のファイルから追加されたもので、FrogLock では再ダウンロードできません。</value>
+  </data>
+  <data name="Settings_RemoveLocal" xml:space="preserve">
+    <value>FrogLock の MOD のうち {0} 件はコンピューター上のファイルから追加されたもので、FrogLock では再ダウンロードできません。</value>
+  </data>
+  <data name="Settings_RemoveShared" xml:space="preserve">
+    <value>{0} もこれらのファイルの一部を使用しており、そちらでも使えなくなります。</value>
+  </data>
+  <data name="Settings_RemovePlayAgain" xml:space="preserve">
+    <value>{0} の MOD で再びプレイするには、そのアプリを開いて有効にしてください。</value>
+  </data>
+  <data name="Settings_RemoveCloseManager" xml:space="preserve">
+    <value>{0} が開いている場合は、先に閉じてください。</value>
+  </data>
+  <data name="Settings_RemoveOwnNotAllowed" xml:space="preserve">
+    <value>プロファイルからは今すぐ外れます。FrogLock がゲームを変更できるようになると、ゲームから外れて削除されます。</value>
+  </data>
+  <data name="Settings_RemoveLeftoversFate" xml:space="preserve">
+    <value>今すぐ削除されます。</value>
   </data>
 </root>

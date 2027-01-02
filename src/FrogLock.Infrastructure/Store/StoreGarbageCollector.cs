@@ -48,6 +48,30 @@ internal sealed class StoreGarbageCollector(BlobStore store, IWriteBatch writes,
         return new GarbageCollectionReport(deleted, missing);
     }
 
+    public async Task<FreedSpace> FreeAsync(IReadOnlyCollection<Sha256> artifacts, CancellationToken cancellationToken)
+    {
+        var asked = artifacts.ToHashSet();
+        var sizes = store.Sizes();
+        var (files, bytes) = (0, 0L);
+        foreach (var artifact in ReadRows().Where(row => !row.Value.Referenced).Select(row => row.Key).Where(artifact => asked.Contains(artifact)))
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            try
+            {
+                if (await store.DeleteAsync(artifact, () => writes.ExecuteAsync(batch => DeleteRow(batch, artifact, cutoff: null), cancellationToken), cancellationToken).ConfigureAwait(false))
+                {
+                    files++;
+                    bytes += sizes.GetValueOrDefault(artifact);
+                }
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            {
+            }
+        }
+
+        return new FreedSpace(files, bytes);
+    }
+
     private void SweepTemporaries()
     {
         foreach (var temporary in Directory.EnumerateFiles(store.Temporary, "*" + DurableFile.TemporarySuffix))
@@ -128,10 +152,10 @@ internal sealed class StoreGarbageCollector(BlobStore store, IWriteBatch writes,
         command.ExecuteNonQuery();
     }
 
-    private static bool DeleteRow(WriteTransaction batch, Sha256 artifact, DateTimeOffset cutoff)
+    private static bool DeleteRow(WriteTransaction batch, Sha256 artifact, DateTimeOffset? cutoff)
     {
         const string Collectible = """
-            EXISTS (SELECT 1 FROM package_artifact WHERE sha256 = $sha256 AND unreferenced_since <= $cutoff)
+            ($cutoff IS NULL OR EXISTS (SELECT 1 FROM package_artifact WHERE sha256 = $sha256 AND unreferenced_since <= $cutoff))
             AND NOT EXISTS (SELECT 1 FROM artifact_ref WHERE sha256 = $sha256)
             """;
         using var provenance = SqliteWriteQueue.Command(batch, $"DELETE FROM artifact_provenance WHERE sha256 = $sha256 AND {Collectible};");
@@ -139,7 +163,7 @@ internal sealed class StoreGarbageCollector(BlobStore store, IWriteBatch writes,
         foreach (var command in new[] { provenance, row })
         {
             command.Parameters.AddWithValue("$sha256", artifact.Hex);
-            command.Parameters.AddWithValue("$cutoff", cutoff.ToUnixTimeMilliseconds());
+            command.Parameters.AddWithValue("$cutoff", (object?)cutoff?.ToUnixTimeMilliseconds() ?? DBNull.Value);
         }
 
         provenance.ExecuteNonQuery();

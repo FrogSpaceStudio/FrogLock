@@ -52,9 +52,8 @@ public sealed partial class PickerRow : ObservableObject
         ? Localized.Format(Strings.FilePicker_Set, Name, Size, StateText, IsChecked ? Strings.FilePicker_ChosenForUse : Strings.FilePicker_NotChosenSpaceChoosesIt)
         : Localized.Format(Strings.FilePicker_File, Name, Size, Date, StateText, (CanToggle ? IsChecked ? Strings.FilePicker_MarkedForDownload : Strings.FilePicker_NotMarkedSpaceMarksIt : ""));
 
-    public static PickerRow Downloadable(DownloadableFile file) => file.IsRar
-        ? new(file.Name, Formats.Size(file.Size), DateOf(file.Added), StatusKind.Failed, Strings.FilePicker_RarNotSupported, canToggle: false, isChecked: false) { File = file }
-        : new(file.Name, Formats.Size(file.Size), DateOf(file.Added), StatusKind.Prepared, Strings.FilePicker_Available, canToggle: true, isChecked: false) { File = file };
+    public static PickerRow Downloadable(DownloadableFile file) =>
+        new(file.Name, Formats.Size(file.Size), DateOf(file.Added), StatusKind.Prepared, Strings.FilePicker_Available, canToggle: true, isChecked: false) { File = file };
 
     public static PickerRow Queued(string name, long size, DateTimeOffset? added) =>
         new(name, Formats.Size(size), DateOf(added), StatusKind.InProgress, Strings.FilePicker_Queued, canToggle: false, isChecked: true);

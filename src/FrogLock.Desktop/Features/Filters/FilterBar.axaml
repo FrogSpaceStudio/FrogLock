@@ -79,6 +79,16 @@
       <Setter Property="Margin" Value="{DynamicResource StackedRowMargin}" />
       <Setter Property="Grid.Row" Value="1" />
     </Style>
+    <Style Selector="Grid#Bar.searchless > WrapPanel#Menus">
+      <Setter Property="Margin" Value="0" />
+      <Setter Property="Grid.Row" Value="0" />
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+    <Style Selector="Grid#Bar.searchless > Panel#Order">
+      <Setter Property="Margin" Value="0" />
+      <Setter Property="Grid.Row" Value="0" />
+    </Style>
   </UserControl.Styles>
 
   <StackPanel Spacing="{DynamicResource Space2}">
@@ -231,8 +241,8 @@
     </WrapPanel>
 
     <Panel Name="Order" Classes="fades" VerticalAlignment="Top" IsVisible="{Binding ShowsSort, RelativeSource={RelativeSource AncestorType=filters:FilterBar}}">
-      <ListBox Name="SortTabs" Theme="{DynamicResource ChoiceList}" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding Sort}"
-               Margin="{DynamicResource SortTabsMargin}"
+      <ListBox Name="SortTabs" Theme="{DynamicResource QuietSwitch}" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding Sort}"
+               VerticalAlignment="Center"
                IsVisible="{Binding !IsCompact, RelativeSource={RelativeSource AncestorType=filters:FilterBar}}"
                AutomationProperties.Name="{x:Static loc:Strings.Explore_Sort}">
         <ListBox.ItemTemplate>

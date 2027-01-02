@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.IO.Compression;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
@@ -12,6 +13,8 @@ internal static partial class InitialToken
 
     public static readonly string[] MediaImports = ["user32.dll", "FONTSUB.dll", "ole32.dll"];
 
+    public static readonly string[] RarImports = ["XmlLite.dll", "archiveint.dll"];
+
     public static bool DropIfAsked()
     {
         var asked = Environment.GetEnvironmentVariable(Variable);
@@ -23,6 +26,9 @@ internal static partial class InitialToken
         Preload(media: asked == "drop-media");
         return RevertToSelf();
     }
+
+    public static bool TryLoad(string[] libraries) => libraries.All(library =>
+        NativeLibrary.TryLoad(library, Assembly.GetExecutingAssembly(), DllImportSearchPath.System32, out _));
 
     private static void Preload(bool media)
     {
@@ -44,6 +50,11 @@ internal static partial class InitialToken
         using (var deflate = new DeflateStream(compressed, CompressionLevel.Fastest, leaveOpen: true))
         {
             deflate.Write("FrogLock"u8);
+        }
+
+        if (!media)
+        {
+            _ = TryLoad(RarImports);
         }
     }
 

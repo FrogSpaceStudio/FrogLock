@@ -370,7 +370,20 @@ internal sealed class WritableGameRoot
         return (Convert.ToHexStringLower(hash.GetHashAndReset()), false);
     }
 
-    public async Task<RecycledOriginal> RecycleOriginalAsync(string relativePath, Func<Sha256, Task<bool>> isStored, CancellationToken cancellationToken)
+    public Task<RecycledOriginal> RecycleOriginalAsync(string relativePath, Func<Sha256, Task<bool>> isStored, CancellationToken cancellationToken) =>
+        RecycleAsync(relativePath, async stream => await isStored(Sha256.FromHash(await SHA256.HashDataAsync(stream, cancellationToken).ConfigureAwait(false))).ConfigureAwait(false));
+
+    public Task<RecycledOriginal> RecycleShownAsync(ShownFile file, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        return RecycleAsync(file.Path, stream =>
+        {
+            var now = IdentityOf(stream.SafeFileHandle);
+            return Task.FromResult(now.Size == file.Size && now.LastWriteUtc == file.ModifiedAt);
+        });
+    }
+
+    private async Task<RecycledOriginal> RecycleAsync(string relativePath, Func<FileStream, Task<bool>> accepts)
     {
         CheckPermission(WriteScope.Mods);
         if (!relativePath.Contains('/', StringComparison.Ordinal) || relativePath.StartsWith("froglock_", StringComparison.OrdinalIgnoreCase)
@@ -386,8 +399,7 @@ internal sealed class WritableGameRoot
             await using (stream.ConfigureAwait(false))
             {
                 var size = stream.Length;
-                var content = Sha256.FromHash(await SHA256.HashDataAsync(stream, cancellationToken).ConfigureAwait(false));
-                var recycled = await isStored(content).ConfigureAwait(false)
+                var recycled = await accepts(stream).ConfigureAwait(false)
                     && Native.RecycleBin.Send(SafePath.ContainedPath(Path, relativePath, createParents: false)) is not null;
                 return new RecycledOriginal(recycled ? OriginalFate.Recycled : OriginalFate.Kept, size);
             }

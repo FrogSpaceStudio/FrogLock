@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:FrogLock.Desktop.Localization"
+             xmlns:settings="using:FrogLock.Desktop.Features.Settings"
+             x:Class="FrogLock.Desktop.Features.Settings.RemoveModsView"
+             x:DataType="settings:RemoveModsViewModel"
+             MaxWidth="{DynamicResource OverlayMaxWidth}">
+  <Grid RowDefinitions="Auto,*,Auto" RowSpacing="{DynamicResource Space4}">
+    <ContentControl Theme="{DynamicResource FocusableText}" HorizontalAlignment="Left" Margin="{DynamicResource Pad1}" AutomationProperties.Name="{Binding Title}">
+      <TextBlock Classes="panel-title" Text="{Binding Title}" TextWrapping="Wrap" />
+    </ContentControl>
+
+    <ScrollViewer Grid.Row="1" Classes="dialog-body" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Spacing="{DynamicResource Space4}">
+        <ItemsControl Name="LineList" ItemsSource="{Binding Lines}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Spacing="{DynamicResource Space3}" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="settings:RemovalLine">
+              <StackPanel Spacing="{DynamicResource Space1}">
+                <WrapPanel ItemSpacing="{DynamicResource Space2}">
+                  <TextBlock Classes="body" FontWeight="SemiBold" Text="{Binding Origin}" />
+                  <TextBlock Classes="body" Text="{Binding Amount}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                </WrapPanel>
+                <TextBlock Classes="body" Text="{Binding Fate}" AutomationProperties.AccessibilityView="Content" />
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ItemsControl Name="NoteList" ItemsSource="{Binding Notes}" IsVisible="{Binding HasNotes}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Spacing="{DynamicResource Space2}" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="x:String">
+              <Grid ColumnDefinitions="Auto,*">
+                <Viewbox Classes="glyph small" Margin="{DynamicResource IconGap}" VerticalAlignment="Top" AutomationProperties.AccessibilityView="Raw"><Path Data="{DynamicResource IconInfo}" /></Viewbox>
+                <TextBlock Grid.Column="1" Classes="body" Text="{Binding}" AutomationProperties.AccessibilityView="Content" />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+
+    <Grid Grid.Row="2" Margin="{DynamicResource Pad1}" ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource Space2}" HorizontalAlignment="Right">
+      <Button Name="CancelButton" Content="{x:Static loc:Strings.Common_Cancel}" Command="{Binding CancelCommand}" />
+      <Button Name="ConfirmButton" Grid.Column="1" Classes="danger" Command="{Binding ConfirmCommand}" AutomationProperties.Name="{Binding ConfirmText}">
+        <TextBlock Text="{Binding ConfirmText}" TextTrimming="CharacterEllipsis" />
+      </Button>
+    </Grid>
+  </Grid>
+</UserControl>

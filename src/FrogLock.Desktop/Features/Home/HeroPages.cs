@@ -36,6 +36,10 @@ public sealed partial class HeroPages : ObservableObject
 
     public string PageText => Localized.Format(Strings.Home_PageOf, Page + 1, Math.Max(1, (_found.Count + _perPage - 1) / _perPage));
 
+    public int Count => _heroes.Count;
+
+    public bool HasPages => Count > _perPage;
+
     public bool HasHeroes => _heroes.Count > 0;
 
     public bool HasNoMatch => _found.Count == 0 && HasHeroes;
@@ -48,7 +52,13 @@ public sealed partial class HeroPages : ObservableObject
 
     public void Offer(IReadOnlyList<HeroTile> heroes)
     {
+        var before = Count;
         _heroes = [.. heroes.OrderBy(hero => hero.Name, StringComparer.CurrentCulture)];
+        if (Count != before)
+        {
+            OnPropertyChanged(nameof(Count));
+        }
+
         Show();
     }
 
@@ -99,6 +109,7 @@ public sealed partial class HeroPages : ObservableObject
         }
 
         OnPropertyChanged(nameof(PageText));
+        OnPropertyChanged(nameof(HasPages));
         OnPropertyChanged(nameof(HasHeroes));
         OnPropertyChanged(nameof(HasNoMatch));
         NextCommand.NotifyCanExecuteChanged();

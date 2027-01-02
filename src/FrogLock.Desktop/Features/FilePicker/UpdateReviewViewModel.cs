@@ -81,14 +81,7 @@ public sealed partial class UpdateReviewViewModel(
         : Offered.Any(row => row.State == StatusKind.ReviewRequired)
             ? Strings.FilePicker_TheseAreNewBytesReview
         : SetsUnmarked ? Strings.FilePicker_MarkTheSetsOfThe
-        : OnlyRar(Offered) ? Strings.FilePicker_OnlyRarFiles
         : Strings.FilePicker_MarkTheFilesOfThe;
-
-    private static bool OnlyRar(IEnumerable<PickerRow> rows)
-    {
-        var pending = rows.Where(row => row.File is not null).ToList();
-        return pending.Count > 0 && pending.All(row => row.File!.IsRar);
-    }
 
     private bool SetsUnmarked => _entry?.Selection is { Sets.Count: > 0 }
         && Offered.Any(row => row.IsSet) && !Offered.Any(row => row is { IsSet: true, IsChecked: true });

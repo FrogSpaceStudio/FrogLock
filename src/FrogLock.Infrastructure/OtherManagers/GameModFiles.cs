@@ -28,7 +28,7 @@ internal sealed partial class GameModFiles : IGameModFiles
         return [.. citadel.EnumerateDirectories("*", new EnumerationOptions { IgnoreInaccessible = true, AttributesToSkip = FileAttributes.ReparsePoint })
             .Where(folder => !folder.Name.StartsWith("froglock_", StringComparison.OrdinalIgnoreCase) && (mounted.Contains(folder.Name) || KnownFolder().IsMatch(folder.Name)))
             .SelectMany(folder => folder.EnumerateFiles("*.vpk", options))
-            .Select(file => new GameModFile(Path.GetRelativePath(citadel.FullName, file.FullName).Replace('\\', '/'), file.FullName, file.Length))
+            .Select(file => new GameModFile(Path.GetRelativePath(citadel.FullName, file.FullName).Replace('\\', '/'), file.FullName, file.Length) { ModifiedAt = file.LastWriteTimeUtc })
             .Take(MaxFiles).OrderBy(file => file.Path, StringComparer.OrdinalIgnoreCase)];
     }
 

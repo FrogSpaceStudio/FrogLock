@@ -135,6 +135,33 @@
   <data name="Activity_WhatNeedsAttention" xml:space="preserve">
     <value>İlgi gerektirenler</value>
   </data>
+  <data name="Advice_ChooseAnother" xml:space="preserve">
+    <value>Başka bir dosya seçin.</value>
+  </data>
+  <data name="Advice_CopyIfMistake" xml:space="preserve">
+    <value>Bunun bir hata olduğunu düşünüyorsanız raporu kopyalayın.</value>
+  </data>
+  <data name="Advice_CopyIfRepeats" xml:space="preserve">
+    <value>Yine olursa raporu kopyalayın.</value>
+  </data>
+  <data name="Advice_DownloadAgain" xml:space="preserve">
+    <value>Yeniden indirin. Yine olursa dosya kaynağında bozuktur.</value>
+  </data>
+  <data name="Advice_NotInstallable" xml:space="preserve">
+    <value>FrogLock böyle paketleri kurmaz.</value>
+  </data>
+  <data name="Advice_Repack" xml:space="preserve">
+    <value>Başka bir programla çıkarıp .vpk dosyasını içe aktarın ya da içeriğini bir ZIP olarak sıkıştırın.</value>
+  </data>
+  <data name="Advice_ReportKept" xml:space="preserve">
+    <value>İnceleme raporu korunur.</value>
+  </data>
+  <data name="Advice_UpdateWindows" xml:space="preserve">
+    <value>Windows güncellemelerini yükleyip yeniden deneyin ya da başka bir programla çıkarıp .vpk dosyasını içe aktarın.</value>
+  </data>
+  <data name="Advice_WorkerRetry" xml:space="preserve">
+    <value>Yeniden deneyin.</value>
+  </data>
   <data name="App_FrogLockF0OnlyRunsOn" xml:space="preserve">
     <value>FrogLock F0 yalnızca Windows 11'de çalışır.</value>
   </data>
@@ -663,6 +690,9 @@
   <data name="Failure_AuthorOptOut" xml:space="preserve">
     <value>“{0}” modunun yazarı, modunun FrogLock gibi yöneticilerle kurulmamasını istedi: paket “{1}” içeriyor. Kütüphanenize hiçbir şey eklenmedi. Kullanmak istiyorsanız {2} sayfasından indirip yerel dosya olarak ekleyin.</value>
   </data>
+  <data name="Failure_CodeLine" xml:space="preserve">
+    <value>Kod {0}.</value>
+  </data>
   <data name="Failure_DiskFull" xml:space="preserve">
     <value>disk dolu ({0})</value>
   </data>
@@ -807,9 +837,6 @@
   <data name="Failure_OperationNotRetryable" xml:space="preserve">
     <value>Yalnızca başarısız olan, iptal edilen veya kesilen bir işlem yeniden denenebilir. Hiçbir şey değiştirilmedi.</value>
   </data>
-  <data name="Failure_RarNotSupported" xml:space="preserve">
-    <value>“{0}” bir RAR dosyası ve FrogLock onu açmaz. Hiçbir şey indirilmedi. GameBanana'dan indirin, başka bir programla çıkarın ve .vpk dosyasını içe aktarın ya da içeriğini bir ZIP olarak sıkıştırın.</value>
-  </data>
   <data name="Failure_OriginalsNotRemoved" xml:space="preserve">
     <value>Oyun klasöründen hiçbir şey kaldırılmadı. Deadlock'u kapatın, diğer değişikliklerin bitmesini bekleyin ve yeniden deneyin.</value>
   </data>
@@ -871,7 +898,7 @@
     <value>başlamadı ({0})</value>
   </data>
   <data name="Failure_WorkerFailed" xml:space="preserve">
-    <value>İşçi işi başarısız oldu: {0}. Bu işten hiçbir şey kaydedilmedi. Yeniden deneyin.</value>
+    <value>İşçi işi başarısız oldu: {0}. Bu işten hiçbir şey kaydedilmedi.</value>
   </data>
   <data name="Failure_WorkerInvalidOutput" xml:space="preserve">
     <value>çıktısı doğrulamayı geçemedi ({0})</value>
@@ -954,14 +981,8 @@
   <data name="FilePicker_NotMarkedSpaceMarksIt" xml:space="preserve">
     <value>İşaretli değil; Space indirme için işaretler</value>
   </data>
-  <data name="FilePicker_OnlyRarFiles" xml:space="preserve">
-    <value>Kalan dosyalar RAR ve FrogLock onları açmaz. GameBanana'dan indirin, başka bir programla çıkarın ve .vpk dosyalarını içe aktarın ya da içeriklerini bir ZIP olarak sıkıştırın.</value>
-  </data>
   <data name="FilePicker_Queued" xml:space="preserve">
     <value>Sırada</value>
-  </data>
-  <data name="FilePicker_RarNotSupported" xml:space="preserve">
-    <value>RAR: açılmaz</value>
   </data>
   <data name="FilePicker_ReinstallCheckedFilesAllAre" xml:space="preserve">
     <value>Yeniden kurma {0} dosyayı denetledi: hepsi özetleriyle yerinde. Hiçbir şey değişmedi.</value>
@@ -1070,12 +1091,6 @@
   </data>
   <data name="ModFiles_MissingPart" xml:space="preserve">
     <value>Bir parçası eksik: kullanılamaz</value>
-  </data>
-  <data name="ModFiles_CannotDownload" xml:space="preserve">
-    <value>İndirilemez</value>
-  </data>
-  <data name="ModFiles_Rar" xml:space="preserve">
-    <value>Bu bir RAR ve FrogLock onları açmaz.</value>
   </data>
   <data name="ModFiles_NoLongerOffered" xml:space="preserve">
     <value>Yazarı artık sunmuyor. Sizde kalır ve kullanmaya devam edebilirsiniz.</value>
@@ -1374,8 +1389,8 @@
   <data name="Library_ModsItSharesFilesWith" xml:space="preserve">
     <value>Dosya paylaştığı modlar</value>
   </data>
-  <data name="Library_ModsZip7zVpk" xml:space="preserve">
-    <value>Modlar (.zip, .7z, .vpk)</value>
+  <data name="Library_ModsZip7zRarVpk" xml:space="preserve">
+    <value>Modlar (.zip, .7z, .rar, .vpk)</value>
   </data>
   <data name="Library_NoDeclaredVersion" xml:space="preserve">
     <value>, bildirilmiş sürüm yok</value>
@@ -1433,6 +1448,9 @@
   </data>
   <data name="Library_PolicyAndInspector" xml:space="preserve">
     <value>politika {0} ve inceleyici {1}</value>
+  </data>
+  <data name="Library_PolicyInspectorAndReader" xml:space="preserve">
+    <value>politika {0}, inceleyici {1} ve Windows’taki {2}</value>
   </data>
   <data name="Library_PositionOf" xml:space="preserve">
     <value>Konum {0}/{1} {2}</value>
@@ -1603,10 +1621,10 @@
     <value>Katalogda bir mod bulup indirin: buraya gelir. Elinizdeki bir dosyayı da ekleyebilirsiniz.</value>
   </data>
   <data name="Library_AddAFile" xml:space="preserve">
-    <value>.zip, .7z veya .vpk dosyası ekle</value>
+    <value>.zip, .7z, .rar veya .vpk dosyası ekle</value>
   </data>
   <data name="Library_SeeCollections" xml:space="preserve">
-    <value>Koleksiyonları gör</value>
+    <value>Modpackleri gör</value>
   </data>
   <data name="Library_DropAnywhere" xml:space="preserve">
     <value>Ya da dosyayı bu ekranda herhangi bir yere sürükleyin</value>
@@ -1658,9 +1676,6 @@
   </data>
   <data name="ModDetail_Collaborators" xml:space="preserve">
     <value>ve Emeği geçenler bölümünde {0} kişi daha</value>
-  </data>
-  <data name="ModDetail_OnlyRarFiles" xml:space="preserve">
-    <value>Bu modun yalnızca RAR dosyaları var ve FrogLock onları açmaz. GameBanana'dan indirin, başka bir programla çıkarın ve .vpk dosyasını içe aktarın ya da içeriğini bir ZIP olarak sıkıştırın.</value>
   </data>
   <data name="ModDetail_OneCollaborator" xml:space="preserve">
     <value>ve Emeği geçenler bölümünde 1 kişi daha</value>
@@ -1836,6 +1851,18 @@
   <data name="ModPage_TabWithCount" xml:space="preserve">
     <value>{0}, {1}</value>
   </data>
+  <data name="Notice_Copied" xml:space="preserve">
+    <value>Kopyalandı</value>
+  </data>
+  <data name="Notice_CopyReport" xml:space="preserve">
+    <value>Raporu kopyala</value>
+  </data>
+  <data name="Notice_NotCopied" xml:space="preserve">
+    <value>Kopyalanamadı</value>
+  </data>
+  <data name="Notice_WhatYouCanDo" xml:space="preserve">
+    <value>Ne yapabilirsiniz</value>
+  </data>
   <data name="Onboarding_ChooseAnotherFolder" xml:space="preserve">
     <value>Başka klasör seç…</value>
   </data>
@@ -1867,22 +1894,19 @@
     <value>Sıra değişmedi: {0}</value>
   </data>
   <data name="Package_AndMoreReasons" xml:space="preserve">
-    <value>{0} ve {1} neden daha</value>
+    <value>{0} ve {1} tane daha</value>
   </data>
   <data name="Package_NoCompleteVpkSet" xml:space="preserve">
     <value>tam bir VPK seti yok</value>
   </data>
   <data name="Package_NotImported" xml:space="preserve">
-    <value>“{0}” içe aktarılmadı: {1}. Dosyanız yerinde kalır ve kütüphaneye hiçbir şey eklenmedi. Başka bir dosya seçin.</value>
+    <value>“{0}” içe aktarılmadı: {1}. Dosyanız yerinde kalır.</value>
   </data>
   <data name="Package_NotInstalled" xml:space="preserve">
-    <value>“{0}” kurulmadı: {1}. Kütüphanenize hiçbir şey eklenmedi; inceleme raporu korunur.</value>
-  </data>
-  <data name="Package_RejectedBecause" xml:space="preserve">
-    <value>paket reddedildi, çünkü {0}</value>
+    <value>“{0}” kurulmadı: {1}. Kütüphanenize hiçbir şey eklenmedi.</value>
   </data>
   <data name="Package_StoppedBecause" xml:space="preserve">
-    <value>inceleme durdu, çünkü {0}; her şey denetlenmedi</value>
+    <value>inceleme durdu, çünkü {0}</value>
   </data>
   <data name="PlanReview_ABlockerPreventsApplyingThis" xml:space="preserve">
     <value>Bir engel bu planın uygulanmasını önlüyor.</value>
@@ -2260,7 +2284,10 @@
     <value>bir yol 240 karakterden uzun</value>
   </data>
   <data name="Problem_RarArchive" xml:space="preserve">
-    <value>bir RAR dosyası ve FrogLock onu açmaz: başka bir programla çıkarıp .vpk dosyasını içe aktarın ya da içeriğini bir ZIP olarak sıkıştırın</value>
+    <value>FrogLock’un okumadığı bir RAR</value>
+  </data>
+  <data name="Problem_RarReaderMissing" xml:space="preserve">
+    <value>bu Windows RAR okuyamıyor</value>
   </data>
   <data name="Problem_ReportTooLarge" xml:space="preserve">
     <value>rapor 8 MiB'ye sığmıyor</value>
@@ -2281,7 +2308,7 @@
     <value>bir yol ağa veya bir aygıta işaret ediyor</value>
   </data>
   <data name="Problem_UnknownFormat" xml:space="preserve">
-    <value>ZIP, 7z veya VPK değil</value>
+    <value>ZIP, 7z, RAR veya VPK değil</value>
   </data>
   <data name="Problem_Unsupported" xml:space="preserve">
     <value>bu inceleyicinin açmadığı bir sıkıştırma yöntemi veya girdi türü kullanıyor</value>
@@ -2703,12 +2730,6 @@
   <data name="Settings_FailedTheCheckOnAt" xml:space="preserve">
     <value>{0} {1} tarihinde denetimi geçemedi ({2}): {3}. İçe aktarma kapalı; kütüphaneniz ve oyun değişmez.</value>
   </data>
-  <data name="Settings_FilesAreNoLongerUsed" xml:space="preserve">
-    <value>{0} dosya ({1}) artık kütüphaneniz veya oyun tarafından kullanılmıyor. En az 7 gün tutulurlar; sonra FrogLock onları başlangıçta siler.</value>
-  </data>
-  <data name="Settings_FilesAreNoLongerUsedOne" xml:space="preserve">
-    <value>1 dosya ({0}) artık kütüphaneniz veya oyun tarafından kullanılmıyor. En az 7 gün tutulur; sonra FrogLock onu başlangıçta siler.</value>
-  </data>
   <data name="Settings_FrogLock" xml:space="preserve">
     <value>FrogLock {0}</value>
   </data>
@@ -2756,9 +2777,6 @@
   </data>
   <data name="Settings_Light" xml:space="preserve">
     <value>Açık</value>
-  </data>
-  <data name="Settings_ModStore" xml:space="preserve">
-    <value>Modlarınız</value>
   </data>
   <data name="Settings_NoSettingMatches" xml:space="preserve">
     <value>“{0}” ile eşleşen ayar yok.</value>
@@ -2843,9 +2861,6 @@
   </data>
   <data name="Settings_ShowTheText" xml:space="preserve">
     <value>Göster</value>
-  </data>
-  <data name="Settings_SpaceDiskStoreCollectorUnused" xml:space="preserve">
-    <value>alan disk depo toplayıcı kullanılmayan dosyalar space disk store collector unused files deposu modlarınızın baytları her biri kez saklanır önbellek değildir buradan temizlenmez</value>
   </data>
   <data name="Settings_StatisticsUsageAnalyticsErrorsData" xml:space="preserve">
     <value>istatistik kullanım analiz hatalar veri gizlilik telemetri statistics usage analytics errors data privacy telemetry göndermez sonra gönderilecek bir olay kuyruğu tutmaz</value>
@@ -3787,10 +3802,10 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>{0} SearchPaths girdisi sizinkilerden önce, başka bir programdan {1} girdi de sonra yüklenir</value>
   </data>
   <data name="Library_NotImportedOne" xml:space="preserve">
-    <value>“{0}” içe aktarılmadı: yalnızca .zip, .7z ve .vpk dosyaları içe aktarılır; FrogLock .rar dosyalarını açmaz.</value>
+    <value>“{0}” içe aktarılmadı: yalnızca .zip, .7z, .rar ve .vpk dosyaları içe aktarılır.</value>
   </data>
   <data name="Library_NotImportedMany" xml:space="preserve">
-    <value>{0} dosya içe aktarılmadı: yalnızca .zip, .7z ve .vpk dosyaları içe aktarılır; FrogLock .rar dosyalarını açmaz.</value>
+    <value>{0} dosya içe aktarılmadı: yalnızca .zip, .7z, .rar ve .vpk dosyaları içe aktarılır.</value>
   </data>
   <data name="Library_TheRestIsImporting" xml:space="preserve">
     <value>Geri kalanı içe aktarılıyor; İndirilenler'de izleyebilirsiniz.</value>
@@ -3833,6 +3848,9 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   </data>
   <data name="ModDetail_NextImage" xml:space="preserve">
     <value>Sonraki görsel</value>
+  </data>
+  <data name="ModDetail_OpenImage" xml:space="preserve">
+    <value>Görseli büyük göster</value>
   </data>
   <data name="ModDetail_Gallery" xml:space="preserve">
     <value>Mod görselleri</value>
@@ -4165,7 +4183,7 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>WiP’ler</value>
   </data>
   <data name="Explore_TypeCollections" xml:space="preserve">
-    <value>Koleksiyonlar</value>
+    <value>Modpackler</value>
   </data>
   <data name="Explore_WipInDevelopment" xml:space="preserve">
     <value>Geliştiriliyor</value>
@@ -4183,28 +4201,28 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>WiP</value>
   </data>
   <data name="Explore_CollectionOne" xml:space="preserve">
-    <value>koleksiyon</value>
+    <value>modpack</value>
   </data>
   <data name="Explore_CollectionMany" xml:space="preserve">
-    <value>koleksiyon</value>
+    <value>modpack</value>
   </data>
   <data name="Explore_CollectionTag" xml:space="preserve">
-    <value>Koleksiyon</value>
+    <value>Modpack</value>
   </data>
   <data name="Explore_WipProgressName" xml:space="preserve">
     <value>Yapımcısına göre tamamlanma: {0}.</value>
   </data>
   <data name="Explore_BackToCollections" xml:space="preserve">
-    <value>Koleksiyonlara dön, Esc</value>
+    <value>Modpacklere dön, Esc</value>
   </data>
   <data name="Explore_NoWipMatches" xml:space="preserve">
     <value>Aramaya ve filtrelere uyan WiP yok.</value>
   </data>
   <data name="Explore_NoCollectionMatches" xml:space="preserve">
-    <value>Aramaya uyan koleksiyon yok.</value>
+    <value>Aramaya uyan modpack yok.</value>
   </data>
   <data name="Explore_CollectionHasNothing" xml:space="preserve">
-    <value>Bu koleksiyonda burada gösterilecek Deadlock modu yok.</value>
+    <value>Bu modpackte burada gösterilecek Deadlock modu yok.</value>
   </data>
   <data name="Common_ByAuthor" xml:space="preserve">
     <value>Yapan: {0}</value>
@@ -4252,7 +4270,7 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>1 mod</value>
   </data>
   <data name="Collection_Download" xml:space="preserve">
-    <value>Koleksiyonu indir</value>
+    <value>Modpacki indir</value>
   </data>
   <data name="Collection_DownloadRest" xml:space="preserve">
     <value>Kalanları indir ({0})</value>
@@ -4260,11 +4278,8 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Collection_Ready" xml:space="preserve">
     <value>Profil hazır</value>
   </data>
-  <data name="Collection_Kicker" xml:space="preserve">
-    <value>Koleksiyon · yapan: {0}</value>
-  </data>
-  <data name="Collection_DownloadAll" xml:space="preserve">
-    <value>{0} modu indir</value>
+  <data name="Collection_By" xml:space="preserve">
+    <value>yapan: {0}</value>
   </data>
   <data name="Collection_OfTotal" xml:space="preserve">
     <value>{0}/{1}</value>
@@ -4290,20 +4305,38 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Collection_CannotDownload" xml:space="preserve">
     <value>indirilemiyor</value>
   </data>
-  <data name="Collection_InMyModsCount" xml:space="preserve">
-    <value>Modlarımda: {0}</value>
+  <data name="Collection_FigureToDownload" xml:space="preserve">
+    <value>İndirilecek</value>
+  </data>
+  <data name="Collection_FigureYours" xml:space="preserve">
+    <value>Zaten Modlarımda</value>
+  </data>
+  <data name="Collection_FigureSizing" xml:space="preserve">
+    <value>Hesaplanıyor</value>
   </data>
   <data name="Collection_ViewQueue" xml:space="preserve">
     <value>Kuyruğu gör</value>
   </data>
   <data name="Collection_OpenProfile" xml:space="preserve">
-    <value>“{0}” profilini aç</value>
+    <value>Profilini aç</value>
+  </data>
+  <data name="Collection_Use" xml:space="preserve">
+    <value>Bu modpacki kullan</value>
+  </data>
+  <data name="Collection_NowUsing" xml:space="preserve">
+    <value>Şu anda “{0}” kullanılıyor.</value>
+  </data>
+  <data name="Collection_OnIn" xml:space="preserve">
+    <value>“{0}” içinde etkin</value>
+  </data>
+  <data name="Collection_OffIn" xml:space="preserve">
+    <value>“{0}” içinde devre dışı</value>
   </data>
   <data name="Collection_ModsHere" xml:space="preserve">
-    <value>Bu koleksiyondaki modlar</value>
+    <value>Bu modpackteki modlar</value>
   </data>
   <data name="Collection_SearchHere" xml:space="preserve">
-    <value>Bu koleksiyonda ara</value>
+    <value>Bu modpackte ara</value>
   </data>
   <data name="Collection_NotDownloaded" xml:space="preserve">
     <value>İndirilmedi</value>
@@ -4312,10 +4345,10 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>Kullanılamıyor</value>
   </data>
   <data name="Collection_NothingMatches" xml:space="preserve">
-    <value>Bu koleksiyonda eşleşen bir şey yok.</value>
+    <value>Bu modpackte eşleşen bir şey yok.</value>
   </data>
   <data name="Collection_Reading" xml:space="preserve">
-    <value>Koleksiyon okunuyor: {0}/{1}</value>
+    <value>Modpack okunuyor: {0}/{1}</value>
   </data>
   <data name="Collection_Downloading" xml:space="preserve">
     <value>İndiriliyor: {0}/{1} geldi</value>
@@ -4323,8 +4356,32 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Collection_Explains" xml:space="preserve">
     <value>İndirince “{0}” profili oluşturulur ve seçilir; bu modlar yalnızca orada etkinleşir. Diğer profillerin değişmez.</value>
   </data>
+  <data name="Collection_ToDownload" xml:space="preserve">
+    <value>İndirilecek: {0} · {1}.</value>
+  </data>
+  <data name="Collection_ToDownloadUnsized" xml:space="preserve">
+    <value>İndirilecek: {0}.</value>
+  </data>
+  <data name="Collection_YoursJoin" xml:space="preserve">
+    <value>Zaten sende olan {0} mod indirilmeden etkinleşir.</value>
+  </data>
+  <data name="Collection_YoursJoinOne" xml:space="preserve">
+    <value>Zaten sende olan mod indirilmeden etkinleşir.</value>
+  </data>
+  <data name="Collection_NothingToDownload" xml:space="preserve">
+    <value>{0} modunun hepsi zaten sende: profilinde etkinleşirler ve hiçbir şey indirilmez.</value>
+  </data>
+  <data name="Collection_Sizing" xml:space="preserve">
+    <value>Boyut hesaplanıyor</value>
+  </data>
+  <data name="Collection_SizeUnknown" xml:space="preserve">
+    <value>Boyut hesaplanamadı. Düğmeye basınca yeniden denenir.</value>
+  </data>
   <data name="Collection_ActiveIn" xml:space="preserve">
     <value>“{2}” içinde {0}/{1} etkin. Diğer profillerin değişmez.</value>
+  </data>
+  <data name="Collection_MoreNotes" xml:space="preserve">
+    <value>{0} bildirim daha gör</value>
   </data>
   <data name="Collection_NeedsReviewOne" xml:space="preserve">
     <value>1 mod Modlarım’da kararını bekliyor: neyi incelemen veya seçmen gerektiği orada yazar.</value>
@@ -4345,10 +4402,10 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>{0} mod duraklatıldı. İndirilenler'den devam ettir.</value>
   </data>
   <data name="Collection_NothingToInstallOne" xml:space="preserve">
-    <value>1 modun FrogLock’un açabileceği bir dosyası yok, bu yüzden indirilmez.</value>
+    <value>1 modun indirilecek dosyası yok.</value>
   </data>
   <data name="Collection_NothingToInstall" xml:space="preserve">
-    <value>{0} modun FrogLock’un açabileceği bir dosyası yok, bu yüzden indirilmezler.</value>
+    <value>{0} modun indirilecek dosyası yok.</value>
   </data>
   <data name="Collection_HiddenNsfwOne" xml:space="preserve">
     <value>1 NSFW mod filtren nedeniyle gizli, bu yüzden indirilmez.</value>
@@ -4372,7 +4429,7 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>WiP veya yazar ara</value>
   </data>
   <data name="Explore_SearchCollections" xml:space="preserve">
-    <value>Koleksiyon ara</value>
+    <value>Modpack ara</value>
   </data>
   <data name="Library_SearchYourMods" xml:space="preserve">
     <value>Modlarını veya yazarları ara</value>
@@ -4518,23 +4575,8 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Launch_SolveIt" xml:space="preserve">
     <value>Çöz</value>
   </data>
-  <data name="CollectionDownload_Title" xml:space="preserve">
-    <value>{0} indirilsin mi?</value>
-  </data>
-  <data name="CollectionDownload_Reading" xml:space="preserve">
-    <value>Bu koleksiyonun modları okunuyor…</value>
-  </data>
-  <data name="CollectionDownload_Summary" xml:space="preserve">
-    <value>{0} mod “{1}” profiline girer, {2}. Diğer profillerin değişmez.</value>
-  </data>
-  <data name="CollectionDownload_Recommended" xml:space="preserve">
-    <value>Birden çok sürümü olan modlar: {0}. Her birinin en yeni sürümü kullanılır.</value>
-  </data>
-  <data name="CollectionDownload_AlreadyHave" xml:space="preserve">
-    <value>Zaten Modlarımda olan ve yeniden indirilmeyecek modlar: {0}.</value>
-  </data>
   <data name="CollectionDownload_CannotOpen" xml:space="preserve">
-    <value>FrogLock&apos;un açamadığı ve indirilmeyecek modlar: {0}.</value>
+    <value>İndirilecek dosyası olmayan modlar: {0}.</value>
   </data>
   <data name="CollectionDownload_Unreadable" xml:space="preserve">
     <value>GameBanana&apos;nın şu an döndürmediği modlar: {0}. Daha sonra “Kalanı indir” ile dene.</value>
@@ -4542,23 +4584,8 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="CollectionDownload_Stale" xml:space="preserve">
     <value>6 aydır güncellenmeyen ve çalışmayabilecek modlar: {0}.</value>
   </data>
-  <data name="CollectionDownload_ChooseVersions" xml:space="preserve">
-    <value>Sürümleri seç</value>
-  </data>
-  <data name="CollectionDownload_Confirm" xml:space="preserve">
-    <value>{0} modu indir</value>
-  </data>
-  <data name="CollectionDownload_File" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
-  <data name="CollectionDownload_FileWithDownloads" xml:space="preserve">
-    <value>{0} · {1} · {2} indirme</value>
-  </data>
-  <data name="CollectionDownload_VersionOf" xml:space="preserve">
-    <value>{0} sürümü</value>
-  </data>
   <data name="Downloads_FromCollection" xml:space="preserve">
-    <value>“{0}” koleksiyonu</value>
+    <value>“{0}” modpacki</value>
   </data>
   <data name="Downloads_Queue" xml:space="preserve">
     <value>Sıradakiler</value>
@@ -4600,7 +4627,7 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>Geçmişi temizle</value>
   </data>
   <data name="Downloads_OpenCollection" xml:space="preserve">
-    <value>Koleksiyonu aç</value>
+    <value>Modpacki aç</value>
   </data>
   <data name="Downloads_CollectionProgress" xml:space="preserve">
     <value>{0}/{1} mod</value>
@@ -5780,6 +5807,9 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   </data>
   <data name="Explore_SoundKeys" xml:space="preserve">
     <value>Boşluk: dinle veya duraklat.</value>
+  </data>
+  <data name="Explore_SoundKeysSwitch" xml:space="preserve">
+    <value>Boşluk: etkinleştir veya devre dışı bırak. Shift+Boşluk: dinle veya duraklat.</value>
   </data>
   <data name="Stats_MatchLine" xml:space="preserve">
     <value>{0} · {1} · Seviye {2} · {3}</value>
@@ -7489,7 +7519,7 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
     <value>Depolama</value>
   </data>
   <data name="Settings_StorageWhat" xml:space="preserve">
-    <value>FrogLock’un bilgisayarınızda tuttukları.</value>
+    <value>Bilgisayarınızdaki modlar ve FrogLock’un tuttukları.</value>
   </data>
   <data name="Settings_StorageNote" xml:space="preserve">
     <value>Bir önbelleği temizlemek kütüphanenize ve profillerinize dokunmaz.</value>
@@ -7608,12 +7638,6 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   <data name="Settings_TelemetryLine" xml:space="preserve">
     <value>FrogLock kullanım veya hata verisi toplamaz.</value>
   </data>
-  <data name="Settings_StoreLine" xml:space="preserve">
-    <value>{0} dosya. Önbellek değildir: buradan temizlenmez.</value>
-  </data>
-  <data name="Settings_StoreLineOne" xml:space="preserve">
-    <value>1 dosya. Önbellek değildir: buradan temizlenmez.</value>
-  </data>
   <data name="Settings_ThumbnailsLine" xml:space="preserve">
     <value>Gösterildiklerinde yeniden istenir.</value>
   </data>
@@ -7652,15 +7676,6 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   </data>
   <data name="Settings_SummaryIsolation" xml:space="preserve">
     <value>Yalıtım mevcut değil · {1} bağlantıdan {0}</value>
-  </data>
-  <data name="Settings_SummaryStorage" xml:space="preserve">
-    <value>Modlar ve önbellekler: {0}</value>
-  </data>
-  <data name="Settings_InModsAndCaches" xml:space="preserve">
-    <value>modlar ve önbellekler</value>
-  </data>
-  <data name="Settings_StorageSpoken" xml:space="preserve">
-    <value>Modlar ve önbellekler {0}: {1}, {2}; {3}, {4}; {5}, {6}; {7}, {8}.</value>
   </data>
   <data name="Settings_Clear" xml:space="preserve">
     <value>Temizle</value>
@@ -7715,5 +7730,212 @@ Her dosya klasörüyle birlikte oraya kopyalanır, ardından herhangi bir oyun d
   </data>
   <data name="Library_LookForANewVersion" xml:space="preserve">
     <value>Yeni sürüm ara</value>
+  </data>
+  <data name="ModDetail_VideoNumber" xml:space="preserve">
+    <value>Video {0}/{1}</value>
+  </data>
+  <data name="ModDetail_PlayVideo" xml:space="preserve">
+    <value>Oynat</value>
+  </data>
+  <data name="ModDetail_OpeningVideo" xml:space="preserve">
+    <value>Video açılıyor…</value>
+  </data>
+  <data name="ModDetail_WatchOnYouTube" xml:space="preserve">
+    <value>YouTube'da izle</value>
+  </data>
+  <data name="ModDetail_VideoPlayer" xml:space="preserve">
+    <value>YouTube oynatıcısı. Kapatmak için Esc tuşuna basın.</value>
+  </data>
+  <data name="ModDetail_VideoFailed" xml:space="preserve">
+    <value>YouTube oynatıcısı açılmadı. Bağlantınızı denetleyin veya videoyu YouTube'da izleyin.</value>
+  </data>
+  <data name="ModDetail_VideoNeedsWebView" xml:space="preserve">
+    <value>Bu bilgisayarda, videoyu oynatan Windows bileşeni WebView2 yok. Videoyu YouTube'da izleyin.</value>
+  </data>
+  <data name="ModDetail_VideoIsSample" xml:space="preserve">
+    <value>Bu örnek veri: bu video YouTube'da yok.</value>
+  </data>
+  <data name="Failure_VideosConsentDenied" xml:space="preserve">
+    <value>YouTube videolarına izin vermediniz. Ayarlar › Gizlilik ve güvenlik bölümünden izin verin veya videoyu YouTube'da izleyin.</value>
+  </data>
+  <data name="Settings_FlowVideos" xml:space="preserve">
+    <value>YouTube videoları</value>
+  </data>
+  <data name="Settings_FlowVideosLine" xml:space="preserve">
+    <value>Bir modun videosunun kapağı ve “Oynat”a bastığınızda video.</value>
+  </data>
+  <data name="Settings_FlowVideosWithdrawn" xml:space="preserve">
+    <value>Geri alındı. Modların videoları FrogLock'ta oynatılmaz.</value>
+  </data>
+  <data name="Settings_RequestVideosSends" xml:space="preserve">
+    <value>Videosu olan bir modu açtığınızda kapağının adresi. “Oynat”a bastığınızda YouTube ve Google; IP adresinizi, hangi video olduğunu ve uygulamanın FrogLock olduğunu alır, oynatıcıları da YouTube'un seçtiği başka Google sunucularına bağlanır. Çerezsiz alan adı kullanılır ve oynatıcının sakladıkları videoyu kapattığınızda silinir.</value>
+  </data>
+  <data name="Settings_RequestVideosKeywords" xml:space="preserve">
+    <value>videolar youtube google oynat oynatıcı kapak fragman ağ internet izin onay videos play player network permission consent</value>
+  </data>
+  <data name="Activity_RecycleMods" xml:space="preserve">
+    <value>Modları Geri Dönüşüm Kutusu'na taşı</value>
+  </data>
+  <data name="Activity_FreeSpace" xml:space="preserve">
+    <value>Silinen modların alanını boşalt</value>
+  </data>
+  <data name="Activity_FreeSpaceDetail" xml:space="preserve">
+    <value>Artık hiçbir modun kullanmadığı dosyaları diskten siler.</value>
+  </data>
+  <data name="Settings_SummaryStorage" xml:space="preserve">
+    <value>Modlar: {0}</value>
+  </data>
+  <data name="Settings_InMods" xml:space="preserve">
+    <value>{0} modda</value>
+  </data>
+  <data name="Settings_InOneMod" xml:space="preserve">
+    <value>1 modda</value>
+  </data>
+  <data name="Settings_DownloadedMods" xml:space="preserve">
+    <value>İndirilen modlar</value>
+  </data>
+  <data name="Settings_DownloadedModsLine" xml:space="preserve">
+    <value>Bilgisayarınızdaki, tüm yöneticilere ait modlar ve bunları silme.</value>
+  </data>
+  <data name="Settings_DownloadedModsKeywords" xml:space="preserve">
+    <value>indirilen modlar sil kaldır modları sil yer aç alan disk depolama geri dönüşüm kutusu hideout deadlock mod manager dmm grimoire depo toplayıcı kullanılmayan dosyalar space store collector unused files deposu modlarınızın baytları her biri kez saklanır önbellek değildir buradan temizlenmez</value>
+  </data>
+  <data name="Settings_ModsByManager" xml:space="preserve">
+    <value>Yöneticiye göre modlar</value>
+  </data>
+  <data name="Settings_CachesHeading" xml:space="preserve">
+    <value>FrogLock’un daha hızlı çalışmak için tuttukları</value>
+  </data>
+  <data name="Settings_OtherOrigin" xml:space="preserve">
+    <value>Diğerleri</value>
+  </data>
+  <data name="Settings_RemoveAll" xml:space="preserve">
+    <value>Tümünü sil</value>
+  </data>
+  <data name="Settings_Remove" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Settings_LookingForOthers" xml:space="preserve">
+    <value>Diğer yöneticilerin modları aranıyor…</value>
+  </data>
+  <data name="Settings_NoDownloadedMods" xml:space="preserve">
+    <value>İndirilen mod yok.</value>
+  </data>
+  <data name="Settings_ModsInGame" xml:space="preserve">
+    <value>{0} oyunda</value>
+  </data>
+  <data name="Settings_Leftovers" xml:space="preserve">
+    <value>{0} daha önce kaldırdığınız sürümler ve modlar</value>
+  </data>
+  <data name="Settings_NotLoaded" xml:space="preserve">
+    <value>Yüklenmiyor</value>
+  </data>
+  <data name="Settings_AlsoIn" xml:space="preserve">
+    <value>{0} içinde de var</value>
+  </data>
+  <data name="Settings_AlsoUsedBy" xml:space="preserve">
+    <value>{0} de kullanıyor</value>
+  </data>
+  <data name="Settings_Removing" xml:space="preserve">
+    <value>Siliniyor… {0}/{1}</value>
+  </data>
+  <data name="Settings_RemovingLeftovers" xml:space="preserve">
+    <value>Yer açılıyor…</value>
+  </data>
+  <data name="Settings_CloseDeadlockToRemove" xml:space="preserve">
+    <value>Bunları silmek için Deadlock’u kapatın.</value>
+  </data>
+  <data name="Settings_CannotRemoveOthers" xml:space="preserve">
+    <value>FrogLock şu anda bunları silemiyor.</value>
+  </data>
+  <data name="Settings_OthersNoInstallation" xml:space="preserve">
+    <value>Deadlock bulunamadı: diğer yöneticilerde ne olduğuna bakılamıyor.</value>
+  </data>
+  <data name="Settings_OthersNeedIsolation" xml:space="preserve">
+    <value>Diğer yöneticilerin modları gösterilmiyor: FrogLock verilerini yalnızca yalıtılmış işleminde okur ve bu işlem şu anda kullanılamıyor.</value>
+  </data>
+  <data name="Settings_OthersNotReadable" xml:space="preserve">
+    <value>FrogLock oyun klasörünü okuyamadı, bu yüzden diğer yöneticilerin modları gösterilmiyor. Sizinkiler burada duruyor.</value>
+  </data>
+  <data name="Settings_ManagerNotRead" xml:space="preserve">
+    <value>FrogLock, {0} verilerini anlayamıyor: bazı modları Diğerleri altında görünebilir.</value>
+  </data>
+  <data name="Settings_GoToGame" xml:space="preserve">
+    <value>Ayarlar › Oyun’a git</value>
+  </data>
+  <data name="Settings_RemovedNone" xml:space="preserve">
+    <value>Hiçbir mod silinmedi.</value>
+  </data>
+  <data name="Settings_RemovedOne" xml:space="preserve">
+    <value>1 mod silindi.</value>
+  </data>
+  <data name="Settings_Removed" xml:space="preserve">
+    <value>{0} mod silindi.</value>
+  </data>
+  <data name="Settings_FreedNow" xml:space="preserve">
+    <value>{0} şimdiden boşaldı.</value>
+  </data>
+  <data name="Settings_FreedLater" xml:space="preserve">
+    <value>{0}, oyundan çıktıklarında boşalacak.</value>
+  </data>
+  <data name="Settings_InRecycleBin" xml:space="preserve">
+    <value>{0} Geri Dönüşüm Kutusu’nda: bu alanı geri almak için kutuyu boşaltın.</value>
+  </data>
+  <data name="Settings_KeptOne" xml:space="preserve">
+    <value>1 dosya yerinde duruyor: değişti, kullanılıyor veya Geri Dönüşüm Kutusu’na sığmıyor.</value>
+  </data>
+  <data name="Settings_Kept" xml:space="preserve">
+    <value>{0} dosya yerinde duruyor: değiştiler, kullanılıyorlar veya Geri Dönüşüm Kutusu’na sığmıyorlar.</value>
+  </data>
+  <data name="Settings_RemovalStopped" xml:space="preserve">
+    <value>Durdurdunuz: kalanlar oldukları yerde duruyor.</value>
+  </data>
+  <data name="Settings_NothingToFree" xml:space="preserve">
+    <value>Boşaltılacak bir şey kalmamıştı.</value>
+  </data>
+  <data name="Settings_RemoveModsTitle" xml:space="preserve">
+    <value>{0} mod silinsin mi?</value>
+  </data>
+  <data name="Settings_RemoveModTitle" xml:space="preserve">
+    <value>“{0}” silinsin mi?</value>
+  </data>
+  <data name="Settings_RemoveLeftoversTitle" xml:space="preserve">
+    <value>Artık kullanılmayanlar silinsin mi?</value>
+  </data>
+  <data name="Settings_RemoveMods" xml:space="preserve">
+    <value>{0} modu sil</value>
+  </data>
+  <data name="Settings_RemoveOwnFate" xml:space="preserve">
+    <value>Şimdi silinir, profillerinizden ve oyundan çıkarılır.</value>
+  </data>
+  <data name="Settings_RemoveOwnGameOpen" xml:space="preserve">
+    <value>Profillerinizden şimdi çıkarılır. Deadlock’u kapattığınızda oyundan çıkarılır ve silinir.</value>
+  </data>
+  <data name="Settings_RemoveManagerFate" xml:space="preserve">
+    <value>Geri Dönüşüm Kutusu’na. {0} bunları listesinde göstermeye devam edebilir.</value>
+  </data>
+  <data name="Settings_RemoveLooseFate" xml:space="preserve">
+    <value>Geri Dönüşüm Kutusu’na. FrogLock nereden geldiklerini bilmiyor: yeniden indirmek için bulamayabilirsiniz.</value>
+  </data>
+  <data name="Settings_RemoveLocalOne" xml:space="preserve">
+    <value>FrogLock modlarından 1 tanesi bilgisayarınızdaki bir dosyadan geldi: FrogLock onu yeniden indiremez.</value>
+  </data>
+  <data name="Settings_RemoveLocal" xml:space="preserve">
+    <value>FrogLock modlarından {0} tanesi bilgisayarınızdaki dosyalardan geldi: FrogLock onları yeniden indiremez.</value>
+  </data>
+  <data name="Settings_RemoveShared" xml:space="preserve">
+    <value>{0} da bu dosyaların bazılarını kullanıyor: o da bunları kaybedecek.</value>
+  </data>
+  <data name="Settings_RemovePlayAgain" xml:space="preserve">
+    <value>{0} modlarıyla yeniden oynamak için onu açın ve modlarını orada etkinleştirin.</value>
+  </data>
+  <data name="Settings_RemoveCloseManager" xml:space="preserve">
+    <value>{0} açıksa önce kapatın.</value>
+  </data>
+  <data name="Settings_RemoveOwnNotAllowed" xml:space="preserve">
+    <value>Profillerinizden şimdi çıkarılır. FrogLock oyunu değiştirebildiğinde oyundan çıkarılır ve silinir.</value>
+  </data>
+  <data name="Settings_RemoveLeftoversFate" xml:space="preserve">
+    <value>Şimdi silinir.</value>
   </data>
 </root>

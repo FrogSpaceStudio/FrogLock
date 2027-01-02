@@ -9,8 +9,6 @@ internal sealed partial class GameBananaImages(BoundedHttpClient http, ILogger<G
 {
     public const int MaxInFlight = 12;
 
-    private const int ChunkBytes = 64 * 1024;
-
     public static IReadOnlyList<string> Hosts { get; } =
     [
         .. GameBananaMapping.ImageHosts, "files.gamebanana.com", "i.imgur.com", "i.ibb.co", "i.postimg.cc", "puu.sh",
@@ -64,15 +62,7 @@ internal sealed partial class GameBananaImages(BoundedHttpClient http, ILogger<G
     {
         using var exchange = await http.GetStreamAsync(image, range: null, MediaLimits.Default.MaxEncodedBytes, cancellationToken,
             RequestPriority.Media).ConfigureAwait(false);
-        var body = new MemoryStream();
-        var chunk = new byte[ChunkBytes];
-        int read;
-        while ((read = await exchange.ReadAsync(chunk).ConfigureAwait(false)) > 0)
-        {
-            body.Write(chunk, 0, read);
-        }
-
-        return body.ToArray();
+        return await exchange.ReadAllAsync().ConfigureAwait(false);
     }
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Una imagen de GameBanana no llegó: {Failure}")]

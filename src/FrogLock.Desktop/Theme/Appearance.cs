@@ -20,8 +20,8 @@ public sealed record Appearance(ThemePreference Theme, ContrastPreference Contra
         "StatsTrioMinWidth", "StatsFigureMinWidth", "StatsRivalMinWidth",
         "FontSizeStatsTitle", "FontSizeStatsFigure", "FontSizeStatsTeam", "FontSizeStatsPlace", "FontSizeStatsHero", "FontSizeStatsPlayer", "FontSizeStatsBig",
         "FontSizeStatsKills", "FontSizeStatsLine", "StatsSoulsWidth", "StatsValueWidth", "StatsStandingWidth", "StatsStripMinWidth", "StatsTeamMinWidth", "ConfigNowWidth", "StatsPlacesMinWidth", "StatsNumbersMinWidth", "StatsGutter", "StatsPlaceWidth",
-        "HomeStatusHeight", "HomeStatusTallHeight", "HomeStatusTallBelow", "HomeWaitingTallWidth", "HomeStatusProfileRoom", "HomeBannerTitleLine", "HomeTabLabelMinWidth", "HomeHeaderRoom",
-        "SettingsIconSize", "SettingsWordsMinWidth", "SettingsShareSizeWidth",
+        "HomeStatusHeight", "HomeStatusTallHeight", "HomeStatusTallBelow", "HomeWaitingTallWidth", "HomeStatusProfileRoom", "HomeBannerTitleLine", "FontSizeHomeWideTitle", "HomeBannerWideTitleLine", "FontSizeHomeHero", "HomeHeroNameLine", "HomeTabLabelMinWidth", "HomeHeaderRoom",
+        "SettingsIconSize", "SettingsWordsMinWidth",
     ];
 
     private const string StatsLeanStyle = "StatsLeanStyle";

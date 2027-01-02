@@ -135,6 +135,33 @@
   <data name="Activity_WhatNeedsAttention" xml:space="preserve">
     <value>Was Aufmerksamkeit braucht</value>
   </data>
+  <data name="Advice_ChooseAnother" xml:space="preserve">
+    <value>Wähle eine andere Datei.</value>
+  </data>
+  <data name="Advice_CopyIfMistake" xml:space="preserve">
+    <value>Wenn du das für einen Fehler hältst, kopiere den Bericht.</value>
+  </data>
+  <data name="Advice_CopyIfRepeats" xml:space="preserve">
+    <value>Wenn es wieder passiert, kopiere den Bericht.</value>
+  </data>
+  <data name="Advice_DownloadAgain" xml:space="preserve">
+    <value>Lade es erneut herunter. Wenn es wieder passiert, ist die Datei an der Quelle beschädigt.</value>
+  </data>
+  <data name="Advice_NotInstallable" xml:space="preserve">
+    <value>FrogLock installiert solche Pakete nicht.</value>
+  </data>
+  <data name="Advice_Repack" xml:space="preserve">
+    <value>Entpacke es mit einem anderen Programm und importiere seine .vpk, oder packe seinen Inhalt in ein ZIP.</value>
+  </data>
+  <data name="Advice_ReportKept" xml:space="preserve">
+    <value>Der Prüfbericht bleibt erhalten.</value>
+  </data>
+  <data name="Advice_UpdateWindows" xml:space="preserve">
+    <value>Installiere die Windows-Updates und versuche es erneut, oder entpacke es mit einem anderen Programm und importiere seine .vpk.</value>
+  </data>
+  <data name="Advice_WorkerRetry" xml:space="preserve">
+    <value>Versuche es erneut.</value>
+  </data>
   <data name="App_FrogLockF0OnlyRunsOn" xml:space="preserve">
     <value>FrogLock F0 läuft nur unter Windows 11.</value>
   </data>
@@ -663,6 +690,9 @@
   <data name="Failure_AuthorOptOut" xml:space="preserve">
     <value>Der Autor von „{0}“ hat gebeten, seinen Mod nicht mit Managern wie FrogLock zu installieren: Das Paket enthält „{1}“. Nichts wurde zu deiner Bibliothek hinzugefügt. Wenn du ihn verwenden willst, lade ihn von seiner Seite auf {2} herunter und füge ihn als lokale Datei hinzu.</value>
   </data>
+  <data name="Failure_CodeLine" xml:space="preserve">
+    <value>Code {0}.</value>
+  </data>
   <data name="Failure_DiskFull" xml:space="preserve">
     <value>der Datenträger ist voll ({0})</value>
   </data>
@@ -807,9 +837,6 @@
   <data name="Failure_OperationNotRetryable" xml:space="preserve">
     <value>Nur ein fehlgeschlagener, abgebrochener oder unterbrochener Vorgang kann wiederholt werden. Nichts wurde geändert.</value>
   </data>
-  <data name="Failure_RarNotSupported" xml:space="preserve">
-    <value>„{0}“ ist ein RAR und FrogLock öffnet es nicht. Nichts wurde heruntergeladen. Lade es von GameBanana herunter, entpacke es mit einem anderen Programm und importiere seine .vpk, oder packe seinen Inhalt in ein ZIP.</value>
-  </data>
   <data name="Failure_OriginalsNotRemoved" xml:space="preserve">
     <value>Aus dem Spielordner wurde nichts entfernt. Schließe Deadlock, warte, bis andere Änderungen fertig sind, und versuche es erneut.</value>
   </data>
@@ -871,7 +898,7 @@
     <value>er ist nicht gestartet ({0})</value>
   </data>
   <data name="Failure_WorkerFailed" xml:space="preserve">
-    <value>Der Worker-Auftrag ist fehlgeschlagen: {0}. Nichts aus diesem Auftrag wurde gespeichert. Versuche es erneut.</value>
+    <value>Der Worker-Auftrag ist fehlgeschlagen: {0}. Nichts aus diesem Auftrag wurde gespeichert.</value>
   </data>
   <data name="Failure_WorkerInvalidOutput" xml:space="preserve">
     <value>seine Ausgabe hat die Validierung nicht bestanden ({0})</value>
@@ -954,14 +981,8 @@
   <data name="FilePicker_NotMarkedSpaceMarksIt" xml:space="preserve">
     <value>Nicht markiert; Leertaste markiert es zum Download</value>
   </data>
-  <data name="FilePicker_OnlyRarFiles" xml:space="preserve">
-    <value>Die übrigen Dateien sind RAR und FrogLock öffnet sie nicht. Lade sie von GameBanana herunter, entpacke sie mit einem anderen Programm und importiere ihre .vpk, oder packe ihren Inhalt in ein ZIP.</value>
-  </data>
   <data name="FilePicker_Queued" xml:space="preserve">
     <value>Wartend</value>
-  </data>
-  <data name="FilePicker_RarNotSupported" xml:space="preserve">
-    <value>RAR: nicht geöffnet</value>
   </data>
   <data name="FilePicker_ReinstallCheckedFilesAllAre" xml:space="preserve">
     <value>Neuinstallation hat {0} Dateien geprüft: Alle sind mit ihrem Hash vorhanden. Nichts hat sich geändert.</value>
@@ -1070,12 +1091,6 @@
   </data>
   <data name="ModFiles_MissingPart" xml:space="preserve">
     <value>Ein Teil fehlt: nicht verwendbar</value>
-  </data>
-  <data name="ModFiles_CannotDownload" xml:space="preserve">
-    <value>Kann nicht heruntergeladen werden</value>
-  </data>
-  <data name="ModFiles_Rar" xml:space="preserve">
-    <value>Das ist eine RAR-Datei, und FrogLock öffnet sie nicht.</value>
   </data>
   <data name="ModFiles_NoLongerOffered" xml:space="preserve">
     <value>Der Autor bietet sie nicht mehr an. Du behältst sie und kannst sie weiter verwenden.</value>
@@ -1374,8 +1389,8 @@
   <data name="Library_ModsItSharesFilesWith" xml:space="preserve">
     <value>Mods, mit denen er Dateien teilt</value>
   </data>
-  <data name="Library_ModsZip7zVpk" xml:space="preserve">
-    <value>Mods (.zip, .7z, .vpk)</value>
+  <data name="Library_ModsZip7zRarVpk" xml:space="preserve">
+    <value>Mods (.zip, .7z, .rar, .vpk)</value>
   </data>
   <data name="Library_NoDeclaredVersion" xml:space="preserve">
     <value>, keine angegebene Version</value>
@@ -1433,6 +1448,9 @@
   </data>
   <data name="Library_PolicyAndInspector" xml:space="preserve">
     <value>Richtlinie {0} und Prüfer {1}</value>
+  </data>
+  <data name="Library_PolicyInspectorAndReader" xml:space="preserve">
+    <value>Richtlinie {0}, Prüfer {1} und {2} von Windows</value>
   </data>
   <data name="Library_PositionOf" xml:space="preserve">
     <value>Position {0} von {1} {2}</value>
@@ -1603,10 +1621,10 @@
     <value>Such dir einen im Katalog aus und klicke auf Herunterladen: Er kommt hier an. Du kannst auch eine Datei hinzufügen, die du schon hast.</value>
   </data>
   <data name="Library_AddAFile" xml:space="preserve">
-    <value>.zip-, .7z- oder .vpk-Datei hinzufügen</value>
+    <value>.zip-, .7z-, .rar- oder .vpk-Datei hinzufügen</value>
   </data>
   <data name="Library_SeeCollections" xml:space="preserve">
-    <value>Sammlungen ansehen</value>
+    <value>Modpacks ansehen</value>
   </data>
   <data name="Library_DropAnywhere" xml:space="preserve">
     <value>Oder zieh die Datei irgendwo auf diese Seite</value>
@@ -1658,9 +1676,6 @@
   </data>
   <data name="ModDetail_Collaborators" xml:space="preserve">
     <value>und {0} weitere Personen in Credits</value>
-  </data>
-  <data name="ModDetail_OnlyRarFiles" xml:space="preserve">
-    <value>Dieser Mod hat nur RAR-Dateien und FrogLock öffnet sie nicht. Lade ihn von GameBanana herunter, entpacke ihn mit einem anderen Programm und importiere seine .vpk, oder packe seinen Inhalt in ein ZIP.</value>
   </data>
   <data name="ModDetail_OneCollaborator" xml:space="preserve">
     <value>und 1 weitere Person in Credits</value>
@@ -1836,6 +1851,18 @@
   <data name="ModPage_TabWithCount" xml:space="preserve">
     <value>{0}, {1}</value>
   </data>
+  <data name="Notice_Copied" xml:space="preserve">
+    <value>Kopiert</value>
+  </data>
+  <data name="Notice_CopyReport" xml:space="preserve">
+    <value>Bericht kopieren</value>
+  </data>
+  <data name="Notice_NotCopied" xml:space="preserve">
+    <value>Kopieren nicht möglich</value>
+  </data>
+  <data name="Notice_WhatYouCanDo" xml:space="preserve">
+    <value>Was du tun kannst</value>
+  </data>
   <data name="Onboarding_ChooseAnotherFolder" xml:space="preserve">
     <value>Anderen Ordner wählen…</value>
   </data>
@@ -1867,22 +1894,19 @@
     <value>Die Reihenfolge hat sich nicht geändert: {0}</value>
   </data>
   <data name="Package_AndMoreReasons" xml:space="preserve">
-    <value>{0} und {1} weitere Gründe</value>
+    <value>{0} und {1} weitere</value>
   </data>
   <data name="Package_NoCompleteVpkSet" xml:space="preserve">
     <value>es hat keinen vollständigen VPK-Satz</value>
   </data>
   <data name="Package_NotImported" xml:space="preserve">
-    <value>„{0}“ wurde nicht importiert: {1}. Deine Datei bleibt, wo sie war, und nichts wurde zur Bibliothek hinzugefügt. Wähle eine andere Datei.</value>
+    <value>„{0}“ wurde nicht importiert: {1}. Deine Datei bleibt, wo sie war.</value>
   </data>
   <data name="Package_NotInstalled" xml:space="preserve">
-    <value>„{0}“ wurde nicht installiert: {1}. Nichts wurde zu deiner Bibliothek hinzugefügt; der Prüfbericht bleibt erhalten.</value>
-  </data>
-  <data name="Package_RejectedBecause" xml:space="preserve">
-    <value>das Paket wurde abgelehnt, weil {0}</value>
+    <value>„{0}“ wurde nicht installiert: {1}. Nichts wurde zu deiner Bibliothek hinzugefügt.</value>
   </data>
   <data name="Package_StoppedBecause" xml:space="preserve">
-    <value>die Prüfung wurde gestoppt, weil {0}, und nicht alles wurde geprüft</value>
+    <value>die Prüfung wurde gestoppt, weil {0}</value>
   </data>
   <data name="PlanReview_ABlockerPreventsApplyingThis" xml:space="preserve">
     <value>Ein Hindernis verhindert das Anwenden dieses Plans.</value>
@@ -2260,7 +2284,10 @@
     <value>ein Pfad ist länger als 240 Zeichen</value>
   </data>
   <data name="Problem_RarArchive" xml:space="preserve">
-    <value>es ist ein RAR und FrogLock öffnet es nicht: Entpacke es mit einem anderen Programm und importiere seine .vpk, oder packe seinen Inhalt in ein ZIP</value>
+    <value>es ist ein RAR, das FrogLock nicht liest</value>
+  </data>
+  <data name="Problem_RarReaderMissing" xml:space="preserve">
+    <value>dieses Windows kann RAR nicht lesen</value>
   </data>
   <data name="Problem_ReportTooLarge" xml:space="preserve">
     <value>der Bericht passt nicht in 8 MiB</value>
@@ -2281,7 +2308,7 @@
     <value>ein Pfad zeigt ins Netzwerk oder auf ein Gerät</value>
   </data>
   <data name="Problem_UnknownFormat" xml:space="preserve">
-    <value>es ist kein ZIP, 7z oder VPK</value>
+    <value>es ist kein ZIP, 7z, RAR oder VPK</value>
   </data>
   <data name="Problem_Unsupported" xml:space="preserve">
     <value>es verwendet eine Komprimierungsmethode oder einen Eintragstyp, den dieser Prüfer nicht öffnet</value>
@@ -2703,12 +2730,6 @@
   <data name="Settings_FailedTheCheckOnAt" xml:space="preserve">
     <value>Prüfung am {0} um {1} nicht bestanden ({2}): {3}. Import ist deaktiviert; deine Bibliothek und das Spiel ändern sich nicht.</value>
   </data>
-  <data name="Settings_FilesAreNoLongerUsed" xml:space="preserve">
-    <value>{0} Dateien ({1}) werden weder von deiner Bibliothek noch vom Spiel verwendet. Sie bleiben mindestens 7 Tage erhalten; danach löscht FrogLock sie beim Start.</value>
-  </data>
-  <data name="Settings_FilesAreNoLongerUsedOne" xml:space="preserve">
-    <value>1 Datei ({0}) wird weder von deiner Bibliothek noch vom Spiel verwendet. Sie bleibt mindestens 7 Tage erhalten; danach löscht FrogLock sie beim Start.</value>
-  </data>
   <data name="Settings_FrogLock" xml:space="preserve">
     <value>FrogLock {0}</value>
   </data>
@@ -2756,9 +2777,6 @@
   </data>
   <data name="Settings_Light" xml:space="preserve">
     <value>Hell</value>
-  </data>
-  <data name="Settings_ModStore" xml:space="preserve">
-    <value>Deine Mods</value>
   </data>
   <data name="Settings_NoSettingMatches" xml:space="preserve">
     <value>Keine Einstellung passt zu „{0}“.</value>
@@ -2843,9 +2861,6 @@
   </data>
   <data name="Settings_ShowTheText" xml:space="preserve">
     <value>Anzeigen</value>
-  </data>
-  <data name="Settings_SpaceDiskStoreCollectorUnused" xml:space="preserve">
-    <value>space disk store collector unused files platz datenträger speicher sammler ungenutzt dateien mod-speicher die bytes deiner jedes einmal gespeichert ist kein cache wird hier nicht geleert</value>
   </data>
   <data name="Settings_StatisticsUsageAnalyticsErrorsData" xml:space="preserve">
     <value>statistics usage analytics errors data privacy telemetry statistik nutzung analyse fehler daten datenschutz telemetrie sendet und hält warteschlange von ereignissen zum späteren senden</value>
@@ -3787,10 +3802,10 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
     <value>{0} SearchPaths-Einträge laden vor deinen und {1} eines anderen Programms danach</value>
   </data>
   <data name="Library_NotImportedOne" xml:space="preserve">
-    <value>„{0}“ wurde nicht importiert: Nur .zip-, .7z- und .vpk-Dateien werden importiert; FrogLock öffnet keine .rar-Dateien.</value>
+    <value>„{0}“ wurde nicht importiert: Nur .zip-, .7z-, .rar- und .vpk-Dateien werden importiert.</value>
   </data>
   <data name="Library_NotImportedMany" xml:space="preserve">
-    <value>{0} Dateien wurden nicht importiert: Nur .zip-, .7z- und .vpk-Dateien werden importiert; FrogLock öffnet keine .rar-Dateien.</value>
+    <value>{0} Dateien wurden nicht importiert: Nur .zip-, .7z-, .rar- und .vpk-Dateien werden importiert.</value>
   </data>
   <data name="Library_TheRestIsImporting" xml:space="preserve">
     <value>Der Rest wird importiert; du kannst es unter Downloads verfolgen.</value>
@@ -3833,6 +3848,9 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   </data>
   <data name="ModDetail_NextImage" xml:space="preserve">
     <value>Nächstes Bild</value>
+  </data>
+  <data name="ModDetail_OpenImage" xml:space="preserve">
+    <value>Bild groß anzeigen</value>
   </data>
   <data name="ModDetail_Gallery" xml:space="preserve">
     <value>Mod-Bilder</value>
@@ -4165,7 +4183,7 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
     <value>WiPs</value>
   </data>
   <data name="Explore_TypeCollections" xml:space="preserve">
-    <value>Sammlungen</value>
+    <value>Modpacks</value>
   </data>
   <data name="Explore_WipInDevelopment" xml:space="preserve">
     <value>In Entwicklung</value>
@@ -4183,28 +4201,28 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
     <value>WiPs</value>
   </data>
   <data name="Explore_CollectionOne" xml:space="preserve">
-    <value>Sammlung</value>
+    <value>Modpack</value>
   </data>
   <data name="Explore_CollectionMany" xml:space="preserve">
-    <value>Sammlungen</value>
+    <value>Modpacks</value>
   </data>
   <data name="Explore_CollectionTag" xml:space="preserve">
-    <value>Sammlung</value>
+    <value>Modpack</value>
   </data>
   <data name="Explore_WipProgressName" xml:space="preserve">
     <value>Laut Autor zu {0} fertig.</value>
   </data>
   <data name="Explore_BackToCollections" xml:space="preserve">
-    <value>Zurück zu den Sammlungen, Esc</value>
+    <value>Zurück zu den Modpacks, Esc</value>
   </data>
   <data name="Explore_NoWipMatches" xml:space="preserve">
     <value>Kein WiP passt zur Suche und den Filtern.</value>
   </data>
   <data name="Explore_NoCollectionMatches" xml:space="preserve">
-    <value>Keine Sammlung passt zur Suche.</value>
+    <value>Kein Modpack passt zur Suche.</value>
   </data>
   <data name="Explore_CollectionHasNothing" xml:space="preserve">
-    <value>Diese Sammlung enthält keine Deadlock-Mods, die hier angezeigt werden können.</value>
+    <value>Dieses Modpack enthält keine Deadlock-Mods, die hier angezeigt werden können.</value>
   </data>
   <data name="Common_ByAuthor" xml:space="preserve">
     <value>Von {0}</value>
@@ -4252,7 +4270,7 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
     <value>1 Mod</value>
   </data>
   <data name="Collection_Download" xml:space="preserve">
-    <value>Sammlung herunterladen</value>
+    <value>Modpack herunterladen</value>
   </data>
   <data name="Collection_DownloadRest" xml:space="preserve">
     <value>Rest herunterladen ({0})</value>
@@ -4260,11 +4278,8 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Collection_Ready" xml:space="preserve">
     <value>Profil bereit</value>
   </data>
-  <data name="Collection_Kicker" xml:space="preserve">
-    <value>Sammlung · von {0}</value>
-  </data>
-  <data name="Collection_DownloadAll" xml:space="preserve">
-    <value>Alle {0} Mods herunterladen</value>
+  <data name="Collection_By" xml:space="preserve">
+    <value>von {0}</value>
   </data>
   <data name="Collection_OfTotal" xml:space="preserve">
     <value>{0} von {1}</value>
@@ -4290,20 +4305,38 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Collection_CannotDownload" xml:space="preserve">
     <value>nicht herunterladbar</value>
   </data>
-  <data name="Collection_InMyModsCount" xml:space="preserve">
-    <value>{0} in Meine Mods</value>
+  <data name="Collection_FigureToDownload" xml:space="preserve">
+    <value>Zum Herunterladen</value>
+  </data>
+  <data name="Collection_FigureYours" xml:space="preserve">
+    <value>Schon in Meine Mods</value>
+  </data>
+  <data name="Collection_FigureSizing" xml:space="preserve">
+    <value>Wird berechnet</value>
   </data>
   <data name="Collection_ViewQueue" xml:space="preserve">
     <value>Warteschlange ansehen</value>
   </data>
   <data name="Collection_OpenProfile" xml:space="preserve">
-    <value>Profil „{0}“ öffnen</value>
+    <value>Sein Profil öffnen</value>
+  </data>
+  <data name="Collection_Use" xml:space="preserve">
+    <value>Dieses Modpack verwenden</value>
+  </data>
+  <data name="Collection_NowUsing" xml:space="preserve">
+    <value>Du verwendest gerade „{0}“.</value>
+  </data>
+  <data name="Collection_OnIn" xml:space="preserve">
+    <value>In „{0}“ aktiviert</value>
+  </data>
+  <data name="Collection_OffIn" xml:space="preserve">
+    <value>In „{0}“ deaktiviert</value>
   </data>
   <data name="Collection_ModsHere" xml:space="preserve">
-    <value>Mods in dieser Sammlung</value>
+    <value>Mods in diesem Modpack</value>
   </data>
   <data name="Collection_SearchHere" xml:space="preserve">
-    <value>In dieser Sammlung suchen</value>
+    <value>In diesem Modpack suchen</value>
   </data>
   <data name="Collection_NotDownloaded" xml:space="preserve">
     <value>Nicht heruntergeladen</value>
@@ -4312,10 +4345,10 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
     <value>Nicht verfügbar</value>
   </data>
   <data name="Collection_NothingMatches" xml:space="preserve">
-    <value>Nichts in dieser Sammlung passt dazu.</value>
+    <value>Nichts in diesem Modpack passt dazu.</value>
   </data>
   <data name="Collection_Reading" xml:space="preserve">
-    <value>Sammlung wird gelesen: {0} von {1}</value>
+    <value>Modpack wird gelesen: {0} von {1}</value>
   </data>
   <data name="Collection_Downloading" xml:space="preserve">
     <value>Wird heruntergeladen: {0} von {1} angekommen</value>
@@ -4323,8 +4356,32 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Collection_Explains" xml:space="preserve">
     <value>Beim Herunterladen wird das Profil „{0}“ erstellt und ausgewählt; diese Mods werden nur dort aktiviert. Deine anderen Profile ändern sich nicht.</value>
   </data>
+  <data name="Collection_ToDownload" xml:space="preserve">
+    <value>{0} zum Herunterladen · {1}.</value>
+  </data>
+  <data name="Collection_ToDownloadUnsized" xml:space="preserve">
+    <value>{0} zum Herunterladen.</value>
+  </data>
+  <data name="Collection_YoursJoin" xml:space="preserve">
+    <value>Die {0}, die du schon hast, werden ohne Herunterladen aktiviert.</value>
+  </data>
+  <data name="Collection_YoursJoinOne" xml:space="preserve">
+    <value>Der eine, den du schon hast, wird ohne Herunterladen aktiviert.</value>
+  </data>
+  <data name="Collection_NothingToDownload" xml:space="preserve">
+    <value>Du hast seine {0} Mods schon: Sie werden in seinem Profil aktiviert, und nichts wird heruntergeladen.</value>
+  </data>
+  <data name="Collection_Sizing" xml:space="preserve">
+    <value>Größe wird berechnet</value>
+  </data>
+  <data name="Collection_SizeUnknown" xml:space="preserve">
+    <value>Die Größe konnte nicht berechnet werden. Beim Klicken wird es erneut versucht.</value>
+  </data>
   <data name="Collection_ActiveIn" xml:space="preserve">
     <value>{0} von {1} in „{2}“ aktiviert. Deine anderen Profile ändern sich nicht.</value>
+  </data>
+  <data name="Collection_MoreNotes" xml:space="preserve">
+    <value>{0} weitere Hinweise ansehen</value>
   </data>
   <data name="Collection_NeedsReviewOne" xml:space="preserve">
     <value>1 Mod wartet in „Meine Mods“ auf deine Entscheidung: Dort steht, was zu prüfen oder zu wählen ist.</value>
@@ -4345,10 +4402,10 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
     <value>{0} Mods sind pausiert: Setze sie in Downloads fort.</value>
   </data>
   <data name="Collection_NothingToInstallOne" xml:space="preserve">
-    <value>1 Mod hat keine Datei, die FrogLock öffnen kann, und wird nicht heruntergeladen.</value>
+    <value>1 Mod hat keine Datei zum Herunterladen.</value>
   </data>
   <data name="Collection_NothingToInstall" xml:space="preserve">
-    <value>{0} Mods haben keine Datei, die FrogLock öffnen kann, und werden nicht heruntergeladen.</value>
+    <value>{0} Mods haben keine Datei zum Herunterladen.</value>
   </data>
   <data name="Collection_HiddenNsfwOne" xml:space="preserve">
     <value>1 NSFW-Mod ist durch deinen Filter ausgeblendet und wird nicht heruntergeladen.</value>
@@ -4372,7 +4429,7 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
     <value>WiPs oder Autoren suchen</value>
   </data>
   <data name="Explore_SearchCollections" xml:space="preserve">
-    <value>Sammlungen suchen</value>
+    <value>Modpacks suchen</value>
   </data>
   <data name="Library_SearchYourMods" xml:space="preserve">
     <value>Deine Mods oder Autoren suchen</value>
@@ -4518,23 +4575,8 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Launch_SolveIt" xml:space="preserve">
     <value>Beheben</value>
   </data>
-  <data name="CollectionDownload_Title" xml:space="preserve">
-    <value>{0} herunterladen?</value>
-  </data>
-  <data name="CollectionDownload_Reading" xml:space="preserve">
-    <value>Mods dieser Sammlung werden gelesen …</value>
-  </data>
-  <data name="CollectionDownload_Summary" xml:space="preserve">
-    <value>{0} Mods kommen ins Profil „{1}“, {2}. Deine anderen Profile ändern sich nicht.</value>
-  </data>
-  <data name="CollectionDownload_Recommended" xml:space="preserve">
-    <value>Mods mit mehreren Versionen: {0}. Von jedem wird die neueste verwendet.</value>
-  </data>
-  <data name="CollectionDownload_AlreadyHave" xml:space="preserve">
-    <value>Mods, die schon in Meine Mods sind und nicht noch einmal heruntergeladen werden: {0}.</value>
-  </data>
   <data name="CollectionDownload_CannotOpen" xml:space="preserve">
-    <value>Mods, die FrogLock nicht öffnen kann und nicht herunterlädt: {0}.</value>
+    <value>Mods ohne Datei zum Herunterladen: {0}.</value>
   </data>
   <data name="CollectionDownload_Unreadable" xml:space="preserve">
     <value>Mods, die GameBanana gerade nicht geliefert hat: {0}. Versuche es später mit „Rest herunterladen“.</value>
@@ -4542,23 +4584,8 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="CollectionDownload_Stale" xml:space="preserve">
     <value>Mods ohne Update seit 6 Monaten, die vielleicht nicht funktionieren: {0}.</value>
   </data>
-  <data name="CollectionDownload_ChooseVersions" xml:space="preserve">
-    <value>Versionen wählen</value>
-  </data>
-  <data name="CollectionDownload_Confirm" xml:space="preserve">
-    <value>{0} Mods herunterladen</value>
-  </data>
-  <data name="CollectionDownload_File" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
-  <data name="CollectionDownload_FileWithDownloads" xml:space="preserve">
-    <value>{0} · {1} · {2} Downloads</value>
-  </data>
-  <data name="CollectionDownload_VersionOf" xml:space="preserve">
-    <value>Version von {0}</value>
-  </data>
   <data name="Downloads_FromCollection" xml:space="preserve">
-    <value>Sammlung „{0}“</value>
+    <value>Modpack „{0}“</value>
   </data>
   <data name="Downloads_Queue" xml:space="preserve">
     <value>Als Nächstes</value>
@@ -4600,7 +4627,7 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
     <value>Verlauf leeren</value>
   </data>
   <data name="Downloads_OpenCollection" xml:space="preserve">
-    <value>Sammlung öffnen</value>
+    <value>Modpack öffnen</value>
   </data>
   <data name="Downloads_CollectionProgress" xml:space="preserve">
     <value>{0} von {1} Mods</value>
@@ -5780,6 +5807,9 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   </data>
   <data name="Explore_SoundKeys" xml:space="preserve">
     <value>Leertaste: anhören oder pausieren.</value>
+  </data>
+  <data name="Explore_SoundKeysSwitch" xml:space="preserve">
+    <value>Leertaste: aktivieren oder deaktivieren. Umschalt+Leertaste: anhören oder pausieren.</value>
   </data>
   <data name="Stats_MatchLine" xml:space="preserve">
     <value>{0} · {1} · Level {2} · {3}</value>
@@ -7489,7 +7519,7 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
     <value>Speicherplatz</value>
   </data>
   <data name="Settings_StorageWhat" xml:space="preserve">
-    <value>Was FrogLock auf deinem Computer speichert.</value>
+    <value>Die Mods auf deinem Computer und was FrogLock speichert.</value>
   </data>
   <data name="Settings_StorageNote" xml:space="preserve">
     <value>Einen Cache zu leeren ändert nichts an deiner Bibliothek oder deinen Profilen.</value>
@@ -7608,12 +7638,6 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   <data name="Settings_TelemetryLine" xml:space="preserve">
     <value>FrogLock erfasst keine Nutzungs- oder Fehlerdaten.</value>
   </data>
-  <data name="Settings_StoreLine" xml:space="preserve">
-    <value>{0} Dateien. Es ist kein Cache: Er wird hier nicht geleert.</value>
-  </data>
-  <data name="Settings_StoreLineOne" xml:space="preserve">
-    <value>1 Datei. Es ist kein Cache: Er wird hier nicht geleert.</value>
-  </data>
   <data name="Settings_ThumbnailsLine" xml:space="preserve">
     <value>Werden beim Anzeigen erneut angefordert.</value>
   </data>
@@ -7652,15 +7676,6 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   </data>
   <data name="Settings_SummaryIsolation" xml:space="preserve">
     <value>Isolation nicht verfügbar · {0} von {1} Verbindungen</value>
-  </data>
-  <data name="Settings_SummaryStorage" xml:space="preserve">
-    <value>{0} für Mods und Caches</value>
-  </data>
-  <data name="Settings_InModsAndCaches" xml:space="preserve">
-    <value>für Mods und Caches</value>
-  </data>
-  <data name="Settings_StorageSpoken" xml:space="preserve">
-    <value>{0} für Mods und Caches: {1}, {2}; {3}, {4}; {5}, {6}; {7}, {8}.</value>
   </data>
   <data name="Settings_Clear" xml:space="preserve">
     <value>Leeren</value>
@@ -7715,5 +7730,212 @@ Jede Datei wird mit ihrem Ordner dorthin kopiert und dann aus dem FrogLock-Ordne
   </data>
   <data name="Library_LookForANewVersion" xml:space="preserve">
     <value>Nach neuer Version suchen</value>
+  </data>
+  <data name="ModDetail_VideoNumber" xml:space="preserve">
+    <value>Video {0} von {1}</value>
+  </data>
+  <data name="ModDetail_PlayVideo" xml:space="preserve">
+    <value>Abspielen</value>
+  </data>
+  <data name="ModDetail_OpeningVideo" xml:space="preserve">
+    <value>Video wird geöffnet…</value>
+  </data>
+  <data name="ModDetail_WatchOnYouTube" xml:space="preserve">
+    <value>Auf YouTube ansehen</value>
+  </data>
+  <data name="ModDetail_VideoPlayer" xml:space="preserve">
+    <value>YouTube-Player. Drücke Esc, um ihn zu schließen.</value>
+  </data>
+  <data name="ModDetail_VideoFailed" xml:space="preserve">
+    <value>Der YouTube-Player wurde nicht geöffnet. Prüfe deine Verbindung oder sieh dir das Video auf YouTube an.</value>
+  </data>
+  <data name="ModDetail_VideoNeedsWebView" xml:space="preserve">
+    <value>Auf diesem PC fehlt WebView2, der Teil von Windows, der das Video abspielt. Sieh es dir auf YouTube an.</value>
+  </data>
+  <data name="ModDetail_VideoIsSample" xml:space="preserve">
+    <value>Das sind Beispieldaten: Dieses Video existiert nicht auf YouTube.</value>
+  </data>
+  <data name="Failure_VideosConsentDenied" xml:space="preserve">
+    <value>Du hast YouTube-Videos nicht erlaubt. Erlaube sie unter Einstellungen › Datenschutz und Sicherheit oder sieh dir das Video auf YouTube an.</value>
+  </data>
+  <data name="Settings_FlowVideos" xml:space="preserve">
+    <value>YouTube-Videos</value>
+  </data>
+  <data name="Settings_FlowVideosLine" xml:space="preserve">
+    <value>Das Vorschaubild des Videos einer Mod und, wenn du auf „Abspielen“ klickst, das Video.</value>
+  </data>
+  <data name="Settings_FlowVideosWithdrawn" xml:space="preserve">
+    <value>Widerrufen. Videos einer Mod werden in FrogLock nicht abgespielt.</value>
+  </data>
+  <data name="Settings_RequestVideosSends" xml:space="preserve">
+    <value>Wenn du eine Mod mit Video öffnest, die Adresse des Vorschaubilds. Wenn du auf „Abspielen“ klickst, erhalten YouTube und Google deine IP-Adresse, welches Video es ist und dass die App FrogLock ist, und ihr Player verbindet sich auch mit weiteren Google-Servern, die YouTube auswählt. Verwendet wird die Domain ohne Cookies, und was der Player speichert, wird beim Schließen des Videos gelöscht.</value>
+  </data>
+  <data name="Settings_RequestVideosKeywords" xml:space="preserve">
+    <value>videos youtube google play player abspielen vorschaubild trailer netzwerk internet erlaubnis zustimmung network permission consent</value>
+  </data>
+  <data name="Activity_RecycleMods" xml:space="preserve">
+    <value>Mods in den Papierkorb verschieben</value>
+  </data>
+  <data name="Activity_FreeSpace" xml:space="preserve">
+    <value>Speicherplatz gelöschter Mods freigeben</value>
+  </data>
+  <data name="Activity_FreeSpaceDetail" xml:space="preserve">
+    <value>Löscht die Dateien vom Datenträger, die kein Mod mehr verwendet.</value>
+  </data>
+  <data name="Settings_SummaryStorage" xml:space="preserve">
+    <value>{0} für Mods</value>
+  </data>
+  <data name="Settings_InMods" xml:space="preserve">
+    <value>in {0} Mods</value>
+  </data>
+  <data name="Settings_InOneMod" xml:space="preserve">
+    <value>in 1 Mod</value>
+  </data>
+  <data name="Settings_DownloadedMods" xml:space="preserve">
+    <value>Heruntergeladene Mods</value>
+  </data>
+  <data name="Settings_DownloadedModsLine" xml:space="preserve">
+    <value>Die Mods auf deinem Computer, aus allen Managern, und wie du sie löschst.</value>
+  </data>
+  <data name="Settings_DownloadedModsKeywords" xml:space="preserve">
+    <value>heruntergeladene mods löschen entfernen deinstallieren speicherplatz freigeben datenträger papierkorb hideout deadlock mod manager dmm grimoire space disk store collector unused files platz speicher sammler ungenutzt dateien mod-speicher die bytes deiner jedes einmal gespeichert ist kein cache wird hier nicht geleert</value>
+  </data>
+  <data name="Settings_ModsByManager" xml:space="preserve">
+    <value>Mods nach Manager</value>
+  </data>
+  <data name="Settings_CachesHeading" xml:space="preserve">
+    <value>Was FrogLock speichert, um schneller zu sein</value>
+  </data>
+  <data name="Settings_OtherOrigin" xml:space="preserve">
+    <value>Andere</value>
+  </data>
+  <data name="Settings_RemoveAll" xml:space="preserve">
+    <value>Alle löschen</value>
+  </data>
+  <data name="Settings_Remove" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Settings_LookingForOthers" xml:space="preserve">
+    <value>Mods anderer Manager werden gesucht…</value>
+  </data>
+  <data name="Settings_NoDownloadedMods" xml:space="preserve">
+    <value>Es gibt keine heruntergeladenen Mods.</value>
+  </data>
+  <data name="Settings_ModsInGame" xml:space="preserve">
+    <value>{0} im Spiel</value>
+  </data>
+  <data name="Settings_Leftovers" xml:space="preserve">
+    <value>{0} aus Versionen und Mods, die du schon entfernt hast</value>
+  </data>
+  <data name="Settings_NotLoaded" xml:space="preserve">
+    <value>Wird nicht geladen</value>
+  </data>
+  <data name="Settings_AlsoIn" xml:space="preserve">
+    <value>auch in {0}</value>
+  </data>
+  <data name="Settings_AlsoUsedBy" xml:space="preserve">
+    <value>wird auch von {0} verwendet</value>
+  </data>
+  <data name="Settings_Removing" xml:space="preserve">
+    <value>Wird gelöscht… {0} von {1}</value>
+  </data>
+  <data name="Settings_RemovingLeftovers" xml:space="preserve">
+    <value>Speicherplatz wird freigegeben…</value>
+  </data>
+  <data name="Settings_CloseDeadlockToRemove" xml:space="preserve">
+    <value>Schließe Deadlock, um sie zu löschen.</value>
+  </data>
+  <data name="Settings_CannotRemoveOthers" xml:space="preserve">
+    <value>FrogLock kann sie gerade nicht löschen.</value>
+  </data>
+  <data name="Settings_OthersNoInstallation" xml:space="preserve">
+    <value>Deadlock wurde nicht gefunden: Was andere Manager haben, lässt sich nicht nachsehen.</value>
+  </data>
+  <data name="Settings_OthersNeedIsolation" xml:space="preserve">
+    <value>Mods anderer Manager werden nicht angezeigt: FrogLock liest deren Daten nur in seinem isolierten Prozess, und der ist gerade nicht verfügbar.</value>
+  </data>
+  <data name="Settings_OthersNotReadable" xml:space="preserve">
+    <value>FrogLock konnte den Spielordner nicht lesen, daher werden Mods anderer Manager nicht angezeigt. Deine sind weiterhin hier.</value>
+  </data>
+  <data name="Settings_ManagerNotRead" xml:space="preserve">
+    <value>FrogLock versteht die Daten von {0} nicht: Einige seiner Mods stehen vielleicht unter „Andere“.</value>
+  </data>
+  <data name="Settings_GoToGame" xml:space="preserve">
+    <value>Zu Einstellungen › Spiel</value>
+  </data>
+  <data name="Settings_RemovedNone" xml:space="preserve">
+    <value>Es wurden keine Mods gelöscht.</value>
+  </data>
+  <data name="Settings_RemovedOne" xml:space="preserve">
+    <value>1 Mod gelöscht.</value>
+  </data>
+  <data name="Settings_Removed" xml:space="preserve">
+    <value>{0} Mods gelöscht.</value>
+  </data>
+  <data name="Settings_FreedNow" xml:space="preserve">
+    <value>{0} schon frei.</value>
+  </data>
+  <data name="Settings_FreedLater" xml:space="preserve">
+    <value>{0} werden frei, sobald sie aus dem Spiel entfernt sind.</value>
+  </data>
+  <data name="Settings_InRecycleBin" xml:space="preserve">
+    <value>{0} im Papierkorb: Leere ihn, um den Speicherplatz zurückzubekommen.</value>
+  </data>
+  <data name="Settings_KeptOne" xml:space="preserve">
+    <value>1 Datei ist noch an ihrem Ort: Sie wurde geändert, wird verwendet oder passt nicht in den Papierkorb.</value>
+  </data>
+  <data name="Settings_Kept" xml:space="preserve">
+    <value>{0} Dateien sind noch an ihrem Ort: Sie wurden geändert, werden verwendet oder passen nicht in den Papierkorb.</value>
+  </data>
+  <data name="Settings_RemovalStopped" xml:space="preserve">
+    <value>Du hast abgebrochen: Die übrigen sind noch an ihrem Ort.</value>
+  </data>
+  <data name="Settings_NothingToFree" xml:space="preserve">
+    <value>Es gab nichts mehr freizugeben.</value>
+  </data>
+  <data name="Settings_RemoveModsTitle" xml:space="preserve">
+    <value>{0} Mods löschen?</value>
+  </data>
+  <data name="Settings_RemoveModTitle" xml:space="preserve">
+    <value>„{0}“ löschen?</value>
+  </data>
+  <data name="Settings_RemoveLeftoversTitle" xml:space="preserve">
+    <value>Nicht mehr Verwendetes löschen?</value>
+  </data>
+  <data name="Settings_RemoveMods" xml:space="preserve">
+    <value>{0} Mods löschen</value>
+  </data>
+  <data name="Settings_RemoveOwnFate" xml:space="preserve">
+    <value>Werden jetzt gelöscht und verschwinden aus deinen Profilen und aus dem Spiel.</value>
+  </data>
+  <data name="Settings_RemoveOwnGameOpen" xml:space="preserve">
+    <value>Aus deinen Profilen verschwinden sie jetzt. Aus dem Spiel entfernt und gelöscht werden sie, wenn du Deadlock schließt.</value>
+  </data>
+  <data name="Settings_RemoveManagerFate" xml:space="preserve">
+    <value>In den Papierkorb. {0} zeigt sie vielleicht weiter in seiner Liste an.</value>
+  </data>
+  <data name="Settings_RemoveLooseFate" xml:space="preserve">
+    <value>In den Papierkorb. FrogLock weiß nicht, woher sie sind: Vielleicht findest du sie nicht wieder zum Herunterladen.</value>
+  </data>
+  <data name="Settings_RemoveLocalOne" xml:space="preserve">
+    <value>1 Mod von FrogLock stammt aus einer Datei auf deinem Computer: FrogLock kann ihn nicht erneut herunterladen.</value>
+  </data>
+  <data name="Settings_RemoveLocal" xml:space="preserve">
+    <value>{0} Mods von FrogLock stammen aus Dateien auf deinem Computer: FrogLock kann sie nicht erneut herunterladen.</value>
+  </data>
+  <data name="Settings_RemoveShared" xml:space="preserve">
+    <value>{0} verwendet einige dieser Dateien ebenfalls und verliert sie auch.</value>
+  </data>
+  <data name="Settings_RemovePlayAgain" xml:space="preserve">
+    <value>Um wieder mit den Mods von {0} zu spielen, öffne es und aktiviere sie dort.</value>
+  </data>
+  <data name="Settings_RemoveCloseManager" xml:space="preserve">
+    <value>Falls {0} geöffnet ist, schließe es zuerst.</value>
+  </data>
+  <data name="Settings_RemoveOwnNotAllowed" xml:space="preserve">
+    <value>Aus deinen Profilen verschwinden sie jetzt. Aus dem Spiel entfernt und gelöscht werden sie, sobald FrogLock es ändern kann.</value>
+  </data>
+  <data name="Settings_RemoveLeftoversFate" xml:space="preserve">
+    <value>Werden jetzt gelöscht.</value>
   </data>
 </root>

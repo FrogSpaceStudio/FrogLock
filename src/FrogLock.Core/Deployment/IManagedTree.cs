@@ -28,6 +28,8 @@ public interface IManagedTree
 
     Task<RecycledOriginal> RecycleOriginalAsync(string path, Func<Sha256, Task<bool>> isStored, CancellationToken cancellationToken);
 
+    Task<RecycledOriginal> RecycleShownAsync(ShownFile file, CancellationToken cancellationToken);
+
     ManagedManifest? ReadManifest();
 
     byte[]? Read(Guid operation, StepPath path);

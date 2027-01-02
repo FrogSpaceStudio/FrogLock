@@ -36,7 +36,7 @@ public sealed partial class LibraryView : UserControl
         private set => SetAndRaise(BulkRoomProperty, ref _bulkRoom, value);
     }
 
-    private static FilePickerFileType Mods => new(Strings.Library_ModsZip7zVpk)
+    private static FilePickerFileType Mods => new(Strings.Library_ModsZip7zRarVpk)
     {
         Patterns = [.. LibraryViewModel.ModExtensions.Select(extension => "*" + extension)],
     };
@@ -85,7 +85,6 @@ public sealed partial class LibraryView : UserControl
         ConfirmationPanel.AddHandler(KeyDownEvent, OnConfirmationKeyDown, RoutingStrategies.Bubble);
         ListArea.AddHandler(KeyDownEvent, OnSelectingKeyDown, RoutingStrategies.Bubble);
         BulkBar.SizeChanged += (_, _) => ShowBulkRoom();
-        ListArea.SizeChanged += (_, _) => ShowRule();
         PageScroll.SizeChanged += (_, _) => ShowRoom();
         HeadStack.SizeChanged += (_, _) => ShowRoom();
         FootStack.SizeChanged += (_, _) => ShowRoom();
@@ -232,22 +231,7 @@ public sealed partial class LibraryView : UserControl
         BulkRoom = _library?.ShowsBulkBar == true && BulkBar.Bounds.Height > 0
             ? BulkBar.Bounds.Height + BulkBar.Margin.Top + BulkBar.Margin.Bottom
             : 0;
-        ShowRule();
         ShowRoom();
-    }
-
-    private void ShowRule()
-    {
-        if (BulkBar.Child is not WrapPanel line || !BulkBar.IsVisible)
-        {
-            return;
-        }
-
-        var shown = line.Children.Where(child => child.IsVisible && child != BulkRule).ToList();
-        var oneLine = shown.Sum(child => child.DesiredSize.Width) + (shown.Count * line.ItemSpacing) + BulkRule.Width + BulkRule.Margin.Left + BulkRule.Margin.Right;
-        var room = ListArea.Bounds.Width - BulkBar.Margin.Left - BulkBar.Margin.Right - BulkBar.Padding.Left - BulkBar.Padding.Right
-            - BulkBar.BorderThickness.Left - BulkBar.BorderThickness.Right;
-        BulkRule.IsVisible = oneLine <= room;
     }
 
     private void ShowRoom()

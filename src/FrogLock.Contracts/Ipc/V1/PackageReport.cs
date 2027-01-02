@@ -8,6 +8,8 @@ public sealed record PackageReport
 
     public required PackageVerdict Verdict { get; init; }
 
+    public string? Reader { get; init; }
+
     public required IReadOnlyList<PackageProblem> Problems { get; init; }
 
     public required IReadOnlyList<VpkSetReport> Sets { get; init; }
@@ -77,6 +79,8 @@ public enum ProblemKind
     Unsupported,
 
     RarArchive,
+
+    RarReaderMissing,
 }
 
 public sealed record VpkSetReport

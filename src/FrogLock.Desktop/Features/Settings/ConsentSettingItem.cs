@@ -26,12 +26,15 @@ public sealed record DataFlowDisclosure(DataFlow Flow, string Title, string Line
             Strings.Stats_ConsentSends, Strings.Stats_ConsentKeywords),
         new(DataFlow.GameBananaSounds, Strings.Settings_FlowSounds, Strings.Settings_FlowSoundsLine, Strings.Settings_FlowSoundsWithdrawn, "IconNote", "files.gamebanana.com",
             Strings.Settings_RequestSoundsSends, Strings.Settings_RequestSoundsKeywords),
+        new(DataFlow.YouTubeVideos, Strings.Settings_FlowVideos, Strings.Settings_FlowVideosLine, Strings.Settings_FlowVideosWithdrawn, "IconPlay",
+            "www.youtube-nocookie.com, i.ytimg.com",
+            Strings.Settings_RequestVideosSends, Strings.Settings_RequestVideosKeywords),
     ];
 
     public static IReadOnlyList<DataFlowDisclosure> OnScreen =>
     [
         Of(DataFlow.GameBananaCatalog), Of(DataFlow.GameBananaDownloads), Of(DataFlow.GameBananaImages), Of(DataFlow.GameBananaSounds),
-        Of(DataFlow.DeadlockApiStats), Of(DataFlow.AppUpdates),
+        Of(DataFlow.YouTubeVideos), Of(DataFlow.DeadlockApiStats), Of(DataFlow.AppUpdates),
     ];
 
     public static DataFlowDisclosure Of(DataFlow flow) => All.Single(disclosure => disclosure.Flow == flow);

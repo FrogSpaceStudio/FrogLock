@@ -13,6 +13,19 @@ public sealed class RemoveOriginals(IManagedTree tree, IInstallationLock install
         CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(originals);
+        HashSet<Sha256>? known = null;
+        async Task<bool> IsStoredAsync(Sha256 content) =>
+            (known ??= library.Entries().SelectMany(entry => entry.Artifacts).ToHashSet()).Contains(content)
+            && await blobs.VerifyAsync(content, cancellationToken).ConfigureAwait(false) == BlobCondition.Intact;
+
+        return await EachAsync(tree, installation, originals.Paths, path => path, path => tree.RecycleOriginalAsync(path, IsStoredAsync, cancellationToken),
+            apply, gameClosed, progress, cancellationToken).ConfigureAwait(false);
+    }
+
+    internal static async Task<RemovedOriginals> EachAsync<T>(IManagedTree tree, IInstallationLock installation, IReadOnlyList<T> files, Func<T, string> pathOf,
+        Func<T, Task<RecycledOriginal>> recycle, Capability apply, bool gameClosed, IProgress<OperationProgress> progress, CancellationToken cancellationToken,
+        Action<RemovedOriginals>? soFar = null)
+    {
         ArgumentNullException.ThrowIfNull(apply);
         ArgumentNullException.ThrowIfNull(progress);
         using var lease = apply.IsAvailable && gameClosed ? installation.TryAcquire(tree.ManagedRoot) : null;
@@ -21,18 +34,13 @@ public sealed class RemoveOriginals(IManagedTree tree, IInstallationLock install
             throw new FailureException(new Failure(FailureCode.OriginalsNotRemoved));
         }
 
-        var known = library.Entries().SelectMany(entry => entry.Artifacts).ToHashSet();
-        async Task<bool> IsStoredAsync(Sha256 content) =>
-            known.Contains(content) && await blobs.VerifyAsync(content, cancellationToken).ConfigureAwait(false) == BlobCondition.Intact;
-
         var (removed, bytes) = (0, 0L);
         var kept = new List<string>();
-        for (var index = 0; index < originals.Paths.Count; index++)
+        for (var index = 0; index < files.Count; index++)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            progress.Report(new OperationProgress(index, originals.Paths.Count));
-            var path = originals.Paths[index];
-            var original = await tree.RecycleOriginalAsync(path, IsStoredAsync, cancellationToken).ConfigureAwait(false);
+            progress.Report(new OperationProgress(index, files.Count));
+            var original = await recycle(files[index]).ConfigureAwait(false);
             switch (original.Fate)
             {
                 case OriginalFate.Recycled:
@@ -40,13 +48,15 @@ public sealed class RemoveOriginals(IManagedTree tree, IInstallationLock install
                     bytes += original.Size;
                     break;
                 case OriginalFate.Kept:
-                    kept.Add(path);
+                    kept.Add(pathOf(files[index]));
                     break;
             }
+
+            soFar?.Invoke(new RemovedOriginals(removed, bytes, [.. kept]) { Looked = index + 1 });
         }
 
-        progress.Report(new OperationProgress(originals.Paths.Count, originals.Paths.Count));
-        return new RemovedOriginals(removed, bytes, kept);
+        progress.Report(new OperationProgress(files.Count, files.Count));
+        return new RemovedOriginals(removed, bytes, kept) { Looked = files.Count };
     }
 }
 
@@ -77,7 +87,10 @@ public sealed record OriginalFiles(IReadOnlyList<string> Paths)
     }
 }
 
-public sealed record RemovedOriginals(int Files, long Bytes, IReadOnlyList<string> Kept);
+public sealed record RemovedOriginals(int Files, long Bytes, IReadOnlyList<string> Kept)
+{
+    public int Looked { get; init; }
+}
 
 [JsonSourceGenerationOptions(UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow, RespectNullableAnnotations = true, RespectRequiredConstructorParameters = true)]
 [JsonSerializable(typeof(OriginalFiles))]

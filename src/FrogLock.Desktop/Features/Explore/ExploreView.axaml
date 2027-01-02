@@ -6,6 +6,7 @@
              xmlns:controls="using:FrogLock.Desktop.Controls"
              xmlns:shell="using:FrogLock.Desktop.Shell"
              x:Class="FrogLock.Desktop.Features.Explore.ExploreView"
+             FontFamily="{DynamicResource StatsFamily}"
              ClipToBounds="False"
              x:DataType="explore:ExploreViewModel">
   <UserControl.Styles>
@@ -14,6 +15,12 @@
     </Style>
     <Style Selector="Panel.media-wait">
       <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
+    </Style>
+    <Style Selector="explore|ExploreHeaderPanel#HeaderRow">
+      <Setter Property="Reserve" Value="{DynamicResource StatsHeaderReserve}" />
+    </Style>
+    <Style Selector="explore|ExploreHeaderPanel#HeaderRow[(shell|WindowLayout.Mode)=Narrow]">
+      <Setter Property="Reserve" Value="0" />
     </Style>
     <Style Selector="ScrollViewer#PageScroll">
       <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
@@ -66,21 +73,37 @@
   <ScrollViewer Name="PageScroll" HorizontalScrollBarVisibility="Disabled">
   <Grid RowDefinitions="Auto,*,Auto" RowSpacing="{DynamicResource Space3}">
     <StackPanel Spacing="{DynamicResource Space3}">
-      <Panel Name="SectionRow" Classes="screen-header" IsVisible="{Binding CanSearch}">
-        <ListBox Name="SectionTabs" Theme="{DynamicResource ChoiceList}" ItemsSource="{x:Static explore:ExploreViewModel.Sections}" SelectedItem="{Binding SelectedSection}"
-                 VerticalAlignment="Center" AutomationProperties.Name="{x:Static loc:Strings.Explore_SectionsName}">
+      <explore:ExploreHeaderPanel Name="HeaderRow"
+                                  Spacing="{DynamicResource Space4}"
+                                  RowSpacing="{DynamicResource Space3}"
+                                  SearchMinWidth="{DynamicResource ExploreSearchMinWidth}"
+                                  SearchMaxWidth="{DynamicResource BarSearchMaxWidth}"
+                                  KeyboardNavigation.TabNavigation="Local"
+                                  IsVisible="{Binding CanSearch}">
+        <ListBox Name="SectionTabs" Theme="{DynamicResource StatsSwitch}" ItemsSource="{x:Static explore:ExploreViewModel.Sections}" SelectedItem="{Binding SelectedSection}"
+                 AutomationProperties.Name="{x:Static loc:Strings.Explore_SectionsName}">
           <ListBox.ItemTemplate>
             <DataTemplate x:DataType="explore:SectionOption">
               <TextBlock Text="{Binding Text}" />
             </DataTemplate>
           </ListBox.ItemTemplate>
         </ListBox>
-      </Panel>
+        <TextBox Name="SearchBox"
+                 MinHeight="{DynamicResource BarHeight}"
+                 VerticalContentAlignment="Center"
+                 Text="{Binding Search}"
+                 PlaceholderText="{Binding SearchPlaceholder}"
+                 AutomationProperties.Name="{x:Static loc:Strings.Explore_SearchTheGameBananaCatalog}">
+          <TextBox.InnerLeftContent>
+            <Viewbox Classes="glyph small" Margin="{DynamicResource CellPadding}">
+              <Path Data="{DynamicResource IconSearch}" />
+            </Viewbox>
+          </TextBox.InnerLeftContent>
+        </TextBox>
+      </explore:ExploreHeaderPanel>
       <filters:FilterBar Name="Filters"
                          DataContext="{Binding Filters}"
-                         Search="{Binding $parent[explore:ExploreView].((explore:ExploreViewModel)DataContext).Search, Mode=TwoWay}"
-                         SearchPlaceholder="{Binding $parent[explore:ExploreView].((explore:ExploreViewModel)DataContext).SearchPlaceholder}"
-                         SearchName="{x:Static loc:Strings.Explore_SearchTheGameBananaCatalog}"
+                         ShowsSearch="False"
                          NoHeroesText="{x:Static loc:Strings.Explore_NoHeroesYet}"
                          IsVisible="{Binding $parent[explore:ExploreView].((explore:ExploreViewModel)DataContext).CanSearch}" />
       <controls:Banner Tone="Info"

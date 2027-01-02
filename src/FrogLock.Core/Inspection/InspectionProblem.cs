@@ -32,4 +32,5 @@ public enum ProblemKind
     DictionaryTooLarge,
     Unsupported,
     RarArchive,
+    RarReaderMissing,
 }

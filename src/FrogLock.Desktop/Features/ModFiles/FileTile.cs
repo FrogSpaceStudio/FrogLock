@@ -30,8 +30,6 @@ public enum FileTileState
     ChosenBlocked,
 
     MissingPart,
-
-    Rar,
 }
 
 public sealed record VariantRow(Guid SetId, string Name, string Size, bool IsOn, int Rank, bool CanSwitch, string? Problem)

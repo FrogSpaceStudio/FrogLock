@@ -52,7 +52,7 @@ public sealed record RequirementRow(string Name, StatusKind Kind, string StateTe
     public string AccessibleName => Localized.Format(Strings.ModDetail_Requirement, Name, StateText);
 }
 
-public sealed record DownloadResult(string Text, StatusKind Kind);
+public sealed record DownloadResult(string Text, StatusKind Kind, FailureNoticeModel? Notice = null);
 
 public sealed partial class ModDetailViewModel(
     ProviderItemId item,
@@ -178,14 +178,11 @@ public sealed partial class ModDetailViewModel(
             }
 
             return Detail is not { Profile.Release.Files.Count: > 0 }
-                || OnlyRar
                 || !settings.Allows(DataFlow.GameBananaDownloads)
                 || Detail.Profile.Freshness.IsFallback
                 || isolation?.ImportBlockedReason is not null ? DownloadStage.Unavailable : DownloadStage.Ready;
         }
     }
-
-    private bool OnlyRar => Detail is { Profile.Release.Files: { Count: > 0 } files } && files.All(file => file.IsRar);
 
     public string DownloadText => Stage switch
     {
@@ -289,7 +286,6 @@ public sealed partial class ModDetailViewModel(
         {
             null => null,
             { Release.Files.Count: 0 } => Strings.ModDetail_ThisModHasNoFiles,
-            _ when OnlyRar => Strings.ModDetail_OnlyRarFiles,
             _ when !settings.Allows(DataFlow.GameBananaDownloads) =>
                 Strings.ModDetail_YouDidNotAllowDownloads,
             { Freshness.IsFallback: true } => Strings.ModDetail_SavedPageDownloadNeedsGameBanana,
@@ -343,15 +339,21 @@ public sealed partial class ModDetailViewModel(
                 .Where(operation => operation.State == OperationState.Failed && (installed is null || operation.CreatedAt >= _visitedAt)
                     && snapshot.DownloadOf(operation)?.Source.Item == item)
                 .MaxBy(operation => operation.CreatedAt);
-            return failed is not null
-                ? new(failed.Failure is { } failure ? FailureTexts.Of(failure)
-                    : Localized.Format(Strings.ModDetail_CouldNotInstallYourLibrary, Detail?.Profile.Item.Name ?? Strings.ModDetail_TheMod),
-                    StatusKind.Failed)
-                : null;
+            if (failed is null)
+            {
+                return null;
+            }
+
+            var notice = FailureNotices.Of(failed, snapshot.DownloadOf(failed));
+            return new(notice?.Sentence ?? (failed.Failure is { } failure ? FailureTexts.Of(failure)
+                    : Localized.Format(Strings.ModDetail_CouldNotInstallYourLibrary, Detail?.Profile.Item.Name ?? Strings.ModDetail_TheMod)),
+                StatusKind.Failed, notice);
         }
     }
 
     public bool HasResult => Result is not null;
+
+    public bool HasFailureNotice => Result?.Notice is not null;
 
     internal Task Loading => LoadedAsync();
 
@@ -448,6 +450,7 @@ public sealed partial class ModDetailViewModel(
             OnPropertyChanged(nameof(FilesLineRoom));
             OnPropertyChanged(nameof(Result));
             OnPropertyChanged(nameof(HasResult));
+            OnPropertyChanged(nameof(HasFailureNotice));
         }
     }
 
@@ -667,6 +670,7 @@ public sealed partial class ModDetailViewModel(
         OnPropertyChanged(nameof(UpdateNote));
         OnPropertyChanged(nameof(Result));
         OnPropertyChanged(nameof(HasResult));
+        OnPropertyChanged(nameof(HasFailureNotice));
         RefreshProgress();
         DownloadCommand.NotifyCanExecuteChanged();
         CancelDownloadCommand.NotifyCanExecuteChanged();

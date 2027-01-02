@@ -24,6 +24,8 @@ public sealed partial class FilterBar : UserControl
 
     public static readonly StyledProperty<bool> ShowsSortProperty = AvaloniaProperty.Register<FilterBar, bool>(nameof(ShowsSort), true);
 
+    public static readonly StyledProperty<bool> ShowsSearchProperty = AvaloniaProperty.Register<FilterBar, bool>(nameof(ShowsSearch), true);
+
     private const double SearchShare = 0.25;
 
     private FilterBarViewModel? _bar;
@@ -100,9 +102,21 @@ public sealed partial class FilterBar : UserControl
         set => SetValue(ShowsSortProperty, value);
     }
 
+    public bool ShowsSearch
+    {
+        get => GetValue(ShowsSearchProperty);
+        set => SetValue(ShowsSearchProperty, value);
+    }
+
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
+        if (change.Property == ShowsSearchProperty && !ShowsSearch)
+        {
+            Bar.Classes.Add("searchless");
+            Bar.Children.Remove(SearchBox);
+        }
+
         if (change.Property == BoundsProperty && Bounds.Width > 0 && this.FindResource("SortTabsMinWidth") is double wanted)
         {
             var scale = this.FindResource("FontSizeLabel") is double size ? size / 13 : 1;

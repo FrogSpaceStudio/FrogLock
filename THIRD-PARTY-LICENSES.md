@@ -69,6 +69,12 @@ Solo lo que viaja dentro de una publicación de FrogLock. Lo que solo se usa par
 - **Licencia:** MIT. Copyright (c) AvaloniaUI OÜ and contributors.
 - **Fuente:** https://github.com/AvaloniaUI/Avalonia
 
+## Avalonia.Controls.WebView
+
+- **Componente:** `Avalonia.Controls.WebView` 12.1.2, dentro de `FrogLock.Desktop`. Muestra el reproductor de YouTube con el WebView2 instalado en Windows, que FrogLock no distribuye.
+- **Licencia:** MIT. Copyright 2019-2026 © AvaloniaUI OÜ.
+- **Fuente:** https://www.nuget.org/packages/Avalonia.Controls.WebView
+
 ## MicroCom.Runtime
 
 - **Componente:** `MicroCom.Runtime` 0.11.7, dependencia de Avalonia.

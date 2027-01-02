@@ -6,6 +6,17 @@
              x:Class="FrogLock.Desktop.Features.ModPage.GalleryView"
              x:DataType="page:ModPageViewModel"
              FontFamily="{DynamicResource StatsFamily}">
+  <UserControl.Resources>
+    <ControlTheme x:Key="PictureButton" TargetType="Button">
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="Transparent" />
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </UserControl.Resources>
   <UserControl.Styles>
     <StyleInclude Source="avares://FrogLock.Desktop/Features/ModPage/ModPageStyles.axaml" />
     <Style Selector="Border.hero-media">
@@ -29,6 +40,10 @@
       <Setter Property="HorizontalContentAlignment" Value="Center" />
       <Setter Property="Background" Value="{DynamicResource MediaPlateBrush}" />
     </Style>
+    <Style Selector="Button.gallery-arrow.corner">
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+    </Style>
     <Style Selector="Button.gallery-arrow:disabled">
       <Setter Property="Opacity" Value="{DynamicResource DimmedOpacity}" />
     </Style>
@@ -36,6 +51,19 @@
       <Setter Property="HorizontalAlignment" Value="Right" />
       <Setter Property="VerticalAlignment" Value="Top" />
       <Setter Property="Margin" Value="{DynamicResource GalleryArrowInset}" />
+    </Style>
+    <Style Selector="StackPanel.video-words">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Margin" Value="{DynamicResource GalleryWordsInset}" />
+      <Setter Property="Spacing" Value="{DynamicResource Space2}" />
+    </Style>
+    <Style Selector="StackPanel.video-words :is(Control)">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.video-mark">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style Selector="ListBox#GalleryStrip ListBoxItem" x:DataType="page:GalleryImage">
       <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
@@ -46,8 +74,8 @@
     <StackPanel Spacing="{DynamicResource Space2}" VerticalAlignment="Top">
       <Border Classes="hero-media">
         <Panel>
-          <controls:ImageSlot Source="{Binding SelectedImage.Thumbnail}" Ratio="{StaticResource CardMediaRatio}" AutomationProperties.AccessibilityView="Raw">
-            <Panel>
+          <controls:ImageSlot Name="ThumbnailSlot" Source="{Binding SelectedImage.Thumbnail}" Ratio="{StaticResource CardMediaRatio}" ShowsWhole="{Binding !ShowsVideo}" AutomationProperties.AccessibilityView="Raw">
+            <Panel IsVisible="{Binding !ShowsVideo}">
               <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="{DynamicResource Space2}" Margin="{DynamicResource GalleryWordsInset}"
                           IsVisible="{Binding HeroPlaceholder, Converter={x:Static ObjectConverters.IsNotNull}}">
                 <Viewbox Classes="glyph" HorizontalAlignment="Center">
@@ -61,17 +89,65 @@
               </Panel>
             </Panel>
           </controls:ImageSlot>
-          <controls:ImageSlot Source="{Binding HeroPreview}" Ratio="{StaticResource CardMediaRatio}" AutomationProperties.AccessibilityView="Raw" />
-          <controls:ImageSlot Source="{Binding Hero}" Ratio="{StaticResource CardMediaRatio}" AutomationProperties.AccessibilityView="Raw" />
+          <controls:ImageSlot Name="PreviewSlot" Source="{Binding HeroPreview}" Ratio="{StaticResource CardMediaRatio}" ShowsWhole="True" AutomationProperties.AccessibilityView="Raw" />
+          <controls:ImageSlot Name="OriginalSlot" Source="{Binding Hero}" Ratio="{StaticResource CardMediaRatio}" ShowsWhole="True" AutomationProperties.AccessibilityView="Raw" />
+          <Panel IsVisible="{Binding !ShowsVideo}">
+            <Panel>
+              <Panel.IsVisible>
+                <MultiBinding Converter="{x:Static BoolConverters.Or}">
+                  <Binding Path="#ThumbnailSlot.HasImage" />
+                  <Binding Path="#PreviewSlot.HasImage" />
+                  <Binding Path="#OriginalSlot.HasImage" />
+                </MultiBinding>
+              </Panel.IsVisible>
+              <Button Name="ImageArea" Theme="{StaticResource PictureButton}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                      Command="{Binding OpenImageCommand}" AutomationProperties.AccessibilityView="Raw" />
+              <Button Name="OpenImageButton" Theme="{DynamicResource FlatButton}" Classes="gallery-arrow corner" Command="{Binding OpenImageCommand}"
+                      AutomationProperties.Name="{x:Static loc:Strings.ModDetail_OpenImage}">
+                <Viewbox Classes="glyph on-media"><Path Data="{DynamicResource IconExpand}" /></Viewbox>
+              </Button>
+            </Panel>
+          </Panel>
+          <StackPanel Classes="video-words" IsVisible="{Binding ShowsVideo}">
+            <Button Name="PlayVideoButton" Classes="on-media" Command="{Binding PlayVideoCommand}" IsVisible="{Binding OffersVideo}">
+              <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                <Viewbox Classes="glyph on-media"><Path Data="{DynamicResource IconPlay}" /></Viewbox>
+                <TextBlock Text="{x:Static loc:Strings.ModDetail_PlayVideo}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Border Classes="media-plate" IsVisible="{Binding IsVideoOpening}">
+              <TextBlock Text="{x:Static loc:Strings.ModDetail_OpeningVideo}" AutomationProperties.LiveSetting="Polite" />
+            </Border>
+            <Border Classes="media-plate" IsVisible="{Binding VideoReason, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <StackPanel Spacing="{DynamicResource Space1}">
+                <SelectableTextBlock Name="VideoAddress" Text="{Binding VideoAddress}" TextWrapping="Wrap" TextAlignment="Center"
+                                     IsVisible="{Binding VideoAddress, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <TextBlock Text="{Binding VideoReason}" TextWrapping="Wrap" TextAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+              </StackPanel>
+            </Border>
+            <Button Name="WatchVideoButton" Classes="on-media" Command="{Binding WatchOnYouTubeCommand}">
+              <Button.IsVisible>
+                <MultiBinding Converter="{x:Static BoolConverters.And}">
+                  <Binding Path="VideoReason" Converter="{x:Static ObjectConverters.IsNotNull}" />
+                  <Binding Path="OffersYouTube" />
+                </MultiBinding>
+              </Button.IsVisible>
+              <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                <Viewbox Classes="glyph small on-media"><Path Data="{DynamicResource IconExternal}" /></Viewbox>
+                <TextBlock Text="{x:Static loc:Strings.ModDetail_WatchOnYouTube}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+          <Decorator Name="VideoHost" />
           <Button Name="PreviousImageButton" Theme="{DynamicResource FlatButton}" Classes="gallery-arrow" HorizontalAlignment="Left" Command="{Binding PreviousImageCommand}"
-                  IsVisible="{Binding HasGallery}" AutomationProperties.Name="{x:Static loc:Strings.ModDetail_PreviousImage}">
+                  IsVisible="{Binding ShowsArrows}" AutomationProperties.Name="{x:Static loc:Strings.ModDetail_PreviousImage}">
             <Viewbox Classes="glyph on-media"><Path Data="{DynamicResource IconBack}" /></Viewbox>
           </Button>
           <Button Name="NextImageButton" Theme="{DynamicResource FlatButton}" Classes="gallery-arrow" HorizontalAlignment="Right" Command="{Binding NextImageCommand}"
-                  IsVisible="{Binding HasGallery}" AutomationProperties.Name="{x:Static loc:Strings.ModDetail_NextImage}">
+                  IsVisible="{Binding ShowsArrows}" AutomationProperties.Name="{x:Static loc:Strings.ModDetail_NextImage}">
             <Viewbox Classes="glyph on-media"><Path Data="{DynamicResource IconChevronRight}" /></Viewbox>
           </Button>
-          <Border Classes="media-plate gallery-counter" IsVisible="{Binding HasGallery}" AutomationProperties.AccessibilityView="Raw">
+          <Border Classes="media-plate gallery-counter" IsVisible="{Binding ShowsArrows}" AutomationProperties.AccessibilityView="Raw">
             <TextBlock Text="{Binding ImageCounter}" />
           </Border>
         </Panel>
@@ -80,9 +156,14 @@
                IsVisible="{Binding HasGallery}" Margin="{DynamicResource GalleryStripOutdent}" AutomationProperties.Name="{Binding GalleryName}">
         <ListBox.ItemTemplate>
           <DataTemplate x:DataType="page:GalleryImage">
-            <controls:ImageSlot Source="{Binding Thumbnail}" AutomationProperties.Name="{Binding Name}">
-              <Viewbox Classes="glyph small" HorizontalAlignment="Center"><Path Data="{DynamicResource IconPicture}" /></Viewbox>
-            </controls:ImageSlot>
+            <Panel>
+              <controls:ImageSlot Source="{Binding Thumbnail}" AutomationProperties.Name="{Binding Name}">
+                <Viewbox Classes="glyph small" HorizontalAlignment="Center" IsVisible="{Binding !IsVideo}"><Path Data="{DynamicResource IconPicture}" /></Viewbox>
+              </controls:ImageSlot>
+              <Border Classes="media-plate video-mark" IsVisible="{Binding IsVideo}">
+                <Viewbox Classes="glyph small on-media"><Path Data="{DynamicResource IconPlay}" /></Viewbox>
+              </Border>
+            </Panel>
           </DataTemplate>
         </ListBox.ItemTemplate>
       </ListBox>

@@ -28,9 +28,20 @@ public sealed partial class HomeTrend(CatalogCard card, ThumbnailSource? banner)
     [ObservableProperty]
     public partial ThumbnailSource? Banner { get; private set; } = banner;
 
+    [ObservableProperty]
+    public partial ThumbnailSource? Original { get; private set; }
+
+    internal Uri? OriginalImage { get; } = card.Item.Image is { } original && original != banner?.Image ? original : null;
+
+    internal void ShowOriginal(RequestThumbnail thumbnails) =>
+        Original = new ThumbnailSource(thumbnails, OriginalImage!, ThumbnailSpec.Hero) { OnDiskOnly = true };
+
+    internal void ForgetOriginal() => Original = null;
+
     internal void AskImagesAgain()
     {
         Banner = Banner is { } known ? new(known.Request, known.Image, known.Spec) : null;
+        ForgetOriginal();
         Card.AskHeroIconAgain();
     }
 }
@@ -44,6 +55,8 @@ public sealed partial class HomeViewModel(HomeStatus status, GetTrends trends, S
     private CancellationToken _loads;
 
     private CancellationTokenSource? _reading;
+
+    private CancellationTokenSource? _watching;
 
     private bool _isolated;
 
@@ -86,6 +99,8 @@ public sealed partial class HomeViewModel(HomeStatus status, GetTrends trends, S
 
     internal Task Refreshing { get; private set; } = Task.CompletedTask;
 
+    internal Task ReadingOriginals { get; private set; } = Task.CompletedTask;
+
     protected override void OnActivated(CancellationToken loads)
     {
         _loads = loads;
@@ -97,7 +112,13 @@ public sealed partial class HomeViewModel(HomeStatus status, GetTrends trends, S
         isolation.PropertyChanged += OnIsolationChanged;
         Mark(Trends);
         CardStates.CatchUp(library);
+        foreach (var trend in Trends)
+        {
+            trend.ForgetOriginal();
+        }
+
         Refresh();
+        ReadOriginals();
     }
 
     protected override void OnDeactivated()
@@ -470,6 +491,8 @@ public sealed partial class HomeViewModel(HomeStatus status, GetTrends trends, S
         {
             tile.AskImageAgain();
         }
+
+        ReadOriginals();
     }
 
     private void OnProgress(Guid operation, OperationProgress progress) =>
@@ -488,6 +511,49 @@ public sealed partial class HomeViewModel(HomeStatus status, GetTrends trends, S
         }
 
         HoldWhileItArrives();
+        _watching?.Cancel();
+        ReadOriginals();
+    }
+
+    private void ReadOriginals()
+    {
+        if (ReadingOriginals.IsCompleted)
+        {
+            ReadingOriginals = ObserveAsync(ReadOriginalsAsync(), HomeReading.Originals, _loads);
+        }
+    }
+
+    private async Task ReadOriginalsAsync()
+    {
+        while (!_loads.IsCancellationRequested && Current is { Original: null, OriginalImage: { } image } watched && _failures.MayAsk(image)
+            && thumbnails.Blocked() is null)
+        {
+            using var watching = CancellationTokenSource.CreateLinkedTokenSource(_loads);
+            _watching = watching;
+            try
+            {
+                if (await Task.Run(() => thumbnails.ExecuteAsync(image, ThumbnailSpec.Hero, watching.Token, place: long.MaxValue), watching.Token) is null)
+                {
+                    _failures.Add(image);
+                }
+                else
+                {
+                    watched.ShowOriginal(thumbnails);
+                }
+            }
+            catch (OperationCanceledException)
+            {
+            }
+            catch
+            {
+                _failures.Add(image);
+                throw;
+            }
+            finally
+            {
+                _watching = null;
+            }
+        }
     }
 
     private void OnCurrentCardChanged(object? sender, PropertyChangedEventArgs e)

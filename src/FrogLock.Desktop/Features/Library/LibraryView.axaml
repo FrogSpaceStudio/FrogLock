@@ -241,10 +241,16 @@
       <Setter Property="VerticalAlignment" Value="Bottom" />
       <Setter Property="Margin" Value="{DynamicResource BulkBarRoom}" />
       <Setter Property="Padding" Value="{DynamicResource BulkBarPadding}" />
-      <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+      <Setter Property="Background" Value="{DynamicResource FloatingBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource DialogEdgeBrush}" />
       <Setter Property="BorderThickness" Value="{DynamicResource BorderThin}" />
       <Setter Property="CornerRadius" Value="{DynamicResource RadiusCard}" />
+    </Style>
+    <Style Selector="Border#BulkBar Button">
+      <Setter Property="BorderBrush" Value="{DynamicResource DialogEdgeBrush}" />
+    </Style>
+    <Style Selector="Border#BulkBar Button.danger Viewbox.glyph > Path">
+      <Setter Property="Stroke" Value="{DynamicResource OnDangerBrush}" />
     </Style>
     <Style Selector="Border.count-plate">
       <Setter Property="MinWidth" Value="{DynamicResource PickBoxSize}" />
@@ -274,12 +280,6 @@
     </Style>
     <Style Selector="Border#BulkBar Button:disabled Viewbox.glyph > Path">
       <Setter Property="Stroke" Value="{DynamicResource TextDisabledBrush}" />
-    </Style>
-    <Style Selector="Border#BulkBar Border.rule">
-      <Setter Property="Width" Value="{DynamicResource SeparatorWidth}" />
-      <Setter Property="Height" Value="{DynamicResource Space6}" />
-      <Setter Property="Background" Value="{DynamicResource BorderBrush}" />
-      <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style Selector="library|LibraryView.selecting controls|DenseList#RowsList Grid.card-foot CheckBox, library|LibraryView.selecting controls|DenseList#RowsList Grid.card-foot Button">
       <Setter Property="IsHitTestVisible" Value="False" />
@@ -808,8 +808,7 @@
                 <TextBlock Text="{x:Static loc:Strings.Library_Disable}" VerticalAlignment="Center" />
               </StackPanel>
             </Button>
-            <Border Name="BulkRule" Classes="rule" />
-            <Button Classes="flat" Theme="{DynamicResource FlatButton}" Command="{Binding RemoveSelectionCommand}" AutomationProperties.Name="{x:Static loc:Strings.Library_RemoveFromMyMods}">
+            <Button Name="RemoveSelectionButton" Classes="danger" Command="{Binding RemoveSelectionCommand}" AutomationProperties.Name="{x:Static loc:Strings.Library_RemoveFromMyMods}">
               <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
                 <Viewbox Classes="glyph"><Path Data="{DynamicResource IconTrash}" /></Viewbox>
                 <TextBlock Text="{x:Static loc:Strings.Library_RemoveFromMyMods}" VerticalAlignment="Center" />
